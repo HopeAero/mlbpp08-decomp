@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -160,7 +161,7 @@ void *DraftPicksPanel_Destroy(void *arg0, int arg1) {
 
 void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2);
 struct Scenes5E7374 { s32 a, b; };
-__declspec(section ".rodata") static struct Scenes5E7374 scenes_5E7374 = { 0xD97, 0 };
+__declspec(section ".rodata") static struct Scenes5E7374 scenes_5E7374 = { FILE_season_event_draft, 0 };
 void DraftPicksPanel_RequestFiles(void *arg0) {
     struct Unk2B200 { u32 a; u32 b; };
     struct Scenes5E7374 s = scenes_5E7374;
@@ -204,9 +205,9 @@ extern "C" void DraftPicksPanel_Build(S5E73AC *self) {
     Q5E73AC t30 = k30;
     EventPanel_Build(self);
     WindowHolder_Set(&self->m1ac, Window_New(TalkPanel_GetContent(self)));
-    Window_AddPanelByPair(WindowHolder_Access(&self->m1ac), 0xd97, &t18, 1, 0);
-    Window_AddPanelByPair(WindowHolder_Access(&self->m1ac), 0xd97, &t20, 1, 0);
-    Window_AddTextArray(WindowHolder_Access(&self->m1ac), 0xd97, &t8, 3, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->m1ac), FILE_season_event_draft, &t18, 1, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->m1ac), FILE_season_event_draft, &t20, 1, 0);
+    Window_AddTextArray(WindowHolder_Access(&self->m1ac), FILE_season_event_draft, &t8, 3, 0, 0);
     C5E73AC col = kc;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
@@ -214,14 +215,15 @@ extern "C" void DraftPicksPanel_Build(S5E73AC *self) {
     s32 *place;
     s32 i;
     for (i = 0; i < 2; i++) {
-        PictureHolder_Set(&self->a[i], Picture_AddFromFile(TalkPanel_GetContent(self), 0xd97, 0x400006E4, ((s32 *)&t28)[i]));
+        PictureHolder_Set(&self->a[i], Picture_AddFromFile(TalkPanel_GetContent(self), FILE_season_event_draft,
+            0x400006E4, ((s32 *)&t28)[i]));
         V5E73AC v;
         s32 first = i * 2;
         place = (s32 *)&t30 + first;
-        SeasonLayout_GetPicturePosition(&v, 0xd97, place[0]);
+        SeasonLayout_GetPicturePosition(&v, FILE_season_event_draft, place[0]);
         Math_CopyVec4_F118(&a, &v);
         V5E73AC w;
-        SeasonLayout_GetPicturePosition(&w, 0xd97, place[1]);
+        SeasonLayout_GetPicturePosition(&w, FILE_season_event_draft, place[1]);
         Math_CopyVec4_F118(&d, &w);
         PlayerRowHolder_Set(&self->b[i], PlayerNameCard_New(TalkPanel_GetContent(self)));
         Pane_SetRoot(PlayerRowHolder_Get(&self->b[i]), 0);

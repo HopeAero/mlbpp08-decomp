@@ -1,5 +1,6 @@
 /* Functions from 0x006D95C8 to 0x006DAA8C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "engine/file/surf_builder.h"
@@ -244,11 +245,11 @@ void ShopItemRow_Build(u8 *self) {
     Pane_SetRoot(((ShopItemRow *)self)->unk2F8, 0);
     ((s32 (*)(s32, s32))NumberText_SetAlign)((s32)(((ShopItemRow *)self)->unk2F8), (s32)(1));
     ((s32 (*)(s32, s32))NumberText_SetSpacing)((s32)(((ShopItemRow *)self)->unk2F8), (s32)(-2));
-    p = Layout_GetPlace(0x680, 0x400001C8);
+    p = Layout_GetPlace(FILE_env_shop, 0x400001C8);
     ((s32 (*)(s32, f32, f32))Pane_SetPosXY)((s32)(((ShopItemRow *)self)->unk2F8), p[0], p[1]);
     ((ShopItemRow *)self)->teamLogo = TeamLogo_CreateIn(self);
     Pane_SetRoot(((ShopItemRow *)self)->teamLogo, 0);
-    p = Layout_GetPlace(0x680, 0x40000244);
+    p = Layout_GetPlace(FILE_env_shop, 0x40000244);
     ((s32 (*)(s32, f32, f32))Pane_SetPosXY)((s32)(((ShopItemRow *)self)->teamLogo), p[0], p[1]);
     TeamLogo_SetKind(((ShopItemRow *)self)->teamLogo, 1);
     Show6D9854(((ShopItemRow *)self)->teamLogo, 0);
@@ -256,14 +257,14 @@ void ShopItemRow_Build(u8 *self) {
     Pane_SetRoot(self + 0x300, 0);
     Screen_AttachNode(self + 0x3E0, self + 0x300);
     Pane_SetRoot(self + 0x3E0, 0);
-    Picture_Load(self + 0x3E0, 0x680, (*(s32 *)lbl_1_data_164028));
-    p = Layout_GetPlace(0x680, 0x4011B2B0);
+    Picture_Load(self + 0x3E0, FILE_env_shop, (*(s32 *)lbl_1_data_164028));
+    p = Layout_GetPlace(FILE_env_shop, 0x4011B2B0);
     ((s32 (*)(s32, f32, f32))Pane_SetPosXY)((s32)(self + 0x3E0), p[0], p[1]);
     ((ShopItemRow *)self)->unk4E0 = (NumberText_Create)(self + 0x300, 2, 0x10);
     Pane_SetRoot(((ShopItemRow *)self)->unk4E0, 0);
     ((s32 (*)(s32, s32))NumberText_SetAlign)((s32)(((ShopItemRow *)self)->unk4E0), (s32)(1));
     ((s32 (*)(s32, s32))NumberText_SetSpacing)((s32)(((ShopItemRow *)self)->unk4E0), (s32)(-1));
-    p = Layout_GetPlace(0x680, lbl_1_data_16402C);
+    p = Layout_GetPlace(FILE_env_shop, lbl_1_data_16402C);
     ((s32 (*)(s32, f32, f32))Pane_SetPosXY)((s32)(((ShopItemRow *)self)->unk4E0), p[0], p[1]);
     Screen_AttachNode(self + 0x1F0, self);
     Pane_SetRoot(self + 0x1F0, 0);
@@ -302,25 +303,25 @@ void ShopItemRow_SetItem(u8 *self, s32 arg1) {
         n = fn_1_6D9D00(p);
         if ((u32)n <= 7) {
             T6D9AD8 t;
-            SurfBuilder_AddFromFile(((ShopItemRow *)self)->surfBuilder2F0, 0x680, lbl_1_data_164008[n]);
+            SurfBuilder_AddFromFile(((ShopItemRow *)self)->surfBuilder2F0, FILE_env_shop, lbl_1_data_164008[n]);
             t = lbl_1_rodata_44CF8;
             if (n == 5) {
                 s32 k = arg1 - 13;
                 TeamLogo_SetTeam(((ShopItemRow *)self)->teamLogo, t.v[k]);
                 A6D9AD8(((ShopItemRow *)self)->teamLogo, 1);
             }
-            q = Layout_GetPlace(0x680, 0x4011b2b4);
+            q = Layout_GetPlace(FILE_env_shop, 0x4011b2b4);
             kind = ShopItem_GetGroup(p);
             x = ShopItem_GetNamePicture(ShopItem_GetNameIndex(p));
             if (kind == 1 || kind == 2 || kind - 5 <= 4 || kind - 10 <= 4) {
-                tid = 0x104e;
+                tid = FILE_env_shop_parts_form;
             } else {
-                tid = 0x680;
+                tid = FILE_env_shop;
             }
             SurfBuilder_AddFromFileAt(((ShopItemRow *)self)->surfBuilder2F0, tid, x, q[0], q[1]);
             if (((s32 (*)(s32))ShopItem_GetKind)((s32)(p)) != 2) {
-                q = Layout_GetPlace(0x680, 0x400001c0);
-                SurfBuilder_AddFromFileAt(((ShopItemRow *)self)->surfBuilder2F0, 0x680, 0x40001558, q[0], q[1]);
+                q = Layout_GetPlace(FILE_env_shop, 0x400001c0);
+                SurfBuilder_AddFromFileAt(((ShopItemRow *)self)->surfBuilder2F0, FILE_env_shop, 0x40001558, q[0], q[1]);
             }
             Picture_SetData(self + 0xf0, SurfBuilder_Build(((ShopItemRow *)self)->surfBuilder2F0, 1));
             if (((s32 (*)(s32))ShopItem_GetKind)((s32)(p)) != 2) {
@@ -454,15 +455,15 @@ void ShopItemRow_ClearAmount(void *arg0) {
 void ShopItemRow_DrawMark(void *arg0, s32 arg1, s32 arg2) {
     s16 *pos;
     SurfBuilder_Clear(((ShopItemRow *)arg0)->surfBuilder2F4);
-    pos = Layout_GetPlace(0x680, 0x400001B8);
-    SurfBuilder_AddGroupAt(((ShopItemRow *)arg0)->surfBuilder2F4, 0x680, 0x4000102C, pos[0], pos[1]);
+    pos = Layout_GetPlace(FILE_env_shop, 0x400001B8);
+    SurfBuilder_AddGroupAt(((ShopItemRow *)arg0)->surfBuilder2F4, FILE_env_shop, 0x4000102C, pos[0], pos[1]);
     if (arg1 != 0) {
-        pos = Layout_GetPlace(0x680, 0x4011B2BC);
-        SurfBuilder_AddFromFileAt(((ShopItemRow *)arg0)->surfBuilder2F4, 0x680, 0x4011BD20, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_shop, 0x4011B2BC);
+        SurfBuilder_AddFromFileAt(((ShopItemRow *)arg0)->surfBuilder2F4, FILE_env_shop, 0x4011BD20, pos[0], pos[1]);
     }
     if (arg2 != 0) {
-        pos = Layout_GetPlace(0x680, 0x4011B2C0);
-        SurfBuilder_AddFromFileAt(((ShopItemRow *)arg0)->surfBuilder2F4, 0x680, 0x4011BD68, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_shop, 0x4011B2C0);
+        SurfBuilder_AddFromFileAt(((ShopItemRow *)arg0)->surfBuilder2F4, FILE_env_shop, 0x4011BD68, pos[0], pos[1]);
     }
     Picture_SetData((u8 *)arg0 + 0x1F0, SurfBuilder_Build(((ShopItemRow *)arg0)->surfBuilder2F4, 1));
 }
@@ -550,7 +551,7 @@ extern "C" void ShopSubitemRow_Build(void *arg0) {
     Pane_SetRoot(*(void **)(p + 0x2E8), 0);
     NumberText_SetAlign(*(void **)(p + 0x2E8), 1);
     NumberText_SetSpacing(*(void **)(p + 0x2E8), -2);
-    pos = Layout_GetPlace(0x680, 0x400001D8);
+    pos = Layout_GetPlace(FILE_env_shop, 0x400001D8);
     Pane_SetPosXY(*(void **)(p + 0x2E8), (f32)pos[0], (f32)pos[1]);
     Screen_AttachNode(p + 0x1E0, (s32)p);
     Pane_SetRoot(p + 0x1E0, 0);
@@ -582,13 +583,13 @@ void ShopSubitemRow_SetItem(u8 *self, s32 arg1) {
     p = ShopItem_Get((void *)arg1);
     if (p != 0) {
         SurfBuilder_Clear(((ShopSubitemRow *)self)->unk2E0);
-        q = Layout_GetPlace(0x680, 0x4011b2c4);
+        q = Layout_GetPlace(FILE_env_shop, 0x4011b2c4);
         kind = ShopItem_GetGroup(p);
         x = ShopItem_GetNamePicture(ShopItem_GetNameIndex(p));
         if (kind == 1 || kind == 2 || kind - 5 <= 4 || kind - 10 <= 4) {
-            tid = 0x104e;
+            tid = FILE_env_shop_parts_form;
         } else {
-            tid = 0x680;
+            tid = FILE_env_shop;
         }
         SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, tid, x, q[0], q[1]);
         show = 0;
@@ -613,15 +614,15 @@ void ShopSubitemRow_SetItem(u8 *self, s32 arg1) {
             }
             if (count > 1 || show) {
                 s32 k = kind - 5;
-                q = Layout_GetPlace(0x104e, t50_6D9[k]);
-                SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, 0x104e, t78_6D9[count % 10], q[0], q[1]);
-                q = Layout_GetPlace(0x104e, t28_6D9[k]);
-                SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, 0x104e, t78_6D9[count / 10], q[0], q[1]);
+                q = Layout_GetPlace(FILE_env_shop_parts_form, t50_6D9[k]);
+                SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, FILE_env_shop_parts_form, t78_6D9[count % 10], q[0], q[1]);
+                q = Layout_GetPlace(FILE_env_shop_parts_form, t28_6D9[k]);
+                SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, FILE_env_shop_parts_form, t78_6D9[count / 10], q[0], q[1]);
             }
         }
         if (ShopItem_GetKind(p) != 2) {
-            q = Layout_GetPlace(0x680, 0x400001dc);
-            SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, 0x680, 0x40001558, q[0], q[1]);
+            q = Layout_GetPlace(FILE_env_shop, 0x400001dc);
+            SurfBuilder_AddFromFileAt(((ShopSubitemRow *)self)->unk2E0, FILE_env_shop, 0x40001558, q[0], q[1]);
         }
         Picture_SetData(self + 0xe0, SurfBuilder_Build(((ShopSubitemRow *)self)->unk2E0, 1));
         if (ShopItem_GetKind(p) != 2) {
@@ -685,14 +686,14 @@ s32 ShopSubitemRow_GetItem(void *arg0) {
 void ShopSubitemRow_DrawMark(void *arg0, s32 arg1, s32 arg2) {
     s16 *pos;
     SurfBuilder_Clear(((ShopSubitemRow *)arg0)->unk2E4);
-    SurfBuilder_AddGroup(((ShopSubitemRow *)arg0)->unk2E4, 0x680, 0x40001130);
+    SurfBuilder_AddGroup(((ShopSubitemRow *)arg0)->unk2E4, FILE_env_shop, 0x40001130);
     if (arg1 != 0) {
-        pos = Layout_GetPlace(0x680, 0x4011B2CC);
-        SurfBuilder_AddFromFileAt(((ShopSubitemRow *)arg0)->unk2E4, 0x680, 0x4011BD20, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_shop, 0x4011B2CC);
+        SurfBuilder_AddFromFileAt(((ShopSubitemRow *)arg0)->unk2E4, FILE_env_shop, 0x4011BD20, pos[0], pos[1]);
     }
     if (arg2 != 0) {
-        pos = Layout_GetPlace(0x680, 0x4011B2C8);
-        SurfBuilder_AddFromFileAt(((ShopSubitemRow *)arg0)->unk2E4, 0x680, 0x4011BD68, pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_shop, 0x4011B2C8);
+        SurfBuilder_AddFromFileAt(((ShopSubitemRow *)arg0)->unk2E4, FILE_env_shop, 0x4011BD68, pos[0], pos[1]);
     }
     Picture_SetData((u8 *)arg0 + 0x1E0, SurfBuilder_Build(((ShopSubitemRow *)arg0)->unk2E4, 1));
 }

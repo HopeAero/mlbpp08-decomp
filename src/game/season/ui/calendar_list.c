@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -1388,14 +1389,17 @@ extern "C" void CalendarList_Build(S629068 *self) {
     s32 i;
     s32 m;
     ScrollList_Build(self);
-    SeasonLayout_GetPicturePosition(&v1, 0x6A0, lbl_1_data_155C98);
+    SeasonLayout_GetPicturePosition(&v1, FILE_season_schedule, lbl_1_data_155C98);
     Pane_SetPos(ScrollListBase_GetLayerNode(self, 0), &v1);
-    SeasonLayout_GetPicturePosition(&v2, 0x6A0, lbl_1_data_155CC8[0]);
+    SeasonLayout_GetPicturePosition(&v2, FILE_season_schedule, lbl_1_data_155CC8[0]);
     Pane_SetPos(((void *(*)(void *))ScrollListBase_GetContentNode)(self), &v2);
     WindowHolder_Set(&self->m8B0, ((void *(*)(void *))Window_New)(((void *(*)(void *))ScrollListBase_GetBackNode)(self)));
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(WindowHolder_Access(&self->m8B0), 0x6A0, lbl_1_data_155CA8, 0, 3);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(WindowHolder_Access(&self->m8B0), 0x6A0, lbl_1_data_155CA0, 1, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(&self->m8B0), 0x6A0, lbl_1_data_155CB0, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(WindowHolder_Access(&self->m8B0),
+        FILE_season_schedule, lbl_1_data_155CA8, 0, 3);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(WindowHolder_Access(&self->m8B0),
+        FILE_season_schedule, lbl_1_data_155CA0, 1, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(WindowHolder_Access(&self->m8B0), FILE_season_schedule,
+        lbl_1_data_155CB0, 0, 0);
     for (i = 0; i < 31; i++) {
         CalendarRowPtr_Reset((VObjDel44E4D4 **)&self->m8B8[i], (VObjDel44E4D4 *)CalendarEventRow_New(((void *(*)(void *))ScrollListBase_GetContentNode)(self)));
         Pane_SetRoot(CalendarRowPtr_GetRow(&self->m8B8[i]), 0);
@@ -1405,13 +1409,14 @@ extern "C" void CalendarList_Build(S629068 *self) {
     CursorFrameHolder_Set(&self->m8B4, CursorFrame_New(ScrollListBase_GetLayerNode(self, 0), 0));
     ((void (*)(void *, s32))CursorFrame_SetKind)(CursorFrameHolder_Access(&self->m8B4), 1);
     Pane_SetRoot(CursorFrameHolder_Access(&self->m8B4), 0);
-    SeasonLayout_GetPictureSpanByPair(&v4, (void *)0x6A0, lbl_1_data_155CC0);
-    SeasonLayout_GetPictureSpanByPair(&v3, (void *)0x6A0, lbl_1_data_155CC0);
+    SeasonLayout_GetPictureSpanByPair(&v4, (void *)FILE_season_schedule, lbl_1_data_155CC0);
+    SeasonLayout_GetPictureSpanByPair(&v3, (void *)FILE_season_schedule, lbl_1_data_155CC0);
     f32 a = v3.x;
     ((void (*)(void *, f32, f32))CursorFrame_SetSize)(CursorFrameHolder_Access(&self->m8B4), a, v4.y);
-    ((void (*)(void *, void *, s32, s32 *, s32, s32, s32))ScrollList_InitByIds)(self, (void *)CursorFrameHolder_Get_38AA84((int *)&self->m8B4), 0x6A0, lbl_1_data_155CC8, 9, 31, -1);
-    ((void (*)(void *, s32, s32 *, s32))ScrollListBase_AddScrollBarByIds)(self, 0x6A0, lbl_1_data_155CB8, 1);
-    ((void (*)(void *, s32, s32 *))ScrollListBase_ShowPageCounter)(self, 0x6A0, lbl_1_data_155CD0);
+    ((void (*)(void *, void *, s32, s32 *, s32, s32, s32))ScrollList_InitByIds)(self,
+        (void *)CursorFrameHolder_Get_38AA84((int *)&self->m8B4), FILE_season_schedule, lbl_1_data_155CC8, 9, 31, -1);
+    ((void (*)(void *, s32, s32 *, s32))ScrollListBase_AddScrollBarByIds)(self, FILE_season_schedule, lbl_1_data_155CB8, 1);
+    ((void (*)(void *, s32, s32 *))ScrollListBase_ShowPageCounter)(self, FILE_season_schedule, lbl_1_data_155CD0);
     ((void (*)(void *, s32))ScrollListBase_SetPageCounterColor)(self, 2);
     for (m = 0; m < 31; m++) {
         ScrollListBase_AddRowNode(self, (void *)CalendarRowPtr_Get((int *)&self->m8B8[m]), 1);

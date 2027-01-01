@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -237,7 +238,8 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
-                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
+                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, FILE_mylife_mydata_history,
+                    (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
                 Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
                 ((LifeHistoryMenu *)self)->unk2BB8 = 0;
                 ((LifeHistoryMenu *)self)->unk4C00 = 1;
@@ -245,7 +247,8 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
             if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
-                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, 0x1056, (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
+                Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, FILE_mylife_mydata_history,
+                    (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
                 Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
                 ((LifeHistoryMenu *)self)->unk2BB8 = 1;
                 ((LifeHistoryMenu *)self)->unk4C00 = 1;
@@ -264,7 +267,8 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 screenFiles437590[5] = { 4182, 4178, 4170, 3994, 0 };
+const s32 screenFiles437590[5] = { FILE_mylife_mydata_history, FILE_mylife_mydata_menu, FILE_mylife_common_number,
+    FILE_mylife_pawa_code, 0 };
 const f32 lbl_1_rodata_2A8F4[1] = { 0.0f };
 
 extern "C" void LifeHistoryMenu_SlidePages(void *arg0, s32 from, s32 to) {
@@ -275,7 +279,7 @@ extern "C" void LifeHistoryMenu_SlidePages(void *arg0, s32 from, s32 to) {
     Menu *menu = (Menu *)arg0;
     s32 fromX;
     s32 toX;
-    s32 width = SeasonLayout_GetMarkerWidthByPair(0x1056, (void **)panelBox437A18);
+    s32 width = SeasonLayout_GetMarkerWidthByPair(FILE_mylife_mydata_history, (void **)panelBox437A18);
 
     menu->lists[from]->v30(0);
     menu->lists[to]->v30(0);
@@ -353,26 +357,27 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
     s32 k;
     s32 h;
 #define NOH
-    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&vD0, 0x1052, basePoint437A18);
+    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&vD0, FILE_mylife_mydata_menu, basePoint437A18);
     self->x2bbc = ((void * (*)(void *))Window_New)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xC));
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2bbc, 0);
     ((void (*)(void *, s32))Window_SetImmediateDraw)(self->x2bbc, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2bbc, 0x1056, windowPicture437A18, 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2bbc, FILE_mylife_mydata_history, windowPicture437A18, 0, 0);
     ((void (*)(void *))Window_FlushBatch)(self->x2bbc);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2bbc, &vD0);
     self->x2bc4 = ((void * (*)(void *))SeasonHelpArrows_New)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xC));
     ((O437A18 *)self->x2bc4)->vf3C(self->x4520);
-    ((void (*)(void *, s32, void *))PageArrows_MoveIconsToLayout)(self->x2bc4, 0x1056, lbl_1_data_136130);
-    ((void (*)(void *, s32, void *))SeasonHelpArrows_SetButtonPositions)(self->x2bc4, 0x1056, lbl_1_data_136138);
+    ((void (*)(void *, s32, void *))PageArrows_MoveIconsToLayout)(self->x2bc4, FILE_mylife_mydata_history, lbl_1_data_136130);
+    ((void (*)(void *, s32, void *))SeasonHelpArrows_SetButtonPositions)(self->x2bc4, FILE_mylife_mydata_history, lbl_1_data_136138);
     ((void (*)(void *, s32))SeasonHelpArrows_SetButtonPair)(self->x2bc4, 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2bc4, &vD0);
-    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v70, 0x1056, namePoint437A18);
+    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v70, FILE_mylife_mydata_history, namePoint437A18);
     ((void (*)(void *, void *, void *))Vec_Add)(&v80, &v70, &vD0);
     ((void (*)(void *, void *))Math_CopyVec4_F118)(self->x4530, &v80);
-    self->x2bc0 = ((void * (*)(void *, s32, s32, s32))Picture_AddFromFile)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xC), 0x1056, namePictures437A18[0], 0);
+    self->x2bc0 = ((void * (*)(void *, s32, s32, s32))Picture_AddFromFile)(((void * (*)(void *,
+        s32))Screen_GetLayer)(self, 0xC), FILE_mylife_mydata_history, namePictures437A18[0], 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2bc0, 0);
     ((void (*)(void *, void *))Pane_SetPos)(self->x2bc0, self->x4530);
-    ((void (*)(void *, s32, void *))SeasonLayout_GetIntegerBoundsByPair)(&iC0, 0x1056, panelBox437A18);
+    ((void (*)(void *, s32, void *))SeasonLayout_GetIntegerBoundsByPair)(&iC0, FILE_mylife_mydata_history, panelBox437A18);
     self->x2bc8 = ((void * (*)(void *, s32))Screen_CreatePanel)(((void * (*)(void *, s32))Screen_GetLayer)(self, 0xB), 0);
     ((void (*)(void *, s32))Pane_SetRoot)(self->x2bc8, 0);
     {
@@ -383,7 +388,7 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
     ((void (*)(void *, void *))Pane_AddPos)(self->x2bc8, &vD0);
     for (i = 0; i < self->x4520; i++) {
         self->x2bcc[i] = PageScrollList_New(self, ((void * (*)(void *, s32))Screen_GetLayer)(self, 0xC), 0);
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v60, 0x1056, listBox437A18[0]);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v60, FILE_mylife_mydata_history, listBox437A18[0]);
         ((void (*)(void *, void *))Pane_SetPos)(((void * (*)(void *, s32))ScrollListBase_GetLayerNode)(self->x2bcc[i], 3), &v60);
         ((void (*)(void *, void *))Pane_AddPos)(((void * (*)(void *, s32))ScrollListBase_GetLayerNode)(self->x2bcc[i], 3), &vD0);
         ((O437A18 *)self->x2bcc[i])->vf24(1);
@@ -391,7 +396,7 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
         flags[i] = 0;
         self->x456c[i] = 0;
     }
-    n = ((s32 (*)(s32, void *))SeasonLayout_GetMarkerHeightByPair)(0x1056, listBox437A18);
+    n = ((s32 (*)(s32, void *))SeasonLayout_GetMarkerHeightByPair)(FILE_mylife_mydata_history, listBox437A18);
     for (i = 0; i < self->x4540; i++) {
         s32 idx, f, g, r;
         u8 a, b;
@@ -411,18 +416,20 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
         self->x2c20[i] = ((void * (*)(void *))Window_New)(((void * (*)(void *, s32))ScrollListBase_GetLayerNode)(self->x2bcc[idx], 3));
         ((void (*)(void *, s32))Pane_SetRoot)(self->x2c20[i], 0);
         ((void (*)(void *, s32))Window_SetImmediateDraw)(self->x2c20[i], 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c20[i], 0x1056, rowPictures437A18[a], 0, 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c20[i], 0x1056, typePictures437A18[b], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c20[i], FILE_mylife_mydata_history, rowPictures437A18[a], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(self->x2c20[i], FILE_mylife_mydata_history, typePictures437A18[b], 0, 0);
         ((void (*)(void *))Window_FlushBatch)(self->x2c20[i]);
         ((void (*)(void *, f32))Pane_SetY)(self->x2c20[i], (s32)self->x456c[idx]);
         LifeHistoryLine_Attach(self->x4c0c[i], self->x2c20[i]);
-        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v50, 0x1056, (u8)r == 1 ? shortBadge437A18 : longBadge437A18);
+        ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v50, FILE_mylife_mydata_history,
+            (u8)r == 1 ? shortBadge437A18 : longBadge437A18);
         LifeHistoryLine_SetPos(self->x4c0c[i], &v50);
         {
             for (k = 0; k < 3; k++) {
                 self->x3260[i][k] = NumberText_Create(self->x2c20[i], 0xC, 0x10);
                 ((void (*)(void *, s32))Pane_SetRoot)(self->x3260[i][k], 0);
-                ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v40, 0x1056, (u8)r == 1 ? shortPoints437A18[k] : longPoints437A18[k]);
+                ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v40, FILE_mylife_mydata_history,
+                    (u8)r == 1 ? shortPoints437A18[k] : longPoints437A18[k]);
                 ((void (*)(void *, void *))Pane_SetPos)(self->x3260[i][k], &v40);
                 NumberText_SetAlign(self->x3260[i][k], 1);
             }
@@ -439,9 +446,9 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
         if ((u8)r == 2) flags[idx]++;
     }
     ((void (*)(void *))Math_ClearRect)(&vB0);
-    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v20, 0x1056, listBox437A18[0]);
+    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v20, FILE_mylife_mydata_history, listBox437A18[0]);
     ((void (*)(void *, void *, void *))Vec_Add)(&vA0, &v20, &vD0);
-    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v10, 0x1056, clipBox437A18[1]);
+    ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(&v10, FILE_mylife_mydata_history, clipBox437A18[1]);
     ((void (*)(void *, void *, void *))Vec_Add)(&v90, &v10, &vD0);
     vB0.a = vA0.x;
     vB0.b = vA0.y;
@@ -452,8 +459,9 @@ extern "C" void LifeHistoryMenu_Build(S437A18 *self) {
             if (flags[i] > 4) flags[i] = 4;
             k = (u8)(flags[i] + 1);
             ((void (*)(void *, s32))ScrollListBase_SetExtraRows)(self->x2bcc[i], k);
-            PageScrollList_InitByIds(self->x2bcc[i], 9 - k, self->x4542[i], 0x1056, listBox437A18);
-            ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->x2bcc[i], 0x1056, clipBox437A18, 1);
+            PageScrollList_InitByIds(self->x2bcc[i], 9 - k, self->x4542[i], FILE_mylife_mydata_history, listBox437A18);
+            ((void (*)(void *, s32, void *, s32))ScrollListBase_AddScrollBarByIds)(self->x2bcc[i],
+                FILE_mylife_mydata_history, clipBox437A18, 1);
             ((void (*)(void *, void *))Pane_AddPos)(((void * (*)(void *, s32))ScrollListBase_GetLayerNode)(self->x2bcc[i], 6), &vD0);
             ((void (*)(void *, f32 *))PageScrollList_SetClipRect)(self->x2bcc[i], &vB0.a);
             ((O437A18 *)self->x2bcc[i])->vf2C(0);

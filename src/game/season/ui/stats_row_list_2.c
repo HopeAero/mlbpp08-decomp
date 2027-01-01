@@ -1,5 +1,6 @@
 /* Functions from 0x005A8C00 to 0x005B1810 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -635,7 +636,8 @@ void SeasonOtherSpinEffect_Build(void *arg0) {
 
 void SeasonOtherSpinEffect_PlaceSelectedArtwork(void *arg0) {
     SeasonSpinEffect_PlaceSelectedArtwork(arg0);
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xd43, lbl_1_data_14F360[0], lbl_1_data_14F368[*(s32 *)((char *)arg0 + 0xf4)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, lbl_1_data_14F360[0],
+        lbl_1_data_14F368[*(s32 *)((char *)arg0 + 0xf4)]);
 }
 
 extern void *lbl_1_data_14F410[];
@@ -674,7 +676,7 @@ extern "C" void *SeasonSlideEffect_New(void *arg0) {
 extern void SeasonAnimatedPicture_UpdateIdle(void *);
 #pragma cplusplus on
 extern "C" void SeasonSlideEffect_Build(void *arg0) {
-    SeasonAnimatedPicture_Build(arg0, 0xD43, 0, 0);
+    SeasonAnimatedPicture_Build(arg0, FILE_season_parts_character_effect, 0, 0);
     ((VObj5B13F8 *)SeasonAnimatedPicture_GetPicture(arg0))->vf10(0);
 }
 #pragma cplusplus reset
@@ -761,7 +763,8 @@ void SeasonSlideEffect_IsPlaying(void) {
 extern f32 lbl_1_data_14F3D0[];
 extern s32 lbl_1_data_14F3D8[2];
 void SeasonSlideEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_14F3D0), lbl_1_data_14F3D8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, (*(s32 *)lbl_1_data_14F3D0),
+        lbl_1_data_14F3D8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 
 extern void SeasonAnimatedPicture_Draw(void *);

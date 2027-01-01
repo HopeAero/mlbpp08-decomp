@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -396,7 +397,9 @@ extern "C" void Screen_UpdateLeave(void *);
 extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
-const s32 lbl_1_rodata_2D60[8] = { 31, 1671, 3037, 2363, 537, 538, 2379, 0 };
+const s32 lbl_1_rodata_2D60[8] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_original_common, FILE_env_arrange_teamflag, FILE_env_arrange_teamlogo,
+    FILE_env_arrange_team_logocolor, 0 };
 
 /* Creates the logo, the mark and the twelve colours, six per line, with the cursor on the present one. */
 extern "C" void LogoColorMenu_Build(void *self_) {
@@ -418,33 +421,33 @@ extern "C" void LogoColorMenu_Build(void *self_) {
     f32 y;
     u8 *self = (u8 *)self_;
     LogoColorMenu_BuildPanels(self);
-    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, 0x94b, 0x40001ad4, 0xc);
-    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, 0x94b, 0x40001814, 0xc);
-    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, 0x94b, 0x40001918, 0xc);
-    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, 0x94b, 0x400019d0, 0xc);
+    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x40001ad4, 0xc);
+    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x40001814, 0xc);
+    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x40001918, 0xc);
+    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x400019d0, 0xc);
     Math_ClearVec4(&a);
     {
         int t = fn_1_26080(0);
-        Layout_LoadPoint(&a, 0x94b, 0x400000f4);
-        Screen_AddPictureAt(self, 0x93b, t, 0xc, a.x, a.y);
+        Layout_LoadPoint(&a, FILE_env_arrange_team_logocolor, 0x400000f4);
+        Screen_AddPictureAt(self, FILE_env_arrange_original_common, t, 0xc, a.x, a.y);
     }
     Math_ClearVec4(&b);
-    Layout_LoadPoint(&b, 0x94b, 0x400000c0);
+    Layout_LoadPoint(&b, FILE_env_arrange_team_logocolor, 0x400000c0);
     *(void **)(self + 0x29bc) = (void *)LogoLetters_Create((void *)Screen_GetLayer(self, 0xc));
     Pane_SetRoot(*(void **)(self + 0x29bc), 0);
     LogoLetters_SetMode(*(void **)(self + 0x29bc), 1);
     Pane_SetPosXY(*(void **)(self + 0x29bc), b.x, b.y);
     *(void **)(self + 0x29b8) = (void *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x29b8), 0x94b, 0x40001548);
+    SurfBuilder_AddGroup(*(void **)(self + 0x29b8), FILE_env_arrange_team_logocolor, 0x40001548);
     tex = (void *)SurfBuilder_Build(*(void **)(self + 0x29b8), 1);
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     Math_ClearVec4(&e);
     Math_ClearVec4(&f);
-    Layout_LoadPoint(&c, 0x94b, 0x400000c4);
-    Layout_LoadPoint(&d, 0x94b, 0x400000c8);
-    Layout_LoadPoint(&e, 0x94b, 0x400000cc);
-    Layout_LoadPoint(&f, 0x94b, 0x400000d4);
+    Layout_LoadPoint(&c, FILE_env_arrange_team_logocolor, 0x400000c4);
+    Layout_LoadPoint(&d, FILE_env_arrange_team_logocolor, 0x400000c8);
+    Layout_LoadPoint(&e, FILE_env_arrange_team_logocolor, 0x400000cc);
+    Layout_LoadPoint(&f, FILE_env_arrange_team_logocolor, 0x400000d4);
     dx = d.x - c.x;
     i = 0;
     for (dy = e.y - c.y; i < 12; i++) {
@@ -461,15 +464,15 @@ extern "C" void LogoColorMenu_Build(void *self_) {
         Pane_SetPosXY(((Obj44098 *)self)->arr[i], x, y);
         ((s32 (*)(void *, s32))ColorNumberLabel_SetNumber)(((Obj44098 *)self)->arr[i], i + 1);
     }
-    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, 0x94b, 0x4000127c, 0xc);
+    ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x4000127c, 0xc);
     Math_ClearVec4(&g);
-    Layout_LoadPoint(&g, 0x94b, 0x400000f8);
+    Layout_LoadPoint(&g, FILE_env_arrange_team_logocolor, 0x400000f8);
     *(void **)(self + 0x3600) = (void *)ColorNumberLabel_Create(Screen_GetLayer(self, 0xc));
     Pane_SetRoot(*(void **)(self + 0x3600), 0);
     Pane_SetPosXY(*(void **)(self + 0x3600), g.x, g.y);
     ((s32 (*)(void *, s32))ColorNumberLabel_SetNumber)(*(void **)(self + 0x3600), 0);
     Math_ClearVec4(&h);
-    Layout_LoadPoint(&h, 0x94b, 0x400000bc);
+    Layout_LoadPoint(&h, FILE_env_arrange_team_logocolor, 0x400000bc);
     *(s32 *)(self + 0x29c0) = (s32)TeamMark_CreateIn((void *)Screen_GetLayer(self, 0xc), -1);
     Pane_SetRoot(*(void **)(self + 0x29c0), 0);
     Pane_SetPosXY(*(void **)(self + 0x29c0), h.x, h.y);
@@ -534,17 +537,17 @@ extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
     u8 *c = ((u8 *)lbl_1_rodata_2D60);
     s32 base = Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x94B, 0x400000B0);
+    Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B0);
     ((LogoColorMenu *)arg0)->panel29A8 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29A8, 0);
     (*(V46924 **)(arg0 + 0x29A8))->v3C(*(f32 *)(c + 0x40), *(f32 *)(c + 0x44));
     Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29A8, v[0], v[1]);
-    Layout_LoadPoint(v, 0x94B, 0x400000B4);
+    Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B4);
     ((LogoColorMenu *)arg0)->panel29AC = Screen_CreatePanel((void *)base, 0);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29AC, 0);
     (*(V46924 **)(arg0 + 0x29AC))->v3C(*(f32 *)(c + 0x48), *(f32 *)(c + 0x4C));
     Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29AC, v[0], v[1]);
-    Layout_LoadPoint(v, 0x94B, 0x400000B8);
+    Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B8);
     ((LogoColorMenu *)arg0)->panel29B0 = Screen_CreatePanel((void *)base, 1);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29B0, 0);
     (*(V46924 **)(arg0 + 0x29B0))->v3C(*(f32 *)(c + 0x50), *(f32 *)(c + 0x54));
@@ -555,7 +558,7 @@ extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
 void LogoColorMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x94B, 0x400000F0);
+    Layout_LoadPoint(pos, FILE_env_arrange_team_logocolor, 0x400000F0);
     ((LogoColorMenu *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(((LogoColorMenu *)arg0)->helpBox, 0);
     Pane_SetPosXY(((LogoColorMenu *)arg0)->helpBox, pos[0], pos[1]);

@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -208,7 +209,8 @@ extern "C" void *fn_1_337B2C(u8 *self, s32 flag) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-const s32 files337E7C[6] = { 0x341, 0x33F, 0x340, 0x687, 0xBDD, 0 };
+const s32 files337E7C[6] = { FILE_env_homerun_result, FILE_env_homerun_mainmenu, FILE_env_homerun_parts,
+    FILE_env_team_logo, FILE_env_team_logo_bg, 0 };
 void fn_1_337E7C(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)files337E7C, 1);
     Screen_SetState(arg0, 2);
@@ -325,7 +327,7 @@ void fn_1_337F38(u8 *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
     if (changed == 1) {
-        s16 *r = Layout_GetPlace(0x341, ((s32 *)(self + 0x3894))[SEL]);
+        s16 *r = Layout_GetPlace(FILE_env_homerun_result, ((s32 *)(self + 0x3894))[SEL]);
         StretchFrame_SetPos(*(void **)(self + 0x3890), r[0], r[1]);
     }
 }
@@ -357,13 +359,13 @@ __declspec(section ".rodata") static T16_3383F0 lbl_1_rodata_26A98 = { { 0x40000
 #define SPR(p) ((O3383F0 *)(p))->vf10(1)
 #define G10(n) ((void *(*)(void *, s32))Screen_GetLayer)(self, n)
 #define BC(d, s) ((void (*)(void *, void *))Screen_AttachNode)(d, s)
-#define LY(a) ((s16 *(*)(s32, s32))Layout_GetPlace)(0x341, a)
+#define LY(a) ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_homerun_result, a)
 #define E254(d, p) ((void (*)(void *, void *))Picture_SetData)(d, p)
 #define R708(p) ((void *(*)(void *, s32))SurfBuilder_Build)(p, 1)
 #define A10 ((u8 *(*)(s32))HomeRunMode_GetRankingEntry)(0xa)
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define NEW ((void *(*)(s32))SurfBuilder_Create)(0x40)
-#define R44(p, id) ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(p, 0x341, id)
+#define R44(p, id) ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(p, FILE_env_homerun_result, id)
 #define E5A(p, n) ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(p, n, 1, 0)
 #define E569(n) ((void *(*)(void *, void *, s32))NumberText_CreateWithStyle)(G10(0xa), &st, n)
 #define H(p) ((void (*)(void *, s32))NumberText_SetAlign)(p, 1)
@@ -380,7 +382,7 @@ extern "C" void fn_1_3383F0(void *self_) {
     ((void (*)(void *, s32))Screen_AddHelpItem)(self, 0);
     ((void (*)(void *, s32))Screen_AddHelpItem)(self, 1);
     ((void (*)(void *, s32, s32))Screen_AddHelpButton)(self, 0xf, 4);
-    ((void (*)(void *, s32, s32))fn_1_E5030)(self, 0x341, t5.a[0]);
+    ((void (*)(void *, s32, s32))fn_1_E5030)(self, FILE_env_homerun_result, t5.a[0]);
     for (s32 i = 0; i < 5; i++) {
         void *p = NEW;
         ((S3383F0 *)self)->a[i] = p;
@@ -416,7 +418,7 @@ extern "C" void fn_1_3383F0(void *self_) {
     for (s32 k = 0; k < 3; k++) {
         s16 *s = LY(t16.a[k]);
         u8 *spr = self + 0x3270 + k * 0x100;
-        ((void (*)(void *, s32, s32))Picture_Load)(spr, 0x341, c);
+        ((void (*)(void *, s32, s32))Picture_Load)(spr, FILE_env_homerun_result, c);
         AC(spr);
         BC(spr, G10(0xa));
         A7(spr, s);
@@ -438,7 +440,8 @@ extern "C" void fn_1_3383F0(void *self_) {
     BC(self + 0x3580, G10(0xa));
     SPR(self + 0x3580);
     s = LY(t16.a[3]);
-    ((void (*)(void *, s32, void *))Picture_Load)(self + 0x2940, 0x340, ((void *(*)(u8))HomeRunMode_GetTeamPicture)(A10[0x1c]));
+    ((void (*)(void *, s32, void *))Picture_Load)(self + 0x2940, FILE_env_homerun_parts,
+        ((void *(*)(u8))HomeRunMode_GetTeamPicture)(A10[0x1c]));
     AC(self + 0x2940);
     BC(self + 0x2940, G10(0xa));
     A7(self + 0x2940, s);

@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -513,16 +514,16 @@ extern "C" void LifeContactPanel_Build(Screen484690 *self, void *parent) {
     Pane_SetRoot(self->window, 0);
     self->board = (Picture484690 *)SeasonHelpArrows_New(self->window);
     self->board->layer(2);
-    PageArrows_MoveIconsToLayout(self->board, 0x1098, boardPictures_13B7B0);
-    SeasonHelpArrows_SetButtonPositions(self->board, 0x1098, boardPlaces);
+    PageArrows_MoveIconsToLayout(self->board, FILE_mylife_friend, boardPictures_13B7B0);
+    SeasonHelpArrows_SetButtonPositions(self->board, FILE_mylife_friend, boardPlaces);
     SeasonHelpArrows_SetButtonPair(self->board, 0);
     LifeContactPanel_BuildTabs(self);
-    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x400001A8));
-    Math_CopyVec4_F118(&to, &SeasonLayout_GetPicturePosition(0x1098, 0x400001AC));
+    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x400001A8));
+    Math_CopyVec4_F118(&to, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x400001AC));
     self->scroll = ScrollBar_Add(self, self->window, 4, 4, 0, to.y - at.y, 0, 0, 0.125f);
     ScrollBar_SetPos(self->scroll, at.x, at.y);
-    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x4000017C));
-    Math_CopyVec4_F118(&to, &Vec_Subtract(&SeasonLayout_GetPicturePosition(0x1098, 0x40000180), &at));
+    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x4000017C));
+    Math_CopyVec4_F118(&to, &Vec_Subtract(&SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x40000180), &at));
     for (u32 i = 0; i < 4; i++) {
         self->rows[(u8)i] = LifeContactRow_New(self->window);
         Pane_SetRoot(self->rows[(u8)i], 0);
@@ -532,16 +533,16 @@ extern "C" void LifeContactPanel_Build(Screen484690 *self, void *parent) {
     Math_CopyVec4_F118(&self->rowStep, &to);
     Screen_AttachNode(self->title, self->window);
     Pane_SetRoot(self->title, 0);
-    Picture_Load(self->title, 0x1098, 0x40003A1C);
+    Picture_Load(self->title, FILE_mylife_friend, 0x40003A1C);
     self->arrows = NumberText_Create(self->window, 2, 3);
     Pane_SetRoot(self->arrows, 0);
-    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x40000184));
+    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x40000184));
     Pane_SetPosXY(self->arrows, at.x, at.y);
     NumberText_SetAlign(self->arrows, 1);
     self->cursor = (Picture484690 *)CursorFrame_New(self->window, 0);
     Pane_SetRoot(self->cursor, 0);
-    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(0x1098, 0x4006673C));
-    Math_CopyVec4_F118(&to, &SeasonLayout_GetPicturePosition(0x1098, 0x40066740));
+    Math_CopyVec4_F118(&at, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x4006673C));
+    Math_CopyVec4_F118(&to, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x40066740));
     CursorFrame_SetSize(self->cursor, to.x - at.x, to.y - at.y);
     self->cursor->show(0);
     LifeContactSteps_SetOwner(self->steps, (int)self);
@@ -583,32 +584,32 @@ void LifeContactPanel_BuildTabs(void *self_) {
             row = tbl.v[(u8)i];
             e = (E484A08 *)(self + 0x120 + (u8)i * 0x420);
             e->x404 = SurfBuilder_Create(0x40);
-            SurfBuilder_AddFromFile((void *)e->x404, 0x1098, tbl.v[k][2]);
+            SurfBuilder_AddFromFile((void *)e->x404, FILE_mylife_friend, tbl.v[k][2]);
             Screen_AttachNode(e->win1, self + 0x40);
             ((void (*)(void *, s32))Pane_SetRoot)(e->win1, 0);
             Picture_SetData(e->win1, SurfBuilder_Build((void *)e->x404, 1));
-            ((s32 (*)())SeasonLayout_GetPicturePosition)(&v2, 0x1098, tabPlaces[(u8)i]);
+            ((s32 (*)())SeasonLayout_GetPicturePosition)(&v2, FILE_mylife_friend, tabPlaces[(u8)i]);
             ((s32 (*)())Math_CopyVec4_F118)(&v, &v2);
             ((void (*)(void *, void *))Pane_SetPos)(e->win1, &v);
-            e->x40c = FileData_LoadPalette(0x1f, tabColours[k]);
+            e->x40c = FileData_LoadPalette(FILE_env_common, tabColours[k]);
             e->x410 = 1;
             e->x414 = &e->x40c;
             e->x408 = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup((void *)e->x408, 0x1098, row[0]);
+            SurfBuilder_AddGroup((void *)e->x408, FILE_mylife_friend, row[0]);
             Screen_AttachNode(e->win3, self + 0x40);
             ((void (*)(void *, s32))Pane_SetRoot)(e->win3, 0);
             Picture_SetData(e->win3, SurfBuilder_Build((void *)e->x408, 1));
             Picture_SetPalettes(e->win3, &e->x410);
             e->x400 = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup((void *)e->x400, 0x1098, row[1]);
+            SurfBuilder_AddGroup((void *)e->x400, FILE_mylife_friend, row[1]);
             Screen_AttachNode(e->win0, self + 0x40);
             ((void (*)(void *, s32))Pane_SetRoot)(e->win0, 0);
             Picture_SetData(e->win0, SurfBuilder_Build((void *)e->x400, 1));
             Picture_SetPalettes(e->win0, &e->x410);
             Screen_AttachNode(e->win2, self + 0x40);
             ((void (*)(void *, s32))Pane_SetRoot)(e->win2, 0);
-            Picture_Load(e->win2, 0x1098, tbl.v[k][3]);
-            ((s32 (*)())SeasonLayout_GetPicturePosition)(&v3, 0x1098, tabPlaces[(u8)i]);
+            Picture_Load(e->win2, FILE_mylife_friend, tbl.v[k][3]);
+            ((s32 (*)())SeasonLayout_GetPicturePosition)(&v3, FILE_mylife_friend, tabPlaces[(u8)i]);
             ((s32 (*)())Math_CopyVec4_F118)(&v, &v3);
             ((void (*)(void *, void *))Pane_SetPos)(e->win2, &v);
         }
@@ -1184,10 +1185,10 @@ extern "C" void LifeContactPanel_StepPlaceFaces(u8 *arg0) {
     for (i = 0; i < 4; i++) {
         face = CharacterViews_GetView(self->faces, (u8)i);
         CharacterView_SetFrameKind(face, 2);
-        Math_CopyVec4_F118(&face0, &SeasonLayout_GetPicturePosition(0xF9E, 0x4000009C));
-        Math_CopyVec4_F118(&board, &SeasonLayout_GetPicturePosition(0x1098, 0x4000017C));
-        Math_CopyVec4_F118(&row, &Vec_Subtract(&SeasonLayout_GetPicturePosition(0x1098, 0x40000180), &board));
-        Math_CopyVec4_F118(&move, &SeasonLayout_GetPicturePosition(0x1098, 0x40066730));
+        Math_CopyVec4_F118(&face0, &SeasonLayout_GetPicturePosition(FILE_mylife_important_base, 0x4000009C));
+        Math_CopyVec4_F118(&board, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x4000017C));
+        Math_CopyVec4_F118(&row, &Vec_Subtract(&SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x40000180), &board));
+        Math_CopyVec4_F118(&move, &SeasonLayout_GetPicturePosition(FILE_mylife_friend, 0x40066730));
         CharacterView_SetPlace(face, lbl_1_rodata_2C198[0] + (move.x + (face0.x + board.x)), lbl_1_rodata_2C198[0] + (move.y + ((face0.y + board.y) + row.y * (f32)(u8)i)));
         CharacterView_SetVisible(face, 0);
     }

@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -462,7 +463,7 @@ extern "C" void SeasonEchoEffect_StepGrowEcho(void *arg0) {
             *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A838;
         }
         ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(0);
-        Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, lbl_1_data_14A7F8[0]);
+        Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), FILE_season_parts_character_effect, lbl_1_data_14A7F8[0]);
     }
 }
 
@@ -470,7 +471,7 @@ extern "C" void SeasonEchoEffect_StepStartEcho(void *arg0) {
     ((SeasonEchoEffect *)arg0)->unk10C += 1;
     ((Unk573174A *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(lbl_1_data_14A818, lbl_1_data_14A81C, (f32)lbl_1_data_14A808);
     *(Pmf12 *)((u8 *)arg0 + 0xFC) = lbl_1_data_14A844;
-    Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), 0xD43, lbl_1_data_14A7F8[1]);
+    Picture_Load(SeasonAnimatedPicture_GetPicture(arg0), FILE_season_parts_character_effect, lbl_1_data_14A7F8[1]);
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)(((SeasonEchoEffect *)arg0)->unk108, lbl_1_data_14A818, lbl_1_data_14A818);
     Node_SetAlpha(((SeasonEchoEffect *)arg0)->unk108, 1.0f);
     ((Unk573174B *)((SeasonEchoEffect *)arg0)->unk108)->vf10(1);
@@ -508,8 +509,9 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec573404;
 #pragma pool_data off
 #pragma pool_data off
 extern "C" void SeasonEchoEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, lbl_1_data_14A7F8[0], ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Picture_Load(((SeasonEchoEffect *)arg0)->unk108, 0xD43, lbl_1_data_14A7F8[1]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, lbl_1_data_14A7F8[0],
+        ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    Picture_Load(((SeasonEchoEffect *)arg0)->unk108, FILE_season_parts_character_effect, lbl_1_data_14A7F8[1]);
     Vec573404 buf;
     SeasonLayout_GetPicturePosition(&buf, SeasonAnimatedPicture_GetLayoutId(arg0), ((s32 *)lbl_1_data_14A800)[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     Pane_SetPos(((SeasonEchoEffect *)arg0)->unk108, &buf);

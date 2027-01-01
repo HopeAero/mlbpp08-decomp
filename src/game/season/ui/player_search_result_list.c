@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -266,30 +267,30 @@ extern "C" void PlayerSearchResultList_BuildColumns(S_5980DC *self, s32 arg1) {
     obj.c = 0x63;
     obj.d = 0xc;
     obj.x270 = 6;
-    obj.x254 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(0x279, listCorners.at[0], listCorners.at[1]));
-    obj.x250 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(0x279, listCorners.at[1], listCorners.at[2]));
-    firstWidth = Rect_GetWidth(SeasonLayout_GetIntegerBounds(0x279, columnCorners.at[0], columnCorners.at[1]));
-    height = Rect_GetHeight(SeasonLayout_GetIntegerBounds(0x279, listCorner[0], columnCorners.at[1]));
-    width = Rect_GetWidth(SeasonLayout_GetIntegerBounds(0x279, columnCorners.at[1], columnCorners.at[2]));
+    obj.x254 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(FILE_season_search_result, listCorners.at[0], listCorners.at[1]));
+    obj.x250 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(FILE_season_search_result, listCorners.at[1], listCorners.at[2]));
+    firstWidth = Rect_GetWidth(SeasonLayout_GetIntegerBounds(FILE_season_search_result, columnCorners.at[0], columnCorners.at[1]));
+    height = Rect_GetHeight(SeasonLayout_GetIntegerBounds(FILE_season_search_result, listCorner[0], columnCorners.at[1]));
+    width = Rect_GetWidth(SeasonLayout_GetIntegerBounds(FILE_season_search_result, columnCorners.at[1], columnCorners.at[2]));
     ColumnWidthList_Add(obj.x10, firstWidth);
     StatsListAttachment_Add(obj.x130, columnKinds[0]);
     for (j = 0; j < 20; j++) {
         ColumnWidthList_Add(obj.x10, width);
         StatsListAttachment_Add(obj.x130, columnKinds[j + 1]);
     }
-    obj.x258 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(0x279, rowCorners.at[0], rowCorners.at[1]));
-    Math_CopyVec4_F118(&obj.x260, &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(0x279, rowCorners.at[0]));
-    obj.x274 = Rect_GetWidth(SeasonLayout_GetIntegerBounds(0x279, rowCorners.at[2], rowCorners.at[3]));
-    Math_CopyVec4_F118(&obj.x280, &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(0x279, rowCorners.at[2]));
+    obj.x258 = Rect_GetHeight(SeasonLayout_GetIntegerBounds(FILE_season_search_result, rowCorners.at[0], rowCorners.at[1]));
+    Math_CopyVec4_F118(&obj.x260, &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(FILE_season_search_result, rowCorners.at[0]));
+    obj.x274 = Rect_GetWidth(SeasonLayout_GetIntegerBounds(FILE_season_search_result, rowCorners.at[2], rowCorners.at[3]));
+    Math_CopyVec4_F118(&obj.x280, &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(FILE_season_search_result, rowCorners.at[2]));
     StatsRowList_SetDisplay(self, &obj);
     StatsRowList_BuildColumns(self, (void *)arg1);
-    self->x108c = Picture_AddFromFile(StatsRowList_GetHeaderStrip(self, 0), 0x279, barPicture[0], 0);
+    self->x108c = Picture_AddFromFile(StatsRowList_GetHeaderStrip(self, 0), FILE_season_search_result, barPicture[0], 0);
     self->x1088 = Window_New(StatsRowList_GetHeaderStrip(self, 1));
     Pane_SetRoot(self->x1088, 0);
     Window_SetImmediateDraw(self->x1088, 0);
     {
         for (i = 0; i < 20; i++) {
-            Window_AddPictureAtXY(self->x1088, 0x279, headings.at[i], (s16)(i * width), (s16)height);
+            Window_AddPictureAtXY(self->x1088, FILE_season_search_result, headings.at[i], (s16)(i * width), (s16)height);
         }
     }
     Window_FlushBatch(self->x1088);
@@ -298,9 +299,9 @@ extern "C" void PlayerSearchResultList_BuildColumns(S_5980DC *self, s32 arg1) {
     Math_ClearVec4(&place[0]);
     Math_ClearVec4(&place[1]);
     Math_ClearVec4(&place[2]);
-    Math_CopyVec4_F118(&place[0], &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(0x279, cursorPlaces.at[0]));
+    Math_CopyVec4_F118(&place[0], &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(FILE_season_search_result, cursorPlaces.at[0]));
     place[0].y = 0.0f;
-    Math_CopyVec4_F118(&place[1], &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(0x279, cursorPlaces.at[1]));
+    Math_CopyVec4_F118(&place[1], &((PlaceOf_5980DC)SeasonLayout_GetPicturePosition)(FILE_season_search_result, cursorPlaces.at[1]));
     place[1].y = 0.0f;
     for (s32 i = 0; i < 12; i++) {
         p = StatsRowList_GetRowWidget(self, 0, i);
@@ -314,7 +315,7 @@ extern "C" void PlayerSearchResultList_BuildColumns(S_5980DC *self, s32 arg1) {
         Pane_SetRoot(self->x10c0[i], 0);
     }
     }
-    ScrollListBase_ShowPageCounter((u8 *)self, 0x279, scrollPlaces.at);
+    ScrollListBase_ShowPageCounter((u8 *)self, FILE_season_search_result, scrollPlaces.at);
     StatsListDisplay_Destroy(&obj, -1);
 }
 #pragma legacy_struct_alignment reset

@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -844,29 +845,29 @@ extern "C" void PauseMenu_BuildExhibition(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
 
     self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E30);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
     Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
     self->questionWindow->SetVisible(0);
 
     self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
     Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
-    pos = Layout_GetPlace(0x78, 0x40049E34);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
     self->answerX = pos[0];
     self->answerY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E38);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
     self->answerStepX = pos[0] - self->answerX;
 
     self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
@@ -936,29 +937,29 @@ extern "C" void PauseMenu_BuildStamina(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
 
     self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E30);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
     Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
     self->questionWindow->SetVisible(0);
 
     self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
     Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
-    pos = Layout_GetPlace(0x78, 0x40049E34);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
     self->answerX = pos[0];
     self->answerY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E38);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
     self->answerStepX = pos[0] - self->answerX;
 
     self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
@@ -994,29 +995,29 @@ extern "C" void PauseMenu_BuildWatched(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
 
     self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E30);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
     Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
     self->questionWindow->SetVisible(0);
 
     self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
     Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
-    pos = Layout_GetPlace(0x78, 0x40049E34);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
     self->answerX = pos[0];
     self->answerY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E38);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
     self->answerStepX = pos[0] - self->answerX;
 
     self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
@@ -1052,29 +1053,29 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004ACDC, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004ACDC, 0);
 
     self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E30);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
     Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
     self->questionWindow->SetVisible(0);
 
     self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
     Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
-    pos = Layout_GetPlace(0x78, 0x40049E34);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
     self->answerX = pos[0];
     self->answerY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E38);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
     self->answerStepX = pos[0] - self->answerX;
 
     self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
@@ -1106,7 +1107,7 @@ void PauseMenu_BuildSeason(u8 *arg0) {
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
     CursorFrame_SetKind(self->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
 }
 
 /* Creates the menu of the pause of League. */
@@ -1117,7 +1118,7 @@ void PauseMenu_BuildLeague(u8 *arg0) {
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
     CursorFrame_SetKind(self->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
 }
 
 /* Creates the menu of the pause of a League match that is only watched. */
@@ -1128,7 +1129,7 @@ void PauseMenu_BuildWatchedLeague(u8 *arg0) {
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
     CursorFrame_SetKind(self->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
 }
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1143,29 +1144,29 @@ extern "C" void PauseMenu_BuildHomeRun(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004AD48, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004AD48, 0);
 
     self->questionWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->questionWindow, 0);
     self->questionWindow->SetSize(232.0f, 136.0f);
     Window_SetStyle(self->questionWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E30);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E30);
     Pane_SetPosXY(self->questionWindow, pos[0], pos[1]);
     self->questionWindow->SetVisible(0);
 
     self->questionSprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADB4);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004ADFC);
-    SurfBuilder_AddFromFile(self->questionSprites, 0x78, 0x4004AE44);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADB4);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004ADFC);
+    SurfBuilder_AddFromFile(self->questionSprites, FILE_env_game, 0x4004AE44);
     Screen_AttachNode(&self->questionNode, (void *)LayerGroup_GetLayer(self->layout, 1));
     Pane_SetRoot(&self->questionNode, 0);
     Picture_SetData(&self->questionNode, SurfBuilder_Build(self->questionSprites, 1));
     self->questionNode.SetVisible(0);
 
-    pos = Layout_GetPlace(0x78, 0x40049E34);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E34);
     self->answerX = pos[0];
     self->answerY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E38);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E38);
     self->answerStepX = pos[0] - self->answerX;
 
     self->answerMark = (WidgetC7968 *)CursorFrame_New(LayerGroup_GetLayer(self->layout, 1), 0);
@@ -1203,19 +1204,19 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
     self->title = CursorFrame_New(LayerGroup_GetLayer(self->layout, 0), 0);
     Pane_SetRoot(self->title, 0);
     CursorFrame_SetKind(self->title, 1);
-    CursorFrame_FitPictureFromFile(self->title, 0x78, 0x4004AD48, 0);
+    CursorFrame_FitPictureFromFile(self->title, FILE_env_game, 0x4004AD48, 0);
 
     self->pageWindow = (WidgetC7968 *)WindowBox_New(LayerGroup_GetLayer(self->layout, 1), 3);
     Pane_SetRoot(self->pageWindow, 0);
     self->pageWindow->SetSize(496.0f, 130.0f);
     Window_SetStyle(self->pageWindow, 1);
-    pos = Layout_GetPlace(0x78, 0x40049E44);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E44);
     Pane_SetPosXY(self->pageWindow, pos[0], pos[1]);
     self->pageWindow->SetVisible(0);
 
     self->pageText = Label_Add(LayerGroup_GetLayer(self->layout, 1), 0x93, 0x39);
     Pane_SetRoot(self->pageText, 0);
-    pos = Layout_GetPlace(0x78, 0x40049E48);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E48);
     Pane_SetPosXY(self->pageText, pos[0], pos[1]);
     self->pageText->SetVisible(0);
 
@@ -1243,19 +1244,19 @@ void PauseMenu_BuildSuccess(u8 *arg0) {
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
     } else if (self->unk3C == 8) {
         PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 8, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x52B8, 0);
     } else if (self->unk3C == 9) {
         PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 9, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
         Pane_SetRoot(self->cursorFrame, 0);
         CursorFrame_SetKind(self->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x52B8, 0);
     }
 }
 
@@ -1267,7 +1268,7 @@ void PauseMenu_BuildLife(u8 *arg0) {
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
     CursorFrame_SetKind(self->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, FILE_env_game, 0x40050000 - 0x5324, 0);
 }
 
 /* Tells whether the side that paused is in the field, which has other options. */
@@ -1297,17 +1298,17 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
 
     self->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
     Pane_SetRoot(self->choiceWindow, 0);
-    pos = Layout_GetPlace(0x78, 0x40049E1C);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E1C);
     Pane_SetPosXY(self->choiceWindow, pos[0], pos[1]);
-    pos = Layout_GetPlace(0x78, 0x40049E20);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E20);
     plateX = pos[0];
     plateY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E24);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E24);
     plateStepY = pos[1] - plateY;
-    pos = Layout_GetPlace(0x78, 0x40049E28);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E28);
     labelX = pos[0];
     labelY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E2C);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E2C);
     labelStepY = pos[1] - labelY;
 
     drawn = 0;
@@ -1316,8 +1317,9 @@ extern "C" void PauseMenu_BuildColumn(ChoiceScreenC7968 *self, s32 list, void *p
     for (i = 0; i < 12; i++) {
         s32 choice = gPauseMenuOptions[list][PauseMenu_IsFieldingSide(self)][i];
         if (choice == CHOICE_END_C9124) break;
-        SurfBuilder_AddFromFileAt(self->choiceSprites, 0x78, 0x4004AD48, (s16)plateX, (s16)(plateY + i * plateStepY));
-        SurfBuilder_AddFromFileAt(self->choiceSprites, 0x78, lbl_1_data_13910[choice], (s16)labelX, (s16)(labelY + i * labelStepY));
+        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, 0x4004AD48, (s16)plateX, (s16)(plateY + i * plateStepY));
+        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, lbl_1_data_13910[choice], (s16)labelX,
+            (s16)(labelY + i * labelStepY));
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }
@@ -1362,21 +1364,21 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
 
     self->choiceWindow = (WidgetC7968 *)Screen_CreatePanel(parent, 2);
     Pane_SetRoot(self->choiceWindow, 0);
-    pos = Layout_GetPlace(0x78, 0x40049E00);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E00);
     Pane_SetPosXY(self->choiceWindow, pos[0], pos[1]);
-    pos = Layout_GetPlace(0x78, 0x40049E04);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E04);
     plateX = pos[0];
     plateY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E08);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E08);
     plateStepY = pos[1] - plateY;
-    pos = Layout_GetPlace(0x78, 0x40049E0C);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E0C);
     plateStepX = pos[0] - plateX;
-    pos = Layout_GetPlace(0x78, 0x40049E10);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E10);
     labelX = pos[0];
     labelY = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049E14);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E14);
     labelStepY = pos[1] - labelY;
-    pos = Layout_GetPlace(0x78, 0x40049E18);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049E18);
     labelStepX = pos[0] - labelX;
 
     drawn = 0;
@@ -1389,8 +1391,10 @@ extern "C" void PauseMenu_BuildTwoColumns(ChoiceScreenC7968 *self, s32 list, voi
         if (choice == CHOICE_END_C9124) break;
         row = i / 2;
         column = i % 2;
-        SurfBuilder_AddFromFileAt(self->choiceSprites, 0x78, 0x4004ACDC, (s16)(plateX + column * plateStepX), (s16)(plateY + row * plateStepY));
-        SurfBuilder_AddFromFileAt(self->choiceSprites, 0x78, lbl_1_data_13910[choice], (s16)(labelX + column * labelStepX), (s16)(labelY + row * labelStepY));
+        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, 0x4004ACDC, (s16)(plateX + column * plateStepX),
+            (s16)(plateY + row * plateStepY));
+        SurfBuilder_AddFromFileAt(self->choiceSprites, FILE_env_game, lbl_1_data_13910[choice],
+            (s16)(labelX + column * labelStepX), (s16)(labelY + row * labelStepY));
         drawn++;
         if (choice != CHOICE_NONE_C9124) selectable++;
     }

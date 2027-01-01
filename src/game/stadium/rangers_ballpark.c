@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -304,7 +305,7 @@ s32 RangersBallpark_Open(s32 arg0, s32 arg1, s32 arg2) {
 /* Asks for the files of Rangers Ballpark (Texas), with the ones of the fireworks. */
 void RangersBallpark_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), 0x198);
+    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
 }
 
 /* Prepares Rangers Ballpark (Texas) once its files are loaded: one more solid surface. */

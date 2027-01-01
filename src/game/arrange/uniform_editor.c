@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -197,7 +198,7 @@ void UniformEditor_DressFigures(void *, int);
 typedef struct Ids542A4 { s32 v[9]; } Ids542A4;
 extern void* lbl_1_data_4FE8[30];
 /* files loaded for this screen, zero at the end */
-const s32 s_fileIds[4] = { 0x1F, 0x93B, 0x94C, 0 };
+const s32 s_fileIds[4] = { FILE_env_common, FILE_env_arrange_original_common, FILE_env_arrange_team_uniform, 0 };
 /* text of the question asked before leaving, 0xFFFF at the end */
 static const u16 s_confirmText[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF };
 void *ColorCell_Create(void *);
@@ -362,14 +363,14 @@ extern "C" void *UniformWindow_Destroy(u8 *arg0, s32 arg1) {
 extern "C" void UniformWindow_Build(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x94C, 0x40000148);
+    Layout_LoadPoint(v, FILE_env_arrange_team_uniform, 0x40000148);
     *(void **)(arg0 + 0xE0) = Screen_CreatePanel(arg0, 0);
     Pane_SetRoot(*(void **)(arg0 + 0xE0), 0);
     Panel_SetPalette(*(void **)(arg0 + 0xE0), 3);
     ((VObj53388 *)*(void **)(arg0 + 0xE0))->vf3C(314.0f, 151.0f);
     Pane_SetPosXY(*(void **)(arg0 + 0xE0), v[0], v[1]);
     *(void **)(arg0 + 0xE4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0xE4), 0x94C, 0x400028E4);
+    SurfBuilder_AddGroup(*(void **)(arg0 + 0xE4), FILE_env_arrange_team_uniform, 0x400028E4);
     Screen_AttachNode(arg0 + 0xF0, arg0);
     Pane_SetRoot(arg0 + 0xF0, 0);
     Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(*(void **)(arg0 + 0xE4), 1));
@@ -477,7 +478,7 @@ extern "C" void LineTypeWindow_Build(u8 *arg0) {
     Math_ClearVec4(pos);
     s32 ids[3] = { 0x40000154, 0x40000158, 0x4000015C };
     for (i = 0; i < 3; i++) {
-        Layout_LoadPoint(pos, 0x94C, ids[i]);
+        Layout_LoadPoint(pos, FILE_env_arrange_team_uniform, ids[i]);
         *(void **)(arg0 + i * 4 + 0x470) = Screen_CreatePanel(arg0, 1);
         Pane_SetRoot(*(void **)(arg0 + i * 4 + 0x470), 0);
         ((VObj53388 *)*(void **)(arg0 + i * 4 + 0x470))->vf3C(91.0f, 90.0f);
@@ -486,18 +487,19 @@ extern "C" void LineTypeWindow_Build(u8 *arg0) {
     ((LineTypeWindow *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     f32 textPos[4] __attribute__((aligned(16)));
     Math_ClearVec4(textPos);
-    Layout_LoadPoint(textPos, 0x94C, 0x400001CC);
-    SurfBuilder_AddFromFileAt(((LineTypeWindow *)arg0)->surfBuilder, 0x93B, fn_1_26080(1), (s16)textPos[0], (s16)textPos[1]);
-    SurfBuilder_AddGroup(((LineTypeWindow *)arg0)->surfBuilder, 0x94C, 0x40001D34);
+    Layout_LoadPoint(textPos, FILE_env_arrange_team_uniform, 0x400001CC);
+    SurfBuilder_AddFromFileAt(((LineTypeWindow *)arg0)->surfBuilder, FILE_env_arrange_original_common, fn_1_26080(1),
+        (s16)textPos[0], (s16)textPos[1]);
+    SurfBuilder_AddGroup(((LineTypeWindow *)arg0)->surfBuilder, FILE_env_arrange_team_uniform, 0x40001D34);
     Screen_AttachNode(arg0 + 0x270, arg0);
     Pane_SetRoot(arg0 + 0x270, 0);
     Picture_SetData(arg0 + 0x270, SurfBuilder_Build(((LineTypeWindow *)arg0)->surfBuilder, 1));
     f32 unused[4] __attribute__((aligned(16)));
     Math_ClearVec4(unused);
-    Layout_LoadPoint(textPos, 0x94C, 0x400001D4);
+    Layout_LoadPoint(textPos, FILE_env_arrange_team_uniform, 0x400001D4);
     Screen_AttachNode(arg0 + 0x370, arg0);
     Pane_SetRoot(arg0 + 0x370, 0);
-    Picture_Load(arg0 + 0x370, 0x93B, fn_1_26044(0));
+    Picture_Load(arg0 + 0x370, FILE_env_arrange_original_common, fn_1_26044(0));
     Pane_SetPosXY(arg0 + 0x370, textPos[0], textPos[1]);
     ((LineTypeWindow *)arg0)->cursorFrame = CursorFrame_New(arg0, 6);
     Pane_SetRoot(((LineTypeWindow *)arg0)->cursorFrame, 0);
@@ -517,7 +519,7 @@ void LineTypeWindow_Refresh(u8* arg0) {
     tbl[1] = fn_1_26044(0);
     tbl[2] = fn_1_26044(1);
     Picture_SetAutoPos(arg0 + 0x370, 0);
-    Picture_Load(arg0 + 0x370, 0x93B, tbl[idx]);
+    Picture_Load(arg0 + 0x370, FILE_env_arrange_original_common, tbl[idx]);
     Pane_GetWorldPos(buf, *(void**)(arg0 + 0x470 + idx * 4));
     Pane_SetPosXY(*(void**)(arg0 + 0x260), buf[0], buf[1]);
 }
@@ -638,34 +640,35 @@ extern "C" void ColorWindow_Build(u8 *arg0) {
     Math_ClearVec4(nextColumn);
     Math_ClearVec4(nextRow);
     Math_ClearVec4(textOffset);
-    Layout_LoadPoint(first, 0x94C, 0x40000190);
-    Layout_LoadPoint(nextColumn, 0x94C, 0x40000194);
-    Layout_LoadPoint(nextRow, 0x94C, 0x40000198);
-    Layout_LoadPoint(textOffset, 0x94C, 0x400001A0);
+    Layout_LoadPoint(first, FILE_env_arrange_team_uniform, 0x40000190);
+    Layout_LoadPoint(nextColumn, FILE_env_arrange_team_uniform, 0x40000194);
+    Layout_LoadPoint(nextRow, FILE_env_arrange_team_uniform, 0x40000198);
+    Layout_LoadPoint(textOffset, FILE_env_arrange_team_uniform, 0x400001A0);
     f32 stepX = nextColumn[0] - first[0];
     f32 stepY = nextRow[1] - first[1];
     for (i = 0; i < 32; i++) {
         f32 x = first[0] + (f32)(i / 4) * stepX;
         f32 y = first[1] + (f32)(i % 4) * stepY;
         Mark53BCC *mark = (Mark53BCC *)(arg0 + 0x380 + i * 0x50);
-        SurfBuilder_AddFromFileAt(((ColorWindow *)arg0)->surfBuilder, 0x94C, 0x40001C00, (s16)x, (s16)y);
+        SurfBuilder_AddFromFileAt(((ColorWindow *)arg0)->surfBuilder, FILE_env_arrange_team_uniform, 0x40001C00, (s16)x, (s16)y);
         mark->pos[0] = 3.0f + x;
         mark->pos[1] = 2.0f + y;
-        mark->id = (s32)FileData_LoadPalette(0x94C, (s32)ColorWindow_GetColorItem(i));
+        mark->id = (s32)FileData_LoadPalette(FILE_env_arrange_team_uniform, (s32)ColorWindow_GetColorItem(i));
         mark->count = 1;
         mark->ids = &mark->id;
-        Picture_CopyDrawInfo((Fn53FC0Struct *)mark, (Fn53FC0Struct *)Picture_ResolveData(0x94C, 0x40001B94));
+        Picture_CopyDrawInfo((Fn53FC0Struct *)mark, (Fn53FC0Struct *)Picture_ResolveData(FILE_env_arrange_team_uniform, 0x40001B94));
         mark->text = &mark->count;
         SurfBuilder_AddSurfAt(((ColorWindow *)arg0)->surfBuilder, mark, (s16)(x + textOffset[0]), (s16)(y + textOffset[1]));
     }
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x94C, 0x400001C8);
-    SurfBuilder_AddFromFileAt(((ColorWindow *)arg0)->surfBuilder, 0x93B, fn_1_26080(0), (s16)pos[0], (s16)pos[1]);
+    Layout_LoadPoint(pos, FILE_env_arrange_team_uniform, 0x400001C8);
+    SurfBuilder_AddFromFileAt(((ColorWindow *)arg0)->surfBuilder, FILE_env_arrange_original_common, fn_1_26080(0),
+        (s16)pos[0], (s16)pos[1]);
     Screen_AttachNode(arg0 + 0x270, arg0);
     Pane_SetRoot(arg0 + 0x270, 0);
     Picture_SetData(arg0 + 0x270, SurfBuilder_Build(((ColorWindow *)arg0)->surfBuilder, 1));
     Math_ClearVec4(cursor);
-    Layout_LoadPoint(cursor, 0x94C, 0x400001D0);
+    Layout_LoadPoint(cursor, FILE_env_arrange_team_uniform, 0x400001D0);
     ((ColorWindow *)arg0)->colorNumberLabel = ColorNumberLabel_Create(arg0);
     Pane_SetRoot(((ColorWindow *)arg0)->colorNumberLabel, 0);
     Pane_SetPosXY(((ColorWindow *)arg0)->colorNumberLabel, cursor[0], cursor[1]);
@@ -777,21 +780,21 @@ extern "C" void UniformRow_Build(u8 *arg0) {
     Ids542A4 ids = { { 0x40043C58, 0x40043CA0, 0x40043CE8, 0x40043D30, 0x40043D78, 0x40043DC0, 0x40043E08, 0x40043E50, 0x40043E98 } };
     Screen_AttachNode(arg0 + 0xF0, arg0);
     Pane_SetRoot(arg0 + 0xF0, 0);
-    Picture_Load(arg0 + 0xF0, 0x94C, ids.v[((UniformRow *)arg0)->unkDC]);
-    ((UniformRow *)arg0)->unk2F8 = (s32)FileData_LoadPalette(0x94C, 0x40032DA0);
+    Picture_Load(arg0 + 0xF0, FILE_env_arrange_team_uniform, ids.v[((UniformRow *)arg0)->unkDC]);
+    ((UniformRow *)arg0)->unk2F8 = (s32)FileData_LoadPalette(FILE_env_arrange_team_uniform, 0x40032DA0);
     ((UniformRow *)arg0)->unk2F0 = 1;
     ((UniformRow *)arg0)->unk2F4 = arg0 + 0x2F8;
     Picture_SetPalettes(arg0 + 0xF0, arg0 + 0x2F0);
-    Layout_LoadPoint(v, 0x94C, 0x4000018C);
+    Layout_LoadPoint(v, FILE_env_arrange_team_uniform, 0x4000018C);
     Screen_AttachNode(arg0 + 0x1F0, arg0);
     Pane_SetRoot(arg0 + 0x1F0, 0);
-    Picture_Load(arg0 + 0x1F0, 0x94C, 0x40001B28);
+    Picture_Load(arg0 + 0x1F0, FILE_env_arrange_team_uniform, 0x40001B28);
     Pane_SetPosXY(arg0 + 0x1F0, v[0], v[1]);
-    ((UniformRow *)arg0)->unk304 = (s32)FileData_LoadPalette(0x94C, (s32)ColorWindow_GetColorItem(0));
+    ((UniformRow *)arg0)->unk304 = (s32)FileData_LoadPalette(FILE_env_arrange_team_uniform, (s32)ColorWindow_GetColorItem(0));
     ((UniformRow *)arg0)->unk2FC = 1;
     ((UniformRow *)arg0)->unk300 = arg0 + 0x304;
     Picture_SetPalettes(arg0 + 0x1F0, arg0 + 0x2FC);
-    Layout_LoadPoint(v, 0x94C, 0x40000184);
+    Layout_LoadPoint(v, FILE_env_arrange_team_uniform, 0x40000184);
     ((UniformRow *)arg0)->numberText = NumberText_Create(arg0, 1, 0x10);
     Pane_SetRoot(((UniformRow *)arg0)->numberText, 0);
     NumberText_SetAlign(((UniformRow *)arg0)->numberText, 1);
@@ -804,7 +807,7 @@ extern "C" void UniformRow_Build(u8 *arg0) {
 
 /* Lights up the line of the piece the cursor is on. */
 void UniformRow_SetHighlighted(u8* arg0, s32 arg1) {
-    *(s32*)(arg0 + 0x2f8) = (s32)FileData_LoadPalette(0x94c, arg1 != 0 ? 0x400745c0 : 0x40032da0);
+    *(s32*)(arg0 + 0x2f8) = (s32)FileData_LoadPalette(FILE_env_arrange_team_uniform, arg1 != 0 ? 0x400745c0 : 0x40032da0);
     Picture_SetPalettes(arg0 + 0xf0, arg0 + 0x2f0);
 }
 
@@ -813,7 +816,7 @@ void UniformRow_SetHighlighted(u8* arg0, s32 arg1) {
 /* Shows the colour of a piece and its number, from 1. */
 extern "C" void UniformRow_SetColor(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 0x304) = (s32)FileData_LoadPalette(0x94C, (s32)ColorWindow_GetColorItem(arg1));
+    *(s32 *)(p + 0x304) = (s32)FileData_LoadPalette(FILE_env_arrange_team_uniform, (s32)ColorWindow_GetColorItem(arg1));
     Picture_SetPalettes(p + 0x1F0, p + 0x2FC);
     (*(VObj52164 **)(p + 0xE0))->vf10(1);
     NumberText_SetValue(*(void **)(p + 0xE0), (u8)arg1 + 1, 1, 0);
@@ -1574,13 +1577,13 @@ extern "C" void UniformEditor_BuildParts(void *arg0) {
     s32 i;
 
     UniformEditor_BuildPanels((u8 *)arg0);
-    Screen_AddPictureGroup(arg0, 0x94C, 0x40002540, 9);
-    Screen_AddPictureGroup(arg0, 0x94C, 0x400025AC, 9);
-    Screen_AddPictureGroup(arg0, 0x94C, 0x40001E38, 9);
-    Screen_AddPictureGroup(arg0, 0x94C, 0x40002208, 9);
-    Screen_AddPicture(arg0, 0x94C, 0x40043B14, 0xA);
-    Screen_AddPicture(arg0, 0x94C, 0x40043B80, 9);
-    Screen_AddPicture(arg0, 0x94C, 0x40043BEC, 9);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_team_uniform, 0x40002540, 9);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_team_uniform, 0x400025AC, 9);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_team_uniform, 0x40001E38, 9);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_team_uniform, 0x40002208, 9);
+    Screen_AddPicture(arg0, FILE_env_arrange_team_uniform, 0x40043B14, 0xA);
+    Screen_AddPicture(arg0, FILE_env_arrange_team_uniform, 0x40043B80, 9);
+    Screen_AddPicture(arg0, FILE_env_arrange_team_uniform, 0x40043BEC, 9);
     UniformEditor_BuildSidePanels((u8 *)arg0);
     UniformEditor_BuildRows((u8 *)arg0);
     UniformEditor_BuildHelp(arg0);
@@ -1609,8 +1612,8 @@ extern "C" void UniformEditor_BuildBackground(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x42D0, arg0 + 0x41D0);
     Screen_AttachNode(arg0 + 0x4590, arg0 + 0x41D0);
     ((UniformEditor *)arg0)->surfBuilder4770 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, 0x94C, 0x40002104);
-    SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, 0x94C, 0x400024D4);
+    SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, FILE_env_arrange_team_uniform, 0x40002104);
+    SurfBuilder_AddGroup(((UniformEditor *)arg0)->surfBuilder4770, FILE_env_arrange_team_uniform, 0x400024D4);
     Screen_AttachNode(arg0 + 0x4670, (void *)Screen_GetLayer(arg0, 9));
     Pane_SetRoot(arg0 + 0x4670, 0);
     ((VObj52164 *)(arg0 + 0x4670))->vf10(0);
@@ -1717,12 +1720,12 @@ void UniformEditor_OnSideChanged(void *arg0) {
 extern "C" void UniformEditor_BuildPanels(u8 *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x94C, 0x40000140);
+    Layout_LoadPoint(v, FILE_env_arrange_team_uniform, 0x40000140);
     ((UniformEditor *)arg0)->panel29AC = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
     Pane_SetRoot(((UniformEditor *)arg0)->panel29AC, 0);
     ((VObj53388 *)((UniformEditor *)arg0)->panel29AC)->vf3C(148.0f, 345.0f);
     Pane_SetPosXY(((UniformEditor *)arg0)->panel29AC, v[0], v[1]);
-    Layout_LoadPoint(v, 0x94C, 0x40000144);
+    Layout_LoadPoint(v, FILE_env_arrange_team_uniform, 0x40000144);
     ((UniformEditor *)arg0)->panel29B0 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 2), 0);
     Pane_SetRoot(((UniformEditor *)arg0)->panel29B0, 0);
     ((VObj53388 *)((UniformEditor *)arg0)->panel29B0)->vf3C(346.0f, 345.0f);
@@ -1747,10 +1750,10 @@ extern "C" void UniformEditor_BuildRows(u8 *self) {
     for (i = 0; i < 12; i++) {
         Screen_AttachNode(&a[i], res);
         Pane_SetRoot(&a[i], 0);
-        Picture_Load(&a[i], 0x94C, ids.v[i]);
+        Picture_Load(&a[i], FILE_env_arrange_team_uniform, ids.v[i]);
     }
     ((UniformEditor *)self)->surfBuilder29B8 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((UniformEditor *)self)->surfBuilder29B8, 0x94C, 0x40002618);
+    SurfBuilder_AddGroup(((UniformEditor *)self)->surfBuilder29B8, FILE_env_arrange_team_uniform, 0x40002618);
     tex = SurfBuilder_Build(((UniformEditor *)self)->surfBuilder29B8, 1);
     b = (O562A8 *)(self + 0x35C0);
     for (s32 j = 0; j < 12; j++) {
@@ -1794,7 +1797,7 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
         s32 icon;
 
         Math_ClearVec4(titlePos);
-        Layout_LoadPoint(titlePos, 0x94C, id[0]);
+        Layout_LoadPoint(titlePos, FILE_env_arrange_team_uniform, id[0]);
         row->title = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 2), 1);
         Pane_SetRoot(row->title, 0);
         ((VObj53388 *)row->title)->vf3C(161.0f, 329.0f);
@@ -1802,16 +1805,16 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
         Math_ClearVec4(iconPos);
         Math_ClearVec4(markPos);
         if (Input_IsWiiRemote(0) == 1) {
-            Layout_LoadPoint(iconPos, 0x94C, id[2]);
-            Layout_LoadPoint(markPos, 0x94C, id[4]);
+            Layout_LoadPoint(iconPos, FILE_env_arrange_team_uniform, id[2]);
+            Layout_LoadPoint(markPos, FILE_env_arrange_team_uniform, id[4]);
             if (i == 0) {
                 icon = 9;
             } else {
                 icon = 8;
             }
         } else {
-            Layout_LoadPoint(iconPos, 0x94C, id[1]);
-            Layout_LoadPoint(markPos, 0x94C, id[3]);
+            Layout_LoadPoint(iconPos, FILE_env_arrange_team_uniform, id[1]);
+            Layout_LoadPoint(markPos, FILE_env_arrange_team_uniform, id[3]);
             if (i == 0) {
                 icon = 1;
             } else {
@@ -1827,8 +1830,8 @@ extern "C" void UniformEditor_BuildSidePanels(u8 *arg0) {
         Pane_SetPosXY(row->mark, markPos[0], markPos[1]);
         Math_ClearVec4(linePos);
         Math_ClearVec4(nextLine);
-        Layout_LoadPoint(linePos, 0x94C, id[5]);
-        Layout_LoadPoint(nextLine, 0x94C, id[6]);
+        Layout_LoadPoint(linePos, FILE_env_arrange_team_uniform, id[5]);
+        Layout_LoadPoint(nextLine, FILE_env_arrange_team_uniform, id[6]);
         f32 step = nextLine[1] - linePos[1];
         for (s32 j = 0; j < 9; j++) {
             void *line = UniformRow_CreateIn((void *)Screen_GetLayer(arg0, 9), j);
@@ -1869,7 +1872,7 @@ extern "C" void UniformEditor_BuildWindows(u8 *arg0) {
 void UniformEditor_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x94C, 0x400001B4);
+    Layout_LoadPoint(pos, FILE_env_arrange_team_uniform, 0x400001B4);
     ((UniformEditor *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
     Pane_SetRoot(((UniformEditor *)arg0)->helpBox, 0);
     Pane_SetPosXY(((UniformEditor *)arg0)->helpBox, pos[0], pos[1]);

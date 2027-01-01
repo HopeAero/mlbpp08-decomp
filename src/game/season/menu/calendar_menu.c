@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
 #include "game/screen.h"
@@ -911,7 +912,7 @@ extern "C" void CalendarMenu_Release(void *arg0) {
 }
 
 struct Rod20c { u32 a, b, c, d, e; };
-__declspec(section ".rodata") static Rod20c lbl_1_rodata_3D540 = { 4153, 41, 1696, 2783, 0 };   // size 24 but this is 20
+__declspec(section ".rodata") static Rod20c lbl_1_rodata_3D540 = { FILE_season_team_name, FILE_season_common, FILE_season_schedule, FILE_season_pawa_code, 0 };   // size 24 but this is 20
 extern "C" void CalendarMenu_RequestFiles(void *arg0) {
     Rod20c s = lbl_1_rodata_3D540;
     CalendarBaseMenu_RequestFiles(arg0);

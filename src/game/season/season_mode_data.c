@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -1938,7 +1939,7 @@ typedef struct { s32 a[5]; } T5_63E528;
 typedef struct { s32 a[6]; } T6_63E528;
 static inline void Tint63E528(void **shape, s32 colour) {
     Tmp63E528 tint;
-    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&tint, 0x8e1, colour);
+    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&tint, FILE_season_contract, colour);
     Pane_SetPos(*shape, &tint);
 }
 /* one of the four digits of a row, in its own colour */
@@ -1947,17 +1948,17 @@ static inline void Digit63E528(Self63E528 *s, void *parent, u32 row, u32 digit, 
     Pane_SetRoot(s->ef4[row][digit], 0);
     NumberText_SetAlign(s->ef4[row][digit], 1);
     Tmp63E528 tint;
-    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&tint, 0x8e1, colour);
+    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&tint, FILE_season_contract, colour);
     Pane_SetPos(s->ef4[row][digit], &tint);
 }
 static inline s32 Width63E528(s32 from, s32 to) {
     Tmp63E528 r;
-    SeasonLayout_GetIntegerBounds(&r, 0x8e1, from, to);
+    SeasonLayout_GetIntegerBounds(&r, FILE_season_contract, from, to);
     return Rect_GetHeight(&r);
 }
 static inline s32 Height63E528(s32 from, s32 to) {
     Tmp63E528 r;
-    SeasonLayout_GetIntegerBounds(&r, 0x8e1, from, to);
+    SeasonLayout_GetIntegerBounds(&r, FILE_season_contract, from, to);
     return Rect_GetWidth(&r);
 }
 /* Creates the contract list’s headings, player rows and figures. */
@@ -1980,7 +1981,7 @@ extern "C" void RenewalPlayerList_Build(u8 *self, s32 mode) {
 
     StatsListDisplay_Create(&obj);
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0x8e1, cornerTexts.a[0]);
+    Layout_LoadPoint(&v, FILE_season_contract, cornerTexts.a[0]);
     obj.a = 0;
     obj.b = 5;
     obj.c = 0x2c;
@@ -1998,7 +1999,7 @@ extern "C" void RenewalPlayerList_Build(u8 *self, s32 mode) {
     TabbedRowList_BuildRows(self, (void *)mode);
     s->ec8 = ((void *(*)(void *))Window_New)(TabbedRowList_GetPanel(self));
     Pane_SetRoot(s->ec8, 0);
-    Window_AddPictureArray(s->ec8, 0x8e1, headTexts.a, 5, 0, 0);
+    Window_AddPictureArray(s->ec8, FILE_season_contract, headTexts.a, 5, 0, 0);
     for (j = 0; j < 10; j++) {
         Virt63E528 *p = (Virt63E528 *)TabbedRowList_GetRow(self, j);
         Pane_SetRoot(p, 0);
@@ -2012,13 +2013,13 @@ extern "C" void RenewalPlayerList_Build(u8 *self, s32 mode) {
         Digit63E528(s, s->f94[j], j, 1, digitTexts.a[1]);
         Digit63E528(s, s->f94[j], j, 2, digitTexts.a[2]);
         Digit63E528(s, s->f94[j], j, 3, digitTexts.a[3]);
-        s->fbc[j] = Picture_AddFromFile(s->f94[j], 0x8e1, 0x40030d68, 0);
+        s->fbc[j] = Picture_AddFromFile(s->f94[j], FILE_season_contract, 0x40030d68, 0);
         s->x100c[j] = ((void *(*)(void *))Window_New)(s->f94[j]);
         Pane_SetRoot(s->x100c[j], 0);
         ((Virt63E528 *)s->x100c[j])->vf10(0);
-        Window_AddPictureArray(s->x100c[j], 0x8e1, markTexts.a, 2, 0, 0);
+        Window_AddPictureArray(s->x100c[j], FILE_season_contract, markTexts.a, 2, 0, 0);
     }
-    ScrollListBase_ShowPageCounter(self, 0x8e1, pageTexts.a);
+    ScrollListBase_ShowPageCounter(self, FILE_season_contract, pageTexts.a);
     StatsListDisplay_ReleaseParts(&obj, -1);
 }
 #pragma pop
@@ -2054,8 +2055,8 @@ extern "C" void RenewalPlayerList_DrawVisibleRows(Obj63EA78 *arg0) {
             }
             arg0->rows[row]->vf10(1);
             arg0->names[row]->vf48(player);
-            Picture_Load(arg0->icons[row], 0x8E1, lbl_1_data_156970[mark]);
-            SeasonLayout_GetPicturePosition(&pos, 0x8E1, lbl_1_data_15697C[0]);
+            Picture_Load(arg0->icons[row], FILE_season_contract, lbl_1_data_156970[mark]);
+            SeasonLayout_GetPicturePosition(&pos, FILE_season_contract, lbl_1_data_15697C[0]);
             Pane_SetPos(arg0->icons[row], &pos);
             NumberText_SetValue(arg0->numbers[row][0], rec->values[0], 1, 0);
             NumberText_SetValue(arg0->numbers[row][1], rec->values[1], 1, 0);
@@ -2497,15 +2498,15 @@ void SeasonModeData_CopyToGame(void *arg0) {
 }
 
 void Record_GetDefaultCareer(void) {
-    FileData_GetAddress(0xBFA, 0x40003C20);
+    FileData_GetAddress(FILE_season_stats_data, 0x40003C20);
 }
 
 void Record_GetDefaultCrowns(void) {
-    FileData_GetAddress(0xBFA, 0x40007BE0);
+    FileData_GetAddress(FILE_season_stats_data, 0x40007BE0);
 }
 
 void Record_GetDefaultFeats(void) {
-    FileData_GetAddress(0xBFA, 0x40010000 - 0x7D40);
+    FileData_GetAddress(FILE_season_stats_data, 0x40010000 - 0x7D40);
 }
 typedef struct { u8 b[0x30]; } E30_63F704;
 typedef struct { u8 b[0x2C]; } E2C_63F704;
@@ -2586,7 +2587,7 @@ void SeasonModeData_CopySourcePlayerRecords(void *arg0) {
 
 /* Returns the source table used to initialize club records for season mode. */
 void *SeasonModeData_GetClubDefaults(void *arg0) {
-    return ((void *(*)(s32, u32))FileData_GetAddress)(0xBFA, 0x40010000 - 0x6A80);
+    return ((void *(*)(s32, u32))FileData_GetAddress)(FILE_season_stats_data, 0x40010000 - 0x6A80);
 }
 
 #pragma scheduling on

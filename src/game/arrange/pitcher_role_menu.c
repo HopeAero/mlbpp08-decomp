@@ -1,5 +1,6 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -183,7 +184,9 @@ static s32 tabPictures2110C[8] = { 0x00000000, 0x4005faa8, 0x4005fc44, 0x4005fde
 static s32 tabTitles2110C[8] = { 0x40060564, 0x400605ac, 0x400605f4, 0x4006063c, 0x40060714, 0x40060684, 0x400606cc, 0x4006075c };
 s32 sortPictures2110C[14] = { 0x400ba0b8, 0x400ba268, 0x400b9d18, 0x400b9d60, 0x400b9da8, 0x400b9df0, 0x400b9e38, 0x400b9e80, 0x400b9ec8, 0x400b9f10, 0x400ba190, 0x400ba1d8, 0x400ba220, 0x00000000 };
 static s32 arrowPictures2110C[2] = { 0x4013faa4, 0x4013faec };
-const s32 screenFiles20228[9] = { 0x1F, 0x687, 0xBDD, 0x9D4, 0x689, 0x134, 0x29F, 0x7BF, 0 };
+const s32 screenFiles20228[9] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_appoint_player, FILE_env_ability_chr, FILE_env_ability_block, FILE_env_ability_plate,
+    FILE_env_special_ability, 0 };
 extern void *lbl_1_data_2880[];
 typedef struct { u8 p0[0x30d0]; s32 a[8]; s32 b[8]; u8 p1[0x3160-0x3110]; s32 c[40]; s32 d[40]; u8 p2[0x3b10-0x32a0]; s32 x3b10, x3b14; u8 p3[0x3bf8-0x3b18]; s32 e[40]; u8 p4[0x40a8-0x3c98]; s16 f[40]; } S1F910;
 /* Prepares the pitcher role screen: eight groups and forty names. */
@@ -978,10 +981,10 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
 #define O(x) (*(O2110C **)(self + (x)))
 #define AC(x) ((void (*)(void *, s32))Pane_SetRoot)(x, 0)
 #define CA8(n) ((void *(*)(void *, s32))Screen_GetLayer)(self, n)
-#define DBFC(id) ((s16 *(*)(s32, s32))Layout_GetPlace)(0x9D4, id)
+#define DBFC(id) ((s16 *(*)(s32, s32))Layout_GetPlace)(FILE_env_arrange_appoint_player, id)
 #define A7B0(o, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(o, x, y)
 #define B2C(a, b) ((void (*)(void *, void *))Screen_AttachNode)(a, b)
-#define DFB8(o, id) ((void (*)(void *, s32, s32))Picture_Load)(o, 0x9D4, id)
+#define DFB8(o, id) ((void (*)(void *, s32, s32))Picture_Load)(o, FILE_env_arrange_appoint_player, id)
 #define ST(o, v) AC(O(o) = (O2110C *)(v))
 #define STW(o, v) AC(o = (O2110C *)(v))
 #define W ((W2110C *)self)
@@ -1001,7 +1004,7 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     p = DBFC(0x40000384);
     A7B0(O(0x2DE4), p[0], p[1]);
     ST(0x2DE8, ((void *(*)(void *, void *))Button_Create)(self, CA8(5)));
-    ((void (*)(void *, s32, s32))Button_SetPicture)(O(0x2DE8), 0x9D4, framePicture2110C);
+    ((void (*)(void *, s32, s32))Button_SetPicture)(O(0x2DE8), FILE_env_arrange_appoint_player, framePicture2110C);
     O(0x2938) = (O2110C *)((void *(*)(void *, s32))CursorFrame_New)(CA8(5), 0);
     ((void (*)(void *, f32, f32))CursorFrame_SetSize)(O(0x2938), 65.0f, 45.0f);
     AC(O(0x2938));
@@ -1017,7 +1020,7 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     {
         s16 *q = DBFC(0x40000390);
         ST(0x2BD4, ((void *(*)(void *, void *))Button_Create)(self, CA8(8)));
-        ((void (*)(void *, s32, s32))Button_SetPicture)(O(0x2BD4), 0x9D4, 0x40060CE8);
+        ((void (*)(void *, s32, s32))Button_SetPicture)(O(0x2BD4), FILE_env_arrange_appoint_player, 0x40060CE8);
         B2C(self + 0x2BE0, CA8(8));
         AC(self + 0x2BE0);
         DFB8(self + 0x2BE0, pagePicture2110C);
@@ -1069,7 +1072,7 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
         for (i = 0; i < 8; i++) {
             if (i != 0) {
                 STW(W->b[i], ((void *(*)(void *, void *))Button_Create)(self, self + 0x2FF0));
-                ((void (*)(void *, s32, s32))Button_SetPicture)(W->b[i], 0x9D4, tabPictures2110C[i]);
+                ((void (*)(void *, s32, s32))Button_SetPicture)(W->b[i], FILE_env_arrange_appoint_player, tabPictures2110C[i]);
                 W->b[i]->vf10(0);
             }
             STW(W->a[i], ((void *(*)(void *, s32))Screen_CreatePanel)(self + 0x2FF0, t[i]));
@@ -1086,7 +1089,7 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     }
     {
         s16 *q = DBFC(0x400003AC);
-        *(void **)(self + 0x32A0) = ((void *(*)(s32, s32))FileData_LoadPalette)(0x1F, 0x40074560);
+        *(void **)(self + 0x32A0) = ((void *(*)(s32, s32))FileData_LoadPalette)(FILE_env_common, 0x40074560);
         *(s32 *)(self + 0x32A4) = 1;
         *(void **)(self + 0x32A8) = self + 0x32A0;
         for (i = 0; i < *(s16 *)(self + 0x3BA2); i++) {
@@ -1126,7 +1129,8 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     *(f32 *)(self + 0x2AA4) = c; }
     for (i = 0; i < 2; i++) {
         ((W3B2110C *)self)->e[i] = (O2110C *)((void *(*)(void *, void *))AnimatedSprite_New)(self, CA8(2));
-        ((void (*)(void *, s32, s32, s32, s32))AnimatedSprite_SetData)(((W3B2110C *)self)->e[i], 0x9D4, arrowPictures2110C[i], 0x9D4, 0x400001D0);
+        ((void (*)(void *, s32, s32, s32, s32))AnimatedSprite_SetData)(((W3B2110C *)self)->e[i],
+            FILE_env_arrange_appoint_player, arrowPictures2110C[i], FILE_env_arrange_appoint_player, 0x400001D0);
         ((W3B2110C *)self)->e[i]->vf10(0);
         ((void (*)(void *, f32))fn_1_21CC4)(((W3B2110C *)self)->e[i], 0.25f);
     }
@@ -1377,7 +1381,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
 
 /* Changes the help line of the pitcher role screen. */
 void PitcherRoleMenu_SetHelp(PitcherRoleMenu *self, s32 arg1) {
-    Picture_Load((char *)self + 0x2CE0, 0x9D4, sortPictures2110C[arg1]);
+    Picture_Load((char *)self + 0x2CE0, FILE_env_arrange_appoint_player, sortPictures2110C[arg1]);
     if ((u32)(arg1 - 0xB) <= 1) {
         self->unk2DE0 = 1;
     }

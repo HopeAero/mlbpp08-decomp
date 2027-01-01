@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -1457,11 +1458,11 @@ extern "C" void BracketPath_Build(S631868 *arg0) {
     for (i = 0; i < 5; i++) {
         if ((i & 1) == 0) {
             arg0->e[i].x = 0.0f;
-            f32 v = (f32)SeasonLayout_GetMarkerHeight(0x714, ((P631868 *)stepPos631)[i].a, ((P631868 *)stepPos631)[i].b);
+            f32 v = (f32)SeasonLayout_GetMarkerHeight(FILE_season_playoff, ((P631868 *)stepPos631)[i].a, ((P631868 *)stepPos631)[i].b);
             ((f32 *)arg0)[i * 4 + 9] = v;
         } else {
             s32 *e = &stepPos631[i * 2];
-            f32 v = (f32)SeasonLayout_GetMarkerWidth(0x714, ((P631868 *)stepPos631)[i].a, e[1]);
+            f32 v = (f32)SeasonLayout_GetMarkerWidth(FILE_season_playoff, ((P631868 *)stepPos631)[i].a, e[1]);
             arg0->e[i].x = v;
             arg0->e[i].y = 0.0f;
         }

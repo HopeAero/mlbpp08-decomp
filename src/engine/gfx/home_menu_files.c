@@ -1,5 +1,6 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/types.h"
 #include "engine/gfx/types.h"
 #include "engine/2d/update_task.h"
@@ -285,7 +286,7 @@ void HomeMenuFiles_UpdateRequest(Unk8004E52CObject *arg0) {
     arg0->ids[1] = common.unk0;
     arg0->entries[1] = common;
     files = lbl_80155F34;
-    arg0->ids[2] = 0xEC4;
+    arg0->ids[2] = FILE_homebtn_common_data;
     arg0->entries[2] = files.entries[2];
     arg0->entries[3] = files.entries[3];
     arg0->entries[4] = files.entries[4];
@@ -374,11 +375,15 @@ void *gHomeMenuFilesStates[10] = {
     (void *)HomeMenuFiles_UpdateDone, 0
 };
 Unk8004E5D8Languages lbl_80155EB0 = {
-    { { 3783, 0x40000024, 0x40000020 }, { 3789, 0x40000024, 0x40000020 }, { 3785, 0x40000024, 0x40000020 }, { 3784, 0x40000024, 0x40000020 }, { 3788, 0x40000024, 0x40000020 }, { 3786, 0x40000024, 0x40000020 }, { 3787, 0x40000024, 0x40000020 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
+    { { FILE_homebtn_menu_JP, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_ENG, 0x40000024, 0x40000020 },
+    { FILE_homebtn_menu_GER, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_FRA, 0x40000024, 0x40000020 },
+    { FILE_homebtn_menu_SPA, 0x40000024, 0x40000020 }, { FILE_homebtn_menu_ITA, 0x40000024, 0x40000020 },
+    { FILE_homebtn_menu_NED, 0x40000024, 0x40000020 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
 };
-Unk8004E52C lbl_80155F28 = { 3781, 0x40000024, 0x40000020 };
+Unk8004E52C lbl_80155F28 = { FILE_home_csv, 0x40000024, 0x40000020 };
 Unk8004E5D8Files lbl_80155F34 = {
-    { { 0, 0, 0 }, { 0, 0, 0 }, { 3780, 0x4005b504, 0x4005b500 }, { 3780, 0x40000024, 0x40000020 }, { 3780, 0x40001944, 0x40001940 } }
+    { { 0, 0, 0 }, { 0, 0, 0 }, { FILE_homebtn_common_data, 0x4005b504, 0x4005b500 }, { FILE_homebtn_common_data,
+    0x40000024, 0x40000020 }, { FILE_homebtn_common_data, 0x40001944, 0x40001940 } }
 };
 void *lbl_80155F70[8] = {
     0, 0, (void *)HomeMenuFiles_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)HomeMenuFiles_Update, (void *)HomeMenuFiles_Release, 0

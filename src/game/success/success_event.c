@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/scene/node.h"
@@ -651,9 +652,9 @@ extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
 /* Draws the waiting mark or the mark of the choice. */
 extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
     if (*(s8 *)(arg0 + 0x151) == 0) {
-        Picture_Load(*(void **)(arg0 + 0x38), 0xEF5, 0x4002CEC4);
+        Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsDispBase1, 0x4002CEC4);
     } else {
-        Picture_Load(*(void **)(arg0 + 0x38), 0xEF5, 0x4000C704);
+        Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsDispBase1, 0x4000C704);
         Pane_SetPosXY(*(void **)(arg0 + 0x38), 16.0f, (f32)(*(s16 *)(arg0 + 0x108) + *(s16 *)(arg0 + 0x154) - 5));
     }
     switch (arg0[0x151]) {
@@ -664,7 +665,7 @@ extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
             *(void **)(arg0 + 0x148) = 0;
         }
         *(void **)(arg0 + 0x148) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x148), 0xEF5, 0x4000C6C8);
+        SurfBuilder_AddGroup(*(void **)(arg0 + 0x148), FILE_ScsDispBase1, 0x4000C6C8);
         Picture_SetData(*(void **)(arg0 + 0x14C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x148)), 1)));
         Pane_SetPosXY(*(void **)(arg0 + 0x14C), 5.0f, (f32)(*(s16 *)(arg0 + 0x108) + *(s16 *)(arg0 + 0x154) - 0x1D));
         break;
@@ -760,7 +761,7 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
             *(Obj1F01B0 **)(obj + 0xF8) = 0;
         }
         *(void **)(obj + 0xF8) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(obj + 0xF8), 0xEF5, lbl_1_data_495A8[obj[0x8A6] % 5]);
+        SurfBuilder_AddGroup(*(void **)(obj + 0xF8), FILE_ScsDispBase1, lbl_1_data_495A8[obj[0x8A6] % 5]);
         Picture_SetData(*(void **)(obj + 0xFC), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(obj + 0xF8)), 1)));
         Node_SetAlpha(*(void **)(obj + 0xFC), (*(const f32 *)lbl_1_rodata_17DF8));
         Pane_SetY(*(void **)(obj + 0xFC), lbl_1_rodata_17DFC);
@@ -869,7 +870,7 @@ extern "C" void SuccessTalk_DrawTail(void *arg0, s32 index, s32 state) {
         p->text[index] = 0;
     }
     p->text[index] = (Obj1F01B0 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(p->text[index], 0xEF5, lbl_1_data_495C0[state][index]);
+    SurfBuilder_AddGroup(p->text[index], FILE_ScsDispBase1, lbl_1_data_495C0[state][index]);
     Picture_SetData(p->icon[index], (void *)((s32)SurfBuilder_Build((void *)p->text[index], 1)));
     Node_SetAlpha(p->icon[index], (*(const f32 *)lbl_1_rodata_17DF8));
     x = 0;
@@ -4531,7 +4532,7 @@ s32 Success_GetEventScript(void *arg0, s32 arg1) {
         arg1 = 1;
     }
     n = arg1 - 1;
-    return (s32)FileData_GetAddress(0xEDF, gSuccessEventScripts[n]);
+    return (s32)FileData_GetAddress(FILE_ScsEventData, gSuccessEventScripts[n]);
 }
 #pragma dont_inline reset
 /* Notes that an event is waiting for a screen, from its first step. */
@@ -7362,7 +7363,7 @@ extern "C" void SuccessResume_DrawQuestion(u8 *);
 extern "C" void SuccessResume_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
     *(void **)(self + 0xF4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(self + 0xF4)), 0x999, 0x400006C8, 1, 1);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(self + 0xF4)), FILE_ScsFLoad, 0x400006C8, 1, 1);
     *(void **)(self + 0xFC) = Picture_AddFromImage(*(void **)(self + 0xEC), (void *)SurfBuilder_Build((void *)(*(s32 *)(self + 0xF4)), 1), 0);
     Pane_SetRoot(*(void **)(self + 0xFC), 1);
     *(self + 0x11C) = 0;
@@ -7379,7 +7380,7 @@ extern "C" void SuccessResume_Build(void *arg0) {
     *(void **)(self + 0x100) = Picture_AddEmpty(*(void **)(self + 0xEC));
     Pane_SetRoot(*(void **)(self + 0x100), 1);
     *(void **)(self + 0xF8) = SurfBuilder_Create(0x40);
-    SuccessWindow_DrawPictureList(*(void **)(self + 0x100), *(s32 *)(self + 0xF8), 0x999, ((u8 *)lbl_1_data_4B188));
+    SuccessWindow_DrawPictureList(*(void **)(self + 0x100), *(s32 *)(self + 0xF8), FILE_ScsFLoad, ((u8 *)lbl_1_data_4B188));
     *(void **)(self + 0x108) = Picture_AddEmpty(*(void **)(self + 0x100));
     SuccessResume_DrawQuestion(self);
     ((VObj1E4734 *)self)->vf20(*(void **)(self + 0x100), 1);
@@ -7408,11 +7409,11 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
             idx = 2;
         }
         if (idx >= 0) {
-            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), 0x999, lbl_1_data_4B200[idx], 1, 1);
+            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), FILE_ScsFLoad, lbl_1_data_4B200[idx], 1, 1);
         }
         for (i = 0; i < 2; i++) {
-            s16 *p = Layout_GetPlace(0x999, i != 0 ? 0x40000098 : 0x40000090);
-            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), 0x999, lbl_1_data_4B200[i + 5], p[0], p[1]);
+            s16 *p = Layout_GetPlace(FILE_ScsFLoad, i != 0 ? 0x40000098 : 0x40000090);
+            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), FILE_ScsFLoad, lbl_1_data_4B200[i + 5], p[0], p[1]);
         }
         Picture_SetData(*(void **)(arg0 + 0x108), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x104)), 1)));
     }
@@ -7440,10 +7441,10 @@ extern "C" void SuccessResume_BuildGauge(void *arg0) {
     for (i = 0; i < 3; i++) {
         p->w[i] = (V *)Picture_AddEmpty(p->g);
     }
-    xy = (s16 *)Layout_GetPlace(0x999, 0x40025D70);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsFLoad, 0x40025D70);
     Picture_SetClipSides(p->w[1], xy[0] + 0x16, -1, -1, -1);
-    Picture_Load(p->w[0], 0x999, ((s32 *)((u8 *)lbl_1_data_4B220))[0]);
-    Picture_Load(p->w[1], 0x999, ((s32 *)((u8 *)lbl_1_data_4B220))[2]);
+    Picture_Load(p->w[0], FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B220))[0]);
+    Picture_Load(p->w[1], FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B220))[2]);
     if (p->spr != 0) {
         V *o = p->spr;
         if (o != 0) {
@@ -7453,16 +7454,18 @@ extern "C" void SuccessResume_BuildGauge(void *arg0) {
     }
     p->spr = (V *)SurfBuilder_Create(0x40);
     for (i = 0; i < 6; i++) {
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(p->spr), (s32)(0x999), (s32)(((s32 *)((u8 *)lbl_1_data_4B220))[i + 6]), (s32)(0), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(p->spr), (s32)(FILE_ScsFLoad),
+            (s32)(((s32 *)((u8 *)lbl_1_data_4B220))[i + 6]), (s32)(0), (s32)(0));
     }
     x = (s8)lbl_1_bss_BA58[0x2C4B];
     x = x < 20 ? 0 : (x < 30 ? 1 : 2);
     for (i = 0; i < 2; i++) {
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(p->spr), (s32)(0x999), (s32)(((s32 *)((u8 *)lbl_1_data_4B220))[x * 2 + i + 12]), (s32)(0x14), (s32)(2));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(p->spr), (s32)(FILE_ScsFLoad),
+            (s32)(((s32 *)((u8 *)lbl_1_data_4B220))[x * 2 + i + 12]), (s32)(0x14), (s32)(2));
     }
     ((s32 (*)(s32, s32))Picture_SetData)((s32)(p->w[2]), (s32)((void *)((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->spr), (s32)(1))));
     p->w[2]->v10(1);
-    xy = (s16 *)Layout_GetPlace(0x999, 0x40025D70);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsFLoad, 0x40025D70);
     for (i = 0; i < 3; i++) {
         x = xy[0] + 0x14;
         y = xy[1] + 0x87;
@@ -7483,8 +7486,8 @@ void SuccessResume_DrawCursor(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
     s16 *p;
     s32 x;
-    Picture_Load(*(void **)(arg0 + 0x38), 0x999, lbl_1_data_4B200[*(s8 *)(arg0 + 0x3E) + 3]);
-    p = Layout_GetPlace(0x999, *(s8 *)(arg0 + 0x3C) != 0 ? 0x40000094 : 0x4000008C);
+    Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsFLoad, lbl_1_data_4B200[*(s8 *)(arg0 + 0x3E) + 3]);
+    p = Layout_GetPlace(FILE_ScsFLoad, *(s8 *)(arg0 + 0x3C) != 0 ? 0x40000094 : 0x4000008C);
     x = p[0];
     x += 0x10;
     if (*(s8 *)(arg0 + 0x3C) != 0) {
@@ -7557,8 +7560,8 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
 
 /* Draws one picture of the date at its place. */
 void SuccessResume_DrawDatePicture(u8 *arg0, s32 arg1, s32 arg2) {
-    s16 *p = Layout_GetPlace(0x999, ((s32 *)((u8 *)lbl_1_data_4B2E8))[arg2]);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x124)), 0x999, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
+    s16 *p = Layout_GetPlace(FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B2E8))[arg2]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x124)), FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
 }
 
 #pragma cplusplus on
@@ -8055,7 +8058,7 @@ void Success_RollNewPlayer(void) {
 }
 
 const f32 lbl_1_rodata_17E18[2] = { 120.0f, 0.0f };
-const s32 lbl_1_rodata_17E20[4] = { 2457, 4251, 0, 0 };
+const s32 lbl_1_rodata_17E20[4] = { FILE_ScsFLoad, FILE_ScsParamPlate, 0, 0 };
 const s32 lbl_1_rodata_17E30[1] = { 0 };
 const f64 lbl_1_rodata_17E38[1] = { 4503601774854144.0 };
 const f32 lbl_1_rodata_17E40[2] = { -16.0f, 0.0f };
@@ -8092,15 +8095,23 @@ u32 lbl_1_data_4B270[30] = {
 };
 u32 lbl_1_data_4B2E8[4] = { 0x40020940, 0x40020DB0, 0x40020DB4, 0x40020DB8 };
 void * lbl_1_data_4B2F8[62] = {
-    (void *)0xee3, (void *)0xee5, (void *)0xef3, (void *)0xf13, (void *)0xf14, (void *)0xf16, (void *)0xf17,
-    (void *)0xf18, (void *)0xf19, (void *)0xf1a, (void *)0xf1b, (void *)0xf1c, (void *)0xef4, (void *)0xf1d,
-    (void *)0xf1e, (void *)0xf1f, (void *)0xf20, (void *)0xf21, (void *)0xf22, (void *)0xf23, (void *)0xee7,
-    (void *)0xee6, (void *)0xaa7, (void *)0xf24, (void *)0xf25, (void *)0xee8, (void *)0xf66, (void *)0xf26,
-    (void *)0xf27, (void *)0xf28, (void *)0xf29, (void *)0xf36, (void *)0xf37, (void *)0xf38, (void *)0xf39,
-    (void *)0xf3a, (void *)0xf3b, (void *)0xeec, (void *)0xeed, (void *)0xf02, (void *)0xf03, (void *)0xeee,
-    (void *)0xf04, (void *)0xeef, (void *)0xef0, (void *)0xef1, (void *)0xef2, (void *)0xee9, (void *)0xaa1,
-    (void *)0xeeb, (void *)0xf01, (void *)0xeea, (void *)0xafb, (void *)0xee2, (void *)0xee4, (void *)0xf15,
-    (void *)0xf7e, (void *)0x1015, (void *)0x1016, (void *)0xf80, (void *)0xf81, 0
+    (void *)FILE_ScsFacePawa2, (void *)FILE_ScsFaceYaben2, (void *)FILE_ScsFaceFather, (void *)FILE_ScsFaceGil,
+    (void *)FILE_ScsFaceJona, (void *)FILE_ScsFaceSitt2, (void *)FILE_ScsFaceFrank, (void *)FILE_ScsFaceTom,
+    (void *)FILE_ScsFaceJoey, (void *)FILE_ScsFaceTerry, (void *)FILE_ScsFaceLucy, (void *)FILE_ScsFaceLayla,
+    (void *)FILE_ScsFaceLetty, (void *)FILE_ScsFaceGold, (void *)FILE_ScsFaceWill, (void *)FILE_ScsFaceJob,
+    (void *)FILE_ScsFaceBen, (void *)FILE_ScsFaceIsa, (void *)FILE_ScsFaceJaw, (void *)FILE_ScsFaceRudy,
+    (void *)FILE_ScsFaceDog, (void *)FILE_ScsFaceDJ, (void *)FILE_ScsFaceBuaison, (void *)FILE_ScsFaceOba,
+    (void *)FILE_ScsFaceOss, (void *)FILE_ScsFaceGyang, (void *)FILE_ScsFaceMedical, (void *)FILE_ScsFacePawaCh,
+    (void *)FILE_ScsFaceYabenCh, (void *)FILE_ScsFaceJonaCh, (void *)FILE_ScsFaceLucyCh, (void *)FILE_ScsFaceTekiBurg,
+    (void *)FILE_ScsFaceTekiAegis, (void *)FILE_ScsFaceTekiSocks, (void *)FILE_ScsFaceTekiGiga,
+    (void *)FILE_ScsFaceTekiPink, (void *)FILE_ScsFaceTekiMonkey, (void *)FILE_ScsFaceZakoApple1,
+    (void *)FILE_ScsFaceZakoApple2, (void *)FILE_ScsFaceZakoBarg, (void *)FILE_ScsFaceZakoAegis,
+    (void *)FILE_ScsFaceZakoSocks, (void *)FILE_ScsFaceZakoJoker, (void *)FILE_ScsFaceZakoGiga,
+    (void *)FILE_ScsFaceZakoPink, (void *)FILE_ScsFaceZakoMonkey, (void *)FILE_ScsFaceZakoShark,
+    (void *)FILE_ScsFaceZakoBoy, (void *)FILE_ScsFaceZakoGirl, (void *)FILE_ScsFaceZakoWoman,
+    (void *)FILE_ScsFaceZakoSchool, (void *)FILE_ScsFaceZakoRie, (void *)FILE_ScsFaceMajor, (void *)FILE_ScsFacePawa1,
+    (void *)FILE_ScsFaceYaben1, (void *)FILE_ScsFaceSitt1, (void *)FILE_ScsFaceSitt3, (void *)FILE_ScsFaceSitt2D1,
+    (void *)FILE_ScsFaceSitt2D2, (void *)FILE_ScsFaceSitt1D1, (void *)FILE_ScsFaceSitt1D2, 0
 };
 u32 lbl_1_data_4B3F0[4880] = {
     0x40039AE0, 0x40039B98, 0x40039C6C, 0x40039D40, 0x40039E30, 0x40039F20, 0x40039FF4, 0x4003A0C8,

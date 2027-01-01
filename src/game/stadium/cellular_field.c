@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
@@ -99,7 +100,7 @@ extern void FileList_AddFile(void *, s32);
 /* Asks for the files of U.S. Cellular Field (Chicago), with the ones of the fireworks. */
 void CellularField_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), 0x198);
+    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
 }
 
 void fn_1_6FAD90(void *arg0) {

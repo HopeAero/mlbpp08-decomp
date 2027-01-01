@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -608,8 +609,8 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
     Screen_AttachNode(self->photo, self);
     Pane_SetRoot(self->photo, 0);
     Picture_SetAutoPos(self->photo, 0);
-    Picture_Load(self->photo, 0x3E0, 0x4000181C);
-    pos = Layout_GetPlace(0x3E0, 0x400000F0);
+    Picture_Load(self->photo, FILE_env_player_card_disp, 0x4000181C);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400000F0);
     Pane_SetPosXY(self->photo, pos[0], pos[1]);
     self->photoImage = Surf_Create(1, &self->photoWidth, 1, &self->photoHeight, 1);
     Surf_SetQuad(self->photoImage, 0, 0, 0, 0, 0, 0, 0, 0xD0, 0xFA, 0);
@@ -617,7 +618,7 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
     Screen_AttachNode(self->frame, self);
     Pane_SetRoot(self->frame, 0);
     self->frameImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->frameImage, 0x3E0, framePiece_4E9EB8);
+    SurfBuilder_AddGroup(self->frameImage, FILE_env_player_card_disp, framePiece_4E9EB8);
     Picture_SetData(self->frame, (void *)SurfBuilder_Build(self->frameImage, 1));
 
     self->face = TeamLogo_CreateIn(self);
@@ -625,14 +626,14 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
     TeamLogo_SetKind(self->face, 2);
     Pane_SetScaleXY(self->face, 1.3f, 1.3f);
     Node_SetAlphaTree(self->face, 0.3f);
-    pos = Layout_GetPlace(0x3E0, 0x400000F4);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400000F4);
     Pane_SetPosXY(self->face, pos[0], pos[1]);
 
     Screen_AttachNode(self->badge, self);
     Pane_SetRoot(self->badge, 0);
     self->badgeImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->badgeImage, 0x3E0, badgePieces_4E9EB8[0]);
-    SurfBuilder_AddGroup(self->badgeImage, 0x3E0, badgePieces_4E9EB8[1]);
+    SurfBuilder_AddGroup(self->badgeImage, FILE_env_player_card_disp, badgePieces_4E9EB8[0]);
+    SurfBuilder_AddGroup(self->badgeImage, FILE_env_player_card_disp, badgePieces_4E9EB8[1]);
     Picture_SetData(self->badge, (void *)SurfBuilder_Build(self->badgeImage, 1));
 
     self->labelImage = SurfBuilder_Create(0x40);
@@ -650,26 +651,26 @@ extern "C" void AlbumCard_Build(PlayerCard_4E9EB8 *self) {
         NumberText_SetSymbol(self->extras[i], 0xC);
         NumberText_SetAlign(self->extras[i], 1);
         NumberText_SetColor(self->extras[i], 3);
-        pos = Layout_GetPlace(0x3E0, extraPositions_4E9EB8[i]);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, extraPositions_4E9EB8[i]);
         Pane_SetPosXY(self->extras[i], pos[0], pos[1]);
     }
-    self->digitWidth = Layout_GetPlace(0x3E0, 0x40000150)[0];
-    self->digitWidth -= Layout_GetPlace(0x3E0, 0x40000148)[0];
+    self->digitWidth = Layout_GetPlace(FILE_env_player_card_disp, 0x40000150)[0];
+    self->digitWidth -= Layout_GetPlace(FILE_env_player_card_disp, 0x40000148)[0];
 
     self->model = (Part_4E9EB8 *)TeamCell_Create(self, 0, 0);
     Pane_SetRoot(self->model, 0);
-    pos = Layout_GetPlace(0x3E0, 0x400000F8);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400000F8);
     Pane_SetPosXY(self->model, pos[0], pos[1]);
     self->cap = TeamLogo_CreateIn(self);
     Pane_SetRoot(self->cap, 0);
     TeamLogo_SetKind(self->cap, 0);
-    pos = Layout_GetPlace(0x3E0, 0x400000FC);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400000FC);
     Pane_SetPosXY(self->cap, pos[0], pos[1]);
     TeamLogo_SetTeam(self->cap, 0x99);
     for (s32 i = 0; i < 2; i++) {
         self->textBoxes[i] = (Part_4E9EB8 *)CardText_New(self, 0x80);
         CardText_SetRoot(self->textBoxes[i], 0);
-        pos = Layout_GetPlace(0x3E0, textPositions_4E9EB8[i]);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, textPositions_4E9EB8[i]);
         CardText_SetPosXY(self->textBoxes[i], pos[0], pos[1]);
     }
     self->refresh();
@@ -816,7 +817,7 @@ void AlbumCard_PlaceNumber(void *arg0, NumberLayout4EA854 layout, s32 value) {
     s16 *pos;
     if (arg0 != 0) {
         NumberText_SetKind(arg0, layout.kind);
-        pos = Layout_GetPlace(0x3E0, layout.positionId);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, layout.positionId);
         Pane_SetPosXY(arg0, (f32)pos[0], (f32)pos[1]);
         if (layout.wholeDigits != 0) {
             NumberText_SetFloat(arg0, (f32)value / 1000.0f, layout.wholeDigits, layout.decimals, 0);
@@ -855,7 +856,7 @@ void fn_1_4EA9AC(void *arg0, u32 arg1) {
 void AlbumCard_SetPhoto(char *arg0, s32 arg1, u16 arg2) {
     s32 *e = AlbumCard_FindPhoto(arg1, arg2);
     if (e == 0) {
-        Picture_Load(arg0 + 0x290, 0x3e0, 0x4000181c);
+        Picture_Load(arg0 + 0x290, FILE_env_player_card_disp, 0x4000181c);
     } else {
         *(s32 *)(arg0 + 0x394) = (s32)FileData_LoadTexture(e[2], e[0]);
         *(s32 *)(arg0 + 0x398) = (s32)FileData_LoadPalette(e[2], e[1]);
@@ -929,9 +930,9 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                 if (v1 == 11 || v1 == 16) {
                     NumberText_SetKind(numberAt_4EAA4C(self, v1), 2);
                     if (v1 == 11) {
-                        pos = Layout_GetPlace(0x3E0, 0x40000138);
+                        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000138);
                     } else {
-                        pos = Layout_GetPlace(0x3E0, 0x4000013C);
+                        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x4000013C);
                     }
                     Pane_SetPosXY(self->numbers[(u32)v1], pos[0], pos[1]);
                     average = (s32)(0.5f + valueAt_4EAA4C(self, v1));
@@ -952,7 +953,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                 switch (v1) {
                 case 11:
                     NumberText_SetKind(self->numbers[v1], 2);
-                    pos = Layout_GetPlace(0x3E0, 0x40000138);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000138);
                     Pane_SetPosXY(self->numbers[v1], pos[0], pos[1]);
                     Pane_AddX(self->numbers[v1], -5.0f);
                     switch (self->values[v1]) {
@@ -971,7 +972,7 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                     break;
                 case 16:
                     NumberText_SetKind(self->numbers[v1], 2);
-                    pos = Layout_GetPlace(0x3E0, 0x4000013C);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x4000013C);
                     Pane_SetPosXY(self->numbers[v1], pos[0], pos[1]);
                     Pane_AddX(self->numbers[v1], -5.0f);
                     NumberText_SetEra(self->numbers[v1], 0x3FFF, 0);
@@ -988,13 +989,13 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                 case 13:
                     NumberText_SetValue(self->numbers[v1], -1, 6, 1);
                     self->numbers[v1]->show(1);
-                    pos = Layout_GetPlace(0x3E0, 0x40000160);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000160);
                     Pane_SetPosXY(self->numbers[v1], pos[0], pos[1]);
                     break;
                 case 18:
                     NumberText_SetValue(self->numbers[v1], -1, 6, 1);
                     self->numbers[v1]->show(1);
-                    pos = Layout_GetPlace(0x3E0, 0x40000164);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000164);
                     Pane_SetPosXY(self->numbers[v1], pos[0], pos[1]);
                     break;
                 }
@@ -1008,9 +1009,9 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                 if (v2 == 11 || v2 == 15) {
                     NumberText_SetKind(self->numbers[v2], 2);
                     if (v2 == 11) {
-                        pos = Layout_GetPlace(0x3E0, 0x40000110);
+                        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000110);
                     } else {
-                        pos = Layout_GetPlace(0x3E0, 0x40000114);
+                        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000114);
                     }
                     placeBattingAverage_4EAA4C(self, v2, pos, self->values[v2]);
                 } else {
@@ -1021,14 +1022,14 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
                 switch (v2) {
                 case 11:
                     NumberText_SetKind(self->numbers[v2], 2);
-                    pos = Layout_GetPlace(0x3E0, 0x40000110);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000110);
                     Pane_SetPosXY(self->numbers[v2], pos[0], pos[1]);
                     NumberText_SetAverage(self->numbers[v2], 0x3FF, 0);
                     NumberText_SetColor(self->numbers[v2], 3);
                     break;
                 case 15:
                     NumberText_SetKind(self->numbers[v2], 2);
-                    pos = Layout_GetPlace(0x3E0, 0x40000114);
+                    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40000114);
                     Pane_SetPosXY(self->numbers[v2], pos[0], pos[1]);
                     NumberText_SetAverage(self->numbers[v2], 0x3FF, 0);
                     NumberText_SetColor(self->numbers[v2], 3);
@@ -1045,34 +1046,34 @@ extern "C" void AlbumCard_Refresh(void *arg0) {
 
     SurfBuilder_Clear(self->labelImage);
     if (self->isBatter == 0) {
-        SurfBuilder_AddGroup(self->labelImage, 0x3E0, statLabels_4E9EB8[0]);
+        SurfBuilder_AddGroup(self->labelImage, FILE_env_player_card_disp, statLabels_4E9EB8[0]);
     } else {
-        SurfBuilder_AddGroup(self->labelImage, 0x3E0, statLabels_4E9EB8[1]);
+        SurfBuilder_AddGroup(self->labelImage, FILE_env_player_card_disp, statLabels_4E9EB8[1]);
     }
     if ((u32)self->isBatter <= 11) {
-        pos = Layout_GetPlace(0x3E0, 0x400AA8C4);
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, positionNames_4E9EB8[self->isBatter], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400AA8C4);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, positionNames_4E9EB8[self->isBatter], pos[0], pos[1]);
     }
     if ((u32)self->form <= 78) {
-        pos = Layout_GetPlace(0x3E0, 0x400AA8C0);
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, formNames_4E9EB8[self->form], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400AA8C0);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, formNames_4E9EB8[self->form], pos[0], pos[1]);
     }
-    pos = Layout_GetPlace(0x3E0, 0x400AA8BC);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400AA8BC);
     if (self->throwHand == 1) {
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, handNames_4E9EB8[0], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, handNames_4E9EB8[0], pos[0], pos[1]);
     } else if (self->throwHand == 0) {
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, handNames_4E9EB8[1], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, handNames_4E9EB8[1], pos[0], pos[1]);
     }
-    pos = Layout_GetPlace(0x3E0, 0x400AA8B8);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x400AA8B8);
     if (self->batHand == 1) {
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, handNames_4E9EB8[0], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, handNames_4E9EB8[0], pos[0], pos[1]);
     } else if (self->batHand == 0) {
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, handNames_4E9EB8[1], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, handNames_4E9EB8[1], pos[0], pos[1]);
     } else if (self->batHand == 2) {
-        SurfBuilder_AddFromFileAt(self->labelImage, 0x3E0, handNames_4E9EB8[2], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(self->labelImage, FILE_env_player_card_disp, handNames_4E9EB8[2], pos[0], pos[1]);
     }
     if (self->texts[4][0] == 0xFFFF) {
-        SurfBuilder_AddFromFile(self->labelImage, 0x3E0, 0x400AC65C);
+        SurfBuilder_AddFromFile(self->labelImage, FILE_env_player_card_disp, 0x400AC65C);
     }
     Picture_SetData(self->labels, (void *)SurfBuilder_Build(self->labelImage, 1));
 

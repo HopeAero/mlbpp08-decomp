@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -671,7 +672,7 @@ extern "C" void LifeItemIcon_Build(void *arg0) {
     (*(VObj493B94 **)(p + 0xF8))->vf10(0);
     NumberText_SetAlign(*(void **)(p + 0xF8), 1);
     {
-        s16 *pos = Layout_GetPlace(0xF90, iconPos493);
+        s16 *pos = Layout_GetPlace(FILE_mylife_item, iconPos493);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(p + 0xF8), pos[0], pos[1]);
     }
     o = (VObj493B94 *)Picture_AddEmpty(arg0);
@@ -708,26 +709,26 @@ void LifeItemIcon_SetItem(S493C9C *self, s32 d)
 {
     SurfBuilder_Clear(self->xf4);
     LifeItemIcon_SetUsesVisible((u8 *)self, 1);
-    SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetPicture(d));
+    SurfBuilder_AddFromFile(self->xf4, FILE_mylife_item, (s32)LifeItem_GetPicture(d));
     if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x10) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetBatColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetBatPalette(0));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetBatColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetBatPalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x20) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetGloveColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetGlovePalette(0));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetGloveColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetGlovePalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x40) {
-        SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetSpikesLayer());
+        SurfBuilder_AddFromFile(self->xf4, FILE_mylife_item, (s32)LifeItem_GetSpikesLayer());
     } else if (((int (*)(s32))LifeItem_GetFlags)(d) & 0x80) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetWristbandColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetWristbandPalette(0));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetWristbandColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetWristbandPalette(0));
         self->n108 = 1;
         self->p10c = &self->x104;
         Picture_SetPalettes(self->x100, (P493FB8 *)&self->n108);
@@ -739,13 +740,13 @@ void LifeItemIcon_SetItem(S493C9C *self, s32 d)
         } else {
             LifeItemIcon_SetUses((u8 *)self, 1);
         }
-        s16 *p = Layout_GetPlace(0xf90, iconPos493);
+        s16 *p = Layout_GetPlace(FILE_mylife_item, iconPos493);
         SurfBuilder_AddSurfAt(self->xf4, ((void *(*)(void *))fn_1_493FB0)(self->xf8), p[0], p[1]);
         self->xf8->v10(0);
     }
-    Picture_Load(self->xfc, 0xf90, frameTex493);
+    Picture_Load(self->xfc, FILE_mylife_item, frameTex493);
     if (!LifeShop_CanBuyItem(d) && self->x111) {
-        Picture_Load(self->xfc, 0xf90, dimTex493);
+        Picture_Load(self->xfc, FILE_mylife_item, dimTex493);
         ((void (*)(void *, s32))LifeItemIcon_SetFrameVisible)(self, 1);
     }
     Picture_SetAutoPos(self, 0);
@@ -784,26 +785,26 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
     SurfBuilder_Clear(self->xf4);
     self->x100->v10(0);
     self->xf8->v10(0);
-    SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetPicture(d->h0));
+    SurfBuilder_AddFromFile(self->xf4, FILE_mylife_item, (s32)LifeItem_GetPicture(d->h0));
     if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x10) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetBatColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetBatPalette(d->b2));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetBatColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetBatPalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x20) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetGloveColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetGlovePalette(d->b2));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetGloveColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetGlovePalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
         self->x100->v10(1);
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x40) {
-        SurfBuilder_AddFromFile(self->xf4, 0xf90, (s32)LifeItem_GetSpikesLayer());
+        SurfBuilder_AddFromFile(self->xf4, FILE_mylife_item, (s32)LifeItem_GetSpikesLayer());
     } else if (((int (*)(s32))LifeItem_GetFlags)(d->h0) & 0x80) {
-        Picture_Load(self->x100, 0xf90, (s32)LifeItem_GetWristbandColorLayer());
-        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(0xf90, (s32)LifeItem_GetWristbandPalette(d->b2));
+        Picture_Load(self->x100, FILE_mylife_item, (s32)LifeItem_GetWristbandColorLayer());
+        self->x104 = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_mylife_item, (s32)LifeItem_GetWristbandPalette(d->b2));
         self->x108.n = 1;
         self->x108.p = &self->x104;
         Picture_SetPalettes(self->x100, &self->x108);
@@ -812,12 +813,12 @@ void LifeItemIcon_SetOwnItem(S493FB8 *self, D493FB8 *d)
     if (((int (*)(s32))LifeItem_ShowsUses)(d->h0) && self->x110) {
         LifeItemIcon_SetUsesVisible((u8 *)self, 1);
         LifeItemIcon_SetUses((u8 *)self, d->b3);
-        s16 *p = Layout_GetPlace(0xf90, iconPos493);
+        s16 *p = Layout_GetPlace(FILE_mylife_item, iconPos493);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->xf8, p[0], p[1]);
     }
         Picture_SetAutoPos(self, 0);
         Picture_SetData(self, SurfBuilder_Build(self->xf4, 1));
-        Picture_Load(self->xfc, 0xf90, frameTex493);
+        Picture_Load(self->xfc, FILE_mylife_item, frameTex493);
 }
 }
 #pragma cplusplus reset

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -430,7 +431,7 @@ void IntroModels_Load(S2E8DCC *self, s32 arg1) {
         if (p != 0) {
             p = (P2E8DCC *)RecordedModel_Create(p);
         }
-        RecordedModel_Load(p, 0xB82, 0x40000020, 0xB82, 0x40033B44, 1);
+        RecordedModel_Load(p, FILE_gamestartdemo, 0x40000020, FILE_gamestartdemo, 0x40033B44, 1);
         o = RenderState_Create();
         RenderState_SetCulling(o, 0);
         RenderState_SetBlend(o, 0);

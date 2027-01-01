@@ -1,5 +1,6 @@
 /* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -321,25 +322,25 @@ void PaletteWindow_OnAttach(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x440) = 1;
 }
 
-void PaletteWindow_SetPalette(u8 *self, s32 arg1, s32 arg2) {
+void PaletteWindow_SetPalette(u8 *self, s32 file, s32 offset) {
     Q57C96C_It it;
     u8 *cont;
-    *(s32 *)(self + 0x448) = (s32)FileData_LoadPalette(arg1, arg2);
+    *(s32 *)(self + 0x448) = (s32)FileData_LoadPalette(file, offset);
     *(u8 **)(self + 0x444) = self + 0x448;
     cont = (u8 *)Window_GetPictureList(self);
     it.idx = 0;
     it.cont = cont;
     while (!Q57C96C_EqVal(&it, cont, *(u32 *)(cont + 4))) {
-        Picture_LoadPalettes(Q57C96C_At(&it), arg1, self + 0x440);
+        Picture_LoadPalettes(Q57C96C_At(&it), file, self + 0x440);
         it.idx++;
     }
 }
 
 /* Gives one of the written texts of Season and MLB Life by its group and number. */
 void Text_GetSeasonText(s32 arg0, s32 arg1) {
-    s32 *p = FileData_GetAddress(0xadf, (s32)((0x40010000 - 0x1660)));
-    p = FileData_GetAddress(0xadf, (s32)p[arg0]);
-    FileData_GetAddress(0xadf, (s32)p[arg1]);
+    s32 *p = FileData_GetAddress(FILE_season_pawa_code, (s32)((0x40010000 - 0x1660)));
+    p = FileData_GetAddress(FILE_season_pawa_code, (s32)p[arg0]);
+    FileData_GetAddress(FILE_season_pawa_code, (s32)p[arg1]);
 }
 
 void *ModeMatch_Create(u8 *arg0) {

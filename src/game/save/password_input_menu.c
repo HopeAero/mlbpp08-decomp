@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -322,7 +323,8 @@ void fn_1_2CA2E0(void *arg0) {
 }
 
 /* Files this screen loads, closed by a 0. */
-const s32 lbl_1_rodata_25128[9] = { 0x1F, 0x647, 0x29F, 0x689, 0x7BF, 0x203, 0x36B, 0x60E, 0 };
+const s32 lbl_1_rodata_25128[9] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate, FILE_env_ability_chr,
+    FILE_env_special_ability, FILE_env_keyboard, FILE_env_nameentry, FILE_env_password, 0 };
 #pragma cplusplus on
 extern "C" {
 extern s32 Input_IsUpPressed(s32);
@@ -796,7 +798,7 @@ extern "C" void PasswordInputMenu_UpdateTyping(Keyboard2C9BAC *self) {
         self->keyCursor->show(1);
     }
     Pane_GetWorldPos(pos, self->caret);
-    place = Layout_GetPlace(0x60E, 0x4002DD20);
+    place = Layout_GetPlace(FILE_env_password, 0x4002DD20);
     Pane_SetX(&self->insertMark, pos[0] + place[0]);
     Pane_SetY(&self->insertMark, 20.0f + place[1] + 31.0f * (self->place / 18));
     self->insertMark.show(0);
@@ -1151,35 +1153,35 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
     }
 
     self->paperAnim = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->paperAnim, 0x60E, 0x40013AA0);
-    SurfBuilder_AddGroup(self->paperAnim, 0x60E, 0x400142D8);
-    SurfBuilder_AddGroup(self->paperAnim, 0x60E, 0x4001476C);
-    SurfBuilder_AddGroup(self->paperAnim, 0x60E, 0x40014E14);
+    SurfBuilder_AddGroup(self->paperAnim, FILE_env_password, 0x40013AA0);
+    SurfBuilder_AddGroup(self->paperAnim, FILE_env_password, 0x400142D8);
+    SurfBuilder_AddGroup(self->paperAnim, FILE_env_password, 0x4001476C);
+    SurfBuilder_AddGroup(self->paperAnim, FILE_env_password, 0x40014E14);
     Screen_AttachNode(&self->paper, &self->frameLayer);
     Pane_SetRoot(&self->paper, 0);
     Picture_SetData(&self->paper, SurfBuilder_Build(self->paperAnim, 1));
     self->paperShade = (Shape2C9BAC *)Screen_CreatePanel(&self->keyLayer, 0);
     Pane_SetRoot(self->paperShade, 0);
     self->paperShade->setSize(464.0f, 208.0f);
-    at = Layout_GetPlace(0x60E, 0x4002DD18);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD18);
     Pane_SetPosXY(self->paperShade, at[0], at[1]);
     self->keyShade = (Shape2C9BAC *)Screen_CreatePanel(&self->keyLayer, 1);
     Panel_SetPalette(self->keyShade, 0);
     self->keyShade->setSize(361.0f, 194.0f);
     Pane_SetRoot(self->keyShade, 0);
-    at = Layout_GetPlace(0x60E, 0x4002DD38);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD38);
     Pane_SetPosXY(self->keyShade, at[0], at[1]);
 
     self->keyBoardAnim = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F358);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F3A0);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F3E8);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F430);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F478);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F4C0);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F508);
-    SurfBuilder_AddFromFile(self->keyBoardAnim, 0x60E, 0x4002F550);
-    SurfBuilder_AddGroup(self->keyBoardAnim, 0x60E, 0x4002F31C);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F358);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F3A0);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F3E8);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F430);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F478);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F4C0);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F508);
+    SurfBuilder_AddFromFile(self->keyBoardAnim, FILE_env_password, 0x4002F550);
+    SurfBuilder_AddGroup(self->keyBoardAnim, FILE_env_password, 0x4002F31C);
     Screen_AttachNode(&self->keyBoard, &self->keyLayer);
     Pane_SetRoot(&self->keyBoard, 0);
     Picture_SetData(&self->keyBoard, SurfBuilder_Build(self->keyBoardAnim, 1));
@@ -1187,7 +1189,7 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
         self->keys[i] = (Shape2C9BAC *)Label_Add(&self->keyLayer, 1, 0);
         Label_SetFont(self->keys[i], 2);
         Pane_SetRoot(self->keys[i], 0);
-        at = Layout_GetPlace(0x60E, 0x4002DD38);
+        at = Layout_GetPlace(FILE_env_password, 0x4002DD38);
         Pane_SetPosXY(self->keys[i], (f32)(at[0] + 6) + 25.0f * (i % 14), (f32)(at[1] + 5) + 31.0f * (i / 14));
         self->keys[i]->setText(&((u16 (*)[85])lbl_1_data_73480)[self->page][i]);
     }
@@ -1201,12 +1203,12 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
     CursorFrame_SetSize(self->buttonCursor, 82.0f, 34.0f);
     Pane_SetRoot(self->buttonCursor, 0);
     CursorFrame_SetKind(self->buttonCursor, 0);
-    at = Layout_GetPlace(0x60E, 0x4002DD24);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD24);
     self->buttonOrigin.x = at[0];
     self->buttonOrigin.y = at[1];
     Pane_SetPosXY(self->buttonCursor, at[0], at[1]);
     self->button = 0;
-    at = Layout_GetPlace(0x60E, 0x4002DD2C);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD2C);
     self->keyOrigin.x = at[0];
     self->keyOrigin.y = at[1];
     self->key = 2;
@@ -1233,20 +1235,20 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
     CursorFrame_SetSize(self->caret, 23.0f, 30.0f);
     Pane_SetRoot(self->caret, 0);
     CursorFrame_SetKind(self->caret, 0);
-    at = Layout_GetPlace(0x60E, 0x4002DD38);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD38);
     Pane_SetX(self->caret, 15.0f + 25.0f * (self->length % 18) + 5.0f * (self->length % 18 / 3));
     Pane_SetY(self->caret, 20.0f + 31.0f * (self->length / 18));
     self->length = 0;
     Screen_AttachNode(&self->insertMark, &self->textLayer);
     Pane_SetRoot(&self->insertMark, 0);
     self->insertMark.show(0);
-    Picture_Load(&self->insertMark, 0x60E, 0x40013E14);
-    at = Layout_GetPlace(0x60E, 0x4002DD20);
+    Picture_Load(&self->insertMark, FILE_env_password, 0x40013E14);
+    at = Layout_GetPlace(FILE_env_password, 0x4002DD20);
     Pane_SetX(&self->insertMark, at[0]);
     Pane_SetY(&self->insertMark, at[1]);
 
     self->scrollBar = ScrollBar_Add(self, &self->root, 13, 6, 7, 186, 0, 0, 0.125f);
-    at = Layout_GetPlace(0x60E, 0x40011520);
+    at = Layout_GetPlace(FILE_env_password, 0x40011520);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     ScrollBar_SetPos(self->scrollBar, at[0], at[1]);
     self->question = (Sprite2C9BAC *)YesNoWindow_Add(&self->keyLayer, 1, 5, 0, 0);

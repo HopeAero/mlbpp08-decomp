@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -554,7 +555,7 @@ extern "C" void SpeechBalloon_Build(Obj5A7008 *arg0) {
         V5A7008 *obj = (V5A7008 *)Window_New(arg0->mF4);
         arg0->mF8[i] = obj;
         Pane_SetRoot(obj, 0);
-        Window_AddPictureArray(obj, 0xd47, p[0], p[1], 0, 0);
+        Window_AddPictureArray(obj, FILE_season_parts_character_spout, p[0], p[1], 0, 0);
         obj->vf10(0);
     }
 }

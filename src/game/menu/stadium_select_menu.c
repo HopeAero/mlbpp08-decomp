@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/menu/types.h"
@@ -560,7 +561,7 @@ extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
-const s32 lbl_1_rodata_4D448[3] = { 3799, 2274, 0 };
+const s32 lbl_1_rodata_4D448[3] = { FILE_env_font2, FILE_env_stadium_menu, 0 };
 
 void *StadiumSelectMenu_Create(void *s_) {
     void StadiumSelectMenu_GetListedTeam(void);
@@ -772,7 +773,16 @@ extern "C" void Scene_AddFile(void *, s32);
 extern "C" s32 Scene_AreFilesLoaded(void *);
 extern "C" s32 Scene_IsFileLoaded(void *, u32);
 
-u32 lbl_1_data_169358[38] = {0x0, 0x8E3, 0x8E4, 0x8E5, 0x8E6, 0x8E7, 0x8E8, 0x8E9, 0x8EA, 0x8EB, 0x8EC, 0x8ED, 0x8EE, 0x8EF, 0x8F0, 0x8F1, 0x8F2, 0x8F3, 0x904, 0x8F4, 0x8F5, 0x8F6, 0x8F7, 0x8F8, 0x8F9, 0x8FA, 0x8FB, 0x8FC, 0x8FD, 0x8FE, 0x8FF, 0x900, 0x901, 0x902, 0x903, 0xF6B, 0xF6C, 0xFA6};
+u32 lbl_1_data_169358[38] = {0x0, FILE_env_stadium_menu01, FILE_env_stadium_menu02, FILE_env_stadium_menu03,
+    FILE_env_stadium_menu04, FILE_env_stadium_menu05, FILE_env_stadium_menu06, FILE_env_stadium_menu07,
+    FILE_env_stadium_menu08, FILE_env_stadium_menu09, FILE_env_stadium_menu10, FILE_env_stadium_menu11,
+    FILE_env_stadium_menu12, FILE_env_stadium_menu13, FILE_env_stadium_menu14, FILE_env_stadium_menu15,
+    FILE_env_stadium_menu16, FILE_env_stadium_menu17, FILE_env_stadium_menu18, FILE_env_stadium_menu19,
+    FILE_env_stadium_menu20, FILE_env_stadium_menu21, FILE_env_stadium_menu22, FILE_env_stadium_menu23,
+    FILE_env_stadium_menu24, FILE_env_stadium_menu25, FILE_env_stadium_menu26, FILE_env_stadium_menu27,
+    FILE_env_stadium_menu28, FILE_env_stadium_menu29, FILE_env_stadium_menu30, FILE_env_stadium_menu31,
+    FILE_env_stadium_menu32, FILE_env_stadium_menu33, FILE_env_stadium_menu34, FILE_env_stadium_menu35,
+    FILE_env_stadium_menu36, FILE_env_stadium_menu100};
 u32 lbl_1_data_1693F0[6] = {0x400000D4, 0x400000DC, 0x400000E8, 0x400000D8, 0x400000E0, 0x0};
 u32 s_frm75[2] = {0x40001580, 0x400015C8};
 u32 lbl_1_data_169410[38] = {0x0, 0x40017460, 0x4001F6C0, 0x40027920, 0x4002FB80, 0x40037DE0, 0x40040040, 0x400482A0, 0x40050500, 0x40058760, 0x400609C0, 0x40068C20, 0x40070E80, 0x400790E0, 0x40081340, 0x400895A0, 0x40091800, 0x40099A60, 0x400A1CC0, 0x400A9F20, 0x400B2180, 0x400BA3E0, 0x400C2640, 0x400CA8A0, 0x400D2B00, 0x400DAD60, 0x400E2FC0, 0x400EB220, 0x400F3480, 0x400FB6E0, 0x40103940, 0x4010BBA0, 0x40113E00, 0x4011C060, 0x401242C0, 0x4012C520, 0x40134780, 0x4013C9E0};
@@ -859,12 +869,12 @@ extern "C" void StadiumSelectMenu_Update(void *arg0) {
     }
     if (changed != 0) {
         s32 id = o->tbl[o->sel];
-        o->p2a24 = FileData_LoadTexture(0x8E2, lbl_1_data_169410[id]);
-        o->p2a28 = FileData_LoadPalette(0x8E2, s_sub75[o->tbl[o->sel]]);
+        o->p2a24 = FileData_LoadTexture(FILE_env_stadium_menu, lbl_1_data_169410[id]);
+        o->p2a28 = FileData_LoadPalette(FILE_env_stadium_menu, s_sub75[o->tbl[o->sel]]);
         if (Stadium_GetDimensionKind(id) == 2) {
             ((Pane75AEF4 *)(self + 0x2D70))->vf10(0);
         } else {
-            Picture_Load(self + 0x2D70, 0x8E2, (s32)s_frm75[Stadium_GetDimensionKind(id)]);
+            Picture_Load(self + 0x2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(id)]);
             ((Pane75AEF4 *)(self + 0x2D70))->vf10(1);
         }
             NumberText_SetValue(*(void **)(self + 0x2D50), (u16)Stadium_GetLeftFieldDistance(id, 1), 1, 0);
@@ -950,7 +960,7 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     s16 *p;
     s32 i;
     u32 *q;
-    Screen_AddTitle(o, 0x8E2, 0x400017D4);
+    Screen_AddTitle(o, FILE_env_stadium_menu, 0x400017D4);
     Screen_AddHelpItem(o, 0);
     Screen_AddHelpItem(o, 1);
     Screen_AddHelpItem(o, 6);
@@ -962,41 +972,41 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     o->p2a18 = StadiumPicture_New((void *)Screen_GetLayer(o, 1));
     Pane_SetRoot(o->p2a18, 0);
     StadiumPicture_Show(o->p2a18, 1, o->tbl[o->sel]);
-    p = Layout_GetPlace(0x8E2, 0x400000D0);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000D0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2a18, p[0], p[1]);
     o->p2a1c = StadiumPicture_New((void *)Screen_GetLayer(o, 1));
     Pane_SetRoot(o->p2a1c, 0);
     StadiumPicture_Show(o->p2a1c, 2, o->tbl[o->sel]);
-    p = Layout_GetPlace(0x8E2, 0x400000FC);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000FC);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2a1c, p[0], p[1]);
     o->p2a20 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(o->p2a20, 0x8E2, 0x40001798);
+    SurfBuilder_AddGroup(o->p2a20, FILE_env_stadium_menu, 0x40001798);
     Screen_AttachNode((u8 *)o + 0x2B40, (void *)Screen_GetLayer(o, 5));
     Pane_SetRoot((u8 *)o + 0x2B40, 0);
     Picture_SetData((u8 *)o + 0x2B40, SurfBuilder_Build(o->p2a20, 1));
-    o->p2a24 = FileData_LoadTexture(0x8E2, lbl_1_data_169410[o->tbl[o->sel]]);
-    o->p2a28 = FileData_LoadPalette(0x8E2, s_sub75[o->tbl[o->sel]]);
+    o->p2a24 = FileData_LoadTexture(FILE_env_stadium_menu, lbl_1_data_169410[o->tbl[o->sel]]);
+    o->p2a28 = FileData_LoadPalette(FILE_env_stadium_menu, s_sub75[o->tbl[o->sel]]);
     o->p2a2c = Surf_Create(1, &o->p2a24, 1, &o->p2a28, 1);
     Picture_SetPieceArea(o->p2a2c, 0, 0, 0, 0, 0x200, 0x40, 0);
     Screen_AttachNode((u8 *)o + 0x2A30, (void *)Screen_GetLayer(o, 5));
     Pane_SetRoot((u8 *)o + 0x2A30, 0);
     Picture_SetData((u8 *)o + 0x2A30, fn_1_B9BC8(o->p2a2c));
-    p = Layout_GetPlace(0x8E2, 0x400000F0);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000F0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)o + 0x2A30, p[0], p[1]);
     o->p2b30 = Screen_CreateButtonIcon((void *)Screen_GetLayer(o, 5), 2);
     Pane_SetRoot(o->p2b30, 0);
-    p = Layout_GetPlace(0x8E2, 0x400000F4);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000F4);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2b30, p[0], p[1]);
     o->p2b34 = Screen_CreateButtonIcon((void *)Screen_GetLayer(o, 5), 3);
     Pane_SetRoot(o->p2b34, 0);
-    p = Layout_GetPlace(0x8E2, 0x400000F8);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000F8);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2b34, p[0], p[1]);
     o->p2c40 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(o->p2c40, 0x8E2, 0x400011E0);
-    SurfBuilder_AddGroup(o->p2c40, 0x8E2, 0x40001D30);
-    SurfBuilder_AddGroup(o->p2c40, 0x8E2, 0x4000225C);
-    SurfBuilder_AddGroup(o->p2c40, 0x8E2, 0x40002788);
-    SurfBuilder_AddGroup(o->p2c40, 0x8E2, 0x40001544);
+    SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x400011E0);
+    SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x40001D30);
+    SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x4000225C);
+    SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x40002788);
+    SurfBuilder_AddGroup(o->p2c40, FILE_env_stadium_menu, 0x40001544);
     Screen_AttachNode((u8 *)o + 0x2C50, (void *)Screen_GetLayer(o, 4));
     Pane_SetRoot((u8 *)o + 0x2C50, 0);
     Picture_SetData((u8 *)o + 0x2C50, SurfBuilder_Build(o->p2c40, 1));
@@ -1005,7 +1015,7 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
         Pane_SetRoot(o->p2d50[i], 0);
         NumberText_SetColor(o->p2d50[i], 3);
         NumberText_SetAlign(o->p2d50[i], 1);
-        p = Layout_GetPlace(0x8E2, lbl_1_data_1693F0[i]);
+        p = Layout_GetPlace(FILE_env_stadium_menu, lbl_1_data_1693F0[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p2d50[i], p[0], p[1]);
     }
     i = o->tbl[o->sel];
@@ -1017,19 +1027,19 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
     Screen_AttachNode((u8 *)o + 0x2D70, (void *)Screen_GetLayer(o, 4));
     Pane_SetRoot((u8 *)o + 0x2D70, 0);
     Picture_SetAutoPos((u8 *)o + 0x2D70, 0);
-    p = Layout_GetPlace(0x8E2, 0x400000E4);
+    p = Layout_GetPlace(FILE_env_stadium_menu, 0x400000E4);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)o + 0x2D70, p[0], p[1]);
     if (Stadium_GetDimensionKind(i) == 2) {
         ((Pane75AEF4 *)((u8 *)o + 0x2D70))->vf10(0);
     } else {
-        Picture_Load((u8 *)o + 0x2D70, 0x8E2, (s32)s_frm75[Stadium_GetDimensionKind(i)]);
+        Picture_Load((u8 *)o + 0x2D70, FILE_env_stadium_menu, (s32)s_frm75[Stadium_GetDimensionKind(i)]);
         ((Pane75AEF4 *)((u8 *)o + 0x2D70))->vf10(1);
     }
     Screen_AttachNode((u8 *)o + 0x2E70, (void *)Screen_GetLayer(o, 2));
     Pane_SetRoot((u8 *)o + 0x2E70, 0);
     ((Pane75AEF4 *)((u8 *)o + 0x2E70))->vf10(0);
     o->p2f50 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(o->p2f50, 0x8E2, 0x40002D20);
+    SurfBuilder_AddGroup(o->p2f50, FILE_env_stadium_menu, 0x40002D20);
     Screen_AttachNode((u8 *)o + 0x2F60, (u8 *)o + 0x2E70);
     Pane_SetRoot((u8 *)o + 0x2F60, 0);
     Picture_SetData((u8 *)o + 0x2F60, SurfBuilder_Build(o->p2f50, 1));
@@ -1038,7 +1048,7 @@ extern "C" void StadiumSelectMenu_BuildParts(void *arg0) {
         o->p3060[i] = (Pane75AEF4 *)Label_Add((u8 *)o + 0x2E70, 0xC8, 0xC8);
         Pane_SetRoot(o->p3060[i], 0);
         Text_SetLineSpacing(o->p3060[i], -5);
-        p = Layout_GetPlace(0x8E2, 0x40000110);
+        p = Layout_GetPlace(FILE_env_stadium_menu, 0x40000110);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(o->p3060[i], p[0], p[1]);
         if (i == 1) {
             Pane_SetY(o->p3060[i], 204.0f);

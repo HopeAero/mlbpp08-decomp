@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1190,19 +1191,19 @@ typedef struct {
     s32 end;
 } Button_67D6B8;
 const Button_67D6B8 buttons_67D6B8[13] = {
-    { 0x850, 0, 0, 0, 0, 0 },
-    { 0xD8A, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD8B, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD8C, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD8D, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD8E, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD8F, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD90, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD91, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD92, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD93, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD94, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
-    { 0xD95, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month, 0, 0, 0, 0, 0 },
+    { FILE_season_month_01, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_02, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_03, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_04, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_05, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_06, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_07, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_08, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_09, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_10, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_11, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
+    { FILE_season_month_12, 0x40000178, 0x4000010C, 0x40000030, 0x40000034, 0x40000038 },
 };
 /* how the glow moves when the button appears and when it is pressed: x, y, width, height and alpha */
 const f32 appear_67D6B8[2][5] = { { 125.0f, 0.0f, 1.0f, 1.0f, 0.15f }, { 0.0f, 0.0f, 1.0f, 1.0f, 0.02f } };
@@ -1587,13 +1588,13 @@ void SeasonAdvanceButton_ResetButtonDisplay(void *arg0) {
 /* Reads the advance button’s full-size position. */
 void SeasonAdvanceButton_GetFullButtonPosition(void *arg0, s32 arg1) {
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x850, buttons_67D6B8[arg1].place);
+    Layout_LoadPoint(arg0, FILE_season_month, buttons_67D6B8[arg1].place);
 }
 
 /* Reads the compact advance button’s position. */
 void SeasonAdvanceButton_GetSmallButtonPosition(void *arg0, s32 arg1) {
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x850, buttons_67D6B8[arg1].smallPlace);
+    Layout_LoadPoint(arg0, FILE_season_month, buttons_67D6B8[arg1].smallPlace);
 }
 
 f32 SeasonAdvanceButton_GetSlideDistance(s32 arg0) {
@@ -1602,8 +1603,8 @@ f32 SeasonAdvanceButton_GetSlideDistance(s32 arg0) {
     f32 c[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x850, buttons_67D6B8[arg0].place);
-    Layout_LoadPoint(b, 0x850, buttons_67D6B8[arg0].end);
+    Layout_LoadPoint(a, FILE_season_month, buttons_67D6B8[arg0].place);
+    Layout_LoadPoint(b, FILE_season_month, buttons_67D6B8[arg0].end);
     Vec_Subtract(c, b, a);
     return c[0];
 }

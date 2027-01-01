@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1176,17 +1177,17 @@ void CalendarDayGrid_Build(struct S622458 *self) {
     v.w = 1.0f;
     self->dc = (void *)Window_New(self);
     Pane_SetRoot(self->dc, 0);
-    Window_AddPanelByIds(self->dc, 0x6A0, backX622458, backY622458, 0, 0);
-    Window_AddTextArray(self->dc, 0x6A0, icons622458, 3, 0, 0);
+    Window_AddPanelByIds(self->dc, FILE_season_schedule, backX622458, backY622458, 0, 0);
+    Window_AddTextArray(self->dc, FILE_season_schedule, icons622458, 3, 0, 0);
     for (n = 0; n < 7; n++) {
-        Window_AddPicture(self->dc, WeekdayPicture_GetFile(), (s32)WeekdayPicture_GetPictureId(3, n), 0x6A0, teams622458[n]);
+        Window_AddPicture(self->dc, WeekdayPicture_GetFile(), (s32)WeekdayPicture_GetPictureId(3, n), FILE_season_schedule, teams622458[n]);
     }
     k = 0;
-    Layout_LoadPoint(&v, 0x6A0, origin622458);
-    SeasonLayout_GetIntegerBounds(&p, 0x6A0, origin622458, right622458);
+    Layout_LoadPoint(&v, FILE_season_schedule, origin622458);
+    SeasonLayout_GetIntegerBounds(&p, FILE_season_schedule, origin622458, right622458);
     n = p.v[2] - p.v[0];
     n = n >= 0 ? n : -n;
-    SeasonLayout_GetIntegerBounds(&q, 0x6A0, origin622458, down622458);
+    SeasonLayout_GetIntegerBounds(&q, FILE_season_schedule, origin622458, down622458);
     dy = q.v[1] - q.v[3];
     dy = dy >= 0 ? dy : -dy;
     for (j = 0; ; j++) {

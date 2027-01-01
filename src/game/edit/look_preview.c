@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -710,7 +711,7 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
     V4_1069A0 a __attribute__((aligned(16)));
     V4_1069A0 b __attribute__((aligned(16)));
     V4_1069A0 c __attribute__((aligned(16)));
-    m = (u8 *)FileData_GetAddress(0xbff, 0x40000020);
+    m = (u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020);
     Screen_AttachNode(self + 0x4a0, (void *)((self + 0xe0)));
     Node_SetColor(self + 0x4a0, Set1069A0(&a, *(f32 *)(m + 0xc34), *(f32 *)(m + 0xc38), *(f32 *)(m + 0xc3c), 1.0f));
     for (i = 0; i < 2; i++) {
@@ -792,7 +793,7 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
     }
     {
         u8 *t = OB + 0x250;
-        Anim_StartMotion(t, 0xbfd, 0x40021da4, 0, 2);
+        Anim_StartMotion(t, FILE_PWM_arrange_uniform, 0x40021da4, 0, 2);
         Anim_UpdateBlend(t, 1);
     }
     ((C106264 *)OB)->f44(0.0f);
@@ -1193,7 +1194,7 @@ void* ControlTag_Destroy(register void* arg0, register int arg1) {
 void ControlTag_Refresh(u8 *arg0) {
     s32 sp = Picture_IsAutoPos(arg0);
     Picture_SetAutoPos(arg0, 0);
-    Picture_Load(arg0, 0x647, lbl_1_data_19B60[*(s32 *)(arg0 + 0xF8)][*(s32 *)(arg0 + 0xF4)]);
+    Picture_Load(arg0, FILE_env_menu_common, lbl_1_data_19B60[*(s32 *)(arg0 + 0xF8)][*(s32 *)(arg0 + 0xF4)]);
     Picture_SetAutoPos(arg0, sp);
 }
 
@@ -1220,7 +1221,7 @@ extern "C" void *ControlTag_Create(void *arg0, s32 arg1, s32 arg2) {
 
 /* Gives the picture of who plays with a team. */
 void *ControlTag_GetPicture(s32 arg0, s32 arg1) {
-    return Picture_ResolveData(0x647, lbl_1_data_19B60[arg1][arg0]);
+    return Picture_ResolveData(FILE_env_menu_common, lbl_1_data_19B60[arg1][arg0]);
 }
 
 /* Tells who plays with a team: 0 the first person, 1 the second, 2 the machine. */

@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x000159D0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -436,7 +437,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     }
     fn_1_10C98(((Obj18C80 *)m)->vfD0(), 1);
     MenuScreen_Build(m);
-    fn_1_E5030(m, 0xBD0, menuBackground);
+    fn_1_E5030(m, FILE_env_player_edit_accessory, menuBackground);
     Screen_AddHelpItem(m, 0);
     Screen_AddHelpItem(m, 1);
     if (!Match_IsSuccessMode() && !Match_IsLifeMode()) {
@@ -444,14 +445,14 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     }
     Screen_AddHelpItem(m, 4);
     for (i = 0; i < 74; i++) {
-        m->resources[i] = FileData_LoadPalette(0xBD0, menuPanelResources[i]);
+        m->resources[i] = FileData_LoadPalette(FILE_env_player_edit_accessory, menuPanelResources[i]);
         m->bindings[i].count = 1;
         m->bindings[i].resource = &m->resources[i];
     }
     ids = menuChoices;
     for (s32 i = 0; i < 2; i++, ids++) {
         Pane_SetRoot(&m->choices[i], 0);
-        Picture_Load(&m->choices[i], 0xBD0, *ids);
+        Picture_Load(&m->choices[i], FILE_env_player_edit_accessory, *ids);
         Screen_AttachNode(&m->choices[i], (void *)Screen_GetLayer(m, 7));
     }
     m->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(m, 7), 0);
@@ -459,10 +460,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     CursorFrame_SetSize(m->cursorFrame, menuPanelX, menuPanelY);
     Pane_SetPosXY(m->cursorFrame, Pane_GetX(&m->choices[0]), Pane_GetY(&m->choices[0]));
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[1]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[1]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[0]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[0]);
     dx -= pos[0];
     dy -= pos[1];
     m->menuPanel = (s32)Screen_CreatePanel((void *)Screen_GetLayer(m, 3), 0);
@@ -470,24 +471,24 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     ((PanelFCB4 *)m->menuPanel)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->menuPanel, pos[0], pos[1]);
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[7]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[7]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[6]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[6]);
     x = pos[0];
     y = pos[1];
     dx -= x;
     dy -= y;
     for (i = 0; i < 10; i++) {
         Pane_SetRoot(&m->entries[i], 0);
-        Picture_Load(&m->entries[i], 0xBD0, menuLabels[i]);
+        Picture_Load(&m->entries[i], FILE_env_player_edit_accessory, menuLabels[i]);
         Screen_AttachNode(&m->entries[i], (void *)m->menuPanel);
         Pane_SetPosXY(&m->entries[i], x, y);
         x += dx;
         y += dy;
     }
     Pane_SetRoot(&m->marker, 0);
-    Picture_Load(&m->marker, 0xBD0, menuMarker[0]);
+    Picture_Load(&m->marker, FILE_env_player_edit_accessory, menuMarker[0]);
     Screen_AttachNode(&m->marker, (void *)m->menuPanel);
     Pane_SetPosXY(&m->marker, Pane_GetX(&m->entries[3]), Pane_GetY(&m->entries[3]));
     current = (u32)Player_GetFace(m->player);
@@ -499,10 +500,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
         m->marker.vf10(0);
     }
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[3]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[3]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[2]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[2]);
     dx -= pos[0];
     dy -= pos[1];
     m->previewPanel = (s32)Screen_CreatePanel((void *)Screen_GetLayer(m, 2), 0);
@@ -510,10 +511,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     ((PanelFCB4 *)m->previewPanel)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->previewPanel, pos[0], pos[1]);
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[9]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[9]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[8]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[8]);
     dx -= pos[0];
     dy -= pos[1];
     m->unk168F0 = (s32)Screen_CreatePanel((void *)m->previewPanel, 1);
@@ -524,7 +525,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     ids = menuDecorations;
     for (index = 0; index < 3; index++, ids++) {
         Pane_SetRoot(&m->decorations[index], 0);
-        Picture_Load(&m->decorations[index], 0xBD0, *ids);
+        Picture_Load(&m->decorations[index], FILE_env_player_edit_accessory, *ids);
         Screen_AttachNode(&m->decorations[index], (void *)m->previewPanel);
     }
     LookPreview_Attach(m->lookPreview, (void *)m->previewPanel, m->player, 1);
@@ -536,36 +537,36 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     }
     ((Obj2 *)m->lookPreview)->vf10(0);
     Pane_SetRoot(&m->label, 0);
-    Picture_Load(&m->label, 0xBD0, menuLabel);
+    Picture_Load(&m->label, FILE_env_player_edit_accessory, menuLabel);
     Screen_AttachNode(&m->label, (void *)m->previewPanel);
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[13]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[13]);
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[12]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[12]);
     y = pos[1];
     dy -= y;
     for (i = 0; i < 10; i++) {
         Pane_SetRoot(&m->icons[i], 0);
-        Picture_Load(&m->icons[i], 0xBD0, menuIcons[0]);
+        Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[0]);
         if (i == 6) {
-            Picture_Load(&m->icons[i], 0xBD0, menuIcons[1]);
+            Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[1]);
         } else if (i == 0) {
-            Picture_Load(&m->icons[i], 0xBD0, menuIcons[3]);
+            Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[3]);
         } else if (i == 1) {
-            Picture_Load(&m->icons[i], 0xBD0, menuIcons[2]);
+            Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[2]);
         } else if (i == 2) {
-            Picture_Load(&m->icons[i], 0xBD0, menuIcons[2]);
+            Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[2]);
         } else if (i == 4) {
-            Picture_Load(&m->icons[i], 0xBD0, menuIcons[4]);
+            Picture_Load(&m->icons[i], FILE_env_player_edit_accessory, menuIcons[4]);
         }
         Screen_AttachNode(&m->icons[i], (void *)m->previewPanel);
         Pane_SetPosXY(&m->icons[i], pos[0], y);
         Picture_SetPalettes(&m->icons[i], m->bindings);
         y += dy;
     }
-    pos = Layout_GetPlace(0xBD0, menuPositions[11]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[11]);
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[10]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[10]);
     y = pos[1];
     dy -= y;
     for (i = 0; i < 10; i++) {
@@ -580,10 +581,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     LooksEditor_DrawSummary(m);
 
     s16 stepY, stepX;
-    pos = Layout_GetPlace(0xBD0, menuPositions[5]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[5]);
     stepX = pos[0];
     stepY = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[4]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[4]);
     stepX -= pos[0];
     stepY -= pos[1];
     m->panels[0] = (Obj2 *)Screen_CreatePanel((void *)Screen_GetLayer(m, 2), 0);
@@ -604,7 +605,7 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     }
     for (i = 0; i < 11; i++) {
         Pane_SetRoot(&m->items[i], 0);
-        Picture_Load(&m->items[i], 0xBD0, menuItems[i]);
+        Picture_Load(&m->items[i], FILE_env_player_edit_accessory, menuItems[i]);
         Screen_AttachNode(&m->items[i], (void *)m->panels[0]);
         m->items[i].vf10(0);
     }
@@ -614,10 +615,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     Pane_SetRoot(m->cursor, 0);
     m->cursor->vf10(0);
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[15]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[15]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[14]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[14]);
     dx -= pos[0];
     dy -= pos[1];
     m->unk16908 = (s32)Screen_CreatePanel((void *)m->panels[1], 1);
@@ -625,10 +626,10 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     ((PanelFCB4 *)m->unk16908)->vf3C(dx, dy);
     Pane_SetPosXY((void *)m->unk16908, pos[0], pos[1]);
 
-    pos = Layout_GetPlace(0xBD0, menuPositions[30]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[30]);
     dx = pos[0];
     dy = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[29]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[29]);
     dx -= pos[0];
     dy -= pos[1];
     m->unk1690C = (s32)Screen_CreatePanel((void *)m->panels[4], 1);
@@ -641,14 +642,14 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
         Screen_AttachNode(&m->rows[i], (void *)m->panels[1]);
         Pane_SetRoot(&m->slots[i], 0);
         Screen_AttachNode(&m->slots[i], (void *)m->panels[1]);
-        Picture_Load(&m->slots[i], 0xBD0, lbl_1_data_1E60[4]);
+        Picture_Load(&m->slots[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[4]);
     }
 
     s16 gridX, gridY, column;
-    pos = Layout_GetPlace(0xBD0, menuPositions[28]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[28]);
     stepX = pos[0];
     stepY = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[27]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[27]);
     x = pos[0];
     y = pos[1];
     stepX -= x;
@@ -659,18 +660,18 @@ extern "C" void LooksEditor_Build(Menu10D54 *m) {
     for (index = 0; index < 74; index++) {
         Pane_SetRoot(&m->options2[index], 0);
         Screen_AttachNode(&m->options2[index], (void *)m->panels[2]);
-        Picture_Load(&m->options2[index], 0xBD0, lbl_1_data_1E60[5]);
+        Picture_Load(&m->options2[index], FILE_env_player_edit_accessory, lbl_1_data_1E60[5]);
         Pane_SetPosXY(&m->options2[index], gridX, gridY);
         Pane_SetRoot(&m->optionLabels[index], 0);
         Screen_AttachNode(&m->optionLabels[index], (void *)&m->options2[index]);
         if ((u32)index <= 31) {
-            Picture_Load(&m->optionLabels[index], 0xBD0, lbl_1_data_1E60[6]);
+            Picture_Load(&m->optionLabels[index], FILE_env_player_edit_accessory, lbl_1_data_1E60[6]);
         } else if (index >= 39 && index <= 51) {
-            Picture_Load(&m->optionLabels[index], 0xBD0, lbl_1_data_1E60[7]);
+            Picture_Load(&m->optionLabels[index], FILE_env_player_edit_accessory, lbl_1_data_1E60[7]);
         } else if (index >= 39 && index <= 58) {
-            Picture_Load(&m->optionLabels[index], 0xBD0, lbl_1_data_1E60[8]);
+            Picture_Load(&m->optionLabels[index], FILE_env_player_edit_accessory, lbl_1_data_1E60[8]);
         } else if (index >= 59 && index <= 73) {
-            Picture_Load(&m->optionLabels[index], 0xBD0, lbl_1_data_1E60[9]);
+            Picture_Load(&m->optionLabels[index], FILE_env_player_edit_accessory, lbl_1_data_1E60[9]);
         }
         if (++column >= 8) {
             gridX = x;
@@ -1458,14 +1459,14 @@ extern "C" void LooksEditor_Update(Menu10D54 *m) {
                 m->items[6].vf10(1);
                 m->items[7].vf10(1);
                 m->items[4].vf10(0);
-                Picture_Load(&m->items[5], 0xBD0, menuNumbers[number / 100]);
-                Picture_Load(&m->items[6], 0xBD0, menuNumbers[number % 100 / 10]);
-                Picture_Load(&m->items[7], 0xBD0, menuNumbers[number % 10]);
-                pt = Layout_GetPlace(0xBD0, menuPositions[18]);
+                Picture_Load(&m->items[5], FILE_env_player_edit_accessory, menuNumbers[number / 100]);
+                Picture_Load(&m->items[6], FILE_env_player_edit_accessory, menuNumbers[number % 100 / 10]);
+                Picture_Load(&m->items[7], FILE_env_player_edit_accessory, menuNumbers[number % 10]);
+                pt = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[18]);
                 Pane_SetPosXY(&m->items[5], pt[0], pt[1]);
-                pt = Layout_GetPlace(0xBD0, menuPositions[19]);
+                pt = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[19]);
                 Pane_SetPosXY(&m->items[6], pt[0], pt[1]);
-                pt = Layout_GetPlace(0xBD0, menuPositions[20]);
+                pt = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[20]);
                 Pane_SetPosXY(&m->items[7], pt[0], pt[1]);
             } else {
                 m->items[3].vf10(0);
@@ -1633,16 +1634,16 @@ extern "C" void LooksEditor_OpenGearList(void *arg0, s32 page, s32 count, void *
     }
     ScrollBar_SetCount(m->scrollBar, m->gridRows);
     m->gridCursor = 0;
-    pos = Layout_GetPlace(0xBD0, menuPositions[17]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[17]);
     m->gridStep[0] = pos[0];
     m->gridStep[1] = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[16]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[16]);
     m->gridStep[0] -= pos[0];
     m->gridStep[1] -= pos[1];
     m->gridOrigin[0] = pos[0];
     m->gridOrigin[1] = pos[1];
-    height = Layout_GetPlace(0xBD0, menuPositions[22])[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[21]);
+    height = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[22])[1];
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[21]);
     height -= pos[1];
     ScrollBar_SetPos(m->scrollBar, pos[0], pos[1]);
     ScrollBar_SetLength(m->scrollBar, height);
@@ -1666,16 +1667,16 @@ extern "C" void LooksEditor_OpenIconList(void *arg0, s32 count, void *ids) {
     }
     ScrollBar_SetCount(m->scrollBar, m->gridRows);
     m->gridCursor = 0;
-    pos = Layout_GetPlace(0xBD0, menuPositions[24]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[24]);
     m->gridStep[0] = pos[0];
     m->gridStep[1] = pos[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[23]);
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[23]);
     m->gridStep[0] -= pos[0];
     m->gridStep[1] -= pos[1];
     m->gridOrigin[0] = pos[0];
     m->gridOrigin[1] = pos[1];
-    height = Layout_GetPlace(0xBD0, menuPositions[26])[1];
-    pos = Layout_GetPlace(0xBD0, menuPositions[25]);
+    height = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[26])[1];
+    pos = Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[25]);
     height -= pos[1];
     ScrollBar_SetPos(m->scrollBar, pos[0], pos[1]);
     ScrollBar_SetLength(m->scrollBar, height);
@@ -1710,8 +1711,8 @@ extern "C" s32 LooksEditor_DrawList(void *arg0, s32 value) {
         if (m->table) {
             if (m->table[index]) {
                 m->rows[i].vf10(1);
-                Picture_Load(&m->rows[i], 0xBD0, lbl_1_data_1E60[m->gridPage]);
-                m->gridResources[i] = FileData_LoadPalette(0xBD0, m->table[index]);
+                Picture_Load(&m->rows[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[m->gridPage]);
+                m->gridResources[i] = FileData_LoadPalette(FILE_env_player_edit_accessory, m->table[index]);
                 m->gridBindings[i].count = 1;
                 m->gridBindings[i].resource = &m->gridResources[i];
                 Picture_SetPalettes(&m->rows[i], &m->gridBindings[i]);
@@ -1720,7 +1721,7 @@ extern "C" s32 LooksEditor_DrawList(void *arg0, s32 value) {
             }
         } else {
             m->rows[i].vf10(1);
-            Picture_Load(&m->rows[i], 0xBD0, m->gridTop[index]);
+            Picture_Load(&m->rows[i], FILE_env_player_edit_accessory, m->gridTop[index]);
         }
         Pane_SetPosXY(&m->rows[i], x, y);
         Pane_SetPosXY(&m->slots[i], x, y);
@@ -1918,26 +1919,26 @@ extern "C" void LooksEditor_DrawOptionNumbers(void *arg)
     s32 i;
     s16 column;
 
-    Layout_GetPlace(0xBD0, menuPositions[28]);
-    Layout_GetPlace(0xBD0, menuPositions[27]);
+    Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[28]);
+    Layout_GetPlace(FILE_env_player_edit_accessory, menuPositions[27]);
     column = 0;
     for (i = 0; i < m->count; i++) {
         if (m->row != -1) {
             switch (m->row) {
             case 1:
-                Picture_Load(&m->optionLabels[i], 0xBD0, lbl_1_data_1E60[7]);
+                Picture_Load(&m->optionLabels[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[7]);
                 break;
             case 2:
-                Picture_Load(&m->optionLabels[i], 0xBD0, lbl_1_data_1E60[7]);
+                Picture_Load(&m->optionLabels[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[7]);
                 break;
             case 0:
-                Picture_Load(&m->optionLabels[i], 0xBD0, lbl_1_data_1E60[8]);
+                Picture_Load(&m->optionLabels[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[8]);
                 break;
             case 4:
-                Picture_Load(&m->optionLabels[i], 0xBD0, lbl_1_data_1E60[9]);
+                Picture_Load(&m->optionLabels[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[9]);
                 break;
             default:
-                Picture_Load(&m->optionLabels[i], 0xBD0, lbl_1_data_1E60[6]);
+                Picture_Load(&m->optionLabels[i], FILE_env_player_edit_accessory, lbl_1_data_1E60[6]);
                 break;
             }
         }

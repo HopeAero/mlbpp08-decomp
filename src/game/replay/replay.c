@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1998,7 +1999,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[0] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[0], 0xC, 0x40000020);
+        SceneObject_SetShape(self->props[0], FILE_model_game, 0x40000020);
         Node3D_SetScale(self->props[0], Math_SetVec4(scale, 0.56529f, 0.56529f, 0.56529f));
         ModelNode_SetRenderState(self->props[0], look);
         self->props[0]->show(0);
@@ -2012,7 +2013,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[1] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group74);
-        SceneObject_SetShape(self->props[1], 0xC, 0x40003400);
+        SceneObject_SetShape(self->props[1], FILE_model_game, 0x40003400);
         Node3D_SetScale(self->props[1], Math_SetVec4(scale, 0.56529f, 0.0f, 0.56529f));
         ModelNode_SetRenderState(self->props[1], look);
         self->props[1]->show(0);
@@ -2027,7 +2028,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[2] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[2], 0xC, 0x400128A0);
+        SceneObject_SetShape(self->props[2], FILE_model_game, 0x400128A0);
         self->props[2]->pos[0] = fn_1_530598((int *)self->data->pitcher) != 0 ? 8.78f : -8.78f;
         mound = GLOBAL_52CE5C->mode == 2 ? 0.25f - self->data->mound : 0.0f;
         self->props[2]->pos[1] = 2.88f - mound;
@@ -2041,7 +2042,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[3] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[3], 0x6A1, 0x400422D4);
+        SceneObject_SetShape(self->props[3], FILE_PWM_mdl_main_Common, 0x400422D4);
         self->props[3]->show(0);
     }
     {
@@ -2050,7 +2051,7 @@ extern "C" void Replay_BuildPitchModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[4] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group74);
-        SceneObject_SetShape(self->props[4], 0x6A1, 0x40053E3C);
+        SceneObject_SetShape(self->props[4], FILE_PWM_mdl_main_Common, 0x40053E3C);
         self->props[4]->show(0);
         look = (Model_52C8A4 *)RenderState_GetUnlit();
         ModelNode_SetRenderState(self->props[4], look);
@@ -2154,7 +2155,7 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[5] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[5], 0xC, 0x400045E0);
+        SceneObject_SetShape(self->props[5], FILE_model_game, 0x400045E0);
         Vec4_Set(self->props[5]->colour, 1.0188066f, 1.0188066f, 1.0188066f, 1.0f);
         Node_SetDrawPass(self->props[5], 5);
         self->props[5]->show(0);
@@ -2162,7 +2163,7 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[6] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, self->group70);
-        SceneObject_SetShape(self->props[6], 0xC, 0x400045E0);
+        SceneObject_SetShape(self->props[6], FILE_model_game, 0x400045E0);
         Vec4_Set(self->props[6]->colour, 1.0579915f, 1.0579915f, 1.0579915f, 1.0f);
         Node_SetDrawPass(self->props[6], 5);
         self->props[6]->show(0);
@@ -2179,7 +2180,7 @@ extern "C" void Replay_BuildHitModels(void *arg0) {
         if (p != 0) p = ModelNode_Init(p);
         self->props[7] = (Model_52C8A4 *)p;
         Screen_AttachNode(p, group);
-        SceneObject_SetShape(self->props[7], 0xC, 0x40003400);
+        SceneObject_SetShape(self->props[7], FILE_model_game, 0x40003400);
         Vec4_Set(self->props[7]->colour, 1.7241344f, 0.0f, 1.7241344f, 1.0f);
         Node_SetAlpha(self->props[7], Model_GetRoundShadowOpacity());
         Node_SetDrawPass(self->props[7], 5);
@@ -2382,7 +2383,7 @@ void Replay_SetPitchLights(void *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 *e;
     void *p;
-    e = (f32 *)((u8 *)FileData_GetAddress(0xbff, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
+    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
     if (((Replay *)arg0)->unk50 == 0) {
         p = Memory_New(0x40);
         if (p != 0) {
@@ -2423,7 +2424,7 @@ void Replay_SetHitLights(void *arg0) {
     f32 c[4] __attribute__((aligned(16)));
     f32 *e;
     void *p;
-    e = (f32 *)((u8 *)FileData_GetAddress(0xbff, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
+    e = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + *(s32 *)(((Replay *)arg0)->unk48 + 0x36074) * 0x3c);
     if (((Replay *)arg0)->unk50 == 0) {
         p = Memory_New(0x40);
         if (p != 0) {

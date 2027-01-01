@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -239,67 +240,68 @@ typedef struct Scene_3335B4 {
     Widget_3335B4 *playerScores[37]; /* 0x9ABC */
 } Scene_3335B4;
 
-const s32 layouts_3335B4[6] = { 0x342, 0x340, 0x33F, 0x687, 0xBDD, 0x0 };
+const s32 layouts_3335B4[6] = { FILE_env_homerun_ranking, FILE_env_homerun_parts, FILE_env_homerun_mainmenu,
+    FILE_env_team_logo, FILE_env_team_logo_bg, 0x0 };
 const Place_3335B4 images_3335B4[16] = {
-    { 0x400A9A28, 0x340 },
-    { 0x40031054, 0x342 },
-    { 0x40000300, 0x342 },
-    { 0x40041500, 0x342 },
-    { 0x40030C44, 0x342 },
-    { 0x400B9FE4, 0x340 },
-    { 0x400BA02C, 0x340 },
-    { 0x400BA074, 0x340 },
-    { 0x400CA914, 0x340 },
-    { 0x400CA95C, 0x340 },
-    { 0x400BA4AC, 0x340 },
-    { 0x400BA0BC, 0x340 },
-    { 0x400BA104, 0x340 },
-    { 0x400BA14C, 0x340 },
-    { 0x400CA914, 0x340 },
-    { 0x400CA95C, 0x340 },
+    { 0x400A9A28, FILE_env_homerun_parts },
+    { 0x40031054, FILE_env_homerun_ranking },
+    { 0x40000300, FILE_env_homerun_ranking },
+    { 0x40041500, FILE_env_homerun_ranking },
+    { 0x40030C44, FILE_env_homerun_ranking },
+    { 0x400B9FE4, FILE_env_homerun_parts },
+    { 0x400BA02C, FILE_env_homerun_parts },
+    { 0x400BA074, FILE_env_homerun_parts },
+    { 0x400CA914, FILE_env_homerun_parts },
+    { 0x400CA95C, FILE_env_homerun_parts },
+    { 0x400BA4AC, FILE_env_homerun_parts },
+    { 0x400BA0BC, FILE_env_homerun_parts },
+    { 0x400BA104, FILE_env_homerun_parts },
+    { 0x400BA14C, FILE_env_homerun_parts },
+    { 0x400CA914, FILE_env_homerun_parts },
+    { 0x400CA95C, FILE_env_homerun_parts },
 };
 const Place_3335B4 cursorPlaces_3335B4[4] = {
-    { 0x400A97C0, 0x340 },
-    { 0x400A97C4, 0x340 },
-    { 0x400A97C8, 0x340 },
-    { 0x400A97CC, 0x340 },
+    { 0x400A97C0, FILE_env_homerun_parts },
+    { 0x400A97C4, FILE_env_homerun_parts },
+    { 0x400A97C8, FILE_env_homerun_parts },
+    { 0x400A97CC, FILE_env_homerun_parts },
 };
 /* scroll bar of each list: where it starts and where it ends (the code uses the numbers) */
 const Place_3335B4 lbl_1_rodata_269D8[4] = {
-    { 0x40000064, 0x342 },
-    { 0x400309D0, 0x342 },
-    { 0x40000068, 0x342 },
-    { 0x400309D4, 0x342 },
+    { 0x40000064, FILE_env_homerun_ranking },
+    { 0x400309D0, FILE_env_homerun_ranking },
+    { 0x40000068, FILE_env_homerun_ranking },
+    { 0x400309D4, FILE_env_homerun_ranking },
 };
 /* images of the ordinal suffix: 1st, 2nd, 3rd and the others */
 s32 suffixes_3335B4[4] = { 0x400CA9A4, 0x400CA9EC, 0x400CAA34, 0x400CAA7C };
 Place_3335B4 batterRowPlaces_3335B4[4] = {
-    { 0x40000054, 0x342 },
-    { 0x40000058, 0x342 },
-    { 0x4000005C, 0x342 },
-    { 0x40000060, 0x342 },
+    { 0x40000054, FILE_env_homerun_ranking },
+    { 0x40000058, FILE_env_homerun_ranking },
+    { 0x4000005C, FILE_env_homerun_ranking },
+    { 0x40000060, FILE_env_homerun_ranking },
 };
-Place_3335B4 titlePlace_3335B4 = { 0x40000050, 0x342 };
-Place_3335B4 batterRankPlace_3335B4 = { 0x400CA7A0, 0x340 };
-Place_3335B4 batterNumberPlace_3335B4 = { 0x400CA7A4, 0x340 };
-Place_3335B4 batterRatePlace_3335B4 = { 0x400B9CD8, 0x340 };
-Place_3335B4 batterScorePlace_3335B4 = { 0x400B9CDC, 0x340 };
-Place_3335B4 batterTeamPlace_3335B4 = { 0x400B9CE8, 0x340 };
-Place_3335B4 batterNamePlace_3335B4 = { 0x400B9CE0, 0x340 };
-Place_3335B4 batterIconPlace_3335B4 = { 0x400B9CE4, 0x340 };
-Place_3335B4 playerNumberPlace_3335B4 = { 0x400CA7A8, 0x340 };
-Place_3335B4 playerScorePlace_3335B4 = { 0x400B9CF4, 0x340 };
-Place_3335B4 playerTeamPlace_3335B4 = { 0x400B9CEC, 0x340 };
-Place_3335B4 playerNamePlace_3335B4 = { 0x400B9CF8, 0x340 };
-Place_3335B4 playerIconPlace_3335B4 = { 0x400B9CFC, 0x340 };
+Place_3335B4 titlePlace_3335B4 = { 0x40000050, FILE_env_homerun_ranking };
+Place_3335B4 batterRankPlace_3335B4 = { 0x400CA7A0, FILE_env_homerun_parts };
+Place_3335B4 batterNumberPlace_3335B4 = { 0x400CA7A4, FILE_env_homerun_parts };
+Place_3335B4 batterRatePlace_3335B4 = { 0x400B9CD8, FILE_env_homerun_parts };
+Place_3335B4 batterScorePlace_3335B4 = { 0x400B9CDC, FILE_env_homerun_parts };
+Place_3335B4 batterTeamPlace_3335B4 = { 0x400B9CE8, FILE_env_homerun_parts };
+Place_3335B4 batterNamePlace_3335B4 = { 0x400B9CE0, FILE_env_homerun_parts };
+Place_3335B4 batterIconPlace_3335B4 = { 0x400B9CE4, FILE_env_homerun_parts };
+Place_3335B4 playerNumberPlace_3335B4 = { 0x400CA7A8, FILE_env_homerun_parts };
+Place_3335B4 playerScorePlace_3335B4 = { 0x400B9CF4, FILE_env_homerun_parts };
+Place_3335B4 playerTeamPlace_3335B4 = { 0x400B9CEC, FILE_env_homerun_parts };
+Place_3335B4 playerNamePlace_3335B4 = { 0x400B9CF8, FILE_env_homerun_parts };
+Place_3335B4 playerIconPlace_3335B4 = { 0x400B9CFC, FILE_env_homerun_parts };
 Place_3335B4 playerRowPlaces_3335B4[7] = {
-    { 0x400309B4, 0x342 },
-    { 0x400309B8, 0x342 },
-    { 0x400309BC, 0x342 },
-    { 0x400309C0, 0x342 },
-    { 0x400309C4, 0x342 },
-    { 0x400309C8, 0x342 },
-    { 0x400309CC, 0x342 },
+    { 0x400309B4, FILE_env_homerun_ranking },
+    { 0x400309B8, FILE_env_homerun_ranking },
+    { 0x400309BC, FILE_env_homerun_ranking },
+    { 0x400309C0, FILE_env_homerun_ranking },
+    { 0x400309C4, FILE_env_homerun_ranking },
+    { 0x400309C8, FILE_env_homerun_ranking },
+    { 0x400309CC, FILE_env_homerun_ranking },
 };
 
 extern "C" {
@@ -1375,9 +1377,9 @@ extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
             }
             NumberText_SetValue(self->batterRanks[i], rank, 1, 0);
             if (rank < 4) {
-                Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[rank - 1]);
+                Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[rank - 1]);
             } else {
-                Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[3]);
+                Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[3]);
             }
             NumberText_SetValue(self->batterNumbers[i], HomeRunMode_GetRankingEntry(i)->number, 1, 0);
             NumberText_SetValue(self->batterRates[i], (s32)(3.2808f * HomeRunMode_GetRankingEntry(i)->rate), 1, 0);
@@ -1388,7 +1390,7 @@ extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
             ((Icon_3335B4 *)self->batterIcons[i])->SetPosition(HomeRunMode_GetRankingEntry(i)->position);
             visible = Picture_IsAutoPos(&self->batterTeams[i]);
             Picture_SetAutoPos(&self->batterTeams[i], 0);
-            Picture_Load(&self->batterTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
+            Picture_Load(&self->batterTeams[i], FILE_env_homerun_parts, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
             Picture_SetAutoPos(&self->batterTeams[i], visible);
         }
     } else {
@@ -1413,9 +1415,9 @@ extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
             NumberText_SetValue(self->batterRanks[i], rank, 1, 0);
             NumberText_SetValue(self->batterNumbers[i], HomeRunMode_GetPointsRow(0)[i].number, 1, 0);
             if (rank < 4) {
-                Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[rank - 1]);
+                Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[rank - 1]);
             } else {
-                Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[3]);
+                Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[3]);
             }
             NumberText_SetValue(self->batterRates[i], (s32)(3.2808f * HomeRunMode_GetPointsRow(0)[i].rate), 1, 0);
             NumberText_SetValue(self->batterScores[i], HomeRunMode_GetPointsRow(0)[i].score, 1, 0);
@@ -1425,7 +1427,7 @@ extern "C" void HomeRunRecordMenu_FillRanking(Scene_3335B4 *self) {
             ((Icon_3335B4 *)self->batterIcons[i])->SetPosition(HomeRunMode_GetPointsRow(0)[i].position);
             visible = Picture_IsAutoPos(&self->batterTeams[i]);
             Picture_SetAutoPos(&self->batterTeams[i], 0);
-            Picture_Load(&self->batterTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetPointsRow(0)[i].team));
+            Picture_Load(&self->batterTeams[i], FILE_env_homerun_parts, HomeRunMode_GetTeamPicture(HomeRunMode_GetPointsRow(0)[i].team));
             Picture_SetAutoPos(&self->batterTeams[i], visible);
         }
     }
@@ -1498,7 +1500,7 @@ extern "C" void HomeRunRecordMenu_FillClubs(Scene_3335B4 *self) {
         /* the game asks and hides the icon of the other list here */
         visible = Picture_IsAutoPos(&self->batterTeams[i]);
         Picture_SetAutoPos(&self->batterTeams[i], 0);
-        Picture_Load(&self->playerTeams[i], 0x340, HomeRunMode_GetTeamPicture(player->team));
+        Picture_Load(&self->playerTeams[i], FILE_env_homerun_parts, HomeRunMode_GetTeamPicture(player->team));
         Picture_SetAutoPos(&self->batterTeams[i], visible);
         s16 *place = Layout_GetPlace(playerTeamPlace_3335B4.layout, playerTeamPlace_3335B4.item);
         Pane_SetPosXY(&self->playerTeams[i], place[0], place[1]);
@@ -1557,7 +1559,7 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         Pane_SetRect(&self->batterRows[i], &window);
         Pane_SetClipping(&self->batterRows[i], 1);
         NumberStyle_3366AC style;
-        style.layout = 0x33F;
+        style.layout = FILE_env_homerun_mainmenu;
         style.x = 0;
         style.y = 0;
         style.width = 17;
@@ -1583,9 +1585,9 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         Screen_AttachNode(&self->batterSuffixes[i], (void *)&self->batterRows[i]);
         Pane_SetRoot(&self->batterSuffixes[i], 0);
         if (rank < 4) {
-            Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[rank - 1]);
+            Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[rank - 1]);
         } else {
-            Picture_Load(&self->batterSuffixes[i], 0x340, suffixes_3335B4[3]);
+            Picture_Load(&self->batterSuffixes[i], FILE_env_homerun_parts, suffixes_3335B4[3]);
         }
         self->batterNumbers[i] = (Widget_3335B4 *)NumberText_CreateWithStyle(&self->batterRows[i], &style, 3);
         Pane_SetRoot(self->batterNumbers[i], 0);
@@ -1625,7 +1627,7 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
         self->batterIcons[i]->SetVisible(1);
         place = Layout_GetPlace(batterIconPlace_3335B4.layout, batterIconPlace_3335B4.item);
         Pane_SetPosXY(self->batterIcons[i], place[0], place[1]);
-        Picture_Load(&self->batterTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
+        Picture_Load(&self->batterTeams[i], FILE_env_homerun_parts, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
         Pane_SetRoot(&self->batterTeams[i], 0);
         Screen_AttachNode(&self->batterTeams[i], (void *)&self->batterRows[i]);
         place = Layout_GetPlace(batterTeamPlace_3335B4.layout, batterTeamPlace_3335B4.item);
@@ -1641,8 +1643,8 @@ extern "C" void HomeRunRecordMenu_BuildRanking(Scene_3335B4 *self) {
     self->marks[0].SetVisible(0);
     Screen_AttachNode(&self->batterPane, (void *)Screen_GetLayer(self, 9));
     self->batterPaneImage = (Widget_3335B4 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->batterPaneImage, 0x342, 0x40000300);
-    SurfBuilder_AddGroup(self->batterPaneImage, 0x342, 0x40031054);
+    SurfBuilder_AddGroup(self->batterPaneImage, FILE_env_homerun_ranking, 0x40000300);
+    SurfBuilder_AddGroup(self->batterPaneImage, FILE_env_homerun_ranking, 0x40031054);
     Picture_SetData(&self->batterPane, SurfBuilder_Build(self->batterPaneImage, 1));
     self->batterPane.SetVisible(1);
 }
@@ -1656,7 +1658,7 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
     Math_SetRect(&window, 0.0f, 120.0f, Layout_GetWidth(), 410.0f);
     s32 next = 0;
     NumberStyle_3366AC style;
-    style.layout = 0x33F;
+    style.layout = FILE_env_homerun_mainmenu;
     style.x = 0;
     style.y = 0;
     style.width = 17;
@@ -1691,7 +1693,7 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
         Pane_SetRect(&self->playerRows[i], &window);
         Pane_SetClipping(&self->playerRows[i], 1);
         /* the game takes the team from the list of batters */
-        Picture_Load(&self->playerTeams[i], 0x340, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
+        Picture_Load(&self->playerTeams[i], FILE_env_homerun_parts, HomeRunMode_GetTeamPicture(HomeRunMode_GetRankingEntry(i)->team));
         Pane_SetRoot(&self->playerTeams[i], 0);
         Screen_AttachNode(&self->playerTeams[i], (void *)&self->playerRows[i]);
         place = Layout_GetPlace(playerTeamPlace_3335B4.layout, playerTeamPlace_3335B4.item);
@@ -1725,7 +1727,7 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
     s32 markItems[4] = { 0x400BA3D4, 0x400BA41C, 0x400BA464, 0x400BA4AC };
     self->markImages[1] = (Widget_3335B4 *)SurfBuilder_Create(0x40);
     for (u8 k = 0; k < 3; k++) {
-        SurfBuilder_AddFromFile(self->markImages[1], 0x340, markItems[k]);
+        SurfBuilder_AddFromFile(self->markImages[1], FILE_env_homerun_parts, markItems[k]);
     }
     Screen_AttachNode(&self->marks[1], (void *)Screen_GetLayer(self, 13));
     Picture_SetData(&self->marks[1], SurfBuilder_Build(self->markImages[1], 1));
@@ -1733,8 +1735,8 @@ extern "C" void HomeRunRecordMenu_BuildClubs(Scene_3335B4 *self) {
     self->marks[1].SetVisible(0);
     Screen_AttachNode(&self->playerPane, (void *)Screen_GetLayer(self, 9));
     self->playerPaneImage = (Widget_3335B4 *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->playerPaneImage, 0x342, 0x40030C44);
-    SurfBuilder_AddGroup(self->playerPaneImage, 0x342, 0x40041500);
+    SurfBuilder_AddGroup(self->playerPaneImage, FILE_env_homerun_ranking, 0x40030C44);
+    SurfBuilder_AddGroup(self->playerPaneImage, FILE_env_homerun_ranking, 0x40041500);
     Picture_SetData(&self->playerPane, SurfBuilder_Build(self->playerPaneImage, 1));
     self->playerPane.SetVisible(1);
 }
@@ -1752,7 +1754,7 @@ extern "C" void HomeRunRecordMenu_BuildParts(Scene_3335B4 *self) {
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 14, 4);
-    fn_1_E5030(self, 0x340, 0x400A9A28);
+    fn_1_E5030(self, FILE_env_homerun_parts, 0x400A9A28);
     HomeRunRecordMenu_BuildRanking(self);
     HomeRunRecordMenu_BuildClubs(self);
     self->cursor = (Widget_3335B4 *)StretchFrame_New(fn_1_CC724(self), 0);
@@ -1761,8 +1763,8 @@ extern "C" void HomeRunRecordMenu_BuildParts(Scene_3335B4 *self) {
     self->cursor->SetVisible(0);
     s16 *place = Layout_GetPlace(cursorPlaces_3335B4[self->cursorOrder].layout, cursorPlaces_3335B4[self->cursorOrder].item);
     StretchFrame_SetPos(self->cursor, place[0], place[1]);
-    s16 *top = Layout_GetPlace(0x342, 0x40000064);
-    s16 *bottom = Layout_GetPlace(0x342, 0x40000068);
+    s16 *top = Layout_GetPlace(FILE_env_homerun_ranking, 0x40000064);
+    s16 *bottom = Layout_GetPlace(FILE_env_homerun_ranking, 0x40000068);
     self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 11), self->batterCount, 4, 3, bottom[1] - top[1], 0, 1, 0.125f);
     ScrollBar_SetPos(self->scrollBar, top[0], top[1]);
     ScrollBar_Show(self->scrollBar, 0);

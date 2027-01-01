@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
@@ -677,7 +678,7 @@ extern "C" void ShopItem_LoadTable(void) {
     extern s32 strcmp(void *, const char *);
     extern Ent6D548C gShopItemTable[0x16F];
     extern u32 gShopItems;
-    File6D548C *file = (File6D548C *)FileLoader_GetBuffer(Engine_GetFiles(), 0xD5A);
+    File6D548C *file = (File6D548C *)FileLoader_GetBuffer(Engine_GetFiles(), FILE_ShopItem_EE);
     Ent6D548C *src = file->entries;
     Hdr6D548C hdr;
     s32 i;

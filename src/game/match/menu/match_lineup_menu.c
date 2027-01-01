@@ -1,5 +1,6 @@
 /* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -37,7 +38,9 @@
 #include "game/match/hud/inning_board.h"
 extern const s32 gMatchLineupMenuFiles[13];
 /* Graphics archives of the in-match lineup screen, ended by 0. */
-const s32 gMatchLineupMenuFiles[13] = { 0x1F, 0x687, 0xBDD, 0x69B, 0x6B0, 0x64C, 0x689, 0xD5, 0x219, 0x29F, 0x7BF, 0x463, 0 };
+const s32 gMatchLineupMenuFiles[13] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_order_common, FILE_env_time_parts, FILE_env_time_score, FILE_env_ability_chr, FILE_env_scoreboard,
+    FILE_env_arrange_teamflag, FILE_env_ability_plate, FILE_env_special_ability, FILE_env_sbo_count, 0 };
 
 extern void *lbl_1_data_65218[];
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -362,7 +365,7 @@ void MatchLineupMenu_LoadFiles(void *arg0) {
     }
     Scene_SetFiles(Scene_GetManager(), (void *)gMatchLineupMenuFiles, 1);
     if (Match_GetGameMode() == 11) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -1009,7 +1012,7 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     for (i = 0; i < 2; i++) {
         Vec25CE88 p0;
         Math_ClearVec4(&p0);
-        Layout_LoadPoint(&p0, 0x64C, ids[i]);
+        Layout_LoadPoint(&p0, FILE_env_time_score, ids[i]);
         *(void **)(self + 0x35C0 + i * 4) = ((void *(*)(s32, s32))Screen_CreateButtonIcon)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 13), kind[i]);
         Pane_SetRoot(*(void **)(self + 0x35C0 + i * 4), 0);
         Pane_SetPosXY(*(void **)(self + 0x35C0 + i * 4), p0.x, p0.y);
@@ -1020,25 +1023,25 @@ extern "C" void MatchLineupMenu_BuildParts(Unk25C8AC *arg0) {
     Vec25CE88 p1;
     Math_ClearVec4(&p1);
     if (((u8 (*)(void))Match_GetBattingSide)() == 0) {
-        Layout_LoadPoint(&p1, 0x64C, noticePlace25B6F4);
-        ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, 0x64C, noticePicture25B6F4, 10, p1.x, p1.y);
+        Layout_LoadPoint(&p1, FILE_env_time_score, noticePlace25B6F4);
+        ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, FILE_env_time_score, noticePicture25B6F4, 10, p1.x, p1.y);
     } else {
-        Layout_LoadPoint(&p1, 0x64C, widePlace25B6F4);
-        ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, 0x64C, noticePicture25B6F4, 9, p1.x, p1.y);
+        Layout_LoadPoint(&p1, FILE_env_time_score, widePlace25B6F4);
+        ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, FILE_env_time_score, noticePicture25B6F4, 9, p1.x, p1.y);
     }
     Vec25CE88 p2;
     Math_ClearVec4(&p2);
-    Layout_LoadPoint(&p2, 0x64C, guidePlace25B6F4);
-    ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, 0x64C, guidePicture25B6F4, 13, p2.x, p2.y);
+    Layout_LoadPoint(&p2, FILE_env_time_score, guidePlace25B6F4);
+    ((void (*)(void *, s32, s32, s32, f32, f32))Screen_AddPictureAt)(self, FILE_env_time_score, guidePicture25B6F4, 13, p2.x, p2.y);
     Vec25CE88 p3;
     Math_ClearVec4(&p3);
-    Layout_LoadPoint(&p3, 0x64C, cursorPlace25B6F4);
+    Layout_LoadPoint(&p3, FILE_env_time_score, cursorPlace25B6F4);
     *(void **)(self + 0x35D0) = ((void *(*)(void *, s32, f32, f32))InningBoard_AddFlatLogos)(self, ((s32 (*)(void *, s32))Screen_GetLayer)(self, 12), p3.x, p3.y);
     ((void (*)(void *, s32))fn_1_1B332C)(*(void **)(self + 0x35D0), 0);
     ((void (*)(void *, s32))fn_1_A52D0)(*(void **)(self + 0x35D0), 1);
     Vec25CE88 p4;
     Math_ClearVec4(&p4);
-    Layout_LoadPoint(&p4, 0x64C, timePlace25B6F4);
+    Layout_LoadPoint(&p4, FILE_env_time_score, timePlace25B6F4);
     *(void **)(self + 0x35CC) = ((void *(*)(s32, s32))CountPanel_Add)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 12), 0);
     Pane_SetRoot(*(void **)(self + 0x35CC), 0);
     Pane_SetPosXY(*(void **)(self + 0x35CC), p4.x, p4.y);
@@ -1079,7 +1082,7 @@ extern "C" void MatchLineupMenu_BuildCenterButtons(Unk25C8AC *arg0) {
     s32 kind[5];
     Vec25D1B8 p0;
     Math_ClearVec4(&p0);
-    Layout_LoadPoint(&p0, 0x64C, framePlace25B6F4);
+    Layout_LoadPoint(&p0, FILE_env_time_score, framePlace25B6F4);
     *(void **)(self + 0x35BC) = ((void *(*)(s32, s32))Screen_CreatePanel)(((s32 (*)(void *, s32))Screen_GetLayer)(self, 1), 0);
     Pane_SetRoot(*(void **)(self + 0x35BC), 0);
     (*(W25D1B8 **)(self + 0x35BC))->vf3C(95.0f, 203.0f);
@@ -1091,21 +1094,21 @@ extern "C" void MatchLineupMenu_BuildCenterButtons(Unk25C8AC *arg0) {
     Math_ClearVec4(&pos[3]);
     Math_ClearVec4(&pos[4]);
     if (!(((Bits25BF84 *)((u32 *(*)(void))Match_GetRules)())->f)) {
-        Layout_LoadPoint(&pos[0], 0x64C, buttonPlaces125B6F4[0]);
-        Layout_LoadPoint(&pos[1], 0x64C, buttonPlaces225B6F4[0]);
-        Layout_LoadPoint(&pos[2], 0x64C, buttonPlaces325B6F4[0]);
-        Layout_LoadPoint(&pos[3], 0x64C, buttonPlaces425B6F4[0]);
+        Layout_LoadPoint(&pos[0], FILE_env_time_score, buttonPlaces125B6F4[0]);
+        Layout_LoadPoint(&pos[1], FILE_env_time_score, buttonPlaces225B6F4[0]);
+        Layout_LoadPoint(&pos[2], FILE_env_time_score, buttonPlaces325B6F4[0]);
+        Layout_LoadPoint(&pos[3], FILE_env_time_score, buttonPlaces425B6F4[0]);
         if (((s32 (*)(void))MatchSub_IsFielding)() != 0) {
             kind[0] = 15; kind[1] = 14; kind[2] = 11; kind[3] = 16; kind[4] = 20;
         } else {
             kind[0] = 15; kind[1] = 12; kind[2] = 13; kind[3] = 16; kind[4] = 20;
         }
     } else {
-        Layout_LoadPoint(&pos[0], 0x64C, buttonPlaces125B6F4[1]);
-        Layout_LoadPoint(&pos[1], 0x64C, buttonPlaces225B6F4[1]);
-        Layout_LoadPoint(&pos[2], 0x64C, buttonPlaces325B6F4[1]);
-        Layout_LoadPoint(&pos[3], 0x64C, buttonPlaces425B6F4[1]);
-        Layout_LoadPoint(&pos[4], 0x64C, buttonPlaces525B6F4[1]);
+        Layout_LoadPoint(&pos[0], FILE_env_time_score, buttonPlaces125B6F4[1]);
+        Layout_LoadPoint(&pos[1], FILE_env_time_score, buttonPlaces225B6F4[1]);
+        Layout_LoadPoint(&pos[2], FILE_env_time_score, buttonPlaces325B6F4[1]);
+        Layout_LoadPoint(&pos[3], FILE_env_time_score, buttonPlaces425B6F4[1]);
+        Layout_LoadPoint(&pos[4], FILE_env_time_score, buttonPlaces525B6F4[1]);
         if (((s32 (*)(void))MatchSub_IsFielding)() != 0) {
             kind[0] = 15; kind[1] = 14; kind[2] = 11; kind[3] = 16; kind[4] = 17;
         } else {
@@ -1185,7 +1188,7 @@ extern "C" void MatchLineupMenu_BuildSideLists(u8 *self) {
         Side25D5D4 *sd = (Side25D5D4 *)s;
         u32 *ids = kind[i];
         Pane_SetRoot(s, 0);
-        Layout_LoadPoint(&a, 0x64C, ids[0]);
+        Layout_LoadPoint(&a, FILE_env_time_score, ids[0]);
         sd->x2a0 = (W25D5D4 *)((void *(*)(void *, s32))Screen_CreatePanel)(s, 0);
         Pane_SetRoot(sd->x2a0, 0);
         sd->x2a0->vf3C(201.0f, 316.0f);
@@ -1203,9 +1206,9 @@ extern "C" void MatchLineupMenu_BuildSideLists(u8 *self) {
         Math_ClearVec4(&d);
         Math_ClearVec4(&e);
         Math_ClearVec4(&f);
-        Layout_LoadPoint(&d, 0x64C, ids[3]);
-        Layout_LoadPoint(&e, 0x64C, ids[5]);
-        Layout_LoadPoint(&f, 0x64C, ids[4]);
+        Layout_LoadPoint(&d, FILE_env_time_score, ids[3]);
+        Layout_LoadPoint(&e, FILE_env_time_score, ids[5]);
+        Layout_LoadPoint(&f, FILE_env_time_score, ids[4]);
         s32 j;
         for (j = 0; j < 10; j++) {
             f32 y = d.y + (f32)(j * PlayerPlate_GetHeight());
@@ -1232,8 +1235,8 @@ extern "C" void MatchLineupMenu_BuildSideLists(u8 *self) {
             Pane_SetPosXY(q, d.x, d.y + (f32)(k * PlayerPlate_GetHeight()));
             sd->list.vf10((s32)q);
         }
-        Layout_LoadPoint(&b, 0x64C, ids[1]);
-        Layout_LoadPoint(&c, 0x64C, ids[2]);
+        Layout_LoadPoint(&b, FILE_env_time_score, ids[1]);
+        Layout_LoadPoint(&c, FILE_env_time_score, ids[2]);
         sd->x2a4 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(self, s, 0x28, 10, 9, (s32)(c.y - b.y), 0, 0, 0.125f);
         Pane_SetRoot(((void *(*)(void *))fn_1_10D1C)(sd->x2a4), 0);
         ((void (*)(void *, f32, f32))ScrollBar_SetPos)(sd->x2a4, b.x, b.y);

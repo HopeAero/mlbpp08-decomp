@@ -374,11 +374,11 @@ void ScrollList_Build(void *arg0) {
 void ScrollList_Init(void *, s32, void *, void *, s32, s32, s32);
 #pragma use_lmw_stmw on
 /* Sets up a scrolling list's spacing and starting position from layout coordinates. */
-void ScrollList_InitByIds(void *arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
+void ScrollList_InitByIds(void *arg0, s32 arg1, void *file, s32 *arg3, s32 arg4, s32 arg5, s32 arg6) {
     f32 b[4] __attribute__((aligned(16)));
     f32 a[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(a, arg2, *arg3);
-    SeasonLayout_GetPictureSpanByPair(b, arg2, arg3);
+    SeasonLayout_GetPicturePosition(a, file, *arg3);
+    SeasonLayout_GetPictureSpanByPair(b, file, arg3);
     ScrollList_Init(arg0, arg1, b, a, arg4, arg5, arg6);
 }
 

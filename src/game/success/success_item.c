@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -1726,7 +1727,7 @@ extern "C" void SuccessEquipMenu_Build(Menu1E92EC *self) {
     if (mgr != 0) {
         SuccessWindow_AddTitleBar((void *)mgr, self->text);
     }
-    SuccessWindow_DrawPictureList(self->window[0], (s32)self->text, 0x10F1, ((u8 *)lbl_1_data_500D8));
+    SuccessWindow_DrawPictureList(self->window[0], (s32)self->text, FILE_ScsItemEqp, ((u8 *)lbl_1_data_500D8));
     self->sel = 0;
     SuccessEquipMenu_DrawTab((u8 *)self);
     for (i = 0; i < 3; i++) {
@@ -1799,9 +1800,9 @@ extern "C" void SuccessEquipMenu_DrawCounts(void *arg0) {
     }
     p->spr = (V *)SurfBuilder_Create(0x40);
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)((s32)(p), (s32)(2), (s32)(6), (s32)(0), (s32)(0));
-    xy = (s16 *)Layout_GetPlace(0x10F1, 0x400001A4);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsItemEqp, 0x400001A4);
     ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawButton)((s32)(2), (s32)(p->spr), (s32)(xy[0]), (s32)(xy[1]));
-    xy = (s16 *)Layout_GetPlace(0x10F1, 0x400001A8);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsItemEqp, 0x400001A8);
     ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawButton)((s32)(3), (s32)(p->spr), (s32)(xy[0]), (s32)(xy[1]));
     for (i = 0; i < 3; i++) {
         n = 0;
@@ -1924,14 +1925,14 @@ extern "C" void SuccessEquipMenu_DrawRow(void *arg0, s32 row, s32 id) {
 /* Draws one picture of the common set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_50190[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50190[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0x10F1, lbl_1_data_50174[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50174[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
@@ -1939,7 +1940,7 @@ void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 ar
 void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     extern s32 lbl_1_data_501B4[];
     u16 *flags = (u16 *)(arg0 + 0x94);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0x10F1, lbl_1_data_501B4[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_501B4[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 #pragma use_lmw_stmw on
@@ -2065,7 +2066,7 @@ extern "C" void SuccessEquipMenu_DrawCursor(SuccessEquipMenu *self) {
         *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
     }
     self->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->surfBuilder38, 0x10F1, lbl_1_data_50174[(s8)self->unk42]);
+    SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsItemEqp, lbl_1_data_50174[(s8)self->unk42]);
     Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
     Pane_SetPosXY(self->unk3C, 28.0f, (f32)((s8)(u8)self->unk40 * 64 + 0x55));
     (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
@@ -2575,12 +2576,13 @@ extern "C" void SuccessEquipList_Build(void *arg0) {
         }
     }
     p->p70 = (void *)SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawPictureList)((s32)(p->m[0]), (s32)(p->p70), (s32)(0x10F1), (s32)(p->kind == 1 ? (u8 *)((u8 *)lbl_1_data_50310) : (u8 *)((u8 *)lbl_1_data_502B0)));
+    ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawPictureList)((s32)(p->m[0]), (s32)(p->p70), (s32)(FILE_ScsItemEqp),
+        (s32)(p->kind == 1 ? (u8 *)((u8 *)lbl_1_data_50310) : (u8 *)((u8 *)lbl_1_data_502B0)));
     p->p74 = (void *)SurfBuilder_Create(0x40);
     ((s32 (*)(s32, s32, s32, s32, s32))SuccessEquipList_DrawPicture)((s32)(p), (s32)(1), (s32)(p->page + 6), (s32)(0), (s32)(0));
-    xy = (s16 *)Layout_GetPlace(0x10F1, 0x400001AC);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsItemEqp, 0x400001AC);
     ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawButton)((s32)(2), (s32)(p->p74), (s32)(xy[0] - 2), (s32)(xy[1]));
-    xy = (s16 *)Layout_GetPlace(0x10F1, 0x400001B0);
+    xy = (s16 *)Layout_GetPlace(FILE_ScsItemEqp, 0x400001B0);
     ((s32 (*)(s32, s32, s32, s32))SuccessWindow_DrawButton)((s32)(p->kind == 1 ? 3 : 5), (s32)(p->p74), (s32)(xy[0] - 2), (s32)(xy[1]));
     ((s32 (*)(s32, s32))Picture_SetData)((s32)(p->m[1]), (s32)((void *)((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(p->p74), (s32)(1))));
     for (j = 0; j < 5; j++) {

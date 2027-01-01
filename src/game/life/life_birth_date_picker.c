@@ -1,5 +1,6 @@
 /* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -175,7 +176,7 @@ extern "C" void ChangeArrow_Init(u8 *arg0, s32 arg1) {
     V4039CC *old;
     Pane_SetRoot(arg0, 0);
     *(s32 *)(arg0 + 0x104) = arg1;
-    obj = Picture_AddFromFile(arg0, 0xFA5, arg1 == 0 ? lbl_1_data_1327D0[0] : lbl_1_data_1327D4[0], 0);
+    obj = Picture_AddFromFile(arg0, FILE_mylife_ability_experience, arg1 == 0 ? lbl_1_data_1327D0[0] : lbl_1_data_1327D4[0], 0);
     old = *(V4039CC **)(arg0 + 0xE8);
     if (old != 0 && old != obj && old != 0) {
         old->vf08(1);
@@ -512,29 +513,29 @@ extern "C" void LifeBirthDatePicker_Build(void *self_) {
     LifeInputPanel_Build(self);
     self->x134 = Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     Pane_SetRoot(self->x134, 0);
-    SeasonLayout_GetPicturePosition(a.v, 0xFA3, 0x40061C08);
-    SeasonLayout_GetPicturePosition(b.v, 0xFA3, 0x40061C0C);
+    SeasonLayout_GetPicturePosition(a.v, FILE_mylife_myplayer_info_input, 0x40061C08);
+    SeasonLayout_GetPicturePosition(b.v, FILE_mylife_myplayer_info_input, 0x40061C0C);
     ((V4045A4 *)self->x134)->vf3C(b.v[0] - a.v[0], b.v[1] - a.v[1]);
     Pane_SetPosXY(self->x134, a.v[0], a.v[1]);
     Screen_AttachNode(self->x140, LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->x140, 0);
-    Picture_Load(self->x140, 0xFA3, 0x40061E40);
+    Picture_Load(self->x140, FILE_mylife_myplayer_info_input, 0x40061E40);
     Screen_AttachNode(self->x240, LifeInputPanel_GetGroup(self));
     Pane_SetRoot(self->x240, 0);
-    Picture_Load(self->x240, 0xFA3, 0x40061DD4);
+    Picture_Load(self->x240, FILE_mylife_myplayer_info_input, 0x40061DD4);
     self->x340 = NumberText_Create(LifeInputPanel_GetGroup(self), 0, 2);
     Pane_SetRoot(self->x340, 0);
     NumberText_SetAlign(self->x340, 1);
     fn_1_A433C(self->x340, 0x14);
     NumberText_SetValue((u8 *)self->x340, 0x13, 1, 0);
-    SeasonLayout_GetPicturePosition(c.v, 0xFA3, 0x40061C38);
-    SeasonLayout_GetPicturePosition(t.v, 0xFA3, 0x40061C3C);
+    SeasonLayout_GetPicturePosition(c.v, FILE_mylife_myplayer_info_input, 0x40061C38);
+    SeasonLayout_GetPicturePosition(t.v, FILE_mylife_myplayer_info_input, 0x40061C3C);
     Vec_Subtract(r.v, t.v, c.v);
     Pane_SetPosXY(self->x340, c.v[0] + 2.0f * r.v[0], c.v[1]);
     for (i = 0; i < 3; i++) {
         self->x344[i] = NumberSpinner_New(self, LifeInputPanel_GetGroup(self), 2, 0, 0);
         Pane_SetRoot((void *)NumberSpinner_GetNode(self->x344[i]), 0);
-        SeasonLayout_GetPicturePosition(v.v, 0xFA3, lbl_1_data_132A18[i]);
+        SeasonLayout_GetPicturePosition(v.v, FILE_mylife_myplayer_info_input, lbl_1_data_132A18[i]);
         Pane_SetPosXY((void *)NumberSpinner_GetNode(self->x344[i]), v.v[0], v.v[1]);
         fn_1_404828(self->x344[i], 1);
     }
@@ -720,7 +721,10 @@ void *lbl_1_data_132848[16] = {
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)ChangeArrow_Init
 };
 u16 lbl_1_data_132888[16] = {
-    4252, 4267, 4253, 4254, 4255, 4257, 4259, 4261, 4263, 4265, 4256, 4258, 4260, 4262, 4264, 4266
+    FILE_mylife_bg_ground, FILE_mylife_bg_office, FILE_mylife_bg_hotel1, FILE_mylife_bg_hotel2,
+    FILE_mylife_bg_house1_day, FILE_mylife_bg_house2_day, FILE_mylife_bg_house3_day, FILE_mylife_bg_house4_day,
+    FILE_mylife_bg_house5_day, FILE_mylife_bg_house6_day, FILE_mylife_bg_house1_night, FILE_mylife_bg_house2_night,
+    FILE_mylife_bg_house3_night, FILE_mylife_bg_house4_night, FILE_mylife_bg_house5_night, FILE_mylife_bg_house6_night
 };
 s32 lbl_1_data_1328A8[16] = {
     0x400000c4, 0x400000c4, 0x400000c4, 0x400000c4, 0x400000cc, 0x400000cc, 0x400000cc, 0x400000cc, 0x400000cc,
@@ -732,8 +736,11 @@ void *lbl_1_data_1328E8[16] = {
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)LifeBackdrop_Init
 };
 s32 lbl_1_data_132928[22] = {
-    4359, 4360, 4371, 4361, 4362, 4363, 4355, 4370, 4356, 4357, 4358, 4364, 4365, 4366, 4367, 4368, 4369, 4377,
-    4378, 4379, 4380, 4381
+    FILE_mylife_lover_a, FILE_mylife_lover_b, FILE_mylife_lover_c, FILE_mylife_lover_d, FILE_mylife_lover_e,
+    FILE_mylife_lover_f, FILE_mylife_agent_a, FILE_mylife_agent_b, FILE_mylife_agent_c, FILE_mylife_agent_d,
+    FILE_mylife_agent_e, FILE_mylife_wife_a, FILE_mylife_wife_b, FILE_mylife_wife_c, FILE_mylife_wife_d,
+    FILE_mylife_wife_e, FILE_mylife_wife_f, FILE_mylife_contract_agent_a, FILE_mylife_contract_agent_b,
+    FILE_mylife_contract_agent_c, FILE_mylife_contract_agent_d, FILE_mylife_contract_agent_e
 };
 s32 lbl_1_data_132980[22] = {
     0x40000100, 0x40000100, 0x40000100, 0x40000100, 0x40000100, 0x40000100, 0x40000100, 0x40000100, 0x40000100,

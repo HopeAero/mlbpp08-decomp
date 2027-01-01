@@ -1,5 +1,6 @@
 /* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -262,9 +263,9 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     Pane_SetRoot(self + 0x150, 0);
     Picture_SetAutoPos(self + 0x150, 0);
     P40A054(0x350) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(P40A054(0x350), 0x10EE, s00_40A);
-    SurfBuilder_AddFromFile(P40A054(0x350), 0x10EE, s04_40A);
-    SurfBuilder_AddFromFile(P40A054(0x350), 0x10EE, s08_40A);
+    SurfBuilder_AddGroup(P40A054(0x350), FILE_mylife_camp_info, s00_40A);
+    SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s04_40A);
+    SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s08_40A);
     Picture_SetData(self + 0x150, SurfBuilder_Build(P40A054(0x350), 1));
     Screen_AttachNode(self + 0x250, (void *)((self + 0x70)));
     Pane_SetRoot(self + 0x250, 0);
@@ -272,7 +273,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     Pane_SetRectTransformed(self + 0x250, 1);
     {
         Vec40A054 v;
-        SeasonLayout_GetPictureBoundsByPair(&v, 0x10EE, s30_40A);
+        SeasonLayout_GetPictureBoundsByPair(&v, FILE_mylife_camp_info, s30_40A);
         Pane_SetRect(self + 0x250, &v);
     }
     P40A054(0x354) = SurfBuilder_Create(0x40);
@@ -302,8 +303,8 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
         kind = 0;
         break;
     }
-    SeasonLayout_GetPicturePosition(&pos, 0x10EE, (void *)s28_40A[0]);
-    n = SeasonLayout_GetMarkerHeightByPair(0x10EE, s30_40A);
+    SeasonLayout_GetPicturePosition(&pos, FILE_mylife_camp_info, (void *)s28_40A[0]);
+    n = SeasonLayout_GetMarkerHeightByPair(FILE_mylife_camp_info, s30_40A);
 
     if (B40A054(0x68) <= 4) {
         f32 rate;
@@ -314,27 +315,27 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
         }
         if (flag == 1) {
             f32 y = pos.y - (f32)n * rate;
-            SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[(u8)(kind - 1)], pos.x, y);
-            SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[kind], pos.x, y + (f32)n);
+            SurfBuilder_AddFromFileAt(P40A054(0x354), FILE_mylife_camp_info, s0C_40A[(u8)(kind - 1)], pos.x, y);
+            SurfBuilder_AddFromFileAt(P40A054(0x354), FILE_mylife_camp_info, s0C_40A[kind], pos.x, y + (f32)n);
             B40A054(0x6A) = B40A054(0x69) - 1;
         } else {
             f32 y = pos.y - (f32)n * (1.0f - rate);
             {
             u8 old = kind;
             kind = kind + 1;
-            SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[old], pos.x, y);
+            SurfBuilder_AddFromFileAt(P40A054(0x354), FILE_mylife_camp_info, s0C_40A[old], pos.x, y);
             }
-            SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[kind], pos.x, y + (f32)n);
+            SurfBuilder_AddFromFileAt(P40A054(0x354), FILE_mylife_camp_info, s0C_40A[kind], pos.x, y + (f32)n);
             B40A054(0x6A) = B40A054(0x69) + 1;
         }
     } else {
-        SurfBuilder_AddFromFileAt(P40A054(0x354), 0x10EE, s0C_40A[kind], pos.x, pos.y);
+        SurfBuilder_AddFromFileAt(P40A054(0x354), FILE_mylife_camp_info, s0C_40A[kind], pos.x, pos.y);
     }
     if (flag == 1) {
-        SurfBuilder_AddFromFile(P40A054(0x354), 0x10EE, s20_40A);
+        SurfBuilder_AddFromFile(P40A054(0x354), FILE_mylife_camp_info, s20_40A);
         {
             Vec40A054 v;
-            SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s38_40A);
+            SeasonLayout_GetPicturePosition(&v, FILE_mylife_camp_info, (void *)s38_40A);
             F40A054(0x40) = v.x;
             F40A054(0x44) = v.y;
             F40A054(0x48) = v.z;
@@ -342,17 +343,17 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
         }
         {
             Vec40A054 v;
-            SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s3C_40A);
+            SeasonLayout_GetPicturePosition(&v, FILE_mylife_camp_info, (void *)s3C_40A);
             F40A054(0x50) = v.x;
             F40A054(0x54) = v.y;
             F40A054(0x58) = v.z;
             F40A054(0x5C) = v.w;
         }
     } else {
-        SurfBuilder_AddFromFile(P40A054(0x354), 0x10EE, s24_40A);
+        SurfBuilder_AddFromFile(P40A054(0x354), FILE_mylife_camp_info, s24_40A);
         {
             Vec40A054 v;
-            SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s40_40A);
+            SeasonLayout_GetPicturePosition(&v, FILE_mylife_camp_info, (void *)s40_40A);
             F40A054(0x40) = v.x;
             F40A054(0x44) = v.y;
             F40A054(0x48) = v.z;
@@ -360,7 +361,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
         }
         {
             Vec40A054 v;
-            SeasonLayout_GetPicturePosition(&v, 0x10EE, (void *)s44_40A);
+            SeasonLayout_GetPicturePosition(&v, FILE_mylife_camp_info, (void *)s44_40A);
             F40A054(0x50) = v.x;
             F40A054(0x54) = v.y;
             F40A054(0x58) = v.z;
@@ -1047,7 +1048,7 @@ void LifeStatsTable_Build(u8 *self, s32 arg1) {
     o = LifeStatsGrid_New(self, self + 0x40, &s);
     *(void **)(self + 0x124) = o;
     vA40B4AC(o, 0);
-    SeasonLayout_GetPicturePosition(&off, 0xF67, lbl_1_data_1334F8);
+    SeasonLayout_GetPicturePosition(&off, FILE_mylife_myrecord, lbl_1_data_1334F8);
     Math_CopyVec4_F118(&pos, &off);
     o = *(void **)(self + 0x124);
     vB40B4AC(o, (P40B4AC *)&pos);

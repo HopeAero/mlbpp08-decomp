@@ -338,25 +338,25 @@ void fn_1_1F044C(s32 arg0, s32 arg1, struct { s32 id; f32 x; f32 y; } *arg2);
 
 
 /* Creates a button of a page, taking its place from the layout. */
-void *SuccessPage_CreateButton(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
+void *SuccessPage_CreateButton(void *arg0, void *file, void *arg2, void *arg3, void *arg4) {
     f32 v[4] __attribute__((aligned(16)));
     void *r = Button_Create(arg0, arg2);
-    Button_SetPicture(r, arg1, arg3);
+    Button_SetPicture(r, file, arg3);
     if (arg4 != 0) {
         v[0] = v[1] = v[2] = 0.0f;
         v[3] = 1.0f;
-        Layout_LoadPoint(v, (s32)arg1, (s32)arg4);
+        Layout_LoadPoint(v, (s32)file, (s32)arg4);
         Pane_SetPos(r, v);
     }
     return r;
 }
 
 /* Adds a picture of the page, at a layout place when one is given. */
-void SuccessPage_AddPicture(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+void SuccessPage_AddPicture(void *arg0, s32 file, void *arg2, s32 arg3, s32 arg4) {
     if (arg4 != 0) {
-        SurfBuilder_AddGroupAtPlace(arg2, arg1, arg3, arg1, arg4);
+        SurfBuilder_AddGroupAtPlace(arg2, file, arg3, file, arg4);
     } else {
-        SurfBuilder_AddGroup(arg2, arg1, arg3);
+        SurfBuilder_AddGroup(arg2, file, arg3);
     }
 }
 

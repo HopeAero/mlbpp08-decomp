@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
@@ -64,7 +65,7 @@ extern u8 lbl_1_bss_E850[];
 extern s32 SuccessItem_IsOwned(void *, s32);
 #include "item_data.h"
 u32 lbl_1_data_5ACD0[8] = {
-    0x10FB, 0x10FC, 0x400000A4, 0x400000A8, 0x40002794, 0x400026BC,
+    FILE_ScsVsGreenStadium, FILE_ScsVsGoldenStadium, 0x400000A4, 0x400000A8, 0x40002794, 0x400026BC,
     0x400025E4, 0x40002650,
 };
 u32 lbl_1_data_5ACF0[6] = {
@@ -536,11 +537,11 @@ extern "C" void SuccessVersus_BuildSituation(u8 *arg0) {
     p->x11C = (s32)SurfBuilder_Create(0x40);
     for (i = 0; i < 6; i++) {
         if (i == 2 || i == 3) {
-            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i], 0x1099, lbl_1_data_5AD20[0]);
+            SurfBuilder_AddGroupAtPlace((void *)p->x11C, FILE_ScsVs, ((u32 *)lbl_1_data_5AD08)[i], FILE_ScsVs, lbl_1_data_5AD20[0]);
         } else if (i == 4 || i == 5) {
-            SurfBuilder_AddGroupAtPlace((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i], 0x1099, lbl_1_data_5AD20[1]);
+            SurfBuilder_AddGroupAtPlace((void *)p->x11C, FILE_ScsVs, ((u32 *)lbl_1_data_5AD08)[i], FILE_ScsVs, lbl_1_data_5AD20[1]);
         } else {
-            SurfBuilder_AddGroup((void *)p->x11C, 0x1099, ((u32 *)lbl_1_data_5AD08)[i]);
+            SurfBuilder_AddGroup((void *)p->x11C, FILE_ScsVs, ((u32 *)lbl_1_data_5AD08)[i]);
         }
     }
     p->x120 = (V21DA9C *)Picture_AddFromImage((void *)p->xFC, (void *)((s32)SurfBuilder_Build((void *)p->x11C, 1)), 0);
@@ -587,7 +588,7 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
     if (p->x1DC >= 1) {
         p->x124 = (V *)SurfBuilder_Create(0x40);
         if (p->x1DC < 10) {
-            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD70[0]);
+            Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AD70[0]);
             a[0] -= 12.0f;
             if (p->x1DC == 1) {
                 a[0] += 4.0f;
@@ -595,20 +596,23 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
                 a[0] += 2.0f;
             }
             a[1] -= 3.0f;
-            SurfBuilder_AddFromFileAt((void *)p->x124, 0x1099, lbl_1_data_5AD48[p->x1DC], a[0], a[1]);
-            Layout_LoadPoint(a, 0x1099, 0x40000250);
+            SurfBuilder_AddFromFileAt((void *)p->x124, FILE_ScsVs, lbl_1_data_5AD48[p->x1DC], a[0], a[1]);
+            Layout_LoadPoint(a, FILE_ScsVs, 0x40000250);
             a[0] -= 24.0f;
             if (p->x1DC < 4) {
-                SurfBuilder_AddFromFileAt((void *)p->x124, 0x1099, lbl_1_data_5AD30[p->x1DC - 1], a[0], a[1]);
+                SurfBuilder_AddFromFileAt((void *)p->x124, FILE_ScsVs, lbl_1_data_5AD30[p->x1DC - 1], a[0], a[1]);
             } else {
-                SurfBuilder_AddFromFileAt((void *)p->x124, 0x1099, lbl_1_data_5AD30[3], a[0], a[1]);
+                SurfBuilder_AddFromFileAt((void *)p->x124, FILE_ScsVs, lbl_1_data_5AD30[3], a[0], a[1]);
             }
         } else {
-            SurfBuilder_AddFromFileAtPlace((void *)p->x124, 0x1099, (u32)lbl_1_data_5AD48[p->x1DC / 10], 0x1099, (u32)lbl_1_data_5AD70[1]);
-            SurfBuilder_AddFromFileAtPlace((void *)p->x124, 0x1099, (u32)lbl_1_data_5AD48[p->x1DC % 10], 0x1099, (u32)lbl_1_data_5AD70[2]);
+            SurfBuilder_AddFromFileAtPlace((void *)p->x124, FILE_ScsVs, (u32)lbl_1_data_5AD48[p->x1DC / 10], FILE_ScsVs,
+                (u32)lbl_1_data_5AD70[1]);
+            SurfBuilder_AddFromFileAtPlace((void *)p->x124, FILE_ScsVs, (u32)lbl_1_data_5AD48[p->x1DC % 10], FILE_ScsVs,
+                (u32)lbl_1_data_5AD70[2]);
         }
         if (!p->x1DD || p->x1DD == 1) {
-            SurfBuilder_AddFromFileAtPlace((void *)p->x124, 0x1099, (u32)lbl_1_data_5AD28[p->x1DD], 0x1099, (u32)lbl_1_data_5AD40[0]);
+            SurfBuilder_AddFromFileAtPlace((void *)p->x124, FILE_ScsVs, (u32)lbl_1_data_5AD28[p->x1DD], FILE_ScsVs,
+                (u32)lbl_1_data_5AD40[0]);
         }
         if (p->x128 != 0) {
             Picture_SetData((void *)p->x128, (void *)((s32)SurfBuilder_Build((void *)p->x124, 1)));
@@ -617,9 +621,9 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
     if (p->x1DE >= 0) {
         for (i = 0; i < 2; i++) {
             if (i < p->x1DE) {
-                Picture_Load(p->x12C[i], 0x1099, lbl_1_data_5ADF8[0]);
-                Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[0]);
-                Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE00[i]);
+                Picture_Load(p->x12C[i], FILE_ScsVs, lbl_1_data_5ADF8[0]);
+                Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AD20[0]);
+                Layout_LoadPoint(b, FILE_ScsVs, (s32)lbl_1_data_5AE00[i]);
                 Vec_AddSelf(a, b);
                 Pane_SetPos(p->x12C[i], a);
             } else {
@@ -636,25 +640,25 @@ extern "C" void SuccessVersus_DrawSituation(void *arg0) {
             p->x134[i]->v10(0);
         }
         if (p->x1DF == 1 || p->x1DF == 4 || p->x1DF == 5 || p->x1DF == 7) {
-            Picture_Load(p->x134[0], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
-            Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[0]);
+            Picture_Load(p->x134[0], FILE_ScsVs, lbl_1_data_5AE08[0]);
+            Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AD20[1]);
+            Layout_LoadPoint(b, FILE_ScsVs, (s32)lbl_1_data_5AE0C[0]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[0], a);
             p->x134[0]->v10(1);
         }
         if (p->x1DF == 2 || p->x1DF == 4 || p->x1DF == 6 || p->x1DF == 7) {
-            Picture_Load(p->x134[1], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
-            Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[1]);
+            Picture_Load(p->x134[1], FILE_ScsVs, lbl_1_data_5AE08[0]);
+            Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AD20[1]);
+            Layout_LoadPoint(b, FILE_ScsVs, (s32)lbl_1_data_5AE0C[1]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[1], a);
             p->x134[1]->v10(1);
         }
         if (p->x1DF == 3 || p->x1DF == 5 || p->x1DF == 6 || p->x1DF == 7) {
-            Picture_Load(p->x134[2], 0x1099, lbl_1_data_5AE08[0]);
-            Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AD20[1]);
-            Layout_LoadPoint(b, 0x1099, (s32)lbl_1_data_5AE0C[2]);
+            Picture_Load(p->x134[2], FILE_ScsVs, lbl_1_data_5AE08[0]);
+            Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AD20[1]);
+            Layout_LoadPoint(b, FILE_ScsVs, (s32)lbl_1_data_5AE0C[2]);
             Vec_AddSelf(a, b);
             Pane_SetPos(p->x134[2], a);
             p->x134[2]->v10(1);
@@ -832,7 +836,7 @@ extern "C" void SuccessVersus_BuildScore(void *arg0) {
     s32 n;
     S *p = (S *)arg0;
     if (p->x144 == 0) {
-        p->x144 = (V *)Picture_AddFromFile((s32)p->xF4[0], 0x1099, lbl_1_data_5ADD4[p->x1CC], lbl_1_data_5ADE0[0]);
+        p->x144 = (V *)Picture_AddFromFile((s32)p->xF4[0], FILE_ScsVs, lbl_1_data_5ADD4[p->x1CC], lbl_1_data_5ADE0[0]);
         p->x144->v10(0);
         for (i = 0; i < 2; i++) {
             p->x14C[i] = (V *)SurfBuilder_Create(0x40);
@@ -841,15 +845,18 @@ extern "C" void SuccessVersus_BuildScore(void *arg0) {
                 n = 99;
             }
             if (n >= 10) {
-                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], 0x1099, (u32)lbl_1_data_5AE18[n / 10], 0x1099, (u32)lbl_1_data_5AE40[i + 2]);
-                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], 0x1099, (u32)lbl_1_data_5AE18[n % 10], 0x1099, (u32)lbl_1_data_5AE40[i + 4]);
+                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], FILE_ScsVs, (u32)lbl_1_data_5AE18[n / 10],
+                    FILE_ScsVs, (u32)lbl_1_data_5AE40[i + 2]);
+                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], FILE_ScsVs, (u32)lbl_1_data_5AE18[n % 10],
+                    FILE_ScsVs, (u32)lbl_1_data_5AE40[i + 4]);
             } else {
-                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], 0x1099, (u32)lbl_1_data_5AE18[n % 10], 0x1099, (u32)lbl_1_data_5AE40[i]);
+                SurfBuilder_AddFromFileAtPlace((void *)p->x14C[i], FILE_ScsVs, (u32)lbl_1_data_5AE18[n % 10],
+                    FILE_ScsVs, (u32)lbl_1_data_5AE40[i]);
             }
             p->x154[i] = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)p->xF4[0], (s32)SurfBuilder_Build((void *)p->x14C[i], 1), 0);
             p->x154[i]->v10(0);
         }
-        p->x148 = (V *)Picture_AddFromFile((s32)p->xF4[0], 0x1099, lbl_1_data_5ADE4[0], 0);
+        p->x148 = (V *)Picture_AddFromFile((s32)p->xF4[0], FILE_ScsVs, lbl_1_data_5ADE4[0], 0);
         p->x148->v10(0);
         p->x1A5 = 0;
         p->x1B2 = 0;
@@ -951,7 +958,8 @@ void SuccessVersus_BuildTitle(void *arg0) {
     extern u32 lbl_1_data_5ACE0[];
     if (((SuccessVersus *)arg0)->unk1BC < 4) {
         ((SuccessVersus *)arg0)->surfBuilder100 = (s32)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup((void *)(((SuccessVersus *)arg0)->surfBuilder100), 0x1099, lbl_1_data_5ACE0[((SuccessVersus *)arg0)->unk1BC]);
+        SurfBuilder_AddGroup((void *)(((SuccessVersus *)arg0)->surfBuilder100), FILE_ScsVs,
+            lbl_1_data_5ACE0[((SuccessVersus *)arg0)->unk1BC]);
         ((SuccessVersus *)arg0)->picture104 = (s32)Picture_AddFromImage((void *)(((SuccessVersus *)arg0)->unkF8), (void *)((s32)SurfBuilder_Build((void *)(((SuccessVersus *)arg0)->surfBuilder100), 1)), 0);
     }
 }
@@ -973,20 +981,23 @@ extern "C" void SuccessVersus_BuildTeams(void *arg0) {
     Math_ClearVec4(&a.x);
     p->x108 = (V *)SurfBuilder_Create(0x40);
     for (i = 0; i < 5; i++) {
-        SurfBuilder_AddGroup((void *)((int)p->x108), 0x1099, lbl_1_data_5ACF0[i]);
+        SurfBuilder_AddGroup((void *)((int)p->x108), FILE_ScsVs, lbl_1_data_5ACF0[i]);
     }
-    SurfBuilder_AddFromFileAtPlace((void *)p->x108, 0x1099, (u32)lbl_1_data_5AD80[p->x1C5 >= 2 ? 0 : p->x1C5], 0x1099, (u32)lbl_1_data_5AD88[0]);
-    SurfBuilder_AddFromFileAtPlace((void *)p->x108, 0x1099, (u32)(lbl_1_data_5ADC0[lbl_1_bss_BA58[0x2C48] != 1]), 0x1099, (u32)lbl_1_data_5ADC8[0]);
+    SurfBuilder_AddFromFileAtPlace((void *)p->x108, FILE_ScsVs, (u32)lbl_1_data_5AD80[p->x1C5 >= 2 ? 0 : p->x1C5],
+        FILE_ScsVs, (u32)lbl_1_data_5AD88[0]);
+    SurfBuilder_AddFromFileAtPlace((void *)p->x108, FILE_ScsVs, (u32)(lbl_1_data_5ADC0[lbl_1_bss_BA58[0x2C48] != 1]),
+        FILE_ScsVs, (u32)lbl_1_data_5ADC8[0]);
     p->x10C = (V *)((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)p->xF4[0], (s32)SurfBuilder_Build((void *)p->x108, 1), 0);
     for (i = 0; i < 2; i++) {
         E *e = &p->x16C[i];
-        e->a = (V *)Picture_AddFromFile((s32)p->xF4[0], 0x1099, lbl_1_data_5AD90[p->x1CF[i] >= 10 ? 0 : p->x1CF[i]], lbl_1_data_5AE58[i]);
+        e->a = (V *)Picture_AddFromFile((s32)p->xF4[0], FILE_ScsVs, lbl_1_data_5AD90[p->x1CF[i] >= 10 ? 0 : p->x1CF[i]],
+            lbl_1_data_5AE58[i]);
         e->b = (V *)TeamWordmark_CreateIn(p->xF4[0], 3, 0);
         fn_1_23FABC(e->b, p->x1D4[i], 2, 3);
-        Layout_LoadPoint(&a.x, 0x1099, (s32)lbl_1_data_5AE60[i]);
+        Layout_LoadPoint(&a.x, FILE_ScsVs, (s32)lbl_1_data_5AE60[i]);
         Pane_SetPos(e->b, &a);
         Pane_SetRoot(e->b, 0);
-        e->d = (V *)Picture_AddFromFile((s32)p->xF4[0], 0x1099, lbl_1_data_5ADB8[i], 0);
+        e->d = (V *)Picture_AddFromFile((s32)p->xF4[0], FILE_ScsVs, lbl_1_data_5ADB8[i], 0);
     }
 }
 #pragma cplusplus reset
@@ -1033,9 +1044,9 @@ extern "C" void SuccessVersus_UpdateLogos(void *arg0) {
             p->x194 = 0xFF;
             for (i = 0; i < 2; i++) {
                 if (p->x1B8 == 0) {
-                    Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AE68[i]);
+                    Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AE68[i]);
                 } else {
-                    Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AE70[i]);
+                    Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AE70[i]);
                 }
                 if (i == 0) {
                     p->x196[i] = a[0] - 256.0f;
@@ -1048,9 +1059,9 @@ extern "C" void SuccessVersus_UpdateLogos(void *arg0) {
         } else {
             for (i = 0; i < 2; i++) {
                 if (p->x1B8 == 0) {
-                    Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AE68[i]);
+                    Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AE68[i]);
                 } else {
-                    Layout_LoadPoint(a, 0x1099, (s32)lbl_1_data_5AE70[i]);
+                    Layout_LoadPoint(a, FILE_ScsVs, (s32)lbl_1_data_5AE70[i]);
                 }
                 x = a[0];
                 if (x != p->x196[i]) {
@@ -1117,12 +1128,12 @@ void SuccessVersus_BuildVsSign(u8 *arg0) {
     u32 *p2;
     s32 i;
     Math_ClearVec4(v);
-    ((SuccessVersus *)arg0)->picture110 = Picture_AddFromFile(((SuccessVersus *)arg0)->unkF4, 0x1099, d[0x3F], d[0x40]);
+    ((SuccessVersus *)arg0)->picture110 = Picture_AddFromFile(((SuccessVersus *)arg0)->unkF4, FILE_ScsVs, d[0x3F], d[0x40]);
     ((SuccessVersus *)arg0)->surfBuilder114 = (s32)SurfBuilder_Create(0x40);
     p2 = d + 0x48;
     p1 = d + 0x46;
     for (i = 0; i < 2; i++) {
-        SurfBuilder_AddFromFileAtPlace((void *)(((SuccessVersus *)arg0)->surfBuilder114), 0x1099, (u32)*p1, 0x1099, (u32)*p2);
+        SurfBuilder_AddFromFileAtPlace((void *)(((SuccessVersus *)arg0)->surfBuilder114), FILE_ScsVs, (u32)*p1, FILE_ScsVs, (u32)*p2);
         p2++;
         p1++;
     }
@@ -2003,7 +2014,7 @@ extern "C" void SuccessShop_DestroyParts(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void SuccessWindow_BlinkCursor(void *);
-const s32 lbl_1_rodata_1A4B8[2] = { 4339, 0 };
+const s32 lbl_1_rodata_1A4B8[2] = { FILE_ScsShop, 0 };
 u32 lbl_1_data_5AE68[2] = { 0x400001d8, 0x400001dc };
 u32 lbl_1_data_5AE70[2] = { 0x400001f8, 0x400001fc };
 void *lbl_1_data_5AE78[14] = {

@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1102,20 +1103,20 @@ extern "C" void AllStarVoteMenu_Build(S5DA0F8 *self) {
     SeasonScreen_Build(self);
     (WindowHolder_Set)((u8 *)self + 0x2b98, (void *)(Window_New)((Screen_GetLayer)(self, 1)));
     (Pane_SetRoot)((void *)(WindowHolder_Access)((u8 *)self + 0x2b98), 0);
-    (Window_AddText)((void *)(WindowHolder_Access)((u8 *)self + 0x2b98), 0x9d2, lbl_1_data_150CB0, 0, 0);
+    (Window_AddText)((void *)(WindowHolder_Access)((u8 *)self + 0x2b98), FILE_season_stats_all_star, lbl_1_data_150CB0, 0, 0);
     if (self->vFC()) {
-        (Window_AddText)((void *)(WindowHolder_Access)((u8 *)self + 0x2b98), 0x9d2, a25DA0F8, 0, 0);
+        (Window_AddText)((void *)(WindowHolder_Access)((u8 *)self + 0x2b98), FILE_season_stats_all_star, a25DA0F8, 0, 0);
     }
     (AllStarHeaderHolder_Set)((VObjDel44E4D4 **)((u8 *)self + 0x2b9c), (VObjDel44E4D4 *)(AllStarHeader_New)((Screen_GetLayer)(self, 1)));
     (Pane_SetRoot)((void *)(AllStarHeaderHolder_Get)((u8 *)self + 0x2b9c), 0);
     (HelpArrowsHolder_Set)((VObjDel44E4D4 **)((u8 *)self + 0x2bac), (VObjDel44E4D4 *)(SeasonHelpArrows_New)((Screen_GetLayer)(self, 1)));
     (Pane_SetRoot)((void *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac), 0);
-    (PageArrows_MoveIconsToLayout)((void *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac), 0x9d2, c5DA0F8);
-    (SeasonHelpArrows_SetButtonPositions)((void *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac), 0x9d2, d5DA0F8);
+    (PageArrows_MoveIconsToLayout)((void *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac), FILE_season_stats_all_star, c5DA0F8);
+    (SeasonHelpArrows_SetButtonPositions)((void *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac), FILE_season_stats_all_star, d5DA0F8);
     ((Q5DA0F8 *)(HelpArrowsHolder_Get)((u8 *)self + 0x2bac))->v3C(2);
     (TeamPanelHolder_Set)((VObjDel44E4D4 **)((u8 *)self + 0x2ba0), (VObjDel44E4D4 *)(DriftingTeamMark_New)((Screen_GetLayer)(self, 4)));
     (Pane_SetRoot)((void *)(TeamPanelHolder_Get)((u8 *)self + 0x2ba0), 0);
-    (DriftingTeamMark_PlaceMarks)((void *)(TeamPanelHolder_Get)((u8 *)self + 0x2ba0), 0x9d2, b5DA0F8);
+    (DriftingTeamMark_PlaceMarks)((void *)(TeamPanelHolder_Get)((u8 *)self + 0x2ba0), FILE_season_stats_all_star, b5DA0F8);
     s32 *slot = (s32 *)((u8 *)self + 0x2ba4);
     for (s32 i = 0; i < 2; i++) {
         void *q = self->vF0((Screen_GetLayer)(self, 4));
@@ -1672,7 +1673,7 @@ extern void PlayoffSkipMenu_StepShowMessage(void *arg0);
 extern void PlayoffSkipMenu_StepWaitWindowClosed(Unk5DDD88_Obj *arg0);
 extern void PlayoffSkipMenu_StepBeginDay(void *arg0);
 const s32 lbl_1_rodata_3D430[2] = { 0, 0 };
-const s32 lbl_1_rodata_3D438[4] = { 132, 2514, 0, 0 };
+const s32 lbl_1_rodata_3D438[4] = { FILE_env_teamname, FILE_season_stats_all_star, 0, 0 };
 __declspec(section ".rodata") struct Rod8 lbl_1_rodata_3D448 = { { (void*)0x21, (void*)0x25 } };
 const s32 lbl_1_rodata_3D450[34] = {
     1, 6, 0, 2, 7, 1, 3, 8, 2, 4, 9, 3, 5, 10, 4, 13, 13, 5, 14, 14, 5, 15, 15, 5, 16, 16, 5, 17, 17, 6, 12, 12, 7,
@@ -2075,15 +2076,15 @@ extern "C" void DayGamesMenu_Build(void *arg0) {
     void *a;
     SeasonScreen_Build(arg0);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x698, tbl[1]);
-    Screen_AddTitleAt(arg0, 0x698, tbl[0], pos[0], pos[1]);
+    Layout_LoadPoint(pos, FILE_season_match, tbl[1]);
+    Screen_AddTitleAt(arg0, FILE_season_match, tbl[0], pos[0], pos[1]);
     a = Memory_New(0xE0);
     if (a != 0) {
         a = Pane_Create(a);
     }
     *(void **)(self + 0x2BA0) = a;
     Screen_AttachNode(*(void **)(self + 0x2BA0), Screen_GetLayer(arg0, 0xC));
-    Layout_LoadPoint(pos, 0x698, tbl[2]);
+    Layout_LoadPoint(pos, FILE_season_match, tbl[2]);
     Pane_SetPos(*(void **)(self + 0x2BA0), pos);
     Pane_SetPos(Screen_GetLayer(arg0, 0xA), pos);
     Pane_SetPos(Screen_GetLayer(arg0, 9), pos);
@@ -2093,7 +2094,7 @@ extern "C" void DayGamesMenu_Build(void *arg0) {
     AcceptPrompt_SetRoot(*(void **)(self + 0x2B98), 0);
     AcceptPrompt_SetVisible(*(void **)(self + 0x2B98), 0);
     AcceptPrompt_SetDrawPass(*(void **)(self + 0x2B98), 8);
-    SeasonLayout_GetPicturePosition(pos2, 0x698, tbl[3]);
+    SeasonLayout_GetPicturePosition(pos2, FILE_season_match, tbl[3]);
     AcceptPrompt_SetPos(*(void **)(self + 0x2B98), pos2);
 }
 #pragma cplusplus reset
@@ -2220,8 +2221,8 @@ extern "C" void CalendarBaseMenu_Build(void *arg0) {
     void *a;
     SeasonScreen_Build(arg0);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x698, tbl[1]);
-    *(void **)(self + 0x2BA0) = Picture_AddFromFile(Screen_GetLayer(arg0, 7), 0x698, tbl[0], tbl[1]);
+    Layout_LoadPoint(pos, FILE_season_match, tbl[1]);
+    *(void **)(self + 0x2BA0) = Picture_AddFromFile(Screen_GetLayer(arg0, 7), FILE_season_match, tbl[0], tbl[1]);
     ((Obj5DBC58 *)arg0)->vfF0();
     a = Memory_New(0xE0);
     if (a != 0) {
@@ -2230,7 +2231,7 @@ extern "C" void CalendarBaseMenu_Build(void *arg0) {
     *(void **)(self + 0x2B9C) = a;
     Screen_AttachNode(*(void **)(self + 0x2B9C), fn_1_CC724(arg0));
     Pane_SetRoot(*(void **)(self + 0x2B9C), 0);
-    Layout_LoadPoint(pos, 0x698, tbl[2]);
+    Layout_LoadPoint(pos, FILE_season_match, tbl[2]);
     Screen_AttachNode(Screen_GetLayer(arg0, 0xA), *(void **)(self + 0x2B9C));
     Screen_AttachNode(Screen_GetLayer(arg0, 9), *(void **)(self + 0x2B9C));
     Pane_SetPos(Screen_GetLayer(arg0, 0xA), pos);
@@ -2339,7 +2340,7 @@ extern "C" void LeagueStandingsMenu_Build(u8 *arg0) {
     s32 n;
     void *p;
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xD2F, t[0]);
+    Screen_AddTitle(arg0, FILE_season_team_stats_order, t[0]);
     p = Memory_New(0xE0);
     if (p != 0) {
         p = Pane_Create(p);
@@ -2347,12 +2348,12 @@ extern "C" void LeagueStandingsMenu_Build(u8 *arg0) {
     ((LeagueStandingsMenu *)arg0)->unk2B98 = p;
     Screen_AttachNode(((LeagueStandingsMenu *)arg0)->unk2B98, Screen_GetLayer(arg0, 0));
     Pane_SetRoot(((LeagueStandingsMenu *)arg0)->unk2B98, 0);
-    SeasonLayout_GetPicturePosition(a, 0xD2F, t[2]);
+    SeasonLayout_GetPicturePosition(a, FILE_season_team_stats_order, t[2]);
     Pane_SetPos(((LeagueStandingsMenu *)arg0)->unk2B98, a);
     Screen_GetLayer(arg0, 5);
     ((LeagueStandingsMenu *)arg0)->standingsHeading = StandingsHeading_New();
     Pane_SetRoot(((LeagueStandingsMenu *)arg0)->standingsHeading, 0);
-    SeasonLayout_GetPicturePosition(b, 0xD2F, t[1]);
+    SeasonLayout_GetPicturePosition(b, FILE_season_team_stats_order, t[1]);
     Pane_SetPos(((LeagueStandingsMenu *)arg0)->standingsHeading, b);
     (*(Obj5DC3EC **)(arg0 + 0x2B9C))->vf3C(9);
     n = Season_GetUserLeague();
@@ -2516,9 +2517,10 @@ extern "C" void BracketMenu_Build(Obj5DCA60 *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     Math_ClearVec4(a);
-    SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_151458[0]);
+    SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_151458[0]);
     Math_CopyVec4_F118(a, b);
-    *(void **)((u8 *)arg0 + 0x2CBC) = Picture_AddFromFileAt(Screen_GetLayer(arg0, 7), 0x714, (void *)lbl_1_data_151448[1], a[0], a[1]);
+    *(void **)((u8 *)arg0 + 0x2CBC) = Picture_AddFromFileAt(Screen_GetLayer(arg0, 7), FILE_season_playoff,
+        (void *)lbl_1_data_151448[1], a[0], a[1]);
     Picture_SetAutoPos(*(void **)((u8 *)arg0 + 0x2CBC), 0);
     BracketMenu_ShowRoundPicture(arg0);
     *(void **)((u8 *)arg0 + 0x2CB8) = arg0->vfF4(Screen_GetLayer(arg0, 1), *((u8 *)arg0 + 0x2CC0) == 0);
@@ -2550,7 +2552,7 @@ void BracketMenu_ShowRoundPicture(void *arg0) {
     if (Postseason_IsSeriesClosed(6) != 0) {
         i = 3;
     }
-    Picture_Load(*(void **)((char *)arg0 + 0x2cbc), 0x714, lbl_1_data_151448[i]);
+    Picture_Load(*(void **)((char *)arg0 + 0x2cbc), FILE_season_playoff, lbl_1_data_151448[i]);
 }
 #pragma dont_inline reset
 
@@ -2851,14 +2853,15 @@ extern "C" void SeasonLayout_GetPictureSpanByPair(void *, s32, void *);
 extern "C" void DayAdvance_FlushMessages(u8 *, s32);
 extern "C" s32 lbl_1_data_1516A8[];
 extern "C" s32 lbl_1_data_1516B0[];
-const s32 lbl_1_rodata_3D4E0[6] = { 2329, 2942, 2945, 2944, 0, 0 };
-const s32 lbl_1_rodata_3D4F8[2] = { 1688, 0 };
-const s32 lbl_1_rodata_3D500[2] = { 1688, 0 };
-__declspec(section ".rodata") s32 lbl_1_rodata_3D508[4] = { 41, 3375, 0, 0 };
-__declspec(section ".rodata") s32 lbl_1_rodata_3D518[4] = { 120, 1812, 0, 0 };
+const s32 lbl_1_rodata_3D4E0[6] = { FILE_season_main_bg, FILE_season_picture_common, FILE_season_picture_logo,
+    FILE_season_picture_text, 0, 0 };
+const s32 lbl_1_rodata_3D4F8[2] = { FILE_season_match, 0 };
+const s32 lbl_1_rodata_3D500[2] = { FILE_season_match, 0 };
+__declspec(section ".rodata") s32 lbl_1_rodata_3D508[4] = { FILE_season_common, FILE_season_team_stats_order, 0, 0 };
+__declspec(section ".rodata") s32 lbl_1_rodata_3D518[4] = { FILE_env_game, FILE_season_playoff, 0, 0 };
 const s32 lbl_1_rodata_3D528[2] = { 0, 0 };
 
-__declspec(section ".rodata") struct Rod12 lbl_1_rodata_3D530 = { 2783, 1688, 0 };
+__declspec(section ".rodata") struct Rod12 lbl_1_rodata_3D530 = { FILE_season_pawa_code, FILE_season_match, 0 };
 
 extern "C" void PlayoffSkipMenu_Build(u8 *me) {
     f32 a[4] __attribute__((aligned(16)));
@@ -2883,16 +2886,16 @@ extern "C" void PlayoffSkipMenu_Build(u8 *me) {
     p = SkipMessageWindow_New(me, ((void *(*)(void *, s32))Screen_GetLayer)(me, 0xD), 1, 0);
     *(void **)(me + 0x2CEC) = p;
     Pane_SetRoot(p, 0);
-    SeasonLayout_GetPicturePosition(a, 0x714, lbl_1_data_1516A8[0]);
+    SeasonLayout_GetPicturePosition(a, FILE_season_playoff, lbl_1_data_1516A8[0]);
     Pane_SetPos(*(void **)(me + 0x2CEC), a);
-    SeasonLayout_GetPictureSpanByPair(b, 0x714, lbl_1_data_1516A8);
+    SeasonLayout_GetPictureSpanByPair(b, FILE_season_playoff, lbl_1_data_1516A8);
     Vec_Divide(c, b, 2.0f);
     Pane_AddPos(*(void **)(me + 0x2CEC), c);
     Node_SetDrawPassTree(*(void **)(me + 0x2CEC), 8);
     p = AcceptPrompt_New(((void *(*)(void *, s32))Screen_GetLayer)(me, 0xD), me);
     *(void **)(me + 0x2CD8) = p;
     AcceptPrompt_SetRoot(p, 0);
-    SeasonLayout_GetPicturePosition(d, 0x714, lbl_1_data_1516B0[0]);
+    SeasonLayout_GetPicturePosition(d, FILE_season_playoff, lbl_1_data_1516B0[0]);
     AcceptPrompt_SetPos(*(void **)(me + 0x2CD8), d);
     AcceptPrompt_SetVisible(*(void **)(me + 0x2CD8), 0);
     *(u32 *)(me + 0x2E14) = Season_GetToday();

@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -282,12 +283,13 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
     Panel_SetOpacity(*(void **)(self + 0xdc), 0.75f);
     B696928 v2;
     Math_ClearVec4(v2.v);
-    Layout_LoadPoint(&v2, 0x7a, 0x4004f530);
+    Layout_LoadPoint(&v2, FILE_season_main, 0x4004f530);
     *(void **)(self + 0xf0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), 0x7a, 0x4004f700);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), 0x7a, 0x4004f870);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xf0), 0x7a, monthTex696928[(*(P696928 **)(self + 0xf4))->x4], (s16)v2.v[0], (s16)v2.v[1]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), 0x7a, halfDayTex696928[num / 1200]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, 0x4004f700);
+    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, 0x4004f870);
+    SurfBuilder_AddFromFileAt(*(void **)(self + 0xf0), FILE_season_main,
+        monthTex696928[(*(P696928 **)(self + 0xf4))->x4], (s16)v2.v[0], (s16)v2.v[1]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, halfDayTex696928[num / 1200]);
     void *p = Memory_New(0x100);
     if (p != 0) p = Picture_Create(p);
     *(void **)(self + 0xec) = p;
@@ -295,9 +297,9 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
     Pane_SetRoot(*(void **)(self + 0xec), 0);
     {
         s32 x = (s32)SurfBuilder_Build(*(void **)(self + 0xf0), 1);
-        Picture_Load(*(void **)(self + 0xec), 0x7a, x);
+        Picture_Load(*(void **)(self + 0xec), FILE_season_main, x);
     }
-    Layout_LoadPoint(&v2, 0x7a, 0x4004f54c);
+    Layout_LoadPoint(&v2, FILE_season_main, 0x4004f54c);
     *(void **)(self + 0xe0) = NumberText_Create(self, 2, 0x10);
     NumberText_SetAlign(*(void **)(self + 0xe0), 1);
     Pane_SetRoot(*(void **)(self + 0xe0), 0);
@@ -308,7 +310,7 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
     }
     ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0xe0), &v2);
     NumberText_SetColor(*(void **)(self + 0xe0), 3);
-    Layout_LoadPoint(&v2, 0x7a, 0x4004f544);
+    Layout_LoadPoint(&v2, FILE_season_main, 0x4004f544);
     *(void **)(self + 0xe4) = NumberText_Create(self, 2, 2);
     NumberText_SetAlign(*(void **)(self + 0xe4), 1);
     Pane_SetRoot(*(void **)(self + 0xe4), 0);
@@ -343,14 +345,14 @@ void OfficeGameWeather_GetPanelSize(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x7A, 0x4004F534);
-    Layout_LoadPoint(b, 0x7A, 0x4004F53C);
+    Layout_LoadPoint(a, FILE_season_main, 0x4004F534);
+    Layout_LoadPoint(b, FILE_season_main, 0x4004F53C);
     Vec_Subtract(arg0, b, a);
 }
 
 void OfficeGameWeather_GetLogoPosition(void *arg0) {
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x7A, 0x4004F540);
+    Layout_LoadPoint(arg0, FILE_season_main, 0x4004F540);
 }
 
 extern void* gSeasonModeTask[];

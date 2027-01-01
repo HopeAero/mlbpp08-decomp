@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -42,10 +43,10 @@ typedef struct LeagueScheduleRow {
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
+    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, 0x945, x, 0x93E, p->b);
+    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
 }
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
@@ -1080,22 +1081,22 @@ void LeagueScheduleRow_BuildPlate(void *p) {
     *(void **)(self + 0xE4) = SurfBuilder_Create(0x40);
     q = icons_3A81;
     for (i = 0; i < 2; i++, q++) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xE4), 0xA98, *q);
+        SurfBuilder_AddGroup(*(void **)(self + 0xE4), FILE_league_schedule, *q);
     }
     *(void **)(self + 0xE0) = ((void *(*)(void *))Picture_AddEmpty)(p);
     Pane_SetRoot(*(void **)(self + 0xE0), 0);
     Picture_SetData(*(void **)(self + 0xE0), SurfBuilder_Build(*(void **)(self + 0xE4), 1));
     Picture_SetPalettes(*(void **)(self + 0xE0), self + 0xFC);
-    *(void **)(self + 0xE8) = Picture_AddFromFile(p, 0x945, plate_3A81, 0);
+    *(void **)(self + 0xE8) = Picture_AddFromFile(p, FILE_league_com, plate_3A81, 0);
     Pane_SetRoot(*(void **)(self + 0xE8), 0);
-    SeasonLayout_GetPicturePosition(a, 0xA98, pos0_3A81);
+    SeasonLayout_GetPicturePosition(a, FILE_league_schedule, pos0_3A81);
     Pane_SetPos(*(void **)(self + 0xE8), a);
     {
-        s32 v[7] = {0x93E, 0, 0x11001A, 0xFFFE, win_3A81, 0, 0};
+        s32 v[7] = {FILE_league_main, 0, 0x11001A, 0xFFFE, win_3A81, 0, 0};
         *(void **)(self + 0xEC) = NumberText_CreateWithStyle(p, v, 0x10);
     }
     Pane_SetRoot(*(void **)(self + 0xEC), 0);
-    SeasonLayout_GetPicturePosition(b, 0xA98, pos1_3A81);
+    SeasonLayout_GetPicturePosition(b, FILE_league_schedule, pos1_3A81);
     Pane_SetPos(*(void **)(self + 0xEC), b);
     NumberText_SetAlign(*(void **)(self + 0xEC), 2);
 }
@@ -1111,7 +1112,7 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
         void *h = LeagueScheduleMatchCard_New((struct VCls39890C *)arg0);
         *(void **)(p + 0xF0) = h;
         Pane_SetRoot(h, 0);
-        SeasonLayout_GetPicturePosition(buf, 0xA98, *a);
+        SeasonLayout_GetPicturePosition(buf, FILE_league_schedule, *a);
         Pane_SetPos(*(void **)(p + 0xF0), buf);
         p += 4;
         a++;
@@ -1122,10 +1123,10 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
 void LeagueScheduleRow_LoadPalettes(u8 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        ((s32 *)arg0)[i + 0x43] = (s32)FileData_LoadPalette(0x1F, lbl_1_data_12C380[i]);
+        ((s32 *)arg0)[i + 0x43] = (s32)FileData_LoadPalette(FILE_env_common, lbl_1_data_12C380[i]);
         *(s32 **)(arg0 + i * 8 + 0x100) = (s32 *)(arg0 + 0x10C) + i;
         *(s32 *)(arg0 + i * 8 + 0xFC) = 1;
-        ((s32 *)arg0)[i + 0x49] = (s32)FileData_LoadPalette(0x945, signs_3A81[i]);
+        ((s32 *)arg0)[i + 0x49] = (s32)FileData_LoadPalette(FILE_league_com, signs_3A81[i]);
         *(s32 **)(arg0 + i * 8 + 0x118) = (s32 *)(arg0 + 0x124) + i;
         *(s32 *)(arg0 + i * 8 + 0x114) = 1;
     }

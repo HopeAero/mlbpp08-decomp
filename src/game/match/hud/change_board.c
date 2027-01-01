@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -890,20 +891,20 @@ extern "C" void ChangeBoard_Build(void *arg0) {
     Pane_SetRoot(&self->panel, 0);
     ((V9183CObj *)(&self->panel))->vf10(0);
     self->panelImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5F00);
-    SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5F48);
-    SurfBuilder_AddFromFile(self->panelImage, 0x78, 0x400D5EB8);
+    SurfBuilder_AddFromFile(self->panelImage, FILE_env_game, 0x400D5F00);
+    SurfBuilder_AddFromFile(self->panelImage, FILE_env_game, 0x400D5F48);
+    SurfBuilder_AddFromFile(self->panelImage, FILE_env_game, 0x400D5EB8);
     Screen_AttachNode(&self->panelSprite, (void *)(&self->panel));
     Pane_SetRoot(&self->panelSprite, 0);
     Picture_SetData(&self->panelSprite, SurfBuilder_Build(self->panelImage, 1));
     self->title = Screen_CreatePanel(&self->panel, 4);
     Pane_SetRoot(self->title, 0);
     ((VTitleA9D48 *)self->title)->vf3C(78.0f, 65.0f);
-    xy = Layout_GetPlace(0x78, 0x400D5200);
+    xy = Layout_GetPlace(FILE_env_game, 0x400D5200);
     Pane_SetPosXY(self->title, xy[0], xy[1]);
     self->teamCell = TeamCell_CreateOtherIn(self->title, 0, 2);
     Pane_SetRoot(self->teamCell, 0);
-    xy = Layout_GetPlace(0x1F, 0x40091500);
+    xy = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(self->teamCell, xy[0], xy[1]);
     y = ChangeList_GetKind(self->list, 0) == 0 ? 84.0f : 77.0f;
     for (i = 0; i < fn_1_AB514(self->list); i++) {
@@ -913,9 +914,10 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         self->image[i][1] = SurfBuilder_Create(0x40);
         for (j = 0; s_right_A9D48[type][j].image != 0; j++) {
             if (s_right_A9D48[type][j].place != 0) {
-                SurfBuilder_AddFromFileAtPlace(self->image[i][1], 0x78, s_right_A9D48[type][j].image, 0x78, s_right_A9D48[type][j].place);
+                SurfBuilder_AddFromFileAtPlace(self->image[i][1], FILE_env_game, s_right_A9D48[type][j].image,
+                    FILE_env_game, s_right_A9D48[type][j].place);
             } else {
-                SurfBuilder_AddFromFile(self->image[i][1], 0x78, s_right_A9D48[type][j].image);
+                SurfBuilder_AddFromFile(self->image[i][1], FILE_env_game, s_right_A9D48[type][j].image);
             }
         }
         Screen_AttachNode(&self->row[i][1], (void *)(&self->root));
@@ -933,9 +935,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number1[i][1] = NumberText_Create(&self->row[i][1], 2, 4);
             Pane_SetRoot(self->number1[i][1], 0);
             NumberText_SetAlign(self->number1[i][1], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_SetPosXY(self->number1[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5220);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5220);
             Pane_AddPosXY(self->number1[i][1], xy[0], xy[1]);
             {
                 s32 value = Player_GetBattingAverage(data);
@@ -945,9 +947,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number2[i][1] = NumberText_Create(&self->row[i][1], 2, 4);
             Pane_SetRoot(self->number2[i][1], 0);
             NumberText_SetAlign(self->number2[i][1], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_SetPosXY(self->number2[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5224);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5224);
             Pane_AddPosXY(self->number2[i][1], xy[0], xy[1]);
             if ((u16)Player_GetHomeRuns(data) >= 0x3FF) {
                 NumberText_SetValue(self->number2[i][1], 999, 1, 1);
@@ -958,9 +960,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number3[i][1] = NumberText_Create(&self->row[i][1], 2, 4);
             Pane_SetRoot(self->number3[i][1], 0);
             NumberText_SetAlign(self->number3[i][1], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_SetPosXY(self->number3[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5228);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5228);
             Pane_AddPosXY(self->number3[i][1], xy[0], xy[1]);
             if ((u16)Player_GetRunsBattedIn(data) >= 0x3FF) {
                 NumberText_SetValue(self->number3[i][1], 999, 1, 1);
@@ -971,17 +973,17 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         } else if (type == 2 || type == 3 || type == 4) {
             self->portrait[i][1] = GradeIcon_CreateIn(&self->row[i][1]);
             Pane_SetRoot(self->portrait[i][1], 0);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_SetPosXY(self->portrait[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D522C);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D522C);
             Pane_AddPosXY(self->portrait[i][1], xy[0], xy[1]);
             GradeIcon_ShowPlayerValue(self->portrait[i][1], (void *)data, 2);
             self->number4[i][1] = NumberText_Create(&self->row[i][1], 2, 2);
             Pane_SetRoot(self->number4[i][1], 0);
             NumberText_SetAlign(self->number4[i][1], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_SetPosXY(self->number4[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5230);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5230);
             Pane_AddPosXY(self->number4[i][1], xy[0], xy[1]);
             NumberText_SetValue(self->number4[i][1], (u8)Player_GetRunSpeed((void *)data), 1, 0);
             NumberText_SetColor(self->number4[i][1], 3);
@@ -1000,14 +1002,14 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             }
         }
         if (type == 0) {
-            xy = Layout_GetPlace(0x78, 0x400D51FC);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51FC);
             Pane_SetPosXY(self->name[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5208);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5208);
             Pane_AddPosXY(self->name[i][1], xy[0], xy[1]);
         } else {
-            xy = Layout_GetPlace(0x78, 0x400D51F0);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51F0);
             Pane_SetPosXY(self->name[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_AddPosXY(self->name[i][1], xy[0], xy[1]);
         }
         if (type != 0) {
@@ -1019,9 +1021,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             } else {
                 ((V9183CObj *)(self->icon[i][1]))->vf10(0);
             }
-            xy = Layout_GetPlace(0x78, 0x400D51F4);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51F4);
             Pane_SetPosXY(self->icon[i][1], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5238);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5238);
             Pane_AddPosXY(self->icon[i][1], xy[0], xy[1]);
         }
         self->arrow[i] = Screen_CreateButtonIcon(&self->root, 3);
@@ -1029,20 +1031,21 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         ((V9183CObj *)(self->arrow[i]))->vf10(0);
         Node_SetAlphaTree(self->arrow[i], 0.0f);
         if (type == 0) {
-            xy = Layout_GetPlace(0x78, 0x400D5210);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5210);
             Pane_SetX(self->arrow[i], 49.0f + xy[0]);
             Pane_SetY(self->arrow[i], xy[1] + y);
         } else {
-            xy = Layout_GetPlace(0x78, 0x400D523C);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D523C);
             Pane_SetX(self->arrow[i], 17.0f + xy[0]);
             Pane_SetY(self->arrow[i], xy[1] + y);
         }
         self->image[i][0] = SurfBuilder_Create(0x40);
         for (j = 0; s_left_A9D48[type][j].image != 0; j++) {
             if (s_left_A9D48[type][j].place != 0) {
-                SurfBuilder_AddFromFileAtPlace(self->image[i][0], 0x78, s_left_A9D48[type][j].image, 0x78, s_left_A9D48[type][j].place);
+                SurfBuilder_AddFromFileAtPlace(self->image[i][0], FILE_env_game, s_left_A9D48[type][j].image,
+                    FILE_env_game, s_left_A9D48[type][j].place);
             } else {
-                SurfBuilder_AddFromFile(self->image[i][0], 0x78, s_left_A9D48[type][j].image);
+                SurfBuilder_AddFromFile(self->image[i][0], FILE_env_game, s_left_A9D48[type][j].image);
             }
         }
         Screen_AttachNode(&self->row[i][0], (void *)(&self->root));
@@ -1060,9 +1063,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number1[i][0] = NumberText_Create(&self->row[i][0], 2, 4);
             Pane_SetRoot(self->number1[i][0], 0);
             NumberText_SetAlign(self->number1[i][0], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_SetPosXY(self->number1[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5220);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5220);
             Pane_AddPosXY(self->number1[i][0], xy[0], xy[1]);
             {
                 s32 value = Player_GetBattingAverage(id);
@@ -1072,9 +1075,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number2[i][0] = NumberText_Create(&self->row[i][0], 2, 4);
             Pane_SetRoot(self->number2[i][0], 0);
             NumberText_SetAlign(self->number2[i][0], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_SetPosXY(self->number2[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5224);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5224);
             Pane_AddPosXY(self->number2[i][0], xy[0], xy[1]);
             if ((u16)Player_GetHomeRuns(id) >= 0x3FF) {
                 NumberText_SetValue(self->number2[i][0], 999, 1, 1);
@@ -1085,9 +1088,9 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             self->number3[i][0] = NumberText_Create(&self->row[i][0], 2, 4);
             Pane_SetRoot(self->number3[i][0], 0);
             NumberText_SetAlign(self->number3[i][0], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_SetPosXY(self->number3[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5228);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5228);
             Pane_AddPosXY(self->number3[i][0], xy[0], xy[1]);
             if ((u16)Player_GetRunsBattedIn(id) >= 0x3FF) {
                 NumberText_SetValue(self->number3[i][0], 999, 1, 1);
@@ -1098,17 +1101,17 @@ extern "C" void ChangeBoard_Build(void *arg0) {
         } else if (type == 2 || type == 3 || type == 4) {
             self->portrait[i][0] = GradeIcon_CreateIn(&self->row[i][0]);
             Pane_SetRoot(self->portrait[i][0], 0);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_SetPosXY(self->portrait[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D522C);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D522C);
             Pane_AddPosXY(self->portrait[i][0], xy[0], xy[1]);
             GradeIcon_ShowPlayerValue(self->portrait[i][0], (void *)id, 2);
             self->number4[i][0] = NumberText_Create(&self->row[i][0], 2, 2);
             Pane_SetRoot(self->number4[i][0], 0);
             NumberText_SetAlign(self->number4[i][0], 1);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_SetPosXY(self->number4[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5230);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5230);
             Pane_AddPosXY(self->number4[i][0], xy[0], xy[1]);
             NumberText_SetValue(self->number4[i][0], (u8)Player_GetRunSpeed((void *)id), 1, 0);
             NumberText_SetColor(self->number4[i][0], 3);
@@ -1125,14 +1128,14 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             PlayerPlate_SetName(self->name[i][0], left);
         }
         if (type == 0) {
-            xy = Layout_GetPlace(0x78, 0x400D51FC);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51FC);
             Pane_SetPosXY(self->name[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5204);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5204);
             Pane_AddPosXY(self->name[i][0], xy[0], xy[1]);
         } else {
-            xy = Layout_GetPlace(0x78, 0x400D51F0);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51F0);
             Pane_SetPosXY(self->name[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_AddPosXY(self->name[i][0], xy[0], xy[1]);
         }
         self->icon[i][0] = PositionBadge_New(&self->row[i][0]);
@@ -1144,14 +1147,14 @@ extern "C" void ChangeBoard_Build(void *arg0) {
             ((V9183CObj *)(self->icon[i][0]))->vf10(0);
         }
         if (type == 0) {
-            xy = Layout_GetPlace(0x78, 0x400D51F8);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51F8);
             Pane_SetPosXY(self->icon[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5218);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5218);
             Pane_AddPosXY(self->icon[i][0], xy[0], xy[1]);
         } else {
-            xy = Layout_GetPlace(0x78, 0x400D51F4);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D51F4);
             Pane_SetPosXY(self->icon[i][0], xy[0], xy[1]);
-            xy = Layout_GetPlace(0x78, 0x400D5234);
+            xy = Layout_GetPlace(FILE_env_game, 0x400D5234);
             Pane_AddPosXY(self->icon[i][0], xy[0], xy[1]);
         }
         if (type == 0) y += 38.0f;

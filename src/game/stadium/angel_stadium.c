@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
@@ -237,7 +238,7 @@ void AngelStadium_Release(s32 arg0) {
 /* Asks for the files of Angel Stadium (Anaheim), with the ones of the fireworks. */
 void AngelStadium_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), 0x198);
+    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
 }
 
 /* Moves the water of Angel Stadium (Anaheim) one frame. */

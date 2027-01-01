@@ -1,5 +1,6 @@
 /* Functions from 0x00694E90 to 0x006966CC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -316,7 +317,7 @@ s32 OfficeDivisionStandings_Build(u8 *self, void *a) {
     ((OfficeDivisionStandings *)self)->unkE4 = p;
     Screen_AttachNode(p, ((OfficeDivisionStandings *)self)->unkDC);
     Pane_SetRoot(((OfficeDivisionStandings *)self)->unkE4, 0);
-    Picture_Load(((OfficeDivisionStandings *)self)->unkE4, 0x7a, lbl_1_data_15F364);
+    Picture_Load(((OfficeDivisionStandings *)self)->unkE4, FILE_season_main, lbl_1_data_15F364);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
@@ -324,7 +325,7 @@ s32 OfficeDivisionStandings_Build(u8 *self, void *a) {
     ((OfficeDivisionStandings *)self)->unkE8 = p;
     Screen_AttachNode(p, ((OfficeDivisionStandings *)self)->unkDC);
     Pane_SetRoot(((OfficeDivisionStandings *)self)->unkE8, 0);
-    Picture_Load(((OfficeDivisionStandings *)self)->unkE8, 0x7a, lbl_1_data_15F360);
+    Picture_Load(((OfficeDivisionStandings *)self)->unkE8, FILE_season_main, lbl_1_data_15F360);
     for (i = 0; i < ((OfficeDivisionStandings *)self)->unk930; i++) {
         e.a = SeasonTeamLogo_New(((OfficeDivisionStandings *)self)->unkDC, 0);
         Pane_SetRoot(e.a, 0);
@@ -432,7 +433,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
             switch (q->type) {
             case 3:
                 if (0 != e->c) {
-                    Picture_Load(e->c, 0x7a, lbl_1_data_15F350[q->type]);
+                    Picture_Load(e->c, FILE_season_main, lbl_1_data_15F350[q->type]);
                     ((A695524 *)e->c)->m2(1);
                 }
                 NumberText_SetValue(e->b, n, 1, 0);
@@ -440,7 +441,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
                 break;
             case 1:
                 if (e->c != 0) {
-                    Picture_Load(e->c, 0x7a, lbl_1_data_15F350[q->type]);
+                    Picture_Load(e->c, FILE_season_main, lbl_1_data_15F350[q->type]);
                     OfficeDivisionStandings_GetRowStep(&vb);
                     {
                         f32 y = vb.v[1];
@@ -452,7 +453,7 @@ void OfficeDivisionStandings_RefreshRows(void * self_) {
                 break;
             case 2:
                 if (0 != e->c) {
-                    Picture_Load(e->c, 0x7a, lbl_1_data_15F350[q->type]);
+                    Picture_Load(e->c, FILE_season_main, lbl_1_data_15F350[q->type]);
                     ((A695524 *)e->c)->m2(1);
                 }
                 ((A695524 *)e->b)->m2(0);
@@ -600,8 +601,8 @@ void OfficeDivisionStandings_GetRowStep(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x7A, 0x4004AD20);
-    Layout_LoadPoint(b, 0x7A, 0x4004AD24);
+    Layout_LoadPoint(a, FILE_season_main, 0x4004AD20);
+    Layout_LoadPoint(b, FILE_season_main, 0x4004AD24);
     Vec_Subtract(arg0, b, a);
 }
 
@@ -611,7 +612,7 @@ void OfficeDivisionStandings_GetEmblemPosition(f32 *arg0, s32 arg1) {
     f32 s;
     f32 t;
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x7A, 0x4004AD40);
+    Layout_LoadPoint(arg0, FILE_season_main, 0x4004AD40);
     OfficeDivisionStandings_GetRowStep(v);
     s = v[1];
     t = (f32)arg1 * s;
@@ -623,7 +624,7 @@ void OfficeDivisionStandings_GetHighlightPosition(f32 *arg0, s32 arg1) {
     f32 s;
     f32 t;
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x7A, 0x4004AD20);
+    Layout_LoadPoint(arg0, FILE_season_main, 0x4004AD20);
     OfficeDivisionStandings_GetRowStep(v);
     s = v[1];
     t = (f32)arg1 * s;
@@ -635,7 +636,7 @@ void OfficeDivisionStandings_GetValuePosition(f32 *arg0, s32 arg1) {
     f32 s;
     f32 t;
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x7A, 0x4004AD4C);
+    Layout_LoadPoint(arg0, FILE_season_main, 0x4004AD4C);
     OfficeDivisionStandings_GetRowStep(v);
     s = v[1];
     t = (f32)arg1 * s;
@@ -647,7 +648,7 @@ void OfficeDivisionStandings_GetWideValuePosition(f32 *arg0, s32 arg1) {
     f32 s;
     f32 t;
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, 0x7A, 0x4004AD64);
+    Layout_LoadPoint(arg0, FILE_season_main, 0x4004AD64);
     OfficeDivisionStandings_GetRowStep(v);
     s = v[1];
     t = (f32)arg1 * s;
@@ -659,8 +660,8 @@ void OfficeDivisionStandings_GetFrameOrigin(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x7A, 0x4004AD2C);
-    Layout_LoadPoint(b, 0x7A, 0x4004AD30);
+    Layout_LoadPoint(a, FILE_season_main, 0x4004AD2C);
+    Layout_LoadPoint(b, FILE_season_main, 0x4004AD30);
     Vec_Subtract(arg0, b, a);
 }
 
@@ -669,8 +670,8 @@ void OfficeDivisionStandings_GetFrameMargin(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x7A, 0x4004AD2C);
-    Layout_LoadPoint(b, 0x7A, 0x4004AD34);
+    Layout_LoadPoint(a, FILE_season_main, 0x4004AD2C);
+    Layout_LoadPoint(b, FILE_season_main, 0x4004AD34);
     Vec_Subtract(arg0, b, a);
 }
 

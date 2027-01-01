@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -684,7 +685,7 @@ void *SeasonOptionsMenu_Destroy(void *arg0, int arg1) {
 }
 #pragma dont_inline reset
 
-const s32 lbl_1_rodata_3FEB8[] = {0x139, 0};
+const s32 lbl_1_rodata_3FEB8[] = {FILE_season_option, 0};
 /* Loads the Season options screen resources. */
 void SeasonOptionsMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -694,7 +695,7 @@ void SeasonOptionsMenu_RequestFiles(void *arg0) {
 /* Builds the Season options screen and shows its first tab. */
 void SeasonOptionsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x139, (*(u32 *)lbl_1_data_158280));
+    Screen_AddTitle(arg0, FILE_season_option, (*(u32 *)lbl_1_data_158280));
     SeasonOptionsMenu_BuildParts(arg0);
     ((struct VObj64F604 *)arg0)->vfF4();
     SeasonOptionsMenu_KeepOriginals(arg0);
@@ -1124,18 +1125,18 @@ void SeasonOptionsMenu_BuildParts(void *arg0) {
     for (j = 0; j < 2; j++) {
         MenuButtonHolder_Set(&o->arrows[j], SeasonButton_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x2DF0), 1), j));
         Pane_SetRoot(MenuButtonHolder_Access(&o->arrows[j]), 0);
-        SeasonLayout_GetPicturePosition(arrowNode, 0x139, arrows[j]);
+        SeasonLayout_GetPicturePosition(arrowNode, FILE_season_option, arrows[j]);
         Pane_SetPos(MenuButtonHolder_Access(&o->arrows[j]), arrowNode);
     }
     SeasonOptionsTabHolder_Replace((struct VObjDel649A74 **)(self + 0x2E04), (struct VObjDel649A74 *)TabPanel_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x2DF0), 1), 3, 0));
     Pane_SetRoot(SeasonOptionsTabHolder_Get(self + 0x2E04), 0);
-    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), 0x139, tab0, 15);
-    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), 0x139, tab1, 15);
-    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), 0x139, tab2, 15);
-    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(self + 0x2E04), 0x139, tabOff);
-    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(self + 0x2E04), 0x139, tabOn);
+    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), FILE_season_option, tab0, 15);
+    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), FILE_season_option, tab1, 15);
+    TabPanel_SetTabPictures(SeasonOptionsTabHolder_Get(self + 0x2E04), FILE_season_option, tab2, 15);
+    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(self + 0x2E04), FILE_season_option, tabOff);
+    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(self + 0x2E04), FILE_season_option, tabOn);
     for (i = 0; i < 18; i++) {
-        SeasonLayout_GetGridCellPosition(rowNode, 0x139, rows, i, 2);
+        SeasonLayout_GetGridCellPosition(rowNode, FILE_season_option, rows, i, 2);
         SeasonOptionsRowHolder_Replace((struct VObjDel649A74 **)&o->rows[i], (struct VObjDel649A74 *)OptionRow_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x2DF0), 3)));
         Pane_SetRoot(SeasonOptionsRowHolder_Get(&o->rows[i]), 0);
         Pane_SetPos(SeasonOptionsRowHolder_Get(&o->rows[i]), rowNode);
@@ -1143,7 +1144,7 @@ void SeasonOptionsMenu_BuildParts(void *arg0) {
     HelpBoxHolder_Set(self + 0x2E50, HelpBox_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x2DF0), 1), 0x100, 0x30));
     Pane_SetRoot(HelpBoxHolder_Access(self + 0x2E50), 0);
     HelpBox_SetLines(HelpBoxHolder_Access(self + 0x2E50), 2);
-    SeasonLayout_GetPicturePosition(helpNode, 0x139, help);
+    SeasonLayout_GetPicturePosition(helpNode, FILE_season_option, help);
     Pane_SetPos(HelpBoxHolder_Access(self + 0x2E50), helpNode);
     for (i = 0; i < 2; i++) {
         CursorFrameHolder_Set(&o->buttons[i], CursorFrame_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x2DF0), 0), 0));
@@ -1151,25 +1152,26 @@ void SeasonOptionsMenu_BuildParts(void *arg0) {
     }
     CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + 0x2DF4), 6);
     CursorFrame_SetKind((void *)CursorFrameHolder_Access(self + 0x2DF8), 1);
-    CursorFrame_FitPictureFromFile((void *)CursorFrameHolder_Access(self + 0x2DF8), 0x139, 0x400045C8, 1);
+    CursorFrame_FitPictureFromFile((void *)CursorFrameHolder_Access(self + 0x2DF8), FILE_season_option, 0x400045C8, 1);
     YesNoWindowHolder_Set(self + 0x2C70, (void *)(YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 1, 5, 0, 0)));
     fn_1_4C488((void *)YesNoWindowHolder_Get(self + 0x2C70), 0);
     msg = Text_GetSeasonText(0x12, 1);
     YesNoWindow_SetText(YesNoWindowHolder_Get(self + 0x2C70), msg, 1, 1, 0x19);
     Math_ClearVec4(pos);
     Math_ClearVec4(step);
-    SeasonLayout_GetPicturePosition(stepNode, 0x139, rows[0]);
+    SeasonLayout_GetPicturePosition(stepNode, FILE_season_option, rows[0]);
     Math_CopyVec4_F118(step, stepNode);
-    SeasonLayout_GetIntegerBounds(xNode, 0x139, rows[0], rows[1]);
+    SeasonLayout_GetIntegerBounds(xNode, FILE_season_option, rows[0], rows[1]);
     pos[0] = Rect_GetWidth(xNode);
-    SeasonLayout_GetIntegerBounds(yNode, 0x139, rows[0], rows[2]);
+    SeasonLayout_GetIntegerBounds(yNode, FILE_season_option, rows[0], rows[2]);
     pos[1] = Rect_GetHeight(yNode);
     ScrollList_Init(*(void **)(self + 0x2DF0), CursorFrameHolder_Get_38AA84(self + 0x2DF8), pos, step, 0x10, 0x12, 2);
     for (i = 0; i < 18; i++) {
         ScrollListBase_AddRowNode(*(void **)(self + 0x2DF0), (void *)(SeasonOptionsRowHolder_Access((int *)&o->rows[i])), 0);
     }
-    ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x2DF0), 0x139, cursor, 1);
-    TabbedScrollList_InitHeaderByIds(*(void **)(self + 0x2DF0), CursorFrameHolder_Get_38AA84(self + 0x2DF4), 0x139, arrows, 2, 0, 0);
+    ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x2DF0), FILE_season_option, cursor, 1);
+    TabbedScrollList_InitHeaderByIds(*(void **)(self + 0x2DF0), CursorFrameHolder_Get_38AA84(self + 0x2DF4),
+        FILE_season_option, arrows, 2, 0, 0);
 }
 
 #pragma pop
@@ -2815,7 +2817,7 @@ void SeasonGrowthReviewMenu_RequestFiles(void *arg0) {
     s32 v;
     SeasonGrowthMenu_RequestFiles(arg0);
     fn_1_DA864(Scene_GetManager(), ((u8 *)lbl_1_rodata_3FFE8));
-    Scene_AddFile(Scene_GetManager(), 0x13a);
+    Scene_AddFile(Scene_GetManager(), FILE_season_practice);
     v = SeasonPicture_GetFile(0xf);
     Scene_AddFile(Scene_GetManager(), v);
 }
@@ -2858,8 +2860,8 @@ extern "C" void fn_1_D8AA4(void *, void *);
 extern "C" const f32 lbl_1_rodata_3FFF0[];
 extern "C" const f32 lbl_1_rodata_3FFF4[];
 const f32 lbl_1_rodata_3FFD0[2] = { 0.0f, 1.0f };
-const s32 lbl_1_rodata_3FFD8[4] = { 2942, 2945, 2944, 0 };
-const s32 lbl_1_rodata_3FFE8[2] = { 2942, 0 };
+const s32 lbl_1_rodata_3FFD8[4] = { FILE_season_picture_common, FILE_season_picture_logo, FILE_season_picture_text, 0 };
+const s32 lbl_1_rodata_3FFE8[2] = { FILE_season_picture_common, 0 };
 const f32 lbl_1_rodata_3FFF0[1] = { 0.0f };
 const f32 lbl_1_rodata_3FFF4[1] = { 1.0f };
 const f64 lbl_1_rodata_3FFF8[1] = { 4503601774854144.0 };
@@ -3891,7 +3893,7 @@ void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 /* Builds the office report display. */
 void SeasonOfficeReportMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x844, lbl_1_data_1588C8);
+    Screen_AddTitle(arg0, FILE_season_help, lbl_1_data_1588C8);
     *(void **)(arg0 + 0x2B98) = SeasonHelpPanel_New(arg0, (void *)Screen_GetLayer(arg0, 4));
     SeasonNoticeMenu_PopulateNoticeGroups(*(void **)(arg0 + 0x2B98), 0);
     Scene_GetManager();
@@ -4231,9 +4233,9 @@ void SeasonContinueMenu_Build(void *object) {
     int resource;
     SeasonScreen_Build(object);
     Math_ClearVec4(position);
-    Layout_LoadPoint(position, 0x848, lbl_1_data_1589E4);
+    Layout_LoadPoint(position, FILE_season_saveload, lbl_1_data_1589E4);
     resource = lbl_1_data_1589E0;
-    Screen_AddTitleAt(object, position[0], position[1], 0x848, resource);
+    Screen_AddTitleAt(object, position[0], position[1], FILE_season_saveload, resource);
     ListCursor_InitLine((u8 *)object + 0x2BA8, 3, 0, 0);
     SeasonContinueMenu_BuildContinueChoices(object);
     SeasonContinueMenu_RefreshContinueCursor(object);
@@ -4399,8 +4401,8 @@ struct V656008 { s32 a[4]; } __attribute__((aligned(16)));
 struct O656008 { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(f32); virtual void v44(f32); };
 struct S656008 { u8 pad[0x2C14]; void *m2C14; O656008 *m2C18[3]; O656008 *m2C24[3]; };
 const f32 lbl_1_rodata_40000[2] = { -1.0f, 0.0f };
-const s32 lbl_1_rodata_40008[4] = { 2116, 1643, 0, 0 };
-const s32 lbl_1_rodata_40018[5] = { 2120, 1671, 3037, 4153, 0 };
+const s32 lbl_1_rodata_40008[4] = { FILE_season_help, FILE_season_event, 0, 0 };
+const s32 lbl_1_rodata_40018[5] = { FILE_season_saveload, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_season_team_name, 0 };
 
 /* Creates the continuation options and their selection frames. */
 extern "C" void SeasonContinueMenu_BuildContinueChoices(void *self_) {
@@ -4414,15 +4416,15 @@ extern "C" void SeasonContinueMenu_BuildContinueChoices(void *self_) {
         V656008 a, b, c, d;
         self->m2C18[i] = (O656008 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
         Pane_SetRoot(self->m2C18[i], 0);
-        SeasonLayout_GetPicturePosition(&a, 0x848, tbl[i]);
+        SeasonLayout_GetPicturePosition(&a, FILE_season_saveload, tbl[i]);
         Pane_SetPos(self->m2C18[i], &a);
-        SeasonLayout_GetIntegerBounds(&b, 0x848, 0x40040604, 0x40040608);
+        SeasonLayout_GetIntegerBounds(&b, FILE_season_saveload, 0x40040604, 0x40040608);
         self->m2C18[i]->v40((f32)Rect_GetWidth(&b));
-        SeasonLayout_GetIntegerBounds(&c, 0x848, 0x40040604, 0x40040608);
+        SeasonLayout_GetIntegerBounds(&c, FILE_season_saveload, 0x40040604, 0x40040608);
         self->m2C18[i]->v44((f32)Rect_GetHeight(&c));
         self->m2C24[i] = (O656008 *)((s32 (*)(s32, s32, s32))fn_1_686708)((s32)((void *)Screen_GetLayer(self, 9)), (s32)(i), (s32)(0));
         Pane_SetRoot(self->m2C24[i], 0);
-        SeasonLayout_GetPicturePosition(&d, 0x848, tbl[i]);
+        SeasonLayout_GetPicturePosition(&d, FILE_season_saveload, tbl[i]);
         Pane_SetPos(self->m2C24[i], &d);
     }
 }
@@ -4998,7 +5000,7 @@ void OfficeMenu_BuildDateDisplay(u8 *arg0) {
     char pos[16] __attribute__((aligned(16)));
     if (*(void **)(arg0 + 0x2BC8) == 0) {
         Math_ClearVec4(pos);
-        Layout_LoadPoint(pos, 0x7A, 0x4000010C);
+        Layout_LoadPoint(pos, FILE_season_main, 0x4000010C);
         *(s32 *)(arg0 + 0x2BC8) = OfficeActions_New(arg0, (int)Screen_GetLayer(arg0, 3));
         Pane_SetPos(OfficeActions_GetRootNode((u8 *)*(s32 *)(arg0 + 0x2BC8)), pos);
     }
@@ -5027,7 +5029,7 @@ void OfficeMenu_BuildCalendarPanel(u8 *arg0) {
         *(void **)(arg0 + 0x2BC4) = OfficeStadiumPicture_New();
     }
     {
-        Layout_LoadPoint(pos, 0x7A, 0x40000000 + 0x118);
+        Layout_LoadPoint(pos, FILE_season_main, 0x40000000 + 0x118);
         Pane_SetRoot(*(void **)(arg0 + 0x2BC4), 0);
         OfficeStadiumPicture_ShowCurrent(*(void **)(arg0 + 0x2BC4));
         Pane_SetPos(*(void **)(arg0 + 0x2BC4), pos);
@@ -5129,7 +5131,8 @@ __declspec(section ".rodata") void * lbl_1_rodata_40038[10] = {
     (void *)SeasonContinueMenu_HandleSlotInput, 0, (void *)0xffffffff, (void *)SeasonContinueMenu_WaitLoad, 0
 };
 const f64 lbl_1_rodata_40060[1] = { 4503601774854144.0 };
-const s32 lbl_1_rodata_40068[10] = { 122, 2329, 1671, 3037, 132, 1700, 2665, 3028, 0, 0 };
+const s32 lbl_1_rodata_40068[10] = { FILE_season_main, FILE_season_main_bg, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_teamname, FILE_season_mask, FILE_season_window_message, FILE_league_direction, 0, 0 };
 void *const  lbl_1_rodata_40090[24] = {
     0, (void *)0xffffffff, (void *)OfficeMenu_BuildOfficeControls, 0, (void *)0xffffffff, (void *)OfficeMenu_HandleOfficeInput, 0,
     (void *)0xffffffff, (void *)OfficeMenu_StartOfficePanelSlide, 0, (void *)0xffffffff,
@@ -5149,7 +5152,7 @@ extern "C" void OfficeMenu_RefreshDivisionStandings(u8 *arg0, s32 a, s32 b) {
         }
         V657890 v;
             Math_ClearVec4(&v);
-            Layout_LoadPoint(&v, 0x7A, 0x40000110);
+            Layout_LoadPoint(&v, FILE_season_main, 0x40000110);
             OfficeDivisionStandings_SetPanelPosition(*(void **)(arg0 + 0x2BCC), &v);
             Pane_SetRoot(*(void **)(arg0 + 0x2BCC), 0);
         s32 *list = (s32 *)Standings_GetDivisionRow((void *)((u8)Season_GetLastSeasonIndex(Season_GetCalendar())), a, b);
@@ -5242,7 +5245,7 @@ extern "C" void OfficeMenu_UpdateCalendarActions(u8 *arg0) {
     }
     Pane_SetRoot(*(void **)(arg0 + 0x2BD4), 0);
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&pos, 0x7A, 0x40000000 + 0xE8);
+    Layout_LoadPoint(&pos, FILE_season_main, 0x40000000 + 0xE8);
     OfficeCalendarActionIcons_SetPanelPosition(*(void **)(arg0 + 0x2BD4), &pos);
     id = Season_GetToday();
     switch (Season_GetPhaseAt(Season_GetCalendar(), id)) {
@@ -5319,7 +5322,7 @@ void OfficeMenu_RefreshGameWeather(u8 *arg0) {
     }
     Pane_SetRoot(*(void **)(arg0 + 0x2BD8), 0);
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x7A, 0x40000114);
+    Layout_LoadPoint(pos, FILE_season_main, 0x40000114);
     Pane_SetPos(*(void **)(arg0 + 0x2BD8), pos);
 }
 
@@ -5707,7 +5710,7 @@ void SeasonExpansionChoiceMenu_RequestFiles(void *arg0) {
 /* Builds the expansion choice. */
 void SeasonExpansionChoiceMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x7C2, 0x4000018C);
+    Screen_AddTitle(arg0, FILE_season_opening_modeselect, 0x4000018C);
     ListCursor_InitLine(arg0 + 0x2BA8, 2, 1, 0);
     SeasonExpansionChoiceMenu_BuildChoiceControls(arg0);
     SeasonExpansionChoiceMenu_RefreshOptionHelp(arg0);
@@ -5805,10 +5808,10 @@ static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
 #define C658 (*(void **)((u8 *)arg0 + 0x2C18))
 typedef struct Table658E98_1 { s32 v[2]; } Table658E98_1;
 const f64 lbl_1_rodata_400F8[1] = { 4503601774854144.0 };
-const s32 lbl_1_rodata_40100[2] = { 1990, 0 };
+const s32 lbl_1_rodata_40100[2] = { FILE_env_map_disp, 0 };
 __declspec(section ".rodata") void * lbl_1_rodata_40108[4] = { 0, (void *)0xffffffff, (void *)SeasonMapMenu_HandleMapInput, 0 };
 __declspec(section ".rodata") void * lbl_1_rodata_40118[4] = { 0, (void *)0xffffffff, (void *)SeasonModeEntryMenu_OpenSeasonSetup, 0 };
-const s32 lbl_1_rodata_40128[2] = { 1986, 0 };
+const s32 lbl_1_rodata_40128[2] = { FILE_season_opening_modeselect, 0 };
 __declspec(section ".rodata") void * lbl_1_rodata_40130[4] = {
     0, (void *)0xffffffff, (void *)SeasonExpansionChoiceMenu_SelectExpansionOption, 0
 };
@@ -5833,30 +5836,30 @@ void SeasonExpansionChoiceMenu_BuildChoiceControls(void *arg0) {
     A658 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xA), 0);
     Pane_SetRoot(A658, 0);
     Panel_SetPalette(A658, 0);
-    SeasonLayout_GetPicturePosition(&v80, 0x7C2, b.v[0]);
+    SeasonLayout_GetPicturePosition(&v80, FILE_season_opening_modeselect, b.v[0]);
     Pane_SetPos(A658, &v80);
     h = b.v[1];
-    SeasonLayout_GetIntegerBounds(&v70, 0x7C2, b.v[0], h);
+    SeasonLayout_GetIntegerBounds(&v70, FILE_season_opening_modeselect, b.v[0], h);
     v40658E98(A658, (f32)Rect_GetWidth(&v70));
-    SeasonLayout_GetIntegerBounds(&v60, 0x7C2, b.v[0], h);
+    SeasonLayout_GetIntegerBounds(&v60, FILE_season_opening_modeselect, b.v[0], h);
     v44658E98(A658, (f32)Rect_GetHeight(&v60));
     B658 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 9), 0);
     Pane_SetRoot(B658, 0);
     Panel_SetPalette(B658, 2);
     p = b.v[2];
-    SeasonLayout_GetPicturePosition(&v50, 0x7C2, p);
+    SeasonLayout_GetPicturePosition(&v50, FILE_season_opening_modeselect, p);
     Pane_SetPos(B658, &v50);
     q = b.v[3];
-    SeasonLayout_GetIntegerBounds(&v40, 0x7C2, p, q);
+    SeasonLayout_GetIntegerBounds(&v40, FILE_season_opening_modeselect, p, q);
     v40658E98(B658, (f32)Rect_GetWidth(&v40));
-    SeasonLayout_GetIntegerBounds(&v30, 0x7C2, p, q);
+    SeasonLayout_GetIntegerBounds(&v30, FILE_season_opening_modeselect, p, q);
     v44658E98(B658, (f32)Rect_GetHeight(&v30));
-    *(void **)((u8 *)arg0 + 0x2C1C) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xA), 0x7C2, a.v[0], 0);
-    *(void **)((u8 *)arg0 + 0x2C20) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 9), 0x7C2, a.v[1], 0);
+    *(void **)((u8 *)arg0 + 0x2C1C) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xA), FILE_season_opening_modeselect, a.v[0], 0);
+    *(void **)((u8 *)arg0 + 0x2C20) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 9), FILE_season_opening_modeselect, a.v[1], 0);
     C658 = HelpBox_New((void *)Screen_GetLayer(arg0, 0xB), 0x100, 0x30);
     Pane_SetRoot(C658, 0);
     HelpBox_SetLines(C658, 2);
-    SeasonLayout_GetPicturePosition(&v20, 0x7C2, 0x40000060);
+    SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_modeselect, 0x40000060);
     Pane_SetPos(C658, &v20);
     *(void **)((u8 *)arg0 + 0x2C14) = CursorFrame_New((void *)Screen_GetLayer(arg0, 9), 0);
     Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2C14), 0);
@@ -6029,12 +6032,12 @@ extern "C" void MonthlyResultsMenu_Build(u8 *p) {
     for (j = 0; j < 12; j++) {
         o->a2BB0[j] = (V6595D0 *)FinanceReportPage_New(o->a2B98[0]);
         Pane_SetRoot(o->a2BB0[j], 0);
-        SeasonLayout_GetPicturePosition(&buf1, 0x949, lbl_1_data_158EA0);
+        SeasonLayout_GetPicturePosition(&buf1, FILE_season_money, lbl_1_data_158EA0);
         Pane_SetPos(o->a2BB0[j], &buf1);
         o->a2BB0[j]->vf10(0);
     }
     Pane_SetRoot(o->m2BE0, 0);
-    SeasonLayout_GetPicturePosition(&buf2, 0x949, lbl_1_data_158EA0);
+    SeasonLayout_GetPicturePosition(&buf2, FILE_season_money, lbl_1_data_158EA0);
     Pane_SetPos(o->m2BE0, &buf2);
     x = Memory_New(0x80);
     if (x != 0) {
@@ -6348,11 +6351,11 @@ s32 fn_1_65A2DC(u8 *arg0) {
 #pragma function_align 4
 struct T65A2E4 { s32 v[54]; };
 const f64 lbl_1_rodata_40158[1] = { 4503601774854144.0 };
-const s32 lbl_1_rodata_40160[4] = { 2377, 132, 538, 0 };
+const s32 lbl_1_rodata_40160[4] = { FILE_season_money, FILE_env_teamname, FILE_env_arrange_teamlogo, 0 };
 const f64 lbl_1_rodata_40170[1] = { 4503601774854144.0 };
 __declspec(section ".rodata") s32 lbl_1_rodata_40178[4] = { 2, 3, 1, 0 };
 __declspec(section ".rodata") struct Tbl6599C8 lbl_1_rodata_40188 = { { 0, 1 } };
-const s32 lbl_1_rodata_40190[2] = { 1990, 0 };
+const s32 lbl_1_rodata_40190[2] = { FILE_env_map_disp, 0 };
 
 void SeasonSetupOptionsMenu_ReadDefaultOptions(void *self) {
     static const struct T65A2E4 tbl = { {
@@ -6797,20 +6800,20 @@ s32 Screen_GetLayer(void *, s32);
 void *SeasonRegisterPanel_New(void *, void *, void *);
 void *SeasonRegisterPanel_GetNode(void *arg0);
 void SeasonRegisterPanel_MoveClipRect(void *, f32, f32);
-__declspec(section ".rodata") struct Unk8 lbl_1_rodata_40270 = { 4153, 0 };
+__declspec(section ".rodata") struct Unk8 lbl_1_rodata_40270 = { FILE_season_team_name, 0 };
 const u8 lbl_1_rodata_40278[24] = {
     47, 109, 111, 118, 105, 101, 47, 115, 101, 97, 95, 111, 112, 46, 116, 104, 112, 0, 0, 0, 0, 0, 0, 0
 };
 __declspec(section ".rodata") void * lbl_1_rodata_40290[6] = {
     0, (void *)0xffffffff, (void *)SeasonIntroMovieMenu_WaitMovieLoad, 0, (void *)0xffffffff, (void *)SeasonIntroMovieMenu_WaitMovieEnd
 };
-const s32 lbl_1_rodata_402A8[3] = { 3374, 2782, 0 };
+const s32 lbl_1_rodata_402A8[3] = { FILE_season_register, FILE_env_arrange_position_number, 0 };
 const s32 lbl_1_rodata_402B4[1] = { 0 };
 
 /* Creates the two roster panels and places them at their slide positions. */
 void SeasonCreatedPlayerMenu_BuildRosterPanels(void *arg0) {
 #define self ((S65B1DC *)arg0)
-    s32 n = SeasonLayout_GetMarkerHeightByPair(0xD2E, ((u8 *)lbl_1_data_159758));
+    s32 n = SeasonLayout_GetMarkerHeightByPair(FILE_season_register, ((u8 *)lbl_1_data_159758));
 
     s32 t[2] = { 5, 4 };
     s32 x;
@@ -7461,7 +7464,7 @@ extern void Roster_SendToFreeAgents(void *, s32, s32);
 /* Sets up the player release list and its controls. */
 void ReleaseMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xC1F, (*(u32 *)lbl_1_data_159A28));
+    Screen_AddTitle(arg0, FILE_season_release, (*(u32 *)lbl_1_data_159A28));
     ReleaseMenu_BuildParts(arg0);
     ReleaseMenu_FillList(arg0);
     ReleaseMenu_SetStep(arg0, 0);
@@ -7760,7 +7763,7 @@ extern "C" void ReleaseMenu_BuildParts(void *arg0) {
     for (i = 0; i < 2; i++) {
         p->buttons[0] = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i);
         Pane_SetRoot(p->buttons[0], 0);
-        SeasonLayout_GetPicturePosition(pos0, 0xC1F, *src);
+        SeasonLayout_GetPicturePosition(pos0, FILE_season_release, *src);
         Pane_SetPos(p->buttons[0], pos0);
         p = (Scr65CF58 *)((u8 *)p + 4);
         src++;
@@ -7768,10 +7771,10 @@ extern "C" void ReleaseMenu_BuildParts(void *arg0) {
     self->rosterPanel = RosterPanel_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->rosterPanel, 0);
     RosterPanel_SetMode(self->rosterPanel, 0);
-    SeasonLayout_GetPicturePosition(pos1, 0xC1F, tbl->rosterPanelPos);
+    SeasonLayout_GetPicturePosition(pos1, FILE_season_release, tbl->rosterPanelPos);
     Pane_SetPos(self->rosterPanel, pos1);
     self->playerList = (VObj65CF58 *)ReleaseList_New(self, (void *)Screen_GetLayer(self, 9));
-    SeasonLayout_GetPicturePosition(pos2, 0xC1F, tbl->playerListPos);
+    SeasonLayout_GetPicturePosition(pos2, FILE_season_release, tbl->playerListPos);
     self->playerList->vf28(pos2);
     self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->cursorFrame, 0);
@@ -7871,7 +7874,7 @@ MenuCallback lbl_1_data_158678[62] = {
     (MenuCallback)SeasonScreen_HasSceneHelpMode, (MenuCallback)SeasonScreen_GetSceneHelpMode, (MenuCallback)fn_1_652C34,
     (MenuCallback)DayGamesMenu_Finish,
 };
-s32 lbl_1_data_158770 = 3078;
+s32 lbl_1_data_158770 = FILE_season_grow;
 s32 lbl_1_data_158774 = 0x400000b8;
 f32 lbl_1_data_158778 = 0.25f;
 void *lbl_1_data_15877C[3] = { 0, (void *)0xffffffff, (void *)SeasonGrowthReviewMenu_StartDetailSlide };
@@ -8368,12 +8371,12 @@ extern "C" void ReleaseMenu_FillList(void *self_) {
     V65D0CC a, b, c, d, e;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    SeasonLayout_GetIntegerBounds(&c, 0xC1F, tbl[0], tbl[1]);
+    SeasonLayout_GetIntegerBounds(&c, FILE_season_release, tbl[0], tbl[1]);
     a.x = (f32)Rect_GetWidth(&c);
     a.y = 0.0f;
-    SeasonLayout_GetPicturePosition(&d, 0xC1F, tbl[0]);
+    SeasonLayout_GetPicturePosition(&d, FILE_season_release, tbl[0]);
     b.x = d.x;
-    SeasonLayout_GetPicturePosition(&e, 0xC1F, tbl[0]);
+    SeasonLayout_GetPicturePosition(&e, FILE_season_release, tbl[0]);
     b.y = e.y;
     TabbedScrollList_InitHeader(self->playerList, self->cursorFrame, &b, &a, 2, 0, 0);
     obj = Season_GetUserTeam();
@@ -8456,8 +8459,8 @@ s32 TradePlayer_IsChoiceBlocked(void *arg0, void *arg1) {
 }
 
 const f64 lbl_1_rodata_402C0[1] = { 4503601774854144.0 };
-const s32 lbl_1_rodata_402C8[2] = { 1636, 0 };
-const s32 lbl_1_rodata_402D0[4] = { 3103, 4020, 0, 0 };
+const s32 lbl_1_rodata_402C8[2] = { FILE_env_mlb_pointget, 0 };
+const s32 lbl_1_rodata_402D0[4] = { FILE_season_release, FILE_season_sub_infomation, 0, 0 };
 __declspec(section ".rodata") void * lbl_1_rodata_402E0[6] = {
     0, (void *)0xffffffff, (void *)ReleaseMenu_HandleListInput, 0, (void *)0xffffffff, (void *)ReleaseMenu_WaitWarningClosed
 };

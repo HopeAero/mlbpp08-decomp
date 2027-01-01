@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
@@ -520,8 +521,8 @@ void ModelNode_SetModel(void *, void *);
 struct Text_70E880 { s32 file; s32 id[2]; };
 struct Texts_70E880 { Text_70E880 group[4]; };
 __declspec(section ".rodata") static Texts_70E880 groupTexts_70E880 = { {
-    { 0x5A6, { 0x40000020, 0x40005000 } }, { 0x5A5, { 0x40000020, 0x40004B20 } },
-    { 0x5A4, { 0x40000020, 0x40004B20 } }, { 0x5A3, { 0x40000020, 0x400049E0 } },
+    { FILE_stadium_sky_dayclear, { 0x40000020, 0x40005000 } }, { FILE_stadium_sky_rainy, { 0x40000020, 0x40004B20 } },
+    { FILE_stadium_sky_cloudy, { 0x40000020, 0x40004B20 } }, { FILE_stadium_sky_nightclear, { 0x40000020, 0x400049E0 } },
 } };
 /* Loads the two models of the sky, for the weather and the hour. */
 extern "C" s32 Sky_LoadModels(V700D2C *arg0) {

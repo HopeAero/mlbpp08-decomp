@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/pane.h"
@@ -106,7 +107,7 @@ static inline void loadLabelPalette(s32 index) {
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
-    lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
+    lbl_1_bss_E970[index] = FileData_LoadPalette(FILE_env_arrange_teamlogo, id);
 }
 /* Slot of a palette in the sprite's list of up to 12; adds it when it isn't there yet. */
 static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {

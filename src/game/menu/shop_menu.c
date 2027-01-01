@@ -1,5 +1,6 @@
 /* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -761,7 +762,10 @@ void ShopMenu_Release(void *arg0) {
 }
 
 struct T6DB4D0 { u32 w[13]; };
-__declspec(section ".rodata") static struct T6DB4D0 lbl_1_rodata_44D7C = { { 0x1F, 0x680, 0x104E, 0x6A4, 0xA69, 0x687, 0xBDD, 0xD5A, 0xD49, 0, 0xED7, 0x609, 0 } };
+__declspec(section ".rodata") static struct T6DB4D0 lbl_1_rodata_44D7C = { {
+    FILE_env_common, FILE_env_shop, FILE_env_shop_parts_form, FILE_season_mask, FILE_season_window_message,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_ShopItem_EE, FILE_season_parts_character_common, 0, FILE_env_font2,
+    FILE_game_data, 0 } };
 void ShopMenu_LoadFiles(void *arg0) {
     struct T6DB4D0 buf;
     buf = lbl_1_rodata_44D7C;
@@ -781,9 +785,9 @@ void ShopMenu_Build(u8 *arg0) {
     ((ShopMenu *)arg0)->unk2962 = 0;
     ShopMenu_BuildParts(arg0);
     Screen_SetState(arg0, 5);
-    ((ShopMenu *)arg0)->unk3AF4 = FileData_GetAddress(0x609, 0x40000020);
-    ((ShopMenu *)arg0)->unk3AF8 = FileData_GetAddress(0x609, 0x400416A0);
-    ((ShopMenu *)arg0)->unk3AFC = FileData_GetAddress(0x609, 0x40041060);
+    ((ShopMenu *)arg0)->unk3AF4 = FileData_GetAddress(FILE_game_data, 0x40000020);
+    ((ShopMenu *)arg0)->unk3AF8 = FileData_GetAddress(FILE_game_data, 0x400416A0);
+    ((ShopMenu *)arg0)->unk3AFC = FileData_GetAddress(FILE_game_data, 0x40041060);
     PlayerTable_SetMainTable(((ShopMenu *)arg0)->unk3AF4, 0xB0, 0);
     Roster_SetTeamTable(((ShopMenu *)arg0)->unk3AF8, 8, 0x28, 0);
     Roster_SetFreeAgentTable(((ShopMenu *)arg0)->unk3AFC, 0xC8);
@@ -1412,21 +1416,21 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     void *layer;
     s32 height;
     s32 i;
-    Screen_AddPicture(self, 0x680, 0x40000D5C, 8);
-    Screen_AddPicture(self, 0x680, 0x40000DA4, 10);
-    Screen_AddPicture(self, 0x680, 0x4011B830, 10);
-    Screen_AddPictureGroup(self, 0x680, 0x40000D20, 12);
+    Screen_AddPicture(self, FILE_env_shop, 0x40000D5C, 8);
+    Screen_AddPicture(self, FILE_env_shop, 0x40000DA4, 10);
+    Screen_AddPicture(self, FILE_env_shop, 0x4011B830, 10);
+    Screen_AddPictureGroup(self, FILE_env_shop, 0x40000D20, 12);
     self->voice = SeasonCharacter_New((void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->voice, 0);
     SeasonCharacter_SetKindAndFace(self->voice, 7, 0);
     SeasonCharacter_ResetPosition(self->voice);
-    place = Layout_GetPlace(0x680, 0x40000248);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000248);
     Pane_SetPosXY(self->voice, place[0], place[1]);
     Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->title, 0);
-    Picture_Load(self->title, 0x680, 0x40001EAC);
+    Picture_Load(self->title, FILE_env_shop, 0x40001EAC);
     self->window = TextWindow_New((s32)self, (void *)Screen_GetLayer(self, 12), 2, 1, 0);
-    place = Layout_GetPlace(0x680, 0x4011B2D0);
+    place = Layout_GetPlace(FILE_env_shop, 0x4011B2D0);
     TextWindow_SetPosXY(self->window, place[0], place[1]);
     fn_1_2809D8(self->window, 15);
     TextWindow_SetLetterSpacing(self->window, 0);
@@ -1444,16 +1448,16 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         self->firstPanel[0] = (Part6DC450 *)Screen_CreatePanel(self->first, 0);
         Pane_SetRoot(self->firstPanel[0], 0);
         self->firstPanel[0]->setSize(323.0f, 291.0f);
-        place = Layout_GetPlace(0x680, 0x40000140);
+        place = Layout_GetPlace(FILE_env_shop, 0x40000140);
         Pane_SetPosXY(self->firstPanel[0], place[0], place[1]);
         Screen_AttachNode(self->firstClip, (void *)self->first);
         Pane_SetRoot(self->firstClip, 0);
         Pane_SetClipping(self->firstClip, 1);
-        place = Layout_GetPlace(0x680, 0x40000160);
+        place = Layout_GetPlace(FILE_env_shop, 0x40000160);
         fn_1_71920(&self->firstX, place);
         area.left = place[0];
         area.top = place[1];
-        next = Layout_GetPlace(0x680, 0x40000164);
+        next = Layout_GetPlace(FILE_env_shop, 0x40000164);
         self->firstStep = next[1] - area.top;
         area.right = 237.0f + next[0];
         area.bottom = area.top + 5.0f * self->firstStep;
@@ -1464,24 +1468,24 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->firstPanel[1] = (Part6DC450 *)Screen_CreatePanel(self->first, 1);
     Pane_SetRoot(self->firstPanel[1], 0);
     self->firstPanel[1]->setSize(47.0f, 242.0f);
-    place = Layout_GetPlace(0x680, 0x40000150);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000150);
     Pane_SetPosXY(self->firstPanel[1], place[0], place[1]);
     self->mainRows = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->mainRows, 0x680, lbl_1_data_164188[0]);
-    SurfBuilder_AddFromFile(self->mainRows, 0x680, lbl_1_data_164188[1]);
-    SurfBuilder_AddFromFile(self->mainRows, 0x680, 0x4000116C);
-    place = (s16 *)Picture_ResolveData(0x680, (s32)lbl_1_data_164188[0]);
+    SurfBuilder_AddFromFile(self->mainRows, FILE_env_shop, lbl_1_data_164188[0]);
+    SurfBuilder_AddFromFile(self->mainRows, FILE_env_shop, lbl_1_data_164188[1]);
+    SurfBuilder_AddFromFile(self->mainRows, FILE_env_shop, 0x4000116C);
+    place = (s16 *)Picture_ResolveData(FILE_env_shop, (s32)lbl_1_data_164188[0]);
     self->mainX = place[6];
     self->mainY = place[7];
-    place = (s16 *)Picture_ResolveData(0x680, (s32)lbl_1_data_164188[1]);
+    place = (s16 *)Picture_ResolveData(FILE_env_shop, (s32)lbl_1_data_164188[1]);
     self->mainStep = place[7] - self->mainY;
     Screen_AttachNode(self->part32B0, (void *)self->first);
     Pane_SetRoot(self->part32B0, 0);
     Picture_SetData(self->part32B0, SurfBuilder_Build(self->mainRows, 1));
     Screen_AttachNode(self->part31B0, (void *)self->first);
     Pane_SetRoot(self->part31B0, 0);
-    Picture_Load(self->part31B0, 0x680, lbl_1_data_164190[self->step]);
-    place = Layout_GetPlace(0x680, 0x40000180);
+    Picture_Load(self->part31B0, FILE_env_shop, lbl_1_data_164190[self->step]);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000180);
     Pane_SetPosXY(self->part31B0, place[0], place[1]);
     Picture_SetAutoPos(self->part31B0, 0);
     for (i = 0; i < 2; i++) {
@@ -1489,10 +1493,10 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         Pane_SetRoot(self->arrowBack[i], 0);
     }
     ButtonPicture_SetButton(self->arrowBack[0], 4, 0);
-    place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(0x680, 0x40000170) : Layout_GetPlace(0x680, 0x40000178);
+    place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(FILE_env_shop, 0x40000170) : Layout_GetPlace(FILE_env_shop, 0x40000178);
     Pane_SetPosXY(self->arrowBack[0], place[0], place[1]);
     ButtonPicture_SetButton(self->arrowBack[1], 5, 0);
-    place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(0x680, 0x40000174) : Layout_GetPlace(0x680, 0x4000017C);
+    place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(FILE_env_shop, 0x40000174) : Layout_GetPlace(FILE_env_shop, 0x4000017C);
     Pane_SetPosXY(self->arrowBack[1], place[0], place[1]);
     self->mark[0] = CursorFrame_New(self->first, 0);
     Pane_SetRoot(self->mark[0], 0);
@@ -1500,8 +1504,8 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->mark[1] = CursorFrame_New(self->first, 0);
     Pane_SetRoot(self->mark[1], 0);
     CursorFrame_SetSize(self->mark[1], 237.0f, 46.0f);
-    height = Layout_GetPlace(0x680, 0x400001A0)[1];
-    next = Layout_GetPlace(0x680, 0x4000019C);
+    height = Layout_GetPlace(FILE_env_shop, 0x400001A0)[1];
+    next = Layout_GetPlace(FILE_env_shop, 0x4000019C);
     height -= next[1];
     self->firstBar = ScrollBar_Add(self, self->first, 0, 5, 0, height, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->firstBar), 0);
@@ -1514,17 +1518,17 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         for (i = 0; i < 2; i++) {
             self->arrow[i] = Screen_CreateButtonIcon(self->first, kinds[i]);
             Pane_SetRoot(self->arrow[i], 0);
-            place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(0x680, narrow[i]) : Layout_GetPlace(0x680, wide[i]);
+            place = Input_IsWiiRemote(0) == 0 ? Layout_GetPlace(FILE_env_shop, narrow[i]) : Layout_GetPlace(FILE_env_shop, wide[i]);
             Pane_SetPosXY(self->arrow[i], place[0], place[1]);
         }
     }
     self->hand = Screen_CreateButtonIcon(self->first, 3);
     Pane_SetRoot(self->hand, 0);
-    place = Layout_GetPlace(0x680, 0x4000018C);
+    place = Layout_GetPlace(FILE_env_shop, 0x4000018C);
     Pane_SetPosXY(self->hand, place[0], place[1]);
     self->hand2 = Screen_CreateButtonIcon(self->first, 3);
     Pane_SetRoot(self->hand2, 0);
-    place = Layout_GetPlace(0x680, 0x40000190);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000190);
     Pane_SetPosXY(self->hand2, place[0], place[1]);
     {
         Area6DC450 area;
@@ -1535,21 +1539,21 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
         self->secondPanel[0] = (Part6DC450 *)Screen_CreatePanel(&self->second, 0);
         Pane_SetRoot(self->secondPanel[0], 0);
         self->secondPanel[0]->setSize(237.0f, 256.0f);
-        place = Layout_GetPlace(0x680, 0x4000014C);
+        place = Layout_GetPlace(FILE_env_shop, 0x4000014C);
         Pane_SetPosXY(self->secondPanel[0], place[0], place[1]);
         self->secondPanel[1] = (Part6DC450 *)Screen_CreatePanel(&self->second, 1);
         Pane_SetRoot(self->secondPanel[1], 0);
         self->secondPanel[1]->setSize(225.0f, 244.0f);
-        place = Layout_GetPlace(0x680, 0x4000015C);
+        place = Layout_GetPlace(FILE_env_shop, 0x4000015C);
         Pane_SetPosXY(self->secondPanel[1], place[0], place[1]);
         Screen_AttachNode(self->secondClip, (void *)&self->second);
         Pane_SetRoot(self->secondClip, 0);
         Pane_SetClipping(self->secondClip, 1);
-        s16 *corner = Layout_GetPlace(0x680, 0x40000168);
+        s16 *corner = Layout_GetPlace(FILE_env_shop, 0x40000168);
         fn_1_71920(&self->secondX, corner);
         area.left = corner[0];
         area.top = corner[1];
-        next = Layout_GetPlace(0x680, 0x4000016C);
+        next = Layout_GetPlace(FILE_env_shop, 0x4000016C);
         self->secondStep = next[1] - area.top;
         area.right = 199.0f + next[0];
         area.bottom = area.top + 5.0f * self->secondStep;
@@ -1560,23 +1564,23 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->namePanel[0] = (Part6DC450 *)Screen_CreatePanel(&self->second, 0);
     Pane_SetRoot(self->namePanel[0], 0);
     self->namePanel[0]->setSize(250.0f, 256.0f);
-    place = Layout_GetPlace(0x680, 0x40000148);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000148);
     Pane_SetPosXY(self->namePanel[0], place[0], place[1]);
     self->namePanel[1] = (Part6DC450 *)Screen_CreatePanel(&self->second, 1);
     Pane_SetRoot(self->namePanel[1], 0);
     self->namePanel[1]->setSize(238.0f, 244.0f);
-    place = Layout_GetPlace(0x680, 0x40000158);
+    place = Layout_GetPlace(FILE_env_shop, 0x40000158);
     Pane_SetPosXY(self->namePanel[1], place[0], place[1]);
     Screen_AttachNode(self->part3790, (void *)&self->second);
     Pane_SetRoot(self->part3790, 0);
-    Picture_Load(self->part3790, 0x680, 0x40001CB0);
+    Picture_Load(self->part3790, FILE_env_shop, 0x40001CB0);
     Screen_AttachNode(self->part3690, (void *)&self->second);
     Pane_SetRoot(self->part3690, 0);
     self->mark[2] = CursorFrame_New(&self->second, 0);
     Pane_SetRoot(self->mark[2], 0);
     CursorFrame_SetSize(self->mark[2], 199.0f, 46.0f);
-    height = Layout_GetPlace(0x680, 0x400001A8)[1];
-    next = Layout_GetPlace(0x680, 0x400001A4);
+    height = Layout_GetPlace(FILE_env_shop, 0x400001A8)[1];
+    next = Layout_GetPlace(FILE_env_shop, 0x400001A4);
     height -= next[1];
     self->secondBar = ScrollBar_Add(self, &self->second, 0, 5, 0, height, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->secondBar), 0);
@@ -1584,14 +1588,14 @@ extern "C" void ShopMenu_BuildParts(void *menu) {
     self->second.show(0);
     self->part3898 = NumberText_Create((void *)Screen_GetLayer(self, 10), 0, 16);
     Pane_SetRoot(self->part3898, 0);
-    place = Layout_GetPlace(0x680, 0x400001E4);
+    place = Layout_GetPlace(FILE_env_shop, 0x400001E4);
     Pane_SetPosXY(self->part3898, place[0], place[1]);
     NumberText_SetAlign(self->part3898, 1);
     NumberText_SetSpacing(self->part3898, 4);
     NumberText_SetValue(self->part3898, self->word2964, 1, 0);
     self->part389C = NumberText_Create((void *)Screen_GetLayer(self, 10), 0, 4);
     Pane_SetRoot(self->part389C, 0);
-    place = Layout_GetPlace(0x680, 0x400001FC);
+    place = Layout_GetPlace(FILE_env_shop, 0x400001FC);
     Pane_SetPosXY(self->part389C, place[0], place[1]);
     NumberText_SetAlign(self->part389C, 1);
     NumberText_SetSpacing(self->part389C, 4);
@@ -1619,7 +1623,7 @@ void ShopMenu_SetCategory(u8 *arg0, u32 arg1) {
     Rod6DD320 buf = lbl_1_rodata_44E40;
     if (arg1 <= 4) {
         ((ShopMenu *)arg0)->unk294C = arg1;
-        Picture_Load(arg0 + 0x31B0, 0x680, lbl_1_data_164190[arg1]);
+        Picture_Load(arg0 + 0x31B0, FILE_env_shop, lbl_1_data_164190[arg1]);
         Panel_SetPalette(((ShopMenu *)arg0)->unk33B0, *(s32 *)((u8 *)&buf + (arg1 << 2)));
         ShopMenu_FillItems(arg0, arg1);
         ScrollBar_SetCount(*(void **)(arg0 + 0x33C4), ShopRowList_GetCount(arg0 + 0x38AC));
@@ -2089,7 +2093,7 @@ extern "C" void ShopMenu_RefreshButtons(Menu6DE180 *self) {
         ButtonIcon_SetKind(self->hand, 3);
         ButtonIcon_SetPressed(self->hand, 0);
         self->hand->show(1);
-        place = Layout_GetPlace(0x680, 0x4000018C);
+        place = Layout_GetPlace(FILE_env_shop, 0x4000018C);
         Pane_SetY(self->hand, place[1] + self->mainStep * self->cursor[0]);
         for (i = 0; i < 2; i++) {
             self->arrow[i]->show(1);
@@ -2101,7 +2105,7 @@ extern "C" void ShopMenu_RefreshButtons(Menu6DE180 *self) {
         s16 *place;
         ButtonIcon_SetKind(self->hand, 2);
         self->hand->show(1);
-        place = Layout_GetPlace(0x680, 0x4000018C);
+        place = Layout_GetPlace(FILE_env_shop, 0x4000018C);
         Pane_SetY(self->hand, place[1] + self->firstStep * (self->cursor[1] - self->firstTop));
         if (ShopItem_GetKind(ShopItem_Get((u32)((void *)ShopMenu_GetSelectedItem((u8 *)self)))) == 2) {
             self->hand2->show(1);
@@ -2321,12 +2325,12 @@ void ShopMenu_RefreshHelpBar(void *arg0) {
             Screen_AddHelpItem(arg0, 0);
             Screen_AddHelpItem(arg0, 1);
             Screen_AddHelpItem(arg0, 4);
-            Screen_AddHelpLabel(arg0, 0xC, 0x680, 0x4011C1AC);
+            Screen_AddHelpLabel(arg0, 0xC, FILE_env_shop, 0x4011C1AC);
         } else if ((state == 1 || state == 2) && ((ShopMenu *)arg0)->unk2948 == 2) {
             Screen_AddHelpItem(arg0, 0);
             Screen_AddHelpItem(arg0, 1);
             Screen_AddHelpItem(arg0, 4);
-            Screen_AddHelpLabel(arg0, 0x12, 0x680, 0x4011C1F4);
+            Screen_AddHelpLabel(arg0, 0x12, FILE_env_shop, 0x4011C1F4);
         } else {
             Screen_AddHelpItem(arg0, 0);
             Screen_AddHelpItem(arg0, 1);
@@ -2338,10 +2342,10 @@ void ShopMenu_RefreshHelpBar(void *arg0) {
 
 void ShopMenu_RefreshMainRows(u8 *arg0) {
     SurfBuilder_Clear(((ShopMenu *)arg0)->unk33B8);
-    SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, 0x680, lbl_1_data_164188[0]);
-    SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, 0x680, lbl_1_data_164188[1]);
+    SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, FILE_env_shop, lbl_1_data_164188[0]);
+    SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, FILE_env_shop, lbl_1_data_164188[1]);
     if (ShopMenu_HasPurchases(arg0) == 0) {
-        SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, 0x680, 0x4000116C);
+        SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, FILE_env_shop, 0x4000116C);
     }
     Picture_SetData(arg0 + 0x32B0, SurfBuilder_Build(((ShopMenu *)arg0)->unk33B8, 1));
 }
@@ -2517,21 +2521,21 @@ void ShopMenu_RefreshGroupPicture(u8 *arg0) {
 
     if (idx >= 5 && idx <= 9) {
         if (((ShopMenu *)arg0)->unk9F94 == 0) {
-            Picture_Load(arg0 + 0x3690, 0x680, lbl_1_data_1641A8[0]);
+            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641A8[0]);
         } else {
-            Picture_Load(arg0 + 0x3690, 0x680, lbl_1_data_1641A8[1]);
+            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641A8[1]);
         }
     } else if (idx >= 10 && idx <= 14) {
         if (((ShopMenu *)arg0)->unk9F94 == 0) {
-            Picture_Load(arg0 + 0x3690, 0x680, lbl_1_data_1641B0[0]);
+            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B0[0]);
         } else {
-            Picture_Load(arg0 + 0x3690, 0x680, lbl_1_data_1641B0[1]);
+            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B0[1]);
         }
     } else {
         u32 n = idx - 15;
         if (n <= 29) {
-            Picture_Load(arg0 + 0x3690, 0x680, lbl_1_data_1641B8[n]);
-            pos = Layout_GetPlace(0x680, 0x40000238);
+            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B8[n]);
+            pos = Layout_GetPlace(FILE_env_shop, 0x40000238);
             Pane_SetPosXY(arg0 + 0x3690, pos[0], pos[1]);
         }
     }
@@ -2672,7 +2676,7 @@ void ShopMenu_ResetPreview(u8 *self) {
             ((ShopMenu *)self)->unk9FB4 = 11;
             Model_SetFieldRole(self + 0x59A0, 11);
             motion = fn_1_B9BD0(self + 0x59A0);
-            Anim_StartMotion(motion, 0xBFD, 0x40021DA4, 0, 2);
+            Anim_StartMotion(motion, FILE_PWM_arrange_uniform, 0x40021DA4, 0, 2);
             Anim_UpdateBlend(motion, 1);
             ((ShopMenu *)self)->unk9FB0 = 0.0f;
             *(f32 *)(self + 0x9FA8) = 100.0f;
@@ -2826,11 +2830,11 @@ extern "C" void ShopMenu_BuildModels(void *menu) {
     width = (f32)Layout_GetWidth() / (f32)Screen_GetPixelWidth(Engine_GetGraphics());
     tall = (f32)Layout_GetHeight() / (f32)Screen_GetPixelHeight(Engine_GetGraphics());
     Camera_SetOffset(self->camera, x * width, y * tall);
-    corner = Layout_GetPlace(0x680, 0x4000020C);
+    corner = Layout_GetPlace(FILE_env_shop, 0x4000020C);
     Math_ClearRect(area);
     area[0] = corner[0];
     area[1] = corner[1] - 1;
-    corner = Layout_GetPlace(0x680, 0x40000210);
+    corner = Layout_GetPlace(FILE_env_shop, 0x40000210);
     area[2] = corner[0];
     area[3] = corner[1];
     Camera_SetScissor(self->camera, area);

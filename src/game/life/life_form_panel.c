@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -308,7 +309,7 @@ void Pane_SetRect(void *, void *);
 void LifeInputPanel_SetStep(void *, s32);
 extern u8 lbl_1_bss_1D814;
 }
-#define GETPOS47F(p, id) ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(p, 0xFA3, id)
+#define GETPOS47F(p, id) ((void (*)(void *, s32, s32))SeasonLayout_GetPicturePosition)(p, FILE_mylife_myplayer_info_input, id)
 #define ATTACH47F(p, layer) ((void (*)(void *, s32))Pane_SetRoot)(p, layer)
 #define PLACE47F(p, x, y) ((void (*)(void *, f32, f32))Pane_SetPosXY)(p, x, y)
 #define INIT47F(p, parent) ((void (*)(void *, void *))Screen_AttachNode)(p, parent)
@@ -337,7 +338,7 @@ extern "C" void LifeFormPanel_Build(Screen47F *self) {
     PLACE47F(self->window, from.x, from.y);
     INIT47F(self->title, LifeInputPanel_GetGroup(self));
     ATTACH47F(self->title, 0);
-    Picture_Load(self->title, 0xFA3, 0x400B424C);
+    Picture_Load(self->title, FILE_mylife_myplayer_info_input, 0x400B424C);
     INIT47F(self->clip, LifeInputPanel_GetGroup(self));
     ATTACH47F(self->clip, 0);
     Pane_SetClipping(self->clip, 1);
@@ -369,7 +370,7 @@ extern "C" void LifeFormPanel_Build(Screen47F *self) {
     ScrollBar_Show(self->scrollBar, 0);
     self->marker = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     ATTACH47F(self->marker, 0);
-    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->marker, 0xFA3, 0x400B44A0, 1);
+    ((void (*)(void *, s32, s32, s32))CursorFrame_FitPictureFromFile)(self->marker, FILE_mylife_myplayer_info_input, 0x400B44A0, 1);
     ((Panel47F *)self->marker)->show(0);
     LifeFormPanel_PlaceCursor((u8 *)self);
     LifeInputPanel_SetStepCount(self, 2);
@@ -624,13 +625,16 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
         ((C4809E0 *)OBJ(0x4F4, i))->v10(0);
     }
     if (((LifeFormPanel *)self)->unk658) {
-        Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D80));
-        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
-        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
+        Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
+        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
+            0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
+        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
+            0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
         {
             u8 j;
             for (j = 0; j < NB((u8 *)self + 0x65C); j++) {
-                Picture_Load(OBJ(0x2B0, j), 0xFA3, upperTabTex47F[*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j)]);
+                Picture_Load(OBJ(0x2B0, j), FILE_mylife_myplayer_info_input,
+                    upperTabTex47F[*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j)]);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(OBJ(0x2B0, j),
                     ((LifeFormPanel *)self)->unk640 + (f32)(((LifeFormPanel *)self)->unk650 * (j % 3)),
                     ((LifeFormPanel *)self)->unk644 + (f32)(((LifeFormPanel *)self)->unk654 * (j / 3)));
@@ -639,13 +643,16 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
         }
         ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)((u8 *)self + 0x244), (s32)(NB((u8 *)self + 0x65C)), (s32)(3), (s32)(1), (s32)(0));
     } else {
-        Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D80));
-        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
-        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
+        Math_CopyVec4_F118((V4809E0 *)((u8 *)self + 0x640), &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D80));
+        ((LifeFormPanel *)self)->unk650 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
+            0x400B3D84).x - ((LifeFormPanel *)self)->unk640);
+        ((LifeFormPanel *)self)->unk654 = (s32)(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
+            0x400B3D88).y - ((LifeFormPanel *)self)->unk644);
         {
             u8 j;
             for (j = 0; j < NB((u8 *)self + 0x65C); j++) {
-                Picture_Load(OBJ(0x2B0, j), 0xFA3, lowerTabTex47F[(u32)(*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j) - 5)]);
+                Picture_Load(OBJ(0x2B0, j), FILE_mylife_myplayer_info_input,
+                    lowerTabTex47F[(u32)(*LifeFormPanel_GetGroup((u8 *)self + 0x65C, j) - 5)]);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(OBJ(0x2B0, j),
                     ((LifeFormPanel *)self)->unk640 + (f32)(((LifeFormPanel *)self)->unk650 * (j % 3)),
                     ((LifeFormPanel *)self)->unk644 + (f32)(((LifeFormPanel *)self)->unk654 * (j / 3)));
@@ -653,7 +660,8 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
             }
         }
         ((s32 (*)(s32, s32, s32, s32, s32))ListCursor_InitGrid)((s32)((u8 *)self + 0x244), (s32)(NB((u8 *)self + 0x65C)), (s32)(3), (s32)(1), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(((LifeFormPanel *)self)->unk240), (s32)(0xFA3), (s32)(0x400B44A0), (s32)(1));
+        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(((LifeFormPanel *)self)->unk240),
+            (s32)(FILE_mylife_myplayer_info_input), (s32)(0x400B44A0), (s32)(1));
     }
     if (((LifeFormPanel *)self)->unk658) {
         if (lbl_1_bss_1D810 <= 4) {
@@ -721,19 +729,19 @@ extern "C" void LifeFormPanel_ShowForms(Screen47F *self) {
         ((C4809E0 *)ITEM480F44(values, i))->v10(0);
     }
     Math_ClearVec4(&pos);
-    Math_CopyVec4_F118((V4809E0 *)&pos, &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D98));
-    u32 width = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3D9C).x - pos.x);
-    u32 height = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(0xFA3, 0x400B3DA0).y - pos.y);
-    Math_CopyVec4_F118(&self->cellPos, &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3DA4));
-    self->cellWidth = SeasonLayout_GetPicturePosition(0xFA3, 0x400B3DAC).x - self->cellPos.x;
-    self->cellHeight = SeasonLayout_GetPicturePosition(0xFA3, 0x400B3DB0).y - self->cellPos.y;
-    Vec_Subtract((V4809E0 *)&size, &self->cellPos, &SeasonLayout_GetPicturePosition(0xFA3, 0x400B3DA8));
+    Math_CopyVec4_F118((V4809E0 *)&pos, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D98));
+    u32 width = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3D9C).x - pos.x);
+    u32 height = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3DA0).y - pos.y);
+    Math_CopyVec4_F118(&self->cellPos, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3DA4));
+    self->cellWidth = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3DAC).x - self->cellPos.x;
+    self->cellHeight = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3DB0).y - self->cellPos.y;
+    Vec_Subtract((V4809E0 *)&size, &self->cellPos, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400B3DA8));
     CursorFrame_SetSize(self->marker, size.x, size.y);
     used = 0;
     count = LifeFormList_GetCount(LIST480F44);
     for (u32 i = 0; i < count; i++) {
         Player480F44 *player = (Player480F44 *)LifeFormList_GetAt(LIST480F44, i);
-        Picture_Load(ITEM480F44(tabs, i), 0x104E, player->nameTex);
+        Picture_Load(ITEM480F44(tabs, i), FILE_env_shop_parts_form, player->nameTex);
         MOVE480F44(ITEM480F44(tabs, i), pos.x + (f32)(width * (i % 3)), pos.y + (f32)(height * (i / 3)));
         ((C4809E0 *)ITEM480F44(tabs, i))->v10(1);
         s32 rank = ((Player480F44 *)LifeFormList_GetAt(LIST480F44, i))->rank;
@@ -745,13 +753,15 @@ extern "C" void LifeFormPanel_ShowForms(Screen47F *self) {
             Point480F44 digit;
             Math_ClearVec4(&digit);
             ADOPT480F44(ITEM480F44(names, used), ITEM480F44(tabs, i));
-            Picture_Load(ITEM480F44(names, used), 0x104E, titleTex47F[rank % 10]);
-            Math_CopyVec4_F118((V4809E0 *)&digit, &SeasonLayout_GetPicturePosition(0x104E, self->digitPos[lbl_1_bss_1D810][0]));
+            Picture_Load(ITEM480F44(names, used), FILE_env_shop_parts_form, titleTex47F[rank % 10]);
+            Math_CopyVec4_F118((V4809E0 *)&digit, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form,
+                self->digitPos[lbl_1_bss_1D810][0]));
             MOVE480F44(ITEM480F44(names, used), digit.x - 7.0f, digit.y - 1.0f);
             ((C4809E0 *)ITEM480F44(names, used))->v10(1);
             ADOPT480F44(ITEM480F44(values, used), ITEM480F44(tabs, i));
-            Picture_Load(ITEM480F44(values, used), 0x104E, titleTex47F[rank / 10]);
-            Math_CopyVec4_F118((V4809E0 *)&digit, &SeasonLayout_GetPicturePosition(0x104E, self->digitPos[lbl_1_bss_1D810][1]));
+            Picture_Load(ITEM480F44(values, used), FILE_env_shop_parts_form, titleTex47F[rank / 10]);
+            Math_CopyVec4_F118((V4809E0 *)&digit, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form,
+                self->digitPos[lbl_1_bss_1D810][1]));
             MOVE480F44(ITEM480F44(values, used), digit.x - 7.0f, digit.y - 1.0f);
             ((C4809E0 *)ITEM480F44(values, used))->v10(1);
             used++;

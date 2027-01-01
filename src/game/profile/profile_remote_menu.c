@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -233,7 +234,8 @@ int ProfileStepList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 !
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void *ProfileRecord_Destroy(void *, s32);
-const s32 helpTexts_5225FC[6] = { 0xF2F, 0x5AE, 0x687, 0xBDD, 0x219, 0 };
+const s32 helpTexts_5225FC[6] = { FILE_env_data_etc_wiishift_profile, FILE_env_data_etc_warning, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 extern "C" void *ProfileStepList_DestroyItems(void *, int);
 extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
     u32 off, i;
@@ -382,7 +384,7 @@ void *TransferWindow_New(void *, s32);
 void *RemoteSavePort_New(void *, s32);
 void *HelpBox_New(void *, s32, s32);
 }
-#define PLACE_522644(code) Layout_GetPlace(0xF2F, (s32)((code)))
+#define PLACE_522644(code) Layout_GetPlace(FILE_env_data_etc_wiishift_profile, (s32)((code)))
 #pragma fp_contract off
 extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     s16 *from;
@@ -392,7 +394,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     s32 i;
     MenuScreen_Build(self);
     self->music(0x1A1, 0);
-    fn_1_E5030(self, 0xF2F, 0x400005F0);
+    fn_1_E5030(self, FILE_env_data_etc_wiishift_profile, 0x400005F0);
     fn_1_71920(&self->menuAt, PLACE_522644(0x400000B4));
     at = PLACE_522644(0x400000B8);
     self->menuStep = at[0] - self->menuAt.x;
@@ -400,7 +402,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     at = PLACE_522644(0x400000AC);
     self->slotStep = at[1] - self->slotAt.y;
     fn_1_71920(&nameAt, PLACE_522644(0x400000B0));
-    Screen_AddPictureGroup(self, 0xF2F, 0x40000740, 0xC);
+    Screen_AddPictureGroup(self, FILE_env_data_etc_wiishift_profile, 0x40000740, 0xC);
     self->menuCursor = (Panel_522644 *)StretchFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
     Pane_SetRoot(self->menuCursor, 0);
     StretchFrame_SetInnerSize(self->menuCursor, 65.0f, 45.0f);
@@ -414,14 +416,14 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
     self->frame->resize(to[0] - from[0], to[1] - from[1]);
     Pane_SetPosXY(self->frame, from[0], from[1]);
     Panel_SetPalette(self->frame, 0);
-    Screen_AddPicture(self, 0xF2F, 0x4000077C, 0xB);
+    Screen_AddPicture(self, FILE_env_data_etc_wiishift_profile, 0x4000077C, 0xB);
     {
         s32 numbers[5] = { 0x4000090C, 0x40000954, 0x4000099C, 0x400009E4, 0x40000A2C };
         for (i = 0; i < 5; i++) {
             self->grid[i] = SurfBuilder_Create(0x40);
-            SurfBuilder_AddFromFile(self->grid[i], 0xF2F, 0x400007E8);
-            SurfBuilder_AddFromFile(self->grid[i], 0xF2F, 0x4000089C);
-            SurfBuilder_AddFromFile(self->grid[i], 0xF2F, numbers[i]);
+            SurfBuilder_AddFromFile(self->grid[i], FILE_env_data_etc_wiishift_profile, 0x400007E8);
+            SurfBuilder_AddFromFile(self->grid[i], FILE_env_data_etc_wiishift_profile, 0x4000089C);
+            SurfBuilder_AddFromFile(self->grid[i], FILE_env_data_etc_wiishift_profile, numbers[i]);
             Screen_AttachNode(&self->image[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->image[i], 0);
             self->image[i].show(1);
@@ -432,7 +434,7 @@ extern "C" void ProfileRemoteMenu_Build(Screen_522644 *self) {
             self->name[i]->show(1);
             Pane_SetPosXY(self->name[i], (f32)nameAt.x + Pane_GetX(&self->image[i]), (f32)nameAt.y + Pane_GetY(&self->image[i]) - 2.0f);
             self->emptyGrid[i] = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(self->emptyGrid[i], 0xF2F, 0x40000B70);
+            SurfBuilder_AddGroup(self->emptyGrid[i], FILE_env_data_etc_wiishift_profile, 0x40000B70);
             Screen_AttachNode(&self->emptyImage[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->emptyImage[i], 0);
             Picture_SetData(&self->emptyImage[i], SurfBuilder_Build(self->emptyGrid[i], 1));

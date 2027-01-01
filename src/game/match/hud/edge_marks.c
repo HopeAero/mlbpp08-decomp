@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "engine/system/engine.h"
@@ -228,16 +229,31 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #pragma legacy_struct_alignment reset
 
 const s32 lbl_1_rodata_9510[82] = {
-    0, 131, 133, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154,
-    155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3367, 3368, 1182, 1183, 1184, 1185, 1186, 1187, 1188, 1189, 3488, 3489,
-    3490, 3491, 0
+    0, FILE_env_teamname01, FILE_env_teamname02, FILE_env_teamname03, FILE_env_teamname04, FILE_env_teamname05,
+    FILE_env_teamname06, FILE_env_teamname07, FILE_env_teamname08, FILE_env_teamname09, FILE_env_teamname10,
+    FILE_env_teamname11, FILE_env_teamname12, FILE_env_teamname13, FILE_env_teamname14, FILE_env_teamname15,
+    FILE_env_teamname16, FILE_env_teamname17, FILE_env_teamname18, FILE_env_teamname19, FILE_env_teamname20,
+    FILE_env_teamname21, FILE_env_teamname22, FILE_env_teamname23, FILE_env_teamname24, FILE_env_teamname25,
+    FILE_env_teamname26, FILE_env_teamname27, FILE_env_teamname28, FILE_env_teamname29, FILE_env_teamname30,
+    FILE_env_teamname31, FILE_env_teamname32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, FILE_env_teamname41, FILE_env_teamname42, FILE_env_teamname43, FILE_env_teamname44,
+    FILE_env_teamname45, FILE_env_teamname46, FILE_env_teamname47, FILE_env_teamname48, FILE_env_teamname49,
+    FILE_env_teamname50, FILE_env_mii_teamname01, FILE_env_mii_teamname02, FILE_env_mii_teamname03,
+    FILE_env_mii_teamname04, 0
 };
 const s32 lbl_1_rodata_9658[30] = {
-    4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030, 4031, 4032, 4033, 4034, 4035, 4036, 4037, 4038, 4039, 4040,
-    4041, 4042, 4043, 4044, 4045, 4046, 4047, 4048, 4049, 4050, 4051, 4052
+    FILE_env_teamname_aaa01, FILE_env_teamname_aaa02, FILE_env_teamname_aaa03, FILE_env_teamname_aaa04,
+    FILE_env_teamname_aaa05, FILE_env_teamname_aaa06, FILE_env_teamname_aaa07, FILE_env_teamname_aaa08,
+    FILE_env_teamname_aaa09, FILE_env_teamname_aaa10, FILE_env_teamname_aaa11, FILE_env_teamname_aaa12,
+    FILE_env_teamname_aaa13, FILE_env_teamname_aaa14, FILE_env_teamname_aaa15, FILE_env_teamname_aaa16,
+    FILE_env_teamname_aaa17, FILE_env_teamname_aaa18, FILE_env_teamname_aaa19, FILE_env_teamname_aaa20,
+    FILE_env_teamname_aaa21, FILE_env_teamname_aaa22, FILE_env_teamname_aaa23, FILE_env_teamname_aaa24,
+    FILE_env_teamname_aaa25, FILE_env_teamname_aaa26, FILE_env_teamname_aaa27, FILE_env_teamname_aaa28,
+    FILE_env_teamname_aaa29, FILE_env_teamname_aaa30
 };
-const s32 lbl_1_rodata_96D0[10] = { 31, 120, 537, 132, 3037, 2127, 213, 2030, 1673, 0 };
+const s32 lbl_1_rodata_96D0[10] = { FILE_env_common, FILE_env_game, FILE_env_arrange_teamflag, FILE_env_teamname,
+    FILE_env_team_logo_bg, FILE_env_replay_catchy, FILE_env_scoreboard, FILE_env_game_batter_result,
+    FILE_env_ability_chr, 0 };
 /* Asks for the files with the pictures drawn over a match, by mode, practice, stadium and teams. */
 void Match_RequestHudFiles(void) {
     extern s32 Match_IsHomeRunMode(void);
@@ -250,38 +266,38 @@ void Match_RequestHudFiles(void) {
 
     ((s32 (*)())Scene_SetFiles)(((s32 (*)())Scene_GetManager)(), lbl_1_rodata_96D0, 0);
     if (Match_IsHomeRunMode() != 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x5A8);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_homerun_game);
     } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 2) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1C8);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_fielding);
     } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 1) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1C9);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_pitching);
     } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1C7);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_batting);
     } else if ((gGameState[0xD] == 3 || gGameState[0xD] == 4) && *(u16 *)(gGameState + 0x138) == 3) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1CA);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_camp_running);
     }
     Match_RequestTeamNameFiles();
     ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[gMatch->unk4]);
     Text_GetLanguage();
-    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x460);
+    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_game_mlb);
     if (Match_IsSuccessMode() != 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xD01);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_thought_reading);
     }
     if (Match_IsLifeMode() != 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1117);
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x9DA);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_game_season_info);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_record_count_down);
     }
     if (Match_IsSeasonMode() != 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1117);
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x9DA);
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x96D);
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xD59);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_game_season_info);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_record_count_down);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_chara_cheer);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_common_pawa_code);
     }
     if (Input_GetControllerType(0) == 0) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xDAF);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_game_remopawa);
     }
     if (gMatch->isDemo == 1) {
-        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x665);
+        ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_playdemo);
     }
     if (Match_IsHomeRunMode() == 0) {
         a = Match_GetTeamEmblemFile(0);
@@ -293,7 +309,7 @@ void Match_RequestHudFiles(void) {
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), b);
         }
         if (Team_IsMii(gMatch->teamData[0].team) != 0 || Team_IsMii(gMatch->teamData[1].team) != 0) {
-            ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x164);
+            ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), FILE_env_arrange_logo13);
         }
     }
 }
@@ -357,7 +373,7 @@ s32 Team_GetNameFile(u8 *arg0) {
     owner = *(u8 **)(arg0 + 0x894);
     if (owner != 0) {
         if (fn_1_9CFF0(owner)) {
-            return 0x21A;
+            return FILE_env_arrange_teamlogo;
         }
         if (Team_IsMlb(team) || Team_IsSuccess(team) || Team_IsMii(team)) {
             return lbl_1_rodata_9510[team];
@@ -366,7 +382,7 @@ s32 Team_GetNameFile(u8 *arg0) {
             s32 index = team - 0x5D;
             return lbl_1_rodata_9658[index];
         }
-        return 0x83;
+        return FILE_env_teamname01;
     }
     if (Team_IsMlb(team) || Team_IsSuccess(team) || Team_IsMii(team)) {
         return lbl_1_rodata_9510[team];
@@ -375,7 +391,7 @@ s32 Team_GetNameFile(u8 *arg0) {
         s32 index = team - 0x5D;
         return lbl_1_rodata_9658[index];
     }
-    return 0x83;
+    return FILE_env_teamname01;
 }
 #pragma dont_inline on
 int fn_1_9CFF0(u8 *arg0) {
@@ -627,7 +643,7 @@ void QuickPlay_ListTeamFiles(void) {
     s32 out[2];
 
     ((s32 (*)())Text_GetLanguage)();
-    lbl_1_data_A830[0] = 0x460;
+    lbl_1_data_A830[0] = FILE_env_game_mlb;
     n = 1;
     if (Match_IsSuccessMode()) {
         team = SuccessMatch_GetStadium();
@@ -700,22 +716,33 @@ extern MatchState *gMatch;
 #pragma cplusplus on
 
 void * lbl_1_data_A700[42] = {
-    0, (void *)0x8bc, (void *)0x8bd, (void *)0x8db, (void *)0x8dc, (void *)0x8dd, (void *)0x8be, (void *)0x8bf,
-    (void *)0x8c0, (void *)0x8c1, (void *)0x8c2, (void *)0x8c3, (void *)0x8c4, (void *)0x8c5, (void *)0x8c6,
-    (void *)0x8c7, (void *)0x8c8, (void *)0x8c9, (void *)0x8ca, (void *)0x8cb, (void *)0x8cc, (void *)0x8cd,
-    (void *)0x8ce, (void *)0x8cf, (void *)0x8d0, (void *)0x8d1, (void *)0x8d2, (void *)0x8d3, (void *)0x8d4,
-    (void *)0x8d5, (void *)0x8d6, (void *)0x8d7, (void *)0x8d8, (void *)0xb8a, (void *)0xb8b, (void *)0xf6a,
-    (void *)0xf69, (void *)0xfaa, (void *)0xf6a, (void *)0xf69, (void *)0x8d9, (void *)0x8da
+    0, (void *)FILE_env_game_runner01, (void *)FILE_env_game_runner02, (void *)FILE_env_game_runner03,
+    (void *)FILE_env_game_runner04, (void *)FILE_env_game_runner05, (void *)FILE_env_game_runner06,
+    (void *)FILE_env_game_runner07, (void *)FILE_env_game_runner08, (void *)FILE_env_game_runner09,
+    (void *)FILE_env_game_runner10, (void *)FILE_env_game_runner11, (void *)FILE_env_game_runner12,
+    (void *)FILE_env_game_runner13, (void *)FILE_env_game_runner14, (void *)FILE_env_game_runner15,
+    (void *)FILE_env_game_runner16, (void *)FILE_env_game_runner17, (void *)FILE_env_game_runner18,
+    (void *)FILE_env_game_runner19, (void *)FILE_env_game_runner20, (void *)FILE_env_game_runner21,
+    (void *)FILE_env_game_runner22, (void *)FILE_env_game_runner23, (void *)FILE_env_game_runner24,
+    (void *)FILE_env_game_runner25, (void *)FILE_env_game_runner26, (void *)FILE_env_game_runner27,
+    (void *)FILE_env_game_runner28, (void *)FILE_env_game_runner29, (void *)FILE_env_game_runner30,
+    (void *)FILE_env_game_runner31, (void *)FILE_env_game_runner32, (void *)FILE_env_game_runner33,
+    (void *)FILE_env_game_runner34, (void *)FILE_env_game_runner35, (void *)FILE_env_game_runner36,
+    (void *)FILE_env_game_runner100, (void *)FILE_env_game_runner35, (void *)FILE_env_game_runner36,
+    (void *)FILE_env_game_runner98, (void *)FILE_env_game_runner99
 };
 void * lbl_1_data_A7A8[34] = {
-    (void *)0xd41, (void *)0x78, (void *)0x7ee, (void *)0xd5, (void *)0xbdd, 0, (void *)0x1f, (void *)0x647,
-    (void *)0x463, (void *)0x134, (void *)0x219, 0, (void *)0x2a4, (void *)0x344, (void *)0xbeb, (void *)0xadf,
-    (void *)0x689, (void *)0x1f, (void *)0x134, (void *)0x29f, (void *)0x463, (void *)0x219, (void *)0x647,
-    (void *)0x7bf, 0, 0, (void *)0x647, (void *)0x103f, (void *)0x1040, 0, (void *)0x2a4, (void *)0x219,
-    (void *)0x344, 0
+    (void *)FILE_season_speed_game_wii, (void *)FILE_env_game, (void *)FILE_env_game_batter_result,
+    (void *)FILE_env_scoreboard, (void *)FILE_env_team_logo_bg, 0, (void *)0x1f, (void *)0x647, (void *)0x463,
+    (void *)0x134, (void *)0x219, 0, (void *)FILE_season_speed_game_common, (void *)FILE_env_fast,
+    (void *)FILE_season_turn, (void *)FILE_season_pawa_code, (void *)FILE_env_ability_chr, (void *)FILE_env_common,
+    (void *)FILE_env_ability_block, (void *)FILE_env_ability_plate, (void *)FILE_env_sbo_count,
+    (void *)FILE_env_arrange_teamflag, (void *)FILE_env_menu_common, (void *)FILE_env_special_ability, 0, 0,
+    (void *)FILE_env_menu_common, (void *)FILE_mylife_high_speed_game, (void *)FILE_mylife_high_speed_game_plate, 0,
+    (void *)FILE_season_speed_game_common, (void *)FILE_env_arrange_teamflag, (void *)FILE_env_fast, 0
 };
 s32 lbl_1_data_A830[36] = {
-    1120, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    FILE_env_game_mlb, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 s32 lbl_1_data_A8C0[8] = { 0x400038f8, 0x40003994, 0x40003418, 0x400012e8, 0x400013d8, 0x400014ac, 0x40001580, 0 };
 u8 lbl_1_bss_78B0;

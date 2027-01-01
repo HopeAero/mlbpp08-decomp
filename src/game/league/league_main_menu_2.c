@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -630,7 +631,7 @@ extern "C" void LeagueMatchCard_SetState(void *arg0, s32 arg1) {
         }
         p += 4;
     }
-    StretchBar_SetPalette(*(void **)((u8 *)arg0 + 0xEC), 0x945, lbl_1_data_12A170[LeagueMatchCard_GetState(arg0)]);
+    StretchBar_SetPalette(*(void **)((u8 *)arg0 + 0xEC), FILE_league_com, lbl_1_data_12A170[LeagueMatchCard_GetState(arg0)]);
 }
 
 #pragma opt_common_subs reset

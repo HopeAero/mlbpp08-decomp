@@ -1,5 +1,6 @@
 /* Functions from 0x002181C0 to 0x002188C0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -311,7 +312,7 @@ extern "C" void SuccessOrderBoard_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-const s32 lbl_1_rodata_1A3E8[2] = { 3041, 0 };
+const s32 lbl_1_rodata_1A3E8[2] = { FILE_ScsShiaiOrder, 0 };
 /* Asks for the files of the line-up board. */
 s32 SuccessOrderBoard_LoadFiles(void *arg0) {
     extern const s32 lbl_1_rodata_1A3E8[];

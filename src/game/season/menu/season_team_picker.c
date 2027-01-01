@@ -400,13 +400,13 @@ extern "C" void RosterIdList_GetAt(void *);
 extern "C" int PlayerRowHolder_Access(int *);
 extern "C" void PlayerNameCard_ShowPlayer(void *, void *);
 extern "C" void ScrollList_UpdateVisibleNodes(void *, int);
-extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void TeamPlayerScrollList_Fill(u8 *arg0, s32 file, s32 arg2, s32 arg3, s32 arg4) {
     void *team = (void *)Season_GetMode()->vf28();
     s32 i;
     s32 n = Roster_CountPlayers(team);
     u16 *buf;
 
-    ScrollList_InitByIds(arg0, (s32)CursorFrameHolder_Get_38AA84(arg0 + 0x960), (void *)arg1, (s32 *)arg2, arg3, n, arg4);
+    ScrollList_InitByIds(arg0, (s32)CursorFrameHolder_Get_38AA84(arg0 + 0x960), (void *)file, (s32 *)arg2, arg3, n, arg4);
     buf = (u16 *)Memory_NewArray(n * 2);
     for (i = 0; i < n; i++) {
         buf[i] = fn_1_107A00(team, i, 0x2C);
@@ -437,18 +437,18 @@ void RosterIdList_GetAt(void *arg0) {
     RosterIdList_GetItem(arg0);
 }
 
-void TeamPlayerScrollList_LayoutRows(u8 *arg0, void *arg1, void *arg2) {
+void TeamPlayerScrollList_LayoutRows(u8 *arg0, void *file, void *arg2) {
     int *p = (int *)(arg0 + 0x8B0);
     int i;
     for (i = 0; i < 0x2C; i++) {
-        PlayerNameCard_PlaceParts((void *)PlayerRowHolder_Get(p), (s32)arg1, (s32 *)arg2);
+        PlayerNameCard_PlaceParts((void *)PlayerRowHolder_Get(p), (s32)file, (s32 *)arg2);
         p++;
     }
 }
 
-void TeamPlayerScrollList_SetWindowPanel(u8 *arg0, void *arg1, void *arg2) {
+void TeamPlayerScrollList_SetWindowPanel(u8 *arg0, void *file, void *arg2) {
     Window_Clear(WindowHolder_Access(arg0 + 0x964));
-    Window_AddPanelByPair(WindowHolder_Access(arg0 + 0x964), arg1, arg2, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(arg0 + 0x964), file, arg2, 0, 0);
 }
 
 void TeamPlayerScrollList_SetCursorSize(void *arg0) {

@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -504,7 +505,7 @@ extern "C" void RotationBadge_Build(u8 *arg0) {
     void *obj;
     ((void (*)(void *))Screen_AttachNode)(arg0);
     ((s32 (*)(void *, int))Pane_SetRoot)(arg0, 0);
-    Picture_Load(arg0, 0x647, 0x40072898);
+    Picture_Load(arg0, FILE_env_menu_common, 0x40072898);
     obj = NumberText_Create(arg0, 1, 0x10);
     ((RotationBadge *)arg0)->unkF4 = obj;
     NumberText_SetAlign(obj, 1);
@@ -582,7 +583,7 @@ extern "C" void Picture_GetLocalRect(void);
 extern u32 lbl_1_data_19A98[2];
 extern u32 lbl_1_data_19AA0[2];
 const s32 lbl_1_rodata_EEAC[3] = { 5, 9, 0 };
-const s32 lbl_1_rodata_EEB8[2] = { 1699, 1812 };
+const s32 lbl_1_rodata_EEB8[2] = { FILE_season_simulation, FILE_season_playoff };
 
 extern "C" void *SkipMessageWindow_New(void *arg0, void *arg1, s32 arg2, void *arg3) {
     u8 *p = (u8 *)Memory_NewInHeap(0x1B0, 1);

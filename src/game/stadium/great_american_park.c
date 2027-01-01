@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
@@ -254,8 +255,8 @@ extern "C" void GreatAmericanPark_StartSmoke(void *arg0) {
     SmokeSettings_SetGrowthAcceleration(&cfg, Vector6F63F0(0.3f, 0.3f, 0.0f, 1.0f), Vector6F63F0(0.1f, 0.1f, 0.0f, 1.0f));
     cfg.x10 = 3;
     cfg.x14 = 0.1f;
-    cfg.x4 = (s32)FileData_LoadTexture(0x461, 0x40003500);
-    cfg.x8 = (s32)FileData_LoadPalette(0x461, 0x40000080);
+    cfg.x4 = (s32)FileData_LoadTexture(FILE_game_effect, 0x40003500);
+    cfg.x8 = (s32)FileData_LoadPalette(FILE_game_effect, 0x40000080);
     Vector6F63F0 pos[2];
     pos[0] = Vector6F63F0(324.5741f, 265.0f, -1311.0258f, 1.0f);
     pos[1] = Vector6F63F0(230.61263f, 265.0f, -1351.2333f, 1.0f);

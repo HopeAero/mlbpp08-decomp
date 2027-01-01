@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -386,21 +387,21 @@ void InitialMenu_BuildParts(u8 *p) {
     C41BB8 *o;
 
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0x948, 0x40000070);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000070);
     o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(C41BB8 **)(p + 0x2b54) = o;
     Pane_SetRoot(o, 0);
     (*(C41BB8 **)(p + 0x2b54))->m13(F(0x24), F(0x28));
     Pane_SetPosXY(*(C41BB8 **)(p + 0x2b54), v.x, v.y);
-    Layout_LoadPoint(&v, 0x948, 0x40000074);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000074);
     o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(C41BB8 **)(p + 0x2b58) = o;
     Pane_SetRoot(o, 0);
     (*(C41BB8 **)(p + 0x2b58))->m13(F(0x2c), F(0x30));
     Pane_SetPosXY(*(C41BB8 **)(p + 0x2b58), v.x, v.y);
     Panel_SetPalette(*(C41BB8 **)(p + 0x2b58), 3);
-    Screen_AddPictureGroup(p, 0x948, 0x400006b8, 0xc);
-    Layout_LoadPoint(&v, 0x948, 0x40000080);
+    Screen_AddPictureGroup(p, FILE_env_arrange_team_initial, 0x400006b8, 0xc);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000080);
     o = (C41BB8 *)((s32 (*)(s32, s32, s32))TeamPanel_CreateIn)(Screen_GetLayer(p, 0xc), 0, 0);
     *(C41BB8 **)(p + 0x2bcc) = o;
     Pane_SetRoot(o, 0);
@@ -438,12 +439,12 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = lbl_1_rodata_2C94;
     for (i = 0; i < 3; i++) {
-        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), 0x948, tbl.a[i], 0));
+        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_initial, tbl.a[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B5C, 3, 0, 0);
     Screen_AttachNode(arg0 + 0x2BF0, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, 0x948, 0x400004C0);
+    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_initial, 0x400004C0);
     ((V41E48 *)(arg0 + 0x2BF0))->vf10((void *)1);
 }
 #pragma cplusplus reset
@@ -523,7 +524,8 @@ extern s32 TeamInitial_Destroy(s32 arg0, int arg1);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-const s32 lbl_1_rodata_2C50[8] = { 31, 1671, 3037, 515, 2363, 537, 2376, 0 };
+const s32 lbl_1_rodata_2C50[8] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_keyboard,
+    FILE_env_arrange_original_common, FILE_env_arrange_teamflag, FILE_env_arrange_team_initial, 0 };
 const u16 lbl_1_rodata_2C70[18] = {
     0, 65535, 17385, 0, 16960, 0, 17326, 0, 17146, 0, 17086, 0, 16856, 0, 0, 0, 16256, 0
 };
@@ -614,7 +616,7 @@ void TeamInitial_SetLetter(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s16 *, 0x126) = (arg1 / 13) * M2C_FIELD(arg0, s16 *, 0x12A);
         break;
     }
-    Sprite_LoadImage(arg0, 0x219, (u8 *)arg0 + 0x110);
+    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, (u8 *)arg0 + 0x110);
 }
 
 /* Changes the colour of the letter drawn over a team's mark. */
@@ -629,7 +631,7 @@ void TeamInitial_SetColor(void *arg0, u32 arg1) {
         p = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = p[M2C_FIELD(arg0, s32 *, 0x130)];
-    Sprite_LoadImage(arg0, 0x219, (u8 *)arg0 + 0x110);
+    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, (u8 *)arg0 + 0x110);
 }
 
 void *TeamInitial_Create(void *, s32);

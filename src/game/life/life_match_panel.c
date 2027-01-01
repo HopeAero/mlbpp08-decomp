@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -35,10 +36,10 @@ public:
 };
 #pragma cplusplus reset
 /* files, picture names and places of the panel */
-s32 panelFile_4C61D0 = 4288;
-s32 frameFile_4C61D0 = 3988;
-s32 markFile_4C61D0 = 3989;
-s32 inningFile_4C61D0 = 4245;
+s32 panelFile_4C61D0 = FILE_mylife_system_save_load_file;
+s32 frameFile_4C61D0 = FILE_mylife_directory_file;
+s32 markFile_4C61D0 = FILE_mylife_com_profile;
+s32 inningFile_4C61D0 = FILE_mylife_common_week;
 s32 lbl_1_data_13EBB0 = 1671;
 s32 lbl_1_data_13EBB4 = 3037;
 s32 formNames_4C61D0[7] = { 0x400003B0, 0x40000200, 0x40000248, 0x40000290, 0x400002D8, 0x40000320, 0x40000368 };

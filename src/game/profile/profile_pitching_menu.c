@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -19,7 +20,7 @@
 #include "engine/2d/picture.h"
 #include "game/edit/looks_editor.h"
 /* The files of this page. */
-const s32 gProfilePitchingFiles[4] = { 0x1F, 0x647, 0xD36, 0 };
+const s32 gProfilePitchingFiles[4] = { FILE_env_common, FILE_env_menu_common, FILE_env_profile_pitching, 0 };
 void __destroy_arr(void *, void *, s32, s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 void __construct_array(void *, void *, void *, s32, s32);
@@ -144,7 +145,7 @@ extern "C" void ProfilePitchingMenu_PlaceAtOffset(s32, void *, s32, s32, s32);
 extern "C" void ProfilePitchingMenu_ShowStats(void *);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-#define SURVEY_FILE 0xD36
+#define SURVEY_FILE FILE_env_profile_pitching
 #define PLACE(n) Layout_GetPlace(SURVEY_FILE, (s32)lbl_1_data_144690[n])
 #define NUMBER_BY(n, label, place) \
     ProfilePitchingMenu_PlaceAtOffset((s32)self, self->numbers[n], place, (s32)Pane_GetX(label), (s32)Pane_GetY(label))
@@ -357,12 +358,12 @@ void ProfilePitchingMenu_Update(void *p) {
 }
 
 void ProfilePitchingMenu_PlaceAt(void *arg0, void *arg1, s32 arg2) {
-    s16 *v = Layout_GetPlace(0xD36, (s32)lbl_1_data_144690[arg2]);
+    s16 *v = Layout_GetPlace(FILE_env_profile_pitching, (s32)lbl_1_data_144690[arg2]);
     Pane_SetPosXY(arg1, v[0], v[1]);
 }
 
 void ProfilePitchingMenu_PlaceAtOffset(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s16 *v = Layout_GetPlace(0xD36, (s32)lbl_1_data_144690[arg2]);
+    s16 *v = Layout_GetPlace(FILE_env_profile_pitching, (s32)lbl_1_data_144690[arg2]);
     Pane_SetPosXY(arg1, (f32)(v[0] + arg3), (f32)(v[1] + arg4));
 }
 

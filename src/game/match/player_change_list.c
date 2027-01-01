@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -470,9 +471,9 @@ void PlayerChangeScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
     p = (u8 *)Match_GetChangeState();
     if (p[0xB1] & 1) {
-        FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBF4);
+        FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_changebatter);
     } else if (*(s32 *)(p + 0xA8) != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBF3);
+        FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_changepitcher);
     }
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }

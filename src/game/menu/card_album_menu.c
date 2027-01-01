@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -562,9 +563,14 @@ void CardAlbumMenu_Release(void *arg0) {
 #pragma optimize_for_size on
 s32 CardAlbumMenu_GetDataFile(void *arg0, s32 arg1) {
     Tbl2FC78 tbl = { {
-        0xCBD, 0xCBE, 0xCBF, 0xCC0, 0xCC1, 0xCC2, 0xCC3, 0xCC4, 0xCC5, 0xCC6,
-        0xCC7, 0xCC8, 0xCC9, 0xCCA, 0xCCB, 0xCCC, 0xCCD, 0xCCE, 0xCCF, 0xCD0,
-        0xCD1, 0xCD2, 0xCD3, 0xCD4, 0xCD5, 0xCD6, 0xCD7, 0xCD8, 0xCD9, 0xCDA,
+        FILE_env_playercard_data00, FILE_env_playercard_data01, FILE_env_playercard_data02, FILE_env_playercard_data03,
+        FILE_env_playercard_data04, FILE_env_playercard_data05, FILE_env_playercard_data06, FILE_env_playercard_data07,
+        FILE_env_playercard_data08, FILE_env_playercard_data09, FILE_env_playercard_data10, FILE_env_playercard_data11,
+        FILE_env_playercard_data12, FILE_env_playercard_data13, FILE_env_playercard_data14, FILE_env_playercard_data15,
+        FILE_env_playercard_data16, FILE_env_playercard_data17, FILE_env_playercard_data18, FILE_env_playercard_data19,
+        FILE_env_playercard_data20, FILE_env_playercard_data21, FILE_env_playercard_data22, FILE_env_playercard_data23,
+        FILE_env_playercard_data24, FILE_env_playercard_data25, FILE_env_playercard_data26, FILE_env_playercard_data27,
+        FILE_env_playercard_data28, FILE_env_playercard_data29,
     } };
     if (Team_IsClub(arg1) != 0) {
         s32 idx = arg1 - 1;
@@ -578,9 +584,16 @@ struct Entry4E8D84 { s16 id; s16 pad; s32 size; };
 struct Def4E8D84 { u16 v[26]; };
 s32 CardAlbumMenu_GetCommentFile(void *arg0, s32 arg1) {
     Tbl2FC78 tbl = { {
-        0xD05, 0xD06, 0xD07, 0xD08, 0xD09, 0xD0A, 0xD0B, 0xD0C, 0xD0D, 0xD0E,
-        0xD0F, 0xD10, 0xD11, 0xD12, 0xD13, 0xD14, 0xD15, 0xD16, 0xD17, 0xD18,
-        0xD19, 0xD1A, 0xD1B, 0xD1C, 0xD1D, 0xD1E, 0xD1F, 0xD20, 0xD21, 0xD22,
+        FILE_env_playercard_comment00_EE, FILE_env_playercard_comment01_EE, FILE_env_playercard_comment02_EE,
+        FILE_env_playercard_comment03_EE, FILE_env_playercard_comment04_EE, FILE_env_playercard_comment05_EE,
+        FILE_env_playercard_comment06_EE, FILE_env_playercard_comment07_EE, FILE_env_playercard_comment08_EE,
+        FILE_env_playercard_comment09_EE, FILE_env_playercard_comment10_EE, FILE_env_playercard_comment11_EE,
+        FILE_env_playercard_comment12_EE, FILE_env_playercard_comment13_EE, FILE_env_playercard_comment14_EE,
+        FILE_env_playercard_comment15_EE, FILE_env_playercard_comment16_EE, FILE_env_playercard_comment17_EE,
+        FILE_env_playercard_comment18_EE, FILE_env_playercard_comment19_EE, FILE_env_playercard_comment20_EE,
+        FILE_env_playercard_comment21_EE, FILE_env_playercard_comment22_EE, FILE_env_playercard_comment23_EE,
+        FILE_env_playercard_comment24_EE, FILE_env_playercard_comment25_EE, FILE_env_playercard_comment26_EE,
+        FILE_env_playercard_comment27_EE, FILE_env_playercard_comment28_EE, FILE_env_playercard_comment29_EE,
     } };
     if (Team_IsClub(arg1) != 0) {
         s32 idx = arg1 - 1;
@@ -593,8 +606,9 @@ extern s32 CardAlbumMenu_GetDataFile(void *, s32);
 extern s32 CardAlbumMenu_GetCommentFile(void *, s32);
 /* the files the screen loads; some depend on the team */
 __declspec(section ".rodata") static struct T4E671C screenFiles_4E671C = { {
-    0x1F, 0x647, 0x3E0, 0x687, 0x29F, 0x7BF, 0x689, 0, 0xBDD, 0xBEC,
-    0x609, 0, 0, 0, 0,
+    FILE_env_common, FILE_env_menu_common, FILE_env_player_card_disp, FILE_env_team_logo, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_ability_chr, 0, FILE_env_team_logo_bg, FILE_env_player_card_common,
+    FILE_game_data, 0, 0, 0, 0,
 } };
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
@@ -660,9 +674,9 @@ extern "C" void CardAlbumMenu_Build(Album_4E62E4 *self) {
     s32 i;
 
     MenuScreen_Build(self);
-    self->panelFile = FileData_GetAddress(0x609, 0x40000020);
-    self->panelLayout = FileData_GetAddress(0x609, 0x400416A0);
-    self->panelColors = FileData_GetAddress(0x609, 0x40041060);
+    self->panelFile = FileData_GetAddress(FILE_game_data, 0x40000020);
+    self->panelLayout = FileData_GetAddress(FILE_game_data, 0x400416A0);
+    self->panelColors = FileData_GetAddress(FILE_game_data, 0x40041060);
     PlayerTable_SetMainTable(self->panelFile, 0xB0, 0);
     Roster_SetTeamTable(self->panelLayout, 8, 0x28, 0);
     Roster_SetFreeAgentTable(self->panelColors, 0xC8);
@@ -822,8 +836,8 @@ extern "C" void CardAlbumMenu_Build(Album_4E62E4 *self) {
     }
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
-    Screen_AddHelpLabel(self, 2, 0x3E0, 0x400AE2E0);
-    Screen_AddHelpLabel(self, 15, 0x3E0, 0x400AE298);
+    Screen_AddHelpLabel(self, 2, FILE_env_player_card_disp, 0x400AE2E0);
+    Screen_AddHelpLabel(self, 15, FILE_env_player_card_disp, 0x400AE298);
     CardAlbumMenu_BuildParts(self);
     Screen_SetState(self, 5);
 }
@@ -1093,12 +1107,12 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
     self->pageBoard = (Part_4E62E4 *)Screen_CreatePanel((void *)&self->page, 3);
     Pane_SetRoot(self->pageBoard, 0);
     self->pageBoard->setSize(496.0f, 328.0f);
-    pos = Layout_GetPlace(0x3E0, 0x40114B70);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40114B70);
     Pane_SetPosXY(self->pageBoard, pos[0], pos[1]);
     for (i = 0; i < 22; i++) {
         self->lines[i] = Label_Add(&self->page, 0x80, 0x46);
         Pane_SetRoot(self->lines[i], 0);
-        pos = Layout_GetPlace(0x3E0, 0x40114B74);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40114B74);
         Pane_SetPosXY(self->lines[i], pos[0], pos[1] + i * Label_GetLetterHeight(self->lines[i]));
     }
 
@@ -1107,12 +1121,12 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
     self->nextPageBoard = (Part_4E62E4 *)Screen_CreatePanel((void *)&self->nextPage, 3);
     Pane_SetRoot(self->nextPageBoard, 0);
     self->nextPageBoard->setSize(496.0f, 328.0f);
-    pos = Layout_GetPlace(0x3E0, 0x40114B70);
+    pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40114B70);
     Pane_SetPosXY(self->nextPageBoard, pos[0], pos[1]);
     for (i = 0; i < 22; i++) {
         self->nextLines[i] = Label_Add(&self->nextPage, 0x80, 0x46);
         Pane_SetRoot(self->nextLines[i], 0);
-        pos = Layout_GetPlace(0x3E0, 0x40114B74);
+        pos = Layout_GetPlace(FILE_env_player_card_disp, 0x40114B74);
         Pane_SetPosXY(self->nextLines[i], pos[0], pos[1] + i * Label_GetLetterHeight(self->nextLines[i]));
     }
     self->nextPage.show(0);
@@ -1123,7 +1137,7 @@ extern "C" void CardAlbumMenu_BuildParts(Album_4E62E4 *self) {
         for (i = 0; i < 2; i++) {
             self->arrows[i] = (Part_4E62E4 *)Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), kinds[i]);
             Pane_SetRoot(self->arrows[i], 0);
-            pos = Layout_GetPlace(0x3E0, places[i]);
+            pos = Layout_GetPlace(FILE_env_player_card_disp, places[i]);
             Pane_SetPosXY(self->arrows[i], pos[0], pos[1]);
         }
     }

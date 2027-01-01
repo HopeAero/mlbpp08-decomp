@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -1276,7 +1277,7 @@ void * MilestonePanel_Build(void * self_) {
     Pane_SetRoot(self + 0x140, 0);
     ((VB1F78 *)(self + 0x140))->v10(0);
     *(void **)(self + 0x220) = SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(*(void **)(self + 0x220)), (s32)(0x9DA), (s32)(0x40002144));
+    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(*(void **)(self + 0x220)), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
     Screen_AttachNode(self + 0x230, (void *)((self + 0x140)));
     Pane_SetRoot(self + 0x230, 0);
     Picture_SetData(self + 0x230, SurfBuilder_Build(*(void **)(self + 0x220), 1));
@@ -1323,9 +1324,9 @@ void MilestonePanel_UpdatePlace(void *arg0) {
     u8 t = gAtBat[0x37568 + 0x70];
     s16 *v;
     if (t == 2 || t == 1 || ((MatchState *)gMatch)->leftBatter == 0) {
-        v = Layout_GetPlace(0x78, 0x40006678);
+        v = Layout_GetPlace(FILE_env_game, 0x40006678);
     } else {
-        v = Layout_GetPlace(0x78, 0x4000667C);
+        v = Layout_GetPlace(FILE_env_game, 0x4000667C);
     }
     Pane_SetPosXY((u8 *)arg0 + 0x60, v[0], v[1]);
     ((u8 *)arg0)[0x54] = ((MatchState *)gMatch)->leftBatter;

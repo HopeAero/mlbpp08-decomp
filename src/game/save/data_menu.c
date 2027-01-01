@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -57,7 +58,7 @@ extern void SlideGroup_Update(void *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 
-const s32 sceneFiles_2C4774[2] = { 0x45E, 0 };
+const s32 sceneFiles_2C4774[2] = { FILE_env_data_etc_mainmenu, 0 };
 const u16 charIds_2C4774[8] = { 0xE9, 0xEA, 0, 0xDF, 0xDC, 0xEF, 0xDC, 0xFFFF };
 const s32 pageStart_2C4774[4] = { 0, 10, 12, 14 };
 extern void *SavedPlayersStore_GetSlotState(void *, s32);
@@ -925,7 +926,7 @@ extern const s32 lbl_1_rodata_14CE8;
 extern "C" void DataMenu_Build(Scene2C5F18 *self) {
     s32 i;
     s16 *pos;
-    Screen_AddTitle(self, 0x45E, 0x400008D0);
+    Screen_AddTitle(self, FILE_env_data_etc_mainmenu, 0x400008D0);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
@@ -957,7 +958,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
         Pane_SetRoot(&self->icons[i], 0);
         tex = DataMenu_GetItemTexture((s32)self, i);
         if (tex != 0) {
-            Picture_Load(&self->icons[i], 0x45E, (s32)tex);
+            Picture_Load(&self->icons[i], FILE_env_data_etc_mainmenu, (s32)tex);
         }
         Pane_SetPosXY(&self->icons[i], i / 5 * 0xF4 + 0xA, i % 5 * 0x32 + 0x41);
         self->icons[i].show(1);
@@ -974,7 +975,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
             Pane_SetRoot(&self->icons[i], 0);
             tex = DataMenu_GetItemTexture((s32)self, i);
             if (tex != 0) {
-                Picture_Load(&self->icons[i], 0x45E, (s32)tex);
+                Picture_Load(&self->icons[i], FILE_env_data_etc_mainmenu, (s32)tex);
             }
             Pane_SetPosXY(&self->icons[i], pageStart_2C4774[1] + (i - pageStart_2C4774[1]) * 0xF4, row * 0x32 + 0xA5);
             self->icons[i].show(1);
@@ -992,7 +993,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
             Pane_SetRoot(&self->icons[i], 0);
             tex = DataMenu_GetItemTexture((s32)self, i);
             if (tex != 0) {
-                Picture_Load(&self->icons[i], 0x45E, (s32)tex);
+                Picture_Load(&self->icons[i], FILE_env_data_etc_mainmenu, (s32)tex);
             }
             Pane_SetPosXY(&self->icons[i], pageStart_2C4774[2] + (i - pageStart_2C4774[2]) * 0xF4, row * 0x32 + 0xA5);
             self->icons[i].show(1);
@@ -1004,7 +1005,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
         } else {
             Screen_AttachNode(&self->marks[i], &self->sources[1]);
         }
-        Picture_Load(&self->marks[i], 0x45E, 0x4000093C);
+        Picture_Load(&self->marks[i], FILE_env_data_etc_mainmenu, 0x4000093C);
         Pane_SetPosXY(&self->marks[i], Pane_GetX(&self->icons[i]), Pane_GetY(&self->icons[i]));
         Pane_SetRoot(&self->marks[i], 0);
         if (self->enabled[i] != 0) {
@@ -1018,7 +1019,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
     Pane_SetRoot(self->cursor, 0);
     CursorFrame_SetKind(self->cursor, 3);
     self->cursor->show(0);
-    pos = Layout_GetPlace(0x45E, 0x40000098);
+    pos = Layout_GetPlace(FILE_env_data_etc_mainmenu, 0x40000098);
     self->cursorX = pos[0];
     self->cursorY = pos[1];
     {
@@ -1030,7 +1031,7 @@ extern "C" void DataMenu_Build(Scene2C5F18 *self) {
     self->label = HelpBox_New((void *)Screen_GetLayer(self, 0xB), 0x100, 0x30);
     Pane_SetRoot(self->label, 0);
     HelpBox_SetLines(self->label, 2);
-    pos = Layout_GetPlace(0x45E, lbl_1_data_73100[0]);
+    pos = Layout_GetPlace(FILE_env_data_etc_mainmenu, lbl_1_data_73100[0]);
     Pane_SetPosXY(self->label, pos[0], pos[1]);
     HelpBox_SetText(self->label, self->itemText(0));
     for (s32 j = 0; j < 2; j++) {

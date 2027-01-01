@@ -1,5 +1,6 @@
 /* Functions from 0x000E4C78 to 0x000E740C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -452,7 +453,7 @@ extern "C" void MenuScreen_BuildParts(void *arg0) {
         Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2930), 0);
     }
     if (fn_1_E4F70(o->vfD0())) {
-        Screen_AddPictureGroup(arg0, 0x647, 0x400775D0, 7);
+        Screen_AddPictureGroup(arg0, FILE_env_menu_common, 0x400775D0, 7);
     }
     if (fn_1_E4F78(o->vfD0())) {
         MenuScreen_CreateSheet(arg0);
@@ -484,8 +485,8 @@ void fn_1_E4F80(void* arg0, s32 arg1) {
 }
 
 /* Puts the title picture of a screen, from a file. */
-void Screen_AddTitle(void *arg0, s32 arg1, s32 arg2) {
-    fn_1_E4F80(arg0, (s32)Picture_ResolveData(arg1, (s32)arg2));
+void Screen_AddTitle(void *arg0, s32 file, s32 offset) {
+    fn_1_E4F80(arg0, (s32)Picture_ResolveData(file, (s32)offset));
 }
 #pragma dont_inline reset
 
@@ -496,22 +497,22 @@ M2C_UNK fn_1_E4FC8(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 /* Puts the title picture of a screen, from a file, at a given place. */
-void Screen_AddTitleAt(s32 arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1) {
+void Screen_AddTitleAt(s32 arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
     void *Picture_ResolveData(s32, u32);
     M2C_UNK fn_1_E4FC8(s32, s32, f32, f32);
-    fn_1_E4FC8(arg0, (s32)Picture_ResolveData(arg1, (s32)arg2), farg0, farg1);
+    fn_1_E4FC8(arg0, (s32)Picture_ResolveData(file, (s32)offset), farg0, farg1);
 }
 #pragma dont_inline reset
 
-void fn_1_E5030(void* arg0, s32 arg1, s32 arg2) {
+void fn_1_E5030(void* arg0, s32 file, s32 offset) {
     extern void Screen_AddPictureGroup(void*, s32, s32, s32);
-    Screen_AddPictureGroup(arg0, arg1, arg2, 7);
+    Screen_AddPictureGroup(arg0, file, offset, 7);
 }
 
 #pragma cplusplus on
 extern "C" void ButtonBar_AddImageFromFile(void *);
 /* Adds a picture without a button to the help bar of a screen. */
-extern "C" void Screen_AddHelpPicture(void *arg0, s32 arg1, s32 arg2) {
+extern "C" void Screen_AddHelpPicture(void *arg0, s32 file, s32 offset) {
     void *p = *(void **)((u8 *)arg0 + 0x2930);
     if (p != 0) {
         ButtonBar_AddImageFromFile(p);
@@ -529,7 +530,7 @@ void Screen_AddHelpButtonPicture(void *arg0, s32 arg1_, void *arg2) {
 }
 
 /* Adds a button to the help bar of the screen, with a label from a picture file. */
-void Screen_AddHelpLabel(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Screen_AddHelpLabel(void* arg0, s32 arg1, s32 file, s32 offset) {
     extern void ButtonBar_AddLabel(void*);
     void* p = *(void**)((char*)arg0 + 0x2930);
     if (p != 0) {
@@ -940,7 +941,7 @@ void NumberText_SetColor(void *arg0, s32 arg1) {
                 return;
             }
             o->f100 = ((s32 *)NumberText_GetColorTable())[arg1];
-            type = 0x1F;
+            type = FILE_env_common;
         }
         o->b = arg1;
         o->f100 = (s32)FileData_LoadPalette(type, o->f100);

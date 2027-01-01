@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -420,7 +421,8 @@ typedef struct FieldScreen974AC {
     u8 pad5CDA[0x5CE0 - 0x5CDA];
 } FieldScreen974AC;
 #pragma cplusplus reset
-const s32 stringPacks974AC[6] = { 0xF2C, 0x689, 0x687, 0xBDD, 0x219, 0 };
+const s32 stringPacks974AC[6] = { FILE_env_defense_shift, FILE_env_ability_chr, FILE_env_team_logo,
+    FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 s32 stringPack974AC = 0x40002EF0;
 s32 lbl_1_data_9D68[6] = { 0x40003758, 0x400037A0, 0x400037E8, 0x40003830, 0x40003878, 0 };
 s32 lbl_1_data_9D80[8] = { 0x400038F4, 0x4000393C, 0x40003984, 0x400039CC, 0x40003A14, 0x40003A5C, 0x40003AA4, 0 };
@@ -1565,7 +1567,8 @@ void FormationMenu_RefreshCursor(u8 *arg0) {
     } else if (((FormationMenu *)arg0)->unk2960 == 2) {
         r = ListCursor_GetIndex(arg0 + 0x2A3C);
     }
-    CursorFrame_FitPictureFromFile(((FormationMenu *)arg0)->unk5C40, 0xF2C, tabText974AC[((FormationMenu *)arg0)->unk2960][r], 1);
+    CursorFrame_FitPictureFromFile(((FormationMenu *)arg0)->unk5C40, FILE_env_defense_shift,
+        tabText974AC[((FormationMenu *)arg0)->unk2960][r], 1);
     if (((FormationMenu *)arg0)->unk295C == 3) {
         CursorFrame_SetStill(((FormationMenu *)arg0)->unk5C40, 1);
     } else {
@@ -1673,39 +1676,39 @@ void *PlayerPlate_New(void *, s32);
 void CursorFrame_SetKind(void *, s32);
 }
 enum { TAB_MENU, TAB_INFIELD, TAB_OUTFIELD };
-#define SetPos9976C(obj, id) { s16 *at = Layout_GetPlace(0xF2C, (id)); Pane_SetPosXY((obj), (f32)at[0], (f32)at[1]); }
+#define SetPos9976C(obj, id) { s16 *at = Layout_GetPlace(FILE_env_defense_shift, (id)); Pane_SetPosXY((obj), (f32)at[0], (f32)at[1]); }
 /* Creates the pictures of the screen of formations: field, men, menus, cards and help. */
 extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
 
-    fn_1_E5030(self, 0xF2C, stringPack974AC);
-    fn_1_E5030(self, 0xF2C, 0x40002FF4);
+    fn_1_E5030(self, FILE_env_defense_shift, stringPack974AC);
+    fn_1_E5030(self, FILE_env_defense_shift, 0x40002FF4);
     if (fn_1_9A84C(self) == 0) {
         if (Match_GetControlMode() != 2) {
-            Screen_AddTitle(self, 0xF2C, 0x400030C0);
+            Screen_AddTitle(self, FILE_env_defense_shift, 0x400030C0);
         } else {
-            Screen_AddTitle(self, 0xF2C, 0x40003030);
+            Screen_AddTitle(self, FILE_env_defense_shift, 0x40003030);
         }
     } else if ((s32)fn_1_9A84C(self) == 1) {
         if (Match_GetControlMode() == 1) {
-            Screen_AddTitle(self, 0xF2C, 0x40003078);
+            Screen_AddTitle(self, FILE_env_defense_shift, 0x40003078);
         } else {
-            Screen_AddTitle(self, 0xF2C, 0x40003030);
+            Screen_AddTitle(self, FILE_env_defense_shift, 0x40003030);
         }
     }
-    s16 *pos = Layout_GetPlace(0xF2C, 0x40000230);
+    s16 *pos = Layout_GetPlace(FILE_env_defense_shift, 0x40000230);
     self->header = (Widget974AC *)TeamCell_CreateForMatch((void *)Screen_GetLayer(self, 7), FormationMenu_GetTeamId(self), (s32)fn_1_9A84C(self), 2, (f32)pos[0], (f32)pos[1]);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 0x10, 4);
     Screen_AddHelpButtonPicture(self, 4, 0);
-    Screen_AddHelpLabel(self, 5, 0xF2C, 0x400085C0);
+    Screen_AddHelpLabel(self, 5, FILE_env_defense_shift, 0x400085C0);
 
     Screen_AttachNode(&self->tabGroup, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(&self->tabGroup, 0);
     for (s32 i = 0; i < 3; i++) {
         self->tabImages[i] = (Widget974AC *)SurfBuilder_Create(0x40);
         for (s32 j = 0; *(const s32 *)&tabText974AC[i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->tabImages[i], 0xF2C, tabText974AC[i][j]);
+            SurfBuilder_AddFromFile(self->tabImages[i], FILE_env_defense_shift, tabText974AC[i][j]);
         }
         Screen_AttachNode(&self->tabSprite[i], (void *)&self->tabGroup);
         Pane_SetRoot(&self->tabSprite[i], 0);
@@ -1716,7 +1719,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 2; j++) {
             self->buttonImages[i][j] = (Widget974AC *)SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(self->buttonImages[i][j], 0xF2C, buttonTex974AC[j]);
+            SurfBuilder_AddGroup(self->buttonImages[i][j], FILE_env_defense_shift, buttonTex974AC[j]);
             s32 tab = TAB_OUTFIELD;
             if (i == 0) tab = TAB_INFIELD;
             Screen_AttachNode(&self->button[i][j], (void *)&self->tabSprite[tab]);
@@ -1732,15 +1735,15 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     self->card->vf3C(376.0f, 349.0f);
     SetPos9976C(self->card, 0x4000027C)
     self->fieldImages = (Widget974AC *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x400041A8);
-    SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x40004988);
-    SurfBuilder_AddGroup(self->fieldImages, 0xF2C, 0x40004FE4);
+    SurfBuilder_AddGroup(self->fieldImages, FILE_env_defense_shift, 0x400041A8);
+    SurfBuilder_AddGroup(self->fieldImages, FILE_env_defense_shift, 0x40004988);
+    SurfBuilder_AddGroup(self->fieldImages, FILE_env_defense_shift, 0x40004FE4);
     Screen_AttachNode(&self->field, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->field, 0);
     Picture_SetData(&self->field, SurfBuilder_Build(self->fieldImages, 1));
     for (s32 i = 0; i < 4; i++) {
         self->hintImages[i] = (Widget974AC *)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->hintImages[i], 0xF2C, hintTex974AC[i]);
+        SurfBuilder_AddGroup(self->hintImages[i], FILE_env_defense_shift, hintTex974AC[i]);
         Screen_AttachNode(&self->hint[i], (void *)&self->fieldGroup);
         Pane_SetRoot(&self->hint[i], 0);
         Picture_SetData(&self->hint[i], SurfBuilder_Build(self->hintImages[i], 1));
@@ -1750,22 +1753,22 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         s32 tex;
         self->spotImages[i] = (Widget974AC *)SurfBuilder_Create(0x40);
         for (s32 j = 0; *(const s32 *)&spotTex974AC[i][j] != 0; j++) {
-            SurfBuilder_AddFromFile(self->spotImages[i], 0xF2C, spotTex974AC[i][j]);
+            SurfBuilder_AddFromFile(self->spotImages[i], FILE_env_defense_shift, spotTex974AC[i][j]);
         }
         Screen_AttachNode(&self->spot[i], (void *)&self->fieldGroup);
         Pane_SetRoot(&self->spot[i], 0);
         Picture_SetData(&self->spot[i], SurfBuilder_Build(self->spotImages[i], 1));
         self->spot[i].vf10(0);
-        tex = (s32)FileData_LoadPalette(0xF2C, 0x40045B80);
+        tex = (s32)FileData_LoadPalette(FILE_env_defense_shift, 0x40045B80);
         (*(s32 ***)(Picture_GetData(&self->spot[i]) + 0x20))[1][0] = tex;
     }
 
-    pos = Layout_GetPlace(0xF2C, 0x40000288);
+    pos = Layout_GetPlace(FILE_env_defense_shift, 0x40000288);
     self->originX = (f32)pos[0];
     self->originY = (f32)pos[1];
-    pos = Layout_GetPlace(0xF2C, 0x40000290);
+    pos = Layout_GetPlace(FILE_env_defense_shift, 0x40000290);
     self->stepX = (f32)pos[0] - self->originX;
-    pos = Layout_GetPlace(0xF2C, 0x4000028C);
+    pos = Layout_GetPlace(FILE_env_defense_shift, 0x4000028C);
     self->stepY = (f32)pos[1] - self->originY;
     Screen_AttachNode(&self->markGroup, (void *)&self->fieldGroup);
     Pane_SetRoot(&self->markGroup, 0);
@@ -1774,13 +1777,13 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         Pane_SetRoot(&self->mark[i], 0);
         Screen_AttachNode(&self->markSprite[i], (void *)&self->mark[i]);
         Pane_SetRoot(&self->markSprite[i], 0);
-        Picture_Load(&self->markSprite[i], 0xF2C, 0x40008430);
+        Picture_Load(&self->markSprite[i], FILE_env_defense_shift, 0x40008430);
         Pane_SetPosXY(&self->mark[i], self->originX + self->stepX * (f32)ListCursor_GetColumn(&self->cursor[i]),
                     self->originY + self->stepY * (f32)ListCursor_GetRow(&self->cursor[i]));
     }
 
-    self->arrowTex[0] = (s32)FileData_LoadPalette(0xF2C, 0x40045920);
-    self->arrowTex[1] = (s32)FileData_LoadPalette(0xF2C, 0x40045BC0);
+    self->arrowTex[0] = (s32)FileData_LoadPalette(FILE_env_defense_shift, 0x40045920);
+    self->arrowTex[1] = (s32)FileData_LoadPalette(FILE_env_defense_shift, 0x40045BC0);
     self->arrowCount = 1;
     self->arrowIds = self->arrowTex;
     Screen_AttachNode(&self->arrowGroup, (void *)&self->fieldGroup);
@@ -1788,7 +1791,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     self->arrowGroup.vf10(0);
     Screen_AttachNode(&self->arrow, (void *)&self->arrowGroup);
     Pane_SetRoot(&self->arrow, 0);
-    Picture_Load(&self->arrow, 0xF2C, 0x4000849C);
+    Picture_Load(&self->arrow, FILE_env_defense_shift, 0x4000849C);
     Picture_SetPalettes(&self->arrow, &self->arrowCount);
 
     for (s32 i = 0; i < 2; i++) {
@@ -1805,18 +1808,18 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
             Pane_SetRoot(self->plate[i].hand, 0);
             SetPos9976C(self->plate[i].hand, handPos974AC[i])
         } else {
-            s16 *pos = Layout_GetPlace(0xF2C, 0x40000278);
+            s16 *pos = Layout_GetPlace(FILE_env_defense_shift, 0x40000278);
             self->plate[i].back = (Widget974AC *)TeamCell_CreateForMatch(&self->plate[i], FormationMenu_GetTeamId(self), (s32)fn_1_9A84C(self), 0, (f32)pos[0], (f32)pos[1]);
             Screen_AttachNode(&self->plate[i].frame, (void *)&self->plate[i]);
             Pane_SetRoot(&self->plate[i].frame, 0);
-            Picture_Load(&self->plate[i].frame, 0xF2C, 0x400036EC);
+            Picture_Load(&self->plate[i].frame, FILE_env_defense_shift, 0x400036EC);
         }
         self->plate[i].images = (Widget974AC *)SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->plate[i].images, 0xF2C, 0x4000358C);
+        SurfBuilder_AddGroup(self->plate[i].images, FILE_env_defense_shift, 0x4000358C);
         if (self->online != 0 || i == 0) {
-            SurfBuilder_AddGroup(self->plate[i].images, 0xF2C, 0x400036B0);
+            SurfBuilder_AddGroup(self->plate[i].images, FILE_env_defense_shift, 0x400036B0);
         } else {
-            SurfBuilder_AddGroup(self->plate[i].images, 0xF2C, 0x40003644);
+            SurfBuilder_AddGroup(self->plate[i].images, FILE_env_defense_shift, 0x40003644);
         }
         Screen_AttachNode(&self->plate[i].stats, (void *)&self->plate[i]);
         Pane_SetRoot(&self->plate[i].stats, 0);
@@ -1878,7 +1881,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
         s32 skill = Match_GetRowForm(lineup, lineup[5]);
         Screen_AttachNode(&self->batter, (void *)&self->markGroup);
         Pane_SetRoot(&self->batter, 0);
-        Picture_Load(&self->batter, 0xF2C, batterTex974AC[((MatchState *)gMatch)->leftBatter]);
+        Picture_Load(&self->batter, FILE_env_defense_shift, batterTex974AC[((MatchState *)gMatch)->leftBatter]);
         self->plate[1].name->vf44(player);
         ((void (*)(void *, u8))PositionBadge_SetPosition)(self->plate[1].hand, spot);
         FormIcon_SetForm(self->plate[1].position, skill);
@@ -1890,7 +1893,7 @@ extern "C" void FormationMenu_BuildParts(FieldScreen974AC *self) {
     }
     self->help = (Widget974AC *)CursorFrame_New((void *)Screen_GetLayer(self, 10), 0);
     CursorFrame_SetKind(self->help, 0);
-    CursorFrame_FitPictureFromFile(self->help, 0xF2C, tabText974AC[0][0], 1);
+    CursorFrame_FitPictureFromFile(self->help, FILE_env_defense_shift, tabText974AC[0][0], 1);
     self->help->vf10(0);
 }
 #pragma fp_contract reset
@@ -2526,12 +2529,12 @@ int FormationMenu_RefreshNames(u8 *self)
     if (n == 4) goto a4;
     if (n == 5) goto a5;
     goto ad;
-a0: Picture_Load(self + 0x5A40, 0xF2C, 0x4000487C); goto b;
-a1: Picture_Load(self + 0x5A40, 0xF2C, 0x400045F4); goto b;
-a2: Picture_Load(self + 0x5A40, 0xF2C, 0x40004714); goto b;
-a3: Picture_Load(self + 0x5A40, 0xF2C, 0x4000463C); goto b;
-a4: Picture_Load(self + 0x5A40, 0xF2C, 0x4000475C); goto b;
-a5: Picture_Load(self + 0x5A40, 0xF2C, 0x400047A4); goto b;
+a0: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x4000487C); goto b;
+a1: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x400045F4); goto b;
+a2: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x40004714); goto b;
+a3: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x4000463C); goto b;
+a4: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x4000475C); goto b;
+a5: Picture_Load(self + 0x5A40, FILE_env_defense_shift, 0x400047A4); goto b;
 ad: V10_9BFB4(self + 0x5A40, 0);
 b:
     n = ((FormationMenu *)self)->unk5CD9;
@@ -2541,11 +2544,11 @@ b:
     if (n == 3) goto b3;
     if (n == 4) goto b4;
     goto bd;
-b0: Picture_Load(self + 0x5B40, 0xF2C, 0x4000487C); return;
-b1: Picture_Load(self + 0x5B40, 0xF2C, 0x40004684); return;
-b2: Picture_Load(self + 0x5B40, 0xF2C, 0x400046CC); return;
-b3: Picture_Load(self + 0x5B40, 0xF2C, 0x400047EC); return;
-b4: Picture_Load(self + 0x5B40, 0xF2C, 0x40004834); return;
+b0: Picture_Load(self + 0x5B40, FILE_env_defense_shift, 0x4000487C); return;
+b1: Picture_Load(self + 0x5B40, FILE_env_defense_shift, 0x40004684); return;
+b2: Picture_Load(self + 0x5B40, FILE_env_defense_shift, 0x400046CC); return;
+b3: Picture_Load(self + 0x5B40, FILE_env_defense_shift, 0x400047EC); return;
+b4: Picture_Load(self + 0x5B40, FILE_env_defense_shift, 0x40004834); return;
 bd: V10_9BFB4(self + 0x5B40, 0);
 }
 #pragma opt_optimizecontrolflow reset

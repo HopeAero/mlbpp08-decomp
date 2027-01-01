@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/stadium/types.h"
@@ -252,7 +253,7 @@ s32 MinuteMaidPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 /* Asks for the files of Minute Maid Park (Houston), with the ones of the fireworks. */
 void MinuteMaidPark_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), 0x198);
+    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
 }
 /* Minute Maid Park (Houston): the two cars of its train and the six moving parts of its roof. */
 typedef struct { u32 a, b, c; } Method_6FD7D4;
@@ -846,8 +847,8 @@ extern "C" void MinuteMaidPark_StartTrainSmoke(Stadium_6FD7D4 *self) {
         SmokeSettings_SetColor(&settings, colour);
         settings.mode = 3;
         settings.rate = 0.01f;
-        settings.model = (s32)FileData_LoadTexture(0x461, 0x40003500);
-        settings.palette = (s32)FileData_LoadPalette(0x461, 0x40000080);
+        settings.model = (s32)FileData_LoadTexture(FILE_game_effect, 0x40003500);
+        settings.palette = (s32)FileData_LoadPalette(FILE_game_effect, 0x40000080);
         SmokeSettings_SetPosition(&settings, Range_6FE7E8(0.0f, 0.0f, -0.0f), Range_6FE7E8(1.0f, 2.0f, 1.0f));
         self->smoke = (s32)SmokeEmitter_New(self, (void *)self->standsLayer, &settings, -1);
         ParticleEmitter_SetVisible((void *)self->smoke, 1);

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
@@ -932,15 +933,15 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 
     SurfBuilder_Clear(self->frameImages);
     for (i = 0; i < 3; i++) {
-        SurfBuilder_AddGroup(self->frameImages, 0x1040, frameIds_512624[i]);
+        SurfBuilder_AddGroup(self->frameImages, FILE_mylife_high_speed_game_plate, frameIds_512624[i]);
     }
     Picture_SetData(self->frame, (void *)SurfBuilder_Build(self->frameImages, 1));
     {
         Point_512624 topLeft, bottomRight;
         Math_ClearVec4(&topLeft);
         Math_ClearVec4(&bottomRight);
-        Layout_LoadPoint(&topLeft, 0x1040, cornerIds_512624[0]);
-        Layout_LoadPoint(&bottomRight, 0x1040, cornerIds_512624[1]);
+        Layout_LoadPoint(&topLeft, FILE_mylife_high_speed_game_plate, cornerIds_512624[0]);
+        Layout_LoadPoint(&bottomRight, FILE_mylife_high_speed_game_plate, cornerIds_512624[1]);
         self->box = Screen_CreatePanel((void *)self->frame, 1);
         Pane_SetRoot(self->box, 0);
         Pane_SetPos(self->box, &topLeft);
@@ -950,33 +951,33 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 
     SurfBuilder_Clear(self->fieldImages);
     for (i = 0; i < 2; i++) {
-        SurfBuilder_AddGroup(self->fieldImages, 0x1040, fieldIds_512624[i]);
+        SurfBuilder_AddGroup(self->fieldImages, FILE_mylife_high_speed_game_plate, fieldIds_512624[i]);
     }
     switch (gMatch->outs) {
     case 0:
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[0]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[0], place[0], place[1]);
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[1]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[0], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[0]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[0], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[1]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[0], place[0], place[1]);
         break;
     case 1:
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[0]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[1], place[0], place[1]);
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[1]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[0], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[0]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[1], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[1]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[0], place[0], place[1]);
         break;
     case 2:
     case 3:
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[0]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[1], place[0], place[1]);
-        place = Layout_GetPlace(0x1040, outPlaceIds_512624[1]);
-        SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[1], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[0]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[1], place[0], place[1]);
+        place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, outPlaceIds_512624[1]);
+        SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, outIds_512624[1], place[0], place[1]);
         break;
     }
     for (base = 1; base < 4; base++) {
         if ((((u8 *)gMatch) + 0x20000 + base * 0x18)[-0x60C8] != 0xFF) {
-            place = Layout_GetPlace(0x1040, basePlaceIds_512624[base - 1]);
-            SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, runnerId_512624, place[0], place[1]);
+            place = Layout_GetPlace(FILE_mylife_high_speed_game_plate, basePlaceIds_512624[base - 1]);
+            SurfBuilder_AddFromFileAt(self->fieldImages, FILE_mylife_high_speed_game_plate, runnerId_512624, place[0], place[1]);
         }
     }
     Picture_SetData(self->field, (void *)SurfBuilder_Build(self->fieldImages, 1));
@@ -1001,25 +1002,25 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         half = Match_GetHalfInning();
 
         Math_ClearVec4(&at);
-        Layout_LoadPoint(&at, 0x1040, inningPlaceId_512624);
+        Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, inningPlaceId_512624);
         NumberText_SetKind(self->numbers[0], 2);
         NumberText_SetValue(self->numbers[0], inning, 1, 0);
         Pane_SetPos(self->numbers[0], &at);
         ((Sprite_512624 *)self->numbers[0])->vf10(1);
         NumberText_SetColor(self->numbers[0], 3);
         if (inning != 0 && inning < 4) {
-            SurfBuilder_AddFromFile(self->textImages, 0x1040, battingIds_512624[inning]);
+            SurfBuilder_AddFromFile(self->textImages, FILE_mylife_high_speed_game_plate, battingIds_512624[inning]);
         } else {
-            SurfBuilder_AddFromFile(self->textImages, 0x1040, battingIds_512624[0]);
+            SurfBuilder_AddFromFile(self->textImages, FILE_mylife_high_speed_game_plate, battingIds_512624[0]);
         }
-        SurfBuilder_AddFromFile(self->textImages, 0x1040, battingIds_512624[half + 4]);
+        SurfBuilder_AddFromFile(self->textImages, FILE_mylife_high_speed_game_plate, battingIds_512624[half + 4]);
         record = Match_GetRowBattingRecord(team, order);
         if (record->order >= 10) {
-            Layout_LoadPoint(&at, 0x1040, battingPlaceIds_512624[1]);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, battingPlaceIds_512624[1]);
         } else {
-            Layout_LoadPoint(&at, 0x1040, battingPlaceIds_512624[0]);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, battingPlaceIds_512624[0]);
         }
-        self->unit = (s32)FileData_LoadPalette(0x1040, 0x4001E440);
+        self->unit = (s32)FileData_LoadPalette(FILE_mylife_high_speed_game_plate, 0x4001E440);
         self->unitArgs.count = 1;
         self->unitArgs.ids = &self->unit;
         NumberText_SetKind(self->numbers[1], 4);
@@ -1031,8 +1032,8 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         ((Sprite_512624 *)self->numbers[3])->vf10(0);
         ((Sprite_512624 *)self->numbers[4])->vf10(0);
         ((Sprite_512624 *)self->numbers[5])->vf10(0);
-        Layout_LoadPoint(&at, 0x1040, rankPlaceId_512624);
-        SurfBuilder_AddFromFileAt(self->textImages, 0x1040, rankIds_512624[1], at.x, at.y);
+        Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, rankPlaceId_512624);
+        SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, rankIds_512624[1], at.x, at.y);
 
         /* the last pieces of the line that fit in the width of the board */
         width = 0;
@@ -1100,11 +1101,11 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         inning = Match_GetInning();
         half = Match_GetHalfInning();
         if (inning >= 10) {
-            Layout_LoadPoint(&at, 0x1040, countPlaceIds_512624[1]);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, countPlaceIds_512624[1]);
         } else {
-            Layout_LoadPoint(&at, 0x1040, countPlaceIds_512624[0]);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, countPlaceIds_512624[0]);
         }
-        self->unit = (s32)FileData_LoadPalette(0x1040, 0x4001E440);
+        self->unit = (s32)FileData_LoadPalette(FILE_mylife_high_speed_game_plate, 0x4001E440);
         self->unitArgs.count = 1;
         self->unitArgs.ids = &self->unit;
         NumberText_SetKind(self->numbers[1], 4);
@@ -1113,35 +1114,35 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         Pane_SetPos(self->numbers[1], &at);
         ((Sprite_512624 *)self->numbers[1])->vf10(1);
         if (inning >= 10) {
-            Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[1]);
-            SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[half + 4], at.x, at.y);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[1]);
+            SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[half + 4], at.x, at.y);
             if (inning != 0 && inning < 4) {
-                Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[3]);
-                SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[inning], at.x, at.y);
+                Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[3]);
+                SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[inning], at.x, at.y);
             } else {
-                Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[3]);
-                SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[0], at.x, at.y);
+                Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[3]);
+                SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[0], at.x, at.y);
             }
-            Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[5]);
-            SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[6], at.x, at.y);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[5]);
+            SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[6], at.x, at.y);
         } else {
-            Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[0]);
-            SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[half + 4], at.x, at.y);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[0]);
+            SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[half + 4], at.x, at.y);
             if (inning != 0 && inning < 4) {
-                Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[2]);
-                SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[inning], at.x, at.y);
+                Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[2]);
+                SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[inning], at.x, at.y);
             } else {
-                Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[2]);
-                SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[0], at.x, at.y);
+                Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[2]);
+                SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[0], at.x, at.y);
             }
-            Layout_LoadPoint(&at, 0x1040, pitchingPlaceIds_512624[4]);
-            SurfBuilder_AddFromFileAt(self->textImages, 0x1040, pitchingIds_512624[6], at.x, at.y);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, pitchingPlaceIds_512624[4]);
+            SurfBuilder_AddFromFileAt(self->textImages, FILE_mylife_high_speed_game_plate, pitchingIds_512624[6], at.x, at.y);
         }
         ((Sprite_512624 *)self->line)->vf10(0);
-        SurfBuilder_AddGroup(self->textImages, 0x1040, pitcherId_512624);
+        SurfBuilder_AddGroup(self->textImages, FILE_mylife_high_speed_game_plate, pitcherId_512624);
         for (stat = 2; stat < 6; stat++) {
             NumberText_SetKind(self->numbers[stat], 2);
-            Layout_LoadPoint(&at, 0x1040, statPlaceIds_512624[stat - 2]);
+            Layout_LoadPoint(&at, FILE_mylife_high_speed_game_plate, statPlaceIds_512624[stat - 2]);
             Pane_SetPos(self->numbers[stat], &at);
             ((Sprite_512624 *)self->numbers[stat])->vf10(1);
         }
@@ -1190,7 +1191,7 @@ extern "C" void QuickLifeTurn_Build(QuickLifeTurn *self) {
         NumberText_SetAlign(*(void **)(o + 0x104), 1);
         o += 4;
     }
-    Layout_LoadPoint(pos, 0x1040, 0x4000011C);
+    Layout_LoadPoint(pos, FILE_mylife_high_speed_game_plate, 0x4000011C);
     self->label = Label_Add((u8 *)self, 0x80, (u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(self->label, 0);
     Pane_SetPos(self->label, pos);
@@ -1205,11 +1206,11 @@ int MiniMan_GetUniformFile(int arg0) {
     if (Team_IsClub(arg0) != 0) {
         return gMiniManUniformFiles[arg0 - 1];
     }
-    return 0x349;
+    return FILE_season_speed_game_uniform_01;
 }
 
 int MiniMan_GetOtherUniformFile(void) {
-    return 0x35A;
+    return FILE_season_speed_game_uniform_00;
 }
 
 #pragma dont_inline on
@@ -1341,6 +1342,14 @@ extern "C" VCls513CC0 *QuickPauseMenu_New(void *arg0, void *arg1) {
 }
 
 const int gMiniManUniformFiles[30] = {
-    841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 859, 860, 861, 862, 863,
-    864, 865, 866, 867, 868, 869, 870, 840
+    FILE_season_speed_game_uniform_01, FILE_season_speed_game_uniform_02, FILE_season_speed_game_uniform_03,
+    FILE_season_speed_game_uniform_04, FILE_season_speed_game_uniform_05, FILE_season_speed_game_uniform_06,
+    FILE_season_speed_game_uniform_07, FILE_season_speed_game_uniform_08, FILE_season_speed_game_uniform_09,
+    FILE_season_speed_game_uniform_10, FILE_season_speed_game_uniform_11, FILE_season_speed_game_uniform_12,
+    FILE_season_speed_game_uniform_13, FILE_season_speed_game_uniform_14, FILE_season_speed_game_uniform_15,
+    FILE_season_speed_game_uniform_16, FILE_season_speed_game_uniform_17, FILE_season_speed_game_uniform_18,
+    FILE_season_speed_game_uniform_19, FILE_season_speed_game_uniform_20, FILE_season_speed_game_uniform_21,
+    FILE_season_speed_game_uniform_22, FILE_season_speed_game_uniform_23, FILE_season_speed_game_uniform_24,
+    FILE_season_speed_game_uniform_25, FILE_season_speed_game_uniform_26, FILE_season_speed_game_uniform_27,
+    FILE_season_speed_game_uniform_28, FILE_season_speed_game_uniform_29, FILE_season_speed_game_uniform_30
 };

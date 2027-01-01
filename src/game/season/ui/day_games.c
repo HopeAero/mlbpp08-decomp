@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -1465,7 +1466,7 @@ void DayGames_Build(O62DB5C *o, void *arg1) {
     V10_62DB5C(o->x38, V20_62DB5C(o));
     o->c = (C62DB5C *)SeasonDatePanel_New(arg1);
     Pane_SetRoot(o->c, 0);
-    Layout_LoadPoint(&q, 0x6A3, picturePlace62DB5C);
+    Layout_LoadPoint(&q, FILE_season_simulation, picturePlace62DB5C);
     Pane_SetPos(o->c, &q);
     o->x40 = V28_62DB5C(o);
     if (Postseason_GetGamesToday() == 0) {

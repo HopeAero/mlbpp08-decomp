@@ -1,5 +1,6 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/save/types.h"
 #include "game/screen.h"
@@ -497,24 +498,24 @@ void *Input_FindButtonPicture(void *a0, void *a1, void *a2) {
     p = tbl[i];
     if (p != 0) {
         if (a2 != 0 && mode == 0) {
-            if (i == 2) return Picture_ResolveData(0x1f, 0x400a8b24);
-            if (i == 3 || i == 0x12) return Picture_ResolveData(0x1f, 0x400a8b6c);
-            if (i == 4 || i == 6) return Picture_ResolveData(0x1f, 0x400a8bb4);
-            if (i == 5 || i == 7) return Picture_ResolveData(0x1f, 0x400a8bfc);
-            return Picture_ResolveData(0x1f, (u32)((void *)p));
+            if (i == 2) return Picture_ResolveData(FILE_env_common, 0x400a8b24);
+            if (i == 3 || i == 0x12) return Picture_ResolveData(FILE_env_common, 0x400a8b6c);
+            if (i == 4 || i == 6) return Picture_ResolveData(FILE_env_common, 0x400a8bb4);
+            if (i == 5 || i == 7) return Picture_ResolveData(FILE_env_common, 0x400a8bfc);
+            return Picture_ResolveData(FILE_env_common, (u32)((void *)p));
         }
         if (a2 != 0 && mode == 1) {
             switch ((u32)i) {
-            case 2: return Picture_ResolveData(0x1f, 0x400a8a04);
-            case 3: case 18: return Picture_ResolveData(0x1f, 0x400a8a4c);
-            case 4: case 6: return Picture_ResolveData(0x1f, 0x400a94d0);
-            case 5: case 7: return Picture_ResolveData(0x1f, 0x400a9440);
-            case 8: return Picture_ResolveData(0x1f, 0x400a9488);
-            case 9: return Picture_ResolveData(0x1f, 0x400a9034);
-            default: return Picture_ResolveData(0x1f, (u32)((void *)p));
+            case 2: return Picture_ResolveData(FILE_env_common, 0x400a8a04);
+            case 3: case 18: return Picture_ResolveData(FILE_env_common, 0x400a8a4c);
+            case 4: case 6: return Picture_ResolveData(FILE_env_common, 0x400a94d0);
+            case 5: case 7: return Picture_ResolveData(FILE_env_common, 0x400a9440);
+            case 8: return Picture_ResolveData(FILE_env_common, 0x400a9488);
+            case 9: return Picture_ResolveData(FILE_env_common, 0x400a9034);
+            default: return Picture_ResolveData(FILE_env_common, (u32)((void *)p));
             }
         }
-        return Picture_ResolveData(0x1f, (u32)((void *)p));
+        return Picture_ResolveData(FILE_env_common, (u32)((void *)p));
     }
     return 0;
 }

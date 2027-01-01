@@ -1,5 +1,6 @@
 /* Functions from 0x0007D8B0 to 0x00086460 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/roster/types.h"
@@ -4088,9 +4089,9 @@ void PlayerListMark_DrawPicture(void *arg0) {
     Picture_SetAutoPos(arg0, 0);
     a = ((PlayerListMark *)arg0)->unkF4;
     if (a == 0) {
-        Picture_Load(arg0, 0xBDD, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
+        Picture_Load(arg0, FILE_env_team_logo_bg, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
     } else {
-        Picture_Load(arg0, 0x687, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
+        Picture_Load(arg0, FILE_env_team_logo, ((s32 (*)[4])lbl_1_data_8F00)[a][((PlayerListMark *)arg0)->unkF8]);
     }
 }
 
@@ -4428,11 +4429,11 @@ s32 NamePool_Destroy(s32 arg0, int arg1) {
 void NamePool_Update(void *arg0) {
     switch (*(s32 *)((u8 *)arg0 + 0x38)) {
     case 0:
-        FileLoader_Request(Engine_GetFiles(), 0x456);
+        FileLoader_Request(Engine_GetFiles(), FILE_fiction_name);
         *(s32 *)((u8 *)arg0 + 0x38) = 1;
         break;
     case 1:
-        if (FileLoader_IsLoaded(Engine_GetFiles(), 0x456) != 0) {
+        if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_fiction_name) != 0) {
             *(s32 *)((u8 *)arg0 + 0x38) = 2;
         }
         break;
@@ -4444,7 +4445,7 @@ extern void FileLoader_Release(void *, int);
 extern void *lbl_1_data_9010[];
 /* Frees the file with the lists of made-up names. */
 void NamePool_Release(void) {
-    FileLoader_Release(Engine_GetFiles(), 0x456);
+    FileLoader_Release(Engine_GetFiles(), FILE_fiction_name);
 }
 
 #pragma use_lmw_stmw on
@@ -4457,7 +4458,7 @@ s32 NamePool_GetName(void *arg0, s32 arg1, u32 arg2, void *arg3, void *arg4, s32
     if (arg1 == 4) {
         return -1;
     }
-    recs = (Rec860C4 *)FileData_GetAddress(0x456, lbl_1_data_8FE0[arg1]);
+    recs = (Rec860C4 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_8FE0[arg1]);
     memcpy(arg3, recs[arg2].a, 0x12);
     memcpy(arg4, recs[arg2].b, 0x18);
     *arg5 = recs[arg2].v;
@@ -4487,12 +4488,12 @@ s32 NamePool_CountForCountry(s32 arg0, s32 arg1) {
         idx = 4;
         break;
     }
-    return *(s32 *)FileData_GetAddress(0x456, lbl_1_data_8FF0[idx]);
+    return *(s32 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_8FF0[idx]);
 }
 
 /* Tells how many names one of the lists of made-up names has. */
 s32 NamePool_CountNames(s32 arg0, s32 arg1) {
-    return *(s32 *)FileData_GetAddress(0x456, lbl_1_data_8FF0[arg1]);
+    return *(s32 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_8FF0[arg1]);
 }
 
 /* Takes at random a name of ten letters from one of the two short lists of the same file. */
@@ -4502,8 +4503,8 @@ s32 NamePool_PickPitchName(u8 *arg0, s32 arg1, void *arg2) {
     if (*(s32 *)(arg0 + 0x38) != 2) {
         return -1;
     }
-    a = (u8 *)FileData_GetAddress(0x456, lbl_1_data_9000[arg1]);
-    n = Random_GetBelowSafe(*(s32 *)FileData_GetAddress(0x456, lbl_1_data_9008[arg1]));
+    a = (u8 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_9000[arg1]);
+    n = Random_GetBelowSafe(*(s32 *)FileData_GetAddress(FILE_fiction_name, lbl_1_data_9008[arg1]));
     memcpy(arg2, a + n * 0x38 + 0x18, 0x14);
     return n;
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x0016FAE0 to 0x00170878 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/model/types.h"
 #include "engine/scene/node.h"
@@ -231,7 +232,7 @@ int arg1;
     void *p, *q;
     u32 a, b;
     *(int *)(arg0 + 0x28C) = arg1;
-    *(void **)(arg0 + 0x280) = FileData_LoadPalette(0x6A1, lbl_1_data_267F8[arg1]);
+    *(void **)(arg0 + 0x280) = FileData_LoadPalette(FILE_PWM_mdl_main_Common, lbl_1_data_267F8[arg1]);
     TextureSwap_SetPalettes(arg0 + 0x260, (s32)(arg0 + 0x280), 1);
     if (*(void **)(arg0 + 0x644) != 0) {
         if ((u32)(arg1 - 7) <= 3) {
@@ -241,8 +242,8 @@ int arg1;
             a = 0x400576A0;
             b = 0x400576C4;
         }
-        p = FileData_LoadTexture(0x6A1, a);
-        q = FileData_LoadPalette(0x6A1, b);
+        p = FileData_LoadTexture(FILE_PWM_mdl_main_Common, a);
+        q = FileData_LoadPalette(FILE_PWM_mdl_main_Common, b);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x644), p);
         AdditiveShader_SetPalette(*(void **)(arg0 + 0x644), q);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x648), p);
@@ -325,9 +326,9 @@ void ModelNode_SetShader(void *, void *);
 /* Readies the bat: the right-handed and left-handed models, a shadow for each, and, if asked, the reflection. */
 extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
     Screen_AttachNode(self + 0x40, (void *)self);
-    ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40036C4C));
+    ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
     Screen_AttachNode(self + 0x150, (void *)self);
-    ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x4004D0F4));
+    ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
     void *fade = (VObj16683C *)RenderState_Create();
     RenderState_SetLighting(fade, 1);
     RenderState_SetCulling(fade, 1);
@@ -350,14 +351,14 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
         ((Dropped16FC48 *)colour)->drop();
     }
     Screen_AttachNode(self + 0x2A0, (void *)light);
-    BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
+    BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
     Node_SetAlpha(self + 0x2A0, 0.5f);
     Shadow_SetProjected(self + 0x2A0, 1);
     Shadow_SetGroundHeight(self + 0x2A0, 0.0f);
     Shadow_SetFlatten(self + 0x2A0, 1);
     Node3D_SetChanged(self + 0x2A0, 0);
     Screen_AttachNode(self + 0x470, (void *)light);
-    BAT(0x470)->setModel(0x6A1, 0x40053E3C);
+    BAT(0x470)->setModel(FILE_PWM_mdl_main_Common, 0x40053E3C);
     Node_SetAlpha(self + 0x470, 0.5f);
     Shadow_SetProjected(self + 0x470, 0);
     Shadow_SetGroundHeight(self + 0x470, 0.0f);
@@ -367,8 +368,8 @@ extern "C" void BatModel_Init(u8 *self, s32 light, s32 shines) {
     if ((u8)shines) {
         ((BatModel *)self)->additiveShader644 = AdditiveShader_Create();
         ((BatModel *)self)->additiveShader648 = AdditiveShader_Create();
-        void *texture = FileData_LoadTexture(0x6A1, 0x400576A0);
-        void *palette = FileData_LoadPalette(0x6A1, 0x400576C4);
+        void *texture = FileData_LoadTexture(FILE_PWM_mdl_main_Common, 0x400576A0);
+        void *palette = FileData_LoadPalette(FILE_PWM_mdl_main_Common, 0x400576C4);
         AdditiveShader_SetTexture(((BatModel *)self)->additiveShader644, texture);
         AdditiveShader_SetPalette(((BatModel *)self)->additiveShader644, palette);
         AdditiveShader_SetTexture(((BatModel *)self)->additiveShader648, texture);
@@ -394,29 +395,29 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
     switch (((BatModel *)self)->unk284) {
     case 0:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40036C4C));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40036C4C));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4002E7EC));
         }
-        BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
+        BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
         break;
     case 1:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4004AE94));
-            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x4004D0F4));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004AE94));
+            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4004D0F4));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40040074));
-            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40040074));
+            ModelNode_SetModel(self + 0x150, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x400422D4));
         }
-        BAT(0x2A0)->setModel(0x6A1, 0x40054C58);
+        BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40054C58);
         break;
     case 2:
         if (((BatModel *)self)->unk288 == 0) {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x40045C90));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x40045C90));
         } else {
-            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
+            ModelNode_SetModel(self + 0x40, (void *)FileData_LoadModel(FILE_PWM_mdl_main_Common, 0x4003AE70));
         }
-        BAT(0x2A0)->setModel(0x6A1, 0x40052DD0);
+        BAT(0x2A0)->setModel(FILE_PWM_mdl_main_Common, 0x40052DD0);
         break;
     }
     if (((BatModel *)self)->additiveShader644 && ((BatModel *)self)->unk64C != (void *)ModelNode_GetModel(self + 0x40)) {

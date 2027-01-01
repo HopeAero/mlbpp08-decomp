@@ -1,5 +1,6 @@
 /* Functions from 0x00515A6C to 0x0051891C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -318,8 +319,8 @@ extern "C" void QuickTurnMenu_Build(void *self, void **arg1) {
     s32 i;
     Math_ClearVec4((f32 *)&v);
     Math_ClearVec4((f32 *)&w);
-    Layout_LoadPoint((f32 *)&v, 0x344, lbl_1_data_1443D0[0]);
-    Layout_LoadPoint((f32 *)&w, 0x344, lbl_1_data_1443D0[1]);
+    Layout_LoadPoint((f32 *)&v, FILE_env_fast, lbl_1_data_1443D0[0]);
+    Layout_LoadPoint((f32 *)&w, FILE_env_fast, lbl_1_data_1443D0[1]);
     *(void **)(p + 0xE0) = Screen_CreatePanel(arg1[1], 0);
     SEL(*(void **)(p + 0xE0), 0);
     Pane_SetPos(*(void **)(p + 0xE0), &v);
@@ -338,11 +339,11 @@ extern "C" void QuickTurnMenu_Build(void *self, void **arg1) {
     *(void **)(p + 0xC8) = Picture_AddEmpty(arg1[1]);
     ST(*(void **)(p + 0xC8), G(*(void **)(p + 0xC0), 1));
     for (i = 0; i < 3; i++) {
-        Layout_LoadPoint((f32 *)&v, 0xBEB, lbl_1_data_1443DC[i]);
-        { void *r = Picture_AddFromFile(arg1[0], 0x344, lbl_1_data_1443C4[i], 0); *(void **)(p + i * 4 + 0xD0) = r;
+        Layout_LoadPoint((f32 *)&v, FILE_season_turn, lbl_1_data_1443DC[i]);
+        { void *r = Picture_AddFromFile(arg1[0], FILE_env_fast, lbl_1_data_1443C4[i], 0); *(void **)(p + i * 4 + 0xD0) = r;
         Pane_SetPos(r, &v); }
     }
-    Layout_LoadPoint((f32 *)&v, 0xBEB, lbl_1_data_1443D8[0]);
+    Layout_LoadPoint((f32 *)&v, FILE_season_turn, lbl_1_data_1443D8[0]);
     *(void **)(p + 0xE4) = HelpBox_New(arg1[1], 0x100, 0x30);
     SEL(*(void **)(p + 0xE4), 0);
     HelpBox_SetLines(*(void **)(p + 0xE4), 2);

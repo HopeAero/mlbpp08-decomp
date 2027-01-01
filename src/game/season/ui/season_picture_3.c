@@ -1,5 +1,6 @@
 /* Functions from 0x005EB2E4 to 0x005EBED8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -179,7 +180,7 @@ void *ComposedPictureHolder_Get(void *);
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_152CD0[];
-#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
+#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, FILE_season_event_personal_title, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 

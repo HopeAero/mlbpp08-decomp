@@ -1,5 +1,6 @@
 /* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/sound/types.h"
@@ -623,7 +624,7 @@ void VoiceTeamMenu_Build(void *arg0) {
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 4);
     Screen_AddHelpButtonPicture(arg0, 8, 0);
-    Screen_AddHelpLabel(arg0, 9, 0xBD1, lbl_1_data_65C18);
+    Screen_AddHelpLabel(arg0, 9, FILE_env_voice, lbl_1_data_65C18);
     ((VoiceTeamMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
     VoiceTeamMenu_BuildParts(arg0);
     VoiceTeamMenu_DrawPlayers(arg0);
@@ -1042,27 +1043,27 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Tbl275804 tbl;
     Vec275804 v70, v60, v50, v40, v30, v20, v10;
     Math_ClearVec4(&v90);
-    Layout_LoadPoint(&v90, 0xBD1, 0x400000B4);
+    Layout_LoadPoint(&v90, FILE_env_voice, 0x400000B4);
     P(0x2DF0) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(P(0x2DF0), 0);
     OB(0x2DF0)->vf3C(320.0f, 89.0f);
     Pane_SetPosXY(P(0x2DF0), v90.x, v90.y);
     Panel_SetPalette(P(0x2DF0), 3);
-    Layout_LoadPoint(&v90, 0xBD1, 0x400000B8);
+    Layout_LoadPoint(&v90, FILE_env_voice, 0x400000B8);
     P(0x2DF4) = Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(P(0x2DF4), 0);
     OB(0x2DF4)->vf3C(320.0f, 256.0f);
     Pane_SetPosXY(P(0x2DF4), v90.x, v90.y);
-    Screen_AddPictureGroup(self, 0xBD1, 0x40000BBC, 0xA);
-    Screen_AddPictureGroup(self, 0xBD1, 0x400008F0, 0xA);
-    Screen_AddTitle(self, 0xBD1, 0x40006DF0);
-    Screen_AddPicture(self, 0xBD1, 0x40006EF4, 0xA);
-    Screen_AddPicture(self, 0xBD1, 0x40006FF8, 0xA);
+    Screen_AddPictureGroup(self, FILE_env_voice, 0x40000BBC, 0xA);
+    Screen_AddPictureGroup(self, FILE_env_voice, 0x400008F0, 0xA);
+    Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
+    Screen_AddPicture(self, FILE_env_voice, 0x40006EF4, 0xA);
+    Screen_AddPicture(self, FILE_env_voice, 0x40006FF8, 0xA);
     Screen_AttachNode(self + 0x2BF0, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2BF0, 0);
-    Picture_Load(self + 0x2BF0, 0xBD1, lbl_1_data_65C10);
+    Picture_Load(self + 0x2BF0, FILE_env_voice, lbl_1_data_65C10);
     ((O275804 *)(self + 0x2BF0))->vf10(0);
-    Layout_LoadPoint(&v90, 0xBD1, 0x400000EC);
+    Layout_LoadPoint(&v90, FILE_env_voice, 0x400000EC);
     P(0x2DF8) = Label_Add((void *)Screen_GetLayer(self, 0xA), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(P(0x2DF8), 0);
     Pane_SetPosXY(P(0x2DF8), v90.x, v90.y);
@@ -1073,10 +1074,10 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Math_ClearVec4(&v60);
     Math_ClearVec4(&v50);
     Math_ClearVec4(&v40);
-    Layout_LoadPoint(&v70, 0xBD1, 0x400000D4);
-    Layout_LoadPoint(&v60, 0xBD1, 0x400000D8);
-    Layout_LoadPoint(&v50, 0xBD1, 0x400000DC);
-    Layout_LoadPoint(&v40, 0xBD1, 0x400000E0);
+    Layout_LoadPoint(&v70, FILE_env_voice, 0x400000D4);
+    Layout_LoadPoint(&v60, FILE_env_voice, 0x400000D8);
+    Layout_LoadPoint(&v50, FILE_env_voice, 0x400000DC);
+    Layout_LoadPoint(&v40, FILE_env_voice, 0x400000E0);
     {
         f32 dx = v60.x - v70.x;
         f32 dy = v50.y - v70.y;
@@ -1089,14 +1090,15 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
             Pane_SetRoot(o, 0);
             Pane_SetPosXY(o, x, y);
             ((L275804 *)(self + 0x2BB0))->vf10(o);
-            ((L275804 *)(self + 0x2BCC))->vf10(Picture_AddFromFileAt((void *)Screen_GetLayer(self, 0xA), 0xBD1, 0x40000C64, x + dx2, y));
+            ((L275804 *)(self + 0x2BCC))->vf10(Picture_AddFromFileAt((void *)Screen_GetLayer(self, 0xA), FILE_env_voice,
+                0x40000C64, x + dx2, y));
         }
     }
     P(0x2B40) = CursorFrame_New((void *)Screen_GetLayer(self, 0xD), 6);
     Pane_SetRoot(P(0x2B40), 0);
     OB(0x2B40)->vf10(0);
     Math_ClearVec4(&v30);
-    Layout_LoadPoint(&v30, 0xBD1, 0x40000080);
+    Layout_LoadPoint(&v30, FILE_env_voice, 0x40000080);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), v30.x, v30.y);
     {
         Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), (void *)Screen_GetLayer(self, 9));
@@ -1104,11 +1106,11 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Math_ClearVec4(&v20);
     Math_ClearVec4(&v10);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(&v20, 0xBD1, 0x4000009C);
-        Layout_LoadPoint(&v10, 0xBD1, 0x400000A0);
+        Layout_LoadPoint(&v20, FILE_env_voice, 0x4000009C);
+        Layout_LoadPoint(&v10, FILE_env_voice, 0x400000A0);
     } else {
-        Layout_LoadPoint(&v20, 0xBD1, 0x4000008C);
-        Layout_LoadPoint(&v10, 0xBD1, 0x40000090);
+        Layout_LoadPoint(&v20, FILE_env_voice, 0x4000008C);
+        Layout_LoadPoint(&v10, FILE_env_voice, 0x40000090);
     }
     P(0x2E08) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xA), 0);
     Pane_SetRoot(P(0x2E08), 0);
@@ -1119,20 +1121,20 @@ extern "C" void VoiceTeamMenu_BuildParts(void *selfv) { u8 *self = (u8 *)selfv;
     Pane_SetPosXY(P(0x2E0C), v10.x, v10.y);
     OB(0x2E0C)->vf10(0);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(&v20, 0xBD1, 0x40000094);
-        Layout_LoadPoint(&v10, 0xBD1, 0x40000098);
+        Layout_LoadPoint(&v20, FILE_env_voice, 0x40000094);
+        Layout_LoadPoint(&v10, FILE_env_voice, 0x40000098);
     } else {
-        Layout_LoadPoint(&v20, 0xBD1, 0x40000084);
-        Layout_LoadPoint(&v10, 0xBD1, 0x40000088);
+        Layout_LoadPoint(&v20, FILE_env_voice, 0x40000084);
+        Layout_LoadPoint(&v10, FILE_env_voice, 0x40000088);
     }
     Screen_AttachNode(self + 0x2E10, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2E10, 0);
-    Picture_Load(self + 0x2E10, 0xBD1, (s32)Input_GetButtonPicture(4, 0));
+    Picture_Load(self + 0x2E10, FILE_env_voice, (s32)Input_GetButtonPicture(4, 0));
     Pane_SetPosXY(self + 0x2E10, v20.x, v20.y);
     ((O275804 *)(self + 0x2E10))->vf10(0);
     Screen_AttachNode(self + 0x2F10, (void *)Screen_GetLayer(self, 0xA));
     Pane_SetRoot(self + 0x2F10, 0);
-    Picture_Load(self + 0x2F10, 0xBD1, (s32)Input_GetButtonPicture(5, 0));
+    Picture_Load(self + 0x2F10, FILE_env_voice, (s32)Input_GetButtonPicture(5, 0));
     Pane_SetPosXY(self + 0x2F10, v10.x, v10.y);
     ((O275804 *)(self + 0x2F10))->vf10(0);
     P(0x2E00) = PageCounter_New((void *)Screen_GetLayer(self, 0xA), 2);
@@ -1166,9 +1168,9 @@ void VoiceTeamMenu_BuildButton(u8 *arg0) {
     Screen_AttachNode(arg0 + 0x2CF0, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(arg0 + 0x2CF0, 0);
     if (((VoiceTeamMenu *)arg0)->unk2B34 == 0) {
-        Picture_Load(arg0 + 0x2CF0, 0xBD1, lbl_1_data_65C0C);
+        Picture_Load(arg0 + 0x2CF0, FILE_env_voice, lbl_1_data_65C0C);
     } else {
-        Picture_Load(arg0 + 0x2CF0, 0xBD1, lbl_1_data_65C08);
+        Picture_Load(arg0 + 0x2CF0, FILE_env_voice, lbl_1_data_65C08);
     }
 }
 
@@ -1265,10 +1267,10 @@ extern "C" void VoiceTeamMenu_DrawPlayerVoice(void *arg0) {
     Picture_SetAutoPos((u8 *)arg0 + 0x2BF0, 0);
     if (type == 1) {
         ((VObj2777 *)((u8 *)arg0 + 0x2BF0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x2BF0, 0xBD1, lbl_1_data_65C10);
+        Picture_Load((u8 *)arg0 + 0x2BF0, FILE_env_voice, lbl_1_data_65C10);
     } else if (type == 2) {
         ((VObj2777 *)((u8 *)arg0 + 0x2BF0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x2BF0, 0xBD1, lbl_1_data_65C14);
+        Picture_Load((u8 *)arg0 + 0x2BF0, FILE_env_voice, lbl_1_data_65C14);
     }
     if (id == 0 || p == 0) {
         (*(VObj2777 **)((u8 *)arg0 + 0x2DF8))->vf10(0);
@@ -1366,9 +1368,9 @@ void VoiceTeamMenu_DrawPage(void * a_) {
         o->vf10(1);
         Picture_SetAutoPos(o, 0);
         if (Voice_GetNameList(*VoiceChoiceList_GetAt(arg0 + 0x3134, idx)) == 0) {
-            Picture_Load(o, 0xBD1, 0x40000C64);
+            Picture_Load(o, FILE_env_voice, 0x40000C64);
         } else {
-            Picture_Load(o, 0xBD1, 0x40000BF8);
+            Picture_Load(o, FILE_env_voice, 0x40000BF8);
         }
         (*(u8 *)(arg0 + 0x2DFC))++;
     }
@@ -1392,19 +1394,19 @@ extern "C" void VoiceTeamMenu_DrawPageNumbers(void *arg0, s32 page, s32 count) {
 
     Math_ClearVec4(pos);
     (*(VObj2777 **)((u8 *)arg0 + 0x2E00))->vf10(1);
-    Layout_LoadPoint(pos, 0xBD1, cells.cell[1]);
+    Layout_LoadPoint(pos, FILE_env_voice, cells.cell[1]);
     PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 1, pos[0], pos[1]);
     if (count < 10) {
-        Layout_LoadPoint(pos, 0xBD1, cells.cell[2]);
+        Layout_LoadPoint(pos, FILE_env_voice, cells.cell[2]);
     } else {
-        Layout_LoadPoint(pos, 0xBD1, cells.cell[5]);
+        Layout_LoadPoint(pos, FILE_env_voice, cells.cell[5]);
     }
     PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 2, pos[0], pos[1]);
     PageCounter_SetTotal(((VoiceTeamMenu *)arg0)->unk2E00, count);
     if (page < 10) {
-        Layout_LoadPoint(pos, 0xBD1, cells.cell[0]);
+        Layout_LoadPoint(pos, FILE_env_voice, cells.cell[0]);
     } else {
-        Layout_LoadPoint(pos, 0xBD1, cells.cell[3]);
+        Layout_LoadPoint(pos, FILE_env_voice, cells.cell[3]);
     }
     PageCounter_SetPartPos(((VoiceTeamMenu *)arg0)->unk2E00, 0, pos[0], pos[1]);
     PageCounter_SetPage((u8 *)(((VoiceTeamMenu *)arg0)->unk2E00), page);

@@ -44,23 +44,23 @@ s32 PictureAnim_New(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
-void PictureAnim_Load(u8 *arg0, s32 arg1, void *arg2) {
+void PictureAnim_Load(u8 *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
     extern void *Picture_ResolveData(s32, u32);
     extern M2C_UNK PictureAnim_Step();
-    u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
+    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
     if (obj != NULL) {
-        *(s32 *)(obj + 8) = FileData_GetAddress(arg1, *(s32 *)(obj + 8));
-        *(s32 *)(obj + 0x10) = FileData_GetAddress(arg1, *(s32 *)(obj + 0x10));
+        *(s32 *)(obj + 8) = FileData_GetAddress(file, *(s32 *)(obj + 8));
+        *(s32 *)(obj + 0x10) = FileData_GetAddress(file, *(s32 *)(obj + 0x10));
         i = 0;
         off = 0;
         for (; i < obj[0xE]; i++) {
-            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)Picture_ResolveData(arg1, (s32)(*(s32 *)(*(u8 **)(obj + 0x10) + off)));
+            *(s32 *)(*(u8 **)(obj + 0x10) + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)(*(u8 **)(obj + 0x10) + off)));
             off += 4;
         }
-        *(s32 *)(obj + 0x14) = FileData_GetAddress(arg1, *(s32 *)(obj + 0x14));
+        *(s32 *)(obj + 0x14) = FileData_GetAddress(file, *(s32 *)(obj + 0x14));
     }
     *(u8 **)(arg0 + 0x38) = obj;
     if (obj != NULL) {

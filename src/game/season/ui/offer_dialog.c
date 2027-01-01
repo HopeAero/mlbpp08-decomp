@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -411,27 +412,27 @@ extern "C" void OfferDialog_FillPlayerInfo(void *self_, void *data_, void *src) 
     }
     ((W6C4890 *)self->nameRow)->vf48(data[0]);
     PositionBadge_SetPosition(self->positionBadge, ((u8 (*)(void *))PackedPlayer_GetMainPosition)(data[0]));
-    SeasonLayout_GetPicturePosition(&p0, 0x8e1, s6C_unk00[0]);
+    SeasonLayout_GetPicturePosition(&p0, FILE_season_contract, s6C_unk00[0]);
     Pane_SetPos(self->bars[0], &p0);
-    SeasonLayout_GetIntegerBounds(&p1, 0x8e1, s6C_unk00[0], s6C_unk00[1]);
+    SeasonLayout_GetIntegerBounds(&p1, FILE_season_contract, s6C_unk00[0], s6C_unk00[1]);
     ((W6C4890 *)self->bars[0])->vf40((f32)Rect_GetWidth(&p1));
     if (self->flag != 0 && count != 0) {
         s32 tens = count / 10;
-        SeasonLayout_GetIntegerBounds(&p2, 0x8e1, s6C_unk00[2], s6C_unk00[3]);
+        SeasonLayout_GetIntegerBounds(&p2, FILE_season_contract, s6C_unk00[2], s6C_unk00[3]);
         s32 x = tens * Rect_GetHeight(&p2);
-        SeasonLayout_GetIntegerBounds(&p3, 0x8e1, s6C_unk04[1], s6C_unk04[2]);
+        SeasonLayout_GetIntegerBounds(&p3, FILE_season_contract, s6C_unk04[1], s6C_unk04[2]);
         tens = tens * Rect_GetHeight(&p3);
-        SeasonLayout_GetIntegerBounds(&p4, 0x8e1, s6C_unk00[0], s6C_unk00[2]);
+        SeasonLayout_GetIntegerBounds(&p4, FILE_season_contract, s6C_unk00[0], s6C_unk00[2]);
         ((W6C4890 *)self->bars[0])->vf44((f32)(x + Rect_GetHeight(&p4)));
-        SeasonLayout_GetPicturePosition(&p5, 0x8e1, s6C_unk04[0]);
+        SeasonLayout_GetPicturePosition(&p5, FILE_season_contract, s6C_unk04[0]);
         Pane_SetPos(self->bars[1], &p5);
-        SeasonLayout_GetIntegerBounds(&p6, 0x8e1, s6C_unk04[0], s6C_unk04[1]);
+        SeasonLayout_GetIntegerBounds(&p6, FILE_season_contract, s6C_unk04[0], s6C_unk04[1]);
         ((W6C4890 *)self->bars[1])->vf40((f32)Rect_GetWidth(&p6));
-        SeasonLayout_GetIntegerBounds(&p7, 0x8e1, s6C_unk04[0], s6C_unk04[1]);
+        SeasonLayout_GetIntegerBounds(&p7, FILE_season_contract, s6C_unk04[0], s6C_unk04[1]);
         ((W6C4890 *)self->bars[1])->vf44((f32)(tens + Rect_GetHeight(&p7)));
         ((W6C4890 *)self->bars[1])->vf10(1);
     } else {
-        SeasonLayout_GetIntegerBounds(&p8, 0x8e1, s6C_unk00[0], s6C_unk00[1]);
+        SeasonLayout_GetIntegerBounds(&p8, FILE_season_contract, s6C_unk00[0], s6C_unk00[1]);
         ((W6C4890 *)self->bars[0])->vf44((f32)Rect_GetHeight(&p8));
         ((W6C4890 *)self->bars[1])->vf10(0);
     }
@@ -461,19 +462,19 @@ extern "C" void OfferDialog_FillPlayerInfo(void *self_, void *data_, void *src) 
     for (n = 0; n < 5; n++) {
         s32 v = (s32)data[13 + n];
         if (v != 0) {
-            Picture_Load(self->titleMarks[n], 0x8e1, (s32)s6C_unk58[v - 1]);
-            SeasonLayout_GetPicturePosition(&p9, 0x8e1, s6C_unk68[self->mode * 5 + n]);
+            Picture_Load(self->titleMarks[n], FILE_season_contract, (s32)s6C_unk58[v - 1]);
+            SeasonLayout_GetPicturePosition(&p9, FILE_season_contract, s6C_unk68[self->mode * 5 + n]);
             Pane_SetPos(self->titleMarks[n], &p9);
-            SeasonLayout_GetPicturePosition(&p10, 0x8e1, s6C_frameB[self->mode * 2]);
+            SeasonLayout_GetPicturePosition(&p10, FILE_season_contract, s6C_frameB[self->mode * 2]);
             Pane_AddPos(self->titleMarks[n], &p10);
         }
         ((W6C4890 *)self->titleMarks[n])->vf10(v != 0);
         v = (s32)data[18 + n];
         if (v != 0) {
-            Picture_Load(self->titleMarks[n + 5], 0x8e1, (s32)s6C_unk58[v - 1]);
-            SeasonLayout_GetPicturePosition(&p11, 0x8e1, s6C_unk68[self->mode * 5 + n]);
+            Picture_Load(self->titleMarks[n + 5], FILE_season_contract, (s32)s6C_unk58[v - 1]);
+            SeasonLayout_GetPicturePosition(&p11, FILE_season_contract, s6C_unk68[self->mode * 5 + n]);
             Pane_SetPos(self->titleMarks[n + 5], &p11);
-            SeasonLayout_GetPicturePosition(&p12, 0x8e1, s6C_frameB[self->mode * 2 + 1]);
+            SeasonLayout_GetPicturePosition(&p12, FILE_season_contract, s6C_frameB[self->mode * 2 + 1]);
             Pane_AddPos(self->titleMarks[n + 5], &p12);
         }
         ((W6C4890 *)self->titleMarks[n + 5])->vf10(v != 0);
@@ -519,7 +520,7 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     self->bars[1] = Screen_CreatePanel(self->root, 1);
     Pane_SetRoot(self->bars[1], 0);
     for (i = 0; i < 4; i++) {
-        self->layouts[i] = Picture_AddFromFile(self->root, 0x8E1, s6C_layouts[i], 0);
+        self->layouts[i] = Picture_AddFromFile(self->root, FILE_season_contract, s6C_layouts[i], 0);
     }
 
     self->frame = Window_New(self->root);
@@ -527,25 +528,25 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     Pane_SetRoot(self->frame, 0);
     m2 = mode * 2;
     k = m2 + 1;
-    Window_AddText(self->frame, 0x8E1, s6C_frameA[m2], 0x8E1, s6C_frameB[m2]);
-    Window_AddText(self->frame, 0x8E1, s6C_frameA[k], 0x8E1, s6C_frameB[m2]);
-    Window_AddText(self->frame, 0x8E1, s6C_frameA[m2], 0x8E1, s6C_frameB[k]);
-    Window_AddText(self->frame, 0x8E1, s6C_frameA[k], 0x8E1, s6C_frameB[k]);
-    Window_AddTextArray(self->frame, 0x8E1, s6C_frame, 2, 0, 0);
+    Window_AddText(self->frame, FILE_season_contract, s6C_frameA[m2], FILE_season_contract, s6C_frameB[m2]);
+    Window_AddText(self->frame, FILE_season_contract, s6C_frameA[k], FILE_season_contract, s6C_frameB[m2]);
+    Window_AddText(self->frame, FILE_season_contract, s6C_frameA[m2], FILE_season_contract, s6C_frameB[k]);
+    Window_AddText(self->frame, FILE_season_contract, s6C_frameA[k], FILE_season_contract, s6C_frameB[k]);
+    Window_AddTextArray(self->frame, FILE_season_contract, s6C_frame, 2, 0, 0);
     if (self->flag != 0) {
-        Window_AddPictureArray(self->frame, 0x8E1, s6C_cursor, 3, 0, 0);
+        Window_AddPictureArray(self->frame, FILE_season_contract, s6C_cursor, 3, 0, 0);
     } else {
-        Window_AddPictureArray(self->frame, 0x8E1, s6C_cursor, 2, 0, 0);
+        Window_AddPictureArray(self->frame, FILE_season_contract, s6C_cursor, 2, 0, 0);
     }
     Window_FlushBatch(self->frame);
 
     self->nameRow = SeasonRosterNameRow_New(self->root, 1);
     Pane_SetRoot(self->nameRow, 0);
-    SeasonLayout_GetPicturePosition(&titleBuf, 0x8E1, s6C_titles[0]);
+    SeasonLayout_GetPicturePosition(&titleBuf, FILE_season_contract, s6C_titles[0]);
     Pane_SetPos(self->nameRow, &titleBuf);
     self->positionBadge = PositionBadge_New(self->root);
     Pane_SetRoot(self->positionBadge, 0);
-    SeasonLayout_GetPicturePosition(&subBuf, 0x8E1, s6C_titles[1]);
+    SeasonLayout_GetPicturePosition(&subBuf, FILE_season_contract, s6C_titles[1]);
     Pane_SetPos(self->positionBadge, &subBuf);
 
     for (i = 0; i < 12; i++) {
@@ -559,9 +560,9 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
         }
         NumberText_SetColor(self->stats[i], 3);
         NumberText_SetValue(self->stats[i], i, 1, 0);
-        SeasonLayout_GetPicturePosition(&nameBuf, 0x8E1, lbl_1_rodata_44560[mode * 6 + i % 6]);
+        SeasonLayout_GetPicturePosition(&nameBuf, FILE_season_contract, lbl_1_rodata_44560[mode * 6 + i % 6]);
         Pane_SetPos(self->stats[i], &nameBuf);
-        SeasonLayout_GetPicturePosition(&groupBuf, 0x8E1, s6C_frameB[mode * 2 + i / 6]);
+        SeasonLayout_GetPicturePosition(&groupBuf, FILE_season_contract, s6C_frameB[mode * 2 + i / 6]);
         Pane_AddPos(self->stats[i], &groupBuf);
     }
     if (mode == 0) {
@@ -581,12 +582,12 @@ extern "C" void OfferDialog_Build(Dlg6C4E80 *self, void *parent, s32 mode, u8 fl
     /* Offer fields: salary 5 digits, years 1 digit (range set by OfferDialog_StartField). */
     for (i = 0; i < 2; i++) {
         self->spins[i] = NumberSpinner_New(self, self->root, i != 0 ? 1 : 5, 0, 0);
-        SeasonLayout_GetPicturePosition(&spinBuf, 0x8E1, s6C_spinNames[i]);
+        SeasonLayout_GetPicturePosition(&spinBuf, FILE_season_contract, s6C_spinNames[i]);
         Pane_SetPos((void *)NumberSpinner_GetNode(self->spins[i]), &spinBuf);
     }
 
     for (i = 0; i < 32; i++) {
-        SeasonLayout_GetGridCellPosition(&numBuf, 0x8E1, s6C_digits, i, 10);
+        SeasonLayout_GetGridCellPosition(&numBuf, FILE_season_contract, s6C_digits, i, 10);
         self->teamMarks[i] = (Wgt6C4E80 *)SeasonTeamCell_New(self->root, 0, 0);
         Pane_SetRoot(self->teamMarks[i], 0);
         self->teamMarks[i]->vf10(0);

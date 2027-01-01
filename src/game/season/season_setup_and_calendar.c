@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -1792,12 +1793,12 @@ extern "C" void CalendarListRow_SetText(Pad629EC0 *self, s32 kind, s32 line) {
         self->line = line;
     }
     Window_Clear(self->text);
-    Window_AddPictureArray(self->text, 0x6A0, lines629EC0[self->line], 3, 0, 0);
-    Window_AddPicture(self->text, 0x6A0, lbl_1_data_155DF4[kind], 0x6A0, lbl_1_data_155E94);
+    Window_AddPictureArray(self->text, FILE_season_schedule, lines629EC0[self->line], 3, 0, 0);
+    Window_AddPicture(self->text, FILE_season_schedule, lbl_1_data_155DF4[kind], FILE_season_schedule, lbl_1_data_155E94);
     if (kind >= 3 && kind <= 12) {
         s32 k = kind - 3;
-        Window_AddPicture(self->text, 0x6A0, lbl_1_data_155E78[k / 2], 0x6A0, lbl_1_data_155E90);
-        Window_AddPicture(self->text, 0x6A0, lbl_1_data_155E70[k % 2], 0x6A0, lbl_1_data_155E8C);
+        Window_AddPicture(self->text, FILE_season_schedule, lbl_1_data_155E78[k / 2], FILE_season_schedule, lbl_1_data_155E90);
+        Window_AddPicture(self->text, FILE_season_schedule, lbl_1_data_155E70[k % 2], FILE_season_schedule, lbl_1_data_155E8C);
     }
     Window_FlushBatch(self->text);
 }
@@ -1808,7 +1809,7 @@ extern "C" void CalendarListRow_SetText(Pad629EC0 *self, s32 kind, s32 line) {
 /* Shows the second text of the row. */
 extern "C" void CalendarListRow_ShowNote(u8 *arg0) {
     Window_Clear(*(void **)(arg0 + 0xe0));
-    Window_AddPictureArray(*(void **)(arg0 + 0xe0), 0x6a0, (u8 *)lines629EC0[2], 3, 0, 0);
+    Window_AddPictureArray(*(void **)(arg0 + 0xe0), FILE_season_schedule, (u8 *)lines629EC0[2], 3, 0, 0);
     (*(VCls **)(arg0 + 0xe0))->vf10(1);
     arg0[0xe8] = 1;
 }

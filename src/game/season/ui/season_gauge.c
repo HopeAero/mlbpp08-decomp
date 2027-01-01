@@ -1,5 +1,6 @@
 /* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -418,7 +419,7 @@ static inline void SetSize593(Self593524 *self, f32 value) {
     Vec593524 size;
     f32 r;
     self->value = value;
-    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&size, 0x6A4, sizePos593[self->kind]);
+    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&size, FILE_season_mask, sizePos593[self->kind]);
     { f32 x = size.x; self->ratio = 2.0f * x / self->value; }
     StretchBar_SetWidth(self->main, self->value);
     ofs = (*(Vec3_593524 *)lbl_1_data_14CC58);
@@ -519,19 +520,20 @@ extern "C" void SeasonGauge_Build(void *arg0) {
     self->main = StretchBar_New(self);
     Pane_SetRoot(self->main, 0);
     Reset593(self->main);
-    StretchBar_LoadPictures(self->main, 0x6A4, bodyTex593[self->kind][0], bodyTex593[self->kind][1], bodyTex593[self->kind][2]);
+    StretchBar_LoadPictures(self->main, FILE_season_mask, bodyTex593[self->kind][0], bodyTex593[self->kind][1], bodyTex593[self->kind][2]);
     self->ring = StretchBar_New(self);
     Pane_SetRoot(self->ring, 0);
     Reset593(self->ring);
-    StretchBar_LoadPictures(self->ring, 0x6A4, ringTex593[self->kind][0], ringTex593[self->kind][1], ringTex593[self->kind][2]);
-    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&flash, 0x6A4, ringPos593[self->kind]);
+    StretchBar_LoadPictures(self->ring, FILE_season_mask, ringTex593[self->kind][0], ringTex593[self->kind][1], ringTex593[self->kind][2]);
+    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&flash, FILE_season_mask, ringPos593[self->kind]);
     Pane_SetPos(self->ring, &flash);
     for (i = 0; i < 3; i++) {
         self->part[i] = StretchBar_New(self);
         Pane_SetRoot(self->part[i], 0);
         Reset593(self->part[i]);
-        StretchBar_LoadPictures(self->part[i], 0x6A4, partTex593[i][self->kind][0], partTex593[i][self->kind][1], partTex593[i][self->kind][2]);
-        Layout_LoadPoint(&color, 0x6A4, partPos593[self->kind]);
+        StretchBar_LoadPictures(self->part[i], FILE_season_mask, partTex593[i][self->kind][0],
+            partTex593[i][self->kind][1], partTex593[i][self->kind][2]);
+        Layout_LoadPoint(&color, FILE_season_mask, partPos593[self->kind]);
         Pane_SetPos(self->part[i], &color);
         ((Part593028 *)self->part[i])->Show(0);
     }
@@ -570,7 +572,7 @@ void SeasonGauge_SetWidth(Self593524 *self, f32 value) {
     Vec3_593524 ofs;
     Vec593524 size;
     self->value = value;
-    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&size, 0x6A4, sizePos593[self->kind]);
+    ((void (*)(void *, s32, u32))SeasonLayout_GetPicturePosition)(&size, FILE_season_mask, sizePos593[self->kind]);
     { f32 x = size.x; self->ratio = 2.0f * x / self->value; }
     StretchBar_SetWidth(self->main, self->value);
     ofs = (*(Vec3_593524 *)lbl_1_data_14CC58);
@@ -582,7 +584,7 @@ void SeasonGauge_SetWidth(Self593524 *self, f32 value) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 void SeasonLayout_GetPictureSpanByPair(void *);
-void SeasonGauge_SetWidthByPictures(Self593524 *self, s32 arg1, s32 *arg2) {
+void SeasonGauge_SetWidthByPictures(Self593524 *self, s32 file, s32 *arg2) {
     Vec593524 pos;
     SeasonLayout_GetPictureSpanByPair(&pos);
     SetSize593(self, pos.x);

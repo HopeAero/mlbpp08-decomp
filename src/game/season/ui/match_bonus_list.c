@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -254,7 +255,7 @@ extern "C" void MatchBonusList_Init(S6A34A4 *self, s32 unused, void *p, s32 idx)
     V6A34A4 y;
     V6A34A4 u;
     Picture_ClearDescription(&st);
-    st.n = 0x29;
+    st.n = FILE_season_common;
     st.ids[0] = 0x40011538;
     st.ids[1] = 0x40011580;
     st.ids[2] = 0x400115C8;
@@ -271,7 +272,7 @@ extern "C" void MatchBonusList_Init(S6A34A4 *self, s32 unused, void *p, s32 idx)
     self->mA7C = (void *)CursorFrame_New((void *)ScrollListBase_GetLayerNode(self, 0), 0);
     Pane_SetRoot(self->mA7C, 0);
     CursorFrame_SetOwnPicture(self->mA7C, &st);
-    SeasonLayout_GetPictureSpanByPair(&v, 0xc5e, lbl_1_data_160150);
+    SeasonLayout_GetPictureSpanByPair(&v, FILE_season_point_get, lbl_1_data_160150);
     w.a[0] = v.a[0];
     w.a[1] = v.a[1];
     w.a[2] = v.a[2];
@@ -279,17 +280,17 @@ extern "C" void MatchBonusList_Init(S6A34A4 *self, s32 unused, void *p, s32 idx)
     CursorFrame_SetSizeVector(self->mA7C, &w);
     self->mA80 = (void *)CursorFrame_New(p, 6);
     Pane_SetRoot(self->mA80, 0);
-    SeasonLayout_GetPicturePosition(&x, 0xc5e, lbl_1_data_160128[idx]);
+    SeasonLayout_GetPicturePosition(&x, FILE_season_point_get, lbl_1_data_160128[idx]);
     Pane_SetPos((void *)ScrollListBase_GetLayerNode(self, 2), &x);
     s32 n = lbl_1_rodata_42570[idx];
-    SeasonLayout_GetPicturePosition(&y, 0xc5e, lbl_1_data_160130[idx]);
-    SeasonLayout_GetPictureSpanByPair(&z, 0xc5e, lbl_1_data_160128);
+    SeasonLayout_GetPicturePosition(&y, FILE_season_point_get, lbl_1_data_160130[idx]);
+    SeasonLayout_GetPictureSpanByPair(&z, FILE_season_point_get, lbl_1_data_160128);
     ScrollList_Init(self, self->mA7C, &z, &y, n, n, -1);
-    ScrollListBase_AddScrollBarByIds(self, 0xc5e, lbl_1_data_160138[idx], 1);
-    TabbedScrollList_InitHeaderByIds(self, self->mA80, 0xc5e, lbl_1_data_160148, 1, 0, 0);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_point_get, lbl_1_data_160138[idx], 1);
+    TabbedScrollList_InitHeaderByIds(self, self->mA80, FILE_season_point_get, lbl_1_data_160148, 1, 0, 0);
     self->mA84 = (void *)SeasonButton_New(p, 0);
     Pane_SetRoot(self->mA84, 0);
-    SeasonLayout_GetPicturePosition(&u, 0xc5e, lbl_1_data_160148[0]);
+    SeasonLayout_GetPicturePosition(&u, FILE_season_point_get, lbl_1_data_160148[0]);
     Pane_SetPos(self->mA84, &u);
     self->mA74 = BonusMarkEffect_New();
     self->mA78 = BonusLevelFade_New();

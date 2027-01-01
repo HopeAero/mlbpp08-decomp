@@ -1,5 +1,6 @@
 /* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -526,13 +527,13 @@ extern void ScrollListBase_AddRowNode(void *, void *, s32);
 extern void ScrollList_InitByIds(void *, void *, s32, void *, s32, s32, s32);
 extern u8 lbl_1_bss_1EC00[16];
 }
-#define placeOf_59E480(id) ((Place59E480 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xAFC, id)
+#define placeOf_59E480(id) ((Place59E480 (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_search_search, id)
 #define moveTo_59E480(p, v) ((void (*)(void *, const Place59E480 &))Pane_SetPos)(p, v)
 #define sum_59E480(a, b) ((Place59E480 (*)(const Place59E480 &, const Place59E480 &))Vec_Add)(a, b)
 #define addPart_59E480(label, spot) { \
         x = left + placeOf_59E480(spot).x; \
         y = top + placeOf_59E480(spot).y; \
-        Window_AddPictureAtXY(self->panel, 0xAFC, label, x, y); \
+        Window_AddPictureAtXY(self->panel, FILE_season_search_search, label, x, y); \
     }
 /* builds the screen: title, labels of the mode, the two counters and the arrows */
 #pragma optimization_level 4
@@ -567,10 +568,10 @@ extern "C" void PlayerSearchMenu_BuildFilterRow(void *arg0) {
     self->panel = Window_New(ScrollListBase_GetBackNode(self));
     Window_SetImmediateDraw(self->panel, 0);
     Pane_SetRoot(self->panel, 0);
-    Window_AddPanelByPair(self->panel, 0xAFC, sTextures, 0, sPictures[group]);
-    Window_AddPanelByPair(self->panel, 0xAFC, sTextures, 0, sPictures[group]);
-    Window_AddText(self->panel, 0xAFC, sNames[group], 0xAFC, sOrigins[0]);
-    Window_AddText(self->panel, 0xAFC, sNames[group], 0xAFC, sOrigins[1]);
+    Window_AddPanelByPair(self->panel, FILE_season_search_search, sTextures, 0, sPictures[group]);
+    Window_AddPanelByPair(self->panel, FILE_season_search_search, sTextures, 0, sPictures[group]);
+    Window_AddText(self->panel, FILE_season_search_search, sNames[group], FILE_season_search_search, sOrigins[0]);
+    Window_AddText(self->panel, FILE_season_search_search, sNames[group], FILE_season_search_search, sOrigins[1]);
     left = placeOf_59E480(sOrigins[0]).x;
     top = placeOf_59E480(sOrigins[0]).y;
     if (sLayout[self->mode] == 1) {
@@ -657,7 +658,7 @@ extern "C" void PlayerSearchMenu_BuildFilterRow(void *arg0) {
         moveTo_59E480(self->arrows[n], placeOf_59E480(sOrigins[n]));
         ScrollListBase_AddRowNode(self, self->arrows[n], 0);
     }
-    ScrollList_InitByIds(self, self->cursor, 0xAFC, sCursorSpots, 2, 2, 1);
+    ScrollList_InitByIds(self, self->cursor, FILE_season_search_search, sCursorSpots, 2, 2, 1);
 }
 #undef placeOf_59E480
 #undef moveTo_59E480

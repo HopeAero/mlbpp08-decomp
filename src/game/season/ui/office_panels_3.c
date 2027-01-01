@@ -1,5 +1,6 @@
 /* Functions from 0x00694114 to 0x00694E90 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -246,7 +247,9 @@ extern "C" int OfficeCalendarActionIcons_BuildIconArtwork(u8 *arg0) {
         if (((OfficeCalendarActionIcons *)arg0)->unkF8 <= i) {
             break;
         }
-        SurfBuilder_AddFromFileAt(((OfficeCalendarActionIcons *)arg0)->surfBuilder, 0x7A, lbl_1_data_15F2D0[*(s32 *)OfficeCalendarActionMap_CursorGet(&it)], 0, i * OfficeCalendarActionIcons_GetIconSpacing());
+        SurfBuilder_AddFromFileAt(((OfficeCalendarActionIcons *)arg0)->surfBuilder, FILE_season_main,
+            lbl_1_data_15F2D0[*(s32 *)OfficeCalendarActionMap_CursorGet(&it)], 0,
+            i * OfficeCalendarActionIcons_GetIconSpacing());
         i++;
     }
     return (s32)SurfBuilder_Build(((OfficeCalendarActionIcons *)arg0)->surfBuilder, 1);
@@ -279,8 +282,8 @@ f32 OfficeCalendarActionIcons_GetIconSpacing(void) {
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x7A, 0x400000E8);
-    Layout_LoadPoint(b, 0x7A, 0x400000EC);
+    Layout_LoadPoint(a, FILE_season_main, 0x400000E8);
+    Layout_LoadPoint(b, FILE_season_main, 0x400000EC);
     return b[1] - a[1];
 }
 

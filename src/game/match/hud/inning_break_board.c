@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -743,44 +744,44 @@ void InningBreakBoard_Build(void *self_) {
     Pane_SetRoot(self->x120, 0);
     visA4E7C(self->x120, 0);
     self->x200 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043E24);
-    SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043E6C);
-    SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043EB4);
-    SurfBuilder_AddFromFile(self->x200, 0x78, 0x40043DDC);
+    SurfBuilder_AddFromFile(self->x200, FILE_env_game, 0x40043E24);
+    SurfBuilder_AddFromFile(self->x200, FILE_env_game, 0x40043E6C);
+    SurfBuilder_AddFromFile(self->x200, FILE_env_game, 0x40043EB4);
+    SurfBuilder_AddFromFile(self->x200, FILE_env_game, 0x40043DDC);
     Screen_AttachNode(self->x210, (void *)self->x120);
     Pane_SetRoot(self->x210, 0);
     Picture_SetData(self->x210, SurfBuilder_Build(self->x200, 1));
     self->x310 = (void *)Screen_CreatePanel(self->x120, 4);
     Pane_SetRoot(self->x310, 0);
     setA4E7C(self->x310, 78.0f, 65.0f);
-    pos = Layout_GetPlace(0x78, 0x40041D7C);
+    pos = Layout_GetPlace(FILE_env_game, 0x40041D7C);
     Pane_SetPosXY(self->x310, pos[0], pos[1]);
     self->x314 = (void *)TeamCell_CreateOtherIn(self->x310, 0, 2);
     Pane_SetRoot(self->x314, 0);
-    pos = Layout_GetPlace(0x1F, 0x40091500);
+    pos = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(self->x314, pos[0], pos[1]);
     ids = lbl_1_rodata_98D0;
     self->x318 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->x318, 0x78, 0x40043DA0);
+    SurfBuilder_AddGroup(self->x318, FILE_env_game, 0x40043DA0);
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(&self->x320[i], (void *)self->x40);
         Pane_SetRoot(&self->x320[i], 0);
         Picture_SetData(&self->x320[i], SurfBuilder_Build(self->x318, 1));
-        pos = Layout_GetPlace(0x78, ids.v[i]);
+        pos = Layout_GetPlace(FILE_env_game, ids.v[i]);
         Pane_SetPosXY(&self->x320[i], pos[0], pos[1]);
         visA4E7C(&self->x320[i], 0);
         self->x620[i] = (void *)NumberText_Create(&self->x320[i], 6, 1);
         Pane_SetRoot(self->x620[i], 0);
         NumberText_SetAlign(self->x620[i], 1);
-        pos = Layout_GetPlace(0x78, 0x40041D8C);
+        pos = Layout_GetPlace(FILE_env_game, 0x40041D8C);
         Pane_SetPosXY(self->x620[i], pos[0], pos[1]);
         self->x62C[i] = (void *)PlayerPlate_New(&self->x320[i], 1);
         Pane_SetRoot(self->x62C[i], 0);
-        pos = Layout_GetPlace(0x78, 0x40041D90);
+        pos = Layout_GetPlace(FILE_env_game, 0x40041D90);
         Pane_SetPosXY(self->x62C[i], pos[0], pos[1]);
         self->x638[i] = (void *)FormIcon_New(&self->x320[i], self);
         Pane_SetRoot(self->x638[i], 0);
-        pos = Layout_GetPlace(0x78, 0x40041D94);
+        pos = Layout_GetPlace(FILE_env_game, 0x40041D94);
         Pane_SetPosXY(self->x638[i], pos[0], pos[1]);
     }
     self->x644 = (void *)InningBoard_Add(self, self->x40, 49.0f, 336.0f);

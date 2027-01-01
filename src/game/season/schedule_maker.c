@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -449,8 +450,8 @@ extern "C" void StandingsHeading_Build(StandingsHeading *self) {
     void *p;
     s32 size[4];
     StandingsHelpPrompt_Build((u8 *)self);
-    PageArrows_MoveIconsToLayout((u8 *)self, 0xD2F, (s32 *)lbl_1_data_154C88);
-    SeasonHelpArrows_SetButtonPositions((u8 *)self, 0xD2F, (s32 *)lbl_1_data_154C90);
+    PageArrows_MoveIconsToLayout((u8 *)self, FILE_season_team_stats_order, (s32 *)lbl_1_data_154C88);
+    SeasonHelpArrows_SetButtonPositions((u8 *)self, FILE_season_team_stats_order, (s32 *)lbl_1_data_154C90);
     StandingsHelpPrompt_SetPromptVisible((u8 *)self, 1);
     p = Memory_New(0x100);
     if (p != 0) {
@@ -468,7 +469,7 @@ extern "C" void StandingsHeading_Build(StandingsHeading *self) {
     Screen_AttachNode(p, (u8 *)self);
     Pane_SetRoot(self->unk168, 0);
     Picture_SetAutoPos(self->unk168, 0);
-    SeasonLayout_GetIntegerBounds(size, 0xD2F, lbl_1_data_154C60[0], lbl_1_data_154C60[1]);
+    SeasonLayout_GetIntegerBounds(size, FILE_season_team_stats_order, lbl_1_data_154C60[0], lbl_1_data_154C60[1]);
     StandingsHelpPrompt_UpdatePrompt((u8 *)self, Rect_GetWidth(size));
 }
 #pragma cplusplus reset
@@ -484,8 +485,8 @@ extern "C" void StandingsHeading_SetDivision(StandingsHeading *self, s32 arg1, s
     Math_ClearVec4((char *)pos);
     if (arg1 < 2 && arg2 < 3) {
         off = arg1 * 4;
-        Picture_Load(self->unk164, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
-        Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C78 + off));
+        Picture_Load(self->unk164, FILE_season_team_stats_order, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
+        Layout_LoadPoint((char *)pos, FILE_season_team_stats_order, *(u32 *)((u8 *)lbl_1_data_154C78 + off));
         Pane_SetPos(self->unk164, pos);
         (*(VObj606088 **)((u8 *)self + 0x164))->vf10(1);
     } else {
@@ -494,8 +495,8 @@ extern "C" void StandingsHeading_SetDivision(StandingsHeading *self, s32 arg1, s
     off = arg2 * 4;
     cells = (u8 *)lbl_1_data_154C20;
     cell = off + arg1 * 0x10;
-    Picture_Load(self->unk168, 0xD2F, *(u32 *)(cells + cell));
-    Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C68 + off));
+    Picture_Load(self->unk168, FILE_season_team_stats_order, *(u32 *)(cells + cell));
+    Layout_LoadPoint((char *)pos, FILE_season_team_stats_order, *(u32 *)((u8 *)lbl_1_data_154C68 + off));
     Pane_SetPos(self->unk168, pos);
 }
 #pragma use_lmw_stmw reset

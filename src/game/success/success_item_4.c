@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -510,7 +511,8 @@ extern s32 lbl_1_data_505D0[];
 /* Draws one picture at a place of the bag. */
 extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SuccessItemMenu *self = (SuccessItemMenu *)arg0;
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x6C + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_505D0[arg2],
+        lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
     self->unkCC = self->unkCC | (1 << arg1);
 }
 
@@ -614,7 +616,8 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
         }
         *(void **)(p + 0x80) = (void *)SurfBuilder_Create(0x40);
         k = id < 0x50 ? 4 : 5;
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(0xEF5), (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x24), (s32)(0xC4));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(FILE_ScsDispBase1),
+            (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x24), (s32)(0xC4));
         k = ((s32 (*)(s32))Text_CountLetters)((s32)(it->name));
         if (k < 0x18) {
             k = 2;
@@ -626,7 +629,8 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
             k = 9;
             off = 3;
         }
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(0xEF5), (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x50), (s32)(0xC4));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(*(V **)(p + 0x80)), (s32)(FILE_ScsDispBase1),
+            (s32)(((s32 *)lbl_1_data_505D0)[k]), (s32)(0x50), (s32)(0xC4));
         Picture_SetData(*(V **)(p + 0x98), (void *)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)(*(V **)(p + 0x80)), (s32)(1))));
         (*(V **)(p + 0x98))->v10(1);
         SuccessItem_ShowIcon(*(V **)(p + 0xC0), id, 0x26, 0xC6);
@@ -659,7 +663,7 @@ extern "C" void SuccessItemMenu_DrawCursor(SuccessItemMenu *self) {
             *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
         }
         self->surfBuilder38 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->surfBuilder38, 0xEF5, lbl_1_data_505D0[(s8)self->unk42]);
+        SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsDispBase1, lbl_1_data_505D0[(s8)self->unk42]);
         Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
         idx = (s8)self->unk40 * 2;
         Pane_SetPosXY(self->unk3C, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
@@ -686,7 +690,7 @@ extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *self) {
     self->unkEA = 0;
     self->surfBuilderC4 = SurfBuilder_Create(0x40);
     self->emptyC8 = Picture_AddEmpty(self->successWindow);
-    SurfBuilder_AddFromFile(self->surfBuilderC4, 0xEF5, 0x4000C704);
+    SurfBuilder_AddFromFile(self->surfBuilderC4, FILE_ScsDispBase1, 0x4000C704);
     Picture_SetData(self->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xC4)), 1)));
     ((Obj1EBD04 *)self->emptyC8)->vf10(0);
     self->unkE4 = 0;

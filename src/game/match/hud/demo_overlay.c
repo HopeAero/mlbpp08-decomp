@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -515,24 +516,24 @@ void DemoOverlay_Build(void *arg0) {
     s16 *place;
     Screen_InsertNode(&self->root, GameRoot_GetFrontLayer(), -1);
     Screen_AttachNode(&self->first, (void *)&self->root);
-    Picture_Load(&self->first, 0x665, s_image1_A9074);
-    place = Layout_GetPlace(0x665, s_place1_A9074);
+    Picture_Load(&self->first, FILE_env_playdemo, s_image1_A9074);
+    place = Layout_GetPlace(FILE_env_playdemo, s_place1_A9074);
     Pane_SetX(&self->first, place[0]);
     Pane_SetY(&self->first, place[1]);
     Screen_AttachNode(&self->second, (void *)&self->root);
-    Picture_Load(&self->second, 0x665, s_image2_A9074);
-    place = Layout_GetPlace(0x665, s_place2_A9074);
+    Picture_Load(&self->second, FILE_env_playdemo, s_image2_A9074);
+    place = Layout_GetPlace(FILE_env_playdemo, s_place2_A9074);
     Pane_SetX(&self->second, place[0]);
     Pane_SetY(&self->second, place[1]);
     Screen_AttachNode(&self->third, (void *)&self->root);
-    Picture_Load(&self->third, 0x78, 0x400D7C50);
-    place = Layout_GetPlace(0x665, s_place3_A9074);
+    Picture_Load(&self->third, FILE_env_game, 0x400D7C50);
+    place = Layout_GetPlace(FILE_env_playdemo, s_place3_A9074);
     Pane_SetX(&self->third, place[0]);
     Pane_SetY(&self->third, place[1]);
     Screen_AttachNode(&self->caption, (void *)&self->third);
     Pane_SetRoot(&self->caption, 0);
-    Picture_Load(&self->caption, 0x1F, 0x400A8A94);
-    place = Layout_GetPlace(0x78, 0x400D7BA0);
+    Picture_Load(&self->caption, FILE_env_common, 0x400A8A94);
+    place = Layout_GetPlace(FILE_env_game, 0x400D7BA0);
     Pane_SetX(&self->caption, place[0]);
     Pane_SetY(&self->caption, place[1]);
 }

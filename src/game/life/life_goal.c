@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -976,18 +977,18 @@ extern "C" void LifeTalkFace_SetPicture(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 30) {
         row = lbl_1_data_140BE0[Life_GetFamilyMember(Life_GetSpouse() - 100)[0x1C]];
         if (row[arg2] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), 0x10ED, row[arg2]);
+            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[arg2]);
         } else if (row[0] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), 0x10ED, row[0]);
+            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[0]);
         } else {
             return;
         }
     } else {
         row = ((s32 (*)[5])lbl_1_data_140948)[arg1];
         if (row[arg2] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), 0x10ED, row[arg2]);
+            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[arg2]);
         } else if (row[0] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), 0x10ED, row[0]);
+            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[0]);
         } else {
             return;
         }

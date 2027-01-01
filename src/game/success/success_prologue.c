@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -58,7 +59,7 @@ extern void *Picture_AddFromImage(void *, void *, s16 *);
 
 #include "item_data.h"
 u32 lbl_1_data_5A210[4] = {
-    0x1048, 0x104F, 0x0, 0x0,
+    FILE_ScsPrologue, FILE_ScsProloguePawa, 0x0, 0x0,
 };
 u32 lbl_1_data_5A220[4] = {
     0x400B167C, 0x400B16E8, 0x400B1754, 0x400B17C0,

@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -7,7 +8,9 @@
 #include "game/menu/controller_notice.h"
 #include "game/roster/player_pack.h"
 /* Packs this screen loads (0 ends the list). */
-const u32 packs_2A1114[12] = { 0x1f, 0x647, 0x495, 0x69b, 0x689, 0x134, 0x687, 0xbdd, 0x219, 0x29f, 0x7bf, 0x0 };
+const u32 packs_2A1114[12] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_order_common,
+    FILE_env_ability_chr, FILE_env_ability_block, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_env_ability_plate, FILE_env_special_ability, 0x0 };
 extern MSortState I296;
 #define MS_I (I296.i)
 #define MS_J (I296.j)
@@ -364,7 +367,7 @@ void *ControllerNotice_Create(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     *(s32 *)(A0 + 0x1240) = 0;
     fn_1_2B457C(self, 1);
     if (*(u32 *)(A0 + 0xE8) <= 1) {
-        Picture_Load(A0 + 0xF40, 0x12D, lbl_1_data_724E0[0]);
+        Picture_Load(A0 + 0xF40, FILE_env_controller, lbl_1_data_724E0[0]);
     }
     return self;
 }

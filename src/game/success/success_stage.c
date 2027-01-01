@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -838,7 +839,9 @@ typedef struct S1CBDD0 {
 extern void *lbl_1_data_48130[];
 extern u32 Success_LoadHeroFaces(void *);
 /* the scenes this screen needs in memory */
-const s32 scenes17900[15] = { 0xEF5, 0x1049, 0x103D, 0x109B, 0x7BF, 0xC11, 0xC13, 0x10E5, 0x943, 0x941, 0x10BC, 0x10E8, 0x10F1, 0xEDF, 0 };
+const s32 scenes17900[15] = { FILE_ScsDispBase1, FILE_ScsDispBase2, FILE_ScsComMain, FILE_ScsParamPlate,
+    FILE_env_special_ability, FILE_ScsItemIconSoubi, FILE_ScsItemIconEtc, FILE_ScsButton, FILE_ScsPmUp,
+    FILE_ScsPmUpName, FILE_ScsPmPlayer, FILE_ScsItemUse, FILE_ScsItemEqp, FILE_ScsEventData, 0 };
 
 void* SuccessStage_Get(void);
 extern void* gSuccessStage[];
@@ -1405,7 +1408,7 @@ extern "C" void SuccessWipe_Animate(u8 *arg0, s32 n) {
         self->x208 = 4.0f;
         ((void (*)(void *, s32))SuccessWipe_SetPicture)(self, stickers1CCCCC[idx][0]);
         Pane_SetScaleXY(self->x8C, self->x208, self->x208);
-        SurfBuilder_AddGroup(self->x88, 0xEF5, stickers1CCCCC[idx == 1 ? 0 : idx][0]);
+        SurfBuilder_AddGroup(self->x88, FILE_ScsDispBase1, stickers1CCCCC[idx == 1 ? 0 : idx][0]);
         Picture_SetData(self->x90, SurfBuilder_Build(self->x88, 1));
         self->x90->vf10(0);
         Sound_Post(0x23C1);
@@ -1509,7 +1512,7 @@ extern "C" void SuccessWipe_SetPicture(u8 *arg0, s32 arg1) {
     V1B2C8C *p = *(V1B2C8C **)(arg0 + 0x8C);
     int flag;
     if (arg1 != 0) {
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x84), 0xEF5, arg1);
+        SurfBuilder_AddGroup(*(void **)(arg0 + 0x84), FILE_ScsDispBase1, arg1);
         Picture_SetData(p, SurfBuilder_Build(*(void **)(arg0 + 0x84), 1));
         SuccessWipe_Place(arg0);
         flag = 1;
@@ -1561,7 +1564,7 @@ extern "C" void SuccessMap_Show(void *self, s32 arg1) {
                 *(void **)(e + 0x94) = 0;
             }
             *(void **)(e + 0x94) = SurfBuilder_Create(0x40);
-            fn_1_1F044C(*(void **)(e + 0x94), 0x103D, ((u8 *)lbl_1_data_48020));
+            fn_1_1F044C(*(void **)(e + 0x94), FILE_ScsComMain, ((u8 *)lbl_1_data_48020));
             Picture_SetData(*(void **)(e + 0x98), SurfBuilder_Build(*(void **)(e + 0x94), 1));
             Picture_SetAlpha(*(void **)(e + 0x98), *(s16 *)(e + 0xA0));
             if (!((lbl_1_bss_BA58[0x138] >> 2) & 1) || lbl_1_bss_BA58[0x13E] != 0) {
@@ -1965,8 +1968,8 @@ void SuccessDate_Draw(void *arg0, s32 kind) {
 
 /* Adds one of the pictures of the date sign. */
 void SuccessDate_AddPicture(u8 *arg0, s32 arg1, s32 arg2) {
-    s16 *p = Layout_GetPlace(0x103D, ((s32 *)((u8 *)lbl_1_data_48110))[arg2]);
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0xE4), 0x103D, ((s32 *)((u8 *)lbl_1_data_4809C))[arg1], p[0], p[1]);
+    s16 *p = Layout_GetPlace(FILE_ScsComMain, ((s32 *)((u8 *)lbl_1_data_48110))[arg2]);
+    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0xE4), FILE_ScsComMain, ((s32 *)((u8 *)lbl_1_data_4809C))[arg1], p[0], p[1]);
 }
 #pragma cplusplus on
 /* Slides the date sign and makes it blink when the date changes. */
@@ -2140,7 +2143,7 @@ extern "C" void SuccessTabButtons_Blink(u8 *arg0, s32 arg1) {
             }
             e->sprite = (V1CE0EC *)SurfBuilder_Create(0x40);
             for (s32 i = 0; i < 2; i++) {
-                SurfBuilder_AddFromFileAt(e->sprite, 0x10E5, lbl_1_data_48120[e->frame + i * 2], e->x[i], e->y[i]);
+                SurfBuilder_AddFromFileAt(e->sprite, FILE_ScsButton, lbl_1_data_48120[e->frame + i * 2], e->x[i], e->y[i]);
             }
             Picture_SetData(e->layer, SurfBuilder_Build(e->sprite, 1));
         }

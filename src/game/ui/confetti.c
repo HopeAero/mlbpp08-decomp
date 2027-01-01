@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -775,8 +776,8 @@ extern "C" void Confetti_Build(void *arg0, s32 parent, s32 count, s32 view) {
         s32 kind = self->kind;
         Screen_AttachNode(piece, (void *)self->camera);
         piece->show(1);
-        void *image = FileData_LoadTexture(0xED0, images_1006F4[kind]);
-        void *palette = FileData_LoadPalette(0xED0, palettes_1006F4[kind]);
+        void *image = FileData_LoadTexture(FILE_env_paper_effect, images_1006F4[kind]);
+        void *palette = FileData_LoadPalette(FILE_env_paper_effect, palettes_1006F4[kind]);
         makePicture_1012BC(piece, image, palette);
         TexQuad_SetIgnoreParent(piece->picture, 0);
         Node_SetDrawPass(TexQuad_GetModel(piece->picture), 8);
@@ -873,8 +874,8 @@ extern "C" void Confetti_ResetPiece(Piece_1006F4 *piece, f32 strength, s32 kind)
     piece->scale = Vec_1006F4(1.0f, 1.0f, 1.0f);
     void *palette;
     void *image;
-    image = FileData_LoadTexture(0xED0, images_1006F4[kind]);
-    palette = FileData_LoadPalette(0xED0, palettes_1006F4[kind]);
+    image = FileData_LoadTexture(FILE_env_paper_effect, images_1006F4[kind]);
+    palette = FileData_LoadPalette(FILE_env_paper_effect, palettes_1006F4[kind]);
     TexQuad_SetImage(piece->picture, image);
     TexQuad_SetPalette(piece->picture, palette);
     switch (kind) {

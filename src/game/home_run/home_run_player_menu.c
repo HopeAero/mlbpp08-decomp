@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -341,7 +342,8 @@ struct Scene_330FAC {
     void *status;                   /* 0x2CB8 */
     s32 gridPlace;                  /* 0x2CBC */
 };
-const s32 layouts_330FAC[8] = { 0x347, 0x687, 0xbdd, 0x29f, 0x134, 0x689, 0x7bf, 0x0 };
+const s32 layouts_330FAC[8] = { FILE_env_homerun_playerselect, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_ability_plate, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_special_ability, 0x0 };
 const Cell_330FAC cells_330FAC[40] = {
     { 1, 0 }, { 2, 0 }, { 1, 1 }, { 2, 1 }, { 0, 2 }, { 1, 2 }, { 2, 2 }, { 0, 3 },
     { 1, 3 }, { 2, 3 }, { 0, 4 }, { 1, 4 }, { 2, 4 }, { 3, 4 }, { 4, 4 }, { 0, 5 },
@@ -427,7 +429,7 @@ extern "C" void HomeRunPlayerMenu_Update(Scene_330FAC *self) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         self->player = grid_330FAC[self->row][self->column];
         self->cursor->show(1);
-        origin = Layout_GetPlace(0x347, self->gridPlace);
+        origin = Layout_GetPlace(FILE_env_homerun_playerselect, self->gridPlace);
         StretchFrame_SetPos(self->cursor, (f32)origin[0] + 100.0f * (f32)self->column, (f32)origin[1] + 30.0f * (f32)self->row);
         self->playerChanged();
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -784,7 +786,7 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
         self->column = 1;
         self->row = 0;
         self->player = 0;
-        origin = Layout_GetPlace(0x347, self->gridPlace);
+        origin = Layout_GetPlace(FILE_env_homerun_playerselect, self->gridPlace);
         StretchFrame_SetPos(self->cursor, (f32)origin[0] + 100.0f * (f32)self->column, (f32)origin[1] + 30.0f * (f32)self->row);
     }
     self->playerChanged();
@@ -810,7 +812,7 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
 extern "C" void HomeRunPlayerMenu_ShowCursor(u8 *arg0) {
     s16 *p;
     (*(VObj3858A4 **)(arg0 + 0x2CB4))->vf10(1);
-    p = Layout_GetPlace(0x347, *(s32 *)(arg0 + 0x2CBC));
+    p = Layout_GetPlace(FILE_env_homerun_playerselect, *(s32 *)(arg0 + 0x2CBC));
     StretchFrame_SetPos(*(void **)(arg0 + 0x2CB4),
                (f32)p[0] + 100.0f * (f32)*(s32 *)(arg0 + 0x2940),
                (f32)p[1] + 30.0f * (f32)*(s32 *)(arg0 + 0x2944));
@@ -937,7 +939,7 @@ extern "C" void HomeRunPlayerMenu_DrawMinorsLine(Scene_330FAC *self, s32 cell) {
     }
     self->notice.show(1);
     deleteLine332E1C(self->line);
-    pos = Layout_GetPlace(0x347, self->gridPlace);
+    pos = Layout_GetPlace(FILE_env_homerun_playerselect, self->gridPlace);
     self->line = (Part_330FAC *)DividerLine_New(&self->notice);
     Pane_SetRoot(self->line, 0);
     x = pos[0] - 2;

@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -331,12 +332,12 @@ s32 LifeHelpText_CountPages(s32 arg0) {
 
 void *LifeHelpText_GetTitle(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
-    return FileData_GetAddress(0xF3C, lbl_1_data_13BF88[arg0]->unk4[arg1]);
+    return FileData_GetAddress(FILE_mylife_help_code, lbl_1_data_13BF88[arg0]->unk4[arg1]);
 }
 
 void *LifeHelpText_GetBody(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
-    return FileData_GetAddress(0xF3C, lbl_1_data_13BF88[arg0]->unk8[arg1]);
+    return FileData_GetAddress(FILE_mylife_help_code, lbl_1_data_13BF88[arg0]->unk8[arg1]);
 }
 
 #pragma cplusplus on
@@ -835,20 +836,20 @@ void LifeHobbyPanel_Build(Self48DE8C *self)
     LifeInputPanel_Build(self);
     self->x134 = (Vc48DE8C *)Screen_CreatePanel(LifeInputPanel_GetGroup(self), 1);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->x134), (s32)(0));
-    const V48DE8C &a = SeasonLayout_GetPicturePosition(0xfa3, 0x401b8724);
-    const V48DE8C &b = SeasonLayout_GetPicturePosition(0xfa3, 0x401b8728);
+    const V48DE8C &a = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x401b8724);
+    const V48DE8C &b = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x401b8728);
     self->x134->v3C(b.x - a.x, b.y - a.y);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->x134, a.x, a.y);
     ((void (*)(void *, void *))Screen_AttachNode)(&self->x140, LifeInputPanel_GetGroup(self));
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(&self->x140), (s32)(0));
-    Picture_Load(&self->x140, 0xfa3, 0x401b8a10);
-    Math_CopyVec4_F118(&self->xbb0, &SeasonLayout_GetPicturePosition(0xfa3, 0x401b8710));
-    self->xbc0 = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(0xfa3, 0x401b8714).x - self->xbb0.x);
-    self->xbc4 = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(0xfa3, 0x401b8718).y - self->xbb0.y);
+    Picture_Load(&self->x140, FILE_mylife_myplayer_info_input, 0x401b8a10);
+    Math_CopyVec4_F118(&self->xbb0, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x401b8710));
+    self->xbc0 = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x401b8714).x - self->xbb0.x);
+    self->xbc4 = __cvt_fp2unsigned(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x401b8718).y - self->xbb0.y);
     for (i = 0; i < 9; i++) {
         ((void (*)(void *, void *))Screen_AttachNode)(&self->items[(u8)i], LifeInputPanel_GetGroup(self));
         ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(&self->items[(u8)i]), (s32)(0));
-        Picture_Load(&self->items[(u8)i], 0xfa3, lbl_1_data_13C020[(u8)i]);
+        Picture_Load(&self->items[(u8)i], FILE_mylife_myplayer_info_input, lbl_1_data_13C020[(u8)i]);
         u32 r = (u8)i / 3;
         u32 m = (u8)i % 3;
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->items[(u8)i], self->xbb0.x + (f32)(self->xbc0 * m), self->xbb0.y + (f32)(self->xbc4 * r));
@@ -856,7 +857,7 @@ void LifeHobbyPanel_Build(Self48DE8C *self)
     ListCursor_InitGrid(self->xb44, 9, 3, 1, 0);
     self->xb40 = (Vc48DE8C *)CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(self->xb40), (s32)(0));
-    CursorFrame_FitPictureFromFile(self->xb40, 0xfa3, 0x401b8a7c, 1);
+    CursorFrame_FitPictureFromFile(self->xb40, FILE_mylife_myplayer_info_input, 0x401b8a7c, 1);
     self->xb40->v10(0);
     LifeHobbyPanel_PlaceCursor((u8 *)self);
 }

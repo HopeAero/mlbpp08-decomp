@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -523,7 +524,8 @@ s32 LeagueMainMenu_GoBack(void) {
     return 0;
 }
 
-const u32 lbl_1_rodata_28018[10] = { 0x1F, 0x945, 0x93E, 0xA98, 0x687, 0xBDD, 0x219, 0xD96, 0, 0 };
+const u32 lbl_1_rodata_28018[10] = { FILE_env_common, FILE_league_com, FILE_league_main, FILE_league_schedule,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_remocon, 0, 0 };
 void LeagueMainMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_28018, 1);
@@ -982,10 +984,10 @@ void LeagueMainMenu_BuildButtons(void *arg0) {
     s32 *b = (s32 *)((u8 *)lbl_1_data_129F84);
     s32 i;
     for (i = 0; i < 5; i++) {
-        void *h = Picture_AddFromFile((void *)Screen_GetLayer((void *)arg0, 0xc), 0x945, *a, 0);
+        void *h = Picture_AddFromFile((void *)Screen_GetLayer((void *)arg0, 0xc), FILE_league_com, *a, 0);
         *(void **)(p + 0x2BCC) = h;
         Pane_SetRoot(h, 0);
-        SeasonLayout_GetPicturePosition(buf, 0x93e, *b);
+        SeasonLayout_GetPicturePosition(buf, FILE_league_main, *b);
         Pane_SetPos(*(void **)(p + 0x2BCC), buf);
         a++;
         p += 4;
@@ -999,7 +1001,7 @@ void LeagueMainMenu_GetButtonPosition(void *arg0, u32 arg1, void *arg2) {
     u8 buf[0x10] __attribute__((aligned(16)));
     if (arg1 <= 4) {
         s32 *t = (s32 *)((u8 *)lbl_1_data_129F84);
-        SeasonLayout_GetPicturePosition(buf, 0x93e, t[arg1]);
+        SeasonLayout_GetPicturePosition(buf, FILE_league_main, t[arg1]);
         Math_CopyVec4_F118(arg2, buf);
     }
 }
@@ -1011,13 +1013,13 @@ void LeagueMainMenu_BuildDayNumber(u8 *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *h = (void *)Screen_GetLayer((void *)arg0, 0xC);
-    ((LeagueMainMenu *)arg0)->picture = Picture_AddFromFile(h, 0x945, t[10], 0);
+    ((LeagueMainMenu *)arg0)->picture = Picture_AddFromFile(h, FILE_league_com, t[10], 0);
     Pane_SetRoot(((LeagueMainMenu *)arg0)->picture, 0);
-    SeasonLayout_GetPicturePosition(a, 0x93E, t[11]);
+    SeasonLayout_GetPicturePosition(a, FILE_league_main, t[11]);
     Pane_SetPos(((LeagueMainMenu *)arg0)->picture, a);
     ((LeagueMainMenu *)arg0)->numberText = NumberText_Create(h, 0, 0x10);
     Pane_SetRoot(((LeagueMainMenu *)arg0)->numberText, 0);
-    SeasonLayout_GetPicturePosition(b, 0x93E, t[12]);
+    SeasonLayout_GetPicturePosition(b, FILE_league_main, t[12]);
     Pane_SetPos(((LeagueMainMenu *)arg0)->numberText, b);
     NumberText_SetColor(((LeagueMainMenu *)arg0)->numberText, 3);
     NumberText_SetAlign(((LeagueMainMenu *)arg0)->numberText, 2);
@@ -1037,7 +1039,7 @@ void LeagueMainMenu_BuildMatchList(u8 *arg0) {
     Screen_GetLayer((void *)arg0, 0xA);
     ((LeagueMainMenu *)arg0)->leagueMatchList = LeagueMatchList_New();
     Pane_SetRoot(((LeagueMainMenu *)arg0)->leagueMatchList, 0);
-    SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_129FA4);
+    SeasonLayout_GetPicturePosition(v, FILE_league_main, lbl_1_data_129FA4);
     Pane_SetPos(((LeagueMainMenu *)arg0)->leagueMatchList, v);
 }
 #pragma pool_data reset
@@ -1071,9 +1073,9 @@ extern "C" void LeagueMainMenu_GetMatchPosition(void *arg0, s32 arg1, void *arg2
     u8 b[0x10] __attribute__((aligned(16)));
     u8 a[0x10] __attribute__((aligned(16)));
     if (arg1 < LeagueMainMenu_GetFirstItem(arg0, 1) || arg1 > LeagueMainMenu_GetLastItem(arg0, 1)) return;
-    SeasonLayout_GetPicturePosition(a, 0x93e, shadePos_396D2C);
-    SeasonLayout_GetPicturePosition(b, 0x93e, rowPos_396D2C[arg1]);
-    SeasonLayout_GetPicturePosition(c, 0x93e, lbl_1_data_129FA4);
+    SeasonLayout_GetPicturePosition(a, FILE_league_main, shadePos_396D2C);
+    SeasonLayout_GetPicturePosition(b, FILE_league_main, rowPos_396D2C[arg1]);
+    SeasonLayout_GetPicturePosition(c, FILE_league_main, lbl_1_data_129FA4);
     Vec_Add(d, c, b);
     Vec_Add(e, d, a);
     Math_CopyVec4_F118(arg2, e);
@@ -1108,7 +1110,7 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
     Math_ClearVec4(pos);
     ((LeagueMainMenu *)arg0x)->leagueRankBoard = LeagueRankBoard_New((s32)a);
     Pane_SetRoot(((LeagueMainMenu *)arg0x)->leagueRankBoard, 0);
-    SeasonLayout_GetPicturePosition(v, 0x93E, *(s32 *)((u8 *)&lbl_1_data_129FA8));
+    SeasonLayout_GetPicturePosition(v, FILE_league_main, *(s32 *)((u8 *)&lbl_1_data_129FA8));
     Pane_SetPos(((LeagueMainMenu *)arg0x)->leagueRankBoard, v);
     list = (u8 *)League_GetStandings();
     p = (u8 *)arg0x;

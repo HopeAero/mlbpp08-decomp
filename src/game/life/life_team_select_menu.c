@@ -1,5 +1,6 @@
 /* Functions from 0x004542EC to 0x00459888 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -51,7 +52,15 @@ s32 Input_IsCancelPressed(s32);
 
 extern void SeasonScreen_Init(void *);
 
-const s32 kIds454B68[39] = { 0x1F, 0x647, 0x392, 0x103E, 0x687, 0xBDD, 0x84, 0x83, 0x85, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xBF1, 0 };
+const s32 kIds454B68[39] = { FILE_env_common, FILE_env_menu_common, FILE_env_player_card_team_select,
+    FILE_mylife_team_select, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_teamname, FILE_env_teamname01,
+    FILE_env_teamname02, FILE_env_teamname03, FILE_env_teamname04, FILE_env_teamname05, FILE_env_teamname06,
+    FILE_env_teamname07, FILE_env_teamname08, FILE_env_teamname09, FILE_env_teamname10, FILE_env_teamname11,
+    FILE_env_teamname12, FILE_env_teamname13, FILE_env_teamname14, FILE_env_teamname15, FILE_env_teamname16,
+    FILE_env_teamname17, FILE_env_teamname18, FILE_env_teamname19, FILE_env_teamname20, FILE_env_teamname21,
+    FILE_env_teamname22, FILE_env_teamname23, FILE_env_teamname24, FILE_env_teamname25, FILE_env_teamname26,
+    FILE_env_teamname27, FILE_env_teamname28, FILE_env_teamname29, FILE_env_teamname30, FILE_env_player_card_team_data,
+    0 };
 void LifeTeamSelectMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)kIds454B68, 1);
     Screen_SetState(arg0, 2);
@@ -209,49 +218,49 @@ void LifeTeamSelectMenu_Build(void *self_) {
     extern void NumberText_SetAlign(void *, s32);
     s16 *p;
     s32 i;
-    Screen_AddTitle(self, 0x103e, bank454E68);
-    Screen_AddPicture(self, 0x392, title454E68, 8);
+    Screen_AddTitle(self, FILE_mylife_team_select, bank454E68);
+    Screen_AddPicture(self, FILE_env_player_card_team_select, title454E68, 8);
     *(void **)(self + 0x2b9c) = TeamGrid_New(self, (void *)Screen_GetLayer(self, 4), 0, 0xa, 3, 0x92, 0, 0, 0.0f);
     fn_1_3EAEC(*(void **)(self + 0x2b9c), 0);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)0x40000088);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000088);
     TeamGrid_SetPos(*(void **)(self + 0x2b9c), (f32)p[0], (f32)p[1]);
     TeamGrid_SetIndex(*(void **)(self + 0x2b9c), 0, 0);
     *(void **)(self + 0x2ba8) = TeamWordmark_CreateIn((void *)Screen_GetLayer(self, 8), 2, 0);
     Pane_SetRoot(*(void **)(self + 0x2ba8), 0);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)0x40000084);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000084);
     Pane_SetPosXY(*(void **)(self + 0x2ba8), (f32)p[0], (f32)p[1]);
     TeamWordmark_SetTeam(*(void **)(self + 0x2ba8), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0));
     *(void **)(self + 0x2ba0) = (void *)((s32 (*)())Screen_CreatePanel)((void *)Screen_GetLayer(self, 8), 4);
     Pane_SetRoot(*(void **)(self + 0x2ba0), 0);
     v3C454E68(*(void **)(self + 0x2ba0), 78.0f, 65.0f);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)0x40000080);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x40000080);
     Pane_SetPosXY(*(void **)(self + 0x2ba0), (f32)p[0], (f32)p[1]);
     *(void **)(self + 0x2ba4) = TeamCell_Create(*(void **)(self + 0x2ba0), TeamGrid_GetTeam(*(void **)(self + 0x2b9c), 0), 2);
     Pane_SetRoot(*(void **)(self + 0x2ba4), 0);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x1f, (void *)0x40091500);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_common, (void *)0x40091500);
     Pane_SetPosXY(*(void **)(self + 0x2ba4), (f32)p[0], (f32)p[1]);
     for (i = 0; i < 7; i++) {
         ((Self454E68 *)self)->numbers[i] = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
         Pane_SetRoot(((Self454E68 *)self)->numbers[i], 0);
         NumberText_SetColor(((Self454E68 *)self)->numbers[i], 3);
-        p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)numberSpots454E68[i]);
+        p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)numberSpots454E68[i]);
         Pane_SetPosXY(((Self454E68 *)self)->numbers[i], (f32)p[0], (f32)p[1]);
         NumberText_SetAlign(((Self454E68 *)self)->numbers[i], 1);
     }
     *(void **)(self + 0x2bc8) = NumberText_Create((void *)Screen_GetLayer(self, 8), 0, 0x10);
     Pane_SetRoot(*(void **)(self + 0x2bc8), 0);
     NumberText_SetColor(*(void **)(self + 0x2bc8), 3);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)priceSpot454E68);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)priceSpot454E68);
     Pane_SetPosXY(*(void **)(self + 0x2bc8), (f32)p[0], (f32)p[1]);
     NumberText_SetAlign(*(void **)(self + 0x2bc8), 1);
     Screen_AttachNode(self + 0x2bd0, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self + 0x2bd0, 0);
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)cursorSpot454E68);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)cursorSpot454E68);
     Pane_SetPosXY(self + 0x2bd0, (f32)p[0], (f32)p[1]);
     Picture_SetAutoPos(self + 0x2bd0, 0);
     v10454E68(self + 0x2bd0, 1);
     Screen_AttachNode(self + 0x2cd0, (void *)Screen_GetLayer(self, 8));
-    Picture_Load(self + 0x2cd0, 0x392, rankPictures454E68[0]);
+    Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[0]);
     Pane_SetRoot(self + 0x2cd0, 0);
     ((void (*)(void *))LifeTeamSelectMenu_ShowTeam)(self);
     LifeTeamSelectMenu_ShowDivision(self);
@@ -280,11 +289,11 @@ void LifeTeamSelectMenu_ShowTeam(u8 *self) {
     NumberText_SetValue(*(void **)(self + 0x2bc4), info.b[5], 1, 0);
     NumberText_SetFloat(*(void **)(self + 0x2bc8), 3, 0, 0, info.f);
     if (info.b[2] <= 3) {
-        Picture_Load(self + 0x2cd0, 0x392, rankPictures454E68[info.b[2] - 1]);
+        Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[info.b[2] - 1]);
     } else {
-        Picture_Load(self + 0x2cd0, 0x392, rankPictures454E68[3]);
+        Picture_Load(self + 0x2cd0, FILE_env_player_card_team_select, rankPictures454E68[3]);
     }
-    p = (s16 *)((s32 (*)())Layout_GetPlace)(0x392, (void *)0x4003afc4);
+    p = (s16 *)((s32 (*)())Layout_GetPlace)(FILE_env_player_card_team_select, (void *)0x4003afc4);
     Pane_SetPosXY(self + 0x2cd0, (f32)p[0], (f32)p[1]);
 }
 #pragma pop
@@ -295,17 +304,17 @@ void LifeTeamSelectMenu_ShowDivision(u8 *arg0) {
     s32 kind = TeamGrid_GetTeam(*(void **)(arg0 + 0x2B9C), 0);
 
     if (kind >= 1 && kind <= 5) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[0]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[0]);
     } else if (kind >= 6 && kind <= 10) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[1]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[1]);
     } else if (kind >= 11 && kind <= 14) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[2]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[2]);
     } else if (kind >= 15 && kind <= 19) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[3]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[3]);
     } else if (kind >= 20 && kind <= 25) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[4]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[4]);
     } else if (kind >= 15 && kind <= 30) {
-        Picture_Load(arg0 + 0x2BD0, 0x392, ((s32 *)gLifeTeamSelectDivisionPictures)[5]);
+        Picture_Load(arg0 + 0x2BD0, FILE_env_player_card_team_select, ((s32 *)gLifeTeamSelectDivisionPictures)[5]);
     }
 }
 #pragma pool_data reset

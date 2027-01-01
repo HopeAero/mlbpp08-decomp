@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
@@ -162,7 +163,7 @@ extern "C" void SpeechBalloon_SetKind(Obj5A7008 *arg0, u32 arg1) {
         *(s32 *)((char *)arg0 + 0x10C) = 1;
         *(s32 *)((char *)arg0 + 0xE4) = (s32)lbl_1_data_14DEB8[1];
     }
-    SeasonLayout_GetPicturePosition(pos, 0xD47, lbl_1_data_14DEA0[arg1]);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_parts_character_spout, lbl_1_data_14DEA0[arg1]);
     Pane_SetPos(arg0->mF4, pos);
 }
 #pragma cplusplus reset

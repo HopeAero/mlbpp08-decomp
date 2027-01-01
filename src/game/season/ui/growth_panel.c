@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -270,7 +271,7 @@ extern "C" void GrowthPanel_Build(S6A0EBC *self) {
     P6A0EBC t28 = lbl_1_rodata_42508;
     fn_1_D8AA4(self->m154, Slide_New());
     WindowHolder_Set(self->m164, Window_New(self));
-    Window_AddPanelByPair(WindowHolder_Access(self->m164), 0xc06, &t8, 0, 6);
+    Window_AddPanelByPair(WindowHolder_Access(self->m164), FILE_season_grow, &t8, 0, 6);
     NodeHolder_Set(self->m160, Node_AddChild(self));
     V6A0EBC a;
     V6A0EBC b;
@@ -279,19 +280,19 @@ extern "C" void GrowthPanel_Build(S6A0EBC *self) {
     V6A0EBC d;
     V6A0EBC f;
     V6A0EBC e;
-    SeasonLayout_GetPicturePosition(&a, 0xc06, t28.a);
-    SeasonLayout_GetPicturePosition(&b, 0xc06, t28.b);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_grow, t28.a);
+    SeasonLayout_GetPicturePosition(&b, FILE_season_grow, t28.b);
     Math_SetRect(&c, a.x, a.y, b.x, b.y);
     Pane_SetRect(NodeHolder_Access(self->m160), &c);
     Pane_SetClipping(NodeHolder_Access(self->m160), 1);
     Pane_SetRectTransformed(NodeHolder_Access(self->m160), 1);
-    SeasonLayout_GetPicturePosition(&d, 0xc06, t10.x[0]);
+    SeasonLayout_GetPicturePosition(&d, FILE_season_grow, t10.x[0]);
     Math_CopyVec4_F118(self->m1f0, &d);
     NodeHolder_Set(self->m158, Node_AddChild(NodeHolder_Get(self->m160)));
     Pane_SetPos(NodeHolder_Access(self->m158), self->m1f0);
     NodeHolder_Set(self->m15c, Node_AddChild(NodeHolder_Get(self->m158)));
-    SeasonLayout_GetPictureSpan(&e, 0xc06, t10.x[1], t10.x[2]);
-    SeasonLayout_GetPictureSpan(&f, 0xc06, t10.x[0], t10.x[1]);
+    SeasonLayout_GetPictureSpan(&e, FILE_season_grow, t10.x[1], t10.x[2]);
+    SeasonLayout_GetPictureSpan(&f, FILE_season_grow, t10.x[0], t10.x[1]);
     Math_SetPoint(&g, f.x, e.y);
     s32 i;
     s32 k = 0;
@@ -309,7 +310,7 @@ extern "C" void GrowthPanel_Build(S6A0EBC *self) {
     }
     self->m1e0 = g.x;
     PageArrows_Build(self);
-    PageArrows_MoveIconsToLayout(self, 0xc06, (s32 *)&t20);
+    PageArrows_MoveIconsToLayout(self, FILE_season_grow, (s32 *)&t20);
     PageArrows_InitCount(self, 1);
     PageArrows_SetIconsVisible(self, 0);
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -548,7 +549,7 @@ extern "C" void SeasonPlayerEditSelectMenu_StartLeave(void *arg0) {
     ((void (*)(void *, int))CursorFrame_SetStill)(*(void **)((u8 *)arg0 + 0x2CD0), 1);
 }
 #pragma cplusplus reset
-static const struct { s32 file; s32 kind; } screenFiles54B[1] = { { 0x683, 0 } };
+static const struct { s32 file; s32 kind; } screenFiles54B[1] = { { FILE_season_namechange, 0 } };
 void SeasonScreen_RequestCommonFiles(void *);
 void SeasonPlayerEditSelectMenu_BuildRosterList(u8 *);
 /* Loads the pictures needed for the player selection screen. */
@@ -562,7 +563,7 @@ void SeasonPlayerEditSelectMenu_RequestFiles(void *arg0) {
 /* Sets up the title and roster list for player editing. */
 extern "C" void SeasonPlayerEditSelectMenu_Build(VtObj_1_54B90C *self) {
     SeasonScreen_Build(self);
-    Screen_AddTitle(self, 0x683, 0x40001384);
+    Screen_AddTitle(self, FILE_season_namechange, 0x40001384);
     SeasonPlayerEditSelectMenu_BuildRosterList((u8 *)self);
     self->vfF0();
 }
@@ -851,14 +852,14 @@ extern "C" void SeasonPlayerEditSelectMenu_BuildRosterList(u8 *self)
     ((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList = TabbedScrollList_New(self, (int)Screen_GetLayer(self, 9));
     ((SeasonPlayerEditSelectMenu *)self)->tabPanel = TabPanel_New(ScrollListBase_GetLayerNode(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, 1), 2, 0);
     Pane_SetRoot(((SeasonPlayerEditSelectMenu *)self)->tabPanel, 0);
-    TabPanel_SetTabPictures(((SeasonPlayerEditSelectMenu *)self)->tabPanel, 0x683, a, 0xF);
-    TabPanel_SetTabPictures(((SeasonPlayerEditSelectMenu *)self)->tabPanel, 0x683, b, 0xF);
-    PageArrows_MoveIconsToLayout(((SeasonPlayerEditSelectMenu *)self)->tabPanel, 0x683, e);
-    SeasonHelpArrows_SetButtonPositions(((SeasonPlayerEditSelectMenu *)self)->tabPanel, 0x683, d);
+    TabPanel_SetTabPictures(((SeasonPlayerEditSelectMenu *)self)->tabPanel, FILE_season_namechange, a, 0xF);
+    TabPanel_SetTabPictures(((SeasonPlayerEditSelectMenu *)self)->tabPanel, FILE_season_namechange, b, 0xF);
+    PageArrows_MoveIconsToLayout(((SeasonPlayerEditSelectMenu *)self)->tabPanel, FILE_season_namechange, e);
+    SeasonHelpArrows_SetButtonPositions(((SeasonPlayerEditSelectMenu *)self)->tabPanel, FILE_season_namechange, d);
     for (i = 0; i < 2; i++) {
         ((O54BE64m *)self)->a2cc4[i] = SeasonButton_New(ScrollListBase_GetLayerNode(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, 1), i);
         Pane_SetRoot(((O54BE64m *)self)->a2cc4[i], 0);
-        SeasonLayout_GetPicturePosition(&pos, (void *)0x683, c[i]);
+        SeasonLayout_GetPicturePosition(&pos, (void *)FILE_season_namechange, c[i]);
         Pane_SetPos(((O54BE64m *)self)->a2cc4[i], &pos);
     }
     for (j = 0; j < 2; j++) {
@@ -871,31 +872,34 @@ extern "C" void SeasonPlayerEditSelectMenu_BuildRosterList(u8 *self)
         }
     }
     for (k = 0; k < 0x2C; k++) {
-        SeasonLayout_GetGridCellPosition(&v90, 0x683, f, k, 4);
+        SeasonLayout_GetGridCellPosition(&v90, FILE_season_namechange, f, k, 4);
         ((O54BE64m *)self)->a2c14[k] = ((void *(*)(void *, s32))SeasonRosterNameRow_New)(ScrollListBase_GetLayerNode(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, 3), 1);
         Pane_SetRoot(((O54BE64m *)self)->a2c14[k], 0);
         Pane_SetPos(((O54BE64m *)self)->a2c14[k], &v90);
     }
     Math_ClearVec4(&v80);
     Math_ClearVec4(&v70);
-    SeasonLayout_GetPicturePosition(&v50, (void *)0x683, f[0]);
+    SeasonLayout_GetPicturePosition(&v50, (void *)FILE_season_namechange, f[0]);
     Math_CopyVec4_F118(&v70, &v50);
-    SeasonLayout_GetIntegerBounds(&s38, 0x683, f[0], f[1]);
+    SeasonLayout_GetIntegerBounds(&s38, FILE_season_namechange, f[0], f[1]);
     v80.x = (f32)Rect_GetWidth(&s38);
-    SeasonLayout_GetIntegerBounds(&r28, 0x683, f[0], f[2]);
+    SeasonLayout_GetIntegerBounds(&r28, FILE_season_namechange, f[0], f[2]);
     v80.y = (f32)Rect_GetHeight(&r28);
     ScrollList_Init(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, ((SeasonPlayerEditSelectMenu *)self)->unk2CD0, &v80, &v70, 0x28, 0x2C, 4);
     for (k = 0; k < 0x2C; k++) {
         ((void (*)(void *, void *, s32))ScrollListBase_AddRowNode)(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, ((O54BE64m *)self)->a2c14[k], 0);
     }
-    ((void (*)(void *, s32, s32 *, s32))ScrollListBase_AddScrollBarByIds)(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, 0x683, c, 1);
+    ((void (*)(void *, s32, s32 *,
+        s32))ScrollListBase_AddScrollBarByIds)(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList,
+        FILE_season_namechange, c, 1);
     s32 flag;
     if (((SeasonPlayerEditSelectMenu *)self)->unk2BA4) {
         flag = 1;
     } else {
         flag = 0;
     }
-    TabbedScrollList_InitHeaderByIds(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, ((SeasonPlayerEditSelectMenu *)self)->unk2CCC, (void *)0x683, c, 2, 0, flag);
+    TabbedScrollList_InitHeaderByIds(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList,
+        ((SeasonPlayerEditSelectMenu *)self)->unk2CCC, (void *)FILE_season_namechange, c, 2, 0, flag);
     ScrollListBase_GetScrollBarNode(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList)->v10(0);
 }
 

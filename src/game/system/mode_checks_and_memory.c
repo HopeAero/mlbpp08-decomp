@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/file_data.h"
 #include "game/system/mode_checks_and_memory.h"
@@ -234,13 +235,13 @@ void *QuickPlay_PickFigurePicture(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg
     }
     idx = fn_1_294DC0(arg0, arg1, arg5);
     if (arg4 != 0) {
-        table = FileData_GetAddress(0x2A4, 0x40120000 - 0xC80);
+        table = FileData_GetAddress(FILE_season_speed_game_common, 0x40120000 - 0xC80);
     } else if (arg3 != 0) {
-        table = FileData_GetAddress(0x2A4, 0x40120000 - 0xD40);
+        table = FileData_GetAddress(FILE_season_speed_game_common, 0x40120000 - 0xD40);
     } else {
-        table = FileData_GetAddress(0x2A4, 0x40120000 - 0xCE0);
+        table = FileData_GetAddress(FILE_season_speed_game_common, 0x40120000 - 0xCE0);
     }
-    return Picture_ResolveData(0x2A4, table[col + idx * 3]);
+    return Picture_ResolveData(FILE_season_speed_game_common, table[col + idx * 3]);
 }
 
 

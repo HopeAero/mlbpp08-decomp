@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -220,7 +221,7 @@ extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void ProfileTeamCountMenu_Build(u8 *self);
 extern "C" void ProfileTeamCountMenu_Update(void *arg0);
-const s32 gProfileTeamCountFiles[4] = { 3971, 1671, 3037, 0 };
+const s32 gProfileTeamCountFiles[4] = { FILE_env_profile_team_count, FILE_env_team_logo, FILE_env_team_logo_bg, 0 };
 
 extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
     Obj5251C0 *obj = (Obj5251C0 *)self;
@@ -230,13 +231,13 @@ extern "C" void ProfileTeamCountMenu_Build(u8 *self) {
 
     MenuScreen_Build(self);
     ((struct ObjVtC0 *)self)->vfC0(0x1A1, 0);
-    fn_1_E5030(self, 0xF83, 0x40000244);
-    Screen_AddPictureGroup(self, 0xF83, 0x40000388, 0xB);
+    fn_1_E5030(self, FILE_env_profile_team_count, 0x40000244);
+    Screen_AddPictureGroup(self, FILE_env_profile_team_count, 0x40000388, 0xB);
     Screen_AddHelpItem(self, 1);
     Screen_AttachNode(self + 0x2940, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self + 0x2940, 0);
     ((VObj5251C0 *)(self + 0x2940))->vf10(1);
-    s16 *ofs = Layout_GetPlace(0xF83, 0x40000070);
+    s16 *ofs = Layout_GetPlace(FILE_env_profile_team_count, 0x40000070);
     ((ProfileTeamCountMenu *)self)->panel = Screen_CreatePanel((void *)((self + 0x2940)), 0);
     Pane_SetRoot(((ProfileTeamCountMenu *)self)->panel, 0);
     (*(VObj5251C0 **)(self + 0x7040))->vf3C(492.0f, 352.0f);
@@ -286,33 +287,33 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     s16 x, y;
     P525424 prm;
     s32 n;
-    if ((u32)idx < 11) pos = Layout_GetPlace(0xf83, 0x40000074);
-    else if ((u32)idx < 22) pos = Layout_GetPlace(0xf83, 0x40000078);
-    else pos = Layout_GetPlace(0xf83, 0x4000007c);
-    p2 = Layout_GetPlace(0xf83, 0x40000080);
+    if ((u32)idx < 11) pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000074);
+    else if ((u32)idx < 22) pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000078);
+    else pos = Layout_GetPlace(FILE_env_profile_team_count, 0x4000007c);
+    p2 = Layout_GetPlace(FILE_env_profile_team_count, 0x40000080);
     x = pos[0];
     y = pos[1] + (idx % 11) * (p2[1] - pos[1]);
-    Picture_Load(w + 0x10, 0xf83, 0x40000280);
+    Picture_Load(w + 0x10, FILE_env_profile_team_count, 0x40000280);
     Screen_AttachNode(w + 0x10, self + 0x2940);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(w + 0x10), (s32)(0));
     VC(w + 0x10);
     Pane_SetPosXY(w + 0x10, x, y);
-    Picture_Load(w + 0x110, 0xf83, 0x400002ec);
+    Picture_Load(w + 0x110, FILE_env_profile_team_count, 0x400002ec);
     Screen_AttachNode(w + 0x110, self + 0x2940);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(w + 0x110), (s32)(0));
     VC(w + 0x110);
-    *(s32 *)(w + 0x210) = (s32)FileData_LoadPalette(0xf83, 0x400085e0);
+    *(s32 *)(w + 0x210) = (s32)FileData_LoadPalette(FILE_env_profile_team_count, 0x400085e0);
     *(s32 *)(w + 0x218) = 1;
     *(void **)(w + 0x21c) = w + 0x210;
-    *(s32 *)(w + 0x214) = (s32)FileData_LoadPalette(0xf83, 0x40008800);
+    *(s32 *)(w + 0x214) = (s32)FileData_LoadPalette(FILE_env_profile_team_count, 0x40008800);
     *(s32 *)(w + 0x220) = 1;
     *(void **)(w + 0x224) = w + 0x214;
     if (idx == 0) Picture_SetPalettes(w + 0x110, w + 0x218);
     else Picture_SetPalettes(w + 0x110, w + 0x220);
-    pos = Layout_GetPlace(0xf83, 0x40000094);
+    pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000094);
     Pane_SetPosXY(w + 0x110, x, y);
     Pane_AddPosXY(w + 0x110, (f32)pos[0], (f32)pos[1]);
-    prm.id = 0xf83;
+    prm.id = FILE_env_profile_team_count;
     prm.a = 0;
     prm.b = 0;
     prm.c = 0x14;
@@ -329,8 +330,8 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     NumberText_SetSpacing(*(void **)(w + 8), -5);
     n = idx + 1;
     NumberText_SetValue(*(void **)(w + 8), n, 1, 0);
-    if (n < 10) pos = Layout_GetPlace(0xf83, 0x40000088);
-    else pos = Layout_GetPlace(0xf83, 0x4000008c);
+    if (n < 10) pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000088);
+    else pos = Layout_GetPlace(FILE_env_profile_team_count, 0x4000008c);
     Pane_SetPosXY(*(void **)(w + 8), x + pos[0], y + pos[1]);
     *(void **)(w + 4) = (void *)NumberText_Create(self + 0x2940, 2, 4);
     if (idx == 0) NumberText_SetColor(*(void **)(w + 4), 4);
@@ -339,11 +340,11 @@ void ProfileTeamCountMenu_BuildRow(void * self_, void * w_, u8 idx_, void * data
     NumberText_SetAlign(*(void **)(w + 4), 1);
     ProfileTable_GetSelectedRecord();
     NumberText_SetValue(*(void **)(w + 4), *(s32 *)(data + 4), 1, 0);
-    pos = Layout_GetPlace(0xf83, 0x40000084);
+    pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000084);
     Pane_SetPosXY(*(void **)(w + 4), x + pos[0], y + pos[1]);
     *(void **)w = (void *)TeamCell_Create(self + 0x2940, data[0], 0);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(*(void **)w), (s32)(0));
-    pos = Layout_GetPlace(0xf83, 0x40000090);
+    pos = Layout_GetPlace(FILE_env_profile_team_count, 0x40000090);
     Pane_SetPosXY(*(void **)w, x + pos[0], y + pos[1]);
 }
 #pragma cplusplus reset

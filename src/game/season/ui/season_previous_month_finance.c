@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -1257,17 +1258,17 @@ extern "C" void SeasonPreviousMonthFinance_Build(void * arg0_) {
     for (i = 0; i < 2; i++, q++, p += 4) {
         FinanceDisplayHolder_Set((VObjDel44E4D4 **)p, (VObjDel44E4D4 *)FinanceDisplay_New(TalkPanel_GetContent(self), (void *)i));
         Pane_SetRoot(FinanceDisplayHolder_Access(p), 0);
-        SeasonLayout_GetPicturePosition(buf1, 0xD5C, *q);
+        SeasonLayout_GetPicturePosition(buf1, FILE_season_event_money, *q);
         Pane_SetPos(FinanceDisplayHolder_Access(p), buf1);
     }
     ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(self + 0x1A4), (s32)(((s32 (*)(s32))Window_New)((s32)(TalkPanel_GetContent(self)))));
-    Window_AddTextArray(WindowHolder_Access(self + 0x1A4), 0xD5C, a.v, 3, 0, 0);
+    Window_AddTextArray(WindowHolder_Access(self + 0x1A4), FILE_season_event_money, a.v, 3, 0, 0);
     NumberTextHolder_Set(self + 0x1A8, NumberText_Create(TalkPanel_GetContent(self), 2, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(self + 0x1A8), 0);
     NumberText_SetAlign(NumberTextHolder_Access(self + 0x1A8), 1);
     NumberText_SetColor(NumberTextHolder_Access(self + 0x1A8), 4);
     NumberText_SetSymbol(NumberTextHolder_Access(self + 0x1A8), 0xC);
-    SeasonLayout_GetPicturePosition(buf2, 0xD5C, 0x40000068);
+    SeasonLayout_GetPicturePosition(buf2, FILE_season_event_money, 0x40000068);
     Pane_SetPos(NumberTextHolder_Access(self + 0x1A8), buf2);
     ((VObj67EA14 *)self)->vf60();
 }
@@ -1304,7 +1305,7 @@ void SeasonPreviousMonthFinance_SetProfitColor(void *arg0, int arg1) {
 }
 
 struct Unk12 { s32 a; s32 b; s32 c; };
-__declspec(section ".rodata") struct Unk12 lbl_1_rodata_40F50 = { 0x949, 0xd5c, 0 };
+__declspec(section ".rodata") struct Unk12 lbl_1_rodata_40F50 = { FILE_season_money, FILE_season_event_money, 0 };
 void SeasonPreviousMonthFinance_RequestFiles(void* arg0) {
     struct Unk12 s = lbl_1_rodata_40F50;
     EventPanel_LoadFiles(arg0, &s);
@@ -1365,19 +1366,19 @@ s32 fn_1_67EE58(void *arg0, s32 arg1) {
 }
 
 void *SeasonNoticeRule_Get(s32 arg0) {
-    return (u8 *)FileData_GetAddress(0xECF, 0x40000020) + arg0 * 0x18;
+    return (u8 *)FileData_GetAddress(FILE_season_event_option, 0x40000020) + arg0 * 0x18;
 }
 
 s32 fn_1_67EEBC(void *arg0, s32 arg1) {
     if ((u32)arg1 <= 4) {
-        return FileData_GetAddress(0xECF, 0x40000020)[(s32)arg0 * 6 + 1] == arg1;
+        return FileData_GetAddress(FILE_season_event_option, 0x40000020)[(s32)arg0 * 6 + 1] == arg1;
     }
     return 0;
 }
 
 s32 SeasonNoticeRule_DependsOnOption(s32 arg0, u32 arg1) {
     if (arg1 <= 4) {
-        return FileData_GetAddress(0xECF, 0x40000020)[arg0 * 6 + 2] == arg1;
+        return FileData_GetAddress(FILE_season_event_option, 0x40000020)[arg0 * 6 + 2] == arg1;
     }
     return 0;
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -598,9 +599,9 @@ extern "C" void OfficeBalloon_ResetPictures(void *arg0) {
         for (i = 0; i < 3; i++) {
             Place_5A7490 pos;
             Screen_AttachNode(self->names[i], self->shadows[i]);
-            SeasonLayout_GetPicturePosition(&pos, 0xD47, cardPlaces_5A86D4[self->kind][i]);
+            SeasonLayout_GetPicturePosition(&pos, FILE_season_parts_character_spout, cardPlaces_5A86D4[self->kind][i]);
             Pane_SetPos(self->cards[i], &pos.x);
-            Picture_Load(self->names[i], 0xD47, cardNames_5A86D4[i]);
+            Picture_Load(self->names[i], FILE_season_parts_character_spout, cardNames_5A86D4[i]);
             self->names[i]->show(1);
         }
     } else {
@@ -608,7 +609,7 @@ extern "C" void OfficeBalloon_ResetPictures(void *arg0) {
             Screen_AttachNode(self->names[i], self->text);
             s32 *names = labelNames_5A86D4[self->choice][i];
             if (names) {
-                Picture_Load(self->names[i], 0xD47, names[self->kind]);
+                Picture_Load(self->names[i], FILE_season_parts_character_spout, names[self->kind]);
                 self->names[i]->show(1);
             } else {
                 self->names[i]->show(0);

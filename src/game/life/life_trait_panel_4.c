@@ -1,5 +1,6 @@
 /* Functions from 0x004DD938 to 0x004E2230 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -165,7 +166,7 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(8)
 #pragma cplusplus reset
 
-#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[i]); s32 y = pos[1]; \
+#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(FILE_mylife_common_text_frame, lbl_1_data_14112C[i]); s32 y = pos[1]; \
     ((void (*)(void *, f32))Pane_SetX)(self->x15c, pos[0] + self->x164); Pane_SetY(self->x15c, y); }
 
 #pragma fp_contract off
@@ -1657,7 +1658,7 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
     PlayerPlate_SetName(self, 0);
     ((Obj4E1514 *)self)->f40();
     ((s32 (*)(s32))Math_ClearVec4)((s32)(&v));
-    ((s32 (*)(s32, s32, s32))Layout_LoadPoint)((s32)(&v), (s32)(0x1F), (s32)(lbl_1_data_1414EC));
+    ((s32 (*)(s32, s32, s32))Layout_LoadPoint)((s32)(&v), (s32)(FILE_env_common), (s32)(lbl_1_data_1414EC));
     *(s32 *)(self + 0x3E4) = (s32)((s32 (*)(s32, s32, s32))NumberText_Create)((s32)(self), (s32)(1), (s32)(0x10));
     Pane_SetRoot(((PlayerPlate *)self)->numberText, 0);
     NumberText_SetValue(((PlayerPlate *)self)->numberText, 0, 1, 0);
@@ -1665,7 +1666,7 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
     Pane_SetPosXY(((PlayerPlate *)self)->numberText, v.x, v.y);
     (*(Obj4E1514 **)(self + 0x3E4))->f10(0);
     Screen_AttachNode(self + 0x2E0, self);
-    Picture_Load(self + 0x2E0, 0x1F, lbl_1_data_1414E8);
+    Picture_Load(self + 0x2E0, FILE_env_common, lbl_1_data_1414E8);
     Pane_SetRoot(self + 0x2E0, 0);
     ((Obj4E1514 *)(self + 0x2E0))->f10(0);
     ((void (*)(u8 *, s32))PlayerPlate_SetMarkVisible)(self, 0);
@@ -1682,7 +1683,7 @@ void fn_1_4E16C0(void) {
 void PlayerPlate_SetBack(u8 *arg0, s32 arg1) {
     s32 r = Picture_IsAutoPos(arg0 + 0xE0);
     Picture_SetAutoPos(arg0 + 0xE0, 0);
-    Picture_Load(arg0 + 0xE0, 0x1F, (s32)PlayerPlate_GetBackPicture(arg0, arg1));
+    Picture_Load(arg0 + 0xE0, FILE_env_common, (s32)PlayerPlate_GetBackPicture(arg0, arg1));
     Picture_SetAutoPos(arg0 + 0xE0, r);
 }
 void Text_CopyTrimmed(u16 *arg0, u16 *arg1, s32 arg2);
@@ -1790,7 +1791,7 @@ extern "C" void PlayerPlate_SetForm(u8 *arg0, s32 arg1) {
     } else if (arg1 == 6) {
         ((VCls5097CC *)(arg0 + 0x1E0))->vf10(0);
     } else {
-        Picture_Load(arg0 + 0x1E0, 0x1F, (s32)PlayerPlate_GetFormPicture(arg0, arg1));
+        Picture_Load(arg0 + 0x1E0, FILE_env_common, (s32)PlayerPlate_GetFormPicture(arg0, arg1));
         ((VCls5097CC *)(arg0 + 0x1E0))->vf10(1);
     }
 }

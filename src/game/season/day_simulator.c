@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -1662,11 +1663,11 @@ void SeasonDatePanel_Build(void *self_) {
     Math_ClearVec4(&v);
     self->xdc = Window_New(self);
     Pane_SetRoot(self->xdc, 0);
-    Window_AddPanelByIds(self->xdc, 0x6a3, panelTex62E, panelPos62E, 0, 0);
-    Window_AddPictureArray(self->xdc, 0x6a3, panelParts62E, 2, 0, 0);
+    Window_AddPanelByIds(self->xdc, FILE_season_simulation, panelTex62E, panelPos62E, 0, 0);
+    Window_AddPictureArray(self->xdc, FILE_season_simulation, panelParts62E, 2, 0, 0);
     self->xe0 = GameScoreLine_New(self);
     Pane_SetRoot((void *)self->xe0, 0);
-    Layout_LoadPoint(&v, 0x6a3, playerPos62E);
+    Layout_LoadPoint(&v, FILE_season_simulation, playerPos62E);
     Pane_SetPos((void *)self->xe0, &v);
     fn_1_5F5194((void *)self->xe0, 1);
     GameScoreLine_ShowInningBox((void *)self->xe0, 1);
@@ -1676,22 +1677,22 @@ void SeasonDatePanel_Build(void *self_) {
         Pane_SetRoot(p, 0);
         NumberText_SetColor(p, 3);
         NumberText_SetAlign(p, 1);
-        Layout_LoadPoint(&v, 0x6a3, numberPos62E[i]);
+        Layout_LoadPoint(&v, FILE_season_simulation, numberPos62E[i]);
         Pane_SetPos(p, &v);
     }
-    Layout_LoadPoint(&v, 0x6a3, starPos62E);
+    Layout_LoadPoint(&v, FILE_season_simulation, starPos62E);
     self->xf0 = WeekdayPicture_New(self, 1);
     Screen_AttachNode((void *)self->xf0, self);
     Pane_SetRoot((void *)self->xf0, 0);
     Pane_SetPos((void *)self->xf0, &v);
     self->xf8 = SeasonGauge_New(self, 0);
     Pane_SetRoot((void *)self->xf8, 0);
-    Layout_LoadPoint(&v, 0x6a3, gaugePos62E);
+    Layout_LoadPoint(&v, FILE_season_simulation, gaugePos62E);
     Pane_SetPos((void *)self->xf8, &v);
-    SeasonLayout_GetIntegerBounds(&w, 0x6a3, gaugePos62E, gaugeEnd62E);
+    SeasonLayout_GetIntegerBounds(&w, FILE_season_simulation, gaugePos62E, gaugeEnd62E);
     SeasonGauge_SetWidth(self->xf8, (f32)Rect_GetWidth(&w));
     SeasonGauge_SetValue((void *)self->xf8, 0.0f);
-    self->xf4 = Picture_AddFromFile(self, 0x6a3, cursorTex62E, 0);
+    self->xf4 = Picture_AddFromFile(self, FILE_season_simulation, cursorTex62E, 0);
     Set62E520(self->xf4, 0);
     SeasonDatePanel_SetDate(self, 0x7d6, 9, 0x14, 3);
 }
@@ -1747,7 +1748,8 @@ extern "C" void *SeasonValuePanel_New(void *arg0) {
 #pragma cplusplus reset
 void SeasonValuePanel_Build(void *arg0) {
     *(void **)((u8 *)arg0 + 0xDC) = SeasonValueDisplay_New();
-    SeasonValueDisplay_SetLabelAndPosition(*(void **)((u8 *)arg0 + 0xDC), 0x6A3, ((u8 *)lbl_1_data_156090), (*(u32 *)lbl_1_data_156098));
+    SeasonValueDisplay_SetLabelAndPosition(*(void **)((u8 *)arg0 + 0xDC), FILE_season_simulation,
+        ((u8 *)lbl_1_data_156090), (*(u32 *)lbl_1_data_156098));
 }
 
 void SeasonValuePanel_SetTargetValue(u8 *arg0) {

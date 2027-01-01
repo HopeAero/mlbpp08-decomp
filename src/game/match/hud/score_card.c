@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -281,8 +282,8 @@ void ScoreCard_Start(u8 *self, s32 a, s32 b) {
         *(s32 *)(self + 0x408) = 0;
     }
     *(f32 *)(self + 0x40C) = 0.0f;
-    *(void **)(self + 0x410) = FileData_LoadTexture(0x66F, 0x40000020);
-    *(void **)(self + 0x414) = FileData_LoadPalette(0x66F, 0x40040260);
+    *(void **)(self + 0x410) = FileData_LoadTexture(FILE_env_bigscore, 0x40000020);
+    *(void **)(self + 0x414) = FileData_LoadPalette(FILE_env_bigscore, 0x40040260);
     ((void (*)(u8 *))ScoreCard_BuildLogos)(self);
     ((void (*)(u8 *))ScoreCard_BuildEffects)(self);
     if (gMatch->phase == 6) {
@@ -374,7 +375,7 @@ void ScoreCard_Update(ScoreCard *self) {
     case 1:
         if (self->unkE34 != 0) {
             ok = 1;
-        } else if (FileLoader_Request(Engine_GetFiles(), 0x66F) != 0) {
+        } else if (FileLoader_Request(Engine_GetFiles(), FILE_env_bigscore) != 0) {
             self->unkE34 = 1;
             ok = 1;
         } else {
@@ -386,7 +387,7 @@ void ScoreCard_Update(ScoreCard *self) {
         break;
     case 2:
         if (self->unkE34 != 0) {
-            ok = FileLoader_IsLoaded(Engine_GetFiles(), 0x66F);
+            ok = FileLoader_IsLoaded(Engine_GetFiles(), FILE_env_bigscore);
         } else {
             ok = 0;
         }
@@ -812,8 +813,8 @@ void ScoreCard_BuildEffects(void *card) {
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->spark[i], x);
         Node3D_SetY(&self->spark[i], 51.0f);
-        texture = FileData_LoadTexture(0x84F, 0x40000D60);
-        palette = FileData_LoadPalette(0x84F, 0x40001FA0);
+        texture = FileData_LoadTexture(FILE_env_replay_catchy, 0x40000D60);
+        palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x40001FA0);
         for (j = 0; j < 4; j++) {
             if (self->sparkRay[i][j] == 0) {
                 Color8F80C cornerD, d, cornerC, c, cornerB, b, cornerA, a;
@@ -836,8 +837,8 @@ void ScoreCard_BuildEffects(void *card) {
         x = i == 0 ? -166.0f : 166.0f;
         Node3D_SetX(&self->ring[i], x);
         Node3D_SetY(&self->ring[i], 51.0f);
-        texture = FileData_LoadTexture(0x84F, 0x4000A480);
-        palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
+        texture = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000A480);
+        palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000E6C0);
         for (j = 0; j < 4; j++) {
             if (self->ringBig[i][j] == 0) {
                 Color8F80C cornerD, d, cornerC, c, cornerB, b, cornerA, a;
@@ -853,8 +854,8 @@ void ScoreCard_BuildEffects(void *card) {
                 RenderState_SetBlendMode(TexQuad_GetRenderState(self->ringBig[i][j]), 1);
             }
         }
-        texture = FileData_LoadTexture(0x84F, 0x40006220);
-        palette = FileData_LoadPalette(0x84F, 0x4000A460);
+        texture = FileData_LoadTexture(FILE_env_replay_catchy, 0x40006220);
+        palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000A460);
         for (j = 0; j < 4; j++) {
             if (self->ringSmall[i][j] == 0) {
                 Color8F80C cornerD, d, cornerC, c, cornerB, b, cornerA, a;
@@ -1258,8 +1259,8 @@ void ScoreCard_BuildLogos(void *card) {
     void *texture;
     void *palette;
     f32 x;
-    texture = FileData_LoadTexture(0x84F, 0x4000A480);
-    palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
+    texture = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000A480);
+    palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000E6C0);
     for (i = 0; i < 2; i++) {
         if (self->logo[i] == 0) {
             self->logo[i] = TeamWordmark_CreateIn(self->heap, 0, 0);
@@ -1303,7 +1304,7 @@ void ScoreCard_BuildLogos(void *card) {
 void ScoreCard_Release(ScoreCard *self) {
     ScoreCard_FreeParts((u8 *)self);
     if (self->unkE34 != 0) {
-        FileLoader_Release(Engine_GetFiles(), 0x66F);
+        FileLoader_Release(Engine_GetFiles(), FILE_env_bigscore);
         self->unkE34 = 0;
     }
 }

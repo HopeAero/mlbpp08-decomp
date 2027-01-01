@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1237,7 +1238,7 @@ extern "C" void TradeTeamMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus reset
 
 struct S671AEC;
-const s32 screenFiles671628[2] = { 0x368, 0 };
+const s32 screenFiles671628[2] = { FILE_season_trade, 0 };
 /* Loads the resources for the trade partner list. */
 void TradeTeamMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -1251,7 +1252,7 @@ extern void TradeTeamMenu_SetStep(void *, s32);
 /* Builds the trade partner list. */
 void TradeTeamMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x368, 0x40000B1C);
+    Screen_AddTitle(arg0, FILE_season_trade, 0x40000B1C);
     ListCursor_SetOrientation(arg0 + 0x2BA8, 1);
     fn_1_8216C(arg0 + 0x2BA8, 1);
     ListCursor_SetColumns(arg0 + 0x2BA8, 7);
@@ -1395,11 +1396,11 @@ extern "C" void TradeTeamMenu_FillDivisionTeams(S671AEC *self) {
     s32 t10[2] = { 0x40000114, 0x4000011C };
     self->m2C1C = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m2C1C, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t38, 0, 2);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t30, 0, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t28, 1, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, 0x368, t20, 1, 0);
-    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(self->m2C1C, 0x368, t1C0, 7, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, FILE_season_trade, t38, 0, 2);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, FILE_season_trade, t30, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, FILE_season_trade, t28, 1, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32))Window_AddPanelByPair)(self->m2C1C, FILE_season_trade, t20, 1, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(self->m2C1C, FILE_season_trade, t1C0, 7, 0, 0);
     for (s32 i = 0; i < 42; i++) {
         V671AEC pos;
         V671AEC mark[2];
@@ -1407,22 +1408,31 @@ extern "C" void TradeTeamMenu_FillDivisionTeams(S671AEC *self) {
         Math_ClearVec4(&mark[0]);
         Math_ClearVec4(&mark[1]);
         if (i < 21) {
-            Math_CopyVec4_F118(&pos, &((V671AEC (*)(s32, s32 *, s32, s32))SeasonLayout_GetGridCellPosition)(0x368, t18C, i, 7));
-            Math_CopyVec4_F118(&mark[0], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t18[0]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t18C[0]))));
-            Math_CopyVec4_F118(&mark[1], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t18[1]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t18C[0]))));
+            Math_CopyVec4_F118(&pos, &((V671AEC (*)(s32, s32 *, s32, s32))SeasonLayout_GetGridCellPosition)(FILE_season_trade, t18C, i, 7));
+            Math_CopyVec4_F118(&mark[0], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *,
+                void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade,
+                t18[0]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade, t18C[0]))));
+            Math_CopyVec4_F118(&mark[1], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *,
+                void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade,
+                t18[1]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade, t18C[0]))));
         } else {
-            Math_CopyVec4_F118(&pos, &((V671AEC (*)(s32, s32 *, s32, s32))SeasonLayout_GetGridCellPosition)(0x368, t180, i - 21, 7));
-            Math_CopyVec4_F118(&mark[0], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t10[0]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t180[0]))));
-            Math_CopyVec4_F118(&mark[1], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *, void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t10[1]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x368, t180[0]))));
+            Math_CopyVec4_F118(&pos, &((V671AEC (*)(s32, s32 *, s32,
+                s32))SeasonLayout_GetGridCellPosition)(FILE_season_trade, t180, i - 21, 7));
+            Math_CopyVec4_F118(&mark[0], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *,
+                void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade,
+                t10[0]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade, t180[0]))));
+            Math_CopyVec4_F118(&mark[1], &((V671AEC (*)(void *, void *))Vec_Add)(&pos, &((V671AEC (*)(void *,
+                void *))Vec_Subtract)(&((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade,
+                t10[1]), &((V671AEC (*)(s32, s32))SeasonLayout_GetPicturePosition)(FILE_season_trade, t180[0]))));
         }
         self->m2C24[i] = ((void *(*)(void *, s32, s32))SeasonTeamCell_New)((void *)Screen_GetLayer(self, 9), 1, 0);
         Pane_SetRoot(self->m2C24[i], 0);
         Pane_SetPos(self->m2C24[i], &pos);
-        self->m2CCC[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, t40[0], 0);
+        self->m2CCC[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_trade, t40[0], 0);
         Pane_SetRoot(self->m2CCC[i], 0);
         ((O671AEC *)self->m2CCC[i])->v10(0);
         Pane_SetPos(self->m2CCC[i], &mark[0]);
-        self->m2D74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), 0x368, t40[1], 0);
+        self->m2D74[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 9), FILE_season_trade, t40[1], 0);
         Pane_SetRoot(self->m2D74[i], 0);
         ((O671AEC *)self->m2D74[i])->v10(0);
         Pane_SetPos(self->m2D74[i], &mark[1]);

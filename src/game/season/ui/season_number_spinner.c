@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
@@ -614,7 +615,7 @@ extern "C" void SeasonNumberSpinner_BuildNumberDisplay(void *self_, void *arg1) 
     s32 i;
     u8 *self = (u8 *)self_;
     *(void **)(self + 0xE8) = Node_AddChild(arg1);
-    *(void **)(self + 0xEC) = Picture_AddFromFile(*(void **)(self + 0xE8), 0x29, lbl_1_data_14B628, 0);
+    *(void **)(self + 0xEC) = Picture_AddFromFile(*(void **)(self + 0xE8), FILE_season_common, lbl_1_data_14B628, 0);
     (*(Obj57C14Cs **)(self + 0xEC))->v10(0);
     if (*(s32 *)(self + 0xD8) == 0 || *(s32 *)(self + 0xD8) == 2) {
         f32 a[4] __attribute__((aligned(16)));

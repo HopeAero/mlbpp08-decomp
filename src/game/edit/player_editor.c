@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
 #include "game/screen.h"
@@ -680,7 +681,8 @@ extern s32 PlayerEditor_HasBattingForms(void *, s32);
 extern s32 PlayerEditor_FindPitchingGroup(void *, s32, u16 *);
 extern s32 PlayerEditor_FindBattingGroup(void *, s32, u16 *);
 /* the files the player editor needs, ended by 0 */
-const s32 fileIds_4FC760[9] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0x687, 0xBDD, 0xBAE, 0 };
+const s32 fileIds_4FC760[9] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate, FILE_env_special_ability,
+    FILE_env_ability_chr, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_player_edit_main, 0 };
 /* Asks for the files of the player editor. */
 void PlayerEditor_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)fileIds_4FC760, 1);
@@ -793,7 +795,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     }
     fn_1_10C98(((Scene_4FC760 *)self)->vfD0(), 1);
     MenuScreen_Build(self);
-    Screen_AddTitle(self, 0xBAE, titleId_4FC760);
+    Screen_AddTitle(self, FILE_env_player_edit_main, titleId_4FC760);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 3);
@@ -803,29 +805,29 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     Pane_SetRoot(self->windows[0], 0);
     Pane_SetRoot(self->windows[1], 0);
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B50);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B50);
     self->menu = Screen_CreatePanel((void *)self->windows[0], 0);
     Pane_SetRoot(self->menu, 0);
     ((Screen_4FC760 *)self->menu)->vf3C(150.0f, 319.0f);
     Pane_SetPosXY(self->menu, pos[0], pos[1]);
     SlideGroup_Add(self->slide, self->menu);
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B80);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B80);
     x = pos[0] - Pane_GetX(self->menu);
     y = pos[1] - Pane_GetY(self->menu);
     step = pos[1];
-    step = (f32)Layout_GetPlace(0xBAE, 0x40008B84)[1] - step;
+    step = (f32)Layout_GetPlace(FILE_env_player_edit_main, 0x40008B84)[1] - step;
     lineY = y;
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(self->menuTexts[i], 0);
-        Picture_Load(self->menuTexts[i], 0xBAE, menuIds_4FC760[i]);
+        Picture_Load(self->menuTexts[i], FILE_env_player_edit_main, menuIds_4FC760[i]);
         Screen_AttachNode(self->menuTexts[i], self->menu);
         Pane_AddPosXY(self->menuTexts[i], x, lineY);
         lineY += step;
     }
     for (; i < 12; i++) {
         Pane_SetRoot(self->menuTexts[i], 0);
-        Picture_Load(self->menuTexts[i], 0xBAE, menuIds_4FC760[i]);
+        Picture_Load(self->menuTexts[i], FILE_env_player_edit_main, menuIds_4FC760[i]);
         Screen_AttachNode(self->menuTexts[i], (void *)Screen_GetLayer(self, 7));
     }
 
@@ -833,13 +835,13 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(self->positionTexts[i], self->menu);
         Pane_SetRoot(self->positionTexts[i], 0);
-        Picture_Load(self->positionTexts[i], 0xBAE, positionIds_4FC760[i][0]);
+        Picture_Load(self->positionTexts[i], FILE_env_player_edit_main, positionIds_4FC760[i][0]);
         Pane_AddPosXY(self->positionTexts[i], x, lineY);
         ((Screen_4FC760 *)self->positionTexts[i])->vf10(0);
         if (positionIds_4FC760[1][i] != 0) {
             Screen_AttachNode(self->positionNotes[i], self->menu);
             Pane_SetRoot(self->positionNotes[i], 0);
-            Picture_Load(self->positionNotes[i], 0xBAE, positionIds_4FC760[i][1]);
+            Picture_Load(self->positionNotes[i], FILE_env_player_edit_main, positionIds_4FC760[i][1]);
             Pane_AddPosXY(self->positionNotes[i], x, lineY);
         }
         ((Screen_4FC760 *)self->positionNotes[i])->vf10(0);
@@ -854,7 +856,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(self->formTexts[i], self->menu);
         Pane_SetRoot(self->formTexts[i], 0);
-        Picture_Load(self->formTexts[i], 0xBAE, formIds_4FC760[i]);
+        Picture_Load(self->formTexts[i], FILE_env_player_edit_main, formIds_4FC760[i]);
         Pane_AddPosXY(self->formTexts[i], x, y);
         ((Screen_4FC760 *)self->formTexts[i])->vf10(0);
         if (PlayerEditor_HasBattingForms(self, i) != 0) {
@@ -875,19 +877,19 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     self->itemCount = 12;
     self->itemTexts = self->menuTexts[0];
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B54);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B54);
     self->card = Screen_CreatePanel((void *)self->windows[1], 0);
     Pane_SetRoot(self->card, 0);
     ((Screen_4FC760 *)self->card)->vf3C(331.0f, 345.0f);
     Pane_SetPosXY(self->card, pos[0], pos[1]);
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B5C);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B5C);
     self->plate = Screen_CreatePanel((void *)self->card, 1);
     Pane_SetRoot(self->plate, 0);
     ((Screen_4FC760 *)self->plate)->vf3C(308.0f, 42.0f);
     Pane_SetPosXY(self->plate, pos[0] - Pane_GetX(self->card), pos[1] - Pane_GetY(self->card));
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B64);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B64);
     self->face = Screen_CreatePanel((void *)self->card, 4);
     Pane_SetRoot(self->face, 0);
     ((Screen_4FC760 *)self->face)->vf3C(78.0f, 65.0f);
@@ -895,7 +897,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
 
     {
         u8 team;
-        pos = Layout_GetPlace(0x1F, 0x40091500);
+        pos = Layout_GetPlace(FILE_env_common, 0x40091500);
         team = Player_GetRecordTeam(PLAYER_4FC760);
         if (team == 0) {
             team = 0x99;
@@ -905,13 +907,13 @@ extern "C" void PlayerEditor_Build(void *arg0) {
         Pane_SetPosXY(self->logo, pos[0], pos[1]);
     }
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B78);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B78);
     self->name = PlayerPlate_New(self->card, 1);
     Pane_SetRoot(self->name, 0);
     Pane_SetPosXY(self->name, pos[0] - Pane_GetX(self->card), pos[1] - Pane_GetY(self->card));
     ((Screen_4FC760 *)self->name)->vf44(PLAYER_4FC760);
 
-    pos = Layout_GetPlace(0xBAE, 0x40008B7C);
+    pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B7C);
     self->position = PositionBadge_New(self->card);
     Pane_SetRoot(self->position, 0);
     Pane_SetPosXY(self->position, pos[0] - Pane_GetX(self->card), pos[1] - Pane_GetY(self->card));
@@ -919,7 +921,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
 
     {
         NumberLayout_4FC760 layout;
-        layout.file = 0xBAE;
+        layout.file = FILE_env_player_edit_main;
         layout.x = 0;
         layout.y = 0;
         layout.width = 0x23;
@@ -929,7 +931,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
         layout.digits = 0x40000020;
         layout.sign = 0x40008260;
         layout.none = 0;
-        pos = Layout_GetPlace(0xBAE, 0x40008B68);
+        pos = Layout_GetPlace(FILE_env_player_edit_main, 0x40008B68);
         self->number = NumberText_CreateWithStyle(self->card, &layout, 3);
         Pane_SetRoot(self->number, 0);
         NumberText_SetAlign(self->number, 2);
@@ -940,7 +942,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(self->headingTexts[i], self->card);
         Pane_SetRoot(self->headingTexts[i], 0);
-        Picture_Load(self->headingTexts[i], 0xBAE, headingIds_4FC760[i]);
+        Picture_Load(self->headingTexts[i], FILE_env_player_edit_main, headingIds_4FC760[i]);
         Pane_AddPosXY(self->headingTexts[i], -Pane_GetX(self->card), -Pane_GetY(self->card));
     }
 
@@ -953,7 +955,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     for (i = 0; i < 13; i++) {
         Screen_AttachNode(self->infoTexts[i], self->card);
         Pane_SetRoot(self->infoTexts[i], 0);
-        Picture_Load(self->infoTexts[i], 0xBAE, infoTextIds_4FC760[i]);
+        Picture_Load(self->infoTexts[i], FILE_env_player_edit_main, infoTextIds_4FC760[i]);
         Pane_AddPosXY(self->infoTexts[i], -Pane_GetX(self->card), -Pane_GetY(self->card));
     }
     Pane_SetPosXY(self->infoTexts[3], Pane_GetX(self->infoTexts[7]), Pane_GetY(self->infoTexts[7]));
@@ -961,17 +963,17 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     Pane_SetPosXY(self->infoTexts[5], Pane_GetX(self->infoTexts[9]), Pane_GetY(self->infoTexts[9]));
     Pane_SetPosXY(self->infoTexts[6], Pane_GetX(self->infoTexts[10]), Pane_GetY(self->infoTexts[10]));
 
-    self->infoIds[0] = (s32)FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(PLAYER_4FC760)]);
+    self->infoIds[0] = (s32)FileData_LoadPalette(FILE_env_player_edit_main, batIds_4FC760[Player_GetBatType(PLAYER_4FC760)]);
     self->infoArgs[0].count = 1;
     self->infoArgs[0].ids = &self->infoIds[0];
     Picture_SetPalettes(self->infoTexts[3], &self->infoArgs[0]);
 
     if (Player_GetMainPosition(PLAYER_4FC760) == 2) {
-        Picture_Load(self->infoTexts[4], 0xBAE, catcherTextId_4FC760);
+        Picture_Load(self->infoTexts[4], FILE_env_player_edit_main, catcherTextId_4FC760);
         Pane_SetPosXY(self->infoTexts[4], Pane_GetX(self->infoTexts[8]), Pane_GetY(self->infoTexts[8]));
-        self->infoIds[1] = (s32)FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
+        self->infoIds[1] = (s32)FileData_LoadPalette(FILE_env_player_edit_main, mittIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
     } else {
-        self->infoIds[1] = (s32)FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
+        self->infoIds[1] = (s32)FileData_LoadPalette(FILE_env_player_edit_main, gloveIds_4FC760[Player_GetGloveColor(PLAYER_4FC760)]);
     }
     self->infoArgs[1].count = 1;
     self->infoArgs[1].ids = &self->infoIds[1];
@@ -980,7 +982,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     if (Player_GetAccessory1(PLAYER_4FC760) == 0) {
         ((Screen_4FC760 *)self->infoTexts[5])->vf10(0);
     } else {
-        self->infoIds[2] = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(PLAYER_4FC760)]);
+        self->infoIds[2] = (s32)FileData_LoadPalette(FILE_env_player_edit_main, bandIds_4FC760[Player_GetAccessory1(PLAYER_4FC760)]);
         self->infoArgs[2].count = 1;
         self->infoArgs[2].ids = &self->infoIds[2];
         Picture_SetPalettes(self->infoTexts[5], &self->infoArgs[2]);
@@ -988,7 +990,7 @@ extern "C" void PlayerEditor_Build(void *arg0) {
     if (Player_GetAccessory2(PLAYER_4FC760) == 0) {
         ((Screen_4FC760 *)self->infoTexts[6])->vf10(0);
     } else {
-        self->infoIds[3] = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(PLAYER_4FC760)]);
+        self->infoIds[3] = (s32)FileData_LoadPalette(FILE_env_player_edit_main, bandIds_4FC760[Player_GetAccessory2(PLAYER_4FC760)]);
         self->infoArgs[3].count = 1;
         self->infoArgs[3].ids = &self->infoIds[3];
         Picture_SetPalettes(self->infoTexts[6], &self->infoArgs[3]);
@@ -1211,23 +1213,28 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         (*(V4FDA4CPreview **)(arg0 + 0x5A14))->vf44(player);
                         PositionBadge_SetPosition(((PlayerEditor *)arg0)->positionBadge, Player_GetMainPosition(player));
                         NumberText_SetUniformNumber(((PlayerEditor *)arg0)->numberText, Player_GetUniformNumber(player), 0);
-                        ((PlayerEditor *)arg0)->unkC650 = (s32)FileData_LoadPalette(0xBAE, batIds_4FC760[Player_GetBatType(player)]);
+                        ((PlayerEditor *)arg0)->unkC650 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
+                            batIds_4FC760[Player_GetBatType(player)]);
                         if (Player_GetMainPosition(((u8 *)EditSession_Get() + 0x24)) == 2) {
-                            ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(0xBAE, mittIds_4FC760[Player_GetGloveColor(player)]);
+                            ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
+                                mittIds_4FC760[Player_GetGloveColor(player)]);
                         } else {
-                            ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(0xBAE, gloveIds_4FC760[Player_GetGloveColor(player)]);
+                            ((PlayerEditor *)arg0)->unkC654 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
+                                gloveIds_4FC760[Player_GetGloveColor(player)]);
                         }
                         if (Player_GetAccessory1(((u8 *)EditSession_Get() + 0x24)) == 0) {
                             ((V4FDA24 *)(arg0 + 0x4E00))->vf10(0);
                         } else {
                             ((V4FDA24 *)(arg0 + 0x4E00))->vf10(1);
-                            ((PlayerEditor *)arg0)->unkC658 = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory1(player)]);
+                            ((PlayerEditor *)arg0)->unkC658 = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
+                                bandIds_4FC760[Player_GetAccessory1(player)]);
                         }
                         if (Player_GetAccessory2(((u8 *)EditSession_Get() + 0x24)) == 0) {
                             ((V4FDA24 *)(arg0 + 0x4F00))->vf10(0);
                         } else {
                             ((V4FDA24 *)(arg0 + 0x4F00))->vf10(1);
-                            ((PlayerEditor *)arg0)->unkC65C = (s32)FileData_LoadPalette(0xBAE, bandIds_4FC760[Player_GetAccessory2(player)]);
+                            ((PlayerEditor *)arg0)->unkC65C = (s32)FileData_LoadPalette(FILE_env_player_edit_main,
+                                bandIds_4FC760[Player_GetAccessory2(player)]);
                         }
                         break;
                     }

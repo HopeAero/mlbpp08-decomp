@@ -1,5 +1,6 @@
 /* Functions from 0x0023BFB4 to 0x0023CFE4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -84,7 +85,7 @@ static inline void loadLabelPalette(s32 index) {
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
-    lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
+    lbl_1_bss_E970[index] = FileData_LoadPalette(FILE_env_arrange_teamlogo, id);
 }
 extern void *lbl_1_data_61848[];
 extern void *lbl_1_data_617E0[];
@@ -371,7 +372,7 @@ extern "C" void TeamCell_Build(void *arg0) {
 
     s32 id = lbl_1_data_617D0[menu->unkE8];
     if (id != 0) {
-        s16 *pos = Layout_GetPlace(0xBDD, id);
+        s16 *pos = Layout_GetPlace(FILE_env_team_logo_bg, id);
         Pane_SetPosXY(menu->unkE4, pos[0], pos[1]);
     }
     menu->vf44(menu->unkEC);
@@ -385,7 +386,7 @@ extern "C" void TeamCell_Build(void *arg0) {
     Screen_AttachNode(q, menu);
     Pane_SetRoot(menu->unkE0, 0);
     menu->unkE0->vf10(0);
-    Picture_Load(menu->unkE0, 0xBDD, texts[3]);
+    Picture_Load(menu->unkE0, FILE_env_team_logo_bg, texts[3]);
 }
 #pragma cplusplus reset
 #pragma pop
@@ -446,7 +447,7 @@ void TeamCell_SetColor(void *arg0, s32 arg1) {
     } else {
         v = tbl[2];
     }
-    Picture_Load(M2C_FIELD(arg0, void **, 0xDC), 0xBDD, v);
+    Picture_Load(M2C_FIELD(arg0, void **, 0xDC), FILE_env_team_logo_bg, v);
 }
 
 #pragma cplusplus on
@@ -562,7 +563,7 @@ s32 LogoText_Init(void *arg0, s32 arg1, s16 arg2) {
         return 0;
     }
     memset(self->x138, 0, 0x34);
-    self->textureBuffer[0] = FileData_LoadTexture(0x21A, 0x40000020);
+    self->textureBuffer[0] = FileData_LoadTexture(FILE_env_arrange_teamlogo, 0x40000020);
     for (i = 0; i < 12; i++) {
         loadLabelPalette(i);
     }

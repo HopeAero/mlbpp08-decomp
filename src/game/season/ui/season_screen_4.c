@@ -1,5 +1,6 @@
 /* Functions from 0x00576F60 to 0x005786A0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -570,7 +571,7 @@ extern "C" void SeasonScreen_GoToQueuedScene(VObj577 *);
 #pragma cplusplus reset
 /* Adds a shared text label to the help display. */
 void SeasonScreen_AddHelpLabel(void *arg0, s32 arg1, u8 arg2) {
-    Screen_AddHelpLabel(arg0, arg1, 0x29, lbl_1_rodata_3A790[arg2]);
+    Screen_AddHelpLabel(arg0, arg1, FILE_season_common, lbl_1_rodata_3A790[arg2]);
 }
 
 #pragma dont_inline on
@@ -1045,9 +1046,10 @@ void SeasonFileList_AddFileId(void *arg0_, void *arg1_) {
 
 #pragma dont_inline on
 
-const s32 lbl_1_rodata_3A828[4] = { 1671, 3037, 537, 0 };
-const s32 lbl_1_rodata_3A838[4] = { 308, 1673, 0, 0 };
-const s32 lbl_1_rodata_3A848[6] = { 3399, 3401, 1700, 2665, 3397, 0 };
+const s32 lbl_1_rodata_3A828[4] = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
+const s32 lbl_1_rodata_3A838[4] = { FILE_env_ability_block, FILE_env_ability_chr, 0, 0 };
+const s32 lbl_1_rodata_3A848[6] = { FILE_season_parts_character_spout, FILE_season_parts_character_common,
+    FILE_season_mask, FILE_season_window_message, FILE_season_parts_character_secretary, 0 };
 
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_RunState(void *);

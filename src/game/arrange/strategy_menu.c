@@ -1,5 +1,6 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -243,7 +244,7 @@ extern "C" void StrategyMenu_Release(void *arg0) {
 }
 #pragma cplusplus reset
 
-const u32 lbl_1_rodata_610[3] = { 0x1F, 0x95A, 0 };
+const u32 lbl_1_rodata_610[3] = { FILE_env_common, FILE_env_arrange_appoint_teamplan, 0 };
 const u32 lbl_1_rodata_620[4] = { 0x28, 0x29, 0x2A, 0x2B };
 const u32 lbl_1_rodata_630[3] = { 0x2C, 0x2D, 0x2E };
 const u32 lbl_1_rodata_63C[3] = { 0x2F, 0x30, 0x31 };
@@ -540,7 +541,7 @@ extern "C" void StrategyMenu_BuildButtons(void *a0) {
     s32 i;
     Obj2495C *arg0 = (Obj2495C *)a0;
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x95A, 0x400000A0);
+    Layout_LoadPoint(pos, FILE_env_arrange_appoint_teamplan, 0x400000A0);
     arg0->unk2940 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 3), 0);
     Pane_SetRoot(arg0->unk2940, 0);
     ((VObj2495C *)arg0->unk2940)->v3C(87.0f, 127.0f);
@@ -549,11 +550,11 @@ extern "C" void StrategyMenu_BuildButtons(void *a0) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(arg0->items[i], (void *)Screen_GetLayer(arg0, 10));
         Pane_SetRoot(arg0->items[i], 0);
-        Picture_Load(arg0->items[i], 0x95A, ids[i]);
+        Picture_Load(arg0->items[i], FILE_env_arrange_appoint_teamplan, ids[i]);
     }
     Screen_AttachNode(arg0->unk2C20, (void *)Screen_GetLayer(arg0, 10));
     Pane_SetRoot(arg0->unk2C20, 0);
-    Picture_Load(arg0->unk2C20, 0x95A, 0x40001020);
+    Picture_Load(arg0->unk2C20, FILE_env_arrange_appoint_teamplan, 0x40001020);
 }
 #pragma cplusplus reset
 /* pictures of the values: how strong the computer plays, and the three-way options */
@@ -608,9 +609,9 @@ extern "C" void StrategyMenu_BuildOptions(void *arg0) {
     Math_ClearVec4(&first);
     Math_ClearVec4(&second);
     Math_ClearVec4(&third);
-    Layout_LoadPoint(&first, 0x95A, 0x400000A4);
-    Layout_LoadPoint(&second, 0x95A, 0x400000A8);
-    Layout_LoadPoint(&third, 0x95A, 0x400000AC);
+    Layout_LoadPoint(&first, FILE_env_arrange_appoint_teamplan, 0x400000A4);
+    Layout_LoadPoint(&second, FILE_env_arrange_appoint_teamplan, 0x400000A8);
+    Layout_LoadPoint(&third, FILE_env_arrange_appoint_teamplan, 0x400000AC);
     step = third.y - second.y;
     for (i = 0; i < 8; i++) {
         Row_24ABC *row;
@@ -623,18 +624,18 @@ extern "C" void StrategyMenu_BuildOptions(void *arg0) {
             y = second.y + step * (f32)(i - 1);
         }
         row = &rows[i];
-        Screen_AddPictureGroupAt(arg0, 0x95A, row->frame, 2, x, y);
+        Screen_AddPictureGroupAt(arg0, FILE_env_arrange_appoint_teamplan, row->frame, 2, x, y);
         Math_ClearVec4(&captionPlace);
-        Layout_LoadPoint(&captionPlace, 0x95A, row->captionPlace);
-        Screen_AddPictureAt(arg0, 0x95A, s_captions_24ABC[i], 2, x + captionPlace.x, y + captionPlace.y);
+        Layout_LoadPoint(&captionPlace, FILE_env_arrange_appoint_teamplan, row->captionPlace);
+        Screen_AddPictureAt(arg0, FILE_env_arrange_appoint_teamplan, s_captions_24ABC[i], 2, x + captionPlace.x, y + captionPlace.y);
         Math_ClearVec4(&valuePlace);
-        Layout_LoadPoint(&valuePlace, 0x95A, row->valuePlace);
+        Layout_LoadPoint(&valuePlace, FILE_env_arrange_appoint_teamplan, row->valuePlace);
         Screen_AttachNode(self->values[i], (void *)Screen_GetLayer(arg0, 9));
         Pane_SetRoot(self->values[i], 0);
         Pane_SetPosXY(self->values[i], x + valuePlace.x, y + valuePlace.y);
         Math_ClearVec4(&cursor);
         Math_ClearVec4(&cursorPlace);
-        Layout_LoadPoint(&cursorPlace, 0x95A, row->cursorPlace);
+        Layout_LoadPoint(&cursorPlace, FILE_env_arrange_appoint_teamplan, row->cursorPlace);
         cursor.x = x + cursorPlace.x;
         cursor.y = y + cursorPlace.y;
         StrategyOption_Set(self->options[i], self->values[i], row->pictures, row->count, &cursor);
@@ -649,7 +650,7 @@ void StrategyMenu_BuildHelp(void *arg0) {
     StrategyMenu *self = (StrategyMenu *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x95A, 0x400000D4);
+    Layout_LoadPoint(pos, FILE_env_arrange_appoint_teamplan, 0x400000D4);
     self->helpBox = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
     Pane_SetRoot(self->helpBox, 0);
     Pane_SetPosXY(self->helpBox, pos[0], pos[1]);
@@ -719,7 +720,8 @@ void StrategyOption_SetValue(void *arg0, s32 arg1) {
 /* Shows the picture of the value of a setting. */
 void StrategyOption_Draw(void *arg0) {
     Picture_SetAutoPos(*(void **)((char *)arg0 + 0x10), 0);
-    Picture_Load(*(void **)((char *)arg0 + 0x10), 0x95A, (*(u32 **)((char *)arg0 + 0xC))[*(s32 *)((char *)arg0 + 8)]);
+    Picture_Load(*(void **)((char *)arg0 + 0x10), FILE_env_arrange_appoint_teamplan,
+        (*(u32 **)((char *)arg0 + 0xC))[*(s32 *)((char *)arg0 + 8)]);
 }
 
 extern void Screen_EndSheet(void *);

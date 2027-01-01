@@ -632,12 +632,12 @@ void *StadiumTree_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Prepares the tree that tells which pieces of the stadium the camera may see. */
-void StadiumTree_Load(void *self, s32 arg1, s32 arg2) {
+void StadiumTree_Load(void *self, s32 file, s32 arg2) {
     u32 *arg0 = (u32 *)self;
     u32 *src = (u32 *)arg2;
     arg0[3] = src[0];
-    arg0[0] = (u32)FileData_GetAddress(arg1, src[2]);
-    arg0[1] = (u32)FileData_GetAddress(arg1, src[3]);
+    arg0[0] = (u32)FileData_GetAddress(file, src[2]);
+    arg0[1] = (u32)FileData_GetAddress(file, src[3]);
     arg0[2] = (u32)Memory_NewArray(arg0[3]);
     memset((void *)arg0[2], -1, arg0[3]);
 }

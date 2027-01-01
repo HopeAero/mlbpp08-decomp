@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -228,17 +229,17 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     p->unk3C = m;
     Screen_AttachNode(p->unk3C, p->unk38);
     p->unk40 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup((void *)p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][0]);
-    SurfBuilder_AddGroup((void *)p->unk40, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][1]);
+    SurfBuilder_AddGroup((void *)p->unk40, FILE_ScsMate, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][0]);
+    SurfBuilder_AddGroup((void *)p->unk40, FILE_ScsMate, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->unk140][1]);
     p->unk44 = (void *)Picture_AddFromImage((void *)p->unk3C, (void *)((s32)SurfBuilder_Build((void *)p->unk40, 1)), 0);
     p->unk150 = 0;
     for (i = 0; i < 2; i++) {
         p->unk50[i] = (void *)Picture_AddEmpty(p->unk3C);
         p->unk150++;
     }
-    Picture_Load(p->unk50[0], 0x10AF, 0x4000DCC0);
+    Picture_Load(p->unk50[0], FILE_ScsMateParts, 0x4000DCC0);
     Pane_SetPosXY(p->unk50[0], 487.0f, 121.0f);
-    Picture_Load(p->unk50[1], 0x10AF, 0x4000DD40);
+    Picture_Load(p->unk50[1], FILE_ScsMateParts, 0x4000DD40);
     Pane_SetPosXY(p->unk50[1], 487.0f, 121.0f);
     p->unk48 = (s32)SurfBuilder_Create(0x40);
     if (gGameState[0x2B8] <= 1) {
@@ -266,8 +267,8 @@ extern "C" int SuccessMateList_Build(void *arg0) {
     if (m != 0) {
         SuccessTabButtons_Place(m, 1, p->unk44, 0x16, 0x44, 0x1CC, 0x44);
     }
-    p->unk138 = SuccessMateList_CreateArrow((s32)p, (s32)p->unk3C, 0x10AF, 0x4000DD88, 0x4000DDD0, 8, 0, 487.0f, 111.0f);
-    p->unk13C = SuccessMateList_CreateArrow((s32)p, (s32)p->unk3C, 0x10AF, 0x4000DE18, 0x4000DE60, 8, 0, 487.0f, 402.0f);
+    p->unk138 = SuccessMateList_CreateArrow((s32)p, (s32)p->unk3C, FILE_ScsMateParts, 0x4000DD88, 0x4000DDD0, 8, 0, 487.0f, 111.0f);
+    p->unk13C = SuccessMateList_CreateArrow((s32)p, (s32)p->unk3C, FILE_ScsMateParts, 0x4000DE18, 0x4000DE60, 8, 0, 487.0f, 402.0f);
     Pane_SetPosXY(p->unk44, 13.0f, 93.0f);
     SuccessMateList_Sort(p, 0);
     SuccessMateList_Refresh(p);
@@ -277,11 +278,11 @@ extern "C" int SuccessMateList_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 /* Creates one of the arrows that show there is more list. */
-void *SuccessMateList_CreateArrow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 arg7, f32 arg8) {
+void *SuccessMateList_CreateArrow(s32 arg0, s32 arg1, s32 file, s32 offset, s32 arg4, s32 arg5, s32 arg6, f32 arg7, f32 arg8) {
     extern void *BlinkPicture_CreateFromPictures(void *, f32, f32, s32, s32, s32, s32, s32, s32);
     void *p = Memory_New(0x260);
     if (p != 0) {
-        p = BlinkPicture_CreateFromPictures(p, arg7, arg8, arg1, arg2, arg3, arg4, arg5, arg6);
+        p = BlinkPicture_CreateFromPictures(p, arg7, arg8, arg1, file, offset, arg4, arg5, arg6);
     }
     Task_Start(p, (void *)arg0, -1);
     *(void **)((u8 *)p + 0x258) = p;
@@ -456,9 +457,9 @@ void SuccessMateList_Refresh(void *arg0) {
     s32 i;
     S *p = (S *)arg0;
     SurfBuilder_Clear(p->spr);
-    ((s32 (*)())SurfBuilder_AddGroup)(p->spr, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->page][0]);
-    ((s32 (*)())SurfBuilder_AddGroup)(p->spr, 0x10AE, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->page][1]);
-    ((s32 (*)())Picture_Load)(p->w, 0x10AE, ((s32 (*)())SurfBuilder_Build)(p->spr, 1));
+    ((s32 (*)())SurfBuilder_AddGroup)(p->spr, FILE_ScsMate, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->page][0]);
+    ((s32 (*)())SurfBuilder_AddGroup)(p->spr, FILE_ScsMate, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->page][1]);
+    ((s32 (*)())Picture_Load)(p->w, FILE_ScsMate, ((s32 (*)())SurfBuilder_Build)(p->spr, 1));
     for (i = 0; i < 5; i++) {
         Pane_SetPosXY(p->x58[i], *(f32 *)&lbl_1_rodata_184B8, (f32)(0x68 + i * 0x4E));
         SuccessMateList_FillRow(p, i, p->first + i);

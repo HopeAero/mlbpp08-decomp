@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -206,7 +207,7 @@ void *InjuriesPanel_Destroy(void *arg0, int arg1) {
 }
 
 struct Scenes5E9714 { s32 a, b, c; };
-__declspec(section ".rodata") static struct Scenes5E9714 scenes_5E9714 = { 0xD99, 0xFA4, 0 };
+__declspec(section ".rodata") static struct Scenes5E9714 scenes_5E9714 = { FILE_season_event_injury, FILE_stats_pawa_code, 0 };
 void InjuriesPanel_RequestFiles(void* arg0) {
     struct Unk12 { s32 a; s32 b; s32 c; };
     struct Scenes5E9714 s = scenes_5E9714;
@@ -252,17 +253,17 @@ extern "C" void InjuriesPanel_Build(void *self_) {
     Math_ClearVec4(&b);
     Math_ClearVec4(&d);
     V5E9754 v;
-    SeasonLayout_GetPicturePosition(&v, 0xd99, t8.a);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_event_injury, t8.a);
     Math_CopyVec4_F118(&a, &v);
     V5E9754 w;
-    SeasonLayout_GetPicturePosition(&w, 0xd99, t8.b);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_event_injury, t8.b);
     Math_CopyVec4_F118(&d, &w);
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        SeasonLayout_GetGridCellPosition(&x, 0xd99, &t18, i, 3);
+        SeasonLayout_GetGridCellPosition(&x, FILE_season_event_injury, &t18, i, 3);
         WindowHolder_Set(&self->a[i], Window_New(TalkPanel_GetContent(self)));
-        Window_AddText(WindowHolder_Access(&self->a[i]), 0xd99, 0x40000204, 0, 0);
+        Window_AddText(WindowHolder_Access(&self->a[i]), FILE_season_event_injury, 0x40000204, 0, 0);
         Pane_SetPos(WindowHolder_Access(&self->a[i]), &x);
         ((O5E9754 *)WindowHolder_Access(&self->a[i]))->v10(0);
         PlayerRowHolder_Set(&self->b[i], PlayerNameCard_New(WindowHolder_Get(&self->a[i])));
@@ -273,7 +274,7 @@ extern "C" void InjuriesPanel_Build(void *self_) {
         Pane_SetRoot(LabelHolder_Access(&self->m[i]), 0);
         ((O5E9754 *)LabelHolder_Access(&self->m[i]))->v10(0);
         V5E9754 y;
-        SeasonLayout_GetPicturePosition(&y, 0xd99, t24);
+        SeasonLayout_GetPicturePosition(&y, FILE_season_event_injury, t24);
         Pane_AddPos(LabelHolder_Access(&self->m[i]), &y);
     }
     SeasonMessage_GetQueue();

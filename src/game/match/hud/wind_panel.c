@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -183,13 +184,13 @@ void WindPanel_Build(void *arg0) {
     Pane_SetRoot(p + 0xE0, 0);
     *(s32 *)(p + 0x1C0) = AnimatedSprite_New(*(s32 *)(p + 0xDC), p + 0xE0);
     Pane_SetRoot((void *)*(s32 *)(p + 0x1C0), 0);
-    AnimatedSprite_SetData((u8 *)(*(s32 *)(p + 0x1C0)), 0x78, lbl_1_data_13F00[0], 0x78, lbl_1_data_13F20);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(p + 0x1C0)), FILE_env_game, lbl_1_data_13F00[0], FILE_env_game, lbl_1_data_13F20);
     fn_1_21CC4(*(s32 *)(p + 0x1C0), 0.5f);
     *(void **)(p + 0x1C4) = NumberText_Create(p + 0xE0, 1, 1);
     Pane_SetRoot(*(void **)(p + 0x1C4), 0);
     NumberText_SetValue((void *)(*(s32 *)(p + 0x1C4)), 0, 1, 0);
     NumberText_SetAlign(*(void **)(p + 0x1C4), 1);
-    pos = Layout_GetPlace(0x78, lbl_1_data_13F24);
+    pos = Layout_GetPlace(FILE_env_game, lbl_1_data_13F24);
     Pane_SetPosXY(*(void **)(p + 0x1C4), (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset
@@ -201,7 +202,8 @@ void WindPanel_Build(void *arg0) {
 extern "C" void WindPanel_SetWind(u8 *arg0, s32 arg1, u8 arg2) {
     extern void NumberText_SetValue(void *, s32, s32, s32);
     ((VObjC9C88 *)(arg0 + 0xe0))->v10(arg1 != 0);
-    AnimatedSprite_SetData((u8 *)(*(s32 *)(arg0 + 0x1c0)), 0x78, lbl_1_data_13F00[arg2], 0x78, ((s32 *)&lbl_1_data_13F20)[0]);
+    AnimatedSprite_SetData((u8 *)(*(s32 *)(arg0 + 0x1c0)), FILE_env_game, lbl_1_data_13F00[arg2], FILE_env_game,
+        ((s32 *)&lbl_1_data_13F20)[0]);
     NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x1c4)), arg1, 1, 0);
 }
 #pragma pool_data reset
@@ -218,7 +220,7 @@ void* Button_Destroy(void* arg0, int arg1) {
 
 #pragma scheduling off
 /* Changes the picture of a button of a screen. */
-void Button_SetPicture(u8 *arg0, void *arg1, void *arg2) {
+void Button_SetPicture(u8 *arg0, void *file, void *offset) {
     PictureGroup_Load(*(s32 *)(arg0 + 0xdc));
 }
 #pragma scheduling reset

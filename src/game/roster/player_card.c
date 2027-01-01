@@ -1,5 +1,6 @@
 /* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"
 #include "game/roster/player_traits.h"
 #include "game/roster/player.h"
@@ -2133,19 +2134,19 @@ void PlayerCard_BuildPitching(void *self, void *parent) {
     s32 *p;
     OBJ(0x174) = SurfBuilder_Create(0x40);
     for (p = pitcherMsg_2330; (i = *p) != 0; p++) {
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, i);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, i);
     }
     if (Input_GetControllerType(*(s32 *)((u8 *)self + 0x3C)) == 3) {
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001538);
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001580);
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x400015C8);
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001610);
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001658);
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x400016A0);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x40001538);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x40001580);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x400015C8);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x40001610);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x40001658);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x400016A0);
     } else {
-        SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x40001720);
+        SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x40001720);
     }
-    SurfBuilder_AddFromFile(OBJ(0x174), 0x134, 0x400010F8);
+    SurfBuilder_AddFromFile(OBJ(0x174), FILE_env_ability_block, 0x400010F8);
     Screen_AttachNode((u8 *)self + 0x190, parent);
     Pane_SetRoot((u8 *)self + 0x190, 0);
     Picture_SetData((u8 *)self + 0x190, (void *)((s32)SurfBuilder_Build((void *)OBJ(0x174), 1)));
@@ -2153,32 +2154,32 @@ void PlayerCard_BuildPitching(void *self, void *parent) {
     Pane_SetRoot(OBJ(0x890), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0x890), 1);
     NumberText_SetColor(OBJ(0x890), 3);
-    v = Layout_GetPlace(0x134, 0x400000D8);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000D8);
     SETPOS(OBJ(0x890), v);
     OBJ(0x894) = NumberText_Create(parent, 1, 3);
     Pane_SetRoot(OBJ(0x894), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0x894), 1);
     NumberText_SetColor(OBJ(0x894), 3);
-    v = Layout_GetPlace(0x134, 0x400000DC);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000DC);
     SETPOS(OBJ(0x894), v);
     Screen_AttachNode((u8 *)self + 0x8A0, parent);
     Pane_SetRoot((u8 *)self + 0x8A0, 0);
     Picture_SetAutoPos((u8 *)self + 0x8A0, 0);
-    v = Layout_GetPlace(0x134, 0x400000E4);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000E4);
     SETPOS((u8 *)self + 0x8A0, v);
     Screen_AttachNode((u8 *)self + 0x9A0, parent);
     Pane_SetRoot((u8 *)self + 0x9A0, 0);
     Picture_SetAutoPos((u8 *)self + 0x9A0, 0);
-    v = Layout_GetPlace(0x134, 0x400000E8);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000E8);
     SETPOS((u8 *)self + 0x9A0, v);
     for (i = 0; i < 3; i++) {
         ((S2330 *)self)->aa0[i] = GradeIcon_CreateIn(parent);
         Pane_SetRoot(((S2330 *)self)->aa0[i], 0);
-        v = Layout_GetPlace(0x134, gradePos_2330[i]);
+        v = Layout_GetPlace(FILE_env_ability_block, gradePos_2330[i]);
         SETPOS(((S2330 *)self)->aa0[i], v);
     }
     OBJ(0xAAC) = PitchChart_CreateIn(self, parent);
-    v = Layout_GetPlace(0x134, 0x400000EC);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000EC);
     PitchChart_SetPos(OBJ(0xAAC), v[0], v[1]);
 }
 #undef OBJ
@@ -2198,26 +2199,26 @@ void PlayerCard_BuildPitcherProfile(void *self_, void *arg) {
     s32 *p;
     *(void **)(self + 0x178) = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_58; *p != 0; p++) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, *p);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, *p);
     }
     if (((s32 (*)())Input_GetControllerType)(*(s32 *)(self + 0x3C)) == 3) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B768);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001AEEC);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B7B0);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B7F8);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B840);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B888);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001B8D0);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B768);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001AEEC);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B7B0);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B7F8);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B840);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B888);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001B8D0);
     } else {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001BCD4);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001BD1C);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001BD64);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001BC68);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001BCD4);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001BD1C);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001BD64);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001BC68);
     }
     if (*(s32 *)(self + 0x40) == 0) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001AF34);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001AF34);
     } else {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), 0x134, 0x4001AFC4);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x178), FILE_env_ability_block, 0x4001AFC4);
     }
     Screen_AttachNode(self + 0x290, arg);
     Pane_SetRoot(self + 0x290, 0);
@@ -2230,22 +2231,22 @@ void PlayerCard_BuildPitcherContract(void *self_, void *arg) {
     s32 *p;
     *(void **)(self + 0x17c) = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_90; *p != 0; p++) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, *p);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, *p);
     }
     if (((s32 (*)())Input_GetControllerType)(*(s32 *)(self + 0x3C)) == 3) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CC60);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CBA4);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CBEC);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CCA8);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CCF0);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CD38);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CD80);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CDC8);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CC60);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CBA4);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CBEC);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CCA8);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CCF0);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CD38);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CD80);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CDC8);
     } else {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001BD1C);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001BD64);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x4001CBEC);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), 0x134, 0x40001720);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001BD1C);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001BD64);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x4001CBEC);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x17c), FILE_env_ability_block, 0x40001720);
     }
     Screen_AttachNode(self + 0x390, arg);
     Pane_SetRoot(self + 0x390, 0);
@@ -2266,17 +2267,17 @@ void PlayerCard_BuildBatting(void *self, void *parent) {
     s32 i;
     OBJ(0x180) = SurfBuilder_Create(0x40);
     for (i = 0; (msg = batterMsg_2A48[i]) != 0; i++) {
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, msg);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, msg);
     }
     if (Input_GetControllerType(*(s32 *)((u8 *)self + 0x3C)) == 3) {
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E490);
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E4D8);
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E520);
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E568);
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E5B0);
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E5F8);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E490);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E4D8);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E520);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E568);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E5B0);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E5F8);
     } else {
-        SurfBuilder_AddFromFile(OBJ(0x180), 0x134, 0x4001E678);
+        SurfBuilder_AddFromFile(OBJ(0x180), FILE_env_ability_block, 0x4001E678);
     }
     Screen_AttachNode((u8 *)self + 0x490, parent);
     Pane_SetRoot((u8 *)self + 0x490, 0);
@@ -2284,37 +2285,37 @@ void PlayerCard_BuildBatting(void *self, void *parent) {
     for (i = 0; i < 7; i++) {
         ((S2A48 *)self)->a[i] = GradeIcon_CreateIn(parent);
         Pane_SetRoot(((S2A48 *)self)->a[i], 0);
-        v = Layout_GetPlace(0x134, gradePos_2A48[i]);
+        v = Layout_GetPlace(FILE_env_ability_block, gradePos_2A48[i]);
         SETPOS(((S2A48 *)self)->a[i], v);
     }
     OBJ(0xACC) = NumberText_Create(parent, 2, 3);
     Pane_SetRoot(OBJ(0xACC), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0xACC), 1);
     NumberText_SetColor(OBJ(0xACC), 3);
-    v = Layout_GetPlace(0x134, 0x4001D240);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x4001D240);
     SETPOS(OBJ(0xACC), v);
     OBJ(0xAD0) = NumberText_Create(parent, 2, 4);
     Pane_SetRoot(OBJ(0xAD0), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0xAD0), 1);
     NumberText_SetColor(OBJ(0xAD0), 3);
-    v = Layout_GetPlace(0x134, 0x4001D244);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x4001D244);
     SETPOS(OBJ(0xAD0), v);
     OBJ(0xAD4) = NumberText_Create(parent, 2, 3);
     Pane_SetRoot(OBJ(0xAD4), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0xAD4), 1);
     NumberText_SetColor(OBJ(0xAD4), 3);
-    v = Layout_GetPlace(0x134, 0x4001D248);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x4001D248);
     SETPOS(OBJ(0xAD4), v);
     OBJ(0xAD8) = NumberText_Create(parent, 2, 3);
     Pane_SetRoot(OBJ(0xAD8), 0);
     NumberText_SetAlign((UnkBits_1_2714 *)OBJ(0xAD8), 1);
     NumberText_SetColor(OBJ(0xAD8), 3);
-    v = Layout_GetPlace(0x134, 0x4001D24C);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x4001D24C);
     SETPOS(OBJ(0xAD8), v);
     for (i = 0; i < 3; i++) {
         ((S2A48 *)self)->b[i] = GradeIcon_CreateIn(parent);
         Pane_SetRoot(((S2A48 *)self)->b[i], 0);
-        v = Layout_GetPlace(0x134, extraPos_2A48[i]);
+        v = Layout_GetPlace(FILE_env_ability_block, extraPos_2A48[i]);
         SETPOS(((S2A48 *)self)->b[i], v);
     }
 }
@@ -2330,26 +2331,26 @@ void PlayerCard_BuildBatterProfile(void *self_, void *arg) {
     s32 *p;
     *(void **)(self + 0x184) = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_178; *p != 0; p++) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, *p);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, *p);
     }
     if (((s32 (*)())Input_GetControllerType)(*(s32 *)(self + 0x3C)) == 3) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F42C);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F26C);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F474);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F4BC);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F504);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F54C);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F594);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F42C);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F26C);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F474);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F4BC);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F504);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F54C);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F594);
     } else {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F710);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F680);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F6C8);
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F614);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F710);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F680);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F6C8);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F614);
     }
     if (*(s32 *)(self + 0x40) == 0) {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F2B4);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F2B4);
     } else {
-        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), 0x134, 0x4001F344);
+        ((s32 (*)())SurfBuilder_AddFromFile)(*(void **)(self + 0x184), FILE_env_ability_block, 0x4001F344);
     }
     Screen_AttachNode(self + 0x590, arg);
     Pane_SetRoot(self + 0x590, 0);
@@ -2364,23 +2365,23 @@ void PlayerCard_BuildBatterContract(void *arg0, void *arg1) {
 
     *(void **)(self + 0x188) = SurfBuilder_Create(0x40);
     for (p = lbl_1_data_1B0; *p != 0; p++) {
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, *p);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, *p);
     }
 
     if (Input_GetControllerType(*(s32 *)(self + 0x3C)) == 3) {
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x40020468);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400203AC);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400203F4);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400204B0);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400204F8);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x40020540);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x40020588);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400205D0);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x40020468);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400203AC);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400203F4);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400204B0);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400204F8);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x40020540);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x40020588);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400205D0);
     } else {
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x4001F6C8);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x4001F710);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400203F4);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x188), 0x134, 0x400206BC);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x4001F6C8);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x4001F710);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400203F4);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x188), FILE_env_ability_block, 0x400206BC);
     }
 
     Screen_AttachNode(self + 0x690, arg1);
@@ -2395,7 +2396,7 @@ void PlayerCard_BuildNameplate(void *arg0, void *arg1) {
     void (*setPos)(void *, f32, f32) = (void (*)(void *, f32, f32))Pane_SetPosXY;
     M2C_FIELD(arg0, void **, 0xAE8) = PlayerPlate_New(arg1, 1);
     Pane_SetRoot(M2C_FIELD(arg0, void **, 0xAE8), 0);
-    v = Layout_GetPlace(0x134, 0x400000E0);
+    v = Layout_GetPlace(FILE_env_ability_block, 0x400000E0);
     setPos(M2C_FIELD(arg0, void **, 0xAE8), v[0], v[1]);
 }
 #pragma opt_common_subs off
@@ -2408,7 +2409,7 @@ void PlayerCard_BuildProfile(void *self_, void *obj) {
     s32 *q; s32 n; s16 *p; s32 i; s32 v;
     *(void **)((u8 *)self_ + 0x18C) = SurfBuilder_Create(0x40);
     for (q = lbl_1_data_218; (v = *q) != 0; q++) {
-        SurfBuilder_AddFromFile(*(void **)((u8 *)self_ + 0x18C), 0x134, v);
+        SurfBuilder_AddFromFile(*(void **)((u8 *)self_ + 0x18C), FILE_env_ability_block, v);
     }
     ((void (*)(void *, void *))Screen_AttachNode)((u8 *)self_ + 0x790, obj);
     Pane_SetRoot((u8 *)self_ + 0x790, 0);
@@ -2418,30 +2419,30 @@ void PlayerCard_BuildProfile(void *self_, void *obj) {
     Pane_SetRoot(*(void **)((u8 *)self_ + 0xAEC), 0);
     Label_SetFont(*(void **)((u8 *)self_ + 0xAEC), 1);
     Text_SetLetterSpacing(*(void **)((u8 *)self_ + 0xAEC), -2);
-    p = Layout_GetPlace(0x134, 0x40019DDC);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DDC);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)((u8 *)self_ + 0xAEC), p[0], p[1]);
     *(void **)((u8 *)self_ + 0xAF0) = Label_Add(obj, 0xE, n);
     Pane_SetRoot(*(void **)((u8 *)self_ + 0xAF0), 0);
     Label_SetFont(*(void **)((u8 *)self_ + 0xAF0), 1);
     Text_SetLetterSpacing(*(void **)((u8 *)self_ + 0xAF0), -2);
-    p = Layout_GetPlace(0x134, 0x40019DE0);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DE0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)((u8 *)self_ + 0xAF0), p[0], p[1]);
     for (i = 0; i < 9; i++) {
         *(void **)((u8 *)self_ + i * 4 + 0xAF4) = GradeIcon_CreateIn(obj);
         Pane_SetRoot(*(void **)((u8 *)self_ + i * 4 + 0xAF4), 0);
-        p = Layout_GetPlace(0x134, lbl_1_data_2A4[i]);
+        p = Layout_GetPlace(FILE_env_ability_block, lbl_1_data_2A4[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)((u8 *)self_ + i * 4 + 0xAF4), p[0], p[1]);
     }
     ((void (*)(void *, void *))Screen_AttachNode)((u8 *)self_ + 0xB20, obj);
     Pane_SetRoot((u8 *)self_ + 0xB20, 0);
     Picture_SetAutoPos((u8 *)self_ + 0xB20, 0);
-    p = Layout_GetPlace(0x134, 0x40019DB4);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DB4);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)self_ + 0xB20, p[0], p[1]);
     *(void **)((u8 *)self_ + 0xC20) = NumberText_Create(obj, 2, 3);
     Pane_SetRoot(*(void **)((u8 *)self_ + 0xC20), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(*(void **)((u8 *)self_ + 0xC20), 1);
     NumberText_SetColor(*(void **)((u8 *)self_ + 0xC20), 3);
-    p = Layout_GetPlace(0x134, 0x40019DB0);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DB0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)((u8 *)self_ + 0xC20), p[0], p[1]);
 }
 #pragma opt_common_subs reset
@@ -2457,42 +2458,42 @@ void PlayerCard_BuildContract(void * self_, void * obj) {
     Pane_SetRoot(*(void **)(self + 0xC24), 0);
     Label_SetFont(*(void **)(self + 0xC24), 1);
     Text_SetLetterSpacing(*(void **)(self + 0xC24), -2);
-    p = Layout_GetPlace(0x134, 0x40019DDC);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DDC);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xC24), p[0], p[1]);
     *(void **)(self + 0xC28) = Label_Add(obj, 0xE, n);
     Pane_SetRoot(*(void **)(self + 0xC28), 0);
     Label_SetFont(*(void **)(self + 0xC28), 1);
     Text_SetLetterSpacing(*(void **)(self + 0xC28), -2);
-    p = Layout_GetPlace(0x134, 0x40019DE0);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x40019DE0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xC28), p[0], p[1]);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0xC30, obj);
     Picture_SetAutoPos(self + 0xC30, 0);
     Pane_SetRoot(self + 0xC30, 0);
-    p = Layout_GetPlace(0x134, 0x4001BE78);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x4001BE78);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0xC30, p[0], p[1]);
     *(void **)(self + 0xD30) = NumberText_Create(obj, 1, 3);
     Pane_SetRoot(*(void **)(self + 0xD30), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(*(void **)(self + 0xD30), 1);
     NumberText_SetColor(*(void **)(self + 0xD30), 3);
-    p = Layout_GetPlace(0x134, 0x4001BE68);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x4001BE68);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xD30), p[0], p[1]);
     *(void **)(self + 0xD34) = NumberText_Create(obj, 1, 2);
     Pane_SetRoot(*(void **)(self + 0xD34), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(*(void **)(self + 0xD34), 1);
     NumberText_SetColor(*(void **)(self + 0xD34), 3);
-    p = Layout_GetPlace(0x134, 0x4001BE6C);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x4001BE6C);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xD34), p[0], p[1]);
     *(void **)(self + 0xD38) = NumberText_Create(obj, 1, 2);
     Pane_SetRoot(*(void **)(self + 0xD38), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(*(void **)(self + 0xD38), 1);
     NumberText_SetColor(*(void **)(self + 0xD38), 3);
-    p = Layout_GetPlace(0x134, 0x4001BE70);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x4001BE70);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xD38), p[0], p[1]);
     *(void **)(self + 0xD3C) = NumberText_Create(obj, 1, 6);
     Pane_SetRoot(*(void **)(self + 0xD3C), 0);
     ((void (*)(void *, s32))NumberText_SetAlign)(*(void **)(self + 0xD3C), 1);
     NumberText_SetColor(*(void **)(self + 0xD3C), 3);
-    p = Layout_GetPlace(0x134, 0x4001BE74);
+    p = Layout_GetPlace(FILE_env_ability_block, 0x4001BE74);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xD3C), p[0], p[1]);
 }
 #pragma cplusplus on
@@ -2535,15 +2536,15 @@ extern "C" void PlayerCard_DrawPitching(S3884 *self) {
         if (0 > n || 11 < n) {
             n = 0;
         }
-        Picture_Load(self->m8a0, 0x134, lbl_1_data_234[n]);
+        Picture_Load(self->m8a0, FILE_env_ability_block, lbl_1_data_234[n]);
         if (Player_GetRoleAptitude(self->m4c, 0)) {
-            Picture_Load(self->m9a0, 0x134, lbl_1_data_260[self->m153][0]);
+            Picture_Load(self->m9a0, FILE_env_ability_block, lbl_1_data_260[self->m153][0]);
         } else if (Player_GetRoleAptitude(self->m4c, 1)) {
-            Picture_Load(self->m9a0, 0x134, lbl_1_data_260[self->m153][1]);
+            Picture_Load(self->m9a0, FILE_env_ability_block, lbl_1_data_260[self->m153][1]);
         } else if (Player_GetRoleAptitude(self->m4c, 2)) {
-            Picture_Load(self->m9a0, 0x134, lbl_1_data_260[self->m153][2]);
+            Picture_Load(self->m9a0, FILE_env_ability_block, lbl_1_data_260[self->m153][2]);
         } else {
-            Picture_Load(self->m9a0, 0x134, lbl_1_data_260[self->m153][3]);
+            Picture_Load(self->m9a0, FILE_env_ability_block, lbl_1_data_260[self->m153][3]);
         }
         if (self->m152 & 2) {
             GradeIcon_SetPicture(self->maa0[0], 0x23);
@@ -2747,7 +2748,8 @@ extern "C" void PlayerCard_DrawProfile(u8 *self_) {
     for (i = 0; i < 9; i++) {
         GradeIcon_SetPicture(self->c[i], t.v[Player_GetAptitude(self->player, (u8)(i + 1))]);
     }
-    Picture_Load(&self->obj, 0x134, lbl_1_data_280[Player_GetThrowingHand(self->player) * 3 + Player_GetBattingSide(self->player)]);
+    Picture_Load(&self->obj, FILE_env_ability_block,
+        lbl_1_data_280[Player_GetThrowingHand(self->player) * 3 + Player_GetBattingSide(self->player)]);
     self->d->vf10(1);
     v = Player_GetUniformNumber(self->player);
     if (v >= 0xFFF) NumberText_SetValue(self->d, 0x3E7, 1, 1);
@@ -2799,7 +2801,7 @@ extern "C" void PlayerCard_DrawContract(Obj42A8 *arg0) {
     if (arg0->visible != 0) {
         arg0->firstNameText->vf3C(Player_GetFirstName(arg0->player), 0xE);
         arg0->lastNameText->vf3C((s32)Player_GetLastName((u8 *)arg0->player), 0xE);
-        Picture_Load(arg0->rookieIcon, 0x134, lbl_1_data_300[arg0->isRookie]);
+        Picture_Load(arg0->rookieIcon, FILE_env_ability_block, lbl_1_data_300[arg0->isRookie]);
         NumberText_SetValue(arg0->unkD30, arg0->unk140, 1, 0);
         if (arg0->proYears == 0) {
             NumberText_SetValue(arg0->proYearsNumber, 0, 1, 1);

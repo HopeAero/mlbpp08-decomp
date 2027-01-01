@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -273,124 +274,124 @@ Leaf_BB0DC leaves_BB0DC[9] = {
     { 252.0f, 198.0f, 1.0f, 1.868f, 267.0f, -127.0f, 130.5f, 95.0f, 0.5f },
 };
 Emblem_BB0DC teamEmblems_BB0DC[32] = {
-    { 0xe0, 0x40000360, 0x400105a0 },
-    { 0xe4, 0x40000360, 0x400105a0 },
-    { 0xe5, 0x40000360, 0x400105a0 },
-    { 0xe6, 0x40000360, 0x400105a0 },
-    { 0xe7, 0x40000360, 0x400105a0 },
-    { 0xe8, 0x40000360, 0x400105a0 },
-    { 0xe9, 0x40000360, 0x400105a0 },
-    { 0xea, 0x40000360, 0x400105a0 },
-    { 0xeb, 0x40000360, 0x400105a0 },
-    { 0xec, 0x40000360, 0x400105a0 },
-    { 0xed, 0x40000360, 0x400105a0 },
-    { 0xee, 0x40000360, 0x400105a0 },
-    { 0xef, 0x40000360, 0x400105a0 },
-    { 0xf0, 0x40000360, 0x400105a0 },
-    { 0xf1, 0x40000360, 0x400105a0 },
-    { 0xf2, 0x40000360, 0x400105a0 },
-    { 0xf3, 0x40000360, 0x400105a0 },
-    { 0xf4, 0x40000360, 0x400105a0 },
-    { 0xf5, 0x40000360, 0x400105a0 },
-    { 0xf6, 0x40000360, 0x400105a0 },
-    { 0xf7, 0x40000360, 0x400105a0 },
-    { 0xf8, 0x40000360, 0x400105a0 },
-    { 0xf9, 0x40000360, 0x400105a0 },
-    { 0xfa, 0x40000360, 0x400105a0 },
-    { 0xfb, 0x40000360, 0x400105a0 },
-    { 0xfc, 0x40000360, 0x400105a0 },
-    { 0xfd, 0x40000360, 0x400105a0 },
-    { 0xfe, 0x40000360, 0x400105a0 },
-    { 0xff, 0x40000360, 0x400105a0 },
-    { 0x100, 0x40000360, 0x400105a0 },
-    { 0x101, 0x40000360, 0x400105a0 },
-    { 0x102, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo01, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo02, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo03, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo04, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo05, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo06, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo07, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo08, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo09, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo10, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo11, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo12, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo13, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo14, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo15, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo16, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo17, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo18, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo19, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo20, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo21, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo22, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo23, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo24, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo25, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo26, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo27, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo28, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo29, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo30, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo31, 0x40000360, 0x400105a0 },
+    { FILE_env_teamlogo32, 0x40000360, 0x400105a0 },
 };
 Emblem_BB0DC otherEmblems_BB0DC[30] = {
-    { 0x1018, 0x400003c0, 0x40010600 },
-    { 0x1019, 0x400003c0, 0x40010600 },
-    { 0x101a, 0x400003c0, 0x40010600 },
-    { 0x101b, 0x400003a0, 0x400105e0 },
-    { 0x101c, 0x400003c0, 0x40010600 },
-    { 0x101d, 0x400003c0, 0x40010600 },
-    { 0x101e, 0x400003c0, 0x40010600 },
-    { 0x101f, 0x400003c0, 0x40010600 },
-    { 0x1020, 0x400003a0, 0x400105e0 },
-    { 0x1021, 0x400003c0, 0x40010600 },
-    { 0x1022, 0x400003c0, 0x40010600 },
-    { 0x1023, 0x400003c0, 0x40010600 },
-    { 0x1024, 0x400003c0, 0x40010600 },
-    { 0x1025, 0x400003c0, 0x40010600 },
-    { 0x1026, 0x400003c0, 0x40010600 },
-    { 0x1027, 0x400003c0, 0x40010600 },
-    { 0x1028, 0x400003c0, 0x40010600 },
-    { 0x1029, 0x400003c0, 0x40010600 },
-    { 0x102a, 0x400003c0, 0x40010600 },
-    { 0x102b, 0x400003c0, 0x40010600 },
-    { 0x102c, 0x400003c0, 0x40010600 },
-    { 0x102d, 0x400003c0, 0x40010600 },
-    { 0x102e, 0x400003c0, 0x40010600 },
-    { 0x102f, 0x400003c0, 0x40010600 },
-    { 0x1030, 0x400003c0, 0x40010600 },
-    { 0x1031, 0x400003c0, 0x40010600 },
-    { 0x1032, 0x400003c0, 0x40010600 },
-    { 0x1033, 0x400003c0, 0x40010600 },
-    { 0x1034, 0x400003a0, 0x400105e0 },
-    { 0x1035, 0x400003a0, 0x400105e0 },
+    { FILE_env_teamlogo_aaa01, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa02, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa03, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa04, 0x400003a0, 0x400105e0 },
+    { FILE_env_teamlogo_aaa05, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa06, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa07, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa08, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa09, 0x400003a0, 0x400105e0 },
+    { FILE_env_teamlogo_aaa10, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa11, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa12, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa13, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa14, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa15, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa16, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa17, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa18, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa19, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa20, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa21, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa22, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa23, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa24, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa25, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa26, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa27, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa28, 0x400003c0, 0x40010600 },
+    { FILE_env_teamlogo_aaa29, 0x400003a0, 0x400105e0 },
+    { FILE_env_teamlogo_aaa30, 0x400003a0, 0x400105e0 },
 };
 Emblem_BB0DC leagueEmblems_BB0DC[9] = {
-    { 0x476, 0x40000380, 0x400105c0 },
-    { 0x477, 0x40000380, 0x400105c0 },
-    { 0x478, 0x40000380, 0x400105c0 },
-    { 0x479, 0x40000380, 0x400105c0 },
-    { 0x47a, 0x40000380, 0x400105c0 },
-    { 0x47b, 0x40000380, 0x400105c0 },
-    { 0x47c, 0x40000380, 0x400105c0 },
-    { 0x47d, 0x40000380, 0x400105c0 },
-    { 0x47e, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo01, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo02, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo03, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo04, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo05, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo06, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo07, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo08, 0x40000380, 0x400105c0 },
+    { FILE_env_scs_teamlogo09, 0x40000380, 0x400105c0 },
 };
 f32 emblemSize_BB0DC[2] = { 145.0f, 170.0f };
 f32 emblemArea_BB0DC[4] = { 0.0f, 0.0f, 145.0f, 170.0f };
 f32 madeArea_BB0DC[4] = { 0.0f, 0.0f, 158.0f, 190.0f };
 Made_BB0DC madeEmblems_BB0DC[38] = {
-    { 0x158, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x159, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15a, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15b, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15c, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15d, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15e, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x15f, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x160, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x161, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x162, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x163, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x164, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x165, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x166, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x167, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x168, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x169, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16a, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16b, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16c, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16d, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16e, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0x16f, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
-    { 0xf05, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf06, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf07, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf08, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf09, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0a, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0b, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0c, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0d, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0e, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf0f, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf10, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf11, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
-    { 0xf12, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo01, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo02, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo03, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo04, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo05, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo06, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo07, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo08, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo09, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo10, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo11, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo12, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo13, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo14, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo15, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo16, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo17, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo18, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo19, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo20, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo21, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo22, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo23, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo24, 0x40000020, { 0x40010260, 0x40010480, 0x400106a0, 0x400108c0 } },
+    { FILE_env_arrange_logo25, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo26, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo27, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo28, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo29, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo30, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo31, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo32, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo33, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo34, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo35, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo36, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo37, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
+    { FILE_env_arrange_logo38, 0x40000020, { 0x40010260, 0x40010260, 0x40010260, 0x40010260 } },
 };
 extern "C" Color_BB0DC *Math_SetVec4(Color_BB0DC *, f32, f32, f32);
 extern "C" void *Math_SetRect(void *, f32, f32, f32, f32);
@@ -526,23 +527,23 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->title, (void *)&self->camera);
     Pane_SetPosXY(&self->title, 256.0f, 224.0f);
     self->titleImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000948);
-    SurfBuilder_AddGroup(self->titleImage, 0x84F, 0x40000BC8);
+    SurfBuilder_AddGroup(self->titleImage, FILE_env_replay_catchy, 0x40000948);
+    SurfBuilder_AddGroup(self->titleImage, FILE_env_replay_catchy, 0x40000BC8);
     Screen_AttachNode(&self->titleText, (void *)&self->title);
     Pane_SetRoot(&self->titleText, 0);
     Picture_SetData(&self->titleText, SurfBuilder_Build(self->titleImage, 1));
     Pane_SetPosXY(&self->titleText, -256.0f, -224.0f);
     self->upperImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->upperImage, 0x84F, 0x40000C80);
+    SurfBuilder_AddGroup(self->upperImage, FILE_env_replay_catchy, 0x40000C80);
     Screen_AttachNode(&self->upper, (void *)&self->camera);
     Picture_SetData(&self->upper, SurfBuilder_Build(self->upperImage, 1));
     self->lowerImage = (Image_BB0DC *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->lowerImage, 0x84F, 0x40000D38);
+    SurfBuilder_AddGroup(self->lowerImage, FILE_env_replay_catchy, 0x40000D38);
     Screen_AttachNode(&self->lower, (void *)&self->camera);
     Picture_SetData(&self->lower, SurfBuilder_Build(self->lowerImage, 1));
     {
-    void *image = FileData_LoadTexture(0x84F, 0x40000D60);
-    void *palette = FileData_LoadPalette(0x84F, 0x40001FA0);
+    void *image = FileData_LoadTexture(FILE_env_replay_catchy, 0x40000D60);
+    void *palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x40001FA0);
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->ray[i], (void *)&self->camera);
         for (j = 0; j < 4; j++) {
@@ -559,8 +560,8 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         }
     }
     }
-    image = FileData_LoadTexture(0x84F, 0x4000A480);
-    palette = FileData_LoadPalette(0x84F, 0x4000E6C0);
+    image = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000A480);
+    palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000E6C0);
     Screen_AttachNode(&self->halo, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
         cornerA = *(Color_BB0DC *)Math_SetFourFloats(&a, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -574,8 +575,8 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
         Quad_SetAngle((u8 *)self->haloQuad[j], Angle_WrapOnce(3.1415927f * (90.0f * j) / 180.0f));
         RenderState_SetBlendMode(TexQuad_GetRenderState(self->haloQuad[j]), 1);
     }
-    image = FileData_LoadTexture(0x84F, 0x40006220);
-    palette = FileData_LoadPalette(0x84F, 0x4000A460);
+    image = FileData_LoadTexture(FILE_env_replay_catchy, 0x40006220);
+    palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x4000A460);
     Screen_AttachNode(&self->ring, (void *)&self->camera);
     for (j = 0; j < 4; j++) {
         Color_BB0DC d, c, b, a;
@@ -592,8 +593,8 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     s32 area[3][4] = { { 0, 0, 47, 190 }, { 47, 0, 49, 190 }, { 49, 0, 100, 190 } };
     s32 size[3][2] = { { 47, 180 }, { 74, 180 }, { 47, 180 } };
-    image = FileData_LoadTexture(0x84F, 0x4001AB80);
-    palette = FileData_LoadPalette(0x84F, 0x40022DC0);
+    image = FileData_LoadTexture(FILE_env_replay_catchy, 0x4001AB80);
+    palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x40022DC0);
     Screen_AttachNode(&self->plate, (void *)&self->camera);
     for (j = 0; j < 3; j++) {
         Color_BB0DC d, c, b, a;
@@ -695,8 +696,8 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
                 TexQuad_SetTexelRect(self->emblemQuad, (u32)emblemArea_BB0DC[0], (u32)emblemArea_BB0DC[1], (u32)emblemArea_BB0DC[2], (u32)emblemArea_BB0DC[3]);
             }
     }
-    image = FileData_LoadTexture(0x84F, 0x4000E6E0);
-    palette = FileData_LoadPalette(0x84F, 0x40012920);
+    image = FileData_LoadTexture(FILE_env_replay_catchy, 0x4000E6E0);
+    palette = FileData_LoadPalette(FILE_env_replay_catchy, 0x40012920);
     Screen_AttachNode(&self->leaf, (void *)&self->camera);
     for (i = 0; i < 9; i++) {
         Color_BB0DC d, c, b, a;

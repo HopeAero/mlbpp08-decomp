@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -216,7 +217,7 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 #pragma cplusplus reset
 
 /* ids of the skill icons panel: packs, then textures and positions inside a pack */
-s32 layoutPack_49ED94 = 0x1054;
+s32 layoutPack_49ED94 = FILE_mylife_mydata_profile_cell;
 s32 lbl_1_data_13D374 = 0x687;
 s32 lbl_1_data_13D378 = 0xBDD;
 s32 frameTexture_49ED94 = 0x400020E4;

@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -66,8 +67,9 @@ static char *sExt[2] = { sMovieExt, 0 };
 static char sDevice[] = "pm3usma";
 static char *sDev = sDevice;
 static s32 sCard[9] = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, 0, 0, 0 };
-s32 lbl_1_data_52BE8[6] = { 0x689, 0x29F, 0x7BF, 0x60E, 0x5E2, 0 };
-s32 lbl_1_data_52C00[6] = { 0x1F, 0x689, 0x29F, 0x7BF, 0x60E, 0 };
+s32 lbl_1_data_52BE8[6] = { FILE_env_ability_chr, FILE_env_ability_plate, FILE_env_special_ability, FILE_env_password,
+    FILE_env_scs_end_result, 0 };
+s32 lbl_1_data_52C00[6] = { FILE_env_common, FILE_env_ability_chr, FILE_env_ability_plate, FILE_env_special_ability, FILE_env_password, 0 };
 extern void *lbl_1_bss_94E4;
 extern void *lbl_1_bss_94E8[6];
 extern void *lbl_1_bss_BA38[2];
@@ -641,10 +643,10 @@ s32 Success_LoadPlayerData(u8 *arg0) {
         return 0;
     }
     arg0[0x150] = 1;
-    FileLoader_Request(Engine_GetFiles(), 0xBE4);
+    FileLoader_Request(Engine_GetFiles(), FILE_ScsPlayerData);
     Success_LoadHeroFaces(arg0);
-    FileLoader_Request(Engine_GetFiles(), 0xBE6);
-    FileLoader_Request(Engine_GetFiles(), 0xBE9);
+    FileLoader_Request(Engine_GetFiles(), FILE_ScsEnemyData1);
+    FileLoader_Request(Engine_GetFiles(), FILE_ScsEnemyData2);
     return 1;
 }
 
@@ -668,9 +670,9 @@ s32 Success_FreeBuffers(u8 *arg0) {
         }
     }
     Success_FreeHeroFaces(arg0);
-    FileLoader_Release(Engine_GetFiles(), (void *)0xBE4);
-    FileLoader_Release(Engine_GetFiles(), (void *)0xBE6);
-    FileLoader_Release(Engine_GetFiles(), (void *)0xBE9);
+    FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsPlayerData);
+    FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsEnemyData1);
+    FileLoader_Release(Engine_GetFiles(), (void *)FILE_ScsEnemyData2);
     arg0[0x150] = 0;
     if (*(void **)(arg0 + 0x160) != 0) {
         Memory_Free(*(void **)(arg0 + 0x160));
@@ -688,7 +690,7 @@ extern u8 gMem2Heap[32];
 
 /* Loads the pictures of the player's face for the uniform of the moment. */
 s32 Success_LoadHeroFaces(void *arg0) {
-    s32 id = Success_GetTeamFaceSet() == 0x36 ? 0xEE2 : 0xEE3;
+    s32 id = Success_GetTeamFaceSet() == 0x36 ? FILE_ScsFacePawa1 : FILE_ScsFacePawa2;
     void *r;
     if (lbl_1_bss_94E0 == (void *)id) {
         return 0;
@@ -810,8 +812,8 @@ extern "C" void * Success_Create(void * arg0, void * mode_) {
     *(s32 *)(p + 0x9F0) = 0;
     ((s32 (*)(s32))LoadingSign_Show)((s32)(1));
     *(s32 *)(p + 0x9F4) = (s32)((s32 (*)(s32))NamePool_New)((s32)(p));
-    Scene_AddFile(Scene_GetManager(), 0x1F);
-    Scene_AddFile(Scene_GetManager(), 0x647);
+    Scene_AddFile(Scene_GetManager(), FILE_env_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_menu_common);
     *(s32 *)(p + 0x9FC) = (s32)Heap_AllocFromTail(gMem1Heap, 0x400, 0x40);
     *(s32 *)(p + 0x9F8) = (s32)SuccessSavePort_New(p, 0);
     if (mode == 1) {
@@ -946,8 +948,8 @@ extern "C" void Success_Release(u8 *arg0) {
     Screen_DetachNode(arg0 + 0x2A0);
     Screen_DetachNode(arg0 + 0x1E0);
     Success_FreeBuffers(arg0);
-    Scene_AddFile(Scene_GetManager(), 0x1F);
-    Scene_AddFile(Scene_GetManager(), 0x647);
+    Scene_AddFile(Scene_GetManager(), FILE_env_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_menu_common);
     if (gSuccessPhase == 0xB) {
         FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)lbl_1_data_52C00));
     }

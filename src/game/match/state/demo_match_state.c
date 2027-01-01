@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/state/types.h"
@@ -1274,7 +1275,7 @@ s32 DemoMatchState_HasStepChanged(void *arg) {
 #pragma cplusplus on
 
 const s32 lbl_1_rodata_25F08[2] = { 0, 0 };
-const s32 lbl_1_rodata_25F10[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25F10[2] = { FILE_PWM_mot_long_Main, 0 };
 void *lbl_1_data_121878[10] = {
     0, 0, (void *)DemoMatchState_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)DemoMatchState_Update,
     (void *)DemoMatchState_Release, (void *)DemoMatchState_Init, (void *)fn_1_2F0CA4,

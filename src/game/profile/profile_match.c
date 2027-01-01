@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/profile/types.h"
@@ -1323,20 +1324,20 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
             p = ProfileRecord_GetName(p);
             O(0xE0)->vf10(1);
             O(0x3E0)->vf10(1);
-            Picture_Load(self + 0x3E0, 0xC5C, idTitle);
+            Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
             Picture_SetAutoPos(self + 0x4E0, 0);
-            Picture_Load(self + 0x4E0, 0xC5C, idRow[(u8)idx]);
+            Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
         } else {
             p = Profile_GetText(2);
             O(0xE0)->vf10(1);
             O(0x3E0)->vf10(1);
-            Picture_Load(self + 0x3E0, 0xC5C, idTitle);
+            Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
             Picture_SetAutoPos(self + 0x4E0, 0);
-            Picture_Load(self + 0x4E0, 0xC5C, idRow[(u8)idx]);
+            Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
             O(0x2E0)->vf10(1);
@@ -1346,7 +1347,7 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
         O(0x4E0)->vf10(0);
         O(0xE0)->vf10(0);
         O(0x1E0)->vf10(1);
-        Picture_Load(self + 0x3E0, 0xC5C, idTitleEmpty);
+        Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitleEmpty);
     }
 }
 #undef O
@@ -1374,7 +1375,7 @@ extern "C" void ProfileCard_SetPrompt(u8 *arg0, s32 arg1, u8 arg2) {
     if (arg1 != 0) {
         ((VObj11412C *)(arg0 + 0x5E0))->vf10(1);
         Picture_SetAutoPos(arg0 + 0x5E0, 0);
-        Picture_Load(arg0 + 0x5E0, 0x647, idPrompt[arg2]);
+        Picture_Load(arg0 + 0x5E0, FILE_env_menu_common, idPrompt[arg2]);
     }
 }
 #pragma cplusplus reset
@@ -1396,33 +1397,33 @@ extern "C" void ProfileCard_Build(void *arg0) {
     v.w = 1.0f;
     Screen_AttachNode(self + 0xE0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
-    Picture_Load(self + 0xE0, 0xC5C, idPane);
+    Picture_Load(self + 0xE0, FILE_env_profile_plate, idPane);
     *(void **)(self + 0x6E0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x6E0), 0xC5C, idFrameAnim);
+    SurfBuilder_AddGroup(*(void **)(self + 0x6E0), FILE_env_profile_plate, idFrameAnim);
     Screen_AttachNode(self + 0x1E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
     Picture_SetData(self + 0x1E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E0), 1)));
     ((V1141CC *)(self + 0x1E0))->vf10(0);
-    Layout_LoadPoint(&v, 0xC5C, idCursorPos);
+    Layout_LoadPoint(&v, FILE_env_profile_plate, idCursorPos);
     *(void **)(self + 0x6E8) = Label_Add(self, 0x20, (u16)lbl_1_rodata_14CE8);
     ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0x6E8), 0);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x6E8), v.x, v.y);
     Screen_AttachNode(self + 0x3E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
-    Picture_Load(self + 0x3E0, 0xC5C, idTitle);
-    Layout_LoadPoint(&v, 0xC5C, idTitlePos);
+    Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
+    Layout_LoadPoint(&v, FILE_env_profile_plate, idTitlePos);
     Screen_AttachNode(self + 0x4E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x4E0, 0);
-    Picture_Load(self + 0x4E0, 0xC5C, idRow[0]);
+    Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x4E0, v.x, v.y);
-    Layout_LoadPoint(&v, 0xC5C, idPromptPos);
+    Layout_LoadPoint(&v, FILE_env_profile_plate, idPromptPos);
     Screen_AttachNode(self + 0x5E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x5E0, 0);
-    Picture_Load(self + 0x5E0, 0x647, idPrompt[0]);
+    Picture_Load(self + 0x5E0, FILE_env_menu_common, idPrompt[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x5E0, v.x, v.y);
     ((V1141CC *)(self + 0x5E0))->vf10(0);
     *(void **)(self + 0x6E4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x6E4), 0xC5C, idMarkAnim);
+    SurfBuilder_AddGroup(*(void **)(self + 0x6E4), FILE_env_profile_plate, idMarkAnim);
     Screen_AttachNode(self + 0x2E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2E0, 0);
     Picture_SetData(self + 0x2E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E4), 1)));

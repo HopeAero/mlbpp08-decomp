@@ -1,5 +1,6 @@
 /* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -499,78 +500,78 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
     ((void (*)(void *))SurfBuilder_Clear)(((O486 *)self)->p8f0);
     if (((s32 (*)(void *))LifeContact_GetKind)(((O486 *)self)->pc00) == 1) {
         u32 k;
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, 0x1098, lbl_1_data_13B8D8[0]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[0]);
         k = (u8)((u32 (*)(s32))PackedPlayer_GetMainPosition)(((s32 (*)(u16))PlayerTable_GetById)(((u32 (*)(void *))LifeContact_GetId)(((O486 *)self)->pc00)));
-        DFB8(self + 0x900, 0x1098, T3_486(k));
-        DFB8(self + 0x500, 0x1098, 0x40069BD0);
+        DFB8(self + 0x900, FILE_mylife_friend, T3_486(k));
+        DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
     } else if (((s32 (*)(void *))LifeContact_GetKind)(((O486 *)self)->pc00) == 2) {
         u32 r = ((s32 (*)(void *))fn_1_46E358)(((O486 *)self)->pc00);
         u32 sub = (u8)r;
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, 0x1098, lbl_1_data_13B8D8[(u8)r]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[(u8)r]);
         i = (u8)((s32 (*)(void *))LifeContact_GetPersonId)(((O486 *)self)->pc00);
         if (i >= 1 && i <= 5) {
-            DFB8(self + 0x900, 0x1098, lbl_1_data_13B9C0[0]);
-            DFB8(self + 0x500, 0x1098, 0x40069BD0);
+            DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C0[0]);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
             if ((s32)i == ((s32 (*)(void))Life_GetAgent)()) {
-                DFB8(self + 0xB00, 0x1098, lbl_1_data_13BA18[1]);
+                DFB8(self + 0xB00, FILE_mylife_friend, lbl_1_data_13BA18[1]);
                 f28 = 1;
             }
         } else if (i >= 6 && i <= 11) {
             if (sub == 2) {
-                DFB8(self + 0x900, 0x1098, T4_486(i));
-                DFB8(self + 0x500, 0x1098, 0x40069B88);
+                DFB8(self + 0x900, FILE_mylife_friend, T4_486(i));
+                DFB8(self + 0x500, FILE_mylife_friend, 0x40069B88);
                 f29 = 1;
                 if (((u32 (*)(s32))Life_IsDating)(i) != 0) {
-                    DFB8(self + 0xB00, 0x1098, lbl_1_data_13BA18[0]);
+                    DFB8(self + 0xB00, FILE_mylife_friend, lbl_1_data_13BA18[0]);
                     f28 = 1;
                 }
             } else {
-                DFB8(self + 0x900, 0x1098, lbl_1_data_13B9C4[0]);
-                DFB8(self + 0x500, 0x1098, 0x40069B40);
+                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
+                DFB8(self + 0x500, FILE_mylife_friend, 0x40069B40);
                 f29 = 1;
             }
         } else if (i >= 12 && i <= 15) {
-            DFB8(self + 0x900, 0x1098, T5_486(i));
-            DFB8(self + 0x500, 0x1098, 0x40069C18);
+            DFB8(self + 0x900, FILE_mylife_friend, T5_486(i));
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069C18);
             f27 = 0;
         } else if (i >= 100 && i <= 106) {
             u8 *q = ((u8 *(*)(s32))Life_GetFamilyMember)(i - 100);
             u32 kind = (u8)*(u32 *)q;
             if (kind == 3) {
-                DFB8(self + 0x900, 0x1098, lbl_1_data_13B9C4[0]);
+                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
             } else if (kind == 1) {
-                DFB8(self + 0x900, 0x1098, lbl_1_data_13B9C8[q[0x1D]]);
+                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C8[q[0x1D]]);
                 levelRow486A70(((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00));
             } else if (kind == 2) {
-                DFB8(self + 0x900, 0x1098, lbl_1_data_13B9DC[q[0x1D]]);
+                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9DC[q[0x1D]]);
                 levelRow486A70(((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00));
             } else {
                 ((P486 *)(self + 0x900))->v10(0);
             }
-            DFB8(self + 0x500, 0x1098, 0x40069B40);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069B40);
             f29 = 1;
         } else if (i == 16) {
-            DFB8(self + 0x900, 0x1098, 0x40068E40);
-            DFB8(self + 0x500, 0x1098, 0x40069BD0);
+            DFB8(self + 0x900, FILE_mylife_friend, 0x40068E40);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else if (i == 21) {
-            DFB8(self + 0x900, 0x1098, 0x40069818);
-            DFB8(self + 0x500, 0x1098, 0x40069BD0);
+            DFB8(self + 0x900, FILE_mylife_friend, 0x40069818);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else if (i == 20) {
-            DFB8(self + 0x900, 0x1098, 0x40068FA8);
-            DFB8(self + 0x500, 0x1098, 0x40069BD0);
+            DFB8(self + 0x900, FILE_mylife_friend, 0x40068FA8);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else {
             ((P486 *)(self + 0x900))->v10(0);
-            DFB8(self + 0x500, 0x1098, 0x40069BD0);
+            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
         }
     } else {
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, 0x1098, lbl_1_data_13B8D8[0]);
-        DFB8(self + 0x500, 0x1098, 0x40069BD0);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[0]);
+        DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
     }
-    DFB8(self + 0xA00, 0xFD5, ((s32 (*)(void *))LifeContact_GetFace)(((O486 *)self)->pc00));
-    DFB8(self + 0x1C0, 0x1098, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p2c0, 1));
+    DFB8(self + 0xA00, FILE_mylife_chara, ((s32 (*)(void *))LifeContact_GetFace)(((O486 *)self)->pc00));
+    DFB8(self + 0x1C0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p2c0, 1));
     ((P486 *)(self + 0x3E0))->v10(f27);
     ((O486 *)self)->p4f8->v50(((O486 *)self)->pc00);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((O486 *)self)->p4e4, ((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00), 1, 0);
@@ -587,20 +588,22 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
         }
     }
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((O486 *)self)->p4f4, arg2, 1, 0);
-    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t1, 0x1098, 0x40066734);
+    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t1, FILE_mylife_friend, 0x40066734);
     Math_CopyVec4_F118(&a, &t1);
-    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t2, 0x1098, 0x40066738);
+    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t2, FILE_mylife_friend, 0x40066738);
     ((void (*)(V4809E0 *, V4809E0 *, V4809E0 *))Vec_Subtract)(&t3, &t2, &a);
     Math_CopyVec4_F118(&b, &t3);
-    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t4, 0x1098, 0x4006672C);
+    ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t4, FILE_mylife_friend, 0x4006672C);
     Math_CopyVec4_F118(&c, &t4);
     f29 *= sizeof(s32); /* from here on an offset in the tables */
     for (u32 j = 0; j < 5; j++) {
-        ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(((O486 *)self)->p700, 0x1098, *(s32 *)((u8 *)lbl_1_data_13BA08 + f29), a.x + b.x * (f32)(u8)j, a.y);
-        ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(((O486 *)self)->p8f0, 0x1098, *(s32 *)((u8 *)lbl_1_data_13BA10 + f29), b.x * (f32)(u8)j, 0);
+        ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(((O486 *)self)->p700, FILE_mylife_friend,
+            *(s32 *)((u8 *)lbl_1_data_13BA08 + f29), a.x + b.x * (f32)(u8)j, a.y);
+        ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(((O486 *)self)->p8f0, FILE_mylife_friend,
+            *(s32 *)((u8 *)lbl_1_data_13BA10 + f29), b.x * (f32)(u8)j, 0);
     }
-    DFB8(self + 0x600, 0x1098, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p700, 0));
-    DFB8(self + 0x7F0, 0x1098, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p8f0, 0));
+    DFB8(self + 0x600, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p700, 0));
+    DFB8(self + 0x7F0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p8f0, 0));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x710, a.x + c.x, a.y + c.y);
     {
         u32 n = (u8)((s32 (*)(void *))LifeContact_GetTrust)(((O486 *)self)->pc00);
@@ -649,23 +652,23 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
     ((O487 *)self)->p2c0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     ((O487 *)self)->p3d0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     for (i = 0; i < 9; i++) {
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p3d0, 0x1098, lbl_1_data_13B8F4[(u8)i]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p3d0, FILE_mylife_friend, lbl_1_data_13B8F4[(u8)i]);
     }
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2D0, self + 0x1C0);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2D0, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x2D0, 0x1098, (s32)SurfBuilder_Build(((O487 *)self)->p3d0, 1));
+    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x2D0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p3d0, 1));
     ((O487 *)self)->p4e0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     for (i = 0; i < 0x16; i++) {
-        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p4e0, 0x1098, lbl_1_data_13B918[(u8)i]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p4e0, FILE_mylife_friend, lbl_1_data_13B918[(u8)i]);
     }
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0x3E0, self + 0x1C0);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x3E0, 0x1098, (s32)SurfBuilder_Build(((O487 *)self)->p4e0, 1));
+    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x3E0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p4e0, 1));
     ((O487 *)self)->p4f8 = ((void * (*)(void *, s32))LifeContactPlate_New)(self + 0x1C0, 1);
     ((void (*)(void *, s32))Pane_SetRoot)(((O487 *)self)->p4f8, 0);
     {
         V4809E0 t1;
-        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t1, 0x1098, 0x40066714);
+        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t1, FILE_mylife_friend, 0x40066714);
         Math_CopyVec4_F118(&v, &t1);
     }
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((O487 *)self)->p4f8, v.x, v.y);
@@ -675,7 +678,7 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
         ((void (*)(void *, s32))NumberText_SetAlign)(((O487 *)self)->p4e4[(u8)i], 1);
         {
             V4809E0 t2;
-        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t2, 0x1098, lbl_1_data_13B9F0[(u8)i]);
+        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t2, FILE_mylife_friend, lbl_1_data_13B9F0[(u8)i]);
             Math_CopyVec4_F118(&v, &t2);
         }
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((O487 *)self)->p4e4[(u8)i], v.x, v.y);
@@ -696,7 +699,7 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x900, 0);
     {
         V4809E0 t3;
-        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t3, 0x1098, 0x40066710);
+        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t3, FILE_mylife_friend, 0x40066710);
         Math_CopyVec4_F118(&v, &t3);
     }
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x900, v.x, v.y);
@@ -705,7 +708,7 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xA00, 0);
     {
         V4809E0 t4;
-        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t4, 0x1098, 0x40066730);
+        ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t4, FILE_mylife_friend, 0x40066730);
         Math_CopyVec4_F118(&v, &t4);
     }
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0xA00, v.x, v.y);
@@ -714,7 +717,7 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xB00, 0);
     ((P487 *)(self + 0xB00))->v10(0);
     ((O487 *)self)->pd10 = ((void *(*)(s32))SurfBuilder_Create)(5);
-    ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O487 *)self)->pd10, 0x1098, lbl_1_data_13BA20[0]);
+    ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O487 *)self)->pd10, FILE_mylife_friend, lbl_1_data_13BA20[0]);
     ((void (*)(void *, void *))Screen_AttachNode)(self + 0xC10, self + 0x1C0);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xC10, 0);
     ((void (*)(void *, void *))Picture_SetData)(self + 0xC10, ((void * (*)(void *, s32))SurfBuilder_Build)(((O487 *)self)->pd10, 1));

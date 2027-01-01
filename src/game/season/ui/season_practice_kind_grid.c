@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -367,18 +368,18 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
     f32 x;
     WindowHolder_Set(self + 0x110, Window_New(self));
     Pane_SetRoot(WindowHolder_Access(self + 0x110), 0);
-    Window_AddPanelByPair(WindowHolder_Access(self + 0x110), 0x13a, textures_6A89C0, 0, 0);
-    Window_AddText(WindowHolder_Access(self + 0x110), 0x13a, texture_6A89C0, 0, 0);
-    SeasonLayout_GetPicturePosition(&a, 0x13a, firstBox_6A89C0);
+    Window_AddPanelByPair(WindowHolder_Access(self + 0x110), FILE_season_practice, textures_6A89C0, 0, 0);
+    Window_AddText(WindowHolder_Access(self + 0x110), FILE_season_practice, texture_6A89C0, 0, 0);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_practice, firstBox_6A89C0);
     Math_CopyVec4_F118(self + 0x1c0, &a);
-    SeasonLayout_GetPictureSpan(&b, 0x13a, firstBox_6A89C0, nextColumn_6A89C0);
+    SeasonLayout_GetPictureSpan(&b, FILE_season_practice, firstBox_6A89C0, nextColumn_6A89C0);
     ((S6A89C0 *)self)->m1d0 = b.x;
-    SeasonLayout_GetPictureSpan(&p, 0x13a, firstBox_6A89C0, nextRow_6A89C0);
+    SeasonLayout_GetPictureSpan(&p, FILE_season_practice, firstBox_6A89C0, nextRow_6A89C0);
     ((S6A89C0 *)self)->m1d4 = p.y;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 7; j++) {
             n = j + (i * 8 - i);
-            PictureHolder_Set(self + 0x114 + n * 4, Picture_AddFromFile(self, 0x13a, boxPicture_6A89C0, 0));
+            PictureHolder_Set(self + 0x114 + n * 4, Picture_AddFromFile(self, FILE_season_practice, boxPicture_6A89C0, 0));
             Picture_SetAutoPos(PictureHolder_Access(self + 0x114 + n * 4), 0);
             ((O6A89C0 *)PictureHolder_Access(self + 0x114 + n * 4))->v10(0);
             Pane_SetPosXY(PictureHolder_Access(self + 0x114 + n * 4), ((S6A89C0 *)self)->m1c0 + ((S6A89C0 *)self)->m1d0 * (f32)j,
@@ -387,8 +388,8 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
     }
     NodeHolder_Set(self + 0xdc, Node_AddChild(self));
     ((O6A89C0 *)NodeHolder_Access(self + 0xdc))->v10(0);
-    SeasonLayout_GetPicturePosition(&q, 0x13a, tabPlaces_6A89C0[0]);
-    SeasonLayout_GetPictureSpanByPair(&u, 0x13a, tabPlaces_6A89C0);
+    SeasonLayout_GetPicturePosition(&q, FILE_season_practice, tabPlaces_6A89C0[0]);
+    SeasonLayout_GetPictureSpanByPair(&u, FILE_season_practice, tabPlaces_6A89C0);
     x = u.x;
     for (s32 i = 0; i < 12; i++) {
         SeasonPracticeLevelIconHolder_Set((VObjDel44E4D4 **)(self + 0xe0 + i * 4), (VObjDel44E4D4 *)SeasonPracticeLevelIcon_New(NodeHolder_Get(self + 0xdc)));
@@ -403,7 +404,7 @@ extern "C" void SeasonPracticeKindGrid_Build(u8 *self) {
     CursorFrameHolder_Set(self + 0x150, (void *)((s32)CursorFrame_New(NodeHolder_Get(self + 0x14c), 0)));
     CursorFrame_SetKind(CursorFrameHolder_Access(self + 0x150), 0);
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x150), 0);
-    SeasonLayout_GetPictureSpanByPair(&w, 0x13a, cursorPlaces_6A89C0);
+    SeasonLayout_GetPictureSpanByPair(&w, FILE_season_practice, cursorPlaces_6A89C0);
     v = w;
     place = &v;
     CursorFrame_SetSizeVector(CursorFrameHolder_Access(self + 0x150), place);

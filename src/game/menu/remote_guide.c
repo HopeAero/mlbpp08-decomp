@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -491,10 +492,11 @@ void RemoteGuide_BuildPages(void *s) {
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(((T2B05D0 *)s)->p[i], (void *)Screen_GetLayer(s, 0xc));
         Pane_SetRoot(((T2B05D0 *)s)->p[i], 0);
-        Picture_Load(((T2B05D0 *)s)->p[i], 0xdae, lbl_1_data_6F420[i]);
+        Picture_Load(((T2B05D0 *)s)->p[i], FILE_env_controller_remopawa, lbl_1_data_6F420[i]);
         ((T2B05D0 *)s)->h[i] = SurfBuilder_Create(0x40);
         for (e = lbl_1_data_6F460[i]; e->a != 0; e++) {
-            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((T2B05D0 *)s)->h[i], 0xdae, e->a, 0xdae, e->b);
+            ((void (*)(void *, s32, s32, s32, s32))SurfBuilder_AddFromFileAtPlace)(((T2B05D0 *)s)->h[i],
+                FILE_env_controller_remopawa, e->a, FILE_env_controller_remopawa, e->b);
         }
         Screen_AttachNode(((T2B05D0 *)s)->q[i], (void *)Screen_GetLayer(s, 0xb));
         Pane_SetRoot(((T2B05D0 *)s)->q[i], 0);
@@ -542,7 +544,7 @@ extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern u32 lbl_1_data_6F428[6];
 extern u32 lbl_1_data_6F440[8];
-const s32 lbl_1_rodata_23CD8[2] = { 3502, 0 };
+const s32 lbl_1_rodata_23CD8[2] = { FILE_env_controller_remopawa, 0 };
 s32 lbl_1_data_6F420[2] = { 0x400406e0, 0x400001c4 };
 u32 lbl_1_data_6F428[6] = { 0x4004074C, 0x400405B0, 0x40040794, 0x400405B4, 0, 0 };
 u32 lbl_1_data_6F440[8] = { 0x40000230, 0x40000050, 0x40000278, 0x40000054, 0x400002C0, 0x40000058, 0, 0 };

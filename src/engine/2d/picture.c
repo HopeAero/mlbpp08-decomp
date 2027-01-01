@@ -137,45 +137,45 @@ void *Pane_Create(void *);
 void *Pane_Destroy(void *, s32);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
-void *Picture_ResolveData(s32 arg0, u32 arg1) {
-    u8 *obj = FileData_GetAddress(arg0, arg1);
+void *Picture_ResolveData(s32 file, u32 offset) {
+    u8 *obj = FileData_GetAddress(file, offset);
     if (obj != NULL) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(arg0, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(arg0, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = LoadTexList(arg0, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = LoadPalList(arg0, M2C_FIELD(obj, s32 *, 0x20));
+        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
+        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
+        M2C_FIELD(obj, void **, 0x1C) = LoadTexList(file, M2C_FIELD(obj, s32 *, 0x1C));
+        M2C_FIELD(obj, void **, 0x20) = LoadPalList(file, M2C_FIELD(obj, s32 *, 0x20));
     }
     return obj;
 }
 
-void *Picture_ResolveTextures(s32 arg0, u32 arg1) {
-    u32 *obj = FileData_GetAddress(arg0, arg1);
+void *Picture_ResolveTextures(s32 file, u32 offset) {
+    u32 *obj = FileData_GetAddress(file, offset);
     u32 n;
     u32 i;
     if (obj != NULL) {
-        obj[1] = (u32)FileData_GetAddress(arg0, obj[1]);
+        obj[1] = (u32)FileData_GetAddress(file, obj[1]);
         i = 0;
         n = obj[0];
         for (; i < n; i++) {
-            ((s32 *)obj[1])[i] = (s32)FileData_GetAddress(arg0, ((s32 *)obj[1])[i]);
+            ((s32 *)obj[1])[i] = (s32)FileData_GetAddress(file, ((s32 *)obj[1])[i]);
             if (!DFB8_IsComp((void *)((s32 *)obj[1])[i])) {
-                ((s32 *)obj[1])[i] = (s32)FileData_LoadTexture(arg0, ((s32 *)obj[1])[i]);
+                ((s32 *)obj[1])[i] = (s32)FileData_LoadTexture(file, ((s32 *)obj[1])[i]);
             }
         }
     }
     return obj;
 }
 
-void *Picture_ResolvePalettes(s32 arg0, u32 arg1) {
-    u32 *obj = FileData_GetAddress(arg0, arg1);
+void *Picture_ResolvePalettes(s32 file, u32 offset) {
+    u32 *obj = FileData_GetAddress(file, offset);
     u32 n;
     u32 i;
     if (obj != NULL) {
-        obj[1] = (u32)FileData_GetAddress(arg0, obj[1]);
+        obj[1] = (u32)FileData_GetAddress(file, obj[1]);
         i = 0;
         n = obj[0];
         for (; i < n; i++) {
-            ((s32 *)obj[1])[i] = (s32)FileData_LoadPalette(arg0, ((s32 *)obj[1])[i]);
+            ((s32 *)obj[1])[i] = (s32)FileData_LoadPalette(file, ((s32 *)obj[1])[i]);
         }
     }
     return obj;
@@ -183,13 +183,13 @@ void *Picture_ResolvePalettes(s32 arg0, u32 arg1) {
 #pragma use_lmw_stmw reset
 
 /* Gives a place written in a file of a screen. */
-s16 *Layout_GetPlace(s32 arg0, s32 arg1) {
-    return (s16 *)FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetPlace(s32 file, s32 offset) {
+    return (s16 *)FileData_GetAddress(file, offset);
 }
 
 /* Like Layout_GetPlace; the caller reads x, y, width and height. */
-s16 *Layout_GetArea(s32 arg0, s32 arg1) {
-    return (s16 *)FileData_GetAddress(arg0, arg1);
+s16 *Layout_GetArea(s32 file, s32 offset) {
+    return (s16 *)FileData_GetAddress(file, offset);
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -381,17 +381,17 @@ static inline void *Palettes_8001DFB8(s32 heap, s32 data) {
     }
     return list;
 }
-extern "C" void Picture_Load(void *self, s32 arg1, s32 arg2)
+extern "C" void Picture_Load(void *self, s32 file, s32 offset)
 {
     Unk8001CA24Owner *owner = (Unk8001CA24Owner *)self;
-    u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
+    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
     Unk8001CA24Ref *ref;
     Unk8001E254Flags *flags;
     if (obj) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(arg1, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(arg1, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = Textures_8001DFB8(arg1, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = Palettes_8001DFB8(arg1, M2C_FIELD(obj, s32 *, 0x20));
+        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
+        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
+        M2C_FIELD(obj, void **, 0x1C) = Textures_8001DFB8(file, M2C_FIELD(obj, s32 *, 0x1C));
+        M2C_FIELD(obj, void **, 0x20) = Palettes_8001DFB8(file, M2C_FIELD(obj, s32 *, 0x20));
     }
     M2C_FIELD(self, void **, 0xDC) = obj;
     if (obj) {
@@ -491,17 +491,17 @@ static inline void *Palettes_8001E3A0(s32 heap, s32 data) {
     return list;
 }
 /* Like Picture_Load, but keeps the texture and palette lists already set. */
-extern "C" void Picture_LoadKeepTextures(void *self, s32 arg1, s32 arg2)
+extern "C" void Picture_LoadKeepTextures(void *self, s32 file, s32 offset)
 {
     Unk8001CA24Owner *owner = (Unk8001CA24Owner *)self;
-    u8 *obj = (u8 *)FileData_GetAddress(arg1, arg2);
+    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
     Unk8001CA24Ref *ref;
     Unk8001E254Flags *flags;
     if (obj) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(arg1, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(arg1, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = Textures_8001E3A0(arg1, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = Palettes_8001E3A0(arg1, M2C_FIELD(obj, s32 *, 0x20));
+        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
+        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
+        M2C_FIELD(obj, void **, 0x1C) = Textures_8001E3A0(file, M2C_FIELD(obj, s32 *, 0x1C));
+        M2C_FIELD(obj, void **, 0x20) = Palettes_8001E3A0(file, M2C_FIELD(obj, s32 *, 0x20));
     }
     M2C_FIELD(self, void **, 0xDC) = obj;
     if (obj) {
@@ -545,9 +545,9 @@ void Picture_SetPalettes(void *arg0, void *arg1_) {
 
 #pragma push
 #pragma use_lmw_stmw on
-void Picture_LoadPalettes(void *arg0, s32 arg1, void *arg2_) {
+void Picture_LoadPalettes(void *arg0, s32 file, void *arg2_) {
     s32 arg2 = (s32)arg2_;
-    M2C_FIELD(arg0, void **, 0xE4) = LoadPalList(arg1, arg2);
+    M2C_FIELD(arg0, void **, 0xE4) = LoadPalList(file, arg2);
 }
 #pragma pop
 

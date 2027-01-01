@@ -1,5 +1,6 @@
 /* Functions from 0x0020D50C to 0x0020F2C4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -400,11 +401,11 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
     }
     Picture_SetClipSides((void *)self->f10C, -1, 0xAD, -1, 0x104);
     self->f118 = Picture_AddEmpty(((SuccessGamble *)self)->unkFC);
-    Picture_Load(self->f118, 0x940, boardPictures_59AC0[0x25]);
+    Picture_Load(self->f118, FILE_ScsPmUpG, boardPictures_59AC0[0x25]);
     Pane_SetScaleXY(self->f118, 65.0f, 56.0f);
     Picture_SetAlpha(self->f118, 0x96);
     self->f11C = (void *)SurfBuilder_Create(0x40);
-    fn_1_1F044C(self->f11C, 0x940, modePictures[((s32 (*)(Self20D748 *))SuccessGamble_GetKind)(self)]);
+    fn_1_1F044C(self->f11C, FILE_ScsPmUpG, modePictures[((s32 (*)(Self20D748 *))SuccessGamble_GetKind)(self)]);
     self->f120 = (s32)Picture_AddFromImage((void *)(*(s32 *)((u8 *)self + 0x100)), (void *)((s32)SurfBuilder_Build((void *)self->f11C, 1)), 0);
     SuccessGamble_BuildTopPicture(self);
     for (i = 0; i < 2; i++) {
@@ -422,10 +423,10 @@ extern "C" void SuccessGamble_Build(Self20D748 *self) {
     SuccessGamble_SetLamp((u8 *)self, 0);
     SuccessGamble_BuildStripes((Obj20E510 *)self);
     self->f1C0 = Picture_AddEmpty(((SuccessGamble *)self)->unk104);
-    Picture_Load(self->f1C0, 0x940, boardPictures_59AC0[0x24]);
+    Picture_Load(self->f1C0, FILE_ScsPmUpG, boardPictures_59AC0[0x24]);
     SuccessGamble_BuildWheel(self);
     self->f184 = (void *)SurfBuilder_Create(0x40);
-    fn_1_1F044C(self->f184, 0x940, basePictures[0]);
+    fn_1_1F044C(self->f184, FILE_ScsPmUpG, basePictures[0]);
     self->f188 = (s32)Picture_AddFromImage((void *)self->f110, (void *)((s32)SurfBuilder_Build((void *)self->f184, 1)), 0);
     SuccessGamble_BuildSign((u8 *)self);
     self->v20(*(s32 *)((u8 *)self + 0x100), self->f3C);
@@ -507,9 +508,11 @@ extern "C" void SuccessGamble_DrawStake(void *arg0) {
         }
         p->spr = (V *)SurfBuilder_Create(0x40);
         for (j = 0; j < 2; j++) {
-            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(p->spr), (s32)(0x943), (s32)(framePictures_59B58[j]), (s32)(9), (s32)(0x12));
+            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(p->spr), (s32)(FILE_ScsPmUp),
+                (s32)(framePictures_59B58[j]), (s32)(9), (s32)(0x12));
         }
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(p->spr), (s32)(0x943), (s32)(framePictures_59B58[2]), (s32)(9), (s32)(0x17));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddGroupAt)((s32)(p->spr), (s32)(FILE_ScsPmUp),
+            (s32)(framePictures_59B58[2]), (s32)(9), (s32)(0x17));
         v = q->x325A;
         if (v > 999) {
             v = 999;
@@ -561,7 +564,7 @@ extern "C" s32 SuccessGamble_DrawName(u8 *p, s32 alt, s32 slot, s32 id, s32 a7, 
     } else {
         obj = ((Unk1FEB54 **)(p + 0x130))[slot++];
     }
-    Picture_Load(obj, 0x941, rec->text);
+    Picture_Load(obj, FILE_ScsPmUpName, rec->text);
     Pane_SetPosXY(obj, (f32)x, (f32)y);
     Picture_SetPaletteOffset(obj, (u8)on);
     obj->vf10(1);
@@ -621,7 +624,8 @@ extern "C" void SuccessGamble_DrawPoints(u8 *p, s32 n, s32 x, s32 y, s32 side) {
     side %= 3;
     for (i = 0; i < 3; i++) {
         if (i == 0 || n != 0) {
-            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(((SuccessGamble *)p)->unk1FC), (s32)(0x943), (s32)(digitPictures[side * 10 + n % 10]), (s32)((s16)x), (s32)((s16)y));
+            ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)(((SuccessGamble *)p)->unk1FC),
+                (s32)(FILE_ScsPmUp), (s32)(digitPictures[side * 10 + n % 10]), (s32)((s16)x), (s32)((s16)y));
             x -= step;
             n /= 10;
         }
@@ -664,7 +668,7 @@ extern "C" s32 SuccessGamble_DrawChance(u8 *arg0, s32 slot, s32 val, s32 x, s32 
 /* Shows one digit picture of the chance. */
 extern "C" void SuccessGamble_ShowDigit(u8 *arg0, s32 slot, s32 resource, s32 x, s32 y) {
     V1FC75C *p = *(V1FC75C **)(arg0 + slot * 4 + 0x130);
-    Picture_Load(p, 0x940, boardPictures_59AC0[resource]);
+    Picture_Load(p, FILE_ScsPmUpG, boardPictures_59AC0[resource]);
     Pane_SetPosXY(p, (f32)x, (f32)y);
     p->vf10(1);
 }
@@ -693,7 +697,7 @@ extern "C" void SuccessGamble_UpdateTopPicture(void *arg0) {
             n = 11 - n;
         }
         n += 6;
-        Picture_Load(*(void **)(self + 0x124), 0x940, boardPictures_59AC0[n]);
+        Picture_Load(*(void **)(self + 0x124), FILE_ScsPmUpG, boardPictures_59AC0[n]);
         Pane_SetPosXY(*(void **)(self + 0x124), 50.0f, 76.0f);
         (*(Unk1FEB54 **)(self + 0x124))->vf10(1);
         u8 c = self[0x20C] + 1;
@@ -707,13 +711,13 @@ extern "C" void SuccessGamble_UpdateTopPicture(void *arg0) {
 void SuccessGamble_DrawAnswers(void *arg0) {
     u8 *p = (u8 *)arg0;
     u32 *resources = boardPictures_59AC0;
-    Picture_Load(*(void **)(p + 0x128), 0x940, resources[(s8)p[0x3C] * 2]);
-    Picture_Load(*(void **)(p + 0x12C), 0x940, resources[(s8)p[0x3C] * 2 + 1]);
+    Picture_Load(*(void **)(p + 0x128), FILE_ScsPmUpG, resources[(s8)p[0x3C] * 2]);
+    Picture_Load(*(void **)(p + 0x12C), FILE_ScsPmUpG, resources[(s8)p[0x3C] * 2 + 1]);
 }
 
 /* Draws the cursor on yes or no. */
 void SuccessGamble_DrawCursor(u8 *arg0) {
-    Picture_Load(((SuccessGamble *)arg0)->unk38, 0x940, boardPictures_59AC0[(s8)((SuccessGamble *)arg0)->unk3E + 4]);
+    Picture_Load(((SuccessGamble *)arg0)->unk38, FILE_ScsPmUpG, boardPictures_59AC0[(s8)((SuccessGamble *)arg0)->unk3E + 4]);
     Pane_SetPosXY(((SuccessGamble *)arg0)->unk38, (f32)((s8)((SuccessGamble *)arg0)->unk3C * 154 + 110), 279.0f);
 }
 
@@ -721,7 +725,7 @@ void SuccessGamble_DrawCursor(u8 *arg0) {
 void SuccessGamble_SetLamp(u8 *p, s32 value) {
     u32 *resources = boardPictures_59AC0;
 
-    Picture_Load(((SuccessGamble *)p)->unk18C, 0x940, resources[0x16]);
+    Picture_Load(((SuccessGamble *)p)->unk18C, FILE_ScsPmUpG, resources[0x16]);
     Picture_SetPaletteOffset(((SuccessGamble *)p)->unk18C, (u8)value);
 }
 
@@ -737,7 +741,7 @@ extern "C" void SuccessGamble_BuildStripes(Obj20E510 *obj) {
     for (i = 0; i < 8; i++) {
         void *child = Picture_AddEmpty(obj->unk104);
         obj->unk198[i] = child;
-        Picture_Load(child, 0x940, boardPictures_59AC0[i % 4 + 0x1B]);
+        Picture_Load(child, FILE_ScsPmUpG, boardPictures_59AC0[i % 4 + 0x1B]);
     }
 
     obj->unk20E = 0;
@@ -751,7 +755,7 @@ void SuccessGamble_BuildSign(u8 *p) {
     void *obj = Picture_AddEmpty(((SuccessGamble *)p)->unk108);
 
     ((SuccessGamble *)p)->unk1B8 = obj;
-    Picture_Load(obj, 0x940, resources[0x1F]);
+    Picture_Load(obj, FILE_ScsPmUpG, resources[0x1F]);
     ((SuccessGamble *)p)->unk210 = 0;
     ((SuccessGamble *)p)->empty1BC = Picture_AddEmpty(((SuccessGamble *)p)->unk110);
     ((SuccessGamble *)p)->unk204 = 0;
@@ -833,7 +837,7 @@ extern "C" void SuccessGamble_FillWheelPlace(void *arg0, s32 i, s32 y) {
         e->id = 0;
         e->on = 0;
         o = p->row[i];
-        Picture_Load(o, 0x940, ((s32 *)boardPictures_59AC0)[0x20]);
+        Picture_Load(o, FILE_ScsPmUpG, ((s32 *)boardPictures_59AC0)[0x20]);
         Pane_SetPosXY(o, 207.0f, (f32)(y + 0x50));
         Picture_SetPaletteOffset(o, 0);
         o->v10(1);
@@ -921,7 +925,7 @@ void SuccessGamble_UpdateLights(void * p_) {
     if (*(u16 *)(p + 0x20E) % 5 == 0) {
         p[0x20D] = (p[0x20D] + 1) & 3;
         for (i = 0; i < 2; i++) {
-            Picture_Load(*(void **)(p + i * 4 + 0x190), 0x940, boardPictures_59AC0[((*(s8 *)(p + 0x20D) + i * 2) & 3) + 23]);
+            Picture_Load(*(void **)(p + i * 4 + 0x190), FILE_ScsPmUpG, boardPictures_59AC0[((*(s8 *)(p + 0x20D) + i * 2) & 3) + 23]);
         }
     }
     for (i = 0; i < 8; i++) {
@@ -959,7 +963,7 @@ void SuccessGamble_UpdateLights(void * p_) {
             } else {
                 n = 0x21;
             }
-            Picture_Load(*(void **)(p + 0x1BC), 0x940, boardPictures_59AC0[n]);
+            Picture_Load(*(void **)(p + 0x1BC), FILE_ScsPmUpG, boardPictures_59AC0[n]);
             p[0x204]++;
         } else if ((s8)st == 1) {
             n = 0x20;

@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -159,8 +160,8 @@ typedef struct { u8 pad0[0xdc]; s32 xdc; u8 pad1[0x14]; void *xf4; A5ADE8 *xf8; 
 void QuickPlayResult_ShowResult(S5ADE8 *p, u8 n, s32 m) {
     p->xf8->x18[0x19] = lbl_1_data_56B8[n][1];
     SurfBuilder_AddSurf(p->xf4, (s32)p->xf8->x1c);
-    SurfBuilder_AddGroupAt(p->xf4, 0x7ee, lbl_1_data_56B8[n][0], 0, t5ADE8_c[p->xdc]);
-    if (m != 0) { s32 k = m - 1; SurfBuilder_AddFromFileAt(p->xf4, 0x7ee, t5ADE8_b[k], 0x23, 0xc); }
+    SurfBuilder_AddGroupAt(p->xf4, FILE_env_game_batter_result, lbl_1_data_56B8[n][0], 0, t5ADE8_c[p->xdc]);
+    if (m != 0) { s32 k = m - 1; SurfBuilder_AddFromFileAt(p->xf4, FILE_env_game_batter_result, t5ADE8_b[k], 0x23, 0xc); }
     Picture_SetData(p->x100, SurfBuilder_Build(p->xf4, 1));
 }
 #pragma use_lmw_stmw reset

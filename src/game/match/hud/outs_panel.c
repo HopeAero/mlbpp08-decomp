@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -504,7 +505,7 @@ extern "C" void OutsPanel_Build(void *self, void *parent) {
     Screen_AttachNode(arg0 + 0x10, (void *)parent);
     Pane_SetPosXY(arg0 + 0x10, 43.0f, 65.0f);
     *(void **)(arg0 + 0xF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0xF0), 0x78, 0x40042F58);
+    SurfBuilder_AddGroup(*(void **)(arg0 + 0xF0), FILE_env_game, 0x40042F58);
     Screen_AttachNode(arg0 + 0x100, (void *)(arg0 + 0x10));
     Pane_SetRoot(arg0 + 0x100, 0);
     Picture_SetData(arg0 + 0x100, SurfBuilder_Build(*(void **)(arg0 + 0xF0), 1));
@@ -512,7 +513,7 @@ extern "C" void OutsPanel_Build(void *self, void *parent) {
         u8 *p = arg0 + 0x200 + i * 0x100;
         Screen_AttachNode(p, (void *)(arg0 + 0x10));
         Pane_SetRoot(p, 0);
-        Picture_Load(p, 0x78, 0x40042F94);
+        Picture_Load(p, FILE_env_game, 0x40042F94);
         Pane_SetPosXY(p, 51.0f + 14.0f * i, 0.0f);
         ((VCallObjB05B8 *)p)->vf10(0);
     }

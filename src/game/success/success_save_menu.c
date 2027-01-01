@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/success/types.h"
 #include "engine/sound/sound.h"
@@ -813,7 +814,8 @@ extern "C" void SuccessSaveMenu_ReadButtons(void *arg0) {
         }
     }
     if (moved != 0) {
-        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(p->x2CA0), (s32)(0x5E2), (s32)(((u32 *)((u8 *)lbl_1_data_48F70))[ListCursor_GetIndex(p->x2948)]), (s32)(1));
+        ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(p->x2CA0), (s32)(FILE_env_scs_end_result),
+            (s32)(((u32 *)((u8 *)lbl_1_data_48F70))[ListCursor_GetIndex(p->x2948)]), (s32)(1));
     }
     ((V *)p->x2AA0)->v10(p->x29B4);
     ((V *)p->x2BA0)->v10(p->x29B4 == 0);
@@ -923,26 +925,27 @@ extern "C" void SuccessSaveMenu_BuildParts(void *arg0) {
     Screen_AddHelpItem(p, 0);
     Screen_AddHelpItem(p, 1);
     Screen_AddHelpButton(p, 0xF, 4);
-    fn_1_E5030(p, 0x5E2, 0x40020B24);
+    fn_1_E5030(p, FILE_env_scs_end_result, 0x40020B24);
 
     Screen_AttachNode(p->x2AA0, (void *)Screen_GetLayer(p, 7));
     Pane_SetRoot(p->x2AA0, 0);
-    Picture_Load(p->x2AA0, 0x5E2, 0x40000440);
-    pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000074);
+    Picture_Load(p->x2AA0, FILE_env_scs_end_result, 0x40000440);
+    pos = (s16 *)FileData_GetAddress(FILE_env_scs_end_result, 0x40000074);
     Pane_SetPosXY(p->x2AA0, (f32)pos[0], (f32)pos[1]);
     ((V *)p->x2AA0)->v10(0);
 
     Screen_AttachNode(p->x2BA0, (void *)Screen_GetLayer(p, 5));
     Pane_SetRoot(p->x2BA0, 0);
-    Picture_Load(p->x2BA0, 0x5E2, 0x40020BCC);
+    Picture_Load(p->x2BA0, FILE_env_scs_end_result, 0x40020BCC);
 
     p->x2CA0 = (V *)CursorFrame_New((void *)Screen_GetLayer(p, 0xC), 0);
     Pane_SetRoot(p->x2CA0, 0);
-    ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(p->x2CA0), (s32)(0x5E2), (s32)(((u32 *)((u8 *)lbl_1_data_48F70))[ListCursor_GetIndex(p->x2948)]), (s32)(1));
+    ((s32 (*)(s32, s32, s32, s32))CursorFrame_FitPictureFromFile)((s32)(p->x2CA0), (s32)(FILE_env_scs_end_result),
+        (s32)(((u32 *)((u8 *)lbl_1_data_48F70))[ListCursor_GetIndex(p->x2948)]), (s32)(1));
 
     p->x2CA4 = PlayerSheet_CreateIn(p, (void *)Screen_GetLayer(p, 4));
     Pane_SetRoot((void *)PlayerSheet_GetNode(p->x2CA4), 0);
-    pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000070);
+    pos = (s16 *)FileData_GetAddress(FILE_env_scs_end_result, 0x40000070);
     PlayerSheet_SetPos(p->x2CA4, (f32)pos[0], (f32)pos[1]);
     PlayerSheet_ShowPlayer(p->x2CA4, p->x29B8);
     PlayerSheet_GoToOwnPage(p->x2CA4);
@@ -951,7 +954,7 @@ extern "C" void SuccessSaveMenu_BuildParts(void *arg0) {
     p->x2CA8 = (V *)PasswordGrid_New((void *)Screen_GetLayer(p, 0xB));
     Pane_SetRoot(p->x2CA8, 0);
     PasswordGrid_ShowPlayer(p->x2CA8, p->x29B8);
-    pos = (s16 *)FileData_GetAddress(0x5E2, 0x40000080);
+    pos = (s16 *)FileData_GetAddress(FILE_env_scs_end_result, 0x40000080);
     Pane_SetPosXY(p->x2CA8, (f32)pos[0], (f32)pos[1]);
     p->x2CA8->v10(0);
     Pane_SetClipping(p->x2CA8, 1);

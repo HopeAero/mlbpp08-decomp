@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/practice/types.h"
@@ -459,7 +460,9 @@ void *PracticeBatterMenu_New(void *arg0) {
     return p;
 }
 /* packs the screen needs (0 ends the list) */
-const u32 packs29C5C4[11] = { 0x1F, 0x647, 0x495, 0x689, 0x134, 0x687, 0xBDD, 0x219, 0x29F, 0x7BF, 0 };
+const u32 packs29C5C4[11] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, FILE_env_ability_chr,
+    FILE_env_ability_block, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_env_ability_plate, FILE_env_special_ability, 0 };
 #pragma cplusplus on
 extern "C" {
 extern void *lbl_1_data_6E970[];
@@ -857,7 +860,7 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     s32 stepX;
     s32 stepY;
     Screen29C5C4 *self = (Screen29C5C4 *)arg0;
-    Screen_AddTitle(self, 0x495, 0x40099FC0);
+    Screen_AddTitle(self, FILE_env_camp, 0x40099FC0);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     if (self->replay == 0) {
@@ -867,22 +870,22 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     self->title = (Part29C5C4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 7), 4);
     Pane_SetRoot(self->title, 0);
     self->title->setSize(78.0f, 65.0f);
-    pos = Layout_GetPlace(0x495, 0x40099D70);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40099D70);
     Pane_SetPosXY(self->title, pos[0], pos[1]);
     self->logo = (Part29C5C4 *)TeamCell_Create(self->title, Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0))) {
         self->logo->setTeam(Arrange_GetTeam(Match_GetTeam(0)));
     }
-    pos = Layout_GetPlace(0x1F, 0x40091500);
+    pos = Layout_GetPlace(FILE_env_common, 0x40091500);
     Pane_SetPosXY(self->logo, pos[0], pos[1]);
     Pane_SetRoot(self->logo, 0);
 
     /* the cards */
-    pos = Layout_GetPlace(0x495, cardPos29D038[0]);
+    pos = Layout_GetPlace(FILE_env_camp, cardPos29D038[0]);
     left = pos[0];
     top = pos[1];
-    stepX = Layout_GetPlace(0x495, cardPos29D038[1])[0] - left;
-    stepY = Layout_GetPlace(0x495, cardPos29D038[3])[1] - top;
+    stepX = Layout_GetPlace(FILE_env_camp, cardPos29D038[1])[0] - left;
+    stepY = Layout_GetPlace(FILE_env_camp, cardPos29D038[3])[1] - top;
     self->x = left;
     self->y = top - 1;
     self->stepX = stepX;
@@ -892,7 +895,7 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     self->panel = (Part29C5C4 *)Screen_CreatePanel(&self->cardPage, 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(339.0f, 328.0f);
-    pos = Layout_GetPlace(0x495, 0x40099D78);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40099D78);
     Pane_SetPosXY(self->panel, pos[0], pos[1]);
     self->panel->show(0);
     Screen_AttachNode(&self->clip, &self->cardPage);
@@ -902,10 +905,10 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     {
         Rect29D038 area;
         Math_ClearRect(&area);
-        pos = Layout_GetPlace(0x495, 0x40099D8C);
+        pos = Layout_GetPlace(FILE_env_camp, 0x40099D8C);
         area.left = pos[0];
         area.top = pos[1] - 1;
-        pos = Layout_GetPlace(0x495, 0x40099D90);
+        pos = Layout_GetPlace(FILE_env_camp, 0x40099D90);
         area.right = pos[0] - 1;
         area.bottom = pos[1] - 1;
         Pane_SetTreeRect(&self->clip, &area);
@@ -922,7 +925,7 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     }
     self->bar = ScrollBar_Add(self, &self->cardPage, ListCursor_CountRows(&self->list, 0), 11, 0, (s16)PlayerPlate_GetHeight() * 11, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->bar), 0);
-    pos = Layout_GetPlace(0x495, cardPos29D038[2]);
+    pos = Layout_GetPlace(FILE_env_camp, cardPos29D038[2]);
     ScrollBar_SetPosX(self->bar, 5.0f + (pos[0] + (s16)PlayerPlate_GetWidth()));
     ScrollBar_SetPosY(self->bar, pos[1]);
     if (ListCursor_GetCount(&self->list) > 33) {
@@ -935,7 +938,7 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
     Pane_SetRoot(&self->detailRoot, 0);
     self->detail = PlayerCard_CreateIn(self, &self->detailRoot, 0, 0, 0);
     Pane_SetRoot((void *)PlayerCard_GetNode(self->detail), 0);
-    pos = Layout_GetPlace(0x495, 0x40099D74);
+    pos = Layout_GetPlace(FILE_env_camp, 0x40099D74);
     PlayerCard_SetPos(self->detail, pos[0], pos[1]);
     PlayerCard_SetPlayer(self->detail, (void *)&self->sort.item[ListCursor_GetIndex(&self->list)]);
     PlayerCard_SetSide(self->detail, 1);
@@ -955,11 +958,11 @@ extern "C" void PracticeBatterMenu_Build(void *arg0) {
         self->button[i] = (Part29C5C4 *)Screen_CreatePanel(&self->option.item[i], 0);
         Pane_SetRoot(self->button[i], 0);
         self->button[i]->setSize(192.0f, 160.0f);
-        pos = Layout_GetPlace(0x495, optionPos29D038[i]);
+        pos = Layout_GetPlace(FILE_env_camp, optionPos29D038[i]);
         Pane_SetPosXY(self->button[i], pos[0], pos[1]);
         self->button[i]->show(0);
         Screen_AttachNode(&self->optionImage.item[i], &self->option.item[i]);
-        Picture_Load(&self->optionImage.item[i], 0x495, optionTexture29D038[i]);
+        Picture_Load(&self->optionImage.item[i], FILE_env_camp, optionTexture29D038[i]);
         Pane_SetRoot(&self->optionImage.item[i], 0);
         ((Part29C5C4 *)&self->optionImage.item[i])->show(0);
     }

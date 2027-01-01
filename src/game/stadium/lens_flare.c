@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/stadium/types.h"
 #include "game/screen.h"
@@ -365,8 +366,8 @@ extern "C" s32 LensFlare_Build(Self6FFEC0 *self) {
     *(V6FFEC0 *)&self->corner[3] = V6FFEC0(25.0f, 25.0f, 0.0f);
     memset(&self->unk374, 0, 0x10);
     memset(&self->unk384, 0, 0x10);
-    self->unk374 = FileData_LoadTexture(0x12, 0x400074A0);
-    self->unk384 = FileData_LoadPalette(0x12, 0x400074C4);
+    self->unk374 = FileData_LoadTexture(FILE_stadium_common, 0x400074A0);
+    self->unk384 = FileData_LoadPalette(FILE_stadium_common, 0x400074C4);
     self->unk370 = TextureTable_Create(1);
     TextureTable_SetTextures(self->unk370, &self->unk374);
     TextureTable_SetPalettes(self->unk370, &self->unk384);

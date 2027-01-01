@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -909,12 +910,12 @@ u8 *Panel_GetKindInfo(u32 arg0) {
     return 0;
 }
 
-void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+void *PictureModel_New(void *arg0, s32 file, s32 offset, s32 arg3, f32 arg4, f32 arg5) {
     extern void *Picture_ResolveData(s32, u32);
     extern void *PictureModel_Create(void *, u8 *, s32, f32, f32);
     extern void PictureModel_Build(void *);
     void *p;
-    u8 *q = (u8 *)Picture_ResolveData(arg1, (s32)arg2);
+    u8 *q = (u8 *)Picture_ResolveData(file, (s32)offset);
     if (*(u16 *)(q + 0x14) != 4) {
         return 0;
     }
@@ -930,12 +931,12 @@ void *PictureModel_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 a
 }
 
 #pragma function_align 4
-void *PictureModel_NewFromGroup(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+void *PictureModel_NewFromGroup(void *arg0, s32 file, s32 offset, s32 arg3, f32 arg4, f32 arg5) {
     extern void *PictureModel_CreateFromGroup(void *, u8 *, s32, f32, f32);
     extern void PictureModel_Build(void *);
     void *p;
     s32 i;
-    u8 *q = PictureGroup_ResolveData(arg1, arg2);
+    u8 *q = PictureGroup_ResolveData(file, offset);
     if (*(u32 *)q != 0x53555247 || *(u32 *)(q + 4) != 0x18) {
         return 0;
     }
@@ -990,39 +991,41 @@ u32 lbl_1_data_3F1A0[14] = {
 };
 void *lbl_1_data_3F1D8[2] = { (void *)0xe, (void *)&lbl_1_data_3F1A0 };
 void *gPanelKinds[188] = {
-    (void *)0x1f, (void *)0x4008bd1c, (void *)0x4008bdf4, (void *)0x4008becc, (void *)0x4008bd64,
+    (void *)FILE_env_common, (void *)0x4008bd1c, (void *)0x4008bdf4, (void *)0x4008becc, (void *)0x4008bd64,
     (void *)0x4008be3c, (void *)0x4008bf14, (void *)0x4008bdac, (void *)0x4008be84, (void *)0x4008bf5c,
-    (void *)&lbl_1_data_3F1D8, (void *)0x1f, (void *)0x4008e404, (void *)0x4008e4dc, (void *)0x4008e5b4,
+    (void *)&lbl_1_data_3F1D8, (void *)FILE_env_common, (void *)0x4008e404, (void *)0x4008e4dc, (void *)0x4008e5b4,
     (void *)0x4008e44c, (void *)0x4008e524, (void *)0x4008e5fc, (void *)0x4008e494, (void *)0x4008e56c,
-    (void *)0x4008e644, 0, (void *)0x1f, (void *)0x4008ecfc, (void *)0x4008edd4, (void *)0x4008eeac,
+    (void *)0x4008e644, 0, (void *)FILE_env_common, (void *)0x4008ecfc, (void *)0x4008edd4, (void *)0x4008eeac,
     (void *)0x4008ed44, (void *)0x4008ee1c, (void *)0x4008eef4, (void *)0x4008ed8c, (void *)0x4008ee64,
-    (void *)0x4008ef3c, 0, (void *)0x1f, (void *)0x4008efc8, (void *)0x4008f0a0, (void *)0x4008f178,
+    (void *)0x4008ef3c, 0, (void *)FILE_env_common, (void *)0x4008efc8, (void *)0x4008f0a0, (void *)0x4008f178,
     (void *)0x4008f010, (void *)0x4008f0e8, (void *)0x4008f1c0, (void *)0x4008f058, (void *)0x4008f130,
-    (void *)0x4008f208, 0, (void *)0x1f, (void *)0x40091780, (void *)0x40091858, (void *)0x40091930,
+    (void *)0x4008f208, 0, (void *)FILE_env_common, (void *)0x40091780, (void *)0x40091858, (void *)0x40091930,
     (void *)0x400917c8, (void *)0x400918a0, (void *)0x40091978, (void *)0x40091810, (void *)0x400918e8,
-    (void *)0x400919c0, 0, (void *)0x1f, (void *)0x400927dc, (void *)0x400928b4, (void *)0x4009298c,
+    (void *)0x400919c0, 0, (void *)FILE_env_common, (void *)0x400927dc, (void *)0x400928b4, (void *)0x4009298c,
     (void *)0x40092824, (void *)0x400928fc, (void *)0x400929d4, (void *)0x4009286c, (void *)0x40092944,
-    (void *)0x40092a1c, 0, (void *)0x1f, (void *)0x4009fb7c, (void *)0x4009fc54, (void *)0x4009fd2c,
+    (void *)0x40092a1c, 0, (void *)FILE_env_common, (void *)0x4009fb7c, (void *)0x4009fc54, (void *)0x4009fd2c,
     (void *)0x4009fbc4, (void *)0x4009fc9c, (void *)0x4009fd74, (void *)0x4009fc0c, (void *)0x4009fce4,
-    (void *)0x4009fdbc, 0, (void *)0x945, (void *)0x40033e08, (void *)0x40033ee0, (void *)0x40033fb8,
+    (void *)0x4009fdbc, 0, (void *)FILE_league_com, (void *)0x40033e08, (void *)0x40033ee0, (void *)0x40033fb8,
     (void *)0x40033e50, (void *)0x40033f28, (void *)0x40034000, (void *)0x40033e98, (void *)0x40033f70,
-    (void *)0x40034048, 0, (void *)0x9d4, (void *)0x40002b64, (void *)0x40002c3c, (void *)0x40002d14,
-    (void *)0x40002bac, (void *)0x40002c84, (void *)0x40002d5c, (void *)0x40002bf4, (void *)0x40002ccc,
-    (void *)0x40002da4, 0, (void *)0x9d4, (void *)0x40002e30, (void *)0x40002f08, (void *)0x40002fe0,
-    (void *)0x40002e78, (void *)0x40002f50, (void *)0x40003028, (void *)0x40002ec0, (void *)0x40002f98,
-    (void *)0x40003070, 0, (void *)0x9d4, (void *)0x40003960, (void *)0x40003a38, (void *)0x40003b10,
-    (void *)0x400039a8, (void *)0x40003a80, (void *)0x40003b58, (void *)0x400039f0, (void *)0x40003ac8,
-    (void *)0x40003ba0, 0, (void *)0x9d4, (void *)0x40003694, (void *)0x4000376c, (void *)0x40003844,
+    (void *)0x40034048, 0, (void *)FILE_env_arrange_appoint_player, (void *)0x40002b64, (void *)0x40002c3c,
+    (void *)0x40002d14, (void *)0x40002bac, (void *)0x40002c84, (void *)0x40002d5c, (void *)0x40002bf4,
+    (void *)0x40002ccc, (void *)0x40002da4, 0, (void *)FILE_env_arrange_appoint_player, (void *)0x40002e30,
+    (void *)0x40002f08, (void *)0x40002fe0, (void *)0x40002e78, (void *)0x40002f50, (void *)0x40003028,
+    (void *)0x40002ec0, (void *)0x40002f98, (void *)0x40003070, 0, (void *)FILE_env_arrange_appoint_player,
+    (void *)0x40003960, (void *)0x40003a38, (void *)0x40003b10, (void *)0x400039a8, (void *)0x40003a80,
+    (void *)0x40003b58, (void *)0x400039f0, (void *)0x40003ac8, (void *)0x40003ba0, 0,
+    (void *)FILE_env_arrange_appoint_player, (void *)0x40003694, (void *)0x4000376c, (void *)0x40003844,
     (void *)0x400036dc, (void *)0x400037b4, (void *)0x4000388c, (void *)0x40003724, (void *)0x400037fc,
-    (void *)0x400038d4, 0, (void *)0x9d4, (void *)0x400030fc, (void *)0x400031d4, (void *)0x400032ac,
-    (void *)0x40003144, (void *)0x4000321c, (void *)0x400032f4, (void *)0x4000318c, (void *)0x40003264,
-    (void *)0x4000333c, 0, (void *)0x9d4, (void *)0x40003c2c, (void *)0x40003d04, (void *)0x40003ddc,
-    (void *)0x40003c74, (void *)0x40003d4c, (void *)0x40003e24, (void *)0x40003cbc, (void *)0x40003d94,
-    (void *)0x40003e6c, 0, (void *)0x9d4, (void *)0x400033c8, (void *)0x400034a0, (void *)0x40003578,
-    (void *)0x40003410, (void *)0x400034e8, (void *)0x400035c0, (void *)0x40003458, (void *)0x40003530,
-    (void *)0x40003608, 0, (void *)0x9d4, (void *)0x40003ef8, (void *)0x40003fd0, (void *)0x400040a8,
+    (void *)0x400038d4, 0, (void *)FILE_env_arrange_appoint_player, (void *)0x400030fc, (void *)0x400031d4,
+    (void *)0x400032ac, (void *)0x40003144, (void *)0x4000321c, (void *)0x400032f4, (void *)0x4000318c,
+    (void *)0x40003264, (void *)0x4000333c, 0, (void *)FILE_env_arrange_appoint_player, (void *)0x40003c2c,
+    (void *)0x40003d04, (void *)0x40003ddc, (void *)0x40003c74, (void *)0x40003d4c, (void *)0x40003e24,
+    (void *)0x40003cbc, (void *)0x40003d94, (void *)0x40003e6c, 0, (void *)FILE_env_arrange_appoint_player,
+    (void *)0x400033c8, (void *)0x400034a0, (void *)0x40003578, (void *)0x40003410, (void *)0x400034e8,
+    (void *)0x400035c0, (void *)0x40003458, (void *)0x40003530, (void *)0x40003608, 0,
+    (void *)FILE_env_arrange_appoint_player, (void *)0x40003ef8, (void *)0x40003fd0, (void *)0x400040a8,
     (void *)0x40003f40, (void *)0x40004018, (void *)0x400040f0, (void *)0x40003f88, (void *)0x40004060,
-    (void *)0x40004138, 0, (void *)0x10b7, (void *)0x40000350, (void *)0x40000428, (void *)0x40000500,
-    (void *)0x40000398, (void *)0x40000470, (void *)0x40000548, (void *)0x400003e0, (void *)0x400004b8,
-    (void *)0x40000590, 0, 0
+    (void *)0x40004138, 0, (void *)FILE_mylife_common_text_frame, (void *)0x40000350, (void *)0x40000428,
+    (void *)0x40000500, (void *)0x40000398, (void *)0x40000470, (void *)0x40000548, (void *)0x400003e0,
+    (void *)0x400004b8, (void *)0x40000590, 0, 0
 };

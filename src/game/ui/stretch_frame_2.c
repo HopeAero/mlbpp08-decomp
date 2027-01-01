@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/memory.h"
 #include "engine/file/file_data.h"
@@ -839,7 +840,7 @@ static E73A24 entries73A24[4] = {
     { 0x1F, 5, 5, { 0x40086FB4, 0x40086FFC, 0x40087044, 0x4008708C, 0x400870D4, 0x4008711C, 0x40087164, 0x400871AC, 0x400871F4 }, 0 },
     { 0x1F, 5, 5, { 0x40087D38, 0x40087D80, 0x40087DC8, 0x40087E10, 0x40087E58, 0x40087EA0, 0x40087EE8, 0x40087F30, 0x40087F78 }, 0 },
 };
-static P73A24 pairs73A24[3] = { { 0x1F, 0x40087B40 }, { 0x1F, 0x40088860 }, { 0x1F, 0x400888A0 } };
+static P73A24 pairs73A24[3] = { { FILE_env_common, 0x40087B40 }, { FILE_env_common, 0x40088860 }, { FILE_env_common, 0x400888A0 } };
 static I73A24 items73A24[2] = { { 2, { 1, 0, 0, 0 } }, { 2, { 2, 0, 0, 0 } } };
 static G73A24 groups73A24[1] = { { 2, { 0, 1 } } };
 static inline E73A24 *entry73A24(u32 id) { return id <= 3 ? &entries73A24[id] : 0; }

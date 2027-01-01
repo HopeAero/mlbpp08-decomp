@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1425,13 +1426,14 @@ int CalendarTitle_Build(struct S627BE0 *self) {
     void *o;
     Math_ClearVec4(&v);
     StandingsHelpPrompt_Build(self);
-    StandingsHelpPrompt_UpdatePrompt(self, (f32)SeasonLayout_GetMarkerWidth(0x6A0, lbl_1_data_155B88[0], lbl_1_data_155B88[1]));
-    PageArrows_MoveIconsToLayout(self, 0x6A0, lbl_1_data_155B78);
-    SeasonHelpArrows_SetButtonPositions(self, 0x6A0, lbl_1_data_155B80);
+    StandingsHelpPrompt_UpdatePrompt(self, (f32)SeasonLayout_GetMarkerWidth(FILE_season_schedule, lbl_1_data_155B88[0],
+        lbl_1_data_155B88[1]));
+    PageArrows_MoveIconsToLayout(self, FILE_season_schedule, lbl_1_data_155B78);
+    SeasonHelpArrows_SetButtonPositions(self, FILE_season_schedule, lbl_1_data_155B80);
     StandingsHelpPrompt_SetPromptVisible(self, 1);
     for (i = 0; i < 12; i++) {
         self->m1A4[i].n = 1;
-        self->m174[i] = (void *)FileData_LoadPalette(0x6A0, lbl_1_data_155B40[i]);
+        self->m174[i] = (void *)FileData_LoadPalette(FILE_season_schedule, lbl_1_data_155B40[i]);
         self->m1A4[i].p = &self->m174[i];
     }
     o = Memory_New(0x100);
@@ -1449,7 +1451,7 @@ int CalendarTitle_Build(struct S627BE0 *self) {
             Screen_AttachNode(p, self);
             Pane_SetRoot(p, 0);
             Picture_SetAutoPos(p, 0);
-            Layout_LoadPoint(&v, 0x6A0, lbl_1_data_155B70[i]);
+            Layout_LoadPoint(&v, FILE_season_schedule, lbl_1_data_155B70[i]);
             Pane_SetPos(p, &v);
         }
     }
@@ -1477,8 +1479,8 @@ void CalendarTitle_SetMonthColor(void *, s32);
 /* Shows the year and the month over the calendar. */
 void CalendarTitle_SetMonth(void *arg0, s32 arg1, s32 arg2) {
     s32 v;
-    Picture_Load(M2C_FIELD(arg0, void **, 0x164), 0x6A0, firstTex627BE0[arg1]);
-    Picture_Load(M2C_FIELD(arg0, void **, 0x168), 0x6A0, secondTex627BE0[arg2 - 1]);
+    Picture_Load(M2C_FIELD(arg0, void **, 0x164), FILE_season_schedule, firstTex627BE0[arg1]);
+    Picture_Load(M2C_FIELD(arg0, void **, 0x168), FILE_season_schedule, secondTex627BE0[arg2 - 1]);
     v = arg2 - 1;
     if (v < 0 || v > 11) {
         v = 4;

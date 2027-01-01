@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -900,51 +901,55 @@ extern "C" void SeasonTextRollAwardsPanel_Build(void *self_) {
     Math_ClearVec4(&va);
     Math_ClearVec4(&vb);
     Math_ClearVec4(&vc);
-    Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, colPos_67A9A8[1]));
-    Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, colPos_67A9A8[2]));
+    Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, colPos_67A9A8[1]));
+    Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, colPos_67A9A8[2]));
     for (i = 0; i < 5; i++) {
         WindowHolder_Set(&self->e0[i], ((void *(*)(void *))Window_New)(self));
         Pane_SetRoot(WindowHolder_Access(&self->e0[i]), 0);
         Window_SetImmediateDraw(WindowHolder_Access(&self->e0[i]), 0);
-        Window_AddPictureAtXY(WindowHolder_Access(&self->e0[i]), 0xF8B, labelMsg_67A9A8[i], ((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, colPos_67A9A8[0]).x, self->dc);
-        Window_AddTextAtXY(WindowHolder_Access(&self->e0[i]), 0xF8B, sepMsg_67A9A8[0], 0, self->dc);
+        Window_AddPictureAtXY(WindowHolder_Access(&self->e0[i]), FILE_season_ending, labelMsg_67A9A8[i],
+            ((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, colPos_67A9A8[0]).x, self->dc);
+        Window_AddTextAtXY(WindowHolder_Access(&self->e0[i]), FILE_season_ending, sepMsg_67A9A8[0], 0, self->dc);
         Window_FlushBatch(WindowHolder_Access(&self->e0[i]));
         PlayerRowHolder_Set(&self->m144[i], PlayerNameCard_New(self));
         Pane_SetRoot(PlayerRowHolder_Get(&self->m144[i]), 0);
         PlayerNameCard_PlacePartsAt(PlayerRowHolder_Get(&self->m144[i]), (u8 *)&by, &va);
         Pane_AddY(PlayerRowHolder_Get(&self->m144[i]), (f32)self->dc);
-        self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(0xF8B, rowRect_67A9A8[0], rowRect_67A9A8[1]));
+        self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(FILE_season_ending,
+            rowRect_67A9A8[0], rowRect_67A9A8[1]));
     }
-    self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(0xF8B, rowRect_67A9A8[0], rowRect_67A9A8[1]));
+    self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(FILE_season_ending, rowRect_67A9A8[0], rowRect_67A9A8[1]));
     WindowHolder_Set(&self->f4, ((void *(*)(void *))Window_New)(self));
     Pane_SetRoot(WindowHolder_Access(&self->f4), 0);
     Window_SetImmediateDraw(WindowHolder_Access(&self->f4), 0);
-    Window_AddPictureAtXY(WindowHolder_Access(&self->f4), 0xF8B, labelMsg_67A9A8[5], ((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, colPos_67A9A8[3]).x, self->dc);
-    Window_AddTextAtXY(WindowHolder_Access(&self->f4), 0xF8B, sepMsg_67A9A8[0], 0, self->dc);
-    Window_AddPictureAtXY(WindowHolder_Access(&self->f4), 0xF8B, totalMsg_67A9A8, 0, self->dc);
+    Window_AddPictureAtXY(WindowHolder_Access(&self->f4), FILE_season_ending, labelMsg_67A9A8[5],
+        ((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, colPos_67A9A8[3]).x, self->dc);
+    Window_AddTextAtXY(WindowHolder_Access(&self->f4), FILE_season_ending, sepMsg_67A9A8[0], 0, self->dc);
+    Window_AddPictureAtXY(WindowHolder_Access(&self->f4), FILE_season_ending, totalMsg_67A9A8, 0, self->dc);
     Window_FlushBatch(WindowHolder_Access(&self->f4));
     for (int j = 5; j <= 14; j++) {
-        Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, leftPos_67A9A8[j - 5]));
-        Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, rightPos_67A9A8[j - 5]));
+        Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, leftPos_67A9A8[j - 5]));
+        Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, rightPos_67A9A8[j - 5]));
         PlayerRowHolder_Set(&self->m144[j], PlayerNameCard_New(self));
         Pane_SetRoot(PlayerRowHolder_Get(&self->m144[j]), 0);
         PlayerNameCard_PlacePartsAt(PlayerRowHolder_Get(&self->m144[j]), (u8 *)&by, &va);
         Pane_AddY(PlayerRowHolder_Get(&self->m144[j]), (f32)self->dc);
     }
     self->dc += 0x12C;
-    self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(0xF8B, rowRect_67A9A8[0], rowRect_67A9A8[1]));
+    self->dc += Rect_GetHeight(&((GetSize67A9A8)SeasonLayout_GetIntegerBounds)(FILE_season_ending, rowRect_67A9A8[0], rowRect_67A9A8[1]));
     WindowHolder_Set(&self->f8, ((void *(*)(void *))Window_New)(self));
     Pane_SetRoot(WindowHolder_Access(&self->f8), 0);
     Window_SetImmediateDraw(WindowHolder_Access(&self->f8), 0);
-    Window_AddPictureAtXY(WindowHolder_Access(&self->f8), 0xF8B, labelMsg_67A9A8[6], ((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, colPos_67A9A8[3]).x, self->dc);
-    Window_AddTextAtXY(WindowHolder_Access(&self->f8), 0xF8B, sepMsg_67A9A8[0], 0, self->dc);
-    Window_AddPictureAtXY(WindowHolder_Access(&self->f8), 0xF8B, noteMsg_67A9A8[0], 0, self->dc);
+    Window_AddPictureAtXY(WindowHolder_Access(&self->f8), FILE_season_ending, labelMsg_67A9A8[6],
+        ((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, colPos_67A9A8[3]).x, self->dc);
+    Window_AddTextAtXY(WindowHolder_Access(&self->f8), FILE_season_ending, sepMsg_67A9A8[0], 0, self->dc);
+    Window_AddPictureAtXY(WindowHolder_Access(&self->f8), FILE_season_ending, noteMsg_67A9A8[0], 0, self->dc);
     Window_FlushBatch(WindowHolder_Access(&self->f8));
-    PictureHolder_Set(&self->m1A8, Picture_AddFromFile(self, 0xF8B, noteMsg_67A9A8[1], 0));
+    PictureHolder_Set(&self->m1A8, Picture_AddFromFile(self, FILE_season_ending, noteMsg_67A9A8[1], 0));
     Pane_AddY(PictureHolder_Access(&self->m1A8), (f32)self->dc);
     for (int j = 15; j <= 24; j++) {
-        Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, leftPos_67A9A8[j - 15]));
-        Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(0xF8B, rightPos_67A9A8[j - 15]));
+        Math_CopyVec4_F118(&va, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, leftPos_67A9A8[j - 15]));
+        Math_CopyVec4_F118(&vb, &((Pos67A9A8)SeasonLayout_GetPicturePosition)(FILE_season_ending, rightPos_67A9A8[j - 15]));
         PlayerRowHolder_Set(&self->m144[j], PlayerNameCard_New(self));
         Pane_SetRoot(PlayerRowHolder_Get(&self->m144[j]), 0);
         PlayerNameCard_PlacePartsAt(PlayerRowHolder_Get(&self->m144[j]), (u8 *)&by, &va);

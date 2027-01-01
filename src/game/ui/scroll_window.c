@@ -1,5 +1,6 @@
 /* Functions from 0x00540674 to 0x005421D4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "game/screen.h"
@@ -229,16 +230,22 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
     Window_SetImmediateDraw((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
     if ((s32)((RosterScrollList *)self)->unk964 == 0 || (s32)((RosterScrollList *)self)->unk964 == 2) {
-        ((s32 (*)(s32, s32, s32, s32, s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))), (s32)(0xC5F), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[0]));
+        ((s32 (*)(s32, s32, s32, s32,
+            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))),
+            (s32)(FILE_season_mlbaaa), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[0]));
     } else {
-        ((s32 (*)(s32, s32, s32, s32, s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))), (s32)(0xC5F), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[1]));
+        ((s32 (*)(s32, s32, s32, s32,
+            s32))Window_AddPanelByPair)((s32)((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968))),
+            (s32)(FILE_season_mlbaaa), (s32)(lbl_1_data_146290), (s32)(0), (s32)(d3_5408DC[1]));
     }
-    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), (void *)0xC5F, lbl_1_rodata_36F20[(s32)((RosterScrollList *)self)->unk964], 0, 0);
+    Window_AddPicture((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), (void *)FILE_season_mlbaaa,
+        lbl_1_rodata_36F20[(s32)((RosterScrollList *)self)->unk964], 0, 0);
     Window_FlushBatch((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)));
-    step = ((s32 (*)(s32, s32, s32))SeasonLayout_GetMarkerHeight)((s32)(0xC5F), (s32)(lbl_1_data_1462A0[0]), (s32)(lbl_1_data_1462A0[1]));
-    val = SeasonLayout_GetMarkerWidth(0xC5F, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
+    step = ((s32 (*)(s32, s32, s32))SeasonLayout_GetMarkerHeight)((s32)(FILE_season_mlbaaa),
+        (s32)(lbl_1_data_1462A0[0]), (s32)(lbl_1_data_1462A0[1]));
+    val = SeasonLayout_GetMarkerWidth(FILE_season_mlbaaa, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
     for (i = 0, ofs = 0, a = self + 0x96C, b = self + 0xA1C, c = self + 0xACC, d = self + 0xB7C; i < 0x2C; i++, ofs += step, a += 4, b += 4, c += 4, d += 4) {
-        SeasonLayout_GetPicturePosition(&pos, (void *)0xC5F, lbl_1_data_1462A0[0]);
+        SeasonLayout_GetPicturePosition(&pos, (void *)FILE_season_mlbaaa, lbl_1_data_1462A0[0]);
         pos.y += (f32)ofs;
         ((s32 (*)(s32, s32))NodeHolder_Set)((s32)(a), (s32)(((s32 (*)(s32))Node_AddChild)((s32)(ScrollListBase_GetContentNode(self)))));
         Pane_SetPos(NodeHolder_Access(a), &pos);
@@ -257,12 +264,13 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     CursorFrameHolder_Set(self + 0xC2C, CursorFrame_New((void *)((s32 (*)(s32))ScrollListBase_GetRootNode)((s32)(self)), 0));
     Pane_SetRoot((void *)CursorFrameHolder_Access(self + 0xC2C), 0);
     CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + 0xC2C), 1);
-    ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + 0xC2C), (void *)0xC5F, lbl_1_data_1462A0, 0xA, 0x19, 1);
-    ScrollListBase_AddScrollBarByIds(self, 0xC5F, d4_5408DC, 1);
+    ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + 0xC2C), (void *)FILE_season_mlbaaa,
+        lbl_1_data_1462A0, 0xA, 0x19, 1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_mlbaaa, d4_5408DC, 1);
     if (((RosterScrollList *)self)->unk964 <= 1) {
-        ScrollListBase_ShowPageCounter(self, 0xC5F, d5_5408DC);
+        ScrollListBase_ShowPageCounter(self, FILE_season_mlbaaa, d5_5408DC);
     } else {
-        ScrollListBase_ShowPageCounter(self, 0xC5F, d6_5408DC);
+        ScrollListBase_ShowPageCounter(self, FILE_season_mlbaaa, d6_5408DC);
     }
 }
 #pragma cplusplus reset
@@ -328,7 +336,7 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
         NodeHolder_Access(&cells[i])->vf10(0);
     }
     if (((RosterScrollList *)arg0)->unk960 != 0) {
-        s32 scale = SeasonLayout_GetMarkerWidth(0xC5F, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
+        s32 scale = SeasonLayout_GetMarkerWidth(FILE_season_mlbaaa, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
         for (u32 i = 0; i < (u32)((RosterScrollList *)arg0)->unk960; i++) {
             S549738 *row = *(S549738 **)(arg0 + i * 4 + 0x8B0);
             NodeHolder_Access(&cells[i])->vf10(1);
@@ -341,12 +349,12 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
                     PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), locked != 0);
                     FormIcon_SetForm(FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i]), row->b);
                     FormIconHolder_Access(&((void **)(arg0 + 0xACC))[i])->vf10(1);
-                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), 0xC5F, lbl_1_rodata_36F38[row->c]);
+                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), FILE_season_mlbaaa, lbl_1_rodata_36F38[row->c]);
                     Pane_AddX(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), scale);
                     PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(arg2);
                 } else {
                     PlayerPlate_SetMarkVisible((void *)PlayerRowCellHolder_Access(&((int *)(arg0 + 0xA1C))[i]), row->d);
-                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), 0xC5F, lbl_1_rodata_36F30[row->c]);
+                    Picture_Load(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), FILE_season_mlbaaa, lbl_1_rodata_36F30[row->c]);
                     Pane_AddX(PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i]), scale);
                     PictureHolder_Access(&((void **)(arg0 + 0xB7C))[i])->vf10(1);
                 }

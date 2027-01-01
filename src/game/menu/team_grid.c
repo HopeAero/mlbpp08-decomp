@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -132,7 +133,7 @@ static inline void loadLabelPalette(s32 index) {
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
-    lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
+    lbl_1_bss_E970[index] = FileData_LoadPalette(FILE_env_arrange_teamlogo, id);
 }
 /* Slot of a palette in the sprite's list of up to 12; adds it when it isn't there yet. */
 static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
@@ -1280,7 +1281,7 @@ extern "C" void TeamGrid_SetCursorTag(char *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 3) {
         ((V2443C0 *)(arg0 + arg2 * 0x100 + 0x980))->vf10(0);
     } else {
-        Picture_Load(arg0 + arg2 * 0x100 + 0x980, 0x647, lbl_1_data_64288[arg1]);
+        Picture_Load(arg0 + arg2 * 0x100 + 0x980, FILE_env_menu_common, lbl_1_data_64288[arg1]);
         ((f32 *)(arg0 + 0xD00))[arg2] = lbl_1_data_64298[arg2][arg1][0];
         ((f32 *)(arg0 + 0xD08))[arg2] = lbl_1_data_64298[arg2][arg1][1];
         TeamGrid_PlaceCursor(arg0, arg2);

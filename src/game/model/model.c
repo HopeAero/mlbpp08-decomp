@@ -1,5 +1,6 @@
 /* Functions from 0x00166758 to 0x00166D88 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/model/types.h"
 #include "engine/scene/node.h"
@@ -215,7 +216,7 @@ void *MenuBall_Destroy(void *arg0, s32 arg1) {
 extern "C" int MenuBall_Init(Obj166C44 *arg0, s32 arg1, s32 arg2) {
     VObj16683C *p;
     ((void (*)(void *))Screen_AttachNode)(arg0);
-    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0xC04, 0x40001A68));
+    ModelNode_SetModel(arg0, (void *)FileData_LoadModel(FILE_PWM_season, 0x40001A68));
     p = (VObj16683C *)RenderState_Create();
     RenderState_SetLighting(p, 1);
     RenderState_SetCulling(p, 1);
@@ -227,7 +228,7 @@ extern "C" int MenuBall_Init(Obj166C44 *arg0, s32 arg1, s32 arg2) {
     arg0->vf10(1);
     Node3D_SetChanged(arg0, 0);
     Screen_AttachNode(&arg0->m, (void *)arg2);
-    arg0->m.vf40(0xC04, 0x40004E90);
+    arg0->m.vf40(FILE_PWM_season, 0x40004E90);
     Node_SetAlpha(&arg0->m, (*(f32 *)lbl_1_rodata_12E18));
     Shadow_SetProjected(&arg0->m, 1);
     ((void (*)(void *, f32))Shadow_SetGroundHeight)(&arg0->m, 0.0f);
@@ -334,7 +335,7 @@ int arg1;
     void *p, *q;
     u32 a, b;
     *(int *)(arg0 + 0x28C) = arg1;
-    *(void **)(arg0 + 0x280) = FileData_LoadPalette(0x6A1, lbl_1_data_267F8[arg1]);
+    *(void **)(arg0 + 0x280) = FileData_LoadPalette(FILE_PWM_mdl_main_Common, lbl_1_data_267F8[arg1]);
     TextureSwap_SetPalettes(arg0 + 0x260, (s32)(arg0 + 0x280), 1);
     if (*(void **)(arg0 + 0x644) != 0) {
         if ((u32)(arg1 - 7) <= 3) {
@@ -344,8 +345,8 @@ int arg1;
             a = 0x400576A0;
             b = 0x400576C4;
         }
-        p = FileData_LoadTexture(0x6A1, a);
-        q = FileData_LoadPalette(0x6A1, b);
+        p = FileData_LoadTexture(FILE_PWM_mdl_main_Common, a);
+        q = FileData_LoadPalette(FILE_PWM_mdl_main_Common, b);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x644), p);
         AdditiveShader_SetPalette(*(void **)(arg0 + 0x644), q);
         AdditiveShader_SetTexture(*(void **)(arg0 + 0x648), p);

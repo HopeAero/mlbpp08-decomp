@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/state/types.h"
@@ -2232,7 +2233,7 @@ extern "C" {
 }
 
 const s32 lbl_1_rodata_25F68[2] = { 0, 0 };
-const s32 lbl_1_rodata_25F70[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25F70[2] = { FILE_PWM_mot_long_Main, 0 };
 const s32 lbl_1_rodata_25F78[2] = { 0, 0 };
 void *lbl_1_data_123910[10] = {
     0, 0, (void *)LifeMatchState_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)LifeMatchState_Update,

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -461,7 +462,8 @@ typedef struct NumberLayout4EA854 {
 /* pitches that are thrown with the third and ninth button */
 const u8 breakingKinds[5] = { 6, 7, 9, 10, 11 };
 /* files the screen needs */
-const u32 screenFiles[7] = { 0x1F, 0x647, 0x29F, 0x7BF, 0x689, 0xBDF, 0 };
+const u32 screenFiles[7] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate, FILE_env_special_ability,
+    FILE_env_ability_chr, FILE_env_player_edit_ability, 0 };
 /* letter shown for each grade of a position */
 const s32 gradeLetters[8] = { 12, 12, 11, 10, 9, 8, 7, 6 };
 /* values with a picture: place, 0 batter or 1 pitcher, line */
@@ -1235,10 +1237,10 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
     }
     fn_1_10C98(((Screen_4F27EC *)self)->layer(), 1);
     MenuScreen_Build(self);
-    Screen_AddTitle(self, 0xBDF, backPics[0]);
+    Screen_AddTitle(self, FILE_env_player_edit_ability, backPics[0]);
     for (i = 0; i < 2; i++) {
         Pane_SetRoot(self->buttons[i], 0);
-        Picture_Load(self->buttons[i], 0xBDF, buttonPics[i]);
+        Picture_Load(self->buttons[i], FILE_env_player_edit_ability, buttonPics[i]);
         Screen_AttachNode(self->buttons[i], (void *)Screen_GetLayer(self, 7));
     }
     self->cursor = CursorFrame_New((void *)Screen_GetLayer(self, 7), 0);
@@ -1250,70 +1252,70 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
     Screen_AddHelpItem(self, 3);
     Screen_AddHelpItem(self, 4);
     Pane_SetRoot(self->batterTab, 0);
-    Picture_Load(self->batterTab, 0xBDF, batterTabPic);
+    Picture_Load(self->batterTab, FILE_env_player_edit_ability, batterTabPic);
     Screen_AttachNode(self->batterTab, (void *)Screen_GetLayer(self, 6));
     Pane_SetRoot(self->pitcherTab, 0);
-    Picture_Load(self->pitcherTab, 0xBDF, pitcherTabPic);
+    Picture_Load(self->pitcherTab, FILE_env_player_edit_ability, pitcherTabPic);
     Screen_AttachNode(self->pitcherTab, (void *)Screen_GetLayer(self, 6));
     for (i = 0; i < 14; i++) {
         Pane_SetRoot(self->frames[i], 0);
         Screen_AttachNode(self->frames[i], (void *)Screen_GetLayer(self, 6));
     }
     if (Input_IsWiiRemote(0) == 1) {
-        p = Layout_GetPlace(0xBDF, 0x40000E68);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, 0x40000E68);
     } else {
-        p = Layout_GetPlace(0xBDF, places[0]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0]);
     }
     self->arrowUp = ButtonPicture_New((void *)Screen_GetLayer(self, 6));
     Pane_SetRoot(self->arrowUp, 0);
     Pane_SetPosXY(self->arrowUp, (f32)p[0], (f32)p[1]);
     ButtonPicture_SetButton(self->arrowUp, 4, 0);
     if (Input_IsWiiRemote(0) == 1) {
-        p = Layout_GetPlace(0xBDF, 0x40000E6C);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, 0x40000E6C);
     } else {
-        p = Layout_GetPlace(0xBDF, places[1]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[1]);
     }
     self->arrowDown = ButtonPicture_New((void *)Screen_GetLayer(self, 6));
     Pane_SetRoot(self->arrowDown, 0);
     Pane_SetPosXY(self->arrowDown, (f32)p[0], (f32)p[1]);
     ButtonPicture_SetButton(self->arrowDown, 5, 0);
     if (Input_IsWiiRemote(0) == 1) {
-        p = Layout_GetPlace(0xBDF, 0x40000E60);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, 0x40000E60);
     } else {
-        p = Layout_GetPlace(0xBDF, places[2]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[2]);
     }
     self->batterKey = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 6), 0);
     Pane_SetRoot(self->batterKey, 0);
     Pane_SetPosXY(self->batterKey, (f32)p[0], (f32)p[1]);
     if (Input_IsWiiRemote(0) == 1) {
-        p = Layout_GetPlace(0xBDF, 0x40000E64);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, 0x40000E64);
     } else {
-        p = Layout_GetPlace(0xBDF, places[3]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[3]);
     }
     self->pitcherKey = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 6), 1);
     Pane_SetRoot(self->pitcherKey, 0);
     Pane_SetPosXY(self->pitcherKey, (f32)p[0], (f32)p[1]);
     /* eight lines, each one with its picture and its box */
-    step = Layout_GetPlace(0xBDF, places[5])[1];
-    p = Layout_GetPlace(0xBDF, places[4]);
+    step = Layout_GetPlace(FILE_env_player_edit_ability, places[5])[1];
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[4]);
     step -= p[1];
     x = p[0];
-    p = Layout_GetPlace(0xBDF, places[6]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[6]);
     pictureX = p[0];
     y = p[1];
     for (i = 0; i < 8; i++) {
         Pane_SetRoot(self->rows[i][0], 0);
-        Picture_Load(self->rows[i][0], 0xBDF, batterLinePics[0]);
+        Picture_Load(self->rows[i][0], FILE_env_player_edit_ability, batterLinePics[0]);
         Screen_AttachNode(self->rows[i][0], (void *)Screen_GetLayer(self, 6));
         Pane_SetPosXY(self->rows[i][0], (f32)x, (f32)y);
         Pane_SetRoot(self->rows[i][1], 0);
-        Picture_Load(self->rows[i][1], 0xBDF, rowPics[0]);
+        Picture_Load(self->rows[i][1], FILE_env_player_edit_ability, rowPics[0]);
         Screen_AttachNode(self->rows[i][1], (void *)Screen_GetLayer(self, 6));
         Pane_SetPosXY(self->rows[i][1], (f32)pictureX, (f32)y);
         y += step;
     }
-    p = Layout_GetPlace(0xBDF, places[10]);
-    q = Layout_GetPlace(0xBDF, places[11]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[10]);
+    q = Layout_GetPlace(FILE_env_player_edit_ability, places[11]);
     self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 6), self->count, 8, 7, q[1] - p[1], 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     ScrollBar_SetPos(self->scrollBar, (f32)p[0], (f32)p[1]);
@@ -1324,7 +1326,7 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
         Pane_SetRoot(self->pitcherLines[i], 0);
     }
     for (j = 0; j < 17; j++) {
-        p = Layout_GetPlace(0xBDF, places[valuePlaces_34648[j][0]]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[valuePlaces_34648[j][0]]);
         Pane_SetRoot(self->values[j], 0);
         if (valuePlaces_34648[j][1] == 0) {
             Screen_AttachNode(self->values[j], self->batterLines[valuePlaces_34648[j][2]]);
@@ -1334,7 +1336,7 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
         Pane_SetPosXY(self->values[j], (f32)p[0], (f32)p[1]);
     }
     for (j = 0; j < 18; j++) {
-        p = Layout_GetPlace(0xBDF, places[letterPlaces[j][0]]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[letterPlaces[j][0]]);
         if (letterPlaces[j][1] == 0) {
             self->letters[j] = GradeIcon_CreateIn(self->batterLines[letterPlaces[j][2]]);
         } else {
@@ -1345,7 +1347,7 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
     }
     for (i = 0; i < 21; i++) {
         s32 color;
-        p = Layout_GetPlace(0xBDF, places[numberPlaces_346B0[i][0]]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[numberPlaces_346B0[i][0]]);
         if (numberPlaces_346B0[i][1] == 0) {
             self->numbers[i] = NumberText_Create(self->batterLines[numberPlaces_346B0[i][2]], 0, (u8)numberPlaces_346B0[i][3]);
             color = 2;
@@ -1358,8 +1360,8 @@ extern "C" void EditAbilityMenu_Build(void *arg0) {
         NumberText_SetColor(self->numbers[i], color);
         Pane_SetPosXY(self->numbers[i], (f32)p[0], (f32)p[1]);
     }
-    self->emptyX = Layout_GetPlace(0xBDF, places[14])[0];
-    self->pitchX = Layout_GetPlace(0xBDF, places[24])[0];
+    self->emptyX = Layout_GetPlace(FILE_env_player_edit_ability, places[14])[0];
+    self->pitchX = Layout_GetPlace(FILE_env_player_edit_ability, places[24])[0];
     if (self->page != 0) {
         EditAbilityMenu_ListPitcherLines(self);
     } else {
@@ -1458,12 +1460,12 @@ extern "C" void EditAbilityMenu_ShowPitch(u8 *arg0, int arg1, int arg2, int arg3
     obj = ((Panes *)arg0)->pane[arg2];
     y = (s16)Pane_GetY(obj);
     if (kind != 0) {
-        Picture_Load(obj, 0xBDF, pitchPics[(u8)kind - 1]);
+        Picture_Load(obj, FILE_env_player_edit_ability, pitchPics[(u8)kind - 1]);
         Pane_SetPosXY(obj, (f32)*(s16 *)(arg0 + 0x7CCA), (f32)y);
         NumberText_SetValue(*(void **)(arg0 + arg3 * 4 + 0x7AE0), Player_GetPitchLevel(arg0 + 0x7B98, arg1), 1, 0);
         (*(VArg4F9190 **)(arg0 + arg3 * 4 + 0x7AE0))->vf10(1);
     } else {
-        Picture_Load(obj, 0xBDF, zonePics[0]);
+        Picture_Load(obj, FILE_env_player_edit_ability, zonePics[0]);
         Pane_SetPosXY(obj, (f32)*(s16 *)(arg0 + 0x7CC8), (f32)y);
         (*(VArg4F9190 **)(arg0 + arg3 * 4 + 0x7AE0))->vf10(0);
     }
@@ -1485,7 +1487,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
         self->lastTop = -1;
         if (self->page == 0) {
             for (i = 0; i < 14; i++) {
-                Picture_Load(self->frames[i], 0xBDF, batterFramePics[i]);
+                Picture_Load(self->frames[i], FILE_env_player_edit_ability, batterFramePics[i]);
             }
             ((V4FDA24 *)self->batterTab)->vf10(0);
             ((V4FDA24 *)self->pitcherTab)->vf10(1);
@@ -1494,7 +1496,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
             for (i = 0; i < 8; i++) {
                 x = Pane_GetX(self->rows[i][1]);
                 y = Pane_GetY(self->rows[i][1]);
-                Picture_Load(self->rows[i][1], 0xBDF, rowPics[0]);
+                Picture_Load(self->rows[i][1], FILE_env_player_edit_ability, rowPics[0]);
                 Pane_SetPosXY(self->rows[i][1], (f32)x, (f32)y);
             }
             for (i = 0; i < 16; i++) {
@@ -1502,7 +1504,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
             }
         } else {
             for (i = 0; i < 14; i++) {
-                Picture_Load(self->frames[i], 0xBDF, pitcherFramePics[i]);
+                Picture_Load(self->frames[i], FILE_env_player_edit_ability, pitcherFramePics[i]);
             }
             ((V4FDA24 *)self->batterTab)->vf10(1);
             ((V4FDA24 *)self->pitcherTab)->vf10(0);
@@ -1511,7 +1513,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
             for (i = 0; i < 8; i++) {
                 x = Pane_GetX(self->rows[i][1]);
                 y = Pane_GetY(self->rows[i][1]);
-                Picture_Load(self->rows[i][1], 0xBDF, rowPics[1]);
+                Picture_Load(self->rows[i][1], FILE_env_player_edit_ability, rowPics[1]);
                 Pane_SetPosXY(self->rows[i][1], (f32)x, (f32)y);
             }
             for (i = 0; i < 19; i++) {
@@ -1528,7 +1530,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
                     if (slot >= 0 && slot < 8) {
                         x = Pane_GetX(self->rows[slot][0]);
                         y = Pane_GetY(self->rows[slot][0]);
-                        Picture_Load(self->rows[slot][0], 0xBDF, batterLinePics[i]);
+                        Picture_Load(self->rows[slot][0], FILE_env_player_edit_ability, batterLinePics[i]);
                         Pane_SetPosXY(self->rows[slot][0], (f32)x, (f32)y);
                         ((V4FDA24 *)self->batterLines[i])->vf10(1);
                         Screen_AttachNode(self->batterLines[i], self->rows[slot][1]);
@@ -1548,7 +1550,7 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
                     if (slot >= 0 && slot < 8) {
                         x = Pane_GetX(self->rows[slot][0]);
                         y = Pane_GetY(self->rows[slot][0]);
-                        Picture_Load(self->rows[slot][0], 0xBDF, pitcherLinePics[i]);
+                        Picture_Load(self->rows[slot][0], FILE_env_player_edit_ability, pitcherLinePics[i]);
                         Pane_SetPosXY(self->rows[slot][0], (f32)x, (f32)y);
                         ((V4FDA24 *)self->pitcherLines[i])->vf10(1);
                         Screen_AttachNode(self->pitcherLines[i], self->rows[slot][1]);
@@ -1564,8 +1566,8 @@ extern "C" void EditAbilityMenu_Draw(Editor_4F14F8 *self) {
         }
     }
     if (self->mode == 0) {
-        step = Layout_GetPlace(0xBDF, places[9])[1];
-        p = Layout_GetPlace(0xBDF, places[8]);
+        step = Layout_GetPlace(FILE_env_player_edit_ability, places[9])[1];
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[8]);
         step -= p[1];
         (*(V4FDA24 **)&self->cursor)->vf10(1);
         Screen_AttachNode(self->cursor, (void *)Screen_GetLayer(self, 6));
@@ -1784,7 +1786,7 @@ void EditAbilityMenu_ShowHotZones(u8 *arg0) {
     }
     x = (s16)Pane_GetX(arg0 + 0x69E0);
     y = (s16)Pane_GetY(arg0 + 0x69E0);
-    Picture_Load(arg0 + 0x69E0, 0xBDF, zonePics[v]);
+    Picture_Load(arg0 + 0x69E0, FILE_env_player_edit_ability, zonePics[v]);
     Pane_SetPosXY(arg0 + 0x69E0, (f32)x, (f32)y);
 }
 
@@ -1792,7 +1794,7 @@ void EditAbilityMenu_ShowHotZones(u8 *arg0) {
 void EditAbilityMenu_ShowMainPosition(u8 *arg0) {
     s16 x = (s16)Pane_GetX(arg0 + 0x6BE0);
     s16 y = (s16)Pane_GetY(arg0 + 0x6BE0);
-    Picture_Load(arg0 + 0x6BE0, 0xBDF, positionPics[Player_GetMainPosition(arg0 + 0x7B98) - 1]);
+    Picture_Load(arg0 + 0x6BE0, FILE_env_player_edit_ability, positionPics[Player_GetMainPosition(arg0 + 0x7B98) - 1]);
     Pane_SetPosXY(arg0 + 0x6BE0, (f32)x, (f32)y);
 }
 
@@ -1800,7 +1802,7 @@ void EditAbilityMenu_ShowMainPosition(u8 *arg0) {
 void EditAbilityMenu_ShowBattingSide(u8 *arg0) {
     s16 x = (s16)Pane_GetX(arg0 + 0x6AE0);
     s16 y = (s16)Pane_GetY(arg0 + 0x6AE0);
-    Picture_Load(arg0 + 0x6AE0, 0xBDF, handPics[Player_GetBattingSide(arg0 + 0x7B98)]);
+    Picture_Load(arg0 + 0x6AE0, FILE_env_player_edit_ability, handPics[Player_GetBattingSide(arg0 + 0x7B98)]);
     Pane_SetPosXY(arg0 + 0x6AE0, (f32)x, (f32)y);
 }
 
@@ -1900,7 +1902,7 @@ void EditAbilityMenu_ShowAptitudeLeftField(Obj4F4B64 *arg0) {
 void EditAbilityMenu_ShowThrowingHand(u8 *arg0) {
     s16 x = (s16)Pane_GetX(arg0 + 0x6CE0);
     s16 y = (s16)Pane_GetY(arg0 + 0x6CE0);
-    Picture_Load(arg0 + 0x6CE0, 0xBDF, formPics[Player_GetThrowingHand(arg0 + 0x7B98)]);
+    Picture_Load(arg0 + 0x6CE0, FILE_env_player_edit_ability, formPics[Player_GetThrowingHand(arg0 + 0x7B98)]);
     Pane_SetPosXY(arg0 + 0x6CE0, (f32)x, (f32)y);
 }
 
@@ -1913,10 +1915,10 @@ void EditAbilityMenu_ShowPitchSpeed(u8 *arg0) {
     s16 y = (s16)Pane_GetY(arg0 + 0x6DE0);
     u8 v;
     if (*(s8 *)Text_GetLanguage() == 0) {
-        Picture_Load(arg0 + 0x6DE0, 0xBDF, unitPics[0]);
+        Picture_Load(arg0 + 0x6DE0, FILE_env_player_edit_ability, unitPics[0]);
         v = Pitch_ClampSpeedKmh(Player_GetPitchSpeed(arg0 + 0x7B98));
     } else {
-        Picture_Load(arg0 + 0x6DE0, 0xBDF, unitPics[1]);
+        Picture_Load(arg0 + 0x6DE0, FILE_env_player_edit_ability, unitPics[1]);
         v = Pitch_KmhToMph(Player_GetPitchSpeed(arg0 + 0x7B98));
     }
     Pane_SetPosXY(arg0 + 0x6DE0, (f32)x, (f32)y);
@@ -1951,7 +1953,7 @@ void EditAbilityMenu_ShowPitcherRole(u8 *arg0) {
     }
     x = (s16)Pane_GetX(arg0 + 0x6EE0);
     y = (s16)Pane_GetY(arg0 + 0x6EE0);
-    Picture_Load(arg0 + 0x6EE0, 0xBDF, rolePics[v]);
+    Picture_Load(arg0 + 0x6EE0, FILE_env_player_edit_ability, rolePics[v]);
     Pane_SetPosXY(arg0 + 0x6EE0, (f32)x, (f32)y);
 }
 
@@ -2103,11 +2105,11 @@ void EditAbilityMenu_OpenTrajectory(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x90 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x90 / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 4);
-        p = Layout_GetPlace(0xBDF, d[0x94 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x94 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[0]);
-        p = Layout_GetPlace(0xBDF, d[0x98 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x98 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 12);
         EditNumberPanel_SetValue(var_r30, Player_GetTrajectory(arg0 + 0x7B98) + 1);
     }
@@ -2121,11 +2123,11 @@ void EditAbilityMenu_OpenContact(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 2, 1, 15);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[1]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 0);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetContact(arg0 + 0x7B98));
     }
@@ -2141,11 +2143,11 @@ void EditAbilityMenu_OpenPower(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 3, 0, 255);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[2]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 1);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetPower(arg0 + 0x7B98));
     }
@@ -2160,11 +2162,11 @@ void EditAbilityMenu_OpenRunSpeed(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 2, 1, 15);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[3]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 2);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetRunSpeed(arg0 + 0x7B98));
     }
@@ -2179,11 +2181,11 @@ void EditAbilityMenu_OpenArmStrength(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 2, 1, 15);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[4]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 3);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetArmStrength(arg0 + 0x7B98));
     }
@@ -2198,11 +2200,11 @@ void EditAbilityMenu_OpenFielding(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 2, 1, 15);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[5]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 4);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetFielding(arg0 + 0x7B98));
     }
@@ -2217,11 +2219,11 @@ void EditAbilityMenu_OpenErrorResistance(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 2, 1, 15);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[6]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 5);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetErrorResistance(arg0 + 0x7B98));
     }
@@ -2239,9 +2241,9 @@ void EditAbilityMenu_OpenAptitudePitcher(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[0]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 1));
     }
@@ -2255,9 +2257,9 @@ void EditAbilityMenu_OpenAptitudeCatcher(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[1]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 2));
     }
@@ -2271,9 +2273,9 @@ void EditAbilityMenu_OpenAptitudeFirstBase(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[2]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 3));
     }
@@ -2287,9 +2289,9 @@ void EditAbilityMenu_OpenAptitudeSecondBase(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[3]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 4));
     }
@@ -2303,9 +2305,9 @@ void EditAbilityMenu_OpenAptitudeShortstop(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[5]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 6));
     }
@@ -2319,9 +2321,9 @@ void EditAbilityMenu_OpenAptitudeThirdBase(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[4]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 5));
     }
@@ -2335,9 +2337,9 @@ void EditAbilityMenu_OpenAptitudeRightField(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[8]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 9));
     }
@@ -2351,9 +2353,9 @@ void EditAbilityMenu_OpenAptitudeCenterField(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[7]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 8));
     }
@@ -2367,9 +2369,9 @@ void EditAbilityMenu_OpenAptitudeLeftField(u8 *arg0, s16 arg1, s16 arg2) {
         var_r30 = EditGradePanel_Create(var_r30, (void *)Screen_GetLayer(arg0, 9), 0, arg1, arg2);
     }
     {
-        s16 *p = Layout_GetPlace(0xBDF, places[0xA0 / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, places[0xA0 / 4]);
         EditGradePanel_SetTitle(var_r30, p[0], p[1], positionPics[6]);
-        p = Layout_GetPlace(0xBDF, places[0x9C / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, places[0x9C / 4]);
         EditGradePanel_SetRange(var_r30, p[0], p[1], 1, 7);
         EditGradePanel_SetGrade(var_r30, Player_GetAptitude(arg0 + 0x7B98, 7));
     }
@@ -2416,11 +2418,11 @@ void EditAbilityMenu_OpenPitchSpeed(u8 *arg0, s16 arg1, s16 arg2) {
     if (panel != NULL) {
         panel = __ct__18NumberPanel_4F9A40FPvlss(panel, (void *)Screen_GetLayer(arg0, 9), 1, arg1, arg2);
     }
-    p = Layout_GetPlace(0xBDF, places[43]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[43]);
     EditNumberPanel_SetRange(panel, p[0], p[1], 3, low, high);
-    p = Layout_GetPlace(0xBDF, places[40]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[40]);
     EditNumberPanel_SetTitle(panel, p[0], p[1], titlePics_142450[7]);
-    p = Layout_GetPlace(0xBDF, places[42]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[42]);
     EditNumberPanel_SetUnit(panel, p[0], p[1], unit);
     EditNumberPanel_SetValue(panel, speed);
     *(void **)(arg0 + 0x7B94) = panel;
@@ -2435,11 +2437,11 @@ void EditAbilityMenu_OpenControl(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 3, 0, 255);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[8]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 6);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetControl(arg0 + 0x7B98));
     }
@@ -2454,11 +2456,11 @@ void EditAbilityMenu_OpenStamina(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 3, 0, 255);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], titlePics_142450[9]);
-        p = Layout_GetPlace(0xBDF, d[0xA4 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA4 / 4]);
         EditNumberPanel_SetLetter(var_r30, p[0], p[1], 7);
         EditNumberPanel_SetValue(var_r30, (u8)(s32)Player_GetStamina(arg0 + 0x7B98));
     }
@@ -2511,9 +2513,9 @@ void EditAbilityMenu_OpenSecondFastballLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 3);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 7) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 7));
     }
@@ -2544,9 +2546,9 @@ void EditAbilityMenu_OpenGloveSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 3) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 3));
     }
@@ -2577,9 +2579,9 @@ void EditAbilityMenu_OpenSecondGloveSideDownPitchLevel(u8 *arg0, s16 arg1, s16 a
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 9) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 9));
     }
@@ -2610,9 +2612,9 @@ void EditAbilityMenu_OpenArmSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 6) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 6));
     }
@@ -2643,9 +2645,9 @@ void EditAbilityMenu_OpenSecondArmSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 12) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 12));
     }
@@ -2676,9 +2678,9 @@ void EditAbilityMenu_OpenGloveSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 2) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 2));
     }
@@ -2709,9 +2711,9 @@ void EditAbilityMenu_OpenSecondGloveSidePitchLevel(u8 *arg0, s16 arg1, s16 arg2)
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 8) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 8));
     }
@@ -2742,9 +2744,9 @@ void EditAbilityMenu_OpenArmSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 5) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 5));
     }
@@ -2776,9 +2778,9 @@ void EditAbilityMenu_OpenSecondArmSideDownPitchLevel(u8 *arg0, s16 arg1, s16 arg
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 11) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 11));
     }
@@ -2809,9 +2811,9 @@ void EditAbilityMenu_OpenDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 4) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 4));
     }
@@ -2842,9 +2844,9 @@ void EditAbilityMenu_OpenSecondDownPitchLevel(u8 *arg0, s16 arg1, s16 arg2) {
     }
     {
         s32 *d = places;
-        s16 *p = Layout_GetPlace(0xBDF, d[0x9C / 4]);
+        s16 *p = Layout_GetPlace(FILE_env_player_edit_ability, d[0x9C / 4]);
         EditNumberPanel_SetRange(var_r30, p[0], p[1], 1, 1, 7);
-        p = Layout_GetPlace(0xBDF, d[0xA0 / 4]);
+        p = Layout_GetPlace(FILE_env_player_edit_ability, d[0xA0 / 4]);
         EditNumberPanel_SetTitle(var_r30, p[0], p[1], pitchPics[(u8)Player_GetPitchType(arg0 + 0x7B98, 10) - 1]);
         EditNumberPanel_SetValue(var_r30, (u8)Player_GetPitchLevel(arg0 + 0x7B98, 10));
     }
@@ -3445,10 +3447,10 @@ void EditPanel_SetPlace(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     s16 *p;
     *(s16 *)((u8 *)arg0 + 0x3A) = arg2;
     *(s16 *)((u8 *)arg0 + 0x3C) = arg3;
-    p = Layout_GetPlace(0xBDF, places[arg5]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[arg5]);
     *(s16 *)((u8 *)arg0 + 0x38) = p[0];
     *(s16 *)((u8 *)arg0 + 0x3E) = p[1];
-    p = Layout_GetPlace(0xBDF, places[arg6]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[arg6]);
     *(s16 *)((u8 *)arg0 + 0x40) = p[1];
     EditPanel_SetHeight(arg0, arg4);
 }
@@ -3546,11 +3548,11 @@ void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place,
     s32 j;
     s32 *boxPics = listPics[self->page];
     self->count = count;
-    p = Layout_GetPlace(0xBDF, places[place]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[place]);
     textX = p[0];
     textY = p[1];
-    step = Layout_GetPlace(0xBDF, places[30])[1];
-    p = Layout_GetPlace(0xBDF, places[29]);
+    step = Layout_GetPlace(FILE_env_player_edit_ability, places[30])[1];
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[29]);
     top = p[1];
     step -= top;
     y = top;
@@ -3558,12 +3560,12 @@ void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place,
         for (j = 0; j < 3; j++) {
             Pane_SetRoot(self->boxes[i][j], 0);
             Screen_AttachNode(self->boxes[i][j], self->window);
-            Picture_Load(self->boxes[i][j], 0xBDF, boxPics[j]);
+            Picture_Load(self->boxes[i][j], FILE_env_player_edit_ability, boxPics[j]);
             Pane_AddPosXY(self->boxes[i][j], (f32)p[0], (f32)y);
         }
         Pane_SetRoot(self->texts[i], 0);
         Screen_AttachNode(self->texts[i], self->window);
-        Picture_Load(self->texts[i], 0xBDF, pics[i]);
+        Picture_Load(self->texts[i], FILE_env_player_edit_ability, pics[i]);
         Pane_AddPosXY(self->texts[i], (f32)(p[0] + textX), (f32)(y + textY));
         y += step;
     }
@@ -3572,12 +3574,12 @@ void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place,
         for (j = 0; j < 3; j++) {
             Pane_SetRoot(self->boxes[i][j], 0);
             Screen_AttachNode(self->boxes[i][j], self->window);
-            Picture_Load(self->boxes[i][j], 0xBDF, boxPics[j]);
+            Picture_Load(self->boxes[i][j], FILE_env_player_edit_ability, boxPics[j]);
             Pane_AddPosXY(self->boxes[i][j], (f32)p[0], (f32)y);
         }
         Pane_SetRoot(self->texts[i], 0);
         Screen_AttachNode(self->texts[i], self->window);
-        Picture_Load(self->texts[i], 0xBDF, zonePics[0]);
+        Picture_Load(self->texts[i], FILE_env_player_edit_ability, zonePics[0]);
         Pane_AddPosXY(self->texts[i], (f32)(textX + p[0] + 22), (f32)(y + textY));
         y += step;
     }
@@ -3653,13 +3655,13 @@ inline NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 &x, s1
     s16 *p;
     s32 *pics;
     EditPanel_SetPlace(this, x, y, 0x144, 0x66, 26, 28);
-    p = Layout_GetPlace(0xBDF, ::places[35]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, ::places[35]);
     pics = numberPics[this->page];
     for (i = 0; i < 3; i++) {
         Pane_SetRoot(boxes.item[i], 0);
         box = boxes.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, pics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, pics[i]);
         Pane_AddPosXY(boxes.item[i], (f32)p[0], (f32)p[1]);
     }
     layer = CursorFrame_New(this->window, 0);
@@ -3673,12 +3675,12 @@ inline NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 &x, s1
         Pane_SetRoot(places.item[i], 0);
         place = places.item[i];
         Screen_AttachNode(place, layer);
-        Picture_Load(place, 0xBDF, digitPics[0]);
+        Picture_Load(place, FILE_env_player_edit_ability, digitPics[0]);
         ((V4FDA24 *)places.item[i])->vf10(0);
     }
     Pane_SetRoot(mark.data, 0);
     Screen_AttachNode(mark.data, places.item[0]);
-    Picture_Load(mark.data, 0xBDF, digitPics[1]);
+    Picture_Load(mark.data, FILE_env_player_edit_ability, digitPics[1]);
     Pane_SetPosXY(mark.data, 2.0f, 3.0f);
     ((V4FDA24 *)mark.data)->vf10(0);
     for (i = 0; i < 3; i++) {
@@ -3730,13 +3732,13 @@ NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 x, s16 y) : P
     s16 *p;
     s32 *pics;
     EditPanel_SetPlace(this, x, y, 0x144, 0x66, 26, 28);
-    p = Layout_GetPlace(0xBDF, ::places[35]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, ::places[35]);
     pics = numberPics[this->page];
     for (i = 0; i < 3; i++) {
         Pane_SetRoot(boxes.item[i], 0);
         box = boxes.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, pics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, pics[i]);
         Pane_AddPosXY(boxes.item[i], (f32)p[0], (f32)p[1]);
     }
     layer = CursorFrame_New(this->window, 0);
@@ -3750,12 +3752,12 @@ NumberPanel_4F9A40::NumberPanel_4F9A40(void *window, s32 page, s16 x, s16 y) : P
         Pane_SetRoot(places.item[i], 0);
         place = places.item[i];
         Screen_AttachNode(place, layer);
-        Picture_Load(place, 0xBDF, digitPics[0]);
+        Picture_Load(place, FILE_env_player_edit_ability, digitPics[0]);
         ((V4FDA24 *)places.item[i])->vf10(0);
     }
     Pane_SetRoot(mark.data, 0);
     Screen_AttachNode(mark.data, places.item[0]);
-    Picture_Load(mark.data, 0xBDF, digitPics[1]);
+    Picture_Load(mark.data, FILE_env_player_edit_ability, digitPics[1]);
     Pane_SetPosXY(mark.data, 2.0f, 3.0f);
     ((V4FDA24 *)mark.data)->vf10(0);
     for (i = 0; i < 3; i++) {
@@ -3952,13 +3954,13 @@ extern "C" void EditNumberPanel_SetRange(u8 *arg0, s32 arg1, s32 arg2, s32 arg3,
 /* Puts the name of the ability in the window that changes a number. */
 extern "C" void EditNumberPanel_SetTitle(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(arg0 + 0x360))->vf10(1);
-    Picture_Load(arg0 + 0x360, 0xBDF, arg3);
+    Picture_Load(arg0 + 0x360, FILE_env_player_edit_ability, arg3);
     Pane_SetPosXY(arg0 + 0x360, (f32)arg1, (f32)arg2);
 }
 /* Puts the unit, km/h or MPH, next to the number of a window. */
 extern "C" void EditNumberPanel_SetUnit(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(arg0 + 0x760))->vf10(1);
-    Picture_Load(arg0 + 0x760, 0xBDF, arg3);
+    Picture_Load(arg0 + 0x760, FILE_env_player_edit_ability, arg3);
     Pane_SetPosXY(arg0 + 0x760, (f32)arg1, (f32)arg2);
 }
 
@@ -4061,13 +4063,13 @@ inline GradePanel_4FA930::GradePanel_4FA930(void *window, s32 page, s16 x, s16 y
     s16 *p;
     s32 *pics;
     EditPanel_SetPlace(this, x, y, 0x144, 0x66, 26, 28);
-    p = Layout_GetPlace(0xBDF, ::places[35]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, ::places[35]);
     pics = numberPics[this->page];
     for (i = 0; i < 3; i++) {
         Pane_SetRoot(boxes.item[i], 0);
         box = boxes.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, pics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, pics[i]);
         Pane_AddPosXY(boxes.item[i], (f32)p[0], (f32)p[1]);
     }
     layer = CursorFrame_New(this->window, 0);
@@ -4079,11 +4081,11 @@ inline GradePanel_4FA930::GradePanel_4FA930(void *window, s32 page, s16 x, s16 y
     ((V4FDA24 *)title.data)->vf10(0);
     Pane_SetRoot(place.data, 0);
     Screen_AttachNode(place.data, layer);
-    Picture_Load(place.data, 0xBDF, digitPics[0]);
+    Picture_Load(place.data, FILE_env_player_edit_ability, digitPics[0]);
     ((V4FDA24 *)place.data)->vf10(0);
     Pane_SetRoot(mark.data, 0);
     Screen_AttachNode(mark.data, place.data);
-    Picture_Load(mark.data, 0xBDF, digitPics[1]);
+    Picture_Load(mark.data, FILE_env_player_edit_ability, digitPics[1]);
     Pane_SetPosXY(mark.data, 2.0f, 3.0f);
     ((V4FDA24 *)mark.data)->vf10(0);
     letter = GradeIcon_CreateIn(layer);
@@ -4181,7 +4183,7 @@ extern "C" s32 EditGradePanel_UpdateInput(u8 *arg0) {
 /* Puts the name of the position in the window of its skill. */
 extern "C" void EditGradePanel_SetTitle(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((VCls5097CC *)(arg0 + 0x360))->vf10(1);
-    Picture_Load(arg0 + 0x360, 0xBDF, arg3);
+    Picture_Load(arg0 + 0x360, FILE_env_player_edit_ability, arg3);
     Pane_SetPosXY(arg0 + 0x360, (f32)arg1, (f32)arg2);
 }
 
@@ -4249,15 +4251,15 @@ inline ZonePanel_4FB120::ZonePanel_4FB120(void *window, s32 page, s16 x, s16 y, 
     column = 0;
     lineOfZone = 1;
     EditPanel_SetPlace(this, x, y, 0x144, 0xB3, 26, 28);
-    p = Layout_GetPlace(0xBDF, places[44]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[44]);
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(pieces.item[i], 0);
         box = pieces.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, zonePanelPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, zonePanelPics[i]);
         Pane_AddPosXY(pieces.item[i], (f32)p[0], (f32)p[1]);
     }
-    q = Layout_GetPlace(0xBDF, places[45]);
+    q = Layout_GetPlace(FILE_env_player_edit_ability, places[45]);
     back = Screen_CreatePanel((void *)this->window, 1);
     Pane_SetRoot(back, 0);
     ((VSelf4E23E0 *)back)->vf3C(282.0f, 119.0f);
@@ -4266,25 +4268,25 @@ inline ZonePanel_4FB120::ZonePanel_4FB120(void *window, s32 page, s16 x, s16 y, 
         Pane_SetRoot(pieces.item[i], 0);
         box = pieces.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, zonePanelPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, zonePanelPics[i]);
         Pane_AddPosXY(pieces.item[i], (f32)p[0], (f32)p[1]);
     }
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(marks.item[i], 0);
         box = marks.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, markPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, markPics[i]);
         Pane_AddPosXY(marks.item[i], (f32)p[0], (f32)p[1]);
     }
     Pane_SetRoot(end.data, 0);
     Screen_AttachNode(end.data, this->window);
-    Picture_Load(end.data, 0xBDF, endPic);
+    Picture_Load(end.data, FILE_env_player_edit_ability, endPic);
     Pane_AddPosXY(end.data, (f32)p[0], (f32)p[1]);
     cursor = CursorFrame_New(this->window, 0);
     Pane_SetRoot(cursor, 0);
     for (i = 0; i < 3; i++) {
         image = &images[i];
-        *image = (s32)FileData_LoadPalette(0xBDF, markImages_1424E8[i]);
+        *image = (s32)FileData_LoadPalette(FILE_env_player_edit_ability, markImages_1424E8[i]);
         looks[i].count = 1;
         looks[i].image = image;
     }
@@ -4323,15 +4325,15 @@ inline HotZones_4FB120::HotZones_4FB120(void *window, s32 page, s16 x, s16 y, u8
     column = 0;
     lineOfZone = 1;
     EditPanel_SetPlace(this, x, y, 0x144, 0xB3, 26, 28);
-    p = Layout_GetPlace(0xBDF, places[44]);
+    p = Layout_GetPlace(FILE_env_player_edit_ability, places[44]);
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(pieces.item[i], 0);
         box = pieces.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, zonePanelPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, zonePanelPics[i]);
         Pane_AddPosXY(pieces.item[i], (f32)p[0], (f32)p[1]);
     }
-    q = Layout_GetPlace(0xBDF, places[45]);
+    q = Layout_GetPlace(FILE_env_player_edit_ability, places[45]);
     back = Screen_CreatePanel((void *)this->window, 1);
     Pane_SetRoot(back, 0);
     ((VSelf4E23E0 *)back)->vf3C(282.0f, 119.0f);
@@ -4340,26 +4342,26 @@ inline HotZones_4FB120::HotZones_4FB120(void *window, s32 page, s16 x, s16 y, u8
         Pane_SetRoot(pieces.item[i], 0);
         box = pieces.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, zonePanelPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, zonePanelPics[i]);
         Pane_AddPosXY(pieces.item[i], (f32)p[0], (f32)p[1]);
     }
     for (i = 0; i < 9; i++) {
         Pane_SetRoot(marks.item[i], 0);
         box = marks.item[i];
         Screen_AttachNode(box, this->window);
-        Picture_Load(box, 0xBDF, markPics[i]);
+        Picture_Load(box, FILE_env_player_edit_ability, markPics[i]);
         Pane_AddPosXY(marks.item[i], (f32)p[0], (f32)p[1]);
     }
     Pane_SetRoot(end.data, 0);
     Screen_AttachNode(end.data, this->window);
-    Picture_Load(end.data, 0xBDF, endPic);
+    Picture_Load(end.data, FILE_env_player_edit_ability, endPic);
     Pane_AddPosXY(end.data, (f32)p[0], (f32)p[1]);
     cursor = CursorFrame_New(this->window, 0);
     Pane_SetRoot(cursor, 0);
     id = markImages_1424E8;
     for (i = 0; i < 3; i++) {
         image = &*(s32 *)((u8 *)this + i * 4 + 0x1A50);
-        *image = (s32)FileData_LoadPalette(0xBDF, *id);
+        *image = (s32)FileData_LoadPalette(FILE_env_player_edit_ability, *id);
         looks[i].count = 1;
         looks[i].image = image;
         id++;

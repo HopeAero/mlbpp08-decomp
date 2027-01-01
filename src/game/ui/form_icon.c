@@ -1,5 +1,6 @@
 /* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -910,13 +911,13 @@ extern "C" void FormIcon_Build(u8 *arg0, void *arg1) {
     Pane_SetRoot(arg0 + 0xE0, 0);
     Pane_SetScaleY(arg0 + 0xE0, depth70CCC);
     *(void **)(arg0 + 0x1C0) = AnimPicture_CreateIn(*(void **)(arg0 + 0x1C8), arg0 + 0xE0);
-    fn_1_159B8(*(void **)(arg0 + 0x1C0), 0x1F, faces70CCC[0]);
+    fn_1_159B8(*(void **)(arg0 + 0x1C0), FILE_env_common, faces70CCC[0]);
     PictureAnim_SetLoop((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
     PictureAnim_SetPlaying((void *)fn_1_159C0(*(void **)(arg0 + 0x1C0)), 1);
     Picture_SetLinearFilter(fn_1_159C8(*(void **)(arg0 + 0x1C0)), 1);
     Pane_SetRoot(*(void **)(arg0 + 0x1C0), 0);
     *(void **)(arg0 + 0x1C4) = AnimPicture_CreateIn(*(void **)(arg0 + 0x1C8), arg0 + 0xE0);
-    fn_1_159B8(*(void **)(arg0 + 0x1C4), 0x1F, overlays70CCC[0]);
+    fn_1_159B8(*(void **)(arg0 + 0x1C4), FILE_env_common, overlays70CCC[0]);
     PictureAnim_SetLoop((void *)fn_1_159C0(*(void **)(arg0 + 0x1C4)), 1);
     PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(arg0 + 0x1C4)), 0.2f);
     Pane_SetRoot(*(void **)(arg0 + 0x1C4), 0);
@@ -948,7 +949,7 @@ extern "C" void FormIcon_SetPicture(void *arg0, s32 arg1) {
         v[1] = src[1];
         v[2] = src[2];
         v[3] = src[3];
-        fn_1_159B8(*(void **)(self + 0x1C0), 0x1F, faces70CCC[arg1]);
+        fn_1_159B8(*(void **)(self + 0x1C0), FILE_env_common, faces70CCC[arg1]);
         Pane_SetPos(*(void **)(self + 0x1C0), v);
         PictureAnim_SetSpeed((void *)fn_1_159C0(*(void **)(self + 0x1C0)), 1.0f);
         if (*(void **)(self + 0x1C4) != 0) {
@@ -1012,7 +1013,7 @@ extern "C" void FormIcon_UpdateChange(void *arg0) {
             V71028 *p = self->m1d0;
             p->v10(1);
             PictureAnim_SetPlaying((void *)fn_1_159C0(p), 1);
-            fn_1_159B8(p, 0x1F, overlays70CCC[1]);
+            fn_1_159B8(p, FILE_env_common, overlays70CCC[1]);
             PictureAnim_SetSpeed((void *)fn_1_159C0(p), 0.8f);
             PictureAnim_SetTime((void *)fn_1_159C0(p), 0.0f);
             self->m2ec = 0;
@@ -1026,7 +1027,7 @@ extern "C" void FormIcon_UpdateChange(void *arg0) {
         }
         if (++self->m2ec > 0xd) {
             V71028 *p = self->m1d0;
-            fn_1_159B8(p, 0x1F, overlays70CCC[2]);
+            fn_1_159B8(p, FILE_env_common, overlays70CCC[2]);
             PictureAnim_SetSpeed((void *)fn_1_159C0(p), 1.0f);
             PictureAnim_SetTime((void *)fn_1_159C0(p), 0.0f);
             self->m2ec = 0;

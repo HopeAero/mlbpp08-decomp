@@ -1408,7 +1408,7 @@ extern "C" void SceneMan_StartMotion(SceneMan *self, s32 arg1, s32 arg2, f32 arg
 
 #pragma cplusplus on
 /* Gives the man of a scene a motion taken from a file. */
-extern "C" void SceneMan_StartClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void SceneMan_StartClip(u8 *arg0, s32 file, s32 offset, s32 arg3) {
     ((void (*)(void *))DressedFieldModel_SetClip)(*(void **)(arg0 + 0x18));
     Anim_SetFrame(*(u8 **)(arg0 + 0x18) + 0x250, 0, 2, 0.0f);
     (*(V318EC0 **)(arg0 + 0x18))->v5C(1);

@@ -1,5 +1,6 @@
 /* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -167,7 +168,8 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_3890[];
 extern f32 lbl_1_rodata_29C0[18];
 
-const s32 lbl_1_rodata_2998[11] = { 0x1F, 0x687, 0xBDD, 0xA68, 0x219, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
+const s32 lbl_1_rodata_2998[11] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_save,
+    FILE_env_arrange_teamflag, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
 
 /* Asks for the files of the screen that saves an Arrange team. */
 void SaveTeamMenu_LoadFiles(void *arg0) {
@@ -336,7 +338,7 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     u8 *self = (u8 *)self_;
     V35614 a;
     Math_ClearVec4(&a);
-    Layout_LoadPoint(&a, 0xa68, 0x40000070);
+    Layout_LoadPoint(&a, FILE_env_arrange_save, 0x40000070);
     *(void **)(self + 0x29b0) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 3), 0);
     Pane_SetRoot(*(void **)(self + 0x29b0), 0);
     (*(P35614 **)(self + 0x29b0))->vf3C(161.0f, 328.0f);
@@ -345,9 +347,9 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&b, 0xa68, 0x40000074);
-    Layout_LoadPoint(&c, 0xa68, 0x40000078);
-    Layout_LoadPoint(&d, 0xa68, 0x4000007c);
+    Layout_LoadPoint(&b, FILE_env_arrange_save, 0x40000074);
+    Layout_LoadPoint(&c, FILE_env_arrange_save, 0x40000078);
+    Layout_LoadPoint(&d, FILE_env_arrange_save, 0x4000007c);
     *(void **)(self + 0x29b4) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 0);
     Pane_SetRoot(*(void **)(self + 0x29b4), 0);
     (*(P35614 **)(self + 0x29b4))->vf3C(328.0f, 91.0f);
@@ -360,16 +362,16 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     Pane_SetRoot(*(void **)(self + 0x29b8), 0);
     (*(P35614 **)(self + 0x29b8))->vf3C(328.0f, 318.0f);
     Pane_SetPosXY(*(void **)(self + 0x29b8), c.x, c.y);
-    (Screen_AddPictureGroup)(self, 0xa68, lbl_1_data_3888, 0xa);
-    (Screen_AddPictureGroup)(self, 0xa68, lbl_1_data_388C, 0xc);
+    (Screen_AddPictureGroup)(self, FILE_env_arrange_save, lbl_1_data_3888, 0xa);
+    (Screen_AddPictureGroup)(self, FILE_env_arrange_save, lbl_1_data_388C, 0xc);
     V35614 e, f, g, h;
     Math_ClearVec4(&e);
     Math_ClearVec4(&f);
     Math_ClearVec4(&g);
     Math_ClearVec4(&h);
-    Layout_LoadPoint(&e, 0xa68, 0x40000080);
-    Layout_LoadPoint(&f, 0xa68, 0x40000084);
-    Layout_LoadPoint(&g, 0xa68, 0x40000088);
+    Layout_LoadPoint(&e, FILE_env_arrange_save, 0x40000080);
+    Layout_LoadPoint(&f, FILE_env_arrange_save, 0x40000084);
+    Layout_LoadPoint(&g, FILE_env_arrange_save, 0x40000088);
     rowPos35614(&g, &h);
     for (s32 i = 0; i < 0xa; i++) {
         f32 y = f.y + (f32)(i * PlayerPlate_GetHeight());
@@ -403,9 +405,9 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     Math_ClearVec4(&j);
     Math_ClearVec4(&k);
     Math_ClearVec4(&l);
-    Layout_LoadPoint(&j, 0xa68, 0x40000098);
-    Layout_LoadPoint(&k, 0xa68, 0x4000009c);
-    Layout_LoadPoint(&l, 0xa68, 0x400000a0);
+    Layout_LoadPoint(&j, FILE_env_arrange_save, 0x40000098);
+    Layout_LoadPoint(&k, FILE_env_arrange_save, 0x4000009c);
+    Layout_LoadPoint(&l, FILE_env_arrange_save, 0x400000a0);
     f32 dx = k.x - j.x;
     f32 dy = l.y - j.y;
     for (s32 i = 0; i < 0x28; i++) {
@@ -423,16 +425,16 @@ extern "C" void SaveTeamMenu_BuildParts(void *self_) {
     V35614 m, n;
     Math_ClearVec4(&m);
     Math_ClearVec4(&n);
-    Layout_LoadPoint(&m, 0xa68, 0x400000b0);
-    Layout_LoadPoint(&n, 0xa68, 0x400000b4);
+    Layout_LoadPoint(&m, FILE_env_arrange_save, 0x400000b0);
+    Layout_LoadPoint(&n, FILE_env_arrange_save, 0x400000b4);
     *(void **)(self + 0x29cc) = (ScrollBar_Add)(self, 0.125f, (Screen_GetLayer)(self, 9), 0xe, 0xa, 9, (s32)(n.y - m.y), 0, 0);
     Pane_SetRoot((fn_1_10D1C)(*(void **)(self + 0x29cc)), 0);
     ScrollBar_SetPos(*(void **)(self + 0x29cc), m.x, m.y);
     V35614 o, q;
     Math_ClearVec4(&o);
     Math_ClearVec4(&q);
-    Layout_LoadPoint(&o, 0xa68, 0x400000a4);
-    Layout_LoadPoint(&q, 0x1f, 0x40091500);
+    Layout_LoadPoint(&o, FILE_env_arrange_save, 0x400000a4);
+    Layout_LoadPoint(&q, FILE_env_common, 0x40091500);
     *(void **)(self + 0x29c0) = ((void *(*)(void *, s32))Screen_CreatePanel)((Screen_GetLayer)(self, 7), 4);
     Pane_SetRoot(*(void **)(self + 0x29c0), 0);
     (*(P35614 **)(self + 0x29c0))->vf3C(78.0f, 65.0f);
@@ -516,9 +518,9 @@ void SaveTeamMenu_DrawCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     if (((SaveTeamMenu *)arg0)->unk2C3C != 0) {
-        Layout_LoadPoint(a, 0xA68, 0x400000A8);
+        Layout_LoadPoint(a, FILE_env_arrange_save, 0x400000A8);
     } else {
-        Layout_LoadPoint(a, 0xA68, 0x400000AC);
+        Layout_LoadPoint(a, FILE_env_arrange_save, 0x400000AC);
     }
     Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x29C4), a[0], a[1]);
 }

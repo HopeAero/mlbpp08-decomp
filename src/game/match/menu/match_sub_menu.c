@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"
@@ -127,7 +128,7 @@ static inline void loadLabelPalette(s32 index) {
     s32 id = lbl_1_rodata_1FF50[index];
 
     lbl_1_bss_E970[index] = (void *)id;
-    lbl_1_bss_E970[index] = FileData_LoadPalette(0x21A, id);
+    lbl_1_bss_E970[index] = FileData_LoadPalette(FILE_env_arrange_teamlogo, id);
 }
 /* Slot of a palette in the sprite's list of up to 12; adds it when it isn't there yet. */
 static inline u32 findOrAddPalette(LabelSprite *self, u32 key) {
@@ -2803,7 +2804,9 @@ extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-const s32 lbl_1_rodata_20460[12] = { 31, 1671, 3037, 1691, 1712, 1711, 308, 1673, 671, 1983, 537, 0 };
+const s32 lbl_1_rodata_20460[12] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_time_parts, FILE_env_time_defense, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_arrange_teamflag, 0 };
 void *lbl_1_data_64468[8] = {
     0, 0, (void *)BullpenStage_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)BullpenStage_Update,
     (void *)BullpenStage_Cleanup, 0

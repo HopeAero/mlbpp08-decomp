@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
@@ -1327,9 +1328,9 @@ void StaminaBar_Build(u8 *self, s32 arg1) {
     A105310 *s;
     Screen_AttachNode(self, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
-    Picture_Load(self, 0x647, 0x40072808);
+    Picture_Load(self, FILE_env_menu_common, 0x40072808);
     Screen_AttachNode(self + 0x100, (void *)self);
-    s = (A105310 *)Picture_ResolveData(0x647, 0x40072850);
+    s = (A105310 *)Picture_ResolveData(FILE_env_menu_common, 0x40072850);
     Copy105310((A105310 *)(self + 0x200), s, (B105310 *)(self + 0x22C));
     Picture_SetData(self + 0x100, (void *)((self + 0x200)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x100, 0);
@@ -1378,10 +1379,10 @@ extern "C" void PasswordGrid_Build(void *arg0) {
     s32 i;
     S104E8C *self = (S104E8C *)arg0;
     self->sprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->sprites, 0x60E, 0x40013AA0);
-    SurfBuilder_AddGroup(self->sprites, 0x60E, 0x400142D8);
-    SurfBuilder_AddGroup(self->sprites, 0x60E, 0x4001476C);
-    SurfBuilder_AddGroup(self->sprites, 0x60E, 0x40014E14);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40013AA0);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x400142D8);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x4001476C);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40014E14);
     Screen_AttachNode(self->cursor, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self->cursor, 0);
     Picture_SetData(self->cursor, (void *)SurfBuilder_Build(self->sprites, 1));

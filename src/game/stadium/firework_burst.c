@@ -1,5 +1,6 @@
 /* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/stadium/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -236,8 +237,8 @@ extern "C" s32 FireworkBurst_Build(u8 *self, s32 arg1, s32 arg2) {
         memset(&((Card6FC48C *)self)->back[i], 0, sizeof(Slot6FC48C));
     }
     for (j = 0; j < 2; j++) {
-        *(void **)(self + j * 8 + 0x134) = FileData_LoadTexture(0x198, lbl_1_data_1658F0);
-        *(void **)(self + j * 8 + 0x14C) = FileData_LoadPalette(0x198, 0x40000040);
+        *(void **)(self + j * 8 + 0x134) = FileData_LoadTexture(FILE_stadium_hanabi, lbl_1_data_1658F0);
+        *(void **)(self + j * 8 + 0x14C) = FileData_LoadPalette(FILE_stadium_hanabi, 0x40000040);
     }
     PieceMesh_SetPieceCount(self + 4, 2);
     Screen_AttachNode(self + 0x20, (void *)arg1);
@@ -406,7 +407,7 @@ static inline void pal_6FC97C(S6FC97C *s, s32 j, u32 r_, u32 g_, u32 b_, u8 n) {
     r = r_;
     g = g_;
     b = b_;
-    s->img[j].p = FileData_LoadTexture(0x198, ((s32 *)&lbl_1_data_1658F0)[n]);
+    s->img[j].p = FileData_LoadTexture(FILE_stadium_hanabi, ((s32 *)&lbl_1_data_1658F0)[n]);
     pal = s->tex[j]->data;
     for (i = 0; i < 16; i++) {
         s32 a = i * 255 / 15 * 2;

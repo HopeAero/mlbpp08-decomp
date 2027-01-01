@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -1043,7 +1044,7 @@ extern "C" void TeamEntryMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus reset
 
 void *memcpy(void *, const void *, unsigned long);
-const s32 screenFiles66B194[3] = { 0x8BB, 0x1039, 0 };
+const s32 screenFiles66B194[3] = { FILE_season_opening_teamentry, FILE_season_team_name, 0 };
 /* Loads the resources for the custom team entry screen. */
 void TeamEntryMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -1063,7 +1064,7 @@ extern void ListCursor_SetCount(void *, s32);
 void TeamEntryMenu_Start(L66B1_Obj *arg0) {
     s32 v;
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x8BB, 0x400001CC);
+    Screen_AddTitle(arg0, FILE_season_opening_teamentry, 0x400001CC);
     ListCursor_InitLine(arg0->m2C14, 2, 1, 0);
     SeasonSetup_Get();
     v = SeasonSetup_GetTeamCount();
@@ -1464,34 +1465,34 @@ extern "C" void TeamEntryMenu_BuildClubGrid(S66BEC4 *self) {
     for (s32 i = 0; i < 2; i++) {
         self->buttons[i] = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i);
         Pane_SetRoot(self->buttons[i], 0);
-        SeasonLayout_GetPicturePosition(&v1, 0x8BB, t20[i]);
+        SeasonLayout_GetPicturePosition(&v1, FILE_season_opening_teamentry, t20[i]);
         Pane_SetPos(self->buttons[i], &v1);
     }
     self->m3218 = ((void *(*)(void *))Window_New)((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m3218, 0);
     Window_SetImmediateDraw(self->m3218, 0);
-    Window_AddPictureArray(self->m3218, 0x8BB, a8, 3, 0, 0);
+    Window_AddPictureArray(self->m3218, FILE_season_opening_teamentry, a8, 3, 0, 0);
     Window_FlushBatch(self->m3218);
     self->m3208 = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 0);
     Pane_SetRoot(self->m3208, 0);
-    SeasonLayout_GetPicturePosition(&v2, 0x8BB, t18[0]);
+    SeasonLayout_GetPicturePosition(&v2, FILE_season_opening_teamentry, t18[0]);
     Pane_SetPos(self->m3208, &v2);
-    ((O66BEC4 *)self->m3208)->v40((f32)SeasonLayout_GetMarkerWidth(0x8BB, t18[0], t18[1]));
-    ((O66BEC4 *)self->m3208)->v44((f32)SeasonLayout_GetMarkerHeight(0x8BB, t18[0], t18[1]));
+    ((O66BEC4 *)self->m3208)->v40((f32)SeasonLayout_GetMarkerWidth(FILE_season_opening_teamentry, t18[0], t18[1]));
+    ((O66BEC4 *)self->m3208)->v44((f32)SeasonLayout_GetMarkerHeight(FILE_season_opening_teamentry, t18[0], t18[1]));
     self->m320C = Screen_CreatePanel((void *)Screen_GetLayer(self, 9), 1);
     Pane_SetRoot(self->m320C, 0);
-    SeasonLayout_GetPicturePosition(&v3, 0x8BB, t90[!flag]);
+    SeasonLayout_GetPicturePosition(&v3, FILE_season_opening_teamentry, t90[!flag]);
     Pane_SetPos(self->m320C, &v3);
-    ((O66BEC4 *)self->m320C)->v40((f32)SeasonLayout_GetMarkerWidth(0x8BB, t90[!flag], t90[2]));
-    ((O66BEC4 *)self->m320C)->v44((f32)SeasonLayout_GetMarkerHeight(0x8BB, t90[!flag], t90[2]));
+    ((O66BEC4 *)self->m320C)->v40((f32)SeasonLayout_GetMarkerWidth(FILE_season_opening_teamentry, t90[!flag], t90[2]));
+    ((O66BEC4 *)self->m320C)->v44((f32)SeasonLayout_GetMarkerHeight(FILE_season_opening_teamentry, t90[!flag], t90[2]));
     self->teamName = ((void *(*)(void *, s32, s32))TeamName_Create)((void *)Screen_GetLayer(self, 9), 1, 1);
     Pane_SetRoot(self->teamName, 0);
-    SeasonLayout_GetPicturePosition(&v4, 0x8BB, t10[!flag]);
+    SeasonLayout_GetPicturePosition(&v4, FILE_season_opening_teamentry, t10[!flag]);
     Pane_SetPos(self->teamName, &v4);
     Math_ClearVec4(&w);
-    Layout_LoadPoint(&w, 0x8BB, t9c[0]);
-    s32 sx = SeasonLayout_GetMarkerWidth(0x8BB, t9c[0], t9c[1]);
-    s32 sy = SeasonLayout_GetMarkerHeight(0x8BB, t9c[1], t9c[2]);
+    Layout_LoadPoint(&w, FILE_season_opening_teamentry, t9c[0]);
+    s32 sx = SeasonLayout_GetMarkerWidth(FILE_season_opening_teamentry, t9c[0], t9c[1]);
+    s32 sy = SeasonLayout_GetMarkerHeight(FILE_season_opening_teamentry, t9c[1], t9c[2]);
     for (s32 i = 0; i < n; i++) {
         R66BEC4 *q = (R66BEC4 *)SeasonSetup_GetTeam(SeasonSetup_Get(), i);
         void *p = SeasonSetup_GetShownTeam(SeasonSetup_Get(), q);
@@ -1506,7 +1507,7 @@ extern "C" void TeamEntryMenu_BuildClubGrid(S66BEC4 *self) {
     }
     self->arrangeGrid = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))TeamGrid_New)(self, (void *)Screen_GetLayer(self, 0xA), 4, 0xA, 3, 0x92, 0, 1, 0.0f);
     ((void (*)(void *, s32))fn_1_3EAEC)(self->arrangeGrid, 0);
-    SeasonLayout_GetPicturePosition(&v5, 0x8BB, 0x4000005C);
+    SeasonLayout_GetPicturePosition(&v5, FILE_season_opening_teamentry, 0x4000005C);
     Pane_SetPos(TeamGrid_GetRoot(self->arrangeGrid), &v5);
     fn_1_244AE8(self->arrangeGrid, 0);
     self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xA), 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -554,7 +555,7 @@ s32 HomeRunState_Init(void) {
 }
 extern s32 fn_1_2F0CA4(void);
 const s32 lbl_1_rodata_25F18[2] = { 0, 0 };
-const s32 lbl_1_rodata_25F20[2] = { 1707, 0 };
+const s32 lbl_1_rodata_25F20[2] = { FILE_PWM_mot_long_Main, 0 };
 
 /* Sets the rules of the home run mode: who pitches, at 120 km/h, never tired, and no wind or errors. */
 void HomeRunState_SetupRules(void *arg0) {

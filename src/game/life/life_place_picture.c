@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -72,12 +73,19 @@ extern "C" void *LifePlacePicture_Destroy(S499050 *arg0, int arg1) {
 }
 
 s32 lbl_1_data_13C8F8[42] = {
-    0x10E6, 0x10DD, 0x10D6, 0x10C4, 0x10DE, 0x10D3, 0x10D8, 0x10D4,
-    0x10C1, 0x10DF, 0x10F8, 0x10C3, 0x10E0, 0x10C2, 0x10E2, 0x10D5,
-    0x10E3, 0x10DA, 0x10D7, 0x10DB, 0x10DC, 0x10E4, 0x10D9, 0x10C5,
-    0x10E1, 0x1100, 0x10C6, 0x10C7, 0x10C8, 0x10C9, 0x10CA, 0x10CB,
-    0x10CC, 0x10CD, 0x10CE, 0x10FD, 0x10FE, 0x10CF, 0x10FF, 0x10D0,
-    0x10D1, 0x10D2
+    FILE_mylife_event_bg_restaurant, FILE_mylife_event_bg_movie, FILE_mylife_event_bg_fishing,
+    FILE_mylife_event_bg_chess, FILE_mylife_event_bg_music, FILE_mylife_event_bg_darts, FILE_mylife_event_bg_golf,
+    FILE_mylife_event_bg_door, FILE_mylife_event_bg_bed, FILE_mylife_event_bg_news, FILE_mylife_event_bg_news_b,
+    FILE_mylife_event_bg_cafe, FILE_mylife_event_bg_plane, FILE_mylife_event_bg_bus, FILE_mylife_event_bg_sign,
+    FILE_mylife_event_bg_drive, FILE_mylife_event_bg_tv, FILE_mylife_event_bg_improve, FILE_mylife_event_bg_game,
+    FILE_mylife_event_bg_marriage, FILE_mylife_event_bg_meeting, FILE_mylife_event_bg_vacation,
+    FILE_mylife_event_bg_halloween, FILE_mylife_event_bg_christmas, FILE_mylife_event_bg_rookie,
+    FILE_mylife_event_bg_parade, FILE_mylife_event_bg_common_a, FILE_mylife_event_bg_common_b,
+    FILE_mylife_event_bg_common_c, FILE_mylife_event_bg_common_d, FILE_mylife_event_bg_common_e,
+    FILE_mylife_event_bg_common_f, FILE_mylife_event_bg_common_g, FILE_mylife_event_bg_common_h,
+    FILE_mylife_event_bg_common_i, FILE_mylife_event_bg_common_iv2, FILE_mylife_event_bg_common_iv3,
+    FILE_mylife_event_bg_common_j, FILE_mylife_event_bg_common_jv2, FILE_mylife_event_bg_common_k,
+    FILE_mylife_event_bg_common_l, FILE_mylife_event_bg_common_m
 };
 static s32 s13C8F8_anims[42] = {
     0x40000110, 0x400000F8, 0x40000104, 0x400000F8, 0x400000F8, 0x400000F8,

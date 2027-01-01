@@ -1,5 +1,6 @@
 /* Functions from 0x00224BD0 to 0x0022B43C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -136,7 +137,7 @@ extern void Vec_Subtract(void *, void *, void *);
 extern void Pane_SetPos(void *, void *);
 extern u8 lbl_1_bss_BA58[];
 }
-s32 trophyArchives[4] = { 0x1017, 0x10B6, 0, 0 };
+s32 trophyArchives[4] = { FILE_ScsTrCard, FILE_ScsTrPawa, 0, 0 };
 static s32 trophyModels[2] = { 0x40043D78, 0x40043DE4 };
 static s32 trophyMotions[2] = { 0x40054600, 0x4005466C };
 static s32 trophyJoints[6] = { 0x40054170, 0x40054174, 0x40054178, 0x4005417C, 0x40054180, 0 };

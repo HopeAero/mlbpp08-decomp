@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -183,7 +184,7 @@ void *FilledRosterPanel_Destroy(void *arg0, int arg1) {
 }
 
 struct Scenes5E64FC { s32 a, b; };
-__declspec(section ".rodata") static struct Scenes5E64FC scenes_5E64FC = { 0xD7B, 0 };
+__declspec(section ".rodata") static struct Scenes5E64FC scenes_5E64FC = { FILE_season_event_contract, 0 };
 void FilledRosterPanel_RequestFiles(void *arg0) {
     struct Unk8 { s32 a; s32 b; };
     struct Scenes5E64FC s = scenes_5E64FC;
@@ -222,16 +223,16 @@ extern "C" void FilledRosterPanel_Build(S5E6534 *self) {
     Math_ClearVec4(&b);
     Math_ClearVec4(&d);
     V5E6534 v;
-    SeasonLayout_GetPicturePosition(&v, 0xd7b, t8.a);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_event_contract, t8.a);
     Math_CopyVec4_F118(&a, &v);
     V5E6534 w;
-    SeasonLayout_GetPicturePosition(&w, 0xd7b, t8.b);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_event_contract, t8.b);
     Math_CopyVec4_F118(&d, &w);
     s32 i;
     for (i = 0; i < 15; i++) {
-        SeasonLayout_GetGridCellPosition(&x, 0xd7b, &t10, i, 3);
+        SeasonLayout_GetGridCellPosition(&x, FILE_season_event_contract, &t10, i, 3);
         WindowHolder_Set(&self->a[i], Window_New(TalkPanel_GetContent(self)));
-        Window_AddText(WindowHolder_Access(&self->a[i]), 0xd7b, 0x40000220, 0, 0);
+        Window_AddText(WindowHolder_Access(&self->a[i]), FILE_season_event_contract, 0x40000220, 0, 0);
         Pane_SetPos(WindowHolder_Access(&self->a[i]), &x);
         PlayerRowHolder_Set(&self->b[i], PlayerNameCard_New(WindowHolder_Get(&self->a[i])));
         Pane_SetRoot(PlayerRowHolder_Get(&self->b[i]), 0);

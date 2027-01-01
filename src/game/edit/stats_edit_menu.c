@@ -1,5 +1,6 @@
 /* Functions from 0x002DA73C to 0x002DE9EC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -120,7 +121,9 @@ struct ScreenBase2DA73C {
 #pragma cplusplus reset
 
 /* Pack request of this screen. */
-const s32 lbl_1_rodata_25488[8] = { 0x1F, 0x486, 0x9D4, 0x689, 0x134, 0x647, 0x487, 0 };
+const s32 lbl_1_rodata_25488[8] = { FILE_env_common, FILE_env_data_etc_resulteditplayerselect,
+    FILE_env_arrange_appoint_player, FILE_env_ability_chr, FILE_env_ability_block, FILE_env_menu_common,
+    FILE_env_data_etc_resultedit, 0 };
 /* Help message of each option of the menu. */
 const s32 lbl_1_rodata_254A8[5] = { 0x2F, 0x30, 0x31, 0x32, 0x33 };
 /* Textures of the text panel, loaded for both the shown values and the edited ones. */
@@ -648,7 +651,7 @@ extern "C" void StatsEditMenu_EditHomeRuns(void *arg0) {
         count++;
     }
     x = 2 - count;
-    Layout_GetPlace(0x487, 0x400000C8);
+    Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C8);
     Pane_SetPosXY(self->node30C0, 95.0f + self->digitWidth * x, 58.0f);
     Pane_SetPosXY(self->unk31C0, 95.0f + self->digitWidth * x, 58.0f);
 }
@@ -992,22 +995,22 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Screen2DA73C *self = (Screen2DA73C *)arg0;
     s16 *pos;
 
-    fn_1_E5030(self, 0x486, 0x400561BC);
+    fn_1_E5030(self, FILE_env_data_etc_resulteditplayerselect, 0x400561BC);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     self->unk2B54 = Screen_CreatePanel((void *)Screen_GetLayer(self, 10), 0);
     ((Sprite_2DCA04 *)self->unk2B54)->setSize(440.0f, 63.0f);
     ((Sprite_2DCA04 *)self->unk2B54)->setVisible(1);
-    pos = Layout_GetPlace(0x486, 0x40000074);
+    pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000074);
     Pane_SetPosXY(self->unk2B54, pos[0], pos[1]);
     Pane_SetRoot(self->unk2B54, 0);
     self->unk2A4C = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x40056240);
-    SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x400562D0);
-    SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x40056288);
-    SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x400561F8);
-    SurfBuilder_AddFromFile(self->unk2A4C, 0x486, 0x40056318);
+    SurfBuilder_AddFromFile(self->unk2A4C, FILE_env_data_etc_resulteditplayerselect, 0x40056240);
+    SurfBuilder_AddFromFile(self->unk2A4C, FILE_env_data_etc_resulteditplayerselect, 0x400562D0);
+    SurfBuilder_AddFromFile(self->unk2A4C, FILE_env_data_etc_resulteditplayerselect, 0x40056288);
+    SurfBuilder_AddFromFile(self->unk2A4C, FILE_env_data_etc_resulteditplayerselect, 0x400561F8);
+    SurfBuilder_AddFromFile(self->unk2A4C, FILE_env_data_etc_resulteditplayerselect, 0x40056318);
     Screen_AttachNode(self->node2A50, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->node2A50, 0);
     Picture_SetData(self->node2A50, SurfBuilder_Build(self->unk2A4C, 1));
@@ -1016,19 +1019,19 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Panel_SetPalette(self->unk2B58, 3);
     ((Sprite_2DCA04 *)self->unk2B58)->setSize(320.0f, 94.0f);
     ((Sprite_2DCA04 *)self->unk2B58)->setVisible(1);
-    pos = Layout_GetPlace(0x486, 0x40000078);
+    pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000078);
     Pane_SetPosXY(self->unk2B58, pos[0], pos[1]);
     Pane_SetRoot(self->unk2B58, 0);
     self->unk2C60[0] = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 19; i++) {
-        SurfBuilder_AddFromFile(self->unk2C60[0], 0x487, lbl_1_data_73AC8[i]);
+        SurfBuilder_AddFromFile(self->unk2C60[0], FILE_env_data_etc_resultedit, lbl_1_data_73AC8[i]);
     }
-    SurfBuilder_AddGroup(self->unk2C60[0], 0x487, 0x40011A2C);
+    SurfBuilder_AddGroup(self->unk2C60[0], FILE_env_data_etc_resultedit, 0x40011A2C);
     Screen_AttachNode(self->node2B60, self->unk2B58);
     Picture_SetData(self->node2B60, SurfBuilder_Build(self->unk2C60[0], 1));
     Pane_SetRoot(self->node2B60, 0);
     ((Sprite_2DCA04 *)self->node2B60)->setVisible(1);
-    Layout_GetPlace(0x486, 0x40000080);
+    Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000080);
     Pane_SetX(self->node2B60, 10.0f);
     Pane_SetY(self->node2B60, 7.0f);
     self->unk2C60[1] = NumberText_Create(self->unk2B58, 0, 0x10);
@@ -1041,7 +1044,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetAverage(self->unk2C60[1], self->average, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000C4);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C4);
     Pane_SetPosXY(self->unk2C60[1], pos[0] + 10, pos[1] + 7);
     self->unk2C60[2] = NumberText_Create(self->unk2B58, 0, 0x10);
     NumberText_ResetColor(self->unk2C60[2]);
@@ -1057,7 +1060,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetValue(self->unk2C60[2], self->homeRuns, 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000C8);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C8);
     Pane_SetPosXY(self->unk2C60[2], pos[0] + 10, pos[1] + 7);
     self->unk2C60[3] = NumberText_Create(self->unk2B58, 0, 0x10);
     NumberText_ResetColor(self->unk2C60[3]);
@@ -1073,7 +1076,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetValue(self->unk2C60[3], self->rbi, 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000CC);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000CC);
     Pane_SetPosXY(self->unk2C60[3], pos[0] + 10, pos[1] + 7);
     self->unk2C60[4] = NumberText_Create(self->unk2B58, 0, 0x10);
     NumberText_ResetColor(self->unk2C60[4]);
@@ -1085,29 +1088,29 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetDecimal(self->unk2C60[4], self->era / 100, self->era % 100, 2, 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000D0);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000D0);
     Pane_SetPosXY(self->unk2C60[4], pos[0] + 10, pos[1] + 7);
     self->unk2C60[5] = Screen_CreatePanel((void *)Screen_GetLayer(self, 11), 0);
     Panel_SetPalette(self->unk2C60[5], 3);
     ((Sprite_2DCA04 *)self->unk2C60[5])->setSize(320.0f, 94.0f);
     ((Sprite_2DCA04 *)self->unk2C60[5])->setVisible(1);
-    pos = Layout_GetPlace(0x486, 0x4000007C);
+    pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000007C);
     Pane_SetPosXY(self->unk2C60[5], pos[0], pos[1]);
     Pane_SetRoot(self->unk2C60[5], 0);
     self->unk2D80[0] = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 19; i++) {
-        SurfBuilder_AddFromFile(self->unk2D80[0], 0x487, lbl_1_data_73AC8[i]);
+        SurfBuilder_AddFromFile(self->unk2D80[0], FILE_env_data_etc_resultedit, lbl_1_data_73AC8[i]);
     }
-    SurfBuilder_AddGroup(self->unk2D80[0], 0x487, 0x40011A98);
+    SurfBuilder_AddGroup(self->unk2D80[0], FILE_env_data_etc_resultedit, 0x40011A98);
     Screen_AttachNode(self->node2C80, self->unk2C60[5]);
     Picture_SetData(self->node2C80, SurfBuilder_Build(self->unk2D80[0], 1));
     Pane_SetRoot(self->node2C80, 0);
     ((Sprite_2DCA04 *)self->node2C80)->setVisible(1);
-    Layout_GetPlace(0x486, 0x40000084);
+    Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000084);
     Pane_SetX(self->node2C80, 10.0f);
     Pane_SetY(self->node2C80, 7.0f);
     Screen_AttachNode(self->node30C0, self->unk2C60[5]);
-    Picture_Load(self->node30C0, 0x487, 0x40000B40);
+    Picture_Load(self->node30C0, FILE_env_data_etc_resultedit, 0x40000B40);
     Pane_SetRoot(self->node30C0, 0);
     ((Sprite_2DCA04 *)self->node30C0)->setVisible(0);
     self->digitWidth = 17.0f;
@@ -1116,28 +1119,28 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     NumberText_SetSpacing(self->unk2D80[1], 3);
     Pane_SetRoot(self->unk2D80[1], 0);
     NumberText_SetAlign(self->unk2D80[1], 1);
-    pos = Layout_GetPlace(0x487, 0x400000C4);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C4);
     Pane_SetPosXY(self->unk2D80[1], pos[0] + 10, pos[1] + 7);
     self->unk2D80[2] = NumberText_Create(self->unk2C60[5], 0, 0x10);
     NumberText_ResetColor(self->unk2D80[2]);
     NumberText_SetSpacing(self->unk2D80[2], 3);
     Pane_SetRoot(self->unk2D80[2], 0);
     NumberText_SetAlign(self->unk2D80[2], 1);
-    pos = Layout_GetPlace(0x487, 0x400000C8);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C8);
     Pane_SetPosXY(self->unk2D80[2], pos[0] + 10, pos[1] + 7);
     self->unk2D80[3] = NumberText_Create(self->unk2C60[5], 0, 0x10);
     NumberText_ResetColor(self->unk2D80[3]);
     NumberText_SetSpacing(self->unk2D80[3], 3);
     Pane_SetRoot(self->unk2D80[3], 0);
     NumberText_SetAlign(self->unk2D80[3], 1);
-    pos = Layout_GetPlace(0x487, 0x400000CC);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000CC);
     Pane_SetPosXY(self->unk2D80[3], pos[0] + 10, pos[1] + 7);
     self->unk2D80[4] = NumberText_Create(self->unk2C60[5], 0, 0x10);
     NumberText_ResetColor(self->unk2D80[4]);
     NumberText_SetSpacing(self->unk2D80[4], 3);
     Pane_SetRoot(self->unk2D80[4], 0);
     NumberText_SetAlign(self->unk2D80[4], 1);
-    pos = Layout_GetPlace(0x487, 0x400000D0);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000D0);
     Pane_SetPosXY(self->unk2D80[4], pos[0] + 10, pos[1] + 7);
     self->unk31C0 = CursorFrame_New(self->unk2C60[5], 0);
     CursorFrame_SetKind(self->unk31C0, 2);
@@ -1146,7 +1149,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Pane_SetRoot(self->unk31C0, 0);
     StatsEditMenu_ShowStats(self);
     self->unk2EA0 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->unk2EA0, 0x486, 0x400003B0);
+    SurfBuilder_AddFromFile(self->unk2EA0, FILE_env_data_etc_resulteditplayerselect, 0x400003B0);
     Screen_AttachNode(self->node2DA0, (void *)Screen_GetLayer(self, 11));
     Picture_SetData(self->node2DA0, SurfBuilder_Build(self->unk2EA0, 1));
     ((Sprite_2DCA04 *)self->node2DA0)->setVisible(0);
@@ -1157,7 +1160,7 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
         } else {
             self->unk2A44 = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 1, 0);
         }
-        pos = Layout_GetPlace(0x486, 0x40000070);
+        pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000070);
         PlayerCard_SetPos((void *)self->unk2A44, pos[0], pos[1]);
         Pane_SetRoot((void *)PlayerCard_GetNode((void *)self->unk2A44), 0);
         if (self->player != 0) {
@@ -1170,18 +1173,18 @@ extern "C" void StatsEditMenu_BuildParts(void *arg0) {
     Pane_SetPosXY(self->cursorNode, 41.0f, 73.0f);
     self->rowHeight = 85.0f;
     self->unk2A48 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->unk2A48, 0x486, 0x400005B8);
-    SurfBuilder_AddFromFile(self->unk2A48, 0x486, 0x40000600);
-    SurfBuilder_AddFromFile(self->unk2A48, 0x486, 0x40000648);
+    SurfBuilder_AddFromFile(self->unk2A48, FILE_env_data_etc_resulteditplayerselect, 0x400005B8);
+    SurfBuilder_AddFromFile(self->unk2A48, FILE_env_data_etc_resulteditplayerselect, 0x40000600);
+    SurfBuilder_AddFromFile(self->unk2A48, FILE_env_data_etc_resulteditplayerselect, 0x40000648);
     for (s32 i = 0; i < 2; i++) {
         Screen_AttachNode(self->nodes2EB0[i], (void *)Screen_GetLayer(self, 10));
         Picture_SetData(self->nodes2EB0[i], SurfBuilder_Build(self->unk2A48, 1));
         ((Sprite_2DCA04 *)self->nodes2EB0[i])->setVisible(0);
         Pane_SetRoot(self->nodes2EB0[i], 0);
         if (i == 0) {
-            pos = Layout_GetPlace(0x486, 0x40000088);
+            pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x40000088);
         } else {
-            pos = Layout_GetPlace(0x486, 0x4000008C);
+            pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000008C);
         }
         Pane_SetPosXY(self->nodes2EB0[i], pos[0], pos[1]);
     }

@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -209,13 +210,13 @@ inline s32 Entry13CE90_f(E13CE90 *e) { return e->d; }
 
 /* ids of the profile panel: packs, then positions and textures inside a pack (0x40000000 = offset in the pack) */
 s32 lbl_1_data_13CF08 = 0x1052;
-s32 layoutPack_49D90C = 0x1053;
+s32 layoutPack_49D90C = FILE_mylife_mydata_profile;
 s32 lbl_1_data_13CF10 = 0x1054;
 s32 lbl_1_data_13CF14 = 0x1055;
-s32 textPack_49D90C = 0xF95;
+s32 textPack_49D90C = FILE_mylife_com_profile;
 s32 lbl_1_data_13CF1C = 0x687;
 s32 lbl_1_data_13CF20 = 0xBDD;
-s32 formPack_49D90C = 0x104E;
+s32 formPack_49D90C = FILE_env_shop_parts_form;
 s32 lbl_1_data_13CF28 = 0x104A;
 s32 backTexture_49D90C = 0x40000140;
 s32 handTextures_49D90C[3][3] = {

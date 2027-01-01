@@ -1,5 +1,6 @@
 /* Functions from 0x004DD838 to 0x004DD938 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/picture.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -73,7 +74,7 @@ extern s32 lbl_1_data_14112C[];
 #pragma inline_depth(8)
 #pragma cplusplus reset
 
-#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(0x10b7, lbl_1_data_14112C[i]); s32 y = pos[1]; \
+#define PLACE4DCC6C(i) { s16 *pos = Layout_GetPlace(FILE_mylife_common_text_frame, lbl_1_data_14112C[i]); s32 y = pos[1]; \
     ((void (*)(void *, f32))Pane_SetX)(self->x15c, pos[0] + self->x164); Pane_SetY(self->x15c, y); }
 
 #pragma fp_contract off

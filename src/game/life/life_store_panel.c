@@ -1,5 +1,6 @@
 /* Functions from 0x00460B18 to 0x00462A08 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -354,8 +355,8 @@ void LifeStorePanel_Build(u8 *arg0) {
     EventPanel_Build(arg0);
     TalkPanel_ShowBack(arg0, 0);
     LifeStorePanel_BuildLayers(arg0);
-    *(void **)(arg0 + 0x2A0) = LifeStorePanel_AddWindow(arg0, 0, 0xF8C, 0x40000044, 0x40000048);
-    *(void **)(arg0 + 0x2A4) = LifeStorePanel_AddWindow(arg0, 1, 0xF8C, 0x4000004C, 0x40000050);
+    *(void **)(arg0 + 0x2A0) = LifeStorePanel_AddWindow(arg0, 0, FILE_mylife_event_item, 0x40000044, 0x40000048);
+    *(void **)(arg0 + 0x2A4) = LifeStorePanel_AddWindow(arg0, 1, FILE_mylife_event_item, 0x4000004C, 0x40000050);
     *(void **)(arg0 + 0x2A8) = LifeStorePanel_StoreItem(arg0);
     if (*(s32 *)(arg0 + 0x418) == 2) {
         TalkPanel_SetPageCount(arg0, 2);
@@ -516,10 +517,10 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         PanelHolder_Set(self + 0x500, ((void *(*)(void *, s32))Screen_CreatePanel)(self + 0x420, 0));
         Pane_SetRoot(PanelHolder_Access(self + 0x500), 0);
         Panel_SetPalette(PanelHolder_Access(self + 0x500), 6);
-        p = Layout_GetPlace(0xF8C, 0x400103A4);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103A4);
         x = p[0];
         s32 y = p[1];
-        p = Layout_GetPlace(0xF8C, 0x400103A0);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103A0);
         x0 = p[0];
         y0 = p[1];
         x -= x0;
@@ -534,10 +535,10 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         s32 x0;
         PanelHolder_Set(self + 0x508, ((void *(*)(void *, s32))Screen_CreatePanel)(self + 0x420, 0));
         Pane_SetRoot(PanelHolder_Access(self + 0x508), 0);
-        p = Layout_GetPlace(0xF8C, 0x400103AC);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103AC);
         x = p[0];
         y = p[1];
-        p = Layout_GetPlace(0xF8C, 0x400103A8);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103A8);
         x0 = p[0];
         y0 = p[1];
         x -= x0;
@@ -551,10 +552,10 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         s32 y0;
         PanelHolder_Set(self + 0x504, ((void *(*)(void *, s32))Screen_CreatePanel)(self + 0x420, 1));
         Pane_SetRoot(PanelHolder_Access(self + 0x504), 0);
-        p = Layout_GetPlace(0xF8C, 0x400103B4);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103B4);
         x = p[0];
         y = p[1];
-        p = Layout_GetPlace(0xF8C, 0x400103B0);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103B0);
         s32 x0 = p[0];
         y0 = p[1];
         x -= x0;
@@ -568,10 +569,10 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         s32 y0;
         PanelHolder_Set(self + 0x50C, ((void *(*)(void *, s32))Screen_CreatePanel)(self + 0x420, 1));
         Pane_SetRoot(PanelHolder_Access(self + 0x50C), 0);
-        p = Layout_GetPlace(0xF8C, 0x400103BC);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103BC);
         x = p[0];
         y = p[1];
-        p = Layout_GetPlace(0xF8C, 0x400103B8);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103B8);
         s32 x0 = p[0];
         y0 = p[1];
         x -= x0;
@@ -582,7 +583,7 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
     ComposedPictureHolder_Set(self + 0x51C, SurfBuilder_Create(0x40));
     Screen_AttachNode(self + 0x520, self + 0x420);
     Pane_SetRoot(self + 0x520, 0);
-    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x51C), 0xF8C, 0x40010574);
+    SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x51C), FILE_mylife_event_item, 0x40010574);
     Picture_SetData(self + 0x520, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x51C), 1));
     {
         s32 ids[3] =  { 0x400103C8, 0x400103CC, 0x400103D0 };
@@ -590,7 +591,7 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
             NumberTextHolder_Set(s->a510[i], NumberText_Create(self + 0x420, 2, 0x10));
             Pane_SetRoot(NumberTextHolder_Access(s->a510[i]), 0);
             NumberText_SetAlign(NumberTextHolder_Access(s->a510[i]), 1);
-            p = Layout_GetPlace(0xF8C, ids[i]);
+            p = Layout_GetPlace(FILE_mylife_event_item, ids[i]);
             Pane_SetPosXY(NumberTextHolder_Access(s->a510[i]), p[0], p[1]);
         }
     }
@@ -602,7 +603,7 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         s32 n = Life_CountHomeItems();
         NumberText_SetValue(NumberTextHolder_Access(self + 0x514), n + 1, 1, 0);
     }
-    p = Layout_GetPlace(0xF8C, 0x400103D4);
+    p = Layout_GetPlace(FILE_mylife_event_item, 0x400103D4);
     LabelHolder_Set((VObjDel462A08 **)(self + 0x620), (VObjDel462A08 *)Label_Add(self + 0x420, 0x80, lbl_1_rodata_14CE8));
     Pane_SetRoot(LabelHolder_Access(self + 0x620), 0);
     Pane_SetPosXY(LabelHolder_Access(self + 0x620), p[0], p[1]);
@@ -618,11 +619,11 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
         u8 *q = self + 0x390;
         LifeStoreItemList_PushBack(self + 0x394, &q);
     }
-    p = Layout_GetPlace(0xF8C, 0x400103D8);
+    p = Layout_GetPlace(FILE_mylife_event_item, 0x400103D8);
     fn_1_71920(self + 0x854, p);
-    p = Layout_GetPlace(0xF8C, 0x400103DC);
+    p = Layout_GetPlace(FILE_mylife_event_item, 0x400103DC);
     *(s32 *)(self + 0x858) = p[0] - *(s16 *)(self + 0x854);
-    p = Layout_GetPlace(0xF8C, 0x400103E0);
+    p = Layout_GetPlace(FILE_mylife_event_item, 0x400103E0);
     *(s32 *)(self + 0x85C) = p[1] - *(s16 *)(self + 0x856);
     Screen_AttachNode(self + 0x690, self + 0x420);
     Pane_SetRoot(self + 0x690, 0);
@@ -652,9 +653,9 @@ extern "C" void LifeStorePanel_BuildStorage(void *self_) {
     ListCursor_SetScrollByLine(self + 0x3AC, 1);
     {
         s32 y;
-        p = Layout_GetPlace(0xF8C, 0x400103C4);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103C4);
         y = p[1];
-        p = Layout_GetPlace(0xF8C, 0x400103C0);
+        p = Layout_GetPlace(FILE_mylife_event_item, 0x400103C0);
         y -= p[1];
         *(void **)(self + 0x850) = ScrollBar_Add(self, self + 0x420, (void *)ListCursor_CountRows(self + 0x3AC, 0), 0.125f, ListCursor_GetVisibleRows(self + 0x3AC), 0, y, 0, 1);
     }
@@ -886,7 +887,8 @@ extern "C" void LifeStorePanel_ShowName(void *arg0) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-__declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B558 = { 0xf8c, 0xf96, 0xf90, 0 };
+__declspec(section ".rodata") struct Unk16 lbl_1_rodata_2B558 = {
+    FILE_mylife_event_item, FILE_mylife_event_item_point, FILE_mylife_item, 0 };
 /* Asks for the files the panel that shows an article received and the storage of the house needs. */
 void LifeStorePanel_RequestFiles(void *arg0) {
     struct Unk16 s = lbl_1_rodata_2B558;
@@ -895,14 +897,14 @@ void LifeStorePanel_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 /* Adds one of the frames of the panel at its place. */
-extern "C" void *LifeStorePanel_AddWindow(void *arg0, int arg1, int arg2, int arg3, int arg4) {
+extern "C" void *LifeStorePanel_AddWindow(void *arg0, int arg1, int file, int arg3, int arg4) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     VCls462618 *obj = (VCls462618 *)Screen_CreatePanel((u8 *)arg0 + 0x2B0);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (s32)arg2, arg3);
-    Layout_LoadPoint(b, (s32)arg2, arg4);
+    Layout_LoadPoint(a, (s32)file, arg3);
+    Layout_LoadPoint(b, (s32)file, arg4);
     Pane_SetRoot(obj, 0);
     obj->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPosXY(obj, a[0], a[1]);
@@ -920,7 +922,7 @@ void *LifeStorePanel_StoreItem(void *p) {
     u8 *arg0 = (u8 *)p;
     void *obj = SurfBuilder_Create(0x40);
     s16 *q;
-    SurfBuilder_AddGroup(obj, 0xF8C, 0x40000100);
+    SurfBuilder_AddGroup(obj, FILE_mylife_event_item, 0x40000100);
     LifeItemEntry_Copy(arg0 + 0x390, (void *)((MessageQueue_GetDetails(SeasonMessage_GetQueue()) + 0xADC)));
     *(void **)(arg0 + 0x418) = (void *)Life_StoreItem(arg0 + 0x390);
     Screen_AttachNode(arg0 + 0x1A0, arg0 + 0x2B0);
@@ -928,7 +930,7 @@ void *LifeStorePanel_StoreItem(void *p) {
     Picture_SetData(arg0 + 0x1A0, SurfBuilder_Build(obj, 1));
     LifeItemIconHolder_Set((struct VObjDel44E4D4 **)(arg0 + 0x19C), (struct VObjDel44E4D4 *)LifeItemIcon_New(arg0 + 0x2B0));
     Pane_SetRoot(LifeItemIconHolder_Access(arg0 + 0x19C), 0);
-    q = Layout_GetPlace(0xF8C, 0x40000040);
+    q = Layout_GetPlace(FILE_mylife_event_item, 0x40000040);
     Pane_SetPosXY(LifeItemIconHolder_Access(arg0 + 0x19C), (f32)q[0], (f32)q[1]);
     LifeItemIcon_SetOwnItem(LifeItemIconHolder_Access(arg0 + 0x19C), arg0 + 0x390);
     return obj;
@@ -945,10 +947,10 @@ void LifeStorePanel_BuildLayers(void *p) {
     Pane_SetRoot(arg0 + 0x2B0, 0);
     Screen_AttachNode(arg0 + 0x420, TalkPanel_GetContent(arg0));
     Pane_SetRoot(arg0 + 0x420, 0);
-    q = Layout_GetPlace(0xF96, 0x40000054);
+    q = Layout_GetPlace(FILE_mylife_event_item_point, 0x40000054);
     Pane_SetPosXY(arg0 + 0x420, (f32)q[0], (f32)q[1]);
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0xF96, 0x40000030);
+    Layout_LoadPoint(a, FILE_mylife_event_item_point, 0x40000030);
     Pane_SetPosXY(arg0 + 0x2B0, a[0], a[1]);
 }
 #pragma dont_inline reset

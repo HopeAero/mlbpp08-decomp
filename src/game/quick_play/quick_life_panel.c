@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
@@ -854,8 +855,8 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
         Point_511864 topLeft, bottomRight;
         Math_ClearVec4(&topLeft);
         Math_ClearVec4(&bottomRight);
-        Layout_LoadPoint(&topLeft, 0x103F, topLeftIds_511864[i]);
-        Layout_LoadPoint(&bottomRight, 0x103F, bottomRightIds_511864[i]);
+        Layout_LoadPoint(&topLeft, FILE_mylife_high_speed_game, topLeftIds_511864[i]);
+        Layout_LoadPoint(&bottomRight, FILE_mylife_high_speed_game, bottomRightIds_511864[i]);
         if (i < 5) {
             self->boxes[i] = Screen_CreatePanel((void *)self, 0);
         } else {
@@ -868,20 +869,20 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
     }
     self->frame = Picture_AddEmpty(self);
     self->bases = Picture_AddEmpty(self);
-    SurfBuilder_AddGroup(self->frameImages, 0x103F, frameIds_511864[0]);
-    SurfBuilder_AddGroup(self->frameImages, 0x103F, frameIds_511864[1]);
+    SurfBuilder_AddGroup(self->frameImages, FILE_mylife_high_speed_game, frameIds_511864[0]);
+    SurfBuilder_AddGroup(self->frameImages, FILE_mylife_high_speed_game, frameIds_511864[1]);
     {
         Point_511864 place;
         Math_ClearVec4(&place);
         if (Match_IsFirstTeamHome() == 0) {
             for (s32 i = 0; i < 2; i++) {
-                Layout_LoadPoint(&place, 0x103F, markPlaceIds_511864[i]);
-                SurfBuilder_AddFromFileAt(self->frameImages, 0x103F, markIds_511864[i], place.x, place.y);
+                Layout_LoadPoint(&place, FILE_mylife_high_speed_game, markPlaceIds_511864[i]);
+                SurfBuilder_AddFromFileAt(self->frameImages, FILE_mylife_high_speed_game, markIds_511864[i], place.x, place.y);
             }
         } else {
             for (s32 i = 0; i < 2; i++) {
-                Layout_LoadPoint(&place, 0x103F, markPlaceIds_511864[1 - i]);
-                SurfBuilder_AddFromFileAt(self->frameImages, 0x103F, markIds_511864[i], place.x, place.y);
+                Layout_LoadPoint(&place, FILE_mylife_high_speed_game, markPlaceIds_511864[1 - i]);
+                SurfBuilder_AddFromFileAt(self->frameImages, FILE_mylife_high_speed_game, markIds_511864[i], place.x, place.y);
             }
         }
     }
@@ -891,7 +892,7 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
         self->logos[i] = TeamLogo_CreateOtherIn(self->frame);
         Pane_SetRoot(self->logos[i], 0);
         TeamLogo_SetKind(self->logos[i], 3);
-        pos = Layout_GetPlace(0x103F, logoPlaceIds_511864[i]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, logoPlaceIds_511864[i]);
         Pane_SetPosXY(self->logos[i], pos[0], pos[1]);
         SeasonTeamLogo_SetMatchTeam(self->logos[i], team);
     }
@@ -900,24 +901,24 @@ extern "C" void QuickLifePanel_Build(LineupBoard_511864 *self, void *arg1) {
             Point_511864 first, second;
             Math_ClearVec4(&first);
             Math_ClearVec4(&second);
-            Layout_LoadPoint(&first, 0x103F, rowPlaceIds_511864[i * 8 + 0]);
-            Layout_LoadPoint(&second, 0x103F, rowPlaceIds_511864[i * 8 + 1]);
+            Layout_LoadPoint(&first, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 0]);
+            Layout_LoadPoint(&second, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 1]);
             self->numbers[i][j] = NumberText_Create(self, 6, 0x10);
             Pane_SetRoot(self->numbers[i][j], 0);
             NumberText_SetAlign(self->numbers[i][j], 1);
             Pane_SetPosXY(self->numbers[i][j], first.x, first.y + j * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x103F, rowPlaceIds_511864[i * 8 + 2]);
-            Layout_LoadPoint(&second, 0x103F, rowPlaceIds_511864[i * 8 + 3]);
+            Layout_LoadPoint(&first, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 2]);
+            Layout_LoadPoint(&second, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 3]);
             self->names[i][j] = PlayerPlate_New(self, 1);
             Pane_SetRoot(self->names[i][j], 0);
             Pane_SetPosXY(self->names[i][j], first.x, first.y + j * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x103F, rowPlaceIds_511864[i * 8 + 4]);
-            Layout_LoadPoint(&second, 0x103F, rowPlaceIds_511864[i * 8 + 5]);
+            Layout_LoadPoint(&first, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 4]);
+            Layout_LoadPoint(&second, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 5]);
             self->orders[i][j] = FormIcon_New(self, arg1);
             Pane_SetRoot(self->orders[i][j], 0);
             Pane_SetPosXY(self->orders[i][j], first.x, first.y + j * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x103F, rowPlaceIds_511864[i * 8 + 6]);
-            Layout_LoadPoint(&second, 0x103F, rowPlaceIds_511864[i * 8 + 7]);
+            Layout_LoadPoint(&first, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 6]);
+            Layout_LoadPoint(&second, FILE_mylife_high_speed_game, rowPlaceIds_511864[i * 8 + 7]);
             self->positions[i][j] = PositionBadge_New(self);
             Pane_SetRoot(self->positions[i][j], 0);
             Pane_SetPosXY(self->positions[i][j], first.x, first.y + j * (second.y - first.y));
@@ -974,29 +975,29 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
     SurfBuilder_Clear(self->baseImages);
     switch (outs) {
     case 0:
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[0]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[0], pos[0], pos[1]);
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[1]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[0], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[0]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[0], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[1]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[0], pos[0], pos[1]);
         break;
     case 1:
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[0]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[1], pos[0], pos[1]);
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[1]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[0], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[0]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[1], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[1]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[0], pos[0], pos[1]);
         break;
     case 2:
     case 3:
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[0]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[1], pos[0], pos[1]);
-        pos = Layout_GetPlace(0x103F, outPlaceIds_511864[1]);
-        SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, outIds_511864[1], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[0]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[1], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_mylife_high_speed_game, outPlaceIds_511864[1]);
+        SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, outIds_511864[1], pos[0], pos[1]);
         break;
     }
     for (k = 1; k < 4; k++) {
         if (((u8 *)gMatch)[k * 0x18 + 0x19F38] != 0xFF) {
-            pos = Layout_GetPlace(0x103F, basePlaceIds_511864[k - 1]);
-            SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, runnerId_511864, pos[0], pos[1]);
+            pos = Layout_GetPlace(FILE_mylife_high_speed_game, basePlaceIds_511864[k - 1]);
+            SurfBuilder_AddFromFileAt(self->baseImages, FILE_mylife_high_speed_game, runnerId_511864, pos[0], pos[1]);
         }
     }
     Picture_SetData(self->bases, (void *)SurfBuilder_Build(self->baseImages, 1));
@@ -1005,7 +1006,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
 #pragma cplusplus reset
 
 extern "C" void QuickLifePanel_BuildStadium(u8 *arg0) {
-    s16 *p = Layout_GetPlace(0x103F, stadiumPlaceId_511864);
+    s16 *p = Layout_GetPlace(FILE_mylife_high_speed_game, stadiumPlaceId_511864);
     s32 a = Match_GetStadium();
     s32 b = Match_IsNight();
     ((QuickLifePanel *)arg0)->stadiumPreview = StadiumPreview_New(arg0, a, b);

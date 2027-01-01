@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -465,18 +466,18 @@ s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
     u8 *menu = (u8 *)arg0;
     Window_Clear(*(void **)(menu + 0xDC));
-    Window_AddTextArray(*(void **)(menu + 0xDC), 0x9D2, menuHeaderIds, 2, 0, 0);
+    Window_AddTextArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuHeaderIds, 2, 0, 0);
     if (arg1 == 8) {
-        Window_AddText(*(void **)(menu + 0xDC), 0x9D2, menuBodyId8, 0, 0);
+        Window_AddText(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyId8, 0, 0);
     } else if (arg1 == 9) {
-        Window_AddText(*(void **)(menu + 0xDC), 0x9D2, menuBodyId9, 0, 0);
+        Window_AddText(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyId9, 0, 0);
     } else {
-        Window_AddPictureArray(*(void **)(menu + 0xDC), 0x9D2, menuBodyIds, 2, 0, 0);
+        Window_AddPictureArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyIds, 2, 0, 0);
     }
     void *text = *(void **)(menu + 0xDC);
-    Window_AddPicture(text, 0x9D2, menuTitleIds_1501E8[arg1][fn_1_605760()], 0, 0);
+    Window_AddPicture(text, FILE_season_stats_all_star, menuTitleIds_1501E8[arg1][fn_1_605760()], 0, 0);
     if (arg1 < 7) {
-        Window_AddPictureArray(*(void **)(menu + 0xDC), 0x9D2, menuChoiceIds, 3, 0, 0);
+        Window_AddPictureArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuChoiceIds, 3, 0, 0);
     }
     Window_FlushBatch(*(void **)(menu + 0xDC));
 }
@@ -533,7 +534,7 @@ extern "C" void AllStarHeader_Build(u8 *arg0) {
     const u32 *entry = lbl_1_data_150338;
     u8 *slot = arg0;
     for (s32 i = 0; i < 2; i++, entry++, slot += 4) {
-        newEntry = (VCls5BC0 *)Picture_AddFromFile(arg0, 0x9D2, *entry, lbl_1_data_150340[0]);
+        newEntry = (VCls5BC0 *)Picture_AddFromFile(arg0, FILE_season_stats_all_star, *entry, lbl_1_data_150340[0]);
         VClsE0 *oldEntry = *(VClsE0 **)(slot + 0xDC);
         if (oldEntry != 0 && (void *)oldEntry != newEntry && oldEntry != 0) {
             oldEntry->vf08(1);
@@ -557,12 +558,13 @@ extern "C" void AllStarHeader_ShowVoteStage(u8 *arg0, s32 arg1) {
     (*(VCls5BC0 **)(arg0 + 0xE4))->vf10(1);
     Window_ClearDrawLists(*(void **)(arg0 + 0xE4));
     if (lbl_1_data_1502F0[arg1][1] != 0) {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), 0x9D2, lbl_1_data_1502F0[arg1][0], 0x9D2, lbl_1_data_1502F0[arg1][1]);
+        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0],
+            FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][1]);
     } else {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), 0x9D2, lbl_1_data_1502F0[arg1][0], 0, 0);
+        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0], 0, 0);
     }
     if ((u32)arg1 <= 4) {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), 0x9D2, 0x400007E0, 0x9D2, 0x40000088);
+        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, 0x400007E0, FILE_season_stats_all_star, 0x40000088);
     }
     Window_FlushBatch(*(void **)(arg0 + 0xE4));
 }

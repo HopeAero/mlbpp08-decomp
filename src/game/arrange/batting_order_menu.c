@@ -1,5 +1,6 @@
 /* Functions from 0x0000F7B8 to 0x0001F828 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/arrange/types.h"
 #include "engine/sound/sound.h"
@@ -430,7 +431,9 @@ struct Menu1F404 {
 #pragma cplusplus reset
 
 /* Archives of the screen's pictures, loaded together (0 = end). */
-const s32 screenArchives[9] = { 31, 0x687, 0xBDD, 0x96B, 0x134, 0x689, 0x29F, 0x7BF, 0 };
+const s32 screenArchives[9] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_appoint_order, FILE_env_ability_block, FILE_env_ability_chr, FILE_env_ability_plate,
+    FILE_env_special_ability, 0 };
 /* What a place shows while nobody is chosen for it. */
 static const u16 emptyName[8] = { 0x20EB, 0x20E4, 0x20EF, 0x20DE, 0x20E3, 0x20E0, 0x20ED, 0xFFFF };
 /* Pictures of the archive 0x96B: titles, buttons and guides of the two teams. */
@@ -2082,28 +2085,28 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     s32 i;
     void *cursor;
 
-    fn_1_E5030(self, 0x96B, 0x40057490);
+    fn_1_E5030(self, FILE_env_arrange_appoint_order, 0x40057490);
     Screen_AttachNode(self->teamWindow, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->teamWindow, 0);
     self->setup();
 
     Math_ClearVec4(&panel);
-    Layout_LoadPoint(&panel, 0x96B, 0x40000150);
+    Layout_LoadPoint(&panel, FILE_env_arrange_appoint_order, 0x40000150);
     self->panel = (Sprite1D45C *)Screen_CreatePanel((void *)Screen_GetLayer(self, 3), 0);
     Pane_SetRoot(self->panel, 0);
     self->panel->setSize(306.0f, 335.0f);
     Pane_SetPosXY(self->panel, panel.x, panel.y);
-    Screen_AddPictureGroup(self, 0x96B, 0x400012AC, 10);
-    Screen_AddPictureGroup(self, 0x96B, 0x40000E10, 10);
+    Screen_AddPictureGroup(self, FILE_env_arrange_appoint_order, 0x400012AC, 10);
+    Screen_AddPictureGroup(self, FILE_env_arrange_appoint_order, 0x40000E10, 10);
 
     Math_ClearVec4(&title);
     Math_ClearVec4(&timer);
     if (((s32 (*)(s32))Input_IsWiiRemote)(0) == 1) {
-        Layout_LoadPoint(&title, 0x96B, 0x40000170);
-        Layout_LoadPoint(&timer, 0x96B, 0x40000174);
+        Layout_LoadPoint(&title, FILE_env_arrange_appoint_order, 0x40000170);
+        Layout_LoadPoint(&timer, FILE_env_arrange_appoint_order, 0x40000174);
     } else {
-        Layout_LoadPoint(&title, 0x96B, 0x40000168);
-        Layout_LoadPoint(&timer, 0x96B, 0x4000016C);
+        Layout_LoadPoint(&title, FILE_env_arrange_appoint_order, 0x40000168);
+        Layout_LoadPoint(&timer, FILE_env_arrange_appoint_order, 0x4000016C);
     }
     Screen_AddLoadedPictureAt(self, (void *)(((s32 (*)(s32, s32))Input_GetButtonPicture)(5, 0)), 10, title.x, title.y);
     self->timer = (void *)((s32 (*)(s32, s32))Screen_CreateButtonIcon)(Screen_GetLayer(self, 10), 1);
@@ -2113,24 +2116,24 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     Pane_SetRoot(self->orderPicture, 0);
 
     Math_ClearVec4(&guide);
-    Layout_LoadPoint(&guide, 0x96B, 0x400001B0);
+    Layout_LoadPoint(&guide, FILE_env_arrange_appoint_order, 0x400001B0);
     Vec_AddSelf(&guide, &panel);
-    Screen_AddPictureAt(self, 0x96B, screenPictures[0], 10, guide.x, guide.y);
-    Layout_LoadPoint(&guide, 0x96B, secondTitlePlace);
+    Screen_AddPictureAt(self, FILE_env_arrange_appoint_order, screenPictures[0], 10, guide.x, guide.y);
+    Layout_LoadPoint(&guide, FILE_env_arrange_appoint_order, secondTitlePlace);
     Vec_AddSelf(&guide, &panel);
-    Screen_AddPictureAt(self, 0x96B, screenPictures[1], 10, guide.x, guide.y);
-    Screen_AddPicture(self, 0x96B, screenPictures[2], 10);
-    Layout_LoadPoint(&guide, 0x96B, firstGuidePlace);
+    Screen_AddPictureAt(self, FILE_env_arrange_appoint_order, screenPictures[1], 10, guide.x, guide.y);
+    Screen_AddPicture(self, FILE_env_arrange_appoint_order, screenPictures[2], 10);
+    Layout_LoadPoint(&guide, FILE_env_arrange_appoint_order, firstGuidePlace);
     if (BattingOrderMenu_UsesDh(self) != 0) {
-        Screen_AddPictureAt(self, 0x96B, screenPictures[5], 10, guide.x, guide.y);
-        Screen_AddPicture(self, 0x96B, screenPictures[8], 10);
+        Screen_AddPictureAt(self, FILE_env_arrange_appoint_order, screenPictures[5], 10, guide.x, guide.y);
+        Screen_AddPicture(self, FILE_env_arrange_appoint_order, screenPictures[8], 10);
     } else {
-        Screen_AddPictureAt(self, 0x96B, screenPictures[6], 10, guide.x, guide.y);
-        Screen_AddPicture(self, 0x96B, screenPictures[7], 10);
+        Screen_AddPictureAt(self, FILE_env_arrange_appoint_order, screenPictures[6], 10, guide.x, guide.y);
+        Screen_AddPicture(self, FILE_env_arrange_appoint_order, screenPictures[7], 10);
     }
 
     Math_ClearVec4(&emblem);
-    Layout_LoadPoint(&emblem, 0x96B, 0x40000158);
+    Layout_LoadPoint(&emblem, FILE_env_arrange_appoint_order, 0x40000158);
     self->emblem = (Sprite1D45C *)Screen_CreatePanel((void *)self->teamWindow, 0);
     Pane_SetRoot(self->emblem, 0);
     Panel_SetPalette(self->emblem, 3);
@@ -2139,9 +2142,9 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
     Screen_AttachNode(self->teamLabel, (void *)self->teamWindow);
     Pane_SetRoot(self->teamLabel, 0);
     if (BattingOrderMenu_UsesDh(self) != 0) {
-        Picture_Load(self->teamLabel, 0x96B, screenPictures[3]);
+        Picture_Load(self->teamLabel, FILE_env_arrange_appoint_order, screenPictures[3]);
     } else {
-        Picture_Load(self->teamLabel, 0x96B, screenPictures[4]);
+        Picture_Load(self->teamLabel, FILE_env_arrange_appoint_order, screenPictures[4]);
     }
     BattingOrderMenu_BuildBench((u8 *)self);
     BattingOrderMenu_BuildOtherOrder(self);
@@ -2160,16 +2163,16 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
 
     Math_ClearVec4(&barTop);
     Math_ClearVec4(&barBottom);
-    Layout_LoadPoint(&barTop, 0x96B, 0x40000178);
-    Layout_LoadPoint(&barBottom, 0x96B, 0x4000017C);
+    Layout_LoadPoint(&barTop, FILE_env_arrange_appoint_order, 0x40000178);
+    Layout_LoadPoint(&barBottom, FILE_env_arrange_appoint_order, 0x4000017C);
     self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 10), 25, 10, 9, (s32)(barBottom.y - barTop.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
     ScrollBar_SetPos(self->scrollBar, barTop.x, barTop.y);
 
     Math_ClearVec4(&firstList);
     Math_ClearVec4(&secondList);
-    Layout_LoadPoint(&firstList, 0x96B, 0x40000160);
-    Layout_LoadPoint(&secondList, 0x96B, 0x40000164);
+    Layout_LoadPoint(&firstList, FILE_env_arrange_appoint_order, 0x40000160);
+    Layout_LoadPoint(&secondList, FILE_env_arrange_appoint_order, 0x40000164);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), firstList.x, firstList.y);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 1), secondList.x, secondList.y);
     Screen_AttachNode(LineupMenu_GetCardSlot(self, 0), (void *)self->teamWindow);
@@ -2198,7 +2201,7 @@ void *CursorList_CreateLink(void *arg0, void *arg1) {
 void BattingOrderMenu_PlaceTeamName(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x96B, 0x4000015C);
+    Layout_LoadPoint(pos, FILE_env_arrange_appoint_order, 0x4000015C);
     Pane_SetPosXY((void *)LineupMenu_GetTeamLogo(arg0), pos[0], pos[1]);
     Screen_AttachNode((void *)LineupMenu_GetTeamLogo(arg0), (void *)(((char *)arg0 + 0x2B50)));
 }
@@ -2221,7 +2224,7 @@ extern "C" void BattingOrderMenu_BuildBench(u8 *self) {
     V1DB98 pos2;
     s32 i;
     Math_ClearVec4(&pos);
-    Layout_LoadPoint(&pos, 0x96B, 0x40000150);
+    Layout_LoadPoint(&pos, FILE_env_arrange_appoint_order, 0x40000150);
     BattingOrderMenu_BuildRows(self, tex, self + 0x3100, pos, *(bool *)(self + 0x2F00));
     ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self + 0x4640), (s32)((void *)tex));
     Pane_SetRoot(self + 0x4640, 0);
@@ -2231,7 +2234,7 @@ extern "C" void BattingOrderMenu_BuildBench(u8 *self) {
     ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self + 0x4720), (s32)(self + 0x4640));
     Pane_SetRoot(self + 0x4720, 0);
     Math_ClearVec4(&pos2);
-    Layout_LoadPoint(&pos2, 0x96B, 0x40000194);
+    Layout_LoadPoint(&pos2, FILE_env_arrange_appoint_order, 0x40000194);
     Vec_AddSelf(&pos2, &pos);
     for (i = 0; i < 0x18; i++) {
         void *o = PlayerPlate_New(self + 0x4720, 1);
@@ -2261,7 +2264,7 @@ extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *self) {
     Screen_AttachNode(self->rosterWindow, (void *)Screen_GetLayer(self, 8));
     Pane_SetRoot(self->rosterWindow, 0);
     Math_ClearVec4(&panel);
-    Layout_LoadPoint(&panel, 0x96B, 0x40000154);
+    Layout_LoadPoint(&panel, FILE_env_arrange_appoint_order, 0x40000154);
     self->rosterPanel = (Sprite1D45C *)Screen_CreatePanel((void *)self->rosterWindow, 0);
     Pane_SetRoot(self->rosterPanel, 0);
     Panel_SetPalette(self->rosterPanel, 3);
@@ -2269,20 +2272,20 @@ extern "C" void BattingOrderMenu_BuildOtherOrder(LineupScreen1D45C *self) {
     Pane_SetPosXY(self->rosterPanel, panel.x, panel.y);
 
     self->rosterCanvas = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->rosterCanvas, 0x96B, 0x400013B0);
+    SurfBuilder_AddGroup(self->rosterCanvas, FILE_env_arrange_appoint_order, 0x400013B0);
     Math_ClearVec4(&place);
-    Layout_LoadPoint(&place, 0x96B, secondGuidePlace);
+    Layout_LoadPoint(&place, FILE_env_arrange_appoint_order, secondGuidePlace);
     if (BattingOrderMenu_UsesDh(self) == 0) {
-        SurfBuilder_AddFromFileAt(self->rosterCanvas, 0x96B, screenPictures[5], place.x, place.y);
+        SurfBuilder_AddFromFileAt(self->rosterCanvas, FILE_env_arrange_appoint_order, screenPictures[5], place.x, place.y);
     } else {
-        SurfBuilder_AddFromFileAt(self->rosterCanvas, 0x96B, screenPictures[6], place.x, place.y);
+        SurfBuilder_AddFromFileAt(self->rosterCanvas, FILE_env_arrange_appoint_order, screenPictures[6], place.x, place.y);
     }
-    Layout_LoadPoint(&place, 0x96B, 0x400001B0);
+    Layout_LoadPoint(&place, FILE_env_arrange_appoint_order, 0x400001B0);
     Vec_AddSelf(&place, &panel);
-    SurfBuilder_AddFromFileAt(self->rosterCanvas, 0x96B, screenPictures[0], place.x, place.y);
-    Layout_LoadPoint(&place, 0x96B, secondTitlePlace);
+    SurfBuilder_AddFromFileAt(self->rosterCanvas, FILE_env_arrange_appoint_order, screenPictures[0], place.x, place.y);
+    Layout_LoadPoint(&place, FILE_env_arrange_appoint_order, secondTitlePlace);
     Vec_AddSelf(&place, &panel);
-    SurfBuilder_AddFromFileAt(self->rosterCanvas, 0x96B, screenPictures[1], place.x, place.y);
+    SurfBuilder_AddFromFileAt(self->rosterCanvas, FILE_env_arrange_appoint_order, screenPictures[1], place.x, place.y);
     Screen_AttachNode(self->rosterText, (void *)self->rosterWindow);
     Pane_SetRoot(self->rosterText, 0);
     Picture_SetData(self->rosterText, SurfBuilder_Build(self->rosterCanvas, 1));
@@ -2312,10 +2315,10 @@ extern "C" void BattingOrderMenu_BuildRows(void *self, s32 arg1, void *items_, V
     Math_ClearVec4(&b);
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&a, 0x96b, 0x40000184);
-    Layout_LoadPoint(&b, 0x96b, 0x40000188);
-    Layout_LoadPoint(&c, 0x96b, 0x4000018C);
-    Layout_LoadPoint(&d, 0x96b, 0x40000190);
+    Layout_LoadPoint(&a, FILE_env_arrange_appoint_order, 0x40000184);
+    Layout_LoadPoint(&b, FILE_env_arrange_appoint_order, 0x40000188);
+    Layout_LoadPoint(&c, FILE_env_arrange_appoint_order, 0x4000018C);
+    Layout_LoadPoint(&d, FILE_env_arrange_appoint_order, 0x40000190);
     Vec_AddSelf(&a, &arg3);
     Vec_AddSelf(&b, &arg3);
     Vec_AddSelf(&c, &arg3);
@@ -2379,7 +2382,7 @@ void BattingOrderMenu_BuildOptions(void * arg0_) {
         }
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(o), (s32)((void *)Screen_GetLayer(self, 7)));
         Pane_SetRoot(o, 0);
-        Picture_Load(o, 0x96B, *p);
+        Picture_Load(o, FILE_env_arrange_appoint_order, *p);
         ((Ls1E304 *)(self + 0x2DB8))->vf10(o);
     }
     Table1E304_2 b = lbl_1_rodata_548;
@@ -2391,7 +2394,7 @@ void BattingOrderMenu_BuildOptions(void * arg0_) {
         }
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(n), (s32)((void *)Screen_GetLayer(self, 7)));
         Pane_SetRoot(n, 0);
-        Picture_Load(n, 0x96B, *q);
+        Picture_Load(n, FILE_env_arrange_appoint_order, *q);
         ((Sp1E304 *)n)->vf10(0);
         ((Ls1E304 *)(self + 0x2DD4))->vf10(n);
     }
@@ -2487,9 +2490,9 @@ extern "C" void BattingOrderMenu_DrawAll(void *arg0) {
 /* Changes the picture that tells what the R button shows. */
 void BattingOrderMenu_DrawViewButton(u8 *arg0) {
     if (((BattingOrderMenu *)arg0)->unk30F4 != 0) {
-        Picture_Load(arg0 + 0x2DF0, 0x96B, swappedOrderPicture);
+        Picture_Load(arg0 + 0x2DF0, FILE_env_arrange_appoint_order, swappedOrderPicture);
     } else {
-        Picture_Load(arg0 + 0x2DF0, 0x96B, normalOrderPicture);
+        Picture_Load(arg0 + 0x2DF0, FILE_env_arrange_appoint_order, normalOrderPicture);
     }
 }
 
@@ -2742,9 +2745,9 @@ typedef struct F054Obj { u8 pad[0x10]; u8 str[4]; } F054Obj;
 void OrderRow_SetMark(F054Obj *arg0, s32 arg1) {
     Picture_SetAutoPos(&arg0->str, 0);
     if (arg1 != 0) {
-        Picture_Load(&arg0->str, 0x96B, 0x40001434);
+        Picture_Load(&arg0->str, FILE_env_arrange_appoint_order, 0x40001434);
     } else {
-        Picture_Load(&arg0->str, 0x96B, 0x400013EC);
+        Picture_Load(&arg0->str, FILE_env_arrange_appoint_order, 0x400013EC);
     }
 }
 /* Empties a list of bench players. */
@@ -2834,9 +2837,9 @@ extern "C" void SecondOrderMenu_BuildOptions(void *arg0) {
     Screen_AttachNode(obj, (void *)Screen_GetLayer(arg0, 7));
     Pane_SetRoot(obj, 0);
     if (((s32 (*)(void *))BattingOrderMenu_UsesDh)(arg0)) {
-        Picture_Load(obj, 0x96B, 0x400571C4);
+        Picture_Load(obj, FILE_env_arrange_appoint_order, 0x400571C4);
     } else {
-        Picture_Load(obj, 0x96B, 0x4005717C);
+        Picture_Load(obj, FILE_env_arrange_appoint_order, 0x4005717C);
     }
     ((Menu1F404 *)arg0)->unk2DB8.vf10(obj);
     for (i = 0; i < 2; i++) {
@@ -2846,7 +2849,7 @@ extern "C" void SecondOrderMenu_BuildOptions(void *arg0) {
         }
         Screen_AttachNode(item, (void *)Screen_GetLayer(arg0, 7));
         Pane_SetRoot(item, 0);
-        Picture_Load(item, 0x96B, 0x40001750);
+        Picture_Load(item, FILE_env_arrange_appoint_order, 0x40001750);
         ((VObj1F404 *)item)->vf10(0);
         ((Menu1F404 *)arg0)->unk2DD4.vf10(item);
     }

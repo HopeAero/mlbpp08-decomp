@@ -1,5 +1,6 @@
 /* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -225,7 +226,7 @@ void *FreeAgentSigningsPanel_Destroy(void *arg0, int arg1) {
 }
 
 struct Scenes5E7ADC { s32 a, b; };
-__declspec(section ".rodata") static struct Scenes5E7ADC scenes_5E7ADC = { 0xD98, 0 };
+__declspec(section ".rodata") static struct Scenes5E7ADC scenes_5E7ADC = { FILE_season_event_fa, 0 };
 void FreeAgentSigningsPanel_RequestFiles(void *arg0) {
     struct Unk8 { u32 a; u32 b; };
     struct Scenes5E7ADC s = scenes_5E7ADC;
@@ -269,17 +270,17 @@ extern "C" void FreeAgentSigningsPanel_Build(S5E7B14 *self) {
     Math_ClearVec4(&b);
     Math_ClearVec4(&d);
     V5E7B14 v;
-    SeasonLayout_GetPicturePosition(&v, 0xd98, t10.a);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_event_fa, t10.a);
     Math_CopyVec4_F118(&a, &v);
     V5E7B14 w;
-    SeasonLayout_GetPicturePosition(&w, 0xd98, t10.b);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_event_fa, t10.b);
     Math_CopyVec4_F118(&d, &w);
     s32 i;
     u32 *q;
     for (i = 0; i < 6; i++) {
-        SeasonLayout_GetGridCellPosition(&x, 0xd98, &t18, i, 2);
+        SeasonLayout_GetGridCellPosition(&x, FILE_season_event_fa, &t18, i, 2);
         WindowHolder_Set(&self->a[i], Window_New(TalkPanel_GetContent(self)));
-        Window_AddTextArray(WindowHolder_Access(&self->a[i]), 0xd98, &t8, 2, 0, 0);
+        Window_AddTextArray(WindowHolder_Access(&self->a[i]), FILE_season_event_fa, &t8, 2, 0, 0);
         Pane_SetPos(WindowHolder_Access(&self->a[i]), &x);
         ((O5E7B14 *)WindowHolder_Access(&self->a[i]))->v10(0);
         PlayerRowHolder_Set(&self->b[i], PlayerNameCard_New(WindowHolder_Get(&self->a[i])));
@@ -290,13 +291,13 @@ extern "C" void FreeAgentSigningsPanel_Build(S5E7B14 *self) {
         SeasonTeamCellHolder_Set(q, SeasonTeamCell_New(WindowHolder_Get(&self->a[i]), 0, 0));
         Pane_SetRoot(SeasonTeamCellHolder_Access(q), 0);
         V5E7B14 y;
-        SeasonLayout_GetPicturePosition(&y, 0xd98, t28.a);
+        SeasonLayout_GetPicturePosition(&y, FILE_season_event_fa, t28.a);
         Pane_SetPos(SeasonTeamCellHolder_Access(q), &y);
         q = &self->m[i * 2 + 1];
         SeasonTeamCellHolder_Set(q, SeasonTeamCell_New(WindowHolder_Get(&self->a[i]), 0, 0));
         Pane_SetRoot(SeasonTeamCellHolder_Access(q), 0);
         V5E7B14 z;
-        SeasonLayout_GetPicturePosition(&z, 0xd98, t28.b);
+        SeasonLayout_GetPicturePosition(&z, FILE_season_event_fa, t28.b);
         Pane_SetPos(SeasonTeamCellHolder_Access(q), &z);
     }
     SeasonMessage_GetQueue();

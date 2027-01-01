@@ -1,5 +1,6 @@
 /* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -490,7 +491,7 @@ void NumberText_SetAlign(void *, s32);
 void ButtonPicture_SetButton(void *, s32, s32);
 s32 Input_GetControllerType(s32);
 }
-#define POS(id) (Pos_19B1EC *)Layout_GetPlace(0xD5, id)
+#define POS(id) (Pos_19B1EC *)Layout_GetPlace(FILE_env_scoreboard, id)
 /* builds the board: 0 the small one of the game, 1 the big one with the hits */
 extern "C" void LineScore_Build(Board_19B1EC *self) {
     Pos_19B1EC *place;
@@ -500,14 +501,14 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
     Pane_SetY(self->body, self->y);
     self->frame = SurfBuilder_Create(0x40);
     if (self->mode == 0) {
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000C274);
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000CB04);
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000CA4C);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000C274);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000CB04);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000CA4C);
     } else {
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000ABE4);
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000B5A4);
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000B3BC);
-        SurfBuilder_AddGroup(self->frame, 0xD5, 0x4000B760);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000ABE4);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000B5A4);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000B3BC);
+        SurfBuilder_AddGroup(self->frame, FILE_env_scoreboard, 0x4000B760);
     }
     Screen_AttachNode(self->back, self->body);
     Pane_SetRoot(self->back, 0);
@@ -533,7 +534,7 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
             }
         }
     }
-    self->inningStyle.list = 0xD5;
+    self->inningStyle.list = FILE_env_scoreboard;
     self->inningStyle.unk4 = 0;
     self->inningStyle.unk6 = 0x42;
     self->inningStyle.unk8 = 12;
@@ -558,7 +559,7 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
     self->inningY2 = place->y;
     place = POS(inningPlaces19B1EC[self->mode][3]);
     self->inningStep2 = place->x - self->inningX2;
-    self->runStyle.list = 0xD5;
+    self->runStyle.list = FILE_env_scoreboard;
     self->runStyle.unk4 = 0;
     self->runStyle.unk6 = 0x4D;
     self->runStyle.unk8 = 20;
@@ -687,7 +688,7 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
     }
     if (self->mode == 0) {
         self->markFrame = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->markFrame, 0xD5, 0x4000CC08);
+        SurfBuilder_AddGroup(self->markFrame, FILE_env_scoreboard, 0x4000CC08);
         Screen_AttachNode(self->mark, self->body);
         Pane_SetRoot(self->mark, 0);
         Picture_SetData(self->mark, SurfBuilder_Build(self->markFrame, 1));

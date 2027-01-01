@@ -1,5 +1,6 @@
 /* Functions from 0x00613AC0 to 0x0061A9A0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -566,7 +567,7 @@ extern "C" void Bracket_Build(S613D8C *self) {
     O613D8C *o;
     self->e0 = ((void *(*)(void *))Window_New)(self);
     Pane_SetRoot(self->e0, 0);
-    Window_AddTextArray(self->e0, 0x714, textures_613D8C_1552A8, 2, 0, 0);
+    Window_AddTextArray(self->e0, FILE_season_playoff, textures_613D8C_1552A8, 2, 0, 0);
     self->dc = ((void *(*)(void *))Node_AddChild)(self);
     for (i = 0; i < 15; i++) {
         O613D8C *q = (O613D8C *)((void *(*)(void *, s32, s32))SeasonTeamCell_New)(self->dc, 2, 0);
@@ -574,7 +575,7 @@ extern "C" void Bracket_Build(S613D8C *self) {
         Pane_SetRoot(q, 0);
         if (numberPlaces_613D8C[i] != 0) {
             V613D8C v;
-            SeasonLayout_GetPicturePosition(&v, 0x714, numberPlaces_613D8C[i]);
+            SeasonLayout_GetPicturePosition(&v, FILE_season_playoff, numberPlaces_613D8C[i]);
             Pane_SetPos(q, &v);
         }
         q->v10(0);
@@ -585,7 +586,7 @@ extern "C" void Bracket_Build(S613D8C *self) {
         self->m124[j] = o;
         Pane_SetRoot(o, 0);
         NumberText_SetAlign(o, 1);
-        SeasonLayout_GetPicturePosition(&v, 0x714, labelPlaces_613D8C[j]);
+        SeasonLayout_GetPicturePosition(&v, FILE_season_playoff, labelPlaces_613D8C[j]);
         Pane_SetPos(o, &v);
         NumberText_SetValue(o, 0, 1, 0);
         o->v10(0);
@@ -1012,7 +1013,7 @@ extern "C" void BracketScreen_Build(S614BFC *self, void *arg1) {
     self->m794 = TodayParksPanel_New(arg1);
     Pane_SetRoot(self->m7B8 = Bracket_Create(arg1), 0);
     BracketLines_Build(self, arg1);
-    self->m7B4 = Picture_AddFromFile(arg1, 0x714, lbl_1_data_1553E8[0], 0);
+    self->m7B4 = Picture_AddFromFile(arg1, FILE_season_playoff, lbl_1_data_1553E8[0], 0);
     self->m7B0 = BracketPath_New(self->m7B4);
     for (k = 0; k < 4; k++) {
         p = Memory_New(0x58);
@@ -1035,7 +1036,7 @@ extern "C" void BracketScreen_Build(S614BFC *self, void *arg1) {
             q = (V614BFC *)GameScoreLine_New(arg1);
             self->m7BC[i][j] = q;
             Pane_SetRoot(q, 0);
-            SeasonLayout_GetPicturePosition(&id, 0x714, lbl_1_data_1553F0[i][j]);
+            SeasonLayout_GetPicturePosition(&id, FILE_season_playoff, lbl_1_data_1553F0[i][j]);
             Pane_SetPos(q, &id);
             q->v2(0);
         }
@@ -3949,7 +3950,7 @@ extern "C" void PlayoffRoundBanner_Build(void *self) {
         o = (VObj625740 *)Window_New(arg0);
         *(VObj625740 **)((u8 *)p + 0x104) = o;
         Pane_SetRoot(o, 0);
-        Window_AddPictureArray(o, 0x714, q, 2, 0x714, (int)((u8 *)lbl_1_data_1555D0));
+        Window_AddPictureArray(o, FILE_season_playoff, q, 2, FILE_season_playoff, (int)((u8 *)lbl_1_data_1555D0));
         o->vf10(0);
         Node_SetChildrenDrawPass(o, 8);
         p++;

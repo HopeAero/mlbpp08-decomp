@@ -1,5 +1,6 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -84,7 +85,8 @@ extern "C" void StandingsHelpPrompt_Build(void *arg0) {
     M2C_FIELD(arg0, void **, 0x160) = p;
     Pane_SetRoot(p, 0);
     StretchBar_SetAxis(M2C_FIELD(arg0, void **, 0x160), 0);
-    StretchBar_LoadPictures(M2C_FIELD(arg0, void **, 0x160), 0x84C, lbl_1_data_14A9B0[0], lbl_1_data_14A9B0[1], lbl_1_data_14A9B0[2]);
+    StretchBar_LoadPictures(M2C_FIELD(arg0, void **, 0x160), FILE_record_rect, lbl_1_data_14A9B0[0],
+        lbl_1_data_14A9B0[1], lbl_1_data_14A9B0[2]);
     M2C_FIELD(arg0, Obj573EAC **, 0x160)->vf10(0);
     SeasonHelp_SetControllerButton(arg0);
 }

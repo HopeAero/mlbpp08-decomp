@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
@@ -224,7 +225,8 @@ void Screen_Update(void *);
 
 #pragma dont_inline reset
 
-const s32 screenFiles442[6] = { 0x1F, 0x647, 0x29F, 0x7BF, 0xEE1, 0x0 };
+const s32 screenFiles442[6] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate, FILE_env_special_ability,
+    FILE_mylife_record, 0x0 };
 static s32 backTex442 = 0x4000160C;
 static s32 cursorPos442[2] = { 0x400000FC, 0x40000100 };
 static s32 barPos442[2] = { 0x40000104, 0x40000108 };
@@ -515,13 +517,13 @@ extern "C" void LifeRecordsMenu_Build(void *self)
     u8 i;
     u32 cell;
 
-    Screen_AddTitle(self, 0xEE1, backTex442);
-    pos = Layout_GetPlace(0xEE1, gridPos442[0]);
+    Screen_AddTitle(self, FILE_mylife_record, backTex442);
+    pos = Layout_GetPlace(FILE_mylife_record, gridPos442[0]);
     SCREEN->left = pos[0];
     SCREEN->top = pos[1];
-    pos = Layout_GetPlace(0xEE1, gridPos442[1]);
+    pos = Layout_GetPlace(FILE_mylife_record, gridPos442[1]);
     SCREEN->stepX = (s32)(pos[0] - SCREEN->left);
-    pos = Layout_GetPlace(0xEE1, gridPos442[2]);
+    pos = Layout_GetPlace(FILE_mylife_record, gridPos442[2]);
     SCREEN->stepY = (s32)(pos[1] - SCREEN->top);
     Ids44304C names = { 0x40002EE0, 0x40002F28, 0x400034C8, 0x40002F70, 0x40002FB8, 0x40003000, 0x40003048, 0x40003090, 0x400030D8, 0x40003120, 0x400032D0, 0x40003318, 0x40003360, 0x400033A8, 0x400033F0, 0x40003438, 0x40003480 };
     for (i = 0; i < 2; i++) {
@@ -534,7 +536,7 @@ extern "C" void LifeRecordsMenu_Build(void *self)
         {
             s32 x = SCREEN->left + SCREEN->stepX * ((u8)cell % 3);
             s32 y = SCREEN->top + SCREEN->stepY * ((u8)cell / 3);
-        SurfBuilder_AddFromFileAt(SCREEN->layer[0], 0xEE1, names.v[i], x, y);
+        SurfBuilder_AddFromFileAt(SCREEN->layer[0], FILE_mylife_record, names.v[i], x, y);
         }
     }
     for (cell = 0; i < 17; i++, cell++) {
@@ -545,23 +547,23 @@ extern "C" void LifeRecordsMenu_Build(void *self)
             s32 c = (u8)cell;
             s32 x = SCREEN->left + SCREEN->stepX * (c % 2);
             s32 y = SCREEN->top + SCREEN->stepY * (c / 2);
-        SurfBuilder_AddFromFileAt(SCREEN->layer[1], 0xEE1, names.v[i], x, y);
+        SurfBuilder_AddFromFileAt(SCREEN->layer[1], FILE_mylife_record, names.v[i], x, y);
         }
     }
     Tex44304C mainTex = { 0x40001CA8, 0x40001CF0, 0x40001D38, 0x40001678, 0x400016C0, 0x40001708, 0x40001750, 0x40001798, 0x400017E0, 0x40001828, 0x40001870, 0x400018B8, 0x40001900, 0x40001EB0, 0x40002018, 0x40002180, 0x400022E8, 0x40001EF8, 0x40002060, 0x400021C8, 0x40002330, 0x40001F40, 0x400020A8, 0x40002210, 0x40002378, 0x40001F88, 0x400020F0, 0x40002258, 0x400023C0, 0x40001FD0, 0x40002138, 0x400022A0, 0x40002408, 0x40002AD0, 0x40002B18, 0x40002B60, 0x40002BA8, (s32)SurfBuilder_Build(SCREEN->layer[0], 1), 0x40002D70, 0x40002E28 };
     Tex44304C subTex = { 0x40001DAC, 0x40001DF4, 0x40001E3C, 0x40001990, 0x400019D8, 0x40001A20, 0x40001A68, 0x40001AB0, 0x40001AF8, 0x40001B40, 0x40001B88, 0x40001BD0, 0x40001C18, 0x400024C0, 0x40002628, 0x40002790, 0x400028F8, 0x40002508, 0x40002670, 0x400027D8, 0x40002940, 0x40002550, 0x400026B8, 0x40002820, 0x40002988, 0x40002598, 0x40002700, 0x40002868, 0x400029D0, 0x400025E0, 0x40002748, 0x400028B0, 0x40002A18, 0x40002C20, 0x40002C68, 0x40002CB0, 0x40002CF8, (s32)SurfBuilder_Build(SCREEN->layer[1], 1), 0x40002DB8, 0x40002E70 };
     SCREEN->buttons = TabPanel_New((void *)Screen_GetLayer(self, 0xB), 2, 0);
     Pane_SetRoot(SCREEN->buttons, 0);
-    TabPanel_SetTabPictures(SCREEN->buttons, 0xEE1, mainTex.v, 0x28);
-    TabPanel_SetTabPictures(SCREEN->buttons, 0xEE1, subTex.v, 0x28);
-    SeasonHelpArrows_SetButtonPositions(SCREEN->buttons, 0xEE1, barPos442);
-    PageArrows_MoveIconsToLayout(SCREEN->buttons, 0xEE1, cursorPos442);
+    TabPanel_SetTabPictures(SCREEN->buttons, FILE_mylife_record, mainTex.v, 0x28);
+    TabPanel_SetTabPictures(SCREEN->buttons, FILE_mylife_record, subTex.v, 0x28);
+    SeasonHelpArrows_SetButtonPositions(SCREEN->buttons, FILE_mylife_record, barPos442);
+    PageArrows_MoveIconsToLayout(SCREEN->buttons, FILE_mylife_record, cursorPos442);
     SCREEN->cursor = (Widget44304C *)CursorFrame_New(SCREEN->buttons, 0);
     Pane_SetRoot(SCREEN->cursor, 0);
-    CursorFrame_FitPictureFromFile(SCREEN->cursor, 0xEE1, names.v[0], 1);
+    CursorFrame_FitPictureFromFile(SCREEN->cursor, FILE_mylife_record, names.v[0], 1);
     SCREEN->cursor->show(0);
-    Arrow44304C rightArrow = { 0xEE1, 0x0, 0x18001E, 0x0, 0x40045720, 0x40045700, 0x0 };
-    Arrow44304C leftArrow = { 0xEE1, 0x1E, 0x18001E, 0x0, 0x40045720, 0x40045700, 0x0 };
+    Arrow44304C rightArrow = { FILE_mylife_record, 0x0, 0x18001E, 0x0, 0x40045720, 0x40045700, 0x0 };
+    Arrow44304C leftArrow = { FILE_mylife_record, 0x1E, 0x18001E, 0x0, 0x40045720, 0x40045700, 0x0 };
     for (i = 0; i < 2; i++) {
         switch (i) {
         default:
@@ -575,7 +577,7 @@ extern "C" void LifeRecordsMenu_Build(void *self)
         Pane_SetRoot(SCREEN->arrow[i], 0);
         NumberText_SetAlign(SCREEN->arrow[i], 1);
         fn_1_A433C(SCREEN->arrow[i], 0x11);
-        pos = Layout_GetPlace(0xEE1, 0x4000010C);
+        pos = Layout_GetPlace(FILE_mylife_record, 0x4000010C);
         Pane_SetPosXY(SCREEN->arrow[i], pos[0], pos[1]);
         SCREEN->arrow[i]->show(0);
     }

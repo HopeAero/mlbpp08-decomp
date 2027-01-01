@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -576,7 +577,7 @@ extern "C" void *AcceptPrompt_New(void *arg0, void *arg1) {
         Screen_AttachNode(p + 0x120, (void *)(p + 0x40));
         ((s32 (*)(void *, int))Pane_SetRoot)(p + 0x120, 0);
         Picture_SetLinearFilter(p + 0x120, 1);
-        Picture_Load(p + 0x120, 0x647, 0x40076D44);
+        Picture_Load(p + 0x120, FILE_env_menu_common, 0x40076D44);
     }
     return p;
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -276,16 +277,16 @@ extern "C" void PinchRunnerMenu_BuildParts(void *arg0) {
     u32 *tbl = lbl_1_data_64BA0;
     s32 i;
     OffenseSubMenu_BuildParts(arg0);
-    Screen_AddPictureGroup(arg0, 0x6D8, tbl[0], 1);
-    Screen_AddPictureGroup(arg0, 0x6D8, tbl[1], 5);
-    Screen_AddPictureGroup(arg0, 0x6D8, tbl[2], 5);
-    Screen_AddPictureGroup(arg0, 0x6D8, tbl[3], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[4], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[5], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[6], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[7], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[8], 5);
-    Screen_AddPicture(arg0, 0x6D8, tbl[9], 5);
+    Screen_AddPictureGroup(arg0, FILE_env_time_offense, tbl[0], 1);
+    Screen_AddPictureGroup(arg0, FILE_env_time_offense, tbl[1], 5);
+    Screen_AddPictureGroup(arg0, FILE_env_time_offense, tbl[2], 5);
+    Screen_AddPictureGroup(arg0, FILE_env_time_offense, tbl[3], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[4], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[5], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[6], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[7], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[8], 5);
+    Screen_AddPicture(arg0, FILE_env_time_offense, tbl[9], 5);
     u32 names[3][3] = {
         { tbl[10], tbl[11], tbl[12] },
         { tbl[13], tbl[14], tbl[15] },
@@ -299,9 +300,9 @@ extern "C" void PinchRunnerMenu_BuildParts(void *arg0) {
         u8 *sprite;
         Math_ClearVec4(facePos);
         Math_ClearVec4(markPos);
-        Layout_LoadPoint(facePos, 0x6D8, names[i][0]);
-        Layout_LoadPoint(markPos, 0x6D8, names[i][1]);
-        Layout_LoadPoint(self->rows[i].pos, 0x6D8, names[i][2]);
+        Layout_LoadPoint(facePos, FILE_env_time_offense, names[i][0]);
+        Layout_LoadPoint(markPos, FILE_env_time_offense, names[i][1]);
+        Layout_LoadPoint(self->rows[i].pos, FILE_env_time_offense, names[i][2]);
         face = PlayerPlate_New((void *)Screen_GetLayer(arg0, 0xC), 1);
         Pane_SetRoot(face, 0);
         Pane_SetPosXY(face, facePos[0], facePos[1]);
@@ -309,7 +310,7 @@ extern "C" void PinchRunnerMenu_BuildParts(void *arg0) {
         sprite = self->rows[i].icon;
         Screen_AttachNode(sprite, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(sprite, 0);
-        Picture_SetData(sprite, (void *)Picture_ResolveData(0x6D8, icons[i]));
+        Picture_SetData(sprite, (void *)Picture_ResolveData(FILE_env_time_offense, icons[i]));
         sprite = self->rows[i].mark;
         Screen_AttachNode(sprite, (void *)Screen_GetLayer(arg0, 0xC));
         Pane_SetRoot(sprite, 0);
@@ -330,11 +331,11 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4(pos[4]);
     Math_ClearVec4(pos[5]);
     if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
-        Layout_LoadPoint(pos[0], 0x6D8, 0x40000150);
-        Layout_LoadPoint(pos[1], 0x6D8, 0x40000154);
-        Layout_LoadPoint(pos[2], 0x6D8, 0x40000158);
-        Layout_LoadPoint(pos[3], 0x6D8, 0x4000015C);
-        Layout_LoadPoint(pos[5], 0x6D8, 0x40000160);
+        Layout_LoadPoint(pos[0], FILE_env_time_offense, 0x40000150);
+        Layout_LoadPoint(pos[1], FILE_env_time_offense, 0x40000154);
+        Layout_LoadPoint(pos[2], FILE_env_time_offense, 0x40000158);
+        Layout_LoadPoint(pos[3], FILE_env_time_offense, 0x4000015C);
+        Layout_LoadPoint(pos[5], FILE_env_time_offense, 0x40000160);
         ids[0] = 6;
         ids[1] = 3;
         ids[2] = 7;
@@ -342,12 +343,12 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
         ids[4] = 0x14;
         ids[5] = 1;
     } else {
-        Layout_LoadPoint(pos[0], 0x6D8, 0x40000190);
-        Layout_LoadPoint(pos[1], 0x6D8, 0x40000194);
-        Layout_LoadPoint(pos[2], 0x6D8, 0x40000198);
-        Layout_LoadPoint(pos[3], 0x6D8, 0x4000019C);
-        Layout_LoadPoint(pos[4], 0x6D8, 0x400001A0);
-        Layout_LoadPoint(pos[5], 0x6D8, 0x400001A4);
+        Layout_LoadPoint(pos[0], FILE_env_time_offense, 0x40000190);
+        Layout_LoadPoint(pos[1], FILE_env_time_offense, 0x40000194);
+        Layout_LoadPoint(pos[2], FILE_env_time_offense, 0x40000198);
+        Layout_LoadPoint(pos[3], FILE_env_time_offense, 0x4000019C);
+        Layout_LoadPoint(pos[4], FILE_env_time_offense, 0x400001A0);
+        Layout_LoadPoint(pos[5], FILE_env_time_offense, 0x400001A4);
         ids[0] = 6;
         ids[1] = 3;
         ids[2] = 7;

@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -149,14 +150,14 @@ extern "C" void LogoLetters_Build(void *arg0) {
     Pane_SetRoot(self + 0x210, 0);
     *(s32 *)(self + 0x20C) = 1;
     Pane_SetPosXY(self + 0x210, -79.0f, -43.0f);
-    Layout_LoadPoint(&v, 0x21A, platePos44[self[0x2F4]]);
+    Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[self[0x2F4]]);
     static Rec44970 info = { 0x53505244, 0x1C, 0x40000020, 0x400080A0, 0, 0, plateUv44[self[0x2F4]][0], plateUv44[self[0x2F4]][1], plateSize44[self[0x2F4]][0], plateSize44[self[0x2F4]][1] };
     ((Rec44970 *)(self + 0x1F0))->Set(info);
     Screen_AttachNode(self + 0xE0, self + 0x210);
     Pane_SetRoot(self + 0xE0, 0);
     Pane_SetPosXY(self + 0xE0, v.x, v.y);
-    Sprite_LoadImage(self + 0xE0, 0x21A, self + 0x1F0);
-    Layout_LoadPoint(&v, 0x21A, 0x40008390);
+    Sprite_LoadImage(self + 0xE0, FILE_env_arrange_teamlogo, self + 0x1F0);
+    Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, 0x40008390);
     *(void **)(self + 0xDC) = LogoText_CreateIn(self + 0x210, 7, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(self + 0xDC), 0);
     Pane_SetPosXY(*(void **)(self + 0xDC), v.x, v.y);
@@ -226,7 +227,7 @@ void LogoLetters_ShowRecord(void *arg0, const u8 *arg1) {
     M2C_FIELD(arg0, s32 *, 0x2F0) = length;
     LogoText_SetColor(M2C_FIELD(arg0, void **, 0xDC), length);
     M2C_FIELD(arg0, s32 *, 0x1FC) = plateTex44[length];
-    Sprite_LoadImage((u8 *)arg0 + 0xE0, 0x21A, (u8 *)arg0 + 0x1F0);
+    Sprite_LoadImage((u8 *)arg0 + 0xE0, FILE_env_arrange_teamlogo, (u8 *)arg0 + 0x1F0);
 }
 
 /* Changes the colour of a written logo. */
@@ -234,7 +235,7 @@ void LogoLetters_SetColor(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2F0) = arg1;
     LogoText_SetColor(M2C_FIELD(arg0, void **, 0xDC), arg1);
     M2C_FIELD(arg0, s32 *, 0x1FC) = plateTex44[arg1];
-    Sprite_LoadImage((u8 *)arg0 + 0xE0, 0x21A, (u8 *)arg0 + 0x1F0);
+    Sprite_LoadImage((u8 *)arg0 + 0xE0, FILE_env_arrange_teamlogo, (u8 *)arg0 + 0x1F0);
 }
 #pragma opt_propagation off
 #pragma ppc_iro_level 0
@@ -254,7 +255,7 @@ void LogoLetters_Arrange(void *arg0) {
     self->s206 = plateUv44[self->v][1];
     self->s208 = plateSize44[self->v][0];
     self->s20A = plateSize44[self->v][1];
-    Layout_LoadPoint(&v, 0x21A, platePos44[self->v]);
+    Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[self->v]);
     Pane_SetPosXY((u8 *)self + 0xE0, v.x, v.y);
     n = *(u16 *)(self->dc + 0x10A);
     m = n - 1;

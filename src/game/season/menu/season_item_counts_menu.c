@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -61,7 +62,7 @@ void SeasonItemCountsMenu_SetStep(void *, s32);
 void SeasonScreen_Build(void *);
 
 void *memset(void *, int, unsigned long);
-const u32 resources550[4] = { 0xC12, 0xA69, 0x6A4, 0 };
+const u32 resources550[4] = { FILE_season_commemoration_room, FILE_season_window_message, FILE_season_mask, 0 };
 const s32 itemCount550[6] = { 4, 5, 5, 4, 4, 4 };
 const s32 helpText550[6][5] = { { 1, 0, 3, 2, 0 }, { 4, 5, 6, 7, 8 }, { 9, 10, 11, 12, 13 }, { 14, 15, 16, 17, 0 }, { 18, 19, 20, 21, 0 }, { 22, 23, 24, 25, 0 } };
 s32 headerId550 = 0x400002FC;
@@ -246,7 +247,7 @@ void SeasonItemCountsMenu_RequestFiles(void *arg0) {
 /* Builds the Season count display. */
 void SeasonItemCountsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xC12, headerId550);
+    Screen_AddTitle(arg0, FILE_season_commemoration_room, headerId550);
     SeasonItemCountsMenu_BuildPageControls(arg0);
     SeasonItemCountsMenu_DrawItemCounts(arg0, ((SeasonItemCountsMenu *)arg0)->unk2BA8, 1.0f);
     SeasonItemCountsMenu_SetStep(arg0, 0);
@@ -430,7 +431,7 @@ extern "C" void SeasonItemCountsMenu_UpdatePageFade(Screen550 *self) {
         SeasonItemCountsMenu_DrawItemCounts(self, self->page, r);
     }
     self->timer++;
-    Picture_Load(self->title, 0xc12, pageTitleTex550[self->page]);
+    Picture_Load(self->title, FILE_season_commemoration_room, pageTitleTex550[self->page]);
     ScrollPageCounter_SetCurrent(self->dots, (u8 *)(self->page + 1));
     if (r >= 1.0f) {
         self->item = 0;
@@ -469,9 +470,9 @@ extern "C" void SeasonItemCountsMenu_DrawItemCounts(Screen550 *self, s32 page, f
             }
             PANEL550(self->name[i])->show(1);
             Node_SetAlpha(self->name[i], alpha);
-            Picture_Load(self->name[i], 0xC12, nameTex550[page][i]);
+            Picture_Load(self->name[i], FILE_season_commemoration_room, nameTex550[page][i]);
             Pos550 namePos;
-            SeasonLayout_GetPicturePosition(&namePos, 0xC12, pos[1]);
+            SeasonLayout_GetPicturePosition(&namePos, FILE_season_commemoration_room, pos[1]);
             Pane_SetPos(self->name[i], &namePos);
             PANEL550(self->number[i])->show(1);
             Node_SetAlpha(self->number[i], alpha);
@@ -479,28 +480,28 @@ extern "C" void SeasonItemCountsMenu_DrawItemCounts(Screen550 *self, s32 page, f
             if (n != 0) {
                 PANEL550(self->icon[i])->show(1);
                 Node_SetAlpha(self->icon[i], alpha);
-                Picture_Load(self->icon[i], 0xC12, iconTex550[page][i]);
+                Picture_Load(self->icon[i], FILE_season_commemoration_room, iconTex550[page][i]);
                 Pos550 iconPos;
-                SeasonLayout_GetPicturePosition(&iconPos, 0xC12, pos[0]);
+                SeasonLayout_GetPicturePosition(&iconPos, FILE_season_commemoration_room, pos[0]);
                 Pane_SetPos(self->icon[i], &iconPos);
                 PANEL550(self->mark[i])->show(1);
                 Node_SetAlpha(self->mark[i], alpha);
                 Pos550 markPos;
-                SeasonLayout_GetPicturePosition(&markPos, 0xC12, pos[4]);
+                SeasonLayout_GetPicturePosition(&markPos, FILE_season_commemoration_room, pos[4]);
                 Pane_SetPos(self->mark[i], &markPos);
                 Pos550 numberPos;
                 s32 slot = 2;
                 if (n > 99) {
                     slot = 3;
                 }
-                SeasonLayout_GetPicturePosition(&numberPos, 0xC12, pos[slot]);
+                SeasonLayout_GetPicturePosition(&numberPos, FILE_season_commemoration_room, pos[slot]);
                 Pane_SetPos(self->number[i], &numberPos);
                 NumberText_SetValue(self->number[i], n, 1, 0);
             } else {
                 PANEL550(self->icon[i])->show(0);
                 PANEL550(self->mark[i])->show(0);
                 Pos550 numberPos;
-                SeasonLayout_GetPicturePosition(&numberPos, 0xC12, pos[2]);
+                SeasonLayout_GetPicturePosition(&numberPos, FILE_season_commemoration_room, pos[2]);
                 Pane_SetPos(self->number[i], &numberPos);
                 NumberText_SetValue(self->number[i], 0, 1, 0);
             }
@@ -548,7 +549,7 @@ void SeasonItemCountsMenu_GetItemCursorPosition(void *arg0, char *arg1) {
     if (v == 5) {
         t = ((u8 *)lbl_1_data_146E60) + *(s32 *)(arg1 + 0x2BB4) * 0x18;
     }
-    SeasonLayout_GetPicturePosition(arg0, 0xC12, *(s32 *)(t + 0x14));
+    SeasonLayout_GetPicturePosition(arg0, FILE_season_commemoration_room, *(s32 *)(t + 0x14));
 }
 #pragma pool_data reset
 #pragma pool_data reset
@@ -570,30 +571,30 @@ void *Picture_AddFromFile(void *, s32, s32, s32);
 extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
     self->frame = Window_New((void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self->frame, 0);
-    Window_AddText(self->frame, 0xC12, frameLayout550, 0, 0);
-    self->title = Picture_AddFromFile(self->frame, 0xC12, pageTitleTex550[0], 0x40000070);
+    Window_AddText(self->frame, FILE_season_commemoration_room, frameLayout550, 0, 0);
+    self->title = Picture_AddFromFile(self->frame, FILE_season_commemoration_room, pageTitleTex550[0], 0x40000070);
     Pane_SetRoot(self->title, 0);
     Picture_SetAutoPos(self->title, 0);
     self->dots = ScrollPageCounter_New(self->frame);
     Pane_SetRoot(self->dots, 0);
-    ScrollPageCounter_SetPositions(self->dots, 0xC12, dotTex550);
+    ScrollPageCounter_SetPositions(self->dots, FILE_season_commemoration_room, dotTex550);
     ScrollPageCounter_SetTotal(self->dots, 6);
     ScrollPageCounter_SetCurrent(self->dots, (u8 *)(self->page + 1));
     self->arrows = SeasonHelpArrows_New(self->frame);
     Pane_SetRoot(self->arrows, 0);
-    PageArrows_MoveIconsToLayout(self->arrows, 0xC12, arrowPos550);
-    SeasonHelpArrows_SetButtonPositions(self->arrows, 0xC12, arrowTex550);
+    PageArrows_MoveIconsToLayout(self->arrows, FILE_season_commemoration_room, arrowPos550);
+    SeasonHelpArrows_SetButtonPositions(self->arrows, FILE_season_commemoration_room, arrowTex550);
     Pos550 pos;
-    SeasonLayout_GetPicturePosition(&pos, 0xC12, listPos550);
+    SeasonLayout_GetPicturePosition(&pos, FILE_season_commemoration_room, listPos550);
     Math_CopyVec4_F118(self->listPos, &pos);
     self->list = Window_New((void *)Screen_GetLayer(self, 1));
     Pane_SetRoot(self->list, 0);
-    Window_AddText(self->list, 0xC12, listLayout550, 0, 0);
+    Window_AddText(self->list, FILE_season_commemoration_room, listLayout550, 0, 0);
     Pane_SetPos(self->list, self->listPos);
-    self->cursor = Picture_AddFromFile(self->list, 0xC12, cursorTex550, 0);
+    self->cursor = Picture_AddFromFile(self->list, FILE_season_commemoration_room, cursorTex550, 0);
     Pane_SetRoot(self->cursor, 0);
     Pos550 cursorPos;
-    SeasonLayout_GetPicturePosition(&cursorPos, 0xC12, lbl_1_data_146E00[0][5]);
+    SeasonLayout_GetPicturePosition(&cursorPos, FILE_season_commemoration_room, lbl_1_data_146E00[0][5]);
     Pane_SetPos(self->cursor, &cursorPos);
     Panel550 *anim = (Panel550 *)RenderState_GetAdditiveOverlay();
     if (anim != 0) {
@@ -603,11 +604,11 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
     for (s32 i = 0; i < 6; i++) {
         self->pageBox[i] = Window_New(self->list);
         Pane_SetRoot(self->pageBox[i], 0);
-        Window_AddText(self->pageBox[i], 0xC12, pageLayout550[i], 0, 0);
+        Window_AddText(self->pageBox[i], FILE_season_commemoration_room, pageLayout550[i], 0, 0);
         PANEL550(self->pageBox[i])->show(0);
     }
     for (s32 i = 0; i < 5; i++) {
-        self->mark[i] = Picture_AddFromFile(self->list, 0xC12, markTex550, 0);
+        self->mark[i] = Picture_AddFromFile(self->list, FILE_season_commemoration_room, markTex550, 0);
         Pane_SetRoot(self->mark[i], 0);
         Panel550 *blink = (Panel550 *)RenderState_GetAdditiveOverlay();
         Picture_SetRenderState(self->mark[i], blink);
@@ -615,14 +616,14 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
             blink->release();
         }
         PANEL550(self->mark[i])->show(0);
-        self->icon[i] = Picture_AddFromFile(self->list, 0xC12, iconTex550[0][0], 0);
+        self->icon[i] = Picture_AddFromFile(self->list, FILE_season_commemoration_room, iconTex550[0][0], 0);
         Pane_SetRoot(self->icon[i], 0);
         PANEL550(self->icon[i])->show(0);
     }
     for (s32 i = 0; i < 6; i++) {
         self->pageCover[i] = Window_New(self->list);
         Pane_SetRoot(self->pageCover[i], 0);
-        Window_AddText(self->pageCover[i], 0xC12, pageCover550[i], 0, 0);
+        Window_AddText(self->pageCover[i], FILE_season_commemoration_room, pageCover550[i], 0, 0);
         PANEL550(self->pageCover[i])->show(0);
     }
     for (s32 i = 0; i < 5; i++) {
@@ -631,14 +632,14 @@ extern "C" void SeasonItemCountsMenu_BuildPageControls(Screen550 *self) {
         NumberText_SetAlign(self->number[i], 1);
         NumberText_SetColor(self->number[i], 3);
         PANEL550(self->number[i])->show(0);
-        self->name[i] = Picture_AddFromFile(self->list, 0xC12, nameTex550[0][0], 0);
+        self->name[i] = Picture_AddFromFile(self->list, FILE_season_commemoration_room, nameTex550[0][0], 0);
         Pane_SetRoot(self->name[i], 0);
         PANEL550(self->name[i])->show(0);
     }
     self->help = SeasonMessagePanel_New(self, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(self->help, 0);
     Pos550 helpPos;
-    SeasonLayout_GetPicturePosition(&helpPos, 0xC12, helpPos550);
+    SeasonLayout_GetPicturePosition(&helpPos, FILE_season_commemoration_room, helpPos550);
     Pane_SetPos(self->help, &helpPos);
     SeasonMessagePanel_SetCharacter(self->help, 3);
     SeasonMessagePanel_SetMessageText((u8 *)self->help, Text_GetSeasonText(0x23, helpText550[self->page][self->item]));

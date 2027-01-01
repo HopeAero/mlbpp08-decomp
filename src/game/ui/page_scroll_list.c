@@ -326,10 +326,10 @@ void PageScrollList_InitClip(PageScrollList *self) {
 }
 
 /* Sets up a smooth-scrolling list's row spacing and counts from layout coordinates. */
-void PageScrollList_InitByIds(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4_) {
+void PageScrollList_InitByIds(void *arg0, s32 arg1, s32 arg2, s32 file, void *arg4_) {
     s32 arg4 = (s32)arg4_;
     u8 buf[16] __attribute__((aligned(16)));
-    SeasonLayout_GetPictureSpanByPair(buf, (void *)arg3, (void *)arg4);
+    SeasonLayout_GetPictureSpanByPair(buf, (void *)file, (void *)arg4);
     PageScrollList_Init(arg0, arg1, arg2, (s32)buf);
 }
 

@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -4552,7 +4553,7 @@ void SuccessAutoBoost_RaisePitch(void *arg0, s32 slot, u32 id) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-const s32 lbl_1_rodata_18B18[2] = { 2368, 0 };
+const s32 lbl_1_rodata_18B18[2] = { FILE_ScsPmUpG, 0 };
 const f32 lbl_1_rodata_18B20[2] = { 0.6f, 0.0f };
 const u8 lbl_1_rodata_18B28[16] = { 0, 1, 3, 2, 0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0 };
 

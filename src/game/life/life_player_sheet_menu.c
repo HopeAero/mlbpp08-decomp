@@ -1,5 +1,6 @@
 /* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -320,7 +321,9 @@ struct Scene_43E54C {
 };
 typedef struct Scene_43E54C Scene_43E54C;
 typedef void *(*MakePanel_43E54C)(Scene_43E54C *, void *);
-const s32 layouts_43E54C[9] = { 0xFA3, 0x104A, 0xF95, 0x104E, 0x687, 0xBDD, 0xBFD, 0xD5A, 0 };
+const s32 layouts_43E54C[9] = { FILE_mylife_myplayer_info_input, FILE_mylife_common_number, FILE_mylife_com_profile,
+    FILE_env_shop_parts_form, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_PWM_arrange_uniform, FILE_ShopItem_EE,
+    0 };
 #pragma dont_inline on
 __declspec(weak) void Math_ClearVec4(void *p) { f32 *v = (f32 *)p; v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }
 #pragma dont_inline reset
@@ -631,23 +634,23 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     Pane_SetRoot(self->pane, 0);
     self->bubble = (Bubble_43E54C *)Screen_CreatePanel(self->pane, 0);
     Pane_SetRoot(self->bubble, 0);
-    Math_CopyVec4_F118(&first, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000C0));
-    Math_CopyVec4_F118(&last, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000C4));
+    Math_CopyVec4_F118(&first, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000C0));
+    Math_CopyVec4_F118(&last, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000C4));
     self->bubble->setSize(last.x - first.x, last.y - first.y);
     Pane_SetPosXY(self->bubble, first.x, first.y);
     self->titleText = (Part_43E54C *)Window_New(self->pane);
     Pane_SetRoot(self->titleText, 0);
-    Window_AddTextArray(self->titleText, 0xFA3, titles_43E54C, 3, 0, 0);
+    Window_AddTextArray(self->titleText, FILE_mylife_myplayer_info_input, titles_43E54C, 3, 0, 0);
     Screen_AttachNode(&self->cursor, self->pane);
     Pane_SetRoot(&self->cursor, 0);
-    Picture_Load(&self->cursor, 0xFA3, cursors_43E54C[0]);
+    Picture_Load(&self->cursor, FILE_mylife_myplayer_info_input, cursors_43E54C[0]);
     self->cursor.show(0);
     self->labelText = (Part_43E54C *)Window_New(self->pane);
     Pane_SetRoot(self->labelText, 0);
-    Window_AddPictureArray(self->labelText, 0xFA3, labels_43E54C, 2, 0, 0);
+    Window_AddPictureArray(self->labelText, FILE_mylife_myplayer_info_input, labels_43E54C, 2, 0, 0);
     self->helpText = (Part_43E54C *)Window_New(self->pane);
     Pane_SetRoot(self->helpText, 0);
-    Window_AddTextArray(self->helpText, 0xFA3, helps_43E54C, 2, 0, 0);
+    Window_AddTextArray(self->helpText, FILE_mylife_myplayer_info_input, helps_43E54C, 2, 0, 0);
     {
         Place_43E54C low;
         Place_43E54C lowStep;
@@ -659,11 +662,11 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
         Math_ClearVec4(&top);
         Math_ClearVec4(&topStep);
         Math_ClearVec4(&form);
-        Math_CopyVec4_F118(&top, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000D0));
-        Math_CopyVec4_F118(&topStep, &Vec_Subtract(SeasonLayout_GetPicturePosition(0xFA3, 0x400000D4), top));
-        Math_CopyVec4_F118(&low, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000D8));
-        Math_CopyVec4_F118(&lowStep, &Vec_Subtract(SeasonLayout_GetPicturePosition(0xFA3, 0x400000DC), low));
-        Math_CopyVec4_F118(&form, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000E0));
+        Math_CopyVec4_F118(&top, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000D0));
+        Math_CopyVec4_F118(&topStep, &Vec_Subtract(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000D4), top));
+        Math_CopyVec4_F118(&low, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000D8));
+        Math_CopyVec4_F118(&lowStep, &Vec_Subtract(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000DC), low));
+        Math_CopyVec4_F118(&form, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000E0));
         for (u8 i = 0; i < 11; i++) {
             Screen_AttachNode(&self->answers[i], self->pane);
             Pane_SetRoot(&self->answers[i], 0);
@@ -683,7 +686,7 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
         Pane_SetRoot(self->numbers[i], 0);
         self->numbers[i]->show(0);
         NumberText_SetAlign(self->numbers[i], 1);
-        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, numberPlaces_43E54C[i]));
+        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, numberPlaces_43E54C[i]));
         Pane_SetPosXY(self->numbers[i], place.x, place.y);
     }
     NumberText_SetSymbol(self->numbers[3], 11);
@@ -697,7 +700,7 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     void *player = Life_GetNewPlayer();
     self->name = (Part_43E54C *)SeasonRosterNameRow_New(self->pane, 1);
     Pane_SetRoot(self->name, 0);
-    Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000C8));
+    Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000C8));
     Pane_SetPosXY(self->name, place.x, place.y);
     PlayerPlate_SetName(self->name, PackedPlayer_GetSavedName(player));
     if (PackedPlayer_GetMainPosition(player) != 0) {
@@ -714,14 +717,14 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     }
     self->position = (Part_43E54C *)SeasonTeamCell_New(self->pane, 0, 0);
     Pane_SetRoot(self->position, 0);
-    Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000CC));
+    Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000CC));
     Pane_SetPosXY(self->position, place.x, place.y);
     SeasonTeamCell_SetTeam(self->position, Life_FindClubIndex(PackedPlayer_GetRecordTeam(player)), 2, 0);
     LifePlayerSheetMenu_InitLine((u8 *)self);
     for (u8 i = 0; i < 11; i++) {
         Panel_43E54C *panel = (Panel_43E54C *)makePanels_43E54C[i](self, (void *)Screen_GetLayer(self, 11));
         panel->vf1C(0);
-        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, 0x4000011C));
+        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x4000011C));
         panel->setPosition(place.x, place.y);
         panel->show(0);
         LifePanelList_Append(self->panels, (s32)&panel);
@@ -731,8 +734,8 @@ extern "C" void LifePlayerSheetMenu_BuildStep(Scene_43E54C *self) {
     SlideGroup_Add(self->slide, LifeInputPanel_GetGroup(*(void **)LifePanelList_At(self->panels, self->panel)));
     Screen_AttachNode(self->helpPane, self->helpText);
     Pane_SetRoot(self->helpPane, 0);
-    Math_CopyVec4_F118(&first, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000F4));
-    Math_CopyVec4_F118(&last, &SeasonLayout_GetPicturePosition(0xFA3, 0x400000F8));
+    Math_CopyVec4_F118(&first, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000F4));
+    Math_CopyVec4_F118(&last, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x400000F8));
     Pane_SetPosXY(self->helpPane, first.x, first.y);
     Pane_SetRect(self->helpPane, Math_SetRect((f32 *)&Area_43ED14(), first.x, first.y, last.x, last.y - 1.0f));
     Pane_SetClipping(self->helpPane, 1);
@@ -884,15 +887,16 @@ extern "C" void LifePlayerSheetMenu_PlaceCursor(u8 *arg0) {
     Math_ClearVec4(&place);
     Math_ClearVec4(&step);
     u8 low = self->line < 2 ? 0 : 1;
-    Picture_Load(&self->cursor, 0xFA3, cursors_43E54C[low]);
+    Picture_Load(&self->cursor, FILE_mylife_myplayer_info_input, cursors_43E54C[low]);
     if (self->line >= 0) {
         self->cursor.show(1);
         if (low == 0) {
-            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, cursorPlaces_43E54C[self->line]));
+            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, cursorPlaces_43E54C[self->line]));
             Pane_SetPosXY(&self->cursor, place.x, place.y);
         } else {
-            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xFA3, cursorPlaces_43E54C[2]));
-            Math_CopyVec4_F118(&step, &Vec_Subtract(SeasonLayout_GetPicturePosition(0xFA3, cursorPlaces_43E54C[3]), place));
+            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, cursorPlaces_43E54C[2]));
+            Math_CopyVec4_F118(&step, &Vec_Subtract(SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input,
+                cursorPlaces_43E54C[3]), place));
             Pane_SetPosXY(&self->cursor, place.x, place.y + step.y * (self->line - 2));
         }
     } else {
@@ -928,7 +932,7 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
     case 0:
         {
             s32 kind = Life_GetSchool();
-            Picture_Load(&self->answers[0], 0xF95, kindImages_43E54C[kind]);
+            Picture_Load(&self->answers[0], FILE_mylife_com_profile, kindImages_43E54C[kind]);
         }
         break;
     case 1:
@@ -939,13 +943,13 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
     case 2:
         {
             s32 age = Life_GetDraftRound();
-            Picture_Load(&self->answers[2], 0xF95, ageImages_43E54C[age]);
+            Picture_Load(&self->answers[2], FILE_mylife_com_profile, ageImages_43E54C[age]);
         }
         break;
     case 3: {
         choice = PackedPlayer_GetBattingSide(player);
         choice += PackedPlayer_GetThrowingHand(player) * 3;
-        Picture_Load(&self->answers[3], 0xF95, handImages_43E54C[choice]);
+        Picture_Load(&self->answers[3], FILE_mylife_com_profile, handImages_43E54C[choice]);
         Anim_SetMoverMirrored(self->batterForm, choice % 3 == 0 ? 0 : 1);
         MenuBatterModel_SetSide(&self->batter, choice % 3 == 0 ? 0 : 1);
         MenuBatterAnim_StartDemo(self->batterForm);
@@ -956,7 +960,7 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
     }
     case 4: {
         choice = PackedPlayer_GetMainPosition(player) != 0 ? PackedPlayer_GetMainPosition(player) : 1;
-        Picture_Load(&self->answers[4], 0xF95, positionImages_43E54C[choice - 1]);
+        Picture_Load(&self->answers[4], FILE_mylife_com_profile, positionImages_43E54C[choice - 1]);
         self->answers[self->line].show(1);
         if (choice <= 1) {
             self->pitcher.show(1);
@@ -994,7 +998,7 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
             text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
         }
         if (LifeInputPanel_GetStep(*(void **)LifePanelList_At(self->panels, 6)) >= 1) {
-            Picture_Load(&self->answers[5], 0x104E, text);
+            Picture_Load(&self->answers[5], FILE_env_shop_parts_form, text);
             on = 1;
         } else {
             on = 0;
@@ -1003,12 +1007,12 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
         if (number != 0) {
             Place_43E54C place;
             Math_ClearVec4(&place);
-            Picture_Load(&self->digits[0], 0x104E, digitImages_43E54C[number % 10]);
-            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0x104E, self->digitPlaces[0]));
+            Picture_Load(&self->digits[0], FILE_env_shop_parts_form, digitImages_43E54C[number % 10]);
+            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form, self->digitPlaces[0]));
             Pane_SetPosXY(&self->digits[0], place.x - 7.0f, place.y - 1.0f);
             self->digits[0].show(1);
-            Picture_Load(&self->digits[1], 0x104E, digitImages_43E54C[number / 10]);
-            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0x104E, self->digitPlaces[1]));
+            Picture_Load(&self->digits[1], FILE_env_shop_parts_form, digitImages_43E54C[number / 10]);
+            Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form, self->digitPlaces[1]));
             Pane_SetPosXY(&self->digits[1], place.x - 7.0f, place.y - 1.0f);
             self->digits[1].show(1);
         } else {
@@ -1023,12 +1027,12 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
         } else {
             choice = Life_GetBatterType() + 4;
         }
-        Picture_Load(&self->answers[6], 0xF95, typeImages_43E54C[choice]);
+        Picture_Load(&self->answers[6], FILE_mylife_com_profile, typeImages_43E54C[choice]);
         break;
     }
     case 7: {
         s32 skill = Life_GetTrait(0);
-        if (skill > 0) Picture_Load(&self->answers[7], 0xF95, skillImages_43E54C[skill - 1]);
+        if (skill > 0) Picture_Load(&self->answers[7], FILE_mylife_com_profile, skillImages_43E54C[skill - 1]);
         if ((*(Panel_43E54C **)LifePanelList_At(self->panels, self->panel))->accepted() == 0
             && (*(Panel_43E54C **)LifePanelList_At(self->panels, self->panel))->cancelled() == 0
             && LifeInputPanel_GetStep(*(void **)LifePanelList_At(self->panels, self->panel)) == 1) {
@@ -1042,7 +1046,7 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
             if (choice == Life_GetTrait(0)) {
                 on = 0;
             } else {
-                Picture_Load(&self->answers[8], 0xF95, skillImages_43E54C[choice - 1]);
+                Picture_Load(&self->answers[8], FILE_mylife_com_profile, skillImages_43E54C[choice - 1]);
             }
         } else {
             on = 0;
@@ -1056,12 +1060,12 @@ extern "C" void LifePlayerSheetMenu_ShowAnswer(Scene_43E54C *self) {
     }
     case 9: {
         s32 career = Life_GetLastTrait(0);
-        if (career > 0) Picture_Load(&self->answers[9], 0xF95, careerImages_43E54C[career - 1]);
+        if (career > 0) Picture_Load(&self->answers[9], FILE_mylife_com_profile, careerImages_43E54C[career - 1]);
         break;
     }
     case 10: {
         s32 team = Life_GetHobby() != 0 ? Life_GetHobby() : 1;
-        if (team != 0) Picture_Load(&self->answers[10], 0xF95, teamImages_43E54C[team - 1]);
+        if (team != 0) Picture_Load(&self->answers[10], FILE_mylife_com_profile, teamImages_43E54C[team - 1]);
         break;
     }
     }
@@ -1099,7 +1103,7 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
         case 0:
             {
                 s32 kind = Life_GetSchool();
-                Picture_Load(&self->answers[0], 0xF95, kindImages_43E54C[kind]);
+                Picture_Load(&self->answers[0], FILE_mylife_com_profile, kindImages_43E54C[kind]);
             }
             break;
         case 1:
@@ -1110,18 +1114,18 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
         case 2:
             {
                 s32 age = Life_GetDraftRound();
-                Picture_Load(&self->answers[2], 0xF95, ageImages_43E54C[age]);
+                Picture_Load(&self->answers[2], FILE_mylife_com_profile, ageImages_43E54C[age]);
             }
             break;
         case 3: {
             choice = PackedPlayer_GetBattingSide(player);
             choice += PackedPlayer_GetThrowingHand(player) * 3;
-            Picture_Load(&self->answers[3], 0xF95, handImages_43E54C[choice]);
+            Picture_Load(&self->answers[3], FILE_mylife_com_profile, handImages_43E54C[choice]);
             break;
         }
         case 4: {
             choice = PackedPlayer_GetMainPosition(player);
-            Picture_Load(&self->answers[4], 0xF95, positionImages_43E54C[choice - 1]);
+            Picture_Load(&self->answers[4], FILE_mylife_com_profile, positionImages_43E54C[choice - 1]);
             if (self->modelsReady != 0) {
                 if (choice == 1) {
                     self->pitcher.show(1);
@@ -1151,17 +1155,17 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
                 }
                 text = (s32)ShopItem_GetNamePicture(ShopItem_GetNameIndex(ShopItem_Get(ShopItem_FindByBattingForm(choice))));
             }
-            Picture_Load(&self->answers[5], 0x104E, text);
+            Picture_Load(&self->answers[5], FILE_env_shop_parts_form, text);
             number = LifePlayerSheetMenu_GetFormNumber(self, choice);
             if (number != 0) {
                 Place_43E54C place;
                 Math_ClearVec4(&place);
-                Picture_Load(&self->digits[0], 0x104E, digitImages_43E54C[number % 10]);
-                Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0x104E, self->digitPlaces[0]));
+                Picture_Load(&self->digits[0], FILE_env_shop_parts_form, digitImages_43E54C[number % 10]);
+                Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form, self->digitPlaces[0]));
                 Pane_SetPosXY(&self->digits[0], place.x - 7.0f, place.y - 3.0f);
                 self->digits[0].show(1);
-                Picture_Load(&self->digits[1], 0x104E, digitImages_43E54C[number / 10]);
-                Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0x104E, self->digitPlaces[1]));
+                Picture_Load(&self->digits[1], FILE_env_shop_parts_form, digitImages_43E54C[number / 10]);
+                Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_env_shop_parts_form, self->digitPlaces[1]));
                 Pane_SetPosXY(&self->digits[1], place.x - 7.0f, place.y - 3.0f);
                 self->digits[1].show(1);
             } else {
@@ -1176,13 +1180,13 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
             } else {
                 choice = Life_GetBatterType() + 4;
             }
-            Picture_Load(&self->answers[6], 0xF95, typeImages_43E54C[choice]);
+            Picture_Load(&self->answers[6], FILE_mylife_com_profile, typeImages_43E54C[choice]);
             break;
         }
         case 7: {
             s32 skill = Life_GetTrait(0);
             if (skill > 0) {
-                Picture_Load(&self->answers[7], 0xF95, skillImages_43E54C[skill - 1]);
+                Picture_Load(&self->answers[7], FILE_mylife_com_profile, skillImages_43E54C[skill - 1]);
             } else {
                 self->answers[7].show(0);
             }
@@ -1194,7 +1198,7 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
                 if (choice == Life_GetTrait(0)) {
                     self->answers[8].show(0);
                 } else {
-                    Picture_Load(&self->answers[8], 0xF95, skillImages_43E54C[choice - 1]);
+                    Picture_Load(&self->answers[8], FILE_mylife_com_profile, skillImages_43E54C[choice - 1]);
                 }
             } else {
                 self->answers[8].show(0);
@@ -1203,12 +1207,12 @@ extern "C" void LifePlayerSheetMenu_ShowAllAnswers(Scene_43E54C *self) {
         }
         case 9: {
             s32 career = Life_GetLastTrait(0);
-            if (career > 0) Picture_Load(&self->answers[9], 0xF95, careerImages_43E54C[career - 1]);
+            if (career > 0) Picture_Load(&self->answers[9], FILE_mylife_com_profile, careerImages_43E54C[career - 1]);
             break;
         }
         case 10: {
             s32 team = Life_GetHobby();
-            if (team != 0) Picture_Load(&self->answers[10], 0xF95, teamImages_43E54C[team - 1]);
+            if (team != 0) Picture_Load(&self->answers[10], FILE_mylife_com_profile, teamImages_43E54C[team - 1]);
             break;
         }
         }

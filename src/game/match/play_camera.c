@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -163,7 +164,7 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
     s32 i;
     for (i = 1; i <= 5; i++) {
-        Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
+        Picture_Load(arg0 + 0x4910 + i * 0x100, FILE_env_soundsetting, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
     }
 }
 
@@ -390,18 +391,18 @@ int PlayCamera_Destroy(int arg0, int arg1) {
 }
 
 /* Loads the five camera paths of the home run trot. */
-void PlayCamera_LoadPaths(u8 *arg0, s32 arg1) {
+void PlayCamera_LoadPaths(u8 *arg0, s32 file) {
     s32 i;
     if (*(void ***)(arg0 + 4) == 0) {
-        *(void ***)(arg0 + 4) = (void **)FileData_GetAddress(arg1, 0x40000294);
+        *(void ***)(arg0 + 4) = (void **)FileData_GetAddress(file, 0x40000294);
         for (i = 0; i < 5; i++) {
-            (*(void ***)(arg0 + 4))[i * 10] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10]);
-            (*(void ***)(arg0 + 4))[i * 10 + 1] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 1]);
-            (*(void ***)(arg0 + 4))[i * 10 + 2] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 2]);
-            (*(void ***)(arg0 + 4))[i * 10 + 3] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 3]);
-            (*(void ***)(arg0 + 4))[i * 10 + 4] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 4]);
-            (*(void ***)(arg0 + 4))[i * 10 + 5] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 5]);
-            (*(void ***)(arg0 + 4))[i * 10 + 6] = FileData_GetAddress(arg1, (s32)(*(void ***)(arg0 + 4))[i * 10 + 6]);
+            (*(void ***)(arg0 + 4))[i * 10] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10]);
+            (*(void ***)(arg0 + 4))[i * 10 + 1] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 1]);
+            (*(void ***)(arg0 + 4))[i * 10 + 2] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 2]);
+            (*(void ***)(arg0 + 4))[i * 10 + 3] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 3]);
+            (*(void ***)(arg0 + 4))[i * 10 + 4] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 4]);
+            (*(void ***)(arg0 + 4))[i * 10 + 5] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 5]);
+            (*(void ***)(arg0 + 4))[i * 10 + 6] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 6]);
         }
     }
 }

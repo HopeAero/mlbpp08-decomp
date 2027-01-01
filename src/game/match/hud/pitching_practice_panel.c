@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -339,14 +340,14 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     s16 *pos;
 
     self->images = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAtPlace(self->images, 0x1C9, 0x400011E4, 0x1C9, 0x400000A0);
+    SurfBuilder_AddGroupAtPlace(self->images, FILE_env_camp_pitching, 0x400011E4, FILE_env_camp_pitching, 0x400000A0);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
-        SurfBuilder_AddFromFile(self->images, 0x1C9, 0x40001324);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001324);
     } else {
-        SurfBuilder_AddFromFile(self->images, 0x1C9, 0x40001220);
+        SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001220);
     }
-    SurfBuilder_AddFromFile(self->images, 0x1C9, 0x40001268);
-    SurfBuilder_AddFromFile(self->images, 0x1C9, 0x400012B0);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x40001268);
+    SurfBuilder_AddFromFile(self->images, FILE_env_camp_pitching, 0x400012B0);
     Screen_AttachNode(&self->base, (void *)self->parent);
     Picture_SetData(&self->base, SurfBuilder_Build(self->images, 1));
     for (s32 i = 0; i < 3; i++) {
@@ -357,40 +358,40 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         NumberText_SetAlign(self->number[i], 1);
         NumberText_SetValue(self->number[i], 0, 1, 0);
     }
-    pos = Layout_GetPlace(0x1C9, 0x400000A8);
+    pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000A8);
     Pane_SetPosXY(self->number[0], (f32)pos[0], (f32)pos[1]);
-    pos = Layout_GetPlace(0x1C9, 0x400000AC);
+    pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000AC);
     Pane_SetPosXY(self->number[1], (f32)pos[0], (f32)pos[1]);
-    pos = Layout_GetPlace(0x1C9, 0x400000B0);
+    pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000B0);
     Pane_SetPosXY(self->number[2], (f32)pos[0], (f32)pos[1]);
 
     self->frameImages = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAtPlace(self->frameImages, 0x1C9, 0x40000F18, 0x1C9, 0x400000A4);
-    SurfBuilder_AddFromFileAtPlace(self->frameImages, 0x1C9, 0x40001468, 0x1C9, 0x400000B8);
+    SurfBuilder_AddGroupAtPlace(self->frameImages, FILE_env_camp_pitching, 0x40000F18, FILE_env_camp_pitching, 0x400000A4);
+    SurfBuilder_AddFromFileAtPlace(self->frameImages, FILE_env_camp_pitching, 0x40001468, FILE_env_camp_pitching, 0x400000B8);
     Screen_AttachNode(&self->frame, (void *)self->parent);
     Picture_SetData(&self->frame, SurfBuilder_Build(self->frameImages, 1));
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->frame.vf10(0);
     }
     self->count = PitchName_New((void *)self->parent, 0);
-    pos = Layout_GetPlace(0x1C9, 0x400000BC);
+    pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000BC);
     PitchName_SetPos(self->count, (f32)pos[0], (f32)pos[1]);
     PitchName_SetVisible(self->count, 0);
     Screen_AttachNode(&self->hand, (void *)self->parent);
     Picture_SetAutoPos(&self->hand, 0);
-    pos = Layout_GetPlace(0x1C9, 0x400000B4);
+    pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000B4);
     Pane_SetPosXY(&self->hand, (f32)pos[0], (f32)pos[1]);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->hand.vf10(0);
     }
     Screen_AttachNode(&self->arrow, (void *)self->parent);
-    Picture_Load(&self->arrow, 0x1C9, 0x40001420);
+    Picture_Load(&self->arrow, FILE_env_camp_pitching, 0x40001420);
     if (Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice()) {
         self->arrow.vf10(0);
     }
     for (s32 i = 0; i < 9; i++) {
         if (arrowPos94440[i] != 0) {
-            pos = Layout_GetPlace(0x1C9, arrowPos94440[i]);
+            pos = Layout_GetPlace(FILE_env_camp_pitching, arrowPos94440[i]);
             self->arrowX[i] = (f32)pos[0];
             self->arrowY[i] = (f32)pos[1];
         }
@@ -400,13 +401,13 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
         self->pitch.vf10(0);
     }
     for (s32 i = 0; i < 9; i++) {
-        pos = Layout_GetPlace(0x1C9, pitchPos94440[i]);
+        pos = Layout_GetPlace(FILE_env_camp_pitching, pitchPos94440[i]);
         self->pitchX[i] = (f32)pos[0];
         self->pitchY[i] = (f32)pos[1];
     }
 
     Screen_AttachNode(&self->ball, (void *)self->textParent);
-    SceneObject_SetShape(&self->ball, (void *)0xC, (void *)0x4000E6C0);
+    SceneObject_SetShape(&self->ball, (void *)FILE_model_game, (void *)0x4000E6C0);
     Node3D_SetX(&self->ball, 0.0f);
     Node3D_SetY(&self->ball, 5.2764115f);
     Node3D_SetZ(&self->ball, -5.6061873f);
@@ -423,7 +424,7 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
     }
 
     Screen_AttachNode(&self->mark, (void *)self->textParent);
-    SceneObject_SetShape(&self->mark, (void *)0xC, (void *)0x40000020);
+    SceneObject_SetShape(&self->mark, (void *)FILE_model_game, (void *)0x40000020);
     self->mark.vf10(0);
     Node3D_SetX(&self->mark, 0.0f);
     Node3D_SetY(&self->mark, 5.2764115f);
@@ -441,8 +442,8 @@ extern "C" void PitchingPracticePanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 /* Gives a 3D object of a scene its shape, taken from a file of the game. */
-void *SceneObject_SetShape(void *arg0, void *arg1, void *arg2) {
-    return ModelNode_SetModel(arg0, FileData_LoadModel((s32)arg1, (s32)arg2));
+void *SceneObject_SetShape(void *arg0, void *file, void *offset) {
+    return ModelNode_SetModel(arg0, FileData_LoadModel((s32)file, (s32)offset));
 }
 
 #pragma cplusplus on
@@ -501,13 +502,13 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
     if (!(Match_IsSuccessMode() && SuccessMatch_IsPitchingPractice())) {
         s32 stick = fn_1_952A4(*(s32 *)(gAtBat + 0x377F8));
         s32 night = gAtBat[0x377AD] != 0;
-        Picture_Load(&self->hand, 0x1C9, handTex94440[night]);
+        Picture_Load(&self->hand, FILE_env_camp_pitching, handTex94440[night]);
         switch (stick) {
         case 1:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[1][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[1][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[1][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[1][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[1], self->pitchY[1]);
             self->arrow.vf10(1);
@@ -515,9 +516,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 9:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[2][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[2][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[2][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[2][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[2], self->pitchY[2]);
             self->arrow.vf10(1);
@@ -525,9 +526,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 8:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[3][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[3][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[3][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[3][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[3], self->pitchY[3]);
             self->arrow.vf10(1);
@@ -535,9 +536,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 10:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[4][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[4][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[4][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[4][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[4], self->pitchY[4]);
             self->arrow.vf10(1);
@@ -545,9 +546,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 2:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[5][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[5][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[5][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[5][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[5], self->pitchY[5]);
             self->arrow.vf10(1);
@@ -555,9 +556,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 6:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[6][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[6][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[6][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[6][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[6], self->pitchY[6]);
             self->arrow.vf10(1);
@@ -565,9 +566,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 4:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[7][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[7][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[7][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[7][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[7], self->pitchY[7]);
             self->arrow.vf10(1);
@@ -575,9 +576,9 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         case 5:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[8][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[8][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[8][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[8][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[8], self->pitchY[8]);
             self->arrow.vf10(1);
@@ -585,16 +586,16 @@ extern "C" void PitchingPracticePanel_Update(void *arg0) {
             break;
         default:
             if (Input_GetControllerType(0) == 3) {
-                Picture_Load(&self->pitch, 0x1C9, pitchTexB94440[0][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTexB94440[0][night]);
             } else {
-                Picture_Load(&self->pitch, 0x1C9, pitchTex94440[0][night]);
+                Picture_Load(&self->pitch, FILE_env_camp_pitching, pitchTex94440[0][night]);
             }
             Pane_SetPosXY(&self->pitch, self->pitchX[0], self->pitchY[0]);
             self->arrow.vf10(0);
             break;
         }
         if (night == 0) {
-            pos = Layout_GetPlace(0x1C9, 0x400000EC);
+            pos = Layout_GetPlace(FILE_env_camp_pitching, 0x400000EC);
             Pane_SetPosXY(&self->pitch, (f32)pos[0], (f32)pos[1]);
         }
     }

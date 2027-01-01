@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -179,7 +180,9 @@ static inline s32 Ovl1E8Ok(void) {
 }
 
 const s32 lbl_1_rodata_255B0[11] = {
-    0x1F, 0x486, 0x9D4, 0x689, 0x134, 0x647, 0xD5, 0x487, 0x5AE, 0, 0
+    FILE_env_common, FILE_env_data_etc_resulteditplayerselect, FILE_env_arrange_appoint_player, FILE_env_ability_chr,
+    FILE_env_ability_block, FILE_env_menu_common, FILE_env_scoreboard, FILE_env_data_etc_resultedit,
+    FILE_env_data_etc_warning, 0, 0
 };
 void *StatsEditSelectMenu_New(void *arg0) {
     extern void *StatsEditSelectMenu_Create(void *);
@@ -547,13 +550,13 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     s32 j;
     Screen2DEA34 *self = (Screen2DEA34 *)arg0;
 
-    fn_1_E5030(self, 0x486, 0x4002D9EC);
+    fn_1_E5030(self, FILE_env_data_etc_resulteditplayerselect, 0x4002D9EC);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
 
     self->titleModel = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->titleModel, 0x486, 0x4002D904);
+    SurfBuilder_AddFromFile(self->titleModel, FILE_env_data_etc_resulteditplayerselect, 0x4002D904);
     Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 0xC));
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleModel, 1));
     Pane_SetRoot(&self->title, 0);
@@ -567,9 +570,9 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
 
     self->statModel = SurfBuilder_Create(0x40);
     for (i = 0; i < 19; i++) {
-        SurfBuilder_AddFromFile(self->statModel, 0x487, s_statModels_2DEA34[i]);
+        SurfBuilder_AddFromFile(self->statModel, FILE_env_data_etc_resultedit, s_statModels_2DEA34[i]);
     }
-    SurfBuilder_AddGroup(self->statModel, 0x487, 0x40011A2C);
+    SurfBuilder_AddGroup(self->statModel, FILE_env_data_etc_resultedit, 0x40011A2C);
     Screen_AttachNode(&self->statBack, self->statFrame);
     Picture_SetData(&self->statBack, SurfBuilder_Build(self->statModel, 1));
     Pane_SetRoot(&self->statBack, 0);
@@ -586,7 +589,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetAverage(self->stat2Text, self->stats[0][2], 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000C4);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C4);
     Pane_SetPosXY(self->stat2Text, pos[0] + 10, pos[1] + 7);
 
     self->stat1Text = NumberText_Create(self->statFrame, 0, 0x10);
@@ -602,7 +605,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetValue(self->stat1Text, self->stats[0][1], 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000C8);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000C8);
     Pane_SetPosXY(self->stat1Text, pos[0] + 10, pos[1] + 7);
 
     self->stat0Text = NumberText_Create(self->statFrame, 0, 0x10);
@@ -618,7 +621,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetValue(self->stat0Text, self->stats[0][0], 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000CC);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000CC);
     Pane_SetPosXY(self->stat0Text, pos[0] + 10, pos[1] + 7);
 
     self->stat3Text = NumberText_Create(self->statFrame, 0, 0x10);
@@ -630,7 +633,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     } else {
         NumberText_SetDecimal(self->stat3Text, self->stats[0][3] / 100, self->stats[0][3] % 100, 2, 1, 0);
     }
-    pos = Layout_GetPlace(0x487, 0x400000D0);
+    pos = Layout_GetPlace(FILE_env_data_etc_resultedit, 0x400000D0);
     Pane_SetPosXY(self->stat3Text, pos[0] + 10, pos[1] + 7);
 
     if (self->count != 0) {
@@ -659,7 +662,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
 
     self->listModel = SurfBuilder_Create(0x40);
     for (i = 0; i < 9; i++) {
-        SurfBuilder_AddFromFile(self->listModel, 0x486, s_listModels_2DEA34[i]);
+        SurfBuilder_AddFromFile(self->listModel, FILE_env_data_etc_resulteditplayerselect, s_listModels_2DEA34[i]);
     }
     Screen_AttachNode(&self->listBack[0], (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->listBack[0], 0);
@@ -668,7 +671,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
 
     Screen_AttachNode(&self->header, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->header, 0);
-    Picture_Load(&self->header, 0x486, 0x4002DA28);
+    Picture_Load(&self->header, FILE_env_data_etc_resulteditplayerselect, 0x4002DA28);
     Pane_SetPosXY(&self->header, 75.0f, 167.0f);
 
     if (self->pageCount > 1) {
@@ -676,18 +679,18 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
         Pane_SetRoot(self->pageText, 0);
         NumberText_SetAlign(self->pageText, 1);
         NumberText_SetPageOf(self->pageText, (void *)(self->page + 1), (void *)self->pageCount, PageDigits(self->page + 1), PageDigits(self->pageCount), 0);
-        pos = Layout_GetPlace(0x486, 0x4000CC1C);
+        pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC1C);
         Pane_SetPosXY(self->pageText, pos[0], pos[1]);
 
         for (i = 0; i < 2; i++) {
             Screen_AttachNode(&self->arrowKeys[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(&self->arrowKeys[i], 0);
             if (i == 0) {
-                Picture_Load(&self->arrowKeys[i], 0x1F, Input_GetButtonPicture(8, 0));
-                pos = Layout_GetPlace(0x486, 0x4000CBD4);
+                Picture_Load(&self->arrowKeys[i], FILE_env_common, Input_GetButtonPicture(8, 0));
+                pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CBD4);
             } else {
-                Picture_Load(&self->arrowKeys[i], 0x1F, Input_GetButtonPicture(9, 0));
-                pos = Layout_GetPlace(0x486, 0x4000CBD8);
+                Picture_Load(&self->arrowKeys[i], FILE_env_common, Input_GetButtonPicture(9, 0));
+                pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CBD8);
             }
             Pane_SetPosXY(&self->arrowKeys[i], pos[0], pos[1]);
         }
@@ -699,9 +702,9 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
             Pane_SetRoot(self->arrows[i], 0);
             self->arrows[i]->setVisible(1);
             if (i == 0) {
-                pos = Layout_GetPlace(0x486, 0x4000CBDC);
+                pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CBDC);
             } else {
-                pos = Layout_GetPlace(0x486, 0x4000CBE0);
+                pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CBE0);
             }
             Pane_SetPosXY(self->arrows[i], pos[0], pos[1]);
         }
@@ -714,12 +717,12 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
         f32 left;
         f32 top;
 
-        pos = Layout_GetPlace(0x486, 0x4000CC24);
+        pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC24);
         left = pos[0];
         top = pos[1];
-        Layout_GetPlace(0x486, 0x4000CC28);
+        Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC28);
         self->cellWidth = 137.0f;
-        Layout_GetPlace(0x486, 0x4000CC2C);
+        Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC2C);
         self->cellHeight = 28.0f;
         for (j = 0; j < n; j++) {
             col = j % 2;
@@ -738,9 +741,9 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
                 self->marks[j].setVisible(0);
             }
             if (self->stats[j][2] == 0x3FF) {
-                Picture_Load(&self->marks[j], 0x486, 0x4000D4AC);
+                Picture_Load(&self->marks[j], FILE_env_data_etc_resulteditplayerselect, 0x4000D4AC);
             } else {
-                Picture_Load(&self->marks[j], 0x486, 0x4000D440);
+                Picture_Load(&self->marks[j], FILE_env_data_etc_resulteditplayerselect, 0x4000D440);
             }
             Pane_SetPosXY(&self->marks[j], 98.0f + (left + col * self->cellWidth), top + line * self->cellHeight);
         }
@@ -755,7 +758,7 @@ extern "C" void StatsEditSelectMenu_BuildParts(void *arg0) {
     }
 
     self->dialog = (Node2DF5B8 *)YesNoWindow_Add((void *)Screen_GetLayer(self, 0xD), 0, 3, 0, 0);
-    YesNoWindow_SetPictureFromFile(self->dialog, 0x5AE, 0x40000558, 1, 0x19);
+    YesNoWindow_SetPictureFromFile(self->dialog, FILE_env_data_etc_warning, 0x40000558, 1, 0x19);
     self->dialog->setVisible(0);
     YesNoWindow_SetBoxSize(self->dialog, 0x13D, 0xA0);
     YesNoWindow_SetBoxSize(self->dialog, 0x152, 0xBB);
@@ -1121,12 +1124,12 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
             (*(V2E129C **)(arg0 + k * 4 + 0xDB74))->vf10(0);
         }
     }
-    pos = Layout_GetPlace(0x486, 0x4000CC24);
+    pos = Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC24);
     left = pos[0];
     top = pos[1];
-    Layout_GetPlace(0x486, 0x4000CC28);
+    Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC28);
     stepX = 137.0f;
-    Layout_GetPlace(0x486, 0x4000CC2C);
+    Layout_GetPlace(FILE_env_data_etc_resulteditplayerselect, 0x4000CC2C);
     stepY = 28.0f;
     for (i = ((StatsEditSelectMenu *)arg0)->unk39E2 * 14; i < total; i++) {
         row = i - ((StatsEditSelectMenu *)arg0)->unk39E2 * 14;
@@ -1146,10 +1149,10 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
             V2E129C *obj = (V2E129C *)(arg0 + 0x10000 + row * 0x100 - 0x2450);
             obj->vf10(1);
             if (*(u16 *)(arg0 + i * 8 + 0x2C68) == 0x3FF) {
-                Picture_Load(obj, 0x486, 0x4000D4AC);
+                Picture_Load(obj, FILE_env_data_etc_resulteditplayerselect, 0x4000D4AC);
             } else {
                 Player_GetMainPosition(*(s32 *)(cell + 0x2944));
-                Picture_Load(obj, 0x486, 0x4000D440);
+                Picture_Load(obj, FILE_env_data_etc_resulteditplayerselect, 0x4000D440);
             }
             Pane_SetPosXY(obj, 98.0f + (left + col * stepX), top + line * stepY);
         } else {

@@ -1,5 +1,6 @@
 /* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -238,7 +239,7 @@ void Text_LoadCommonColors(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         u32 v = *src;
         dst[0x158 / 4] = v;
-        dst[0x158 / 4] = (u32)FileData_LoadPalette(0x1F, (u32)v);
+        dst[0x158 / 4] = (u32)FileData_LoadPalette(FILE_env_common, (u32)v);
         src++;
         dst++;
     }

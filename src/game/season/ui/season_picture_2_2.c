@@ -1,5 +1,6 @@
 /* Functions from 0x005EE9B4 to 0x005EEDD8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -135,8 +136,8 @@ extern "C" void SeasonPictureTitle_SetKind(u8 *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     s32 t = gSeasonPictureTitles[arg1];
     if (t != 0) {
-        Picture_Load(*(void **)(arg0 + 0xDC), 0xB80, t);
-        SeasonLayout_GetPicturePosition(v, 0xB80, *(s32 *)((u8 *)lbl_1_data_153978));
+        Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_picture_text, t);
+        SeasonLayout_GetPicturePosition(v, FILE_season_picture_text, *(s32 *)((u8 *)lbl_1_data_153978));
         Pane_SetPos(arg0, v);
         ((VObj5EEB28 *)*(void **)(arg0 + 0xDC))->vf10(1);
     } else {

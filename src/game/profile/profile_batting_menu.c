@@ -1,5 +1,6 @@
 /* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/profile/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -19,7 +20,7 @@
 #include "game/edit/looks_editor.h"
 #include "game/profile/profile_record.h"
 /* The files of this page. */
-const s32 gProfileBattingFiles[2] = { 0xD42, 0 };
+const s32 gProfileBattingFiles[2] = { FILE_env_profile_record_batting, 0 };
 void Pane_SetX(void *, f32);
 void Pane_SetY(void *, f32);
 void *ProfileBattingMenu_Create(void *);
@@ -278,7 +279,7 @@ extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_AddPosXY(void *, f32, f32);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
-#define GRID_FILE 0xD42
+#define GRID_FILE FILE_env_profile_record_batting
 /* Builds the page: background, 24 numbers and the two cursors. */
 extern "C" void ProfileBattingMenu_BuildParts(void *arg0) {
     s32 i;

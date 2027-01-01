@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/practice/types.h"
@@ -524,7 +525,7 @@ extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* packs the screen needs (0 ends the list) */
-static const u32 screenPacks[4] = { 0x1F, 0x647, 0x495, 0 };
+static const u32 screenPacks[4] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, 0 };
 void PracticeRulesMenu_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)screenPacks, 1);
     Screen_SetState(arg0, 2);
@@ -762,7 +763,7 @@ extern "C" void PracticeRulesMenu_Update(S297234 *self) {
         moved = 1;
     }
     if (moved) {
-        Pos297234 *pos = (Pos297234 *)Layout_GetPlace(0x495, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
+        Pos297234 *pos = (Pos297234 *)Layout_GetPlace(FILE_env_camp, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
         Pane_SetPosXY(self->x29a4, pos->x, pos->y);
         HelpBox_SetText(self->x3688, PracticeHelp_GetText(helpLines[ListCursor_GetIndex(self->x2938)]));
     }
@@ -770,7 +771,7 @@ extern "C" void PracticeRulesMenu_Update(S297234 *self) {
         n = ListCursor_GetIndex(self->x2938);
         void *o = self->x30b0[n];
         Picture_SetAutoPos(o, 0);
-        Picture_Load(o, 0x495, rowTexts_6E4D8[n][self->x3674[n]]);
+        Picture_Load(o, FILE_env_camp, rowTexts_6E4D8[n][self->x3674[n]]);
         Picture_SetPalettes(o, &self->x364c[rowColours[n][self->x3674[n]]]);
     }
 }
@@ -823,7 +824,7 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
     s32 x0;
     s32 y0;
     s32 x1;
-    Screen_AddTitle(self, 0x495, 0x4004DF30);
+    Screen_AddTitle(self, FILE_env_camp, 0x4004DF30);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpButton(self, 0x10, 4);
@@ -832,18 +833,18 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
     self->x29a8 = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 0);
     Pane_SetRoot(self->x29a8, 0);
     ((V297930 *)self->x29a8)->v13(295.0f, 255.0f);
-    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D298);
+    p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, 0x4004D298);
     Pane_SetPosXY(self->x29a8, p->x, p->y);
     self->x29ac = Screen_CreatePanel((void *)Screen_GetLayer(self, 8), 1);
     Pane_SetRoot(self->x29ac, 0);
     ((V297930 *)self->x29ac)->v13(263.0f, 231.0f);
-    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D29C);
+    p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, 0x4004D29C);
     Pane_SetPosXY(self->x29ac, p->x, p->y);
     for (i = 0; i < 6; i++) {
         self->x2fb0[i] = SurfBuilder_Create(0x40);
         for (j = 0; j < 4; j++) {
             if (rowPictures_6E5B0[i][j] != 0) {
-                SurfBuilder_AddFromFile(self->x2fb0[i], 0x495, rowPictures_6E5B0[i][j]);
+                SurfBuilder_AddFromFile(self->x2fb0[i], FILE_env_camp, rowPictures_6E5B0[i][j]);
             }
         }
         Screen_AttachNode(self->x29b0[i], (void *)Screen_GetLayer(self, 8));
@@ -851,7 +852,7 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
         Picture_SetData(self->x29b0[i], SurfBuilder_Build(self->x2fb0[i], 1));
     }
     for (i = 0; i < 5; i++) {
-        self->x3638[i] = FileData_LoadPalette(0x495, frameColours[i]);
+        self->x3638[i] = FileData_LoadPalette(FILE_env_camp, frameColours[i]);
         self->x364c[i].n = 1;
         self->x364c[i].p = &self->x3638[i];
     }
@@ -859,31 +860,31 @@ extern "C" void PracticeRulesMenu_BuildParts(S297930 *self) {
     Pane_SetRoot(self->x2fd0, 0);
     Pane_SetClipping(self->x2fd0, 1);
     Pane_SetRectTransformed(self->x2fd0, 1);
-    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D2CC);
+    p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, 0x4004D2CC);
     x0 = p->x;
     y0 = p->y;
-    q = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D2D0);
+    q = (Pos297234 *)Layout_GetPlace(FILE_env_camp, 0x4004D2D0);
     x1 = q->x;
     Pane_SetTreeRect(self->x2fd0, Math_SetRect(&rect, x0, y0, x1, q->y));
     self->x3634 = x1 - x0;
     for (j = 0; j <= 4; j++) {
         Screen_AttachNode(self->x30b0[j], self->x2fd0);
-        Picture_Load(self->x30b0[j], 0x495, rowTexts_6E4D8[j][self->x3674[j]]);
+        Picture_Load(self->x30b0[j], FILE_env_camp, rowTexts_6E4D8[j][self->x3674[j]]);
         Pane_SetRoot(self->x30b0[j], 0);
-        p = (Pos297234 *)Layout_GetPlace(0x495, (u32)rowCells_6E580[j]);
+        p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, (u32)rowCells_6E580[j]);
         Pane_SetPosXY(self->x30b0[j], p->x, p->y);
         Picture_SetPalettes(self->x30b0[j], &self->x364c[rowColours[j][self->x3674[j]]]);
     }
     self->x3688 = HelpBox_New((void *)Screen_GetLayer(self, 0xb), 0x100, 0x30);
     Pane_SetRoot(self->x3688, 0);
     HelpBox_SetLines(self->x3688, 2);
-    p = (Pos297234 *)Layout_GetPlace(0x495, 0x4004D290);
+    p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, 0x4004D290);
     Pane_SetPosXY(self->x3688, p->x, p->y);
     HelpBox_SetText(self->x3688, PracticeHelp_GetText(helpLines[ListCursor_GetIndex(self->x2938)]));
     self->x29a4 = CursorFrame_New((void *)Screen_GetLayer(self, 8), 0);
     Pane_SetRoot(self->x29a4, 0);
     CursorFrame_SetSize(self->x29a4, 239.0f, 33.0f);
-    p = (Pos297234 *)Layout_GetPlace(0x495, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
+    p = (Pos297234 *)Layout_GetPlace(FILE_env_camp, (u32)cursorCells[ListCursor_GetIndex(self->x2938)]);
     Pane_SetPosXY(self->x29a4, p->x, p->y);
 }
 #pragma pop

@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
@@ -720,16 +721,16 @@ extern "C" u8 lbl_1_bss_E9B0[];
 extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
     s32 i;
     Match_GetFieldingTeam();
-    Screen_AddPictureGroup(self, 0x6AF, lbl_1_data_645E0[0], 9);
+    Screen_AddPictureGroup(self, FILE_env_time_defense, lbl_1_data_645E0[0], 9);
     V24E318 a;
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0x6AF, 0x40000058);
+    Layout_LoadPoint(a, FILE_env_time_defense, 0x40000058);
     V24E318 b;
     V24E318 c;
     Math_ClearVec4(b);
     Math_ClearVec4(c);
-    Layout_LoadPoint(b, 0x6AF, 0x4000007C);
-    Layout_LoadPoint(c, 0x6AF, 0x40000080);
+    Layout_LoadPoint(b, FILE_env_time_defense, 0x4000007C);
+    Layout_LoadPoint(c, FILE_env_time_defense, 0x40000080);
     Screen_AttachNode(self + 0x2EF0, ((void *(*)(void *, s32))Screen_GetLayer)(self, 2));
     Pane_SetRoot(self + 0x2EF0, 0);
     {
@@ -754,7 +755,7 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
     Pane_SetRoot(self + 0x30B0, 0);
     V24E318 d;
     Math_ClearVec4(d);
-    Layout_LoadPoint(d, 0x6AF, 0x40000054);
+    Layout_LoadPoint(d, FILE_env_time_defense, 0x40000054);
     {
         /* nested */
         void *p = LineupColumn_New(((void *(*)(void *, s32))Screen_GetLayer)(self, 0xA), self, ((s32 (*)(void))Match_IsDhUsed)(), 0);
@@ -765,7 +766,7 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
     ((VShow24E318 *)LineupColumn_GetSecondPicture(*(void **)(self + 0x2B34)))->vf10(0);
     V24E318 e;
     Math_ClearVec4(e);
-    Layout_LoadPoint(e, 0x6AF, 0x4000005C);
+    Layout_LoadPoint(e, FILE_env_time_defense, 0x4000005C);
     for (i = 0; i < 0x27; i++) {
         void *p = PlayerRow_New(self + 0x30B0, self, 0, 1);
         Pane_SetRoot(p, 0);
@@ -810,11 +811,11 @@ extern "C" void FieldingSubMenu_BuildTopButtons(u8 *self) {
     Math_ClearVec4(v[4]);
     Math_ClearVec4(v[5]);
     if (!((*(u32 *)((void *(*)(void))Match_GetRules)() >> 6) & 1)) {
-        Layout_LoadPoint(v[0], 0x6AF, 0x40000060);
-        Layout_LoadPoint(v[1], 0x6AF, 0x40000064);
-        Layout_LoadPoint(v[2], 0x6AF, 0x40000068);
-        Layout_LoadPoint(v[3], 0x6AF, 0x4000006C);
-        Layout_LoadPoint(v[5], 0x6AF, 0x40000070);
+        Layout_LoadPoint(v[0], FILE_env_time_defense, 0x40000060);
+        Layout_LoadPoint(v[1], FILE_env_time_defense, 0x40000064);
+        Layout_LoadPoint(v[2], FILE_env_time_defense, 0x40000068);
+        Layout_LoadPoint(v[3], FILE_env_time_defense, 0x4000006C);
+        Layout_LoadPoint(v[5], FILE_env_time_defense, 0x40000070);
         id[0] = 6;
         id[1] = 5;
         id[2] = 7;
@@ -822,12 +823,12 @@ extern "C" void FieldingSubMenu_BuildTopButtons(u8 *self) {
         id[4] = 0x14;
         id[5] = 1;
     } else {
-        Layout_LoadPoint(v[0], 0x6AF, 0x40000084);
-        Layout_LoadPoint(v[1], 0x6AF, 0x40000088);
-        Layout_LoadPoint(v[2], 0x6AF, 0x4000008C);
-        Layout_LoadPoint(v[3], 0x6AF, 0x40000090);
-        Layout_LoadPoint(v[4], 0x6AF, 0x40000094);
-        Layout_LoadPoint(v[5], 0x6AF, 0x40000098);
+        Layout_LoadPoint(v[0], FILE_env_time_defense, 0x40000084);
+        Layout_LoadPoint(v[1], FILE_env_time_defense, 0x40000088);
+        Layout_LoadPoint(v[2], FILE_env_time_defense, 0x4000008C);
+        Layout_LoadPoint(v[3], FILE_env_time_defense, 0x40000090);
+        Layout_LoadPoint(v[4], FILE_env_time_defense, 0x40000094);
+        Layout_LoadPoint(v[5], FILE_env_time_defense, 0x40000098);
         id[0] = 6;
         id[1] = 5;
         id[2] = 7;

@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/edit/types.h"
 #include "game/screen.h"
@@ -883,8 +884,11 @@ extern void Screen_Suspend(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-const s32 lbl_1_rodata_34860[8] = { 31, 1607, 671, 1983, 1673, 3024, 0, 0 };
-const s32 lbl_1_rodata_34880[10] = { 31, 1607, 671, 1983, 1673, 3019, 4174, 3418, 0, 0 };
+const s32 lbl_1_rodata_34860[8] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_ability_chr, FILE_env_player_edit_accessory, 0, 0 };
+const s32 lbl_1_rodata_34880[10] = { FILE_env_common, FILE_env_menu_common, FILE_env_ability_plate,
+    FILE_env_special_ability, FILE_env_ability_chr, FILE_env_player_edit_form, FILE_env_shop_parts_form,
+    FILE_ShopItem_EE, 0, 0 };
 void *lbl_1_data_142C60[56] = {
     0, 0, (void *)EditLooksEditor_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)fn_1_E4D1C, (void *)MenuScreen_Init, (void *)EditLooksEditor_AreFilesReady,

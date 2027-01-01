@@ -1,5 +1,6 @@
 /* Functions from 0x000E39AC to 0x000E4C78 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/scene/node.h"
@@ -216,9 +217,9 @@ extern "C" void TextField_Build(S_E39AC *self) {
         f32 x = (f32)(i * e->x0);
         f32 z = 0.0f;
         if (e->xc != 0) {
-            self->x1f8.v10(Picture_AddFromFileAt(self, 0x203, (void *)a.v[self->x1f4], x, z));
+            self->x1f8.v10(Picture_AddFromFileAt(self, FILE_env_keyboard, (void *)a.v[self->x1f4], x, z));
         }
-        p = Picture_AddFromFileAt(self, 0x203, (void *)b.v[self->x1f4], 1.0f + x, 2.0f + z);
+        p = Picture_AddFromFileAt(self, FILE_env_keyboard, (void *)b.v[self->x1f4], 1.0f + x, 2.0f + z);
         Node_SetAlpha(p, 0.5f);
         ((O_E39AC *)p)->v10(0);
         self->x214.v10(p);

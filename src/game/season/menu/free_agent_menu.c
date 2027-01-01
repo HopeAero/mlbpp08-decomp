@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -344,7 +345,7 @@ void RosterEventReviewMenu_RequestFiles(void *arg0) {
 /* Creates the roster event review display and starts its controls. */
 void RosterEventReviewMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x944, lbl_1_data_157DB0[0]);
+    Screen_AddTitle(arg0, FILE_season_famove, lbl_1_data_157DB0[0]);
     RosterEventReviewMenu_BuildReviewControls(arg0);
     RosterEventReviewMenu_SetStep(arg0, 0);
 }
@@ -473,12 +474,12 @@ extern "C" void TabbedScrollList_InitHeader(void *, void *, void *, void *, s32,
 #pragma inline_depth(8)
 static inline void put64CD78(S64CD78 *self, B64CD78 *b3, u32 m) {
     B64CD78 b4;
-    SeasonLayout_GetPicturePosition(&b4, 0x944, m);
+    SeasonLayout_GetPicturePosition(&b4, FILE_season_famove, m);
     TabbedScrollList_InitHeader(self->x32b0, self->x32ac, &b4, b3, 1, 0, 0);
 }
 static inline void set64CD78(S64CD78 *self, u32 m) {
     B64CD78 b5;
-    SeasonLayout_GetPicturePosition(&b5, 0x944, m);
+    SeasonLayout_GetPicturePosition(&b5, FILE_season_famove, m);
     TeamPicker_SetPos(self->x32b8, &b5);
 }
 /* Creates the roster event list, team picker and selection frame. */
@@ -488,10 +489,10 @@ extern "C" void RosterEventReviewMenu_BuildReviewControls(void *self_) {
     B64CD78 b3, b1, b2;
     self->x32b4 = SeasonButton_New(Screen_GetLayer(self, 0xc), 0);
     Pane_SetRoot(self->x32b4, 0);
-    SeasonLayout_GetPicturePosition(&b1, 0x944, t[1]);
+    SeasonLayout_GetPicturePosition(&b1, FILE_season_famove, t[1]);
     Pane_SetPos(self->x32b4, &b1);
     self->x32b0 = (V64CD78 *)PlayerMoveList_New(self, Screen_GetLayer(self, 9));
-    SeasonLayout_GetPicturePosition(&b2, 0x944, t[3]);
+    SeasonLayout_GetPicturePosition(&b2, FILE_season_famove, t[3]);
     self->x32b0->f28(&b2);
     Math_ClearVec4(&b3);
     self->x32ac = CursorFrame_New(Screen_GetLayer(self, 0xd), 0);
@@ -693,9 +694,9 @@ void FreeAgentMenu_Build(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     u32 v;
     SeasonScreen_Build(arg0);
-    SeasonLayout_GetPicturePosition(pos, 0x2A0, lbl_1_data_157F6C);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_fa, lbl_1_data_157F6C);
     v = (*(s32 *)lbl_1_data_157F68);
-    Screen_AddTitleAt(arg0, pos[0], pos[1], 0x2A0, v);
+    Screen_AddTitleAt(arg0, pos[0], pos[1], FILE_season_fa, v);
     FreeAgentMenu_BuildSigningControls(arg0);
     FreeAgentMenu_BuildRosterTabs(arg0);
 }
@@ -1423,7 +1424,7 @@ s32 Rect_GetWidth(void *);
 }
 #define O(off) (*(void **)(p + 0x20000 + (off)))
 #define OI(off) (*(void **)(p + i * 4 + 0x20000 + (off)))
-#define RECT(r, id) SeasonLayout_GetPicturePosition(&r, 0x2A0, id)
+#define RECT(r, id) SeasonLayout_GetPicturePosition(&r, FILE_season_fa, id)
 #define SEL(x) Pane_SetRoot(x, 0)
 #define GET(n) Screen_GetLayer(self, n)
 #pragma dont_inline on
@@ -1465,12 +1466,13 @@ extern "C" void fn_1_34748(void);
 extern "C" void FreeAgentMenu_LoadFreeAgentRoster(u8 *arg0);
 extern "C" void SeasonSigningMenu_ShowContract(void *arg0, u32 arg1);
 extern "C" void SeasonSigningMenu_ShowOffer(void *arg0);
-const s32 lbl_1_rodata_3FE20[4] = { 2372, 1671, 3037, 0 };
+const s32 lbl_1_rodata_3FE20[4] = { FILE_season_famove, FILE_env_team_logo, FILE_env_team_logo_bg, 0 };
 __declspec(section ".rodata") void *lbl_1_rodata_3FE30[6] = {
     0, (void *)-1, (void *)RosterEventReviewMenu_HandleReviewInput, 0, (void *)-1, (void
     *)RosterEventReviewMenu_FinishTeamChange
 };
-const s32 lbl_1_rodata_3FE48[8] = { 672, 2273, 4020, 1671, 3037, 308, 1673, 0 };
+const s32 lbl_1_rodata_3FE48[8] = { FILE_season_fa, FILE_season_contract, FILE_season_sub_infomation,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_ability_block, FILE_env_ability_chr, 0 };
 void *const  lbl_1_rodata_3FE68[18] = {
     0, (void *)0xffffffff, (void *)FreeAgentMenu_HandleSigningInput, 0, (void *)0xffffffff,
     (void *)FreeAgentMenu_ConfirmOffseasonOffers, 0, (void *)0xffffffff, (void *)FreeAgentMenu_FinishSigningMessage,
@@ -1496,13 +1498,13 @@ extern "C" void FreeAgentMenu_BuildSigningControls(void *self) {
     SEL(O(0x5F8));
     RECT(r2, 0x40000074);
     Pane_SetPos(O(0x5F8), &r2);
-    SeasonLayout_GetIntegerBounds(&r3, 0x2A0, 0x40000074, 0x40000078);
+    SeasonLayout_GetIntegerBounds(&r3, FILE_season_fa, 0x40000074, 0x40000078);
     (*(A64E **)(p + 0x205F8))->setW((f32)Rect_GetWidth(&r3));
-    SeasonLayout_GetIntegerBounds(&r4, 0x2A0, 0x40000074, 0x40000078);
+    SeasonLayout_GetIntegerBounds(&r4, FILE_season_fa, 0x40000074, 0x40000078);
     (*(A64E **)(p + 0x205F8))->setH((f32)Rect_GetHeight(&r4));
     O(0x5FC) = ((void *(*)(void *))Window_New)(GET(9));
     SEL(O(0x5FC));
-    ((void (*)(void *, s32, void *, s32, s32, s32))Window_AddTextArray)(O(0x5FC), 0x2A0, lbl_1_data_157F70, 2, 0, 0);
+    ((void (*)(void *, s32, void *, s32, s32, s32))Window_AddTextArray)(O(0x5FC), FILE_season_fa, lbl_1_data_157F70, 2, 0, 0);
     O(0x600) = RosterPanel_New(GET(9));
     SEL(O(0x600));
     RECT(r5, lbl_1_data_157F94);
@@ -1526,7 +1528,8 @@ extern "C" void FreeAgentMenu_BuildSigningControls(void *self) {
     CursorFrame_SetSize(O(0x614), Math_GetRectWidth(*(const Rect64B87C *)&Pane_CalcTreeLocalRect(O(0x5EC))), Math_GetRectHeight(*(const Rect64B87C *)&Pane_CalcTreeLocalRect(O(0x5EC))));
     for (i = 0; i < 2; i++) {
         OI(0x608) = OfferDialog_New(self, GET(9), i != 0, 1);
-        ((void (*)(void *, const R64E &))Pane_SetPos)(OfferDialog_GetRoot(OI(0x608)), ((R64E (*)(s32, u32))SeasonLayout_GetPicturePosition)(0x2A0, lbl_1_data_157FB8));
+        ((void (*)(void *, const R64E &))Pane_SetPos)(OfferDialog_GetRoot(OI(0x608)), ((R64E (*)(s32,
+            u32))SeasonLayout_GetPicturePosition)(FILE_season_fa, lbl_1_data_157FB8));
         OfferDialog_GetRoot(OI(0x608))->vf10(0);
     }
     O(0x618) = (void *)YesNoWindow_Add(GET(0xD), 1, 5, 0, 0);
@@ -1653,7 +1656,8 @@ void FreeAgentMenu_BuildRosterTabs(void * self_) {
     FreeAgentMenu_CopyOriginalRosterRows(SeasonTradeState_Get(), self + 0x2B98);
     *(s32 *)(self + 0x10000 - 0x3FE0) = FreeAgentMenu_GetSessionRowCount((u8 *)SeasonTradeState_Get());
     v = PlayerSearch_GetChosenPlayer((u8 *)SeasonTradeState_GetSearch());
-    TabbedScrollList_InitHeaderByIds(*(s32 *)(self + 0x20000 + 0x61C), *(s32 *)(self + 0x20000 + 0x614), 0x2A0, ((u8 *)lbl_1_data_157F88), 3, 0, v != 0);
+    TabbedScrollList_InitHeaderByIds(*(s32 *)(self + 0x20000 + 0x61C), *(s32 *)(self + 0x20000 + 0x614), FILE_season_fa,
+        ((u8 *)lbl_1_data_157F88), 3, 0, v != 0);
     FreeAgentMenu_RefreshTotals(self);
     count = 0;
     FreeAgentMenu_CopySavedOfferRows(SeasonTradeState_Get(), self + 0x10000 - 0x303C);
@@ -1720,9 +1724,9 @@ void SeasonSigningMenu_Build(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     u32 v;
     SeasonScreen_Build(arg0);
-    SeasonLayout_GetPicturePosition(pos, 0x2A0, lbl_1_data_15817C);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_fa, lbl_1_data_15817C);
     v = lbl_1_data_158178;
-    Screen_AddTitleAt(arg0, pos[0], pos[1], 0x2A0, v);
+    Screen_AddTitleAt(arg0, pos[0], pos[1], FILE_season_fa, v);
     FreeAgentMenu_BuildSigningControls(arg0);
     FreeAgentMenu_BuildRosterTabs(arg0);
 }

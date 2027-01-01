@@ -1,5 +1,6 @@
 /* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -289,19 +290,19 @@ s32 NameText_Init(S23E4EC *s, s32 n, u16 m) {
     if (s->tex1 == 0) return 0;
     memset(s->tex1, 0, (s->n1 + 1) * 4);
     if (s->kind == 0) {
-        s->tex0[0] = FileData_LoadTexture(0x1F, 0x400502E0);
+        s->tex0[0] = FileData_LoadTexture(FILE_env_common, 0x400502E0);
         s->n0 = 1;
-        s->tex1[0] = FileData_LoadPalette(0x1F, 0x40070520);
-        s->tex1[1] = FileData_LoadPalette(0x1F, 0x40070740);
-        s->tex1[2] = FileData_LoadPalette(0x1F, 0x40070960);
+        s->tex1[0] = FileData_LoadPalette(FILE_env_common, 0x40070520);
+        s->tex1[1] = FileData_LoadPalette(FILE_env_common, 0x40070740);
+        s->tex1[2] = FileData_LoadPalette(FILE_env_common, 0x40070960);
         s->n1 = 3;
     } else {
-        s->tex0[0] = FileData_LoadTexture(0x29, 0x40013900);
+        s->tex0[0] = FileData_LoadTexture(FILE_season_common, 0x40013900);
         s->n0 = 1;
-        s->tex1[0] = FileData_LoadPalette(0x29, 0x400239A0);
-        s->tex1[1] = FileData_LoadPalette(0x29, 0x400239E0);
-        s->tex1[2] = FileData_LoadPalette(0x29, 0x40023A20);
-        s->tex1[3] = FileData_LoadPalette(0x29, 0x40023960);
+        s->tex1[0] = FileData_LoadPalette(FILE_season_common, 0x400239A0);
+        s->tex1[1] = FileData_LoadPalette(FILE_season_common, 0x400239E0);
+        s->tex1[2] = FileData_LoadPalette(FILE_season_common, 0x40023A20);
+        s->tex1[3] = FileData_LoadPalette(FILE_season_common, 0x40023960);
         s->n1 = 4;
     }
     if (s->verts != 0) {

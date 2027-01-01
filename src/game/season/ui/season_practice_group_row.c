@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -441,10 +442,10 @@ extern "C" void SeasonPracticeGroupRow_Build(S6AF180 *self) {
     O6AF180 *m = self->mE4;
     m->m150 = 1;
     StretchBar_Layout(m);
-    StretchBar_LoadPictures(self->mE4, 0x13a, digits_6AF180[0], digits_6AF180[1], digits_6AF180[2]);
+    StretchBar_LoadPictures(self->mE4, FILE_season_practice, digits_6AF180[0], digits_6AF180[1], digits_6AF180[2]);
     O6AF180 *e = self->mE4;
     V6AF180 v;
-    SeasonLayout_GetPicturePosition(&v, 0x13a, digitsPlace_6AF180);
+    SeasonLayout_GetPicturePosition(&v, FILE_season_practice, digitsPlace_6AF180);
     Pane_SetPos(e, &v);
     O6AF180 *d = (O6AF180 *)SeasonFriendshipFace_New(self->mE0);
     if (self->mE8 && self->mE8 != d) {
@@ -452,16 +453,16 @@ extern "C" void SeasonPracticeGroupRow_Build(S6AF180 *self) {
     }
     self->mE8 = d;
     V6AF180 w;
-    SeasonLayout_GetPicturePosition(&w, 0x13a, iconPlace_6AF180);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_practice, iconPlace_6AF180);
     Pane_SetPos(d, &w);
-    lbl_1_bss_22B98 = SeasonLayout_GetMarkerHeightByPair(0x13a, firstStep_6AF180);
-    lbl_1_bss_22B9C = SeasonLayout_GetMarkerHeightByPair(0x13a, rowStep_6AF180);
+    lbl_1_bss_22B98 = SeasonLayout_GetMarkerHeightByPair(FILE_season_practice, firstStep_6AF180);
+    lbl_1_bss_22B9C = SeasonLayout_GetMarkerHeightByPair(FILE_season_practice, rowStep_6AF180);
 }
 #pragma cplusplus reset
 
 void SeasonPracticeGroupRow_ShowGroup(u8 *arg0, s32 arg1, s32 arg2) {
     f32 ofs;
-    StretchBar_SetPalette(*(void **)(arg0 + 0xE4), 0x13A, labels_6AF180[arg2]);
+    StretchBar_SetPalette(*(void **)(arg0 + 0xE4), FILE_season_practice, labels_6AF180[arg2]);
     ofs = lbl_1_bss_22B9C * (f32)(arg1 - 2);
     StretchBar_SetHeight(*(void **)(arg0 + 0xE4), lbl_1_bss_22B98 + ofs);
     SeasonFriendshipFace_SetLevel(*(void **)(arg0 + 0xE8), arg2);

@@ -1,5 +1,6 @@
 /* Functions from 0x005A06E0 to 0x005A6148 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -489,32 +490,36 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
         (*(C5A0E38 **)SearchRowNumberList_Get(self + 0x168, (void *)i))->vf10(0);
     }
     p = ((void *(*)(s32))PlayerTable_GetById)(arg1);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)0), 0x279, firstPictures5A0E38[fn_1_2B5F14(p)]);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)2), 0x279, labelPictures5A0E38[1]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)0), FILE_season_search_result,
+        firstPictures5A0E38[fn_1_2B5F14(p)]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)2), FILE_season_search_result, labelPictures5A0E38[1]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)2), Season_GetTeamOfPlayer(arg1), 1, 0);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)3), 0x279, handPictures5A0E38[TeamPlayerStatsMenu_IsRosterPlayerRookie(arg1)]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)3), FILE_season_search_result,
+        handPictures5A0E38[TeamPlayerStatsMenu_IsRosterPlayerRookie(arg1)]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)4), Contract_GetSalary(arg1), 1, 0);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)5), 0x279, labelPictures5A0E38[0]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)5), FILE_season_search_result, labelPictures5A0E38[0]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)5), Contract_GetYears(arg1), 1, 0);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)6), 0x279, labelPictures5A0E38[0]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)6), FILE_season_search_result, labelPictures5A0E38[0]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)6), Contract_GetYearsWithTeam(arg1), 1, 0);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)7), 0x279, yesNoPictures5A0E38[PlayerTable_GetThrowingHand(arg1)]);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)8), 0x279, labelPictures5A0E38[3]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)7), FILE_season_search_result,
+        yesNoPictures5A0E38[PlayerTable_GetThrowingHand(arg1)]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)8), FILE_season_search_result, labelPictures5A0E38[3]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)8), Pitch_KmhToMph(PlayerTable_GetPitchSpeed((void *)arg1)), 1, 0);
     GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)9), rankIcons5A0E38[Ability_GetLetter(3, PlayerTable_GetControl((void *)arg1))]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)9), PlayerTable_GetControl((void *)arg1), 1, 0);
     GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)10), rankIcons5A0E38[Ability_GetLetter(4, PlayerTable_GetStamina((void *)arg1))]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)10), PlayerTable_GetStamina((void *)arg1), 1, 0);
     if (PlayerTable_GetRoleAptitude(arg1, 0)) {
-        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[0]);
+        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), FILE_season_search_result, stylePictures5A0E38[0]);
     } else if (PlayerTable_GetRoleAptitude(arg1, 1)) {
-        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[1]);
+        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), FILE_season_search_result, stylePictures5A0E38[1]);
     } else if (PlayerTable_GetRoleAptitude(arg1, 2)) {
-        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[2]);
+        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), FILE_season_search_result, stylePictures5A0E38[2]);
     } else {
-        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), 0x279, stylePictures5A0E38[3]);
+        Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)13), FILE_season_search_result, stylePictures5A0E38[3]);
     }
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)14), 0x279, formPictures5A0E38[PlayerTable_GetBattingSide(arg1)]);
+    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)14), FILE_season_search_result,
+        formPictures5A0E38[PlayerTable_GetBattingSide(arg1)]);
     GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)15), levelIcons5A0E38[PlayerTable_GetTrajectory((void *)arg1)]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)15), PlayerTable_GetTrajectory((void *)arg1) + 1, 1, 0);
     GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)16), rankIcons5A0E38[Ability_GetLetter(2, PlayerTable_GetContact((void *)arg1))]);
@@ -1164,10 +1169,10 @@ extern "C" void SearchResultRow_PlaceNumber(void *arg0, void *arg1, s32 arg2, vo
     u8 base[0x10] __attribute__((aligned(16)));
     u8 pos[0x10] __attribute__((aligned(16)));
     u8 ofs[0x10] __attribute__((aligned(16)));
-    s32 n = SeasonLayout_GetMarkerWidth(0x279, 0x40020404, 0x40020408);
-    SeasonLayout_GetPicturePosition(base, 0x279, 0x40020414);
+    s32 n = SeasonLayout_GetMarkerWidth(FILE_season_search_result, 0x40020404, 0x40020408);
+    SeasonLayout_GetPicturePosition(base, FILE_season_search_result, 0x40020414);
     Pane_SetPosXY(*(void **)SearchRowNumberList_Get(arg3, arg1), n * arg2, 0.0f);
-    SeasonLayout_GetPicturePosition(ofs, 0x279, arg4);
+    SeasonLayout_GetPicturePosition(ofs, FILE_season_search_result, arg4);
     Vec_Subtract(pos, ofs, base);
     Pane_AddPos(*(void **)SearchRowNumberList_Get(arg3, arg1), pos);
     (*(Unk5A2B80 **)SearchRowNumberList_Get(arg3, arg1))->vf10(1);
@@ -1177,10 +1182,10 @@ extern "C" void SearchResultRow_PlacePicture(void *arg0, void *arg1, s32 arg2, v
     u8 base[0x10] __attribute__((aligned(16)));
     u8 pos[0x10] __attribute__((aligned(16)));
     u8 ofs[0x10] __attribute__((aligned(16)));
-    s32 n = SeasonLayout_GetMarkerWidth(0x279, 0x40020404, 0x40020408);
-    SeasonLayout_GetPicturePosition(base, 0x279, 0x40020414);
+    s32 n = SeasonLayout_GetMarkerWidth(FILE_season_search_result, 0x40020404, 0x40020408);
+    SeasonLayout_GetPicturePosition(base, FILE_season_search_result, 0x40020414);
     Pane_SetPosXY(*(void **)SearchRowPictureList_Get(arg3, arg1), n * arg2, 0.0f);
-    SeasonLayout_GetPicturePosition(ofs, 0x279, arg4);
+    SeasonLayout_GetPicturePosition(ofs, FILE_season_search_result, arg4);
     Vec_Subtract(pos, ofs, base);
     Pane_AddPos(*(void **)SearchRowPictureList_Get(arg3, arg1), pos);
     (*(Unk5A2B80 **)SearchRowPictureList_Get(arg3, arg1))->vf10(1);
@@ -1190,10 +1195,10 @@ extern "C" void SearchResultRow_PlaceGradeIcon(void *arg0, void *arg1, s32 arg2,
     u8 base[0x10] __attribute__((aligned(16)));
     u8 pos[0x10] __attribute__((aligned(16)));
     u8 ofs[0x10] __attribute__((aligned(16)));
-    s32 n = SeasonLayout_GetMarkerWidth(0x279, 0x40020404, 0x40020408);
-    SeasonLayout_GetPicturePosition(base, 0x279, 0x40020414);
+    s32 n = SeasonLayout_GetMarkerWidth(FILE_season_search_result, 0x40020404, 0x40020408);
+    SeasonLayout_GetPicturePosition(base, FILE_season_search_result, 0x40020414);
     Pane_SetPosXY(*(void **)SearchRowGradeList_Get(arg3, arg1), n * arg2, 0.0f);
-    SeasonLayout_GetPicturePosition(ofs, 0x279, arg4);
+    SeasonLayout_GetPicturePosition(ofs, FILE_season_search_result, arg4);
     Vec_Subtract(pos, ofs, base);
     Pane_AddPos(*(void **)SearchRowGradeList_Get(arg3, arg1), pos);
     (*(Unk5A2B80 **)SearchRowGradeList_Get(arg3, arg1))->vf10(1);

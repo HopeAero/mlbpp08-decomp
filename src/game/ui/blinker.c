@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/ui/types.h"
 #include "engine/2d/update_task.h"
@@ -191,9 +192,9 @@ extern u32 lbl_1_data_6340[];
 extern "C" void MenuBackground_SetFrame(Self5AFEC *, s32);
 extern "C" void MenuBackground_Build(Self5AFEC *self) {
     s32 i;
-    self->back = PictureModel_NewFromGroup(self->scene, 0x647, 0x400863FC, 1, 1.0f, 1.0f);
+    self->back = PictureModel_NewFromGroup(self->scene, FILE_env_menu_common, 0x400863FC, 1, 1.0f, 1.0f);
     for (i = 6; i >= 0; i--) {
-        self->spr[i] = (Spr5AFEC *)PictureModel_NewFromGroup(self->scene, 0x647, lbl_1_data_6340[i], 1, 1.0f, 1.0f);
+        self->spr[i] = (Spr5AFEC *)PictureModel_NewFromGroup(self->scene, FILE_env_menu_common, lbl_1_data_6340[i], 1, 1.0f, 1.0f);
         Node3D_SetMode(self->spr[i], 1);
     }
     PictureModel_UseSecondBlend(self->spr[0]);

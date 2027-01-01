@@ -1,5 +1,6 @@
 /* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -201,7 +202,8 @@ s32 LifeGrowthChart_IsDone(u8 *arg0) {
 
 struct SceneFiles4 { s32 a, b, c, d; };
 /* the screen files of the growth panel */
-__declspec(section ".rodata") static struct SceneFiles4 lbl_1_rodata_2B510 = { 4005, 3964, 1700, 0 };
+__declspec(section ".rodata") static struct SceneFiles4 lbl_1_rodata_2B510 = {
+    FILE_mylife_ability_experience, FILE_mylife_ability_ability, FILE_season_mask, 0 };
 /* Asks for the files the panel that shows what the player gained in the day needs. */
 void LifeGrowthPanel_RequestFiles(void *arg0) {
     struct SceneFiles4 s = lbl_1_rodata_2B510;
@@ -454,7 +456,7 @@ void LifeChoicePanel_Build(LifeChoicePanel *self) {
     TalkPanel_Build(self);
     q = TalkPanel_GetKind(self);
     LifeChoiceListHolder_Set((u8 *)self + 0x19C, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
-    p = Layout_GetPlace(0x10AD, 0x4000004C);
+    p = Layout_GetPlace(FILE_mylife_disp_event, 0x4000004C);
     Pane_SetPosXY(LifeChoiceListHolder_Get(&self->sub), (f32)p[0], (f32)p[1]);
 }
 
@@ -499,7 +501,7 @@ extern "C" void LifeChoicePanel_UpdateOpen(u8 *arg0) {
 
 extern s32 LifeChoiceList_GetPictureFile(void);
 /* the screen files of the panel of options; the third one depends on the moment */
-__declspec(section ".rodata") static struct SceneFiles4 lbl_1_rodata_2B528 = { 4269, 4372, 0, 0 };
+__declspec(section ".rodata") static struct SceneFiles4 lbl_1_rodata_2B528 = { FILE_mylife_disp_event, FILE_mylife_icon_select, 0, 0 };
 /* Asks for the files the panel with the options of an MLB Life talk needs. */
 void LifeChoicePanel_RequestFiles(void *arg0) {
     struct SceneFiles4 s = lbl_1_rodata_2B528;

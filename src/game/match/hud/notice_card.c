@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -856,7 +857,7 @@ extern "C" void NoticeCard_Build(void *arg0) {
     self->stopped = (Item_50F440 *)p;
     Screen_AttachNode(self->stopped, self->root);
     Pane_SetRoot(self->stopped, 0);
-    Picture_Load(self->stopped, 0x2A4, 0x40000EFC);
+    Picture_Load(self->stopped, FILE_season_speed_game_common, 0x40000EFC);
     self->stopped->vf10(0);
     self->teamLogo = TeamCell_CreateOtherIn(self->root, 0, 2);
     Pane_SetRoot(self->teamLogo, 0);
@@ -872,7 +873,7 @@ extern "C" void NoticeCard_Build(void *arg0) {
     }
     self->arrow = (Item_50F440 *)p;
     Screen_AttachNode(self->arrow, self->root);
-    Picture_Load(self->arrow, 0x2A4, 0x40000E90);
+    Picture_Load(self->arrow, FILE_season_speed_game_common, 0x40000E90);
     Pane_SetRoot(self->arrow, 0);
     Pane_SetPosXY(self->arrow, 121.0f, 100.0f);
     self->message = (Item_50F440 *)Label_Add(self->root, 0x80, (u16)lbl_1_rodata_14CE8);

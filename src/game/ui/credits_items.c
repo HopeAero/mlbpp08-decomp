@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -837,7 +838,7 @@ f32 Math_SinFloat_2BFD3C(f32 x) {
 void CreditsScreen_StartBatterMotion(u8 *arg0, int arg1, float arg2) {
     *(float *)(arg0 + 0x55694) = arg2;
     ((CreditsScreen *)arg0)->unk55680 = fn_1_B9BD0(arg0 + 0x533B0);
-    Anim_SetMotion(*(void **)(arg0 + 0x55680), 0x9d5, (s32)(*(void **)(arg0 + 0x55684 + arg1 * 4)), 0, 2);
+    Anim_SetMotion(*(void **)(arg0 + 0x55680), FILE_env_credit, (s32)(*(void **)(arg0 + 0x55684 + arg1 * 4)), 0, 2);
     Anim_SetMirrored(*(void **)(arg0 + 0x55680), 1);
     Anim_UpdateBlend(*(void **)(arg0 + 0x55680), 0);
     MenuBatterModel_PlaceBat(arg0 + 0x533B0);

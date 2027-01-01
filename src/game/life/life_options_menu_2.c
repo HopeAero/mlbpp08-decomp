@@ -1,5 +1,6 @@
 /* Functions from 0x0044E770 to 0x004542C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -88,8 +89,8 @@ extern void fn_1_14344(void);
 extern void fn_1_14348(void *);
 extern void fn_1_17308(void *);
 /* file of the page's pictures, files it loads, ids of the pictures and points */
-s32 textFile44F1D8[4] = { 0xF87, 0xF9A, 0x10B7, 0x0, };
-s32 packs44F1D8[6] = { 0x1F, 0x647, 0x0, 0x0, 0x0, 0x0, };
+s32 textFile44F1D8[4] = { FILE_mylife_system_option, FILE_mylife_pawa_code, FILE_mylife_common_text_frame, 0x0, };
+s32 packs44F1D8[6] = { FILE_env_common, FILE_env_menu_common, 0x0, 0x0, 0x0, 0x0, };
 s32 backPic44F1D8 = 0x40000FC8;
 s32 framePic44F1D8 = 0x40001184;
 static s32 markPic44F1D8 = 0x400023B4;

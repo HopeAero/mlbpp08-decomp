@@ -1,5 +1,6 @@
 /* Functions from 0x001AD6EC to 0x001B024C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/scene/node.h"
@@ -156,7 +157,8 @@ void *HomeRunRow_Create(void *arg0) {
 
 #pragma cplusplus on
 /* the values passed on by GameSummary_LoadFiles */
-const s32 values_1AE200[9] = { 0x1F, 0x69B, 0x7CB, 0xB6, 0x687, 0xBDD, 0xD5, 0x219, 0 };
+const s32 values_1AE200[9] = { FILE_env_common, FILE_env_order_common, FILE_env_result_common, FILE_env_result,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_scoreboard, FILE_env_arrange_teamflag, 0 };
 extern "C" void HomeRunRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct VName {
         virtual void vf08() = 0; virtual void vf0C() = 0; virtual void vf10() = 0; virtual void vf14() = 0;
@@ -678,28 +680,28 @@ extern "C" void GameSummary_BuildParts(u8 *arg0) {
     void *p;
 
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0xB6, 0x40000134);
+    Layout_LoadPoint(a, FILE_env_result, 0x40000134);
     p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     ((GameSummary *)arg0)->unk2B40 = p;
     Pane_SetRoot(p, 0);
     (*(VPos **)(arg0 + 0x2B40))->vf3C(495.0f, 86.0f);
     Pane_SetPosXY(((GameSummary *)arg0)->unk2B40, a[0], a[1]);
-    Screen_AddPicture(arg0, 0xB6, title_1AE580, 0xC);
-    Screen_AddPicture(arg0, 0xB6, frame_1AE580, 0xC);
+    Screen_AddPicture(arg0, FILE_env_result, title_1AE580, 0xC);
+    Screen_AddPicture(arg0, FILE_env_result, frame_1AE580, 0xC);
     GameSummary_BuildHeadToHead(arg0);
     GameSummary_BuildMatchLength(arg0);
     GameSummary_BuildStadiumName(arg0);
     ((VSelf *)arg0)->vfEC();
     Math_ClearVec4(b);
-    Layout_LoadPoint(b, 0xB6, 0x400000F4);
+    Layout_LoadPoint(b, FILE_env_result, 0x400000F4);
     p = LineScore_Add((void *)Screen_GetLayer(arg0, 8), 1, 0, b[0], b[1]);
     ((GameSummary *)arg0)->unk2B4C = p;
     Pane_SetRoot(p, 0);
     Math_ClearVec4(c);
     Math_ClearVec4(d);
-    Layout_LoadPoint(c, 0xB6, 0x4000013C);
-    Layout_LoadPoint(d, 0xB6, 0x40000140);
-    Layout_LoadPoint(a, 0xB6, 0x40000138);
+    Layout_LoadPoint(c, FILE_env_result, 0x4000013C);
+    Layout_LoadPoint(d, FILE_env_result, 0x40000140);
+    Layout_LoadPoint(a, FILE_env_result, 0x40000138);
     p = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
     ((GameSummary *)arg0)->unk2D40 = p;
     Pane_SetRoot(p, 0);
@@ -749,7 +751,7 @@ extern "C" void GameSummary_BuildTeamLogos(void *arg0) {
     b[1] = *(u8 *)Match_GetAwayTeam();
     for (i = 0; i < 2; i++) {
         Math_ClearVec4(pos);
-        Layout_LoadPoint(pos, 0xB6, a[i]);
+        Layout_LoadPoint(pos, FILE_env_result, a[i]);
         r = (void *)TeamLogo_CreateForMatch((void *)Screen_GetLayer(arg0, 0xC), b[i], 3, ResultScreen_GetTeamSide(arg0, i), pos[0], pos[1]);
         *(void **)((u8 *)arg0 + i * 4 + 0x2B44) = r;
         Pane_SetRoot(r, 0);
@@ -770,18 +772,18 @@ extern "C" void GameSummary_BuildHeadToHead(void *arg0) {
         } else {
             hasFourth = 0;
         }
-        Screen_AddPicture(arg0, 0xB6, 0x4000946C, 0xC);
-        Screen_AddPicture(arg0, 0xB6, 0x400094B4, 0xC);
-        Screen_AddPicture(arg0, 0xB6, 0x400094FC, 0xC);
+        Screen_AddPicture(arg0, FILE_env_result, 0x4000946C, 0xC);
+        Screen_AddPicture(arg0, FILE_env_result, 0x400094B4, 0xC);
+        Screen_AddPicture(arg0, FILE_env_result, 0x400094FC, 0xC);
         if (*(s32 *)(self + 0x2B74) > 0) {
-            Screen_AddPicture(arg0, 0xB6, 0x40009544, 0xC);
+            Screen_AddPicture(arg0, FILE_env_result, 0x40009544, 0xC);
         }
         const s32 *src = places_1AE938;
         s32 ids[4] = { *src++, *src++, *src++, *src++ };
         f32 pos[3] __attribute__((aligned(16)));
         for (i = 0; i < 4; i++) {
             Math_ClearVec4(pos);
-            Layout_LoadPoint(pos, 0xB6, ids[i]);
+            Layout_LoadPoint(pos, FILE_env_result, ids[i]);
             if (i != 3 || hasFourth) {
                 *(void **)(self + i * 4 + 0x2B58) = GameSummary_CreateNumber(arg0, (void *)Screen_GetLayer(arg0, 0xC),
                     *(s32 *)(self + i * 4 + 0x2B68), 1, pos[0], pos[1]);
@@ -831,16 +833,16 @@ void GameSummary_BuildMatchLength(void *self_) {
     }
     Math_ClearVec4(v20);
     Math_ClearVec4(v10);
-    Layout_LoadPoint(v20, 0xB6, h_1AEA98);
-    Layout_LoadPoint(v10, 0xB6, mn_1AEA98);
+    Layout_LoadPoint(v20, FILE_env_result, h_1AEA98);
+    Layout_LoadPoint(v10, FILE_env_result, mn_1AEA98);
     if (a > 0) {
         *(void **)(self + 0x2B50) = GameSummary_CreateNumber(self, (void *)Screen_GetLayer(self, 0xC), a, 1, v20[0], v20[1]);
         *(void **)(self + 0x2B54) = GameSummary_CreateNumber(self, (void *)Screen_GetLayer(self, 0xC), b, 2, v10[0], v10[1]);
-        Screen_AddPictureGroup(self, 0xB6, m2_1AEA98, 0xC);
+        Screen_AddPictureGroup(self, FILE_env_result, m2_1AEA98, 0xC);
     } else {
         *(void **)(self + 0x2B50) = GameSummary_CreateNumber(self, (void *)Screen_GetLayer(self, 0xC), a, 1, v20[0], v20[1]);
         *(void **)(self + 0x2B54) = GameSummary_CreateNumber(self, (void *)Screen_GetLayer(self, 0xC), b, 1, v10[0], v10[1]);
-        Screen_AddPictureGroup(self, 0xB6, m3_1AEA98, 0xC);
+        Screen_AddPictureGroup(self, FILE_env_result, m3_1AEA98, 0xC);
     }
 }
 #pragma fp_contract off
@@ -892,7 +894,7 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
     self = (u8 *)self_;
     sub = self + 0x2C60;
     for (i = 0; i < 3; i++) {
-        ((V1AED00 *)(self + 0x2D50))->v10(Picture_AddFromFile(sub, 0xB6, a[i], b[i]));
+        ((V1AED00 *)(self + 0x2D50))->v10(Picture_AddFromFile(sub, FILE_env_result, a[i], b[i]));
     }
     if (((u8 *(*)(s32))Match_GetSide)(0)[0x803] != ((u8 *(*)(s32))Match_GetSide)(1)[0x803]) {
         V1AED v70;
@@ -902,20 +904,20 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
         order[2] = Match_GetDecisionPitcher(1);
         Math_ClearVec4(&v70);
         Math_ClearVec4(&v60);
-        Layout_LoadPoint(&v70, 0xB6, 0x400000E4);
-        Layout_LoadPoint(&v60, 0xB6, 0x400000E8);
+        Layout_LoadPoint(&v70, FILE_env_result, 0x400000E4);
+        Layout_LoadPoint(&v60, FILE_env_result, 0x400000E8);
         Math_ClearVec4(&vd[0]);
         Math_ClearVec4(&vd[1]);
         Math_ClearVec4(&vd[2]);
-        Layout_LoadPoint(&vd[0], 0xB6, gE_1AED00_0);
-        Layout_LoadPoint(&vd[1], 0xB6, gE_1AED00_1);
-        Layout_LoadPoint(&vd[2], 0xB6, gE_1AED00_2);
+        Layout_LoadPoint(&vd[0], FILE_env_result, gE_1AED00_0);
+        Layout_LoadPoint(&vd[1], FILE_env_result, gE_1AED00_1);
+        Layout_LoadPoint(&vd[2], FILE_env_result, gE_1AED00_2);
         Math_ClearVec4(&w[0]);
         Math_ClearVec4(&w[1]);
         Math_ClearVec4(&w[2]);
-        Layout_LoadPoint(&w[0], 0xB6, gD_1AED00_0);
-        Layout_LoadPoint(&w[1], 0xB6, gD_1AED00_1);
-        Layout_LoadPoint(&w[2], 0xB6, gD_1AED00_2);
+        Layout_LoadPoint(&w[0], FILE_env_result, gD_1AED00_0);
+        Layout_LoadPoint(&w[1], FILE_env_result, gD_1AED00_1);
+        Layout_LoadPoint(&w[2], FILE_env_result, gD_1AED00_2);
         {
             s32 ids3[3] = {g4_1AED00_0, g4_1AED00_1, g4_1AED00_2};
             for (n = 0; n < 3; n++) {
@@ -957,7 +959,7 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
                                 for (j = 0; j < 3; j++) {
                                     V1AED v20;
                                     Math_ClearVec4(&v20);
-                                    Layout_LoadPoint(&v20, 0xB6, ids4[j]);
+                                    Layout_LoadPoint(&v20, FILE_env_result, ids4[j]);
                                     o = Screen_CreatePanel((void *)sub, 1);
                                     Pane_SetRoot(o, 0);
                                     ((V1AED00 *)o)->v3C(pos[j], 34.0f);
@@ -965,7 +967,8 @@ extern "C" void GameSummary_BuildDecisionPitchers(void *self_) {
                                     s->x20[j] = o;
                                 }
                                 for (k = 0; k < 3; k++) {
-                                    s->x14[k] = Picture_AddFromFileAt(sub, 0xB6, (void *)ids3[k], v60.v[0] + w[k].v[0], y + w[k].v[1]);
+                                    s->x14[k] = Picture_AddFromFileAt(sub, FILE_env_result, (void *)ids3[k],
+                                        v60.v[0] + w[k].v[0], y + w[k].v[1]);
                                     s->x8[k] = GameSummary_CreateNumber(self, sub, tri[k], 1, v60.v[0] + vd[k].v[0], y + vd[k].v[1]);
                                 }
                             }
@@ -1001,9 +1004,9 @@ void GameSummary_BuildHomeRuns(void *arg0) {
     s32 id;
     f32 step;
 
-    ((L1AF204 *)(self + 0x2d50))->add(Picture_AddFromFile(mgr, 0xB6, total_1AF204, 0x400000E0));
+    ((L1AF204 *)(self + 0x2d50))->add(Picture_AddFromFile(mgr, FILE_env_result, total_1AF204, 0x400000E0));
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0xB6, 0x400000E4);
+    Layout_LoadPoint(pos, FILE_env_result, 0x400000E4);
     pos[1] += 111.0f;
     MatchHomeRunList_Create(list);
     GameSummary_ListHomeRuns(arg0, list, 0);
@@ -1111,8 +1114,8 @@ void GameSummary_BuildStadiumName(void *arg0) {
     f32 a[2] __attribute__((aligned(16)));
     s32 idx = Match_GetStadium();
     Math_ClearVec4(a);
-    Layout_LoadPoint(a, 0xB6, 0x400000A0);
-    Screen_AddPictureAt(arg0, 0xB6, (s32)gStadiumNamePictures[idx], 0xC, a[0], a[1]);
+    Layout_LoadPoint(a, FILE_env_result, 0x400000A0);
+    Screen_AddPictureAt(arg0, FILE_env_result, (s32)gStadiumNamePictures[idx], 0xC, a[0], a[1]);
 }
 
 int MatchHomeRunList_Add(void *, int);

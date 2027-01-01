@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/types.h"
@@ -308,9 +309,9 @@ extern "C" void Celebration_Open(void *arg0, void *arg1, void *arg2) {
 void Celebration_LoadFiles(u8 *arg0) {
     *(u8 *)(arg0 + 0x1A09) = 0;
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0x458);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBFF);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBF8);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_victorydemo);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_PWM_light_desc);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_PWM_mdl_main_Extra);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
 typedef struct { u8 player; u8 pad1[5]; } Slot752DE4;
@@ -520,9 +521,9 @@ extern "C" void Celebration_Update(Self7531F4 *self) {
                 v.Set(0.0f, 0.0f, 0.0f, 1.0f);
                 self->f1B08 = PictureGroup_New(self);
                 PictureGroup_SetParent(self->f1B08, Engine_GetRootNode());
-                PictureGroup_Load(self->f1B08, 0x458, a.v[self->f1A20]);
-                Layout_LoadPoint(&v, 0x458, 0x40060710);
-                PictureGroup_SetPosXYByData(self->f1B08, 0x458, v.x, v.y, b.v[self->f1A20]);
+                PictureGroup_Load(self->f1B08, FILE_victorydemo, a.v[self->f1A20]);
+                Layout_LoadPoint(&v, FILE_victorydemo, 0x40060710);
+                PictureGroup_SetPosXYByData(self->f1B08, FILE_victorydemo, v.x, v.y, b.v[self->f1A20]);
                 self->f1A6C = 0;
                 self->f1AE8 = 0;
             }
@@ -591,7 +592,7 @@ void fn_1_753544(void) {
 void Celebration_Build(u8 *p) {
     FieldScene_Build(p);
     FieldScene_CreateNodes(p, 1);
-    RecordedCamera_Load(p + 0x1a30, 0x458, 0x400e1aa0);
+    RecordedCamera_Load(p + 0x1a30, FILE_victorydemo, 0x400e1aa0);
     *(float *)(p + 0x1aa8) = 0.38f;
     ModelSet_Init(p + 0x70, ((Celebration *)p)->unk48, 0);
     CelebrationCast_Create(p + 0x1ab0, p + 0x70);
@@ -617,7 +618,7 @@ extern "C" void Celebration_BuildPennant(S7535E4 *arg0) {
     }
     arg0->unk1B10 = p;
     Screen_AttachNode(p, (void *)arg0->unk54);
-    Load7535E4(arg0->unk1B10, 0x458, 0x40000038);
+    Load7535E4(arg0->unk1B10, FILE_victorydemo, 0x40000038);
     ModelNode_SetRenderState(arg0->unk1B10, handle);
     if (handle) {
         Call17B4B0_v08(handle);

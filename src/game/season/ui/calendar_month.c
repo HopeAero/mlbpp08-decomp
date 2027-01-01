@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -1415,22 +1416,22 @@ extern "C" void CalendarDay_Build(void *arg0) {
     VemarkPictures base;
     Math_ClearVec4(&pos);
     Math_ClearVec4(&base);
-    Layout_LoadPoint(&base, 0x6a0, panelPlace);
-    self->title = Picture_AddFromFile(self, 0x6a0, titlePictures_1559E8[4], 0);
+    Layout_LoadPoint(&base, FILE_season_schedule, panelPlace);
+    self->title = Picture_AddFromFile(self, FILE_season_schedule, titlePictures_1559E8[4], 0);
     self->face = (V625A48 *)SeasonTeamCell_New(self, 1, 0);
     Pane_SetRoot(self->face, 0);
-    Layout_LoadPoint(&pos, 0x6a0, facePlace_155A34);
+    Layout_LoadPoint(&pos, FILE_season_schedule, facePlace_155A34);
     Pane_SetPos(self->face, (void *)&((VemarkPictures (*)(VemarkPictures &, VemarkPictures &))Vec_Subtract)(pos, base));
     self->face->v58(0);
     self->face->setVisible(0);
-    Layout_LoadPoint(&pos, 0x6a0, framePlace_155A38);
+    Layout_LoadPoint(&pos, FILE_season_schedule, framePlace_155A38);
     for (i = 0; i < 2; i++) {
         part = Make625A48(Memory_New(0x100));
         self->frames[i] = part;
         Screen_AttachNode(part, self);
         Pane_SetRoot(part, 0);
         Picture_SetAutoPos(part, 0);
-        Picture_Load(part, 0x6a0, framePictures_155A00[i]);
+        Picture_Load(part, FILE_season_schedule, framePictures_155A00[i]);
         Pane_SetPos(part, (void *)&((VemarkPictures (*)(VemarkPictures &, VemarkPictures &))Vec_Subtract)(pos, base));
         part->setVisible(0);
     }
@@ -1439,19 +1440,19 @@ extern "C" void CalendarDay_Build(void *arg0) {
     NumberText_SetValue(self->number, 0, 1, 0);
     NumberText_SetColor(self->number, 3);
     NumberText_SetAlign(self->number, 1);
-    Layout_LoadPoint(&pos, 0x6a0, numberPlace_155A3C);
+    Layout_LoadPoint(&pos, FILE_season_schedule, numberPlace_155A3C);
     Pane_SetPos(self->number, (void *)&((VemarkPictures (*)(VemarkPictures &, VemarkPictures &))Vec_Subtract)(pos, base));
     self->number->setVisible(0);
-    self->label = Picture_AddFromFile(self, 0x6a0, titlePictures_1559E8[5], 0);
+    self->label = Picture_AddFromFile(self, FILE_season_schedule, titlePictures_1559E8[5], 0);
     ((V625A48 *)self->label)->setVisible(0);
-    Layout_LoadPoint(&pos, 0x6a0, markPlace_155A40);
+    Layout_LoadPoint(&pos, FILE_season_schedule, markPlace_155A40);
     for (j = 0; j < 10; j++) {
         part = Make625A48((void *)Memory_NewInHeap(0x100, 1));
         self->marks[j] = part;
         Screen_AttachNode(part, self);
         Pane_SetRoot(part, 0);
         Picture_SetAutoPos(part, 0);
-        Picture_Load(part, 0x6a0, markPictures_155A08[j]);
+        Picture_Load(part, FILE_season_schedule, markPictures_155A08[j]);
         Pane_SetPos(part, (void *)&((VemarkPictures (*)(VemarkPictures &, VemarkPictures &))Vec_Subtract)(pos, base));
         part->setVisible(0);
     }
@@ -1486,7 +1487,7 @@ extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
     u8 *arg0 = (u8 *)a0;
     s32 arg1 = (s32)a1;
     ((L62E_VObj *)*(void **)(arg0 + 0xDC))->vf10(1);
-    Picture_Load(*(void **)(arg0 + 0xDC), 0x6A0, titlePictures_1559E8[arg2]);
+    Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_schedule, titlePictures_1559E8[arg2]);
     ((L62E_VObj *)*(void **)(arg0 + 0xE8))->vf10(1);
     NumberText_SetValue(*(void **)(arg0 + 0xE8), arg1, 1, 0);
     if (arg3 != 0x2C) {
@@ -1502,7 +1503,7 @@ extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void CalendarDay_SetNoGame(u8 *arg0, void *arg1) {
-    Picture_Load(((CalendarDay *)arg0)->unkDC, 0x6A0, titlePictures_1559E8[0]);
+    Picture_Load(((CalendarDay *)arg0)->unkDC, FILE_season_schedule, titlePictures_1559E8[0]);
     (*(L62E_VObj **)(arg0 + 0xE8))->vf10(1);
     NumberText_SetValue(*(void **)(arg0 + 0xE8), (s32)arg1, 1, 0);
 }
@@ -1520,7 +1521,7 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg2, 2, 0);
     }
     if (arg3 != 0) {
-        Picture_Load(((CalendarDay *)arg0)->unkDC, 0x6A0, titlePictures_1559E8[1]);
+        Picture_Load(((CalendarDay *)arg0)->unkDC, FILE_season_schedule, titlePictures_1559E8[1]);
     }
     found = 0;
     for (i = 9; i >= 0; i--) {
@@ -1625,13 +1626,13 @@ extern "C" void CalendarMonth_CreateParts(void *arg0, void *arg1) {
     Math_ClearVec4(&v);
     self->h3c = ((void *(*)(void *))CalendarTitle_New)(a1);
     Pane_SetRoot(self->h3c, 0);
-    Layout_LoadPoint(&v, 0x6a0, d[1]);
+    Layout_LoadPoint(&v, FILE_season_schedule, d[1]);
     Pane_SetPos(self->h3c, &v);
     self->h40 = ((void *(*)(void *))CalendarDayInfo_New)(a1);
     Pane_SetRoot(self->h40, 0);
-    Layout_LoadPoint(&v, 0x6a0, d[2]);
+    Layout_LoadPoint(&v, FILE_season_schedule, d[2]);
     Pane_SetPos(self->h40, &v);
-    Layout_LoadPoint(&v, 0x6a0, d[3]);
+    Layout_LoadPoint(&v, FILE_season_schedule, d[3]);
     p = ((void *(*)(void *))CalendarDayGrid_New)(a1);
     self->h44 = p;
     Pane_SetRoot(p, 0);
@@ -1643,7 +1644,7 @@ extern "C" void CalendarMonth_CreateParts(void *arg0, void *arg1) {
     self->h48 = CursorFrame_New(self->h38, 0);
     Pane_SetRoot(self->h48, 0);
     CursorFrame_SetKind(self->h48, 1);
-    CursorFrame_FitPictureFromFile(self->h48, 0x6a0, d[0], 1);
+    CursorFrame_FitPictureFromFile(self->h48, FILE_season_schedule, d[0], 1);
     self->h4c = Make62620Cb(Memory_New(0x6c));
     ListCursor_InitGrid(self->h4c, 0x25, 7, 1, 0);
     s32 a = Season_GetMonth(Season_GetCalendar());
@@ -1800,10 +1801,10 @@ void CalendarMonth_PlaceCursorFrame(void *arg0)
     s32 sx, sy;
 
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0x6A0, d[4]);
-    SeasonLayout_GetIntegerBounds(a, 0x6A0, d[4], d[5]);
+    Layout_LoadPoint(v, FILE_season_schedule, d[4]);
+    SeasonLayout_GetIntegerBounds(a, FILE_season_schedule, d[4], d[5]);
     sx = Rect_GetWidth(a);
-    SeasonLayout_GetIntegerBounds(b, 0x6A0, d[4], d[6]);
+    SeasonLayout_GetIntegerBounds(b, FILE_season_schedule, d[4], d[6]);
     sy = Rect_GetHeight(b);
     {
         f32 y = v[1] + (f32)(sy * ListCursor_GetRow(((CalendarMonth *)arg0)->unk4C));

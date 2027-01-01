@@ -1,5 +1,6 @@
 /* Functions from 0x0005791C to 0x00063E10 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -778,8 +779,8 @@ extern "C" void ArrangeTeamsMenu_SetStep(void *self_, s32 state) {
             Q(0x39E4)->v44(b);
             Math_ClearVec4(&v0);
             Math_ClearVec4(&v1);
-            Layout_LoadPoint(&v0, 0xA88, 0x400001E8);
-            Layout_LoadPoint(&v1, 0xA88, 0x400001EC);
+            Layout_LoadPoint(&v0, FILE_env_arrange_top, 0x400001E8);
+            Layout_LoadPoint(&v1, FILE_env_arrange_top, 0x400001EC);
             Pane_SetPosXY(self + 0x35F0, v0.x, v0.y);
             Pane_SetPosXY(self + 0x36F0, v1.x, v1.y);
             self[0x37F4] = 0;
@@ -795,8 +796,8 @@ extern "C" void ArrangeTeamsMenu_SetStep(void *self_, s32 state) {
             ((S589F8 *)self)->m3510.v10(1);
             Math_ClearVec4(&v2);
             Math_ClearVec4(&v3);
-            Layout_LoadPoint(&v2, 0xA88, 0x400001F0);
-            Layout_LoadPoint(&v3, 0xA88, 0x400001F4);
+            Layout_LoadPoint(&v2, FILE_env_arrange_top, 0x400001F0);
+            Layout_LoadPoint(&v3, FILE_env_arrange_top, 0x400001F4);
             Pane_SetPosXY(self + 0x35F0, v2.x, v2.y);
             Pane_SetPosXY(self + 0x36F0, v3.x, v3.y);
             self[0x37F4] = 0;
@@ -846,15 +847,15 @@ void ArrangeTeamsMenu_DrawAnswerCursor(void *arg0) {
     mode = ((ArrangeTeamsMenu *)arg0)->unk2938;
     if (mode == 3) {
         if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
-            Layout_LoadPoint(a, 0xA88, 0x400001C0);
+            Layout_LoadPoint(a, FILE_env_arrange_top, 0x400001C0);
         } else {
-            Layout_LoadPoint(a, 0xA88, 0x400001C4);
+            Layout_LoadPoint(a, FILE_env_arrange_top, 0x400001C4);
         }
     } else if (mode == 4) {
         if (((ArrangeTeamsMenu *)arg0)->unk37F4 != 0) {
-            Layout_LoadPoint(a, 0xA88, 0x400001C8);
+            Layout_LoadPoint(a, FILE_env_arrange_top, 0x400001C8);
         } else {
-            Layout_LoadPoint(a, 0xA88, 0x400001CC);
+            Layout_LoadPoint(a, FILE_env_arrange_top, 0x400001CC);
         }
     }
     Pane_SetPosXY(((ArrangeTeamsMenu *)arg0)->unk37F0, a[0], a[1]);
@@ -911,12 +912,12 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     V58FF8 v90, v80, v70, v60, v50, v40, v30, v20, v10;
     void *o;
 
-    fn_1_E5030(p, 0xa88, lbl_1_data_5240);
+    fn_1_E5030(p, FILE_env_arrange_top, lbl_1_data_5240);
     ArrangeTeamsMenu_BuildTabs(p);
     Math_ClearVec4(&v70);
     Math_ClearVec4(&v60);
-    Layout_LoadPoint(&v70, 0xa88, 0x400001e0);
-    Layout_LoadPoint(&v60, 0xa88, 0x400001e4);
+    Layout_LoadPoint(&v70, FILE_env_arrange_top, 0x400001e0);
+    Layout_LoadPoint(&v60, FILE_env_arrange_top, 0x400001e4);
     o = Screen_CreatePanel((void *)Screen_GetLayer(p, 0xb), 1);
     *(void **)(p + 0x29a8) = o;
     Pane_SetRoot(o, 0);
@@ -930,24 +931,24 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     Math_ClearVec4(&v50);
     Math_ClearVec4(&v40);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(&v50, 0xa88, 0x400001d8);
-        Layout_LoadPoint(&v40, 0xa88, 0x400001dc);
+        Layout_LoadPoint(&v50, FILE_env_arrange_top, 0x400001d8);
+        Layout_LoadPoint(&v40, FILE_env_arrange_top, 0x400001dc);
     } else {
-        Layout_LoadPoint(&v50, 0xa88, 0x400001b0);
-        Layout_LoadPoint(&v40, 0xa88, 0x400001b4);
+        Layout_LoadPoint(&v50, FILE_env_arrange_top, 0x400001b0);
+        Layout_LoadPoint(&v40, FILE_env_arrange_top, 0x400001b4);
     }
     o = ((void *(*)(s32, s32))Input_GetButtonPicture)(4, 0);
-    Screen_AddPictureAt(p, 0x1f, (s32)o, 0xb, v50.x, v50.y);
+    Screen_AddPictureAt(p, FILE_env_common, (s32)o, 0xb, v50.x, v50.y);
     o = ((void *(*)(s32, s32))Input_GetButtonPicture)(5, 0);
-    Screen_AddPictureAt(p, 0x1f, (s32)o, 0xb, v40.x, v40.y);
+    Screen_AddPictureAt(p, FILE_env_common, (s32)o, 0xb, v40.x, v40.y);
     Math_ClearVec4(&v30);
     Math_ClearVec4(&v20);
     if (Input_IsWiiRemote(0) == 1) {
-        Layout_LoadPoint(&v30, 0xa88, 0x400001d0);
-        Layout_LoadPoint(&v20, 0xa88, 0x400001d4);
+        Layout_LoadPoint(&v30, FILE_env_arrange_top, 0x400001d0);
+        Layout_LoadPoint(&v20, FILE_env_arrange_top, 0x400001d4);
     } else {
-        Layout_LoadPoint(&v30, 0xa88, 0x400001b8);
-        Layout_LoadPoint(&v20, 0xa88, 0x400001bc);
+        Layout_LoadPoint(&v30, FILE_env_arrange_top, 0x400001b8);
+        Layout_LoadPoint(&v20, FILE_env_arrange_top, 0x400001bc);
     }
     *(void **)(p + 0x29b0) = Screen_CreateButtonIcon((void *)Screen_GetLayer(p, 0xb), 0);
     *(void **)(p + 0x29b4) = Screen_CreateButtonIcon((void *)Screen_GetLayer(p, 0xb), 1);
@@ -956,7 +957,7 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     Pane_SetPosXY(OB(0x29b0), v30.x, v30.y);
     Pane_SetPosXY(OB(0x29b4), v20.x, v20.y);
     Math_ClearVec4(&v10);
-    Layout_LoadPoint(&v10, 0xa88, 0x400001f8);
+    Layout_LoadPoint(&v10, FILE_env_arrange_top, 0x400001f8);
     o = TeamGrid_New(p, (void *)Screen_GetLayer(p, 0xb), 4, 0xa, 4, 0x92, 0, 1, F(0x18));
     *(void **)(p + 0x29b8) = o;
     fn_1_3EAEC(o, 0);
@@ -982,18 +983,18 @@ void ArrangeTeamsMenu_BuildParts(void * p_) {
     Pane_SetRoot(p + 0x35f0, 0);
     Screen_AttachNode(p + 0x36f0, p + 0x3510);
     Pane_SetRoot(p + 0x36f0, 0);
-    Picture_Load(p + 0x35f0, 0x1f, 0x40099034);
-    Picture_Load(p + 0x36f0, 0x1f, 0x4009907c);
+    Picture_Load(p + 0x35f0, FILE_env_common, 0x40099034);
+    Picture_Load(p + 0x36f0, FILE_env_common, 0x4009907c);
     ((C58FF8 *)(p + 0x3510))->m2(0);
     Screen_AttachNode(p + 0x3800, (void *)Screen_GetLayer(p, 0xb));
     Pane_SetRoot(p + 0x3800, 0);
     Screen_AttachNode(p + 0x38e0, p + 0x3800);
     Pane_SetRoot(p + 0x38e0, 0);
-    Picture_Load(p + 0x38e0, 0xa88, 0x4000260c);
+    Picture_Load(p + 0x38e0, FILE_env_arrange_top, 0x4000260c);
     Math_ClearVec4(&v80);
     Math_ClearVec4(&v90);
-    Layout_LoadPoint(&v80, 0xa88, 0x40000208);
-    Layout_LoadPoint(&v90, 0xa88, 0x4000020c);
+    Layout_LoadPoint(&v80, FILE_env_arrange_top, 0x40000208);
+    Layout_LoadPoint(&v90, FILE_env_arrange_top, 0x4000020c);
     o = TeamCell_Create(p + 0x3800, 0, 1);
     *(void **)(p + 0x39e0) = o;
     Pane_SetRoot(o, 0);
@@ -1054,7 +1055,8 @@ extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
 const u32 lbl_1_rodata_3870[12] = {
-    31, 1671, 3037, 2696, 537, 0, 0, 0x3f800000, 0x43ea0000, 0x433d0000, 0x42cc0000, 0
+    FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_top, FILE_env_arrange_teamflag, 0, 0,
+    0x3f800000, 0x43ea0000, 0x433d0000, 0x42cc0000, 0
 };
 
 /* Creates the three tabs: edit, delete and copy. */
@@ -1069,18 +1071,18 @@ void ArrangeTeamsMenu_BuildTabs(u8 *self) {
     int i;
     for (i = 0; i < 3; i++, o++) {
         o->res[0] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(o->res[0], 0xA88, tbl[i][1]);
-        SurfBuilder_AddGroup(o->res[0], 0xA88, tbl[i][3]);
+        SurfBuilder_AddGroup(o->res[0], FILE_env_arrange_top, tbl[i][1]);
+        SurfBuilder_AddGroup(o->res[0], FILE_env_arrange_top, tbl[i][3]);
         Screen_AttachNode(o->sub[0], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[0], 0);
         Picture_SetData(o->sub[0], SurfBuilder_Build(o->res[0], 1));
         o->res[1] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(o->res[1], 0xA88, tbl[i][2]);
+        SurfBuilder_AddGroup(o->res[1], FILE_env_arrange_top, tbl[i][2]);
         Screen_AttachNode(o->sub[1], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[1], 0);
         Picture_SetData(o->sub[1], SurfBuilder_Build(o->res[1], 1));
         o->res[2] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(o->res[2], 0xA88, tbl[i][0]);
+        SurfBuilder_AddGroup(o->res[2], FILE_env_arrange_top, tbl[i][0]);
         Screen_AttachNode(o->sub[2], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(o->sub[2], 0);
         Picture_SetData(o->sub[2], SurfBuilder_Build(o->res[2], 1));
@@ -1109,7 +1111,7 @@ void ArrangeTeamsMenu_DrawTabs(u8 *arg0) {
 void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1) {
     L597EC_Tbl t = *(L597EC_Tbl *)lbl_1_rodata_38E0;
     SurfBuilder_Clear(((ArrangeTeamsMenu *)arg0)->unk2BC0);
-    SurfBuilder_AddGroup(((ArrangeTeamsMenu *)arg0)->unk2BC0, 0xA88, t.v[arg1]);
+    SurfBuilder_AddGroup(((ArrangeTeamsMenu *)arg0)->unk2BC0, FILE_env_arrange_top, t.v[arg1]);
     Picture_SetData((char *)arg0 + 0x29C0, SurfBuilder_Build(((ArrangeTeamsMenu *)arg0)->unk2BC0, 1));
     ((ArrangeTeamsMenu *)arg0)->unk3500 = arg1;
 }
@@ -1119,7 +1121,7 @@ void ArrangeTeamsMenu_SetNotice(void *arg0, s32 arg1) {
 extern "C" void ArrangeTeamsMenu_DrawTitle(void *arg0, s32 arg1) {
     L598A0_Tbl t = *(L598A0_Tbl *)lbl_1_rodata_3900;
     ((L59A28_VObj *)((char *)arg0 + 0x2AC0))->vf10(1);
-    Picture_Load(&((ArrangeTeamsMenu *)arg0)->unk2AC0, 0xA88, t.v[arg1]);
+    Picture_Load(&((ArrangeTeamsMenu *)arg0)->unk2AC0, FILE_env_arrange_top, t.v[arg1]);
 }
 #pragma cplusplus reset
 
@@ -1315,13 +1317,13 @@ extern "C" int DeleteTeamMenu_SelectOption(void *arg0) {
 extern "C" void DeleteTeamMenu_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    Layout_LoadPoint(v, 0xA99, 0x40023AF0U);
+    Layout_LoadPoint(v, FILE_env_arrange_main, 0x40023AF0U);
     ((DeleteTeamMenu *)arg0)->panel = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(((DeleteTeamMenu *)arg0)->panel, 0);
     ((fn_1_59E98_Obj *)((DeleteTeamMenu *)arg0)->panel)->vf3C(lbl_1_rodata_3910, lbl_1_rodata_3914);
     Pane_SetPosXY(((DeleteTeamMenu *)arg0)->panel, v[0], v[1]);
-    Screen_AddPictureGroup(arg0, 0xA99, 0x40023F54, 0xC);
-    Screen_AddPictureGroup(arg0, 0xA99, 0x40023EE8, 0xC);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_main, 0x40023F54, 0xC);
+    Screen_AddPictureGroup(arg0, FILE_env_arrange_main, 0x40023EE8, 0xC);
     ((DeleteTeamMenu *)arg0)->buttonIcon = Screen_CreateButtonIcon((void *)Screen_GetLayer(arg0, 5), 3);
     Pane_SetRoot(((DeleteTeamMenu *)arg0)->buttonIcon, 0);
 }
@@ -1334,9 +1336,9 @@ void DeleteTeamMenu_DrawCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     if (((DeleteTeamMenu *)arg0)->unk3310 != 0) {
-        Layout_LoadPoint(a, 0xA99, 0x40023AF4);
+        Layout_LoadPoint(a, FILE_env_arrange_main, 0x40023AF4);
     } else {
-        Layout_LoadPoint(a, 0xA99, 0x40023AF8);
+        Layout_LoadPoint(a, FILE_env_arrange_main, 0x40023AF8);
     }
     Pane_SetPosXY(((DeleteTeamMenu *)arg0)->buttonIcon, a[0], a[1]);
 }
@@ -1405,11 +1407,11 @@ extern "C" void UniformNumberMenu_Init(void *arg0) {
 /* Asks for the files of the uniform number screen. */
 void UniformNumberMenu_LoadFiles(void *arg0) {
     SeasonUniformNumberMenu_RequestFiles(arg0);
-    Scene_AddFile(Scene_GetManager(), 0x29);
-    Scene_AddFile(Scene_GetManager(), 0x689);
-    Scene_AddFile(Scene_GetManager(), 0xADF);
-    Scene_AddFile(Scene_GetManager(), 0x29F);
-    Scene_AddFile(Scene_GetManager(), 0x7BF);
+    Scene_AddFile(Scene_GetManager(), FILE_season_common);
+    Scene_AddFile(Scene_GetManager(), FILE_env_ability_chr);
+    Scene_AddFile(Scene_GetManager(), FILE_season_pawa_code);
+    Scene_AddFile(Scene_GetManager(), FILE_env_ability_plate);
+    Scene_AddFile(Scene_GetManager(), FILE_env_special_ability);
 }
 
 /* Builds the uniform number screen. */

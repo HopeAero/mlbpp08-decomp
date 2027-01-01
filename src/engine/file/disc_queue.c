@@ -1143,9 +1143,9 @@ extern "C" void SurfBuilder_AddSurfAtPos(s32 *arg0, s32 arg1, s16 *__restrict po
 
 #pragma cplusplus on
 extern "C" void *Picture_ResolveData(s32, u32);
-extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 arg1, s32 arg2) {
+extern "C" void SurfBuilder_AddFromFile(s32 *arg0, s32 file, s32 offset) {
     s32 *n;
-    s32 e = (s32)Picture_ResolveData(arg1, (s32)arg2);
+    s32 e = (s32)Picture_ResolveData(file, (s32)offset);
     if (e != 0) {
         if (arg0[2] == 0) {
             ((u8 *)arg0)[0x1CC] = *(u16 *)(e + 0x14) & 1;
@@ -1199,9 +1199,9 @@ extern "C" void SurfBuilder_AddFromFileAtPlace(s32 *arg0, s32 a, s32 b, s32 c, s
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void SurfBuilder_AddGroup(s32 *arg0, s32 arg1, s32 arg2) {
+extern "C" void SurfBuilder_AddGroup(s32 *arg0, s32 file, s32 arg2) {
     s32 *n;
-    u8 *group = (u8 *)PictureGroup_ResolveData(arg1, arg2);
+    u8 *group = (u8 *)PictureGroup_ResolveData(file, arg2);
     s32 i, offset;
 
     for (i = 0, offset = 0; i < group[0xC]; offset += 4, ++i) {

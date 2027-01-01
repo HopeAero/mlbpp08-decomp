@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -857,7 +858,8 @@ extern "C" void SeasonFieldViewMenu_Init(Obj661704 *arg0) {
 #pragma cplusplus reset
 
 /* files that the screen loads, ended by 0 */
-const s32 files65F798[6] = { 0x49C, 0x13A, 0x9D8, 0x689, 0xADF, 0 };
+const s32 files65F798[6] = { FILE_season_practice_motion, FILE_season_practice, FILE_season_shop, FILE_env_ability_chr,
+    FILE_season_pawa_code, 0 };
 /* Loads the resources for the Season field display. */
 void SeasonFieldViewMenu_RequestFiles(void *arg0) {
     SeasonFieldMenu_LoadFiles(arg0);
@@ -911,7 +913,7 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     void *p;
     SeasonFieldMenu_Build(self);
     SeasonAutoPractice_Open();
-    ((void (*)(void *, s32, s32 *))SeasonLayout_GetPictureBoundsByPair)(&v1, 0x13A, lbl_1_data_15A4B8);
+    ((void (*)(void *, s32, s32 *))SeasonLayout_GetPictureBoundsByPair)(&v1, FILE_season_practice, lbl_1_data_15A4B8);
     ((void (*)(void *, void *, int))SeasonFieldMenu_SetViewFrame)(self, &v1, 3);
     SeasonFieldMenu_CopyView(self, 0x16, 3);
     NodeHolder_Set(self + 0x2BB4, Node_AddChild(*(void **)(void *)SeasonFieldMenu_GetViews(self)));
@@ -924,11 +926,11 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     Pane_SetClipping(NodeHolder_Access(self + 0x2BB8), 1);
     WindowHolder_Set(self + 0x2BC4, ((void *(*)(void *))Window_New)(NodeHolder_Get(self + 0x2BB4)));
     Pane_SetRoot(WindowHolder_Access(self + 0x2BC4), 0);
-    Window_AddText(WindowHolder_Access(self + 0x2BC4), 0x13A, lbl_1_data_15A4B0, 0, 0);
+    Window_AddText(WindowHolder_Access(self + 0x2BC4), FILE_season_practice, lbl_1_data_15A4B0, 0, 0);
     Pane_AddY(WindowHolder_Access(self + 0x2BC4), 1.0f);
     SeasonFieldViewOptionsHolder_Replace((void *)(self + 0x2BC8), (void *)((void *(*)(void *))SeasonPracticeMenu_New)(NodeHolder_Get(self + 0x2BB8)));
     Pane_SetRoot((void *)SeasonFieldViewOptionsHolder_Get((int *)(self + 0x2BC8)), 0);
-    SeasonLayout_GetPicturePosition(&v2, 0x13A, lbl_1_data_15A4C0);
+    SeasonLayout_GetPicturePosition(&v2, FILE_season_practice, lbl_1_data_15A4C0);
     Pane_SetPos((void *)SeasonFieldViewOptionsHolder_Get((int *)(self + 0x2BC8)), &v2);
     x = kx65F850;
     y = ky65F850;
@@ -948,7 +950,7 @@ void SeasonFieldViewMenu_Build(u8 *self) {
     *(void **)(self + 0x2BD8) = ((void *(*)(void *, void *, void *))SeasonPracticePlayerList_New)(self, NodeHolder_Get(self + 0x2BBC), (void *)SeasonFieldMenu_GetViews(self));
     ((SeasonFieldViewMenu *)self)->seasonPracticePlayerCard = p = ((void *(*)(void *, void *))SeasonPracticePlayerCard_New)(self, NodeHolder_Get(self + 0x2BB8));
     ((int (*)(void *, int))SeasonPracticePlayerCard_SetVisible)(p, 0);
-    SeasonLayout_GetPicturePosition(&v3, 0x13A, lbl_1_data_15A4C0);
+    SeasonLayout_GetPicturePosition(&v3, FILE_season_practice, lbl_1_data_15A4C0);
     ((void (*)(void *, void *))SeasonPracticePlayerCard_SetPos)(((SeasonFieldViewMenu *)self)->seasonPracticePlayerCard, &v3);
     ((void (*)(void *, int))SeasonPracticePlayerCard_SetMenu)(((SeasonFieldViewMenu *)self)->seasonPracticePlayerCard, SeasonFieldViewOptionsHolder_Access((int *)(self + 0x2BC8)));
     ((void (*)(void *, void *))SeasonPracticeBoard_SetPlayerCard)((void *)((SeasonFieldViewMenu *)self)->unk2BD8, ((SeasonFieldViewMenu *)self)->seasonPracticePlayerCard);
@@ -1823,7 +1825,7 @@ void SeasonRosterCheckMenu_PlayRosterCheckSound(void)
     Sound_PlayEffect(Engine_GetSound(), 0x408);
 }
 
-__declspec(section ".rodata") static Unk8_6617B0 lbl_1_rodata_403B8 = { 1643, 0 };
+__declspec(section ".rodata") static Unk8_6617B0 lbl_1_rodata_403B8 = { FILE_season_event, 0 };
 /* Loads the resources for the Season setup completion screen. */
 void SeasonSetupFinishMenu_RequestFiles(void *arg0) {
     Unk8_6617B0 s = lbl_1_rodata_403B8;

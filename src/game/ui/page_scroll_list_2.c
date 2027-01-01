@@ -570,12 +570,12 @@ extern void SeasonLayout_GetPicturePosition(void *, void *, s32);
 #pragma dont_inline reset
 
 /* Creates and positions a scroll bar using two layout coordinates. */
-void ScrollListBase_AddScrollBarByIds(void *arg0, void *arg1, void *arg2, s32 arg3) {
+void ScrollListBase_AddScrollBarByIds(void *arg0, void *file, void *arg2, s32 arg3) {
     f32 v[4] __attribute__((aligned(16)));
-    void *r = *(s32 *)((u8 *)arg0 + 0xA4) == 0 ? SeasonLayout_GetMarkerHeightByPair(arg1, arg2) : (void *)SeasonLayout_GetMarkerWidthByPair((s32)arg1, arg2);
+    void *r = *(s32 *)((u8 *)arg0 + 0xA4) == 0 ? SeasonLayout_GetMarkerHeightByPair(file, arg2) : (void *)SeasonLayout_GetMarkerWidthByPair((s32)file, arg2);
     ScrollListBase_AddScrollBar(arg0, r);
     if (arg3 != 0) {
-        SeasonLayout_GetPicturePosition(v, arg1, *(s32 *)arg2);
+        SeasonLayout_GetPicturePosition(v, file, *(s32 *)arg2);
         Pane_SetPos(ScrollListBase_GetScrollBarNode(arg0), v);
     }
 }

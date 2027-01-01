@@ -1,5 +1,6 @@
 /* Functions from 0x0008843C to 0x00089124 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -235,20 +236,20 @@ extern "C" void PitchList_SetPitcher(void *arg0, void *player, bool mirrored) {
         self->icons[i].show(0);
         self->icons[second].show(0);
         if (self->shown[i] != 0 && self->shown[second] != 0) {
-            Picture_Load(&self->icons[i], 0x78, s_icons_887A0[self->mirrored][i]);
+            Picture_Load(&self->icons[i], FILE_env_game, s_icons_887A0[self->mirrored][i]);
             Picture_SetPalettes(&self->icons[i], &self->palettes[0]);
-            pos = Layout_GetPlace(0x78, s_pairPlaces_887A0[self->mirrored][i]);
+            pos = Layout_GetPlace(FILE_env_game, s_pairPlaces_887A0[self->mirrored][i]);
             Pane_SetPosXY(&self->icons[i], pos[0], pos[1]);
             self->icons[i].show(1);
-            Picture_Load(&self->icons[second], 0x78, s_icons_887A0[self->mirrored][i]);
+            Picture_Load(&self->icons[second], FILE_env_game, s_icons_887A0[self->mirrored][i]);
             Picture_SetPalettes(&self->icons[second], &self->palettes[1]);
-            pos = Layout_GetPlace(0x78, s_pairPlaces_887A0[self->mirrored][second]);
+            pos = Layout_GetPlace(FILE_env_game, s_pairPlaces_887A0[self->mirrored][second]);
             Pane_SetPosXY(&self->icons[second], pos[0], pos[1]);
             self->icons[second].show(1);
         } else if (self->shown[i] != 0) {
-            Picture_Load(&self->icons[i], 0x78, s_icons_887A0[self->mirrored][i]);
+            Picture_Load(&self->icons[i], FILE_env_game, s_icons_887A0[self->mirrored][i]);
             Picture_SetPalettes(&self->icons[i], &self->palettes[0]);
-            pos = Layout_GetPlace(0x78, s_singlePlaces_887A0[self->mirrored][i]);
+            pos = Layout_GetPlace(FILE_env_game, s_singlePlaces_887A0[self->mirrored][i]);
             Pane_SetPosXY(&self->icons[i], pos[0], pos[1]);
             self->icons[i].show(1);
         }
@@ -302,16 +303,16 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
         self->chosenIcon.show(1);
         self->level->show(1);
         if (chosen <= 6) {
-            Picture_Load(&self->chosenIcon, 0x78, s_icons_887A0[self->mirrored][chosen - 1]);
+            Picture_Load(&self->chosenIcon, FILE_env_game, s_icons_887A0[self->mirrored][chosen - 1]);
             Picture_SetPalettes(&self->chosenIcon, &self->palettes[0]);
             if (self->shown[chosen - 1 + 6] != 0) {
-                pos = Layout_GetPlace(0x78, s_pairPlaces_887A0[self->mirrored][chosen - 1]);
+                pos = Layout_GetPlace(FILE_env_game, s_pairPlaces_887A0[self->mirrored][chosen - 1]);
                 Pane_SetPosXY(&self->chosenIcon, pos[0], pos[1]);
             } else {
-                pos = Layout_GetPlace(0x78, s_singlePlaces_887A0[self->mirrored][chosen - 1]);
+                pos = Layout_GetPlace(FILE_env_game, s_singlePlaces_887A0[self->mirrored][chosen - 1]);
                 Pane_SetPosXY(&self->chosenIcon, pos[0], pos[1]);
             }
-            Picture_Load(&self->flash, 0x78, s_icons_887A0[self->mirrored][chosen - 1]);
+            Picture_Load(&self->flash, FILE_env_game, s_icons_887A0[self->mirrored][chosen - 1]);
             Picture_SetPalettes(&self->flash, &self->palettes[2]);
             if (chosen != 1) {
                 NumberText_SetValue(self->level, PitchSlot_GetLevel((u8 *)&self->pitches[chosen - 1]), 1, 0);
@@ -320,11 +321,11 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
                 self->level->show(0);
             }
         } else {
-            Picture_Load(&self->chosenIcon, 0x78, s_icons_887A0[self->mirrored][chosen - 7]);
+            Picture_Load(&self->chosenIcon, FILE_env_game, s_icons_887A0[self->mirrored][chosen - 7]);
             Picture_SetPalettes(&self->chosenIcon, &self->palettes[1]);
-            pos = Layout_GetPlace(0x78, s_pairPlaces_887A0[self->mirrored][chosen - 1]);
+            pos = Layout_GetPlace(FILE_env_game, s_pairPlaces_887A0[self->mirrored][chosen - 1]);
             Pane_SetPosXY(&self->chosenIcon, pos[0], pos[1]);
-            Picture_Load(&self->flash, 0x78, s_icons_887A0[self->mirrored][chosen - 7]);
+            Picture_Load(&self->flash, FILE_env_game, s_icons_887A0[self->mirrored][chosen - 7]);
             Picture_SetPalettes(&self->flash, &self->palettes[3]);
             NumberText_SetValue(self->level, PitchSlot_GetLevel((u8 *)&self->pitches[chosen - 1]), 1, 0);
             NumberText_SetColor(self->level, 2);
@@ -344,7 +345,7 @@ extern "C" void PitchList_Build(void *arg0, void *parent) {
     Screen_AttachNode(self->node, (void *)parent);
     Screen_AttachNode(&self->back, (void *)self->node);
     Pane_SetRoot(&self->back, 0);
-    Picture_Load(&self->back, 0x78, 0x400CBDF4);
+    Picture_Load(&self->back, FILE_env_game, 0x400CBDF4);
     for (i = 11; i >= 0; i--) {
         PitchSlot_SetType((u8 *)&self->pitches[i], 0);
         PitchSlot_SetLevel((u8 *)&self->pitches[i], 0);
@@ -361,7 +362,7 @@ extern "C" void PitchList_Build(void *arg0, void *parent) {
     Pane_SetPosXY(self->level, 244.0f, 36.0f);
     NumberText_SetValue(self->level, 0, 1, 0);
     for (i = 0; i < 4; i++) {
-        self->colors[i] = (s32)FileData_LoadPalette(0x78, s_colors_887A0[i]);
+        self->colors[i] = (s32)FileData_LoadPalette(FILE_env_game, s_colors_887A0[i]);
         self->palettes[i].count = 1;
         self->palettes[i].colors = &self->colors[i];
     }

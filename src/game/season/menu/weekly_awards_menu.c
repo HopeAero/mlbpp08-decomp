@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
@@ -414,7 +415,7 @@ void Math_SetPoint(void *, f32, f32);
 
 extern void *lbl_1_data_149D68[];
 
-const u32 resources570[2] = { 0x93C, 0 };
+const u32 resources570[2] = { FILE_season_player_stats, 0 };
 void WeeklyAwardsMenu_FillWeeks(void *);
 
 void *WeeklyAwardsMenu_Create(WeeklyAwardsMenu *self) {
@@ -529,7 +530,7 @@ extern "C" void WeeklyAwardsMenu_Build(S570460 *self) {
     SeasonScreen_Build(self);
     self->b98 = Window_New(((void *(*)(void *, s32))Screen_GetLayer)(self, 5));
     Pane_SetRoot(self->b98, 0);
-    Window_AddTextArray(self->b98, 0x93C, frameTex570, 3, 0, 0);
+    Window_AddTextArray(self->b98, FILE_season_player_stats, frameTex570, 3, 0, 0);
     self->b9c = (V570460 *)PageScrollList_New(self, ((void *(*)(void *, s32))Screen_GetLayer)(self, 4), 0);
     Vec570460 v1;
     Math_SetPoint(&v1, 0.0f, 113.0f);
@@ -545,7 +546,7 @@ extern "C" void WeeklyAwardsMenu_Build(S570460 *self) {
         Pane_AddPos(self->ba0[i], &v2);
     }
     PageScrollList_Init(self->b9c, 1, 25, &v1);
-    ScrollListBase_AddScrollBarByIds(self->b9c, 0x93C, cursorTex570, 1);
+    ScrollListBase_AddScrollBarByIds(self->b9c, FILE_season_player_stats, cursorTex570, 1);
     for (i = 0; i < 25; i++) {
         ScrollListBase_AddRowNode(self->b9c, self->ba0[i], 0);
         self->b9c->v1C(WeeklyAwardRow_GetSize(self->ba0[i]));
@@ -553,9 +554,9 @@ extern "C" void WeeklyAwardsMenu_Build(S570460 *self) {
     ScrollListBase_SetExtraRows(self->b9c, 3);
     PageScrollList_UpdateVisibleRows(self->b9c, 1.0f);
     Vec570460 v3;
-    SeasonLayout_GetPicturePosition(&v3, (void *)0x93C, listTop570);
+    SeasonLayout_GetPicturePosition(&v3, (void *)FILE_season_player_stats, listTop570);
     Vec570460 v4;
-    SeasonLayout_GetPicturePosition(&v4, (void *)0x93C, listBottom570);
+    SeasonLayout_GetPicturePosition(&v4, (void *)FILE_season_player_stats, listBottom570);
     Vec570460 v5;
     Math_SetRect(&v5, v3.x, v3.y, v4.x, v4.y);
     PageScrollList_SetClipRect(self->b9c, &v5);

@@ -1,5 +1,6 @@
 /* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
@@ -246,7 +247,7 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(LifeAbilityHistoryMenu *self) {
     u32 i;
 
     SeasonScreen_Build((u8 *)self);
-    Screen_AddTitle((u8 *)self, 0xF7D, titleText_133F90);
+    Screen_AddTitle((u8 *)self, FILE_mylife_ability_menu, titleText_133F90);
     if (*(bool *)((u8 *)self + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
         self->yearIndex = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
@@ -332,13 +333,13 @@ extern "C" void LifeAbilityHistoryMenu_Update(u8 *self) {
             Vec41142C pos;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             if (++((LifeAbilityHistoryMenu *)self)->unk2B98 == 3) ((LifeAbilityHistoryMenu *)self)->unk2B98 = 0;
-            SeasonLayout_GetPicturePosition(&pos, 0xf7d, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
+            SeasonLayout_GetPicturePosition(&pos, FILE_mylife_ability_menu, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
             Pane_SetPos(((LifeAbilityHistoryMenu *)self)->unk2C08, &pos);
         } else if (Input_IsLeftPressed(0)) {
             Vec41142C pos2;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             if (--((LifeAbilityHistoryMenu *)self)->unk2B98 < 0) ((LifeAbilityHistoryMenu *)self)->unk2B98 = 2;
-            SeasonLayout_GetPicturePosition(&pos2, 0xf7d, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
+            SeasonLayout_GetPicturePosition(&pos2, FILE_mylife_ability_menu, tabPlace[((LifeAbilityHistoryMenu *)self)->unk2B98]);
             Pane_SetPos(((LifeAbilityHistoryMenu *)self)->unk2C08, &pos2);
         }
         if (Input_IsAcceptPressed(0)) {
@@ -435,8 +436,8 @@ extern "C" {
     void NumberText_SetValue(void *, s32, s32, s32);
 }
 #define Pos41166C(obj, id, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, id, name); Pane_SetPos(obj, &v); }
-#define PosB41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifePitchChart_SetPos(obj, &v); }
-#define PosP41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, 0xF8E, name); LifeZoneChart_SetPos(obj, &v); }
+#define PosB41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, FILE_mylife_ability_grow, name); LifePitchChart_SetPos(obj, &v); }
+#define PosP41166C(obj, name) { Vec41166C v; SeasonLayout_GetPicturePosition(&v, FILE_mylife_ability_grow, name); LifeZoneChart_SetPos(obj, &v); }
 extern "C" void Screen_EndSheet(void *);
 extern "C" void Screen_ForgetChild(void *, void *);
 extern "C" void Screen_GoToNextScene(void *);
@@ -447,7 +448,9 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 lbl_1_rodata_29B98[10] = { 3982, 3965, 3964, 4005, 1671, 3037, 308, 671, 0, 0 };
+const s32 lbl_1_rodata_29B98[10] = { FILE_mylife_ability_grow, FILE_mylife_ability_menu, FILE_mylife_ability_ability,
+    FILE_mylife_ability_experience, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_ability_block,
+    FILE_env_ability_plate, 0, 0 };
 
 /* Builds the page of the team list: the three tabs, and for every man a row with his number, name, icon and the statistics of
    a fielder or of a pitcher. */
@@ -466,30 +469,30 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
     if (!self->flag) {
         self->sel = 2;
         for (n = 0; n < 3; n++) {
-            self->title[n] = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xF7D, tabText[n], 0);
+            self->title[n] = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_mylife_ability_menu, tabText[n], 0);
             Pane_SetRoot(self->title[n], 0);
-            Pos41166C(self->title[n], 0xF7D, tabPlace[n]);
+            Pos41166C(self->title[n], FILE_mylife_ability_menu, tabPlace[n]);
             self->title[n]->show(1);
         }
-        self->head = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xF7D, shownText, 0);
+        self->head = (Obj41166C *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_mylife_ability_menu, shownText, 0);
         Pane_SetRoot(self->head, 0);
-        Pos41166C(self->head, 0xF7D, tabPlace[self->sel]);
+        Pos41166C(self->head, FILE_mylife_ability_menu, tabPlace[self->sel]);
         self->head->show(1);
         self->frame = (Obj41166C *)CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         Pane_SetRoot(self->frame, 0);
-        CursorFrame_FitPictureFromFile(self->frame, 0xF7D, tabText[0], 1);
+        CursorFrame_FitPictureFromFile(self->frame, FILE_mylife_ability_menu, tabText[0], 1);
         self->frame->show(1);
         Pane_SetPos(self->frame, Pane_GetPos(self->head));
     }
-    SeasonLayout_GetPicturePosition(&title, 0xF7D, listRow[0]);
+    SeasonLayout_GetPicturePosition(&title, FILE_mylife_ability_menu, listRow[0]);
     self->list = PageScrollList_New(self, (void *)Screen_GetLayer(self, 0xB), 0);
-    PageScrollList_InitByIds(self->list, 2, self->count + 1, 0xF7D, listRow);
-    ScrollListBase_AddScrollBarByIds(self->list, 0xF7D, listArrow, 1);
+    PageScrollList_InitByIds(self->list, 2, self->count + 1, FILE_mylife_ability_menu, listRow);
+    ScrollListBase_AddScrollBarByIds(self->list, FILE_mylife_ability_menu, listArrow, 1);
     Pane_SetPos(ScrollListBase_GetLayerNode(self->list, 2), &title);
     PageScrollList_SetEdgeFade(self->list, 0);
     PageScrollList_SetWrapFade(self->list, 0);
-    SeasonLayout_GetIntegerBoundsByPair(&org, 0xF8E, listOrigin);
-    height = SeasonLayout_GetMarkerHeightByPair(0xF7D, listRow);
+    SeasonLayout_GetIntegerBoundsByPair(&org, FILE_mylife_ability_grow, listOrigin);
+    height = SeasonLayout_GetMarkerHeightByPair(FILE_mylife_ability_menu, listRow);
     for (i = 0; i <= self->count; i++) {
         self->win[i] = (Obj41166C *)Screen_CreatePanel(ScrollListBase_GetLayerNode(self->list, 3), 0);
         Pane_SetRoot(self->win[i], 0);
@@ -503,24 +506,24 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
         Window_SetImmediateDraw(self->base[i], 0);
         if (Life_IsPitcher()) {
             Panel_SetPalette(self->win[i], 2);
-            Window_AddText(self->bar[i], 0xF8E, barFielder, 0, 0);
-            Window_AddText(self->bar[i], 0xF8E, barFielder2, 0, 0);
+            Window_AddText(self->bar[i], FILE_mylife_ability_grow, barFielder, 0, 0);
+            Window_AddText(self->bar[i], FILE_mylife_ability_grow, barFielder2, 0, 0);
             for (j = 0; baseFielder[j] != 0; j++) {
-                Window_AddPicture(self->base[i], 0xF8E, baseFielder[j], 0, 0);
+                Window_AddPicture(self->base[i], FILE_mylife_ability_grow, baseFielder[j], 0, 0);
             }
             kind = Pitch_KmhToMph(PackedPlayer_GetPitchSpeed(self->player[i]));
-            Window_AddPicture(self->base[i], 0xF8E, baseFielderLast, 0, 0);
+            Window_AddPicture(self->base[i], FILE_mylife_ability_grow, baseFielderLast, 0, 0);
             Window_FlushBatch(self->base[i]);
-            PaletteWindow_SetPalette(self->base[i], 0xF7C, formFielder);
+            PaletteWindow_SetPalette(self->base[i], FILE_mylife_ability_ability, formFielder);
             for (k = 0; k < 3; k++) {
                 self->bat[i][k].a = (Obj41166C *)NumberText_Create(self->win[i], 2, 0x10);
                 Pane_SetRoot(self->bat[i][k].a, 0);
                 NumberText_SetAlign(self->bat[i][k].a, 1);
-                Pos41166C(self->bat[i][k].a, 0xF8E, fielderMark[k]);
+                Pos41166C(self->bat[i][k].a, FILE_mylife_ability_grow, fielderMark[k]);
                 if (k > 0) {
                     self->bat[i][k].b = (Obj41166C *)SeasonGradeIcon_New(self->win[i]);
                     Pane_SetRoot(self->bat[i][k].b, 0);
-                    Pos41166C(self->bat[i][k].b, 0xF8E, fielderValue[k]);
+                    Pos41166C(self->bat[i][k].b, FILE_mylife_ability_grow, fielderValue[k]);
                 }
             }
             NumberText_SetValue(self->bat[i][0].a, kind, 1, 0);
@@ -533,19 +536,19 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
             LifePitchChart_SetPlayer(self->batGraph[i], self->player[i]);
         } else {
             Panel_SetPalette(self->win[i], 0);
-            Window_AddText(self->bar[i], 0xF8E, barPitcher, 0, 0);
-            Window_AddText(self->bar[i], 0xF8E, barPitcher2, 0, 0);
-            Window_AddText(self->base[i], 0xF8E, basePitcher, 0, 0);
+            Window_AddText(self->bar[i], FILE_mylife_ability_grow, barPitcher, 0, 0);
+            Window_AddText(self->bar[i], FILE_mylife_ability_grow, barPitcher2, 0, 0);
+            Window_AddText(self->base[i], FILE_mylife_ability_grow, basePitcher, 0, 0);
             Window_FlushBatch(self->base[i]);
-            PaletteWindow_SetPalette(self->base[i], 0xF7C, formPitcher);
+            PaletteWindow_SetPalette(self->base[i], FILE_mylife_ability_ability, formPitcher);
             for (m = 0; m < 7; m++) {
                 self->pit[i][m].a = (Obj41166C *)NumberText_Create(self->win[i], 2, 0x10);
                 Pane_SetRoot(self->pit[i][m].a, 0);
                 NumberText_SetAlign(self->pit[i][m].a, 1);
-                Pos41166C(self->pit[i][m].a, 0xF8E, pitcherMark_134090[m]);
+                Pos41166C(self->pit[i][m].a, FILE_mylife_ability_grow, pitcherMark_134090[m]);
                 self->pit[i][m].b = (Obj41166C *)SeasonGradeIcon_New(self->win[i]);
                 Pane_SetRoot(self->pit[i][m].b, 0);
-                Pos41166C(self->pit[i][m].b, 0xF8E, pitcherValue[m]);
+                Pos41166C(self->pit[i][m].b, FILE_mylife_ability_grow, pitcherValue[m]);
             }
             NumberText_SetValue(self->pit[i][0].a, PackedPlayer_GetTrajectory(self->player[i]) + 1, 1, 0);
             GradeIcon_ShowPackedValue(self->pit[i][0].b, self->player[i], 0xC);
@@ -567,22 +570,22 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
         }
         Window_FlushBatch(self->bar[i]);
         if (i < self->count) {
-            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], 0xF8E, rowNumber[i], 0);
+            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], FILE_mylife_ability_grow, rowNumber[i], 0);
         } else if (self->flag) {
-            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], 0xF8E, rowOwn, 0);
+            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], FILE_mylife_ability_grow, rowOwn, 0);
         } else {
-            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], 0xF8E, rowExtra, 0);
+            self->label[i] = (Obj41166C *)Picture_AddFromFile(self->win[i], FILE_mylife_ability_grow, rowExtra, 0);
         }
         Pane_SetRoot(self->label[i], 0);
-        Pos41166C(self->label[i], 0xF8E, labelPlace);
+        Pos41166C(self->label[i], FILE_mylife_ability_grow, labelPlace);
         self->name[i] = (Obj41166C *)SeasonRosterNameRow_New(self->win[i], 1);
         Pane_SetRoot(self->name[i], 0);
-        Pos41166C(self->name[i], 0xF8E, namePlace_134060);
+        Pos41166C(self->name[i], FILE_mylife_ability_grow, namePlace_134060);
         self->name[i]->set(self->player[i]);
         self->icon[i] = (Obj41166C *)TeamCell_Create(self->win[i], PackedPlayer_GetRecordTeam(self->player[i]), 0);
         Pane_SetRoot(self->icon[i], 0);
-        Pos41166C(self->icon[i], 0xF8E, iconPlace_134064);
-        SeasonLayout_GetPicturePosition(&mark, 0xF8E, numberPlace_134068);
+        Pos41166C(self->icon[i], FILE_mylife_ability_grow, iconPlace_134064);
+        SeasonLayout_GetPicturePosition(&mark, FILE_mylife_ability_grow, numberPlace_134068);
         self->num[i] = (Obj41166C *)NumberText_Create(self->win[i], 2, 0x10);
         Pane_SetRoot(self->num[i], 0);
         NumberText_SetUniformNumber(self->num[i], PackedPlayer_GetUniformNumber(self->player[i]), 0);
@@ -594,15 +597,15 @@ extern "C" void LifeAbilityHistoryMenu_Build(void *self_) {
         }
         self->text[i][0] = (Obj41166C *)SeasonGradeIcon_New(self->win[i]);
         Pane_SetRoot(self->text[i][0], 0);
-        Pos41166C(self->text[i][0], 0xF8E, statPlace[0]);
+        Pos41166C(self->text[i][0], FILE_mylife_ability_grow, statPlace[0]);
         GradeIcon_ShowPackedValue(self->text[i][0], self->player[i], 0xD);
         self->text[i][1] = (Obj41166C *)SeasonGradeIcon_New(self->win[i]);
         Pane_SetRoot(self->text[i][1], 0);
-        Pos41166C(self->text[i][1], 0xF8E, statPlace[1]);
+        Pos41166C(self->text[i][1], FILE_mylife_ability_grow, statPlace[1]);
         GradeIcon_ShowPackedValue(self->text[i][1], self->player[i], 0xE);
         self->text[i][2] = (Obj41166C *)SeasonGradeIcon_New(self->win[i]);
         Pane_SetRoot(self->text[i][2], 0);
-        Pos41166C(self->text[i][2], 0xF8E, statPlace[2]);
+        Pos41166C(self->text[i][2], FILE_mylife_ability_grow, statPlace[2]);
         GradeIcon_ShowPackedValue(self->text[i][2], self->player[i], 0xF);
         ScrollListBase_AddRowNode(self->list, self->win[i], 0);
     }

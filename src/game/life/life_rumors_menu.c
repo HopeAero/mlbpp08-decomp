@@ -1,5 +1,6 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -281,7 +282,7 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 gLifeRumorsFiles[4] = { 4183, 4178, 3994, 0 };
+const s32 gLifeRumorsFiles[4] = { FILE_mylife_mydata_gossip, FILE_mylife_mydata_menu, FILE_mylife_pawa_code, 0 };
 const s32 gLifeRumorsTabTexts[5][4] = {
     { 0x400024cc, 0x40001768, 0x400010e8, 0x40001284 },
     { 0x400025d0, 0x40001a80, 0x40001130, 0x400012cc },
@@ -320,15 +321,15 @@ void LifeRumorsMenu_Build(S436C08 *self) {
     int j;
     s16 step;
     s32 n;
-    SeasonLayout_GetPicturePosition((f32 *)&a, 0x1052, windowSpot436C08);
-    SeasonLayout_GetPicturePosition((f32 *)&b, 0x1057, textSpot436C08[0]);
-    SeasonLayout_GetPicturePosition((f32 *)&c, 0x1057, rowSpot436C08[0]);
-    step = SeasonLayout_GetMarkerHeightByPair(0x1057, rowSpot436C08);
+    SeasonLayout_GetPicturePosition((f32 *)&a, FILE_mylife_mydata_menu, windowSpot436C08);
+    SeasonLayout_GetPicturePosition((f32 *)&b, FILE_mylife_mydata_gossip, textSpot436C08[0]);
+    SeasonLayout_GetPicturePosition((f32 *)&c, FILE_mylife_mydata_gossip, rowSpot436C08[0]);
+    step = SeasonLayout_GetMarkerHeightByPair(FILE_mylife_mydata_gossip, rowSpot436C08);
     c.y += 2.0f;
     self->window = (void *)TabPanel_New(Screen_GetLayer(self, 0xb), 5, 0);
     Pane_SetRoot(self->window, 0);
-    SeasonHelpArrows_SetButtonPositions(self->window, 0x1057, lbl_1_data_135F30);
-    PageArrows_MoveIconsToLayout(self->window, 0x1057, places436C08);
+    SeasonHelpArrows_SetButtonPositions(self->window, FILE_mylife_mydata_gossip, lbl_1_data_135F30);
+    PageArrows_MoveIconsToLayout(self->window, FILE_mylife_mydata_gossip, places436C08);
     Pane_SetPos(self->window, &a);
     v4043(self->window, 0);
     for (i = 0; i < self->total; i++) {
@@ -341,7 +342,7 @@ void LifeRumorsMenu_Build(S436C08 *self) {
         TabPanel_SetTabTexts(self->window, 0x1057, gLifeRumorsTabTexts[i]);
         self->titles[i] = (void *)Window_New(TabPanel_GetPage(self->window, i));
         Pane_SetRoot(self->titles[i], 0);
-        Window_AddPanelByPair(self->titles[i], 0x1057, titleSpot436C08, 1, 0);
+        Window_AddPanelByPair(self->titles[i], FILE_mylife_mydata_gossip, titleSpot436C08, 1, 0);
         self->lists[i] = (void *)PageScrollList_New(self, TabPanel_GetPage(self->window, i), 0);
         Pane_SetPos((void *)ScrollListBase_GetLayerNode(self->lists[i], 3), Pane_GetPos(self->titles[i]));
         ScrollListBase_SetExtraRows(self->lists[i], 1);
@@ -358,11 +359,13 @@ void LifeRumorsMenu_Build(S436C08 *self) {
             ((void **)self->labels[i])[j] = (void *)Window_New(ScrollListBase_GetLayerNode(self->lists[i], 3));
             Pane_SetRoot(((void **)self->labels[i])[j], 0);
             Window_SetImmediateDraw(((void **)self->labels[i])[j], 0);
-            Window_AddPictureAtXY(((void **)self->labels[i])[j], 0x1057, lineText436C08, (s16)c.x, (s16)((s32)c.y + off));
+            Window_AddPictureAtXY(((void **)self->labels[i])[j], FILE_mylife_mydata_gossip, lineText436C08, (s16)c.x,
+                (s16)((s32)c.y + off));
             if (cnt > 1) {
                 for (n = 1; n < cnt; n++) {
                     s16 down = step * (n + self->lines[i]);
-                    Window_AddPictureAtXY(((void **)self->labels[i])[j], 0x1057, lineText436C08, (s16)c.x, (s16)((s32)c.y + down));
+                    Window_AddPictureAtXY(((void **)self->labels[i])[j], FILE_mylife_mydata_gossip, lineText436C08,
+                        (s16)c.x, (s16)((s32)c.y + down));
                 }
             }
             Window_FlushBatch(((void **)self->labels[i])[j]);
@@ -374,22 +377,23 @@ void LifeRumorsMenu_Build(S436C08 *self) {
                 ((void **)self->labels[i])[j] = (void *)Window_New(ScrollListBase_GetLayerNode(self->lists[i], 3));
                 Pane_SetRoot(((void **)self->labels[i])[j], 0);
                 Window_SetImmediateDraw(((void **)self->labels[i])[j], 0);
-                Window_AddPictureAtXY(((void **)self->labels[i])[j], 0x1057, lineText436C08, (s16)(s32)c.x, (s16)((s32)c.y + off));
+                Window_AddPictureAtXY(((void **)self->labels[i])[j], FILE_mylife_mydata_gossip, lineText436C08,
+                    (s16)(s32)c.x, (s16)((s32)c.y + off));
                 Window_FlushBatch(((void **)self->labels[i])[j]);
             }
             self->lines[i] = rowLimit436C08;
         }
     }
     Math_ClearRect(&d);
-    SeasonLayout_GetPicturePosition((f32 *)&e, 0x1057, titleSpot436C08[0]);
-    SeasonLayout_GetPicturePosition((f32 *)&f, 0x1057, titleSpot436C08[1]);
+    SeasonLayout_GetPicturePosition((f32 *)&e, FILE_mylife_mydata_gossip, titleSpot436C08[0]);
+    SeasonLayout_GetPicturePosition((f32 *)&f, FILE_mylife_mydata_gossip, titleSpot436C08[1]);
     d.x = e.x;
     d.y = e.y;
     d.z = f.x;
     for (d.w = f.y, i = 0; i < 5; i++) {
         if (self->lines[i] > 0) {
-            PageScrollList_InitByIds(self->lists[i], 0xa, self->lines[i], 0x1057, rowSpot436C08);
-            ScrollListBase_AddScrollBarByIds(self->lists[i], 0x1057, barSpot436C08, 1);
+            PageScrollList_InitByIds(self->lists[i], 0xa, self->lines[i], FILE_mylife_mydata_gossip, rowSpot436C08);
+            ScrollListBase_AddScrollBarByIds(self->lists[i], FILE_mylife_mydata_gossip, barSpot436C08, 1);
             PageScrollList_SetClipRect(self->lists[i], &d);
             v3043(self->lists[i], 0);
         }

@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -777,7 +778,7 @@ extern void fn_1_1CB89C(void);
 extern void fn_1_2B22C8(void);
 extern void fn_1_2B22CC(void);
 extern void fn_1_2B22D0(void);
-s32 lbl_1_data_47248[4] = { 4173, 4177, 0, 0 };
+s32 lbl_1_data_47248[4] = { FILE_ScsCongratulatons, FILE_ScsCongratulationsPawa, 0, 0 };
 void * lbl_1_data_47258[6] = {
     (void *)0x40009194, (void *)0x400091f8, (void *)0x4000925c, (void *)0x400092c0, (void *)0x40009324,
     (void *)0x40009388
@@ -956,10 +957,10 @@ void* SuccessControlMenu_Destroy(void* arg0, int arg1) {
 void SuccessMates_GetStoryRecord(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 0x48:
-        FileData_GetAddress(0xBE4, lbl_1_data_473BC[arg0] * 0xB0 + 0x400001F8);
+        FileData_GetAddress(FILE_ScsPlayerData, lbl_1_data_473BC[arg0] * 0xB0 + 0x400001F8);
         break;
     case 0x43:
-        FileData_GetAddress(0xBE4, lbl_1_data_473BC[arg0] * 0xB0 + 0x40000698);
+        FileData_GetAddress(FILE_ScsPlayerData, lbl_1_data_473BC[arg0] * 0xB0 + 0x40000698);
         break;
     }
 }

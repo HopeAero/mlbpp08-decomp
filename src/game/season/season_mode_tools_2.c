@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -245,19 +246,19 @@ void OfficeStadiumPicture_Draw(void *arg0, void *arg1) {
     Window_Clear(*(void **)(self + 0xDC));
     Window_SetImmediateDraw(*(void **)(self + 0xDC), 0);
     Pane_SetRoot(*(void **)(self + 0xDC), 0);
-    Window_AddPicture(*(void **)(self + 0xDC), gOfficeStadiumFiles[idx], data_691160_tbl1[idx], 0x919, data_691160_unkB0);
+    Window_AddPicture(*(void **)(self + 0xDC), gOfficeStadiumFiles[idx], data_691160_tbl1[idx], FILE_season_main_bg, data_691160_unkB0);
     Window_AddPicture(*(void **)(self + 0xDC), (s32)gOfficeTierFiles[info->unk0], data_691160_tbl0[info->unk0], 0, 0);
     if (info->unk8 != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), 0x919, data_691160_tbl2[0], 0x919, data_691160_unkB4);
+        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[0], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unk9 != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), 0x919, data_691160_tbl2[1], 0x919, data_691160_unkB4);
+        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[1], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unkA != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), 0x919, data_691160_tbl2[2], 0x919, data_691160_unkB4);
+        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[2], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unkB != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), 0x919, data_691160_tbl2[3], 0x919, data_691160_unkB4);
+        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[3], FILE_season_main_bg, data_691160_unkB4);
     }
     Window_FlushBatch(*(void **)(self + 0xDC));
 }
@@ -265,10 +266,18 @@ extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
 const u32 gOfficeStadiumFiles[37] = {
-    2330, 2331, 2339, 2332, 2348, 2344, 2349, 2350, 2335, 2333, 2351, 2334, 2347, 2342, 2352, 2340, 2353, 2341,
-    2336, 2337, 2343, 2354, 2338, 2355, 2356, 2357, 2358, 2359, 2346, 2360, 2361, 2362, 3504, 3505, 4342, 4343, 4341
+    FILE_season_main_ballpark01, FILE_season_main_ballpark02, FILE_season_main_ballpark03, FILE_season_main_ballpark04,
+    FILE_season_main_ballpark05, FILE_season_main_ballpark06, FILE_season_main_ballpark07, FILE_season_main_ballpark08,
+    FILE_season_main_ballpark09, FILE_season_main_ballpark10, FILE_season_main_ballpark11, FILE_season_main_ballpark12,
+    FILE_season_main_ballpark13, FILE_season_main_ballpark14, FILE_season_main_ballpark15, FILE_season_main_ballpark16,
+    FILE_season_main_ballpark17, FILE_season_main_ballpark18, FILE_season_main_ballpark19, FILE_season_main_ballpark20,
+    FILE_season_main_ballpark21, FILE_season_main_ballpark22, FILE_season_main_ballpark23, FILE_season_main_ballpark24,
+    FILE_season_main_ballpark25, FILE_season_main_ballpark26, FILE_season_main_ballpark27, FILE_season_main_ballpark28,
+    FILE_season_main_ballpark29, FILE_season_main_ballpark30, FILE_season_main_ballpark31, FILE_season_main_ballpark32,
+    FILE_season_main_ballpark33, FILE_season_main_ballpark34, FILE_season_main_ballpark35, FILE_season_main_ballpark36,
+    FILE_season_main_ballpark100
 };
-const s32 gOfficeTierFiles[3] = { 0xda6, 0xda5, 0xda4 };
+const s32 gOfficeTierFiles[3] = { FILE_season_main_bg03, FILE_season_main_bg02, FILE_season_main_bg01 };
 void *lbl_1_data_15F0C0[34] = {
     0, 0, (void *)OfficeStadiumPicture_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

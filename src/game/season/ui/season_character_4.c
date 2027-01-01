@@ -1,5 +1,6 @@
 /* Functions from 0x0053C9DC to 0x0053FD44 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -541,7 +542,8 @@ void SeasonPulseEffect_ApplyAnimatedScale(void *arg0) {
 }
 
 void SeasonPulseEffect_PlaceSelectedArtwork(void *arg0) {
-    SeasonAnimatedPicture_PlacePicture(arg0, 0xD43, (*(s32 *)lbl_1_data_145B00), lbl_1_data_145B08[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
+    SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect, (*(s32 *)lbl_1_data_145B00),
+        lbl_1_data_145B08[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
 }
 
 s32 SeasonAnimatedPicture_GetPlaceIndex(void *arg0) {
@@ -1420,13 +1422,13 @@ void PageArrows_SetIconX(void *arg0, s32 arg1, s32 arg2) {
     Pane_SetX(ButtonIconHolder_Access((u8 *)arg0 + arg1 * 4 + 0xDC), (f32)arg2);
 }
 
-void PageArrows_MoveIconsToLayout(void *arg0, s32 arg1, s32 *arg2) {
+void PageArrows_MoveIconsToLayout(void *arg0, s32 file, s32 *arg2) {
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
     u8 *p = (u8 *)arg0 + 0xDC;
     s32 i;
     for (i = 0; i < 2; i++) {
-        SeasonLayout_GetPicturePosition(buf, arg1, *q);
+        SeasonLayout_GetPicturePosition(buf, file, *q);
         Pane_AddPos(ButtonIconHolder_Access(p), buf);
         q++;
         p += 4;
@@ -1863,7 +1865,7 @@ static inline void setKind53F900(s32 *self, s32 kind) {
     u8 buf[0x10] __attribute__((aligned(16)));
 
     self[0x100 / 4] = kind;
-    SeasonLayout_GetPicturePosition(buf, 0xD49, gSeasonCharacterPlaces[kind]);
+    SeasonLayout_GetPicturePosition(buf, FILE_season_parts_character_common, gSeasonCharacterPlaces[kind]);
     Pane_SetPos((void *)self[0xDC / 4], buf);
 }
 
@@ -2034,8 +2036,11 @@ const u32 lbl_1_rodata_36EC4[3] = { 0x400195A8, 0x40049FC8, 0x40019520 };
 const u32 lbl_1_rodata_36ED0[3] = { 0x400195AC, 0, 0x40019520 };
 const u32 lbl_1_rodata_36EDC[1] = { 0 };
 void * const gSeasonCharacterFiles[8] = {
-    (void *)0xd44, (void *)0xd44, (void *)0xd44, (void *)0xd45, (void *)0xd45, (void *)0xd45, (void *)0xd45,
-    (void *)0xd46
+    (void *)FILE_season_parts_character_gm, (void *)FILE_season_parts_character_gm,
+    (void *)FILE_season_parts_character_gm, (void *)FILE_season_parts_character_secretary,
+    (void *)FILE_season_parts_character_secretary, (void *)FILE_season_parts_character_secretary,
+    (void *)FILE_season_parts_character_secretary,
+    (void *)FILE_season_parts_character_shop_girl
 };
 void *lbl_1_data_145BFC[3] = { 0, 0, (void *)TeamRoles_Destroy };
 void *lbl_1_data_145C08[22] = {
@@ -2044,7 +2049,7 @@ void *lbl_1_data_145C08[22] = {
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)PageArrows_InitCount, (void *)PageArrows_SetIndex,
     (void *)PageArrows_MoveLeft, (void *)PageArrows_MoveRight, (void *)PageArrows_Build, (void *)PageArrows_Refresh, (void *)PageArrows_PlaySound
 };
-s32 lbl_1_data_145C60 = 41;
+s32 lbl_1_data_145C60 = FILE_season_common;
 s32 lbl_1_data_145C64 = 0x4000904c;
 void *lbl_1_data_145C68[16] = {
     0, 0, (void *)SeasonButton_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

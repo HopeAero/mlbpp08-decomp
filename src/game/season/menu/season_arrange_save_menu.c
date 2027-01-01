@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -1694,7 +1695,7 @@ extern s32 Arrange_GetTeam(s32);
 
 #pragma scheduling reset
 
-const u32 resources63F[4] = { 0xBFB, 0x219, 0, 0 };
+const u32 resources63F[4] = { FILE_season_arrange_team_save, FILE_env_arrange_teamflag, 0, 0 };
 
 /* Prepares the screen for saving a team to Arrange. */
 void *SeasonArrangeSaveMenu_Create(void *arg0) {
@@ -1786,29 +1787,29 @@ void SeasonArrangeSaveMenu_Build(S63FF90 *self) {
     s32 i;
 
     SeasonScreen_Build(self);
-    Screen_AddTitle(self, 0xbfb, 0x40000100);
+    Screen_AddTitle(self, FILE_season_arrange_team_save, 0x40000100);
     WindowHolder_Set(&self->x2bb0, Window_New(Screen_GetLayer(self, 0xb)));
-    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), 0xbfb, &a, 0, 0);
-    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), 0xbfb, &b, 1, 0);
-    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), 0xbfb, &c, 1, 0);
-    Window_AddPicture(WindowHolder_Access(&self->x2bb0), 0xbfb, 0x40000148, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), FILE_season_arrange_team_save, &a, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), FILE_season_arrange_team_save, &b, 1, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->x2bb0), FILE_season_arrange_team_save, &c, 1, 0);
+    Window_AddPicture(WindowHolder_Access(&self->x2bb0), FILE_season_arrange_team_save, 0x40000148, 0, 0);
     self->x2ba4 = ((s32 (*)(void *, s32, s32, s32, s32, s32, s32, s32, f32))TeamGrid_New)(self, Screen_GetLayer(self, 0xb), 4, 0xa, 4, 0x92, 0, 1, 0.0f);
     fn_1_3EAEC((void *)self->x2ba4, 0);
-    SeasonLayout_GetPicturePosition(&v1, 0xbfb, 0x4000005c);
+    SeasonLayout_GetPicturePosition(&v1, FILE_season_arrange_team_save, 0x4000005c);
     v2 = v1;
     TeamGrid_SetPosition((void *)self->x2ba4, &v2);
     SeasonTeamCellHolder_Set(&self->x2bb4, SeasonTeamCell_New(Screen_GetLayer(self, 0xb), 2, 0));
     SeasonTeamCell_SetPanelVisible((void *)SeasonTeamCellHolder_Access(&self->x2bb4), 1);
     Pane_SetRoot((void *)SeasonTeamCellHolder_Access(&self->x2bb4), 0);
-    SeasonLayout_GetPicturePosition(&v3, 0xbfb, 0x40000058);
+    SeasonLayout_GetPicturePosition(&v3, FILE_season_arrange_team_save, 0x40000058);
     Pane_SetPos((void *)SeasonTeamCellHolder_Access(&self->x2bb4), &v3);
     MenuButtonHolder_Set(&self->x2bac, SeasonButton_New(Screen_GetLayer(self, 0xc), 0));
     Pane_SetRoot((void *)MenuButtonHolder_Access(&self->x2bac), 0);
-    SeasonLayout_GetPicturePosition(&v4, 0xbfb, 0x40000060);
+    SeasonLayout_GetPicturePosition(&v4, FILE_season_arrange_team_save, 0x40000060);
     Pane_SetPos((void *)MenuButtonHolder_Access(&self->x2bac), &v4);
     CursorFrameHolder_Set(&self->x2ba8, CursorFrame_New(Screen_GetLayer(self, 0xc), 6));
     Pane_SetRoot((void *)CursorFrameHolder_Access(&self->x2ba8), 0);
-    SeasonLayout_GetPicturePosition(&v5, 0xbfb, 0x40000060);
+    SeasonLayout_GetPicturePosition(&v5, FILE_season_arrange_team_save, 0x40000060);
     Pane_SetPos((void *)CursorFrameHolder_Access(&self->x2ba8), &v5);
     Set63FF90(CursorFrameHolder_Access(&self->x2ba8), 0);
     for (i = 0; i < 2; i++) {

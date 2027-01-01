@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/memory.h"
@@ -578,7 +579,7 @@ s32 Stadium_GetMapFile(s32 arg0, s32 arg1) {
         break;
     }
     if (arg0 >= 0x26) {
-        return 0x2E5;
+        return FILE_season_speed_game_bg_d01;
     }
     if (arg1 == 0) {
         s32 idx = arg0 - 1;
@@ -669,10 +670,32 @@ void Stadium_SetMapPicture(void *sprite, void *out, s32 kind, u8 other) {
 #pragma cplusplus on
 
 const s32 lbl_1_rodata_35AE0[37] = {
-    741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762,
-    763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 3363, 3364, 4184, 4185, 4186
+    FILE_season_speed_game_bg_d01, FILE_season_speed_game_bg_d02, FILE_season_speed_game_bg_d03,
+    FILE_season_speed_game_bg_d04, FILE_season_speed_game_bg_d05, FILE_season_speed_game_bg_d06,
+    FILE_season_speed_game_bg_d07, FILE_season_speed_game_bg_d08, FILE_season_speed_game_bg_d09,
+    FILE_season_speed_game_bg_d10, FILE_season_speed_game_bg_d11, FILE_season_speed_game_bg_d12,
+    FILE_season_speed_game_bg_d13, FILE_season_speed_game_bg_d14, FILE_season_speed_game_bg_d15,
+    FILE_season_speed_game_bg_d16, FILE_season_speed_game_bg_d17, FILE_season_speed_game_bg_d18,
+    FILE_season_speed_game_bg_d19, FILE_season_speed_game_bg_d20, FILE_season_speed_game_bg_d21,
+    FILE_season_speed_game_bg_d22, FILE_season_speed_game_bg_d23, FILE_season_speed_game_bg_d24,
+    FILE_season_speed_game_bg_d25, FILE_season_speed_game_bg_d26, FILE_season_speed_game_bg_d27,
+    FILE_season_speed_game_bg_d28, FILE_season_speed_game_bg_d29, FILE_season_speed_game_bg_d30,
+    FILE_season_speed_game_bg_d31, FILE_season_speed_game_bg_d32, FILE_season_speed_game_bg_d33,
+    FILE_season_speed_game_bg_d34, FILE_season_speed_game_bg_d35, FILE_season_speed_game_bg_d36,
+    FILE_season_speed_game_bg_d100
 };
 const s32 otherNames_50ECD4[37] = {
-    773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794,
-    795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 3365, 3366, 4187, 4188, 4189
+    FILE_season_speed_game_bg_n01, FILE_season_speed_game_bg_n02, FILE_season_speed_game_bg_n03,
+    FILE_season_speed_game_bg_n04, FILE_season_speed_game_bg_n05, FILE_season_speed_game_bg_n06,
+    FILE_season_speed_game_bg_n07, FILE_season_speed_game_bg_n08, FILE_season_speed_game_bg_n09,
+    FILE_season_speed_game_bg_n10, FILE_season_speed_game_bg_n11, FILE_season_speed_game_bg_n12,
+    FILE_season_speed_game_bg_n13, FILE_season_speed_game_bg_n14, FILE_season_speed_game_bg_n15,
+    FILE_season_speed_game_bg_n16, FILE_season_speed_game_bg_n17, FILE_season_speed_game_bg_n18,
+    FILE_season_speed_game_bg_n19, FILE_season_speed_game_bg_n20, FILE_season_speed_game_bg_n21,
+    FILE_season_speed_game_bg_n22, FILE_season_speed_game_bg_n23, FILE_season_speed_game_bg_n24,
+    FILE_season_speed_game_bg_n25, FILE_season_speed_game_bg_n26, FILE_season_speed_game_bg_n27,
+    FILE_season_speed_game_bg_n28, FILE_season_speed_game_bg_n29, FILE_season_speed_game_bg_n30,
+    FILE_season_speed_game_bg_n31, FILE_season_speed_game_bg_n32, FILE_season_speed_game_bg_n33,
+    FILE_season_speed_game_bg_n34, FILE_season_speed_game_bg_n35, FILE_season_speed_game_bg_n36,
+    FILE_season_speed_game_bg_n100
 };

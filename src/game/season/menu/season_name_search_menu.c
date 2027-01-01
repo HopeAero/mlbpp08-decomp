@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -91,7 +92,7 @@ void SeasonNameSearchMenu_SelectOption(void *arg0) {
 }
 
 void SeasonNameSearchMenu_AddTitle(void *arg0) {
-    Screen_AddTitle(arg0, 0x36B, 0x4002BD50);
+    Screen_AddTitle(arg0, FILE_env_nameentry, 0x4002BD50);
 }
 
 extern void KeyboardScreen_ReceiveKey(void *, void *);

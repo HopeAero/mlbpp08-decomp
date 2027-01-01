@@ -1,5 +1,6 @@
 /* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -176,7 +177,7 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void MarkNameLabel_Build(void *arg0) {
     MarkNameLabel *self = (MarkNameLabel *)arg0;
     void *obj;
-    Picture_Load(self, 0x93B, 0x40000588);
+    Picture_Load(self, FILE_env_arrange_original_common, 0x40000588);
     obj = NumberText_Create(self, 0xB, 0x10);
     self->numberText = obj;
     Pane_SetRoot(obj, 0);
@@ -284,7 +285,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
     } else if (mode == 1) {
         Vec258FC t;
         Math_ClearVec4(&t);
-        Layout_LoadPoint(&t, 0x93b, 0x40005e78);
+        Layout_LoadPoint(&t, FILE_env_arrange_original_common, 0x40005e78);
         h = t.y;
     }
     {
@@ -292,7 +293,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
         s32 i;
         for (i = 0; i < 3; i++) {
             Obj258FC *p;
-            Layout_LoadPoint(&v, 0x93b, tbl[i]);
+            Layout_LoadPoint(&v, FILE_env_arrange_original_common, tbl[i]);
             p = (Obj258FC *)Screen_CreatePanel(self, 1);
             p->v3C(310.0f, 37.0f);
             Pane_SetRoot(p, 0);
@@ -305,22 +306,22 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
         u32 tb[2][3] = { { 0x40005e7c, 0x40005e80, 0x40005e84 }, { 0x40005e7c, 0x40005e80, 0x40005e84 } };
         s32 j;
         for (j = 0; j < 3; j++) {
-            Layout_LoadPoint(&v, 0x93b, tb[((TeamPanel *)self)->unkDC][j]);
+            Layout_LoadPoint(&v, FILE_env_arrange_original_common, tb[((TeamPanel *)self)->unkDC][j]);
             Screen_AttachNode(self + 0x100 + j * 0x100, self);
             Pane_SetRoot(self + 0x100 + j * 0x100, 0);
-            Picture_Load(self + 0x100 + j * 0x100, 0x93b, ta[((TeamPanel *)self)->unkDC][j]);
+            Picture_Load(self + 0x100 + j * 0x100, FILE_env_arrange_original_common, ta[((TeamPanel *)self)->unkDC][j]);
             Pane_SetPosXY(self + 0x100 + j * 0x100, v.x, v.y + (f32)j * h);
         }
     }
     {
         z = 0.0f;
-        Layout_LoadPoint(&v, 0x93b, 0x40005e5c);
+        Layout_LoadPoint(&v, FILE_env_arrange_original_common, 0x40005e5c);
         ((TeamPanel *)self)->teamNameText = TeamNameText_CreateIn(self, 0, (u16)lbl_1_rodata_14CE8);
         fn_1_25CF0(((TeamPanel *)self)->teamNameText, 0);
         NameText_SetPos(((TeamPanel *)self)->teamNameText, v.x, v.y + z);
         NameText_SetColor(((TeamPanel *)self)->teamNameText, 2);
     }
-    Layout_LoadPoint(&v, 0x93b, 0x40005e60);
+    Layout_LoadPoint(&v, FILE_env_arrange_original_common, 0x40005e60);
     ((TeamPanel *)self)->cityLabel = CityLabel_CreateIn(self);
     Pane_SetRoot(((TeamPanel *)self)->cityLabel, 0);
     CityLabel_SetCity(((TeamPanel *)self)->cityLabel, 0x1c);
@@ -328,7 +329,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
     {
         z = 2.0f * h;
         if (((TeamPanel *)self)->unkDC == 0) {
-            Layout_LoadPoint(&v, 0x93b, 0x40005e3c);
+            Layout_LoadPoint(&v, FILE_env_arrange_original_common, 0x40005e3c);
             ((TeamPanel *)self)->teamInitial = TeamInitial_CreateIn(self, 0);
             Pane_SetRoot(((TeamPanel *)self)->teamInitial, 0);
             Pane_SetPosXY(((TeamPanel *)self)->teamInitial, v.x, v.y + z);
@@ -336,7 +337,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
             ((void (*)(void *, s32))TeamInitial_SetLetter)(((TeamPanel *)self)->teamInitial, 0);
         } else if (((TeamPanel *)self)->unkDC == 1) {
             s32 obj;
-            Layout_LoadPoint(&v, 0x93b, 0x40005e64);
+            Layout_LoadPoint(&v, FILE_env_arrange_original_common, 0x40005e64);
             obj = (s32)Memory_New(0x100);
             if (obj != 0) {
                 obj = (s32)((void *(*)(void *))Picture_Create)((void *)obj);
@@ -371,7 +372,7 @@ extern "C" void TeamPanel_SetName(u8 *arg0, void *arg1) {
     s32 height;
     (*(VObjD0 **)((u8 *)self + 0xE0))->v40();
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x93B, 0x40005E5C);
+    Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x40005E5C);
     width = NameText_GetWidth(self->teamNameText);
     height = NameText_GetHeight(self->teamNameText);
     pos[0] -= (f32)(0.5f * width);
@@ -430,7 +431,7 @@ void TeamPanel_DrawStadiumName(void *arg0, s32 arg1) {
     TeamPanel *self = (TeamPanel *)arg0;
     if (self->unkE8 != 0) {
         Picture_SetAutoPos(self->unkE8, 0);
-        Picture_Load(self->unkE8, 0x93B, TeamPanel_GetStadiumPicture(arg1));
+        Picture_Load(self->unkE8, FILE_env_arrange_original_common, TeamPanel_GetStadiumPicture(arg1));
     }
 }
 
@@ -480,7 +481,7 @@ void* CityLabel_Create(void* arg0) {
 /* Shows the name of a city in its label. */
 void CityLabel_SetCity(void *arg0, s32 arg1) {
     Picture_SetAutoPos(arg0, 0);
-    Picture_Load(arg0, 0x93B, CityLabel_GetPicture(arg1));
+    Picture_Load(arg0, FILE_env_arrange_original_common, CityLabel_GetPicture(arg1));
 }
 
 /* Gives the picture with the name of a city. */

@@ -1,5 +1,6 @@
 /* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -134,7 +135,9 @@ void CursorFrame_SetStill(void *, s32);
 void *LogoTextMenu_Create(LogoTextMenu *);
 void __destroy_arr(void *, void *, s32, s32);
 
-const s32 screenFiles42[9] = { 0x1F, 0x687, 0xBDD, 0x203, 0x93B, 0x21A, 0x219, 0x94A, 0 };
+const s32 screenFiles42[9] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_keyboard,
+    FILE_env_arrange_original_common, FILE_env_arrange_teamlogo, FILE_env_arrange_teamflag, FILE_env_arrange_team_logo,
+    0 };
 extern s32 leftTex42[3] ;
 extern s32 rightTex42[3] ;
 #pragma cplusplus on
@@ -532,8 +535,8 @@ void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1) {
     PageCounter_SetPage((u8 *)self->unk3120, Arrange_GetEditedSlot()[0x56] + 1);
     LogoLetters_ShowRecord(self->unk2BCC, Arrange_GetEditedSlot() + 0x42);
     LogoLetters_SetText(self->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(self)));
-    Picture_Load((u8 *)self + 0x2D10, 0x94A, leftTex42[Arrange_GetEditedSlot()[0x56]]);
-    Picture_Load((u8 *)self + 0x2E10, 0x94A, rightTex42[Arrange_GetEditedSlot()[0x56]]);
+    Picture_Load((u8 *)self + 0x2D10, FILE_env_arrange_team_logo, leftTex42[Arrange_GetEditedSlot()[0x56]]);
+    Picture_Load((u8 *)self + 0x2E10, FILE_env_arrange_team_logo, rightTex42[Arrange_GetEditedSlot()[0x56]]);
 }
 
 /* Keeps the letters written as the logo of the team. */
@@ -557,23 +560,23 @@ void LogoTextMenu_Build(u8 *p) {
     s32 i;
 
     Math_ClearVec4(&v);
-    Layout_LoadPoint(&v, 0x94a, 0x400000e0);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_logo, 0x400000e0);
     o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(void **)(p + 0x2b54) = o;
     Pane_SetRoot(o, 0);
     OB(0x2b54)->m13(466.0f, 48.0f);
     Pane_SetPosXY(OB(0x2b54), v.x, v.y);
-    Layout_LoadPoint(&v, 0x94a, 0x400000e4);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_logo, 0x400000e4);
     o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
     *(void **)(p + 0x2b58) = o;
     Pane_SetRoot(o, 0);
     OB(0x2b58)->m13(466.0f, 125.0f);
     Pane_SetPosXY(OB(0x2b58), v.x, v.y);
     Panel_SetPalette(OB(0x2b58), 3);
-    Screen_AddPictureGroup(p, 0x94a, 0x40001044, 0xc);
-    Screen_AddPictureGroup(p, 0x94a, 0x40000e3c, 0xc);
-    Screen_AddPictureGroup(p, 0x94a, 0x40000f40, 0xc);
-    Layout_LoadPoint(&v, 0x94a, 0x400000f4);
+    Screen_AddPictureGroup(p, FILE_env_arrange_team_logo, 0x40001044, 0xc);
+    Screen_AddPictureGroup(p, FILE_env_arrange_team_logo, 0x40000e3c, 0xc);
+    Screen_AddPictureGroup(p, FILE_env_arrange_team_logo, 0x40000f40, 0xc);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_logo, 0x400000f4);
     o = LogoLetters_Create((void *)Screen_GetLayer(p, 0xc));
     ((LogoTextMenu *)p)->unk2BCC = o;
     Pane_SetRoot(o, 0);
@@ -586,7 +589,7 @@ void LogoTextMenu_Build(u8 *p) {
     Pane_SetRoot(o, 0);
     CursorFrame_SetSize(OB(0x2b50), 95.0f, 27.0f);
     OB(0x2b50)->m2(0);
-    Layout_LoadPoint(&v, 0x94a, 0x400000f0);
+    Layout_LoadPoint(&v, FILE_env_arrange_team_logo, 0x400000f0);
     o = Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 1);
     ((LogoTextMenu *)p)->unk2D00 = o;
     Panel_SetPalette(o, 0);
@@ -595,7 +598,7 @@ void LogoTextMenu_Build(u8 *p) {
     Pane_SetPosXY(OB(0x2d00), v.x, v.y);
     OB(0x2d00)->m2(1);
     ((LogoTextMenu *)p)->surfBuilder = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((LogoTextMenu *)p)->surfBuilder, 0x94a, 0x40001414);
+    SurfBuilder_AddGroup(((LogoTextMenu *)p)->surfBuilder, FILE_env_arrange_team_logo, 0x40001414);
     Screen_AttachNode(p + 0x3020, (void *)Screen_GetLayer(p, 5));
     Pane_SetRoot(p + 0x3020, 0);
     Picture_SetData(p + 0x3020, SurfBuilder_Build(((LogoTextMenu *)p)->surfBuilder, 1));
@@ -603,7 +606,7 @@ void LogoTextMenu_Build(u8 *p) {
     Pane_SetPosXY(p + 0x3020, v.x, v.y);
     Screen_AttachNode(p + 0x2d10, p + 0x3020);
     Pane_SetRoot(p + 0x2d10, 0);
-    Picture_Load(p + 0x2d10, 0x94a, leftTex42[Arrange_GetEditedSlot()[0x56]]);
+    Picture_Load(p + 0x2d10, FILE_env_arrange_team_logo, leftTex42[Arrange_GetEditedSlot()[0x56]]);
     ((C431E4 *)(p + 0x2d10))->m2(1);
     Pane_SetPosXY(p + 0x2d10, 10.0f, 2.0f);
     Screen_AttachNode(p + 0x2f10, (void *)Screen_GetLayer(p, 0xd));
@@ -613,7 +616,7 @@ void LogoTextMenu_Build(u8 *p) {
     Pane_SetPosXY(p + 0x2f10, v.x, v.y);
     Screen_AttachNode(p + 0x2e10, p + 0x2f10);
     Pane_SetRoot(p + 0x2e10, 0);
-    Picture_Load(p + 0x2e10, 0x94a, rightTex42[Arrange_GetEditedSlot()[0x56]]);
+    Picture_Load(p + 0x2e10, FILE_env_arrange_team_logo, rightTex42[Arrange_GetEditedSlot()[0x56]]);
     o = PageCounter_New(((LogoTextMenu *)p)->unk2D00, 1);
     ((LogoTextMenu *)p)->unk3120 = o;
     Pane_SetRoot(o, 0);
@@ -653,12 +656,12 @@ extern "C" void LogoTextMenu_BuildButtons(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
     tbl = tabTex42;
     for (i = 0; i < 4; i++) {
-        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), 0x94A, tbl.a[i], 0));
+        ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_logo, tbl.a[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B5C, 4, 0, 0);
     Screen_AttachNode(arg0 + 0x2BF0, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2BF0, 0);
-    Picture_Load(arg0 + 0x2BF0, 0x94A, 0x40000C20);
+    Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_logo, 0x40000C20);
     ((V41E48 *)(arg0 + 0x2BF0))->vf10((void *)1);
 }
 #pragma cplusplus reset

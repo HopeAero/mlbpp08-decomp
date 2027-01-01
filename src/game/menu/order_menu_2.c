@@ -1,5 +1,6 @@
 /* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -294,7 +295,8 @@ struct UnkF3860;
 extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *);
 #pragma cplusplus reset
 
-const s32 files_F34D4[8] = {0x1F, 0x687, 0xBDD, 0x69B, 0x6A6, 0x671, 0x219, 0};
+const s32 files_F34D4[8] = {FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_order_common,
+    FILE_env_order_parts, FILE_env_order_last, FILE_env_arrange_teamflag, 0};
 /* Requests the pre-match screen graphics and the chosen stadium preview archive. */
 void PreMatchMenu_LoadFiles(void *arg0) {
     s32 v;
@@ -312,8 +314,8 @@ extern "C" void PreMatchMenu_Build(UnkF353C *arg0) {
     u8 *self = (u8 *)arg0;
     LineupMenu_Build(arg0);
     arg0->vfE4();
-    Screen_AddPicture(arg0, 0x671, 0x40000700, 0xD);
-    Screen_AddPictureGroup(arg0, 0x671, 0x40000834, 0xC);
+    Screen_AddPicture(arg0, FILE_env_order_last, 0x40000700, 0xD);
+    Screen_AddPictureGroup(arg0, FILE_env_order_last, 0x40000834, 0xC);
     arg0->vfE8();
     arg0->vfF0();
     self[0x2FD0] = 1;
@@ -554,9 +556,9 @@ void PreMatchMenu_BuildButtons(u8 *self) {
     ((s32 (*)())Math_ClearVec4)(&v[0]);
     ((s32 (*)())Math_ClearVec4)(&v[1]);
     ((s32 (*)())Math_ClearVec4)(&v[2]);
-    ((s32 (*)())Layout_LoadPoint)(&v[0], 0x671, 0x40000094);
-    ((s32 (*)())Layout_LoadPoint)(&v[1], 0x671, 0x40000098);
-    ((s32 (*)())Layout_LoadPoint)(&v[2], 0x671, 0x4000009C);
+    ((s32 (*)())Layout_LoadPoint)(&v[0], FILE_env_order_last, 0x40000094);
+    ((s32 (*)())Layout_LoadPoint)(&v[1], FILE_env_order_last, 0x40000098);
+    ((s32 (*)())Layout_LoadPoint)(&v[2], FILE_env_order_last, 0x4000009C);
     {
         T_F3C9C t = lbl_1_rodata_EB10;
         if (Match_IsLifeMode()) t.a[1] = 0xc;
@@ -633,8 +635,8 @@ void PreMatchMenu_BuildTeamBoards(void *arg0) {
     SceneF3E40 *self = (SceneF3E40 *)arg0;
     Math_ClearVec4(&v[0]);
     Math_ClearVec4(&v[1]);
-    Layout_LoadPoint(&v[0], 0x671, 0x400000B4);
-    Layout_LoadPoint(&v[1], 0x671, 0x400000B8);
+    Layout_LoadPoint(&v[0], FILE_env_order_last, 0x400000B4);
+    Layout_LoadPoint(&v[1], FILE_env_order_last, 0x400000B8);
     {
     PlaceTableF3E40 places = placesF3E40;
     PairF3E40 home = homeF3E40;
@@ -648,34 +650,34 @@ void PreMatchMenu_BuildTeamBoards(void *arg0) {
         s32 n;
         s32 m;
         Math_ClearVec4(&pos);
-        Layout_LoadPoint(&pos, 0x671, places.a[i].m0);
+        Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m0);
         o = LineupColumn_New((void *)Screen_GetLayer(self, layer.a[i]), self, Match_IsDhUsed(), 0);
         Pane_SetRoot(o, 0);
         Pane_SetPosXY(o, pos.x, pos.y);
         self->team[i].photo = o;
-        Layout_LoadPoint(&pos, 0x671, places.a[i].m1);
+        Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m1);
         o = Screen_CreatePanel((void *)Screen_GetLayer(self, 1), 0);
         Pane_SetRoot(o, 0);
         setPanelSizeF3E40(o, 64.0f, 119.0f);
         Pane_SetPosXY(o, pos.x, pos.y);
         self->team[i].panel = o;
         n = (i == 0) ? Match_IsFirstTeamHome() : !Match_IsFirstTeamHome();
-        Layout_LoadPoint(&pos, 0x671, places.a[i].m2);
-        Screen_AddPictureAt(self, 0x671, home.a[n], pos.x, pos.y, 0xD);
+        Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m2);
+        Screen_AddPictureAt(self, FILE_env_order_last, home.a[n], pos.x, pos.y, 0xD);
         
         if (((s32 (*)(u8 *))PreMatchMenu_IsControlIconVisible)((u8 *)((void *(*)(void *))PreMatchMenu_GetFlags)(self))) {
-            Layout_LoadPoint(&pos, 0x671, places.a[i].m4);
-            Screen_AddPictureAt(self, 0x671, level.a[*Match_GetOptions(i)], pos.x, pos.y, 0xD);
+            Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m4);
+            Screen_AddPictureAt(self, FILE_env_order_last, level.a[*Match_GetOptions(i)], pos.x, pos.y, 0xD);
         }
         if (((s32 (*)(u8 *))PreMatchMenu_IsPresetIconVisible)((u8 *)((void *(*)(void *))PreMatchMenu_GetFlags)(self))) {
-            Layout_LoadPoint(&pos, 0x671, places.a[i].m5);
-            Screen_AddPictureAt(self, 0x671, order.a[Match_GetOptionPreset(i)], pos.x, pos.y, 0xD);
+            Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m5);
+            Screen_AddPictureAt(self, FILE_env_order_last, order.a[Match_GetOptionPreset(i)], pos.x, pos.y, 0xD);
         }
         o = StretchFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
         StretchFrame_SetInnerSize(o, 83.0f, 45.0f);
         Pane_SetRoot(o, 0);
         self->team[i].cursor = o;
-        Layout_LoadPoint(&pos, 0x671, places.a[i].m6);
+        Layout_LoadPoint(&pos, FILE_env_order_last, places.a[i].m6);
         m = ControlTag_PickOwner(Match_GetGameMode(), Match_GetControlMode(), i);
         ((void (*)(void *, void *))Screen_AttachNode)(&self->team[i].label, o);
         Pane_SetRoot(&self->team[i].label, 0);
@@ -707,7 +709,7 @@ void PreMatchMenu_BuildStadiumPreview(void *arg0) {
     s32 a;
     s32 b;
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x671, 0x400000B0);
+    Layout_LoadPoint(pos, FILE_env_order_last, 0x400000B0);
     a = Match_GetStadium();
     b = Match_IsNight();
     ((PreMatchMenu *)arg0)->stadiumPreview = StadiumPreview_New((void *)Screen_GetLayer(arg0, 8), a, b);
@@ -725,10 +727,10 @@ void PreMatchMenu_BuildOpponentBanner(void *arg0) {
     s32 k;
     Math_ClearVec4(pos);
     k = 0x40000000;
-    Layout_LoadPoint(pos, 0x671, k + 0x6C);
+    Layout_LoadPoint(pos, FILE_env_order_last, k + 0x6C);
     team = *(u8 *)Match_GetSide(1);
     ((PreMatchMenu *)arg0)->teamCell = TeamCell_CreateForMatch((void *)Screen_GetLayer(arg0, 0xC), team, 1, 2, pos[0], pos[1]);
-    Layout_LoadPoint(pos, 0x671, k + 0x70);
+    Layout_LoadPoint(pos, FILE_env_order_last, k + 0x70);
     b = Match_GetControlMode();
     Screen_AddLoadedPictureAt(arg0, (void *)((s32)ControlTag_GetPicture(ControlTag_PickOwner(Match_GetGameMode(), b, 1), 0)), 0xC, pos[0], pos[1]);
 }

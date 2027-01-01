@@ -103,15 +103,15 @@ extern "C" void *Sprite_Destroy(Owner8001D140 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
-void Sprite_LoadImage(s32 arg0, s32 arg1, s32 arg2) {
+void Sprite_LoadImage(s32 arg0, s32 file, s32 offset) {
     void Sprite_SetImage(s32, s32 *);
     s32 *entry;
     s32 present;
-    entry = FileData_GetAddress(arg1, arg2);
+    entry = FileData_GetAddress(file, offset);
     present = entry != NULL;
     if (present) {
-        entry[2] = (s32)FileData_LoadTexture(arg1, entry[2]);
-        entry[3] = (s32)FileData_LoadPalette(arg1, entry[3]);
+        entry[2] = (s32)FileData_LoadTexture(file, entry[2]);
+        entry[3] = (s32)FileData_LoadPalette(file, entry[3]);
     }
     Sprite_SetImage(arg0, entry);
 }

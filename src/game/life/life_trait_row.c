@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -207,8 +208,8 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 #pragma cplusplus reset
 
 /* ids of one line of the panel: packs, then textures and positions inside a pack */
-s32 layoutPack_49E3D0 = 0x1054;
-s32 textPack_49E3D0 = 0xF95;
+s32 layoutPack_49E3D0 = FILE_mylife_mydata_profile_cell;
+s32 textPack_49E3D0 = FILE_mylife_com_profile;
 s32 noneTexture_49E3D0 = 0x40004D9C;
 s32 pickTextures_49E3D0[59] = {
     0x40001D08, 0x40001D08, 0x40001D50, 0x40001D98, 0x40001DE0, 0x40001E28, 0x40001E70, 0x40001EB8, 0x40001F00, 0x40001F48,

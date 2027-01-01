@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
@@ -1323,7 +1324,7 @@ int *ClubSet_AdvancePosition(int *arg0) {
 
 /* Gives one match of the real schedule of 2008. */
 void *Schedule_GetOfficialEntry(s32 arg0, s32 arg1) {
-    return (u8 *)FileData_GetAddress(0xBCF, 0x40000020) + (arg1 + arg0 * 16) * 0xC;
+    return (u8 *)FileData_GetAddress(FILE_season_official_schedule, 0x40000020) + (arg1 + arg0 * 16) * 0xC;
 }
 
 /* Puts the All-Star Game on its day. */

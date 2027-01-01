@@ -1,5 +1,6 @@
 /* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"
@@ -896,21 +897,21 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     if ((p->a >= 11 && p->a <= 19) || p->a == 5 || p->a == 6 || p->a == 20 || p->a == 21) {
         for (u8 i = 0; i < 7; i++) {
             Vec4D0774 tmp;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_pointsA_13F0F0[i]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_pointsA_13F0F0[i]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ScrollStepList_Add(list, &point);
         }
     } else if (p->a >= 3 && p->a <= 10) {
         for (u8 i = 0; i < 7; i++) {
             Vec4D0774 tmp;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_pointsB_13F10C[i]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_pointsB_13F10C[i]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ScrollStepList_Add(list, &point);
         }
     } else {
         for (u8 i = 0; i < 3; i++) {
             Vec4D0774 tmp;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_pointsC_13F128[i]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_pointsC_13F128[i]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ScrollStepList_Add(list, &point);
         }
@@ -1065,8 +1066,8 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             Vec4D0774 tmp;
             void *label = Picture_AddEmpty((void *)LifeStatsCells_GetRow(self->left, i));
             ((SetNode4D0774)Pane_SetRoot)(label, 0);
-            Picture_Load(label, 0xF67, (*(s32 **)LifeStatsClubList_GetAt(self->entries, i))[1]);
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
+            Picture_Load(label, FILE_mylife_myrecord, (*(s32 **)LifeStatsClubList_GetAt(self->entries, i))[1]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_position_13F0E0);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ((void (*)(void *, void *))Pane_SetPos)(label, &point);
             PanelPictureList_Append(self->names, &label);
@@ -1079,7 +1080,7 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             ((SetNode4D0774)Pane_SetRoot)(icon, 0);
             PlayerNameCard_ShowPlayer(icon, (void *)id);
             PlayerNameCard_ShowTeam(icon, (s32)(((Lookup4D0774 *)Season_GetMode())->vf24(id)));
-            PlayerNameCard_PlaceParts(icon, 0xF67, s_table4D0774_icon_13F0E4);
+            PlayerNameCard_PlaceParts(icon, FILE_mylife_myrecord, s_table4D0774_icon_13F0E4);
             ((void (*)(void *, void **))LifeStatsIconList_Add)(self->icons, &icon);
         }
         IdList_Destroy(items, -1);
@@ -1088,8 +1089,8 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             Vec4D0774 tmp;
             void *label = Picture_AddEmpty((void *)LifeStatsCells_GetRow(self->left, i));
             ((SetNode4D0774)Pane_SetRoot)(label, 0);
-            Picture_Load(label, 0xF67, lbl_1_data_13F088[*(u8 *)PlayerNumberList_GetSlot(self->indices, (u32)i)]);
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
+            Picture_Load(label, FILE_mylife_myrecord, lbl_1_data_13F088[*(u8 *)PlayerNumberList_GetSlot(self->indices, (u32)i)]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_position_13F0E0);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ((void (*)(void *, void *))Pane_SetPos)(label, &point);
             PanelPictureList_Append(self->labels, &label);
@@ -1099,8 +1100,8 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
         Vec4D0774 tmp;
         void *label = Picture_AddEmpty((void *)((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasTotalRow(self) - LifeStatsGrid_HasCareerRow(self))));
         ((SetNode4D0774)Pane_SetRoot)(label, 0);
-        Picture_Load(label, 0xF67, s_table4D0774_extraA_13F0D8);
-        SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
+        Picture_Load(label, FILE_mylife_myrecord, s_table4D0774_extraA_13F0D8);
+        SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_position_13F0E0);
         ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
         ((void (*)(void *, void *))Pane_SetPos)(label, &point);
         PanelPictureList_Append(self->labels, &label);
@@ -1109,8 +1110,8 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
         Vec4D0774 tmp;
         void *label = Picture_AddEmpty((void *)((s32)LifeStatsCells_GetRow(self->left, self->rows - LifeStatsGrid_HasCareerRow(self))));
         ((SetNode4D0774)Pane_SetRoot)(label, 0);
-        Picture_Load(label, 0xF67, s_table4D0774_extraB_13F0DC);
-        SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_position_13F0E0);
+        Picture_Load(label, FILE_mylife_myrecord, s_table4D0774_extraB_13F0DC);
+        SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_position_13F0E0);
         ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
         ((void (*)(void *, void *))Pane_SetPos)(label, &point);
         PanelPictureList_Append(self->labels, &label);
@@ -1125,22 +1126,22 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
             heading = Picture_AddEmpty((void *)LifeStatsCells_GetHeader(self->right));
         }
         ((SetNode4D0774)Pane_SetRoot)(heading, 0);
-        Picture_Load(heading, 0xF67, ((Field4D0774 *)LifeStatsGrid_GetColumn((void *)p->a, (void *)i))->label);
+        Picture_Load(heading, FILE_mylife_myrecord, ((Field4D0774 *)LifeStatsGrid_GetColumn((void *)p->a, (void *)i))->label);
         if ((p->a >= 11 && p->a <= 19) || p->a == 5 || p->a == 6 || p->a == 20 || p->a == 21) {
             Vec4D0774 tmp;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_headsA_13F134[i]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_headsA_13F134[i]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ((void (*)(void *, void *))Pane_SetPos)(heading, &point);
         } else if (p->a >= 3 && p->a <= 10) {
             Vec4D0774 tmp;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_headsB_13F148[i]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_headsB_13F148[i]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
             ((void (*)(void *, void *))Pane_SetPos)(heading, &point);
         } else {
             Vec4D0774 tmp, diff, end;
-            SeasonLayout_GetPicturePosition(&tmp, 0xF67, s_table4D0774_headsC_13F160[0]);
+            SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, s_table4D0774_headsC_13F160[0]);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
-            SeasonLayout_GetPicturePosition(&end, 0xF67, s_table4D0774_headsC_13F160[1]);
+            SeasonLayout_GetPicturePosition(&end, FILE_mylife_myrecord, s_table4D0774_headsC_13F160[1]);
             Vec_Subtract(&diff, &end, &point);
             ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &diff);
             f32 left = *((ColumnWidth4D0774)ColumnWidthList_GetAt)((u8 *)fn_1_4D7970(self->left) + 0xC, 0);
@@ -1220,9 +1221,9 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
     }
     {
         Vec4D0774 tmp, offset;
-        SeasonLayout_GetPicturePosition(&tmp, 0xF67, 0x40021B94);
+        SeasonLayout_GetPicturePosition(&tmp, FILE_mylife_myrecord, 0x40021B94);
         ((CopyPoint4D0774)Math_CopyVec4_F118)(&point, &tmp);
-        SeasonLayout_GetPicturePosition(&offset, 0xF67, 0x40021B6C);
+        SeasonLayout_GetPicturePosition(&offset, FILE_mylife_myrecord, 0x40021B6C);
         Vec_SubtractSelf(&point, &offset);
     }
     if (((GetMode4D0774)LifeStatsGrid_CanScroll)(self)) {

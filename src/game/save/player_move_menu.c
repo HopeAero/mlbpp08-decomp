@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -630,7 +631,9 @@ void PlayerMoveMenu_Release(void *arg0) {
 }
 
 /* Files this screen loads, closed by a 0. */
-const s32 lbl_1_rodata_25260[9] = { 0x5AB, 0x9D4, 0x689, 0x134, 0x29F, 0x689, 0x7BF, 0x5AE, 0 };
+const s32 lbl_1_rodata_25260[9] = { FILE_env_data_etc_playermove, FILE_env_arrange_appoint_player, FILE_env_ability_chr,
+    FILE_env_ability_block, FILE_env_ability_plate, FILE_env_ability_chr, FILE_env_special_ability,
+    FILE_env_data_etc_warning, 0 };
 /* How far a page of names slides when the list turns. */
 const f32 s_pageWidth[1] = { 360.0f };
 extern void SavedPlayersStore_CopyBatch(void *, s32, s32, s32, s32);
@@ -1472,20 +1475,20 @@ extern "C" void PlayerMoveMenu_StartLeave(u8 *arg0) {
 #pragma cplusplus on
 /* Puts a picture where the layout of file 0x5AB says. */
 static void placeSprite(Sprite2D21D0 *sprite, s32 layout) {
-    s16 *pos = Layout_GetPlace(0x5AB, layout);
+    s16 *pos = Layout_GetPlace(FILE_env_data_etc_playermove, layout);
     Pane_SetPosXY(sprite, pos[0], pos[1]);
 }
 /* Creates every object of the screen. */
 extern "C" void PlayerMoveMenu_BuildParts(Screen2D21D0 *self) {
     f32 pos[4] __attribute__((aligned(16)));
     s32 i;
-    Screen_AddTitle(self, 0x5AB, 0x40011330);
+    Screen_AddTitle(self, FILE_env_data_etc_playermove, 0x40011330);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     if (Input_GetControllerType(0) != 1) {
         Screen_AddHelpButtonPicture(self, 0, 0);
-        Screen_AddHelpPicture(self, 0x1F, 0x400A2E24);
-        Screen_AddHelpLabel(self, 0xE, 0x5AB, 0x40000708);
+        Screen_AddHelpPicture(self, FILE_env_common, 0x400A2E24);
+        Screen_AddHelpLabel(self, 0xE, FILE_env_data_etc_playermove, 0x40000708);
     }
     Screen_AddHelpItem(self, 3);
     Math_ClearVec4(pos);
@@ -1496,9 +1499,9 @@ extern "C" void PlayerMoveMenu_BuildParts(Screen2D21D0 *self) {
         Pane_SetScaleY(self->lights[i], 0.5f);
         Pane_SetRoot(self->lights[i], 0);
         if (i == 0) {
-            Layout_LoadPoint(pos, 0x5AB, 0x40010C98);
+            Layout_LoadPoint(pos, FILE_env_data_etc_playermove, 0x40010C98);
         } else {
-            Layout_LoadPoint(pos, 0x5AB, 0x40010C9C);
+            Layout_LoadPoint(pos, FILE_env_data_etc_playermove, 0x40010C9C);
         }
         Pane_SetPosXY(self->lights[i], pos[0], pos[1]);
     }
@@ -1525,20 +1528,20 @@ extern "C" void PlayerMoveMenu_BuildPictures(Screen2D21D0 *self) {
     s32 pad;
     for (i = 0; i < 5; i++) {
         Screen_AttachNode(&self->menu[i], (void *)Screen_GetLayer(self, 0xC));
-        Picture_Load(&self->menu[i], 0x5AB, menuTextures[i]);
+        Picture_Load(&self->menu[i], FILE_env_data_etc_playermove, menuTextures[i]);
         Pane_SetPosXY(&self->menu[i], i * 58 + 212, 15.0f);
         Pane_SetRoot(&self->menu[i], 0);
     }
     self->boardAnim = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->boardAnim, 0x5AB, 0x40011464);
+    SurfBuilder_AddGroup(self->boardAnim, FILE_env_data_etc_playermove, 0x40011464);
     Screen_AttachNode(&self->board, (void *)Screen_GetLayer(self, 0xC));
     Picture_SetData(&self->board, SurfBuilder_Build(self->boardAnim, 1));
     Pane_SetPosXY(&self->board, 270.0f, 15.0f);
     Pane_SetRoot(&self->board, 0);
     self->board.show(1);
     self->titleAnim = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->titleAnim, 0x5AB, 0x4001120C);
-    SurfBuilder_AddFromFile(self->titleAnim, 0x5AB, 0x400112C4);
+    SurfBuilder_AddFromFile(self->titleAnim, FILE_env_data_etc_playermove, 0x4001120C);
+    SurfBuilder_AddFromFile(self->titleAnim, FILE_env_data_etc_playermove, 0x400112C4);
     Screen_AttachNode(&self->title, (void *)Screen_GetLayer(self, 0xB));
     Pane_SetRoot(&self->title, 0);
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleAnim, 1));
@@ -1549,14 +1552,14 @@ extern "C" void PlayerMoveMenu_BuildPictures(Screen2D21D0 *self) {
     };
     for (i = 0; i < 4; i++) {
         Screen_AttachNode(&self->arrows[i], (void *)Screen_GetLayer(self, 0xB));
-        Picture_Load(&self->arrows[i], 0x1F, buttons[i][0]);
-        s16 *pos = Layout_GetPlace(0x5AB, buttons[i][1]);
+        Picture_Load(&self->arrows[i], FILE_env_common, buttons[i][0]);
+        s16 *pos = Layout_GetPlace(FILE_env_data_etc_playermove, buttons[i][1]);
         Pane_SetPosXY(&self->arrows[i], pos[0], pos[1]);
         Pane_SetRoot(&self->arrows[i], 0);
     }
     pad = Input_GetControllerType(0);
-    Picture_Load(&self->arrows[0], 0x1F, Input_GetButtonPicture(6, 0));
-    Picture_Load(&self->arrows[1], 0x1F, Input_GetButtonPicture(7, 0));
+    Picture_Load(&self->arrows[0], FILE_env_common, Input_GetButtonPicture(6, 0));
+    Picture_Load(&self->arrows[1], FILE_env_common, Input_GetButtonPicture(7, 0));
     if (pad == 1) {
         placeSprite(&self->arrows[0], 0x40010CE0);
         placeSprite(&self->arrows[1], 0x40010CE4);
@@ -1582,7 +1585,7 @@ extern "C" void PlayerMoveMenu_BuildArrows(u8 *self) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Math_ClearVec4(pos);
-        Layout_LoadPoint(pos, 0x5AB, tbl.p[i].b);
+        Layout_LoadPoint(pos, FILE_env_data_etc_playermove, tbl.p[i].b);
         *(void **)(self + i * 4 + 0x3574) = ((void *(*)(void *, s32))Screen_CreateButtonIcon)((void *)Screen_GetLayer(self, 0xD), tbl.p[i].a);
         Pane_SetRoot(*(void **)(self + i * 4 + 0x3574), 0);
         Pane_SetPosXY(*(void **)(self + i * 4 + 0x3574), pos[0], pos[1]);
@@ -1784,7 +1787,7 @@ extern "C" void PlayerMoveMenu_BuildCards(u8 *arg0) {
     s32 textures[2] = { 0x40000080, 0x40000084 };
     for (i = 0; i < 2; i++) {
         *(void **)(arg0 + i * 4 + 0x36A0) = PlayerCard_CreateIn(arg0, (void *)Screen_GetLayer(arg0, 0xA), 0, 0, 0);
-        Layout_LoadPoint(pos, 0x5AB, textures[i]);
+        Layout_LoadPoint(pos, FILE_env_data_etc_playermove, textures[i]);
         PlayerCard_SetPos(*(void **)(arg0 + i * 4 + 0x36A0), pos[0], pos[1]);
         PlayerCard_SetVisible(*(void **)(arg0 + i * 4 + 0x36A0), 1);
         CursorFrame_SetSize(*(void **)(arg0 + (i + 3) * 4 + 0x2950), 160.0f, 203.0f);
@@ -1821,11 +1824,11 @@ extern "C" void PlayerMoveMenu_BuildLists(Screen2D21D0 *self) {
         list = &self->lists[side];
         ListLayout2D5260 *layout = &layouts[side];
         Screen_AttachNode(&list->frame, (void *)Screen_GetLayer(self, 0xD));
-        Picture_Load(&list->frame, 0x5AB, 0x4000069C);
+        Picture_Load(&list->frame, FILE_env_data_etc_playermove, 0x4000069C);
         if (side == 0) {
-            framePos = Layout_GetPlace(0x5AB, 0x400000B0);
+            framePos = Layout_GetPlace(FILE_env_data_etc_playermove, 0x400000B0);
         } else {
-            framePos = Layout_GetPlace(0x5AB, 0x400000B4);
+            framePos = Layout_GetPlace(FILE_env_data_etc_playermove, 0x400000B4);
         }
         Pane_SetPosXY(&list->frame, framePos[0], framePos[1]);
         list->pager = (Sprite2D21D0 *)PageCounter_New(layer, 1);
@@ -1835,10 +1838,10 @@ extern "C" void PlayerMoveMenu_BuildLists(Screen2D21D0 *self) {
             list->pager->show(0);
         }
         for (j = 0; j < 3; j++) {
-            Layout_LoadPoint(pos, 0x5AB, layout->pager[j]);
+            Layout_LoadPoint(pos, FILE_env_data_etc_playermove, layout->pager[j]);
             PageCounter_SetPartPos(list->pager, j, pos[0], pos[1]);
         }
-        Layout_LoadPoint(pos, 0x5AB, layout->names);
+        Layout_LoadPoint(pos, FILE_env_data_etc_playermove, layout->names);
         for (i = 0; i < 2; i++) {
             page = &list->pages[i];
             Screen_AttachNode(page, layer);
@@ -2067,7 +2070,7 @@ extern "C" void PlayerMoveMenu_SetListState(void *self, s32 idx, void *type) {
     } else {
         T2D5E28 tbl = { { 0x4000069C, 0x4000069C, 0x4000069C, 0x4000069C, 0x0, 0x0 } };
         VObj2D5E28 *obj;
-        void *res = Picture_ResolveData(0x5AB, tbl.v[(s32)type]);
+        void *res = Picture_ResolveData(FILE_env_data_etc_playermove, tbl.v[(s32)type]);
         obj = &((S2D5E28 *)self)->e[idx].obj;
         obj->vf10(1);
         Picture_SetAutoPos(obj, 0);

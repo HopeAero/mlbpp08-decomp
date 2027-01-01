@@ -1,5 +1,6 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
@@ -284,7 +285,7 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
     s32 i;
     for (i = 1; i <= 5; i++) {
-        Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
+        Picture_Load(arg0 + 0x4910 + i * 0x100, FILE_env_soundsetting, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
     }
 }
 
@@ -464,12 +465,12 @@ extern "C" void Stadium_RequestFiles(void *self, s32 park) {
         FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E4));
         return;
     }
-    FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x12);
+    FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_common);
     FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E0));
     FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E4));
     if (gGameState[0xD] == 8) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A6);
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A3);
+        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_dayclear);
+        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_nightclear);
         if (TEAM_6E72D8 == 0) {
             *(s32 *)(arg0 + 0x5C0) = 0;
         } else {
@@ -478,17 +479,17 @@ extern "C" void Stadium_RequestFiles(void *self, s32 park) {
     } else if (COLOUR_6E72D8 == 0 && arg0[0x796] != 0) {
         arg0[0x797] = 0;
         if (TEAM_6E72D8 == 0) {
-            FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A6);
+            FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_dayclear);
             *(s32 *)(arg0 + 0x5C0) = 0;
         } else {
-            FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A3);
+            FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_nightclear);
             *(s32 *)(arg0 + 0x5C0) = 3;
         }
     } else if (COLOUR_6E72D8 == 1 && arg0[0x796] != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A5);
+        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_rainy);
         *(s32 *)(arg0 + 0x5C0) = 1;
     } else if (COLOUR_6E72D8 == 2 && arg0[0x796] != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), 0x5A4);
+        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_cloudy);
         *(s32 *)(arg0 + 0x5C0) = 2;
     }
 }
@@ -1467,7 +1468,7 @@ extern "C" void Stadium_SetWind(void *self, u8 way, u8 force) {
     if (force > 4) {
         force = 4;
     }
-    *(void **)(arg0 + 0x7B0) = FileData_LoadMotion(0x12, motions[force]);
+    *(void **)(arg0 + 0x7B0) = FileData_LoadMotion(FILE_stadium_common, motions[force]);
     *(f32 *)(arg0 + 0x7A4) = 2.0f * speeds[force];
     Mtx_SetIdentity(turn);
     Mtx_RotateY(turn, angles[way]);
@@ -1627,13 +1628,13 @@ extern "C" void Stadium_SetFloodlightsByTime(u8 *arg0, s32 arg1, s32 arg2, s32 a
 /* Chooses the table that says which lights the players get in this stadium. */
 extern "C" void Stadium_LoadLightSets(u8 *arg0) {
     s32 idx = gStadium->idx - 1;
-    u8 *p = (u8 *)FileData_GetAddress(0x12, 0x400003A8);
+    u8 *p = (u8 *)FileData_GetAddress(FILE_stadium_common, 0x400003A8);
     *(void **)(arg0 + 0x6C0) = p;
     if (p != 0) {
         if (p[idx] == 0) {
-            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(0x12, 0x40000360);
+            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000360);
         } else {
-            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(0x12, 0x40000384);
+            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000384);
         }
     }
 }
@@ -1641,7 +1642,7 @@ extern "C" void Stadium_LoadLightSets(u8 *arg0) {
 /* Reads how sharp the turf of this stadium has to look from each camera. */
 extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
     s32 idx = gStadium->idx;
-    f32 (*p)[3] = (f32 (*)[3])FileData_GetAddress(0x12, 0x400003E0);
+    f32 (*p)[3] = (f32 (*)[3])FileData_GetAddress(FILE_stadium_common, 0x400003E0);
     s32 i = idx - 1;
     *(f32 *)(arg0 + 0x7CC) = p[i][0];
     *(f32 *)(arg0 + 0x7D0) = p[i][1];
@@ -1828,12 +1829,12 @@ extern "C" void Stadium_BuildPieces(void *self) {
             if (PARK(s32, 0x7A8) >= 2) {
                 flag = make_6E8F14(0x150, SharedSkin_Init);
                 Screen_AttachNode(flag, PARK(void *, 0x5DC));
-                ModelNode_SetModel(flag, FileData_LoadModel(0x12, 0x40000FE0));
+                ModelNode_SetModel(flag, FileData_LoadModel(FILE_stadium_common, 0x40000FE0));
                 SharedSkin_SetSource(flag, flags[PARK(s32, 0x7A8) % 2]);
             } else {
                 flag = make_6E8F14(0x150, SkinModel_Init);
                 Screen_AttachNode(flag, PARK(void *, 0x5DC));
-                ModelNode_SetModel(flag, FileData_LoadModel(0x12, 0x40000FE0));
+                ModelNode_SetModel(flag, FileData_LoadModel(FILE_stadium_common, 0x40000FE0));
                 flags[PARK(s32, 0x7A8)] = flag;
             }
             if (*(s32 *)(*(u8 **)(ModelNode_GetModel(model) + 0xC) + 8) != 0) {
@@ -1945,20 +1946,20 @@ static inline void copyView_6E9640(View_6E9640 *to, View_6E9640 *from) {
 
 static inline void loadShades_6E9640(u8 *arg0) {
     s32 park = gStadium->idx - 1;
-    u8 *night = (u8 *)FileData_GetAddress(0x12, 0x400003A8);
+    u8 *night = (u8 *)FileData_GetAddress(FILE_stadium_common, 0x400003A8);
     PARK(u8 *, 0x6C0) = night;
     if (night != 0) {
         if (night[park] == 0) {
-            PARK(void *, 0x6BC) = FileData_GetAddress(0x12, 0x40000360);
+            PARK(void *, 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000360);
         } else {
-            PARK(void *, 0x6BC) = FileData_GetAddress(0x12, 0x40000384);
+            PARK(void *, 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000384);
         }
     }
 }
 
 static inline void loadDepths_6E9640(u8 *arg0) {
     s32 park = gStadium->idx - 1;
-    f32 *depths = (f32 *)FileData_GetAddress(0x12, 0x400003E0);
+    f32 *depths = (f32 *)FileData_GetAddress(FILE_stadium_common, 0x400003E0);
     PARK(f32, 0x7CC) = depths[park * 3];
     PARK(f32, 0x7D0) = depths[park * 3 + 1];
     PARK(f32, 0x7D4) = depths[park * 3 + 2];
@@ -1980,7 +1981,7 @@ extern "C" void Stadium_Build(void *self) {
         PARK(s32, 0x5C4) = 7;
         return;
     }
-    data = (ParkData_6E9640 *)FileData_GetAddress(0x12, 0x40000980);
+    data = (ParkData_6E9640 *)FileData_GetAddress(FILE_stadium_common, 0x40000980);
     park = gStadium->idx - 1;
     if (park < 37) {
         PARK(f32, 0x7EC) = data[park].v[0];
@@ -1996,7 +1997,7 @@ extern "C" void Stadium_Build(void *self) {
         PARK(f32, 0x2A8) = data[park].behindHomeLimit;
     }
     Gfx_SetFrameMode(Engine_GetGraphics(), 0);
-    PlayCamera_LoadPaths(arg0 + 0x40, 0x12);
+    PlayCamera_LoadPaths(arg0 + 0x40, FILE_stadium_common);
     loadShades_6E9640(arg0);
     loadDepths_6E9640(arg0);
     Stadium_BuildPieces(arg0);

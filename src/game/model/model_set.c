@@ -1,5 +1,6 @@
 /* Functions from 0x0017585C to 0x0017946C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -170,8 +171,10 @@ void FilePool_IsReady(void *arg0);
 void FilePool_Load(void *arg0, void *arg1, s32 arg2);
 void BattingForm_Set(void *arg0);
 extern const s32 lbl_1_rodata_12F38[5];
-const s32 lbl_1_rodata_12F38[5] = { 1996, 2963, 2232, 2233, 0 };
-const s32 lbl_1_rodata_12F4C[5] = { 1996, 2963, 2232, 2233, 0 };
+const s32 lbl_1_rodata_12F38[5] = { FILE_PWM_mot_up_batter_Common, FILE_PWM_mot_up_batter_Demo,
+    FILE_PWM_mot_up_catcher_Common, FILE_PWM_mot_up_umpire_Common, 0 };
+const s32 lbl_1_rodata_12F4C[5] = { FILE_PWM_mot_up_batter_Common, FILE_PWM_mot_up_batter_Demo,
+    FILE_PWM_mot_up_catcher_Common, FILE_PWM_mot_up_umpire_Common, 0 };
 /* Asks for the files of the motions everybody shares in the at-bat. */
 void MotionFiles_RequestShared(u8 *arg0)
 {
@@ -274,7 +277,7 @@ void* Model_GetLifeCharacter(s32 arg0) {
 /* Tells which file has the skin and eye colours of the characters of MLB Life. */
 s32 Look_GetLifeEyeColorFile(void)
 {
-    return 0xF7B;
+    return FILE_PWM_mylife;
 }
 
 extern s32 lbl_1_data_26A88[16];
@@ -401,13 +404,13 @@ void *PaletteSlot_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Gives a piece of a character its colours. */
-void PieceSlot_SetPalette(void *arg0, void *arg1, s32 arg2) {
-    ((void **)arg0)[1] = arg1;
-    ((s32 *)arg0)[2] = arg2;
-    if (arg1 != 0) {
-        ((void **)arg0)[3] = FileData_LoadPalette((s32)arg1, arg2);
+void PieceSlot_SetPalette(void *arg0, void *file, s32 offset) {
+    ((void **)arg0)[1] = file;
+    ((s32 *)arg0)[2] = offset;
+    if (file != 0) {
+        ((void **)arg0)[3] = FileData_LoadPalette((s32)file, offset);
     } else {
-        ((s32 *)arg0)[3] = arg2;
+        ((s32 *)arg0)[3] = offset;
     }
 }
 

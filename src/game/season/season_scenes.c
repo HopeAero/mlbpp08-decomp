@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -214,9 +215,11 @@ void SeasonSceneFiles_AddSharedFiles(void *arg0) {
 }
 
 extern void *Season_GetTeamStadium(void *);
-static const s32 weekFiles697[6] = { 0x7A, 0x919, 0x84, 0xBD4, 0x1039, 0 };
-static const s32 talkFiles697[3] = { 0xADF, 0xED7, 0 };
-static const s32 endFiles697[6] = { 0xF2E, 0xF2D, 0xA69, 0x6A4, 0xED7, 0 };
+static const s32 weekFiles697[6] = { FILE_season_main, FILE_season_main_bg, FILE_env_teamname, FILE_league_direction,
+    FILE_season_team_name, 0 };
+static const s32 talkFiles697[3] = { FILE_season_pawa_code, FILE_env_font2, 0 };
+static const s32 endFiles697[6] = { FILE_season_tutorial, FILE_season_help_code, FILE_season_window_message,
+    FILE_season_mask, FILE_env_font2, 0 };
 /* Keeps the office and weekly message resources ready for applicable Season scenes. */
 void SeasonSceneFiles_AddOfficeAndWeekFiles(void *arg0) {
     s32 id;

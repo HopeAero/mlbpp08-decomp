@@ -1,5 +1,6 @@
 /* Functions from 0x8000F7C4 to 0x80010B40. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/model/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -330,7 +331,7 @@ const T2_10208 lbl_8031BA10 = { { 0x40000390, 0x400003D8 } };
 extern "C" void LoadingSign_Start(u8 *self) {
     extern const T6_10208 lbl_80129F50;
 
-    if (FileLoader_IsLoaded((void *)Engine_GetFiles(), 0x202)) {
+    if (FileLoader_IsLoaded((void *)Engine_GetFiles(), FILE_env_nowloading)) {
         self[0xAB0] = 1;
     }
     if (self[0xAB0]) {
@@ -339,11 +340,11 @@ extern "C" void LoadingSign_Start(u8 *self) {
             u32 i;
             for (i = 0; i < 2; i++) {
                 V10208 *o = (V10208 *)(self + 0x8B0 + (u8)i * 0x100);
-                Picture_Load(o, 0x202, a.v[(u8)i]);
+                Picture_Load(o, FILE_env_nowloading, a.v[(u8)i]);
                 o->vf10(1);
             }
             T6_10208 t = lbl_80129F50;
-            Picture_Load(self + 0x7B0, 0x202, t.v[(s8)Random_GetSecondRange(0, 5)]);
+            Picture_Load(self + 0x7B0, FILE_env_nowloading, t.v[(s8)Random_GetSecondRange(0, 5)]);
             ((V10208 *)(self + 0x7B0))->vf10(1);
             Node3D_SetX(self + 0x610, -256.0f);
         }

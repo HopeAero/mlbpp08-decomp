@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "unk8003E330.h"
@@ -343,14 +344,14 @@ extern "C" void Pane_SetPos(void *, void *);
 struct V6AF9C8 { s32 a[4]; } __attribute__((aligned(16)));
 extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-#define SET6AF9C8(obj, v, id) { O6AF9C8 *o = self->obj; SeasonLayout_GetPicturePosition(&v, 0x13a, id); Pane_SetPos(o, &v); }
+#define SET6AF9C8(obj, v, id) { O6AF9C8 *o = self->obj; SeasonLayout_GetPicturePosition(&v, FILE_season_practice, id); Pane_SetPos(o, &v); }
 
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Place6AFC04 { s32 a[4]; } __attribute__((aligned(16)));
 
 /* Puts a part of the page at a place of the bank 0x13A. */
-#define PLACE_6AFC04(part, place, id) { Part6AFC04 *p = self->part; SeasonLayout_GetPicturePosition(&place, 0x13A, id); Pane_SetPos(p, &place); }
+#define PLACE_6AFC04(part, place, id) { Part6AFC04 *p = self->part; SeasonLayout_GetPicturePosition(&place, FILE_season_practice, id); Pane_SetPos(p, &place); }
 
 #pragma cplusplus reset
 

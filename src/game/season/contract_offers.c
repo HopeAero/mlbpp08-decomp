@@ -1,5 +1,6 @@
 /* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -654,7 +655,7 @@ static inline void A5D1B1C(O5D1B1C *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } V5D1B1C __attribute__((aligned(16)));
 typedef struct { s32 w[7]; } S5D1B1C;
-const S5D1B1C lbl_1_rodata_3D304 = { { 0x714, 0, 0x00310038, 0x0000fff8, 0, 0, 0 } };
+const S5D1B1C lbl_1_rodata_3D304 = { { FILE_season_playoff, 0, 0x00310038, 0x0000fff8, 0, 0, 0 } };
 int Picture_AddEmpty(), TeamLogo_HasBigMark(), NumberText_SetAlign(), SeasonTeamLogo_New(), SeasonTeamLogo_SetTeam(), NumberText_CreateWithStyle(), SurfBuilder_Create(), Layout_GetWidth(), Layout_GetHeight();
 int Quad_SetRect(), Quad_SetCornerColor();
 void Pane_SetScaleXY(void *, f32, f32);
@@ -683,7 +684,7 @@ void PostseasonResultBanner_Build(void *self_, void *a, s32 b) {
     if (b != 0x2c) {
         *(void **)(self + 0x16c) = (void *)SeasonTeamLogo_New(*(void **)(self + 0x50), 2);
         Pane_SetRoot(*(void **)(self + 0x16c), 0);
-        SeasonLayout_GetPicturePosition(&v2, 0x714, iconPos5D1);
+        SeasonLayout_GetPicturePosition(&v2, FILE_season_playoff, iconPos5D1);
         Pane_SetPos(*(void **)(self + 0x16c), &v2);
         SeasonTeamLogo_SetTeam(*(void **)(self + 0x16c), b, 0);
         Pane_SetScaleXY(*(void **)(self + 0x16c), 0.6f, 0.6f);
@@ -696,7 +697,7 @@ void PostseasonResultBanner_Build(void *self_, void *a, s32 b) {
     s.w[5] = frameAnim5D1;
     *(void **)(self + 0x168) = (void *)NumberText_CreateWithStyle(*(void **)(self + 0x50), &s, 0x10);
     Pane_SetRoot(*(void **)(self + 0x168), 0);
-    SeasonLayout_GetPicturePosition(&v3, 0x714, framePos5D1);
+    SeasonLayout_GetPicturePosition(&v3, FILE_season_playoff, framePos5D1);
     Pane_SetPos(*(void **)(self + 0x168), &v3);
     NumberText_SetAlign(*(void **)(self + 0x168), 1);
 }
@@ -722,24 +723,24 @@ void PostseasonResultBanner_BuildPicture(void *self_, s32 mode, s32 arg2) {
     if (mode == 3) goto c3;
     goto done;
 c0:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[5]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[0]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[5]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
     goto done;
 c1:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[4]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[0]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[4]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
     goto done;
 c2:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[6]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[0]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[6]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
     goto done;
 c3:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[3]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[7]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[8]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[3]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[7]);
+    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[8]);
     if (self[0x170] != 0) {
-        SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[1]);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x164), 0x714, t[2]);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[1]);
+        SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[2]);
     }
     if (self[0x170] != 0 && *(void **)(self + 0x168) != 0) {
         NumberText_SetValue(*(void **)(self + 0x168), arg2, 1, 0);

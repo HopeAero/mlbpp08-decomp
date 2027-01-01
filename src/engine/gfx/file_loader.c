@@ -510,10 +510,10 @@ s32 FileLoader_IsBusy(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC) != 0;
 }
 
-s32 FileLoader_Request(void *arg0_, s32 arg1) {
+s32 FileLoader_Request(void *arg0_, s32 file) {
     s32 arg0 = (s32)arg0_;
     extern s32 FileLoader_RequestOnHeap(s32, s32, s32);
-    return FileLoader_RequestOnHeap(arg0, arg1, 0);
+    return FileLoader_RequestOnHeap(arg0, file, 0);
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -883,12 +883,12 @@ static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
     n->buffer = 0;
 }
 /* Drops one use of a file; with no uses left it frees the request, or cancels it if it is still being read. */
-void FileLoader_Release(s32 arg0, s32 arg1) {
+void FileLoader_Release(s32 arg0, s32 file) {
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
     void TexSet_InvalidateBuffer(void *, void *, u32);
     Loader_80043AA4 *p = (Loader_80043AA4 *)arg0;
-    u32 id = arg1;
+    u32 id = file;
     Request_80043AA4 *n;
 
     Gfx_WaitRetraceIfBusy();
@@ -915,10 +915,10 @@ void FileLoader_Release(s32 arg0, s32 arg1) {
 }
 #pragma pop
 
-s32 FileLoader_IsLoaded(void *arg0, s32 arg1) {
+s32 FileLoader_IsLoaded(void *arg0, s32 file) {
     u8 *node = *(u8 **)((u8 *)arg0 + 8);
     while (node != 0) {
-        if (*(u32 *)(node + 0x50) == arg1) {
+        if (*(u32 *)(node + 0x50) == file) {
             return 1;
         }
         node = *(u8 **)(node + 4);
@@ -984,10 +984,10 @@ void FileLoader_ReleaseList(s32 arg0, s32 *arg1) {
 }
 #pragma dont_inline reset
 
-s32 FileLoader_GetBuffer(void *arg0, u32 arg1) {
+s32 FileLoader_GetBuffer(void *arg0, u32 file) {
     u8 *node = *(u8 **)((u8 *)arg0 + 8);
     while (node != 0) {
-        if (*(u32 *)(node + 0x50) == arg1) {
+        if (*(u32 *)(node + 0x50) == file) {
             return *(s32 *)(node + 0x58);
         }
         node = *(u8 **)(node + 4);
@@ -996,9 +996,9 @@ s32 FileLoader_GetBuffer(void *arg0, u32 arg1) {
 }
 
 /* Size rounded up to whole disc sectors of 2048 bytes. */
-s32 FileLoader_GetFileSize(void *arg0, s32 arg1) {
+s32 FileLoader_GetFileSize(void *arg0, s32 file) {
     s32 Project_GetSectorCount(s32);
-    return Project_GetSectorCount(arg1) << 11;
+    return Project_GetSectorCount(file) << 11;
 }
 
 void FileLoader_OnReadDone(s32 arg0) {

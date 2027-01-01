@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -1108,15 +1109,15 @@ void MatchEndScene_RequestFiles(MatchEndScene *self) {
     switch (self->unk1A0C) {
     case 0:
     case 1:
-        FileList_AddFile(self->fileList, 0xB6E);
+        FileList_AddFile(self->fileList, FILE_gamesetdemo_df);
         self->unk1B74 = 1;
         break;
     case 2:
     case 4:
-        FileList_AddFile(self->fileList, 0xB6F);
+        FileList_AddFile(self->fileList, FILE_gamesetdemo_hr);
         break;
     case 3:
-        FileList_AddFile(self->fileList, 0xB8E);
+        FileList_AddFile(self->fileList, FILE_gamesetdemo_of);
         break;
     }
     FileList_SetLoading(self->fileList, 1);

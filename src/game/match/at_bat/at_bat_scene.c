@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -718,7 +719,7 @@ void AtBatScene_Build(u8 *arg0) {
     }
     M2C_FIELD(arg0, void **, 0xC0) = p;
     Screen_AttachNode(M2C_FIELD(arg0, void **, 0xC0), arg0 + 0x23DE0);
-    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xC0), 0xC, 0x40000020);
+    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xC0), FILE_model_game, 0x40000020);
     AtBatScene_ScaleModel(arg0, M2C_FIELD(arg0, void **, 0xC0), 0.56529f);
     ModelNode_SetRenderState(M2C_FIELD(arg0, void **, 0xC0), handle);
     Call17B4B0_v10(M2C_FIELD(arg0, void **, 0xC0), 0);
@@ -733,7 +734,7 @@ void AtBatScene_Build(u8 *arg0) {
     }
     M2C_FIELD(arg0, void **, 0xC4) = p;
     Screen_AttachNode(M2C_FIELD(arg0, void **, 0xC4), arg0 + 0x23E20);
-    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xC4), 0xC, 0x40003400);
+    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xC4), FILE_model_game, 0x40003400);
     AtBatScene_ScaleModel(arg0, M2C_FIELD(arg0, void **, 0xC4), 0.56529f);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), f32 *, 0x44) = 0.05f;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), f32 *, 0x64) = 0.0f;
@@ -797,7 +798,7 @@ void AtBatScene_Build(u8 *arg0) {
         p = ModelNode_Init(p);
     }
     M2C_FIELD(arg0, void **, 0xE8) = p;
-    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xE8), 0xC, 0x400128A0);
+    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xE8), FILE_model_game, 0x400128A0);
     Screen_AttachNode(M2C_FIELD(arg0, void **, 0xE8), arg0 + 0x23DE0);
     ModelNode_SetRenderState(M2C_FIELD(arg0, void **, 0xE8), handle);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x68) = 0.8f;
@@ -812,7 +813,7 @@ void AtBatScene_Build(u8 *arg0) {
         p = ModelNode_Init(p);
     }
     M2C_FIELD(arg0, void **, 0xEC) = p;
-    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xEC), 0xC, 0x400067A0);
+    SceneObject_SetShape(M2C_FIELD(arg0, void **, 0xEC), FILE_model_game, 0x400067A0);
     Screen_AttachNode(M2C_FIELD(arg0, void **, 0xEC), arg0 + 0x23E60);
     ModelNode_SetRenderState(M2C_FIELD(arg0, void **, 0xEC), handle);
     Call17B4B0_v10(M2C_FIELD(arg0, void **, 0xEC), 0);
@@ -832,7 +833,7 @@ void AtBatScene_Build(u8 *arg0) {
             p = ModelNode_Init(p);
         }
         *(void **)(arg0 + 0xF8 + i * 4) = p;
-        SceneObject_SetShape(*(void **)(arg0 + 0xF8 + i * 4), 0xC, 0x40000020);
+        SceneObject_SetShape(*(void **)(arg0 + 0xF8 + i * 4), FILE_model_game, 0x40000020);
         Screen_AttachNode(*(void **)(arg0 + 0xF8 + i * 4), arg0 + 0x23DA0);
         Call17B4B0_v10(*(void **)(arg0 + 0xF8 + i * 4), 0);
         ModelNode_SetRenderState(*(void **)(arg0 + 0xF8 + i * 4), handle);
@@ -847,7 +848,7 @@ void AtBatScene_Build(u8 *arg0) {
         Call17B4B0_v08(handle);
     }
 
-    table = FileData_GetAddress(0xBFF, 0x40000020);
+    table = FileData_GetAddress(FILE_PWM_light_desc, 0x40000020);
     if (Stadium_Get()) {
         table = table + Ballpark_GetLightSet(Stadium_Get()) * 0x3C + 4;
     } else {
@@ -3213,7 +3214,7 @@ void fn_1_750CFC(void *arg0) {
 }
 
 extern void Vec_NormalizeSelf(void *);
-static inline f32 *data_750D30(void) { return (f32 *)FileData_GetAddress(0xbff, 0x40000020); }
+static inline f32 *data_750D30(void) { return (f32 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020); }
 /* Sets the light of the scene of the at-bat as the stadium and the hour ask. */
 s32 AtBatScene_SetLights(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
@@ -3223,7 +3224,7 @@ s32 AtBatScene_SetLights(void *arg0) {
     f32 *e;
     s32 idx;
     void *p;
-    e = (f32 *)FileData_GetAddress(0xbff, 0x40000020); base = (u8 *)e;
+    e = (f32 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020); base = (u8 *)e;
     if (Stadium_Get() != 0) {
         M2C_FIELD(arg0, s32 *, 0x23EE0) = Ballpark_GetLightSet(Stadium_Get());
     } else {

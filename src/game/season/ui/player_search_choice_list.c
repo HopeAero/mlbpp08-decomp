@@ -1,5 +1,6 @@
 /* Functions from 0x0059F97C to 0x005A06C4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -422,44 +423,46 @@ extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
     for (s32 i = 0; i < 2; i++) {
         self->cursor[i] = (Sprite59FE3C *)Screen_CreatePanel(ScrollListBase_GetBackNode(self), 0);
         Pane_SetRoot(self->cursor[i], 0);
-        Pane_SetPos(self->cursor[i], &SeasonLayout_GetPicturePosition(0xAFC, cursorPlace59FE3C[0]));
-        self->cursor[i]->SetWidth(Rect_GetWidth(&SeasonLayout_GetIntegerBounds(0xAFC, cursorPlace59FE3C[0], cursorPlace59FE3C[1])));
-        self->cursor[i]->SetHeight(Rect_GetHeight(&SeasonLayout_GetIntegerBounds(0xAFC, cursorPlace59FE3C[0], cursorPlace59FE3C[1])));
+        Pane_SetPos(self->cursor[i], &SeasonLayout_GetPicturePosition(FILE_season_search_search, cursorPlace59FE3C[0]));
+        self->cursor[i]->SetWidth(Rect_GetWidth(&SeasonLayout_GetIntegerBounds(FILE_season_search_search,
+            cursorPlace59FE3C[0], cursorPlace59FE3C[1])));
+        self->cursor[i]->SetHeight(Rect_GetHeight(&SeasonLayout_GetIntegerBounds(FILE_season_search_search,
+            cursorPlace59FE3C[0], cursorPlace59FE3C[1])));
         Panel_SetPalette(self->cursor[i], lbl_1_rodata_3C470[picture]);
     }
     self->panel = CursorFrame_New(ScrollListBase_GetRootNode(self), 0);
     Pane_SetRoot(self->panel, 0);
     CursorFrame_SetSizeVector(self->panel, gSearchChoiceCursorSize);
     s32 count = countOf59FE3C[self->kind];
-    ScrollList_InitByIds(self, self->panel, 0xAFC, namePlace59FE3C, 9, count, 1);
+    ScrollList_InitByIds(self, self->panel, FILE_season_search_search, namePlace59FE3C, 9, count, 1);
     for (s32 i = 0; i < count; i++) {
         s32 x, y;
         s32 *texts;
         if (i == count - 1) {
-            x = (s32)SeasonLayout_GetPicturePosition(0xAFC, lastPlace59FE3C).x;
-            y = (s32)SeasonLayout_GetPicturePosition(0xAFC, lastPlace59FE3C).y;
+            x = (s32)SeasonLayout_GetPicturePosition(FILE_season_search_search, lastPlace59FE3C).x;
+            y = (s32)SeasonLayout_GetPicturePosition(FILE_season_search_search, lastPlace59FE3C).y;
             texts = textsOf59FE3C[self->kind];
         } else {
-            x = (s32)SeasonLayout_GetPicturePosition(0xAFC, placeOf59FE3C[self->kind]).x;
-            y = (s32)SeasonLayout_GetPicturePosition(0xAFC, placeOf59FE3C[self->kind]).y;
+            x = (s32)SeasonLayout_GetPicturePosition(FILE_season_search_search, placeOf59FE3C[self->kind]).x;
+            y = (s32)SeasonLayout_GetPicturePosition(FILE_season_search_search, placeOf59FE3C[self->kind]).y;
             texts = textsOf59FE3C[self->kind];
         }
-        Vec59FE3C place = SeasonLayout_GetPicturePosition(0xAFC, rowPlace59FE3C[0]);
-        place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(0xAFC, rowPlace59FE3C[0], rowPlace59FE3C[1]));
+        Vec59FE3C place = SeasonLayout_GetPicturePosition(FILE_season_search_search, rowPlace59FE3C[0]);
+        place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(FILE_season_search_search, rowPlace59FE3C[0], rowPlace59FE3C[1]));
         Sprite59FE3C *sprite = (Sprite59FE3C *)Window_New(ScrollListBase_GetContentNode(self));
         Pane_SetRoot(sprite, 0);
         Window_SetImmediateDraw(sprite, 0);
-        Window_AddText(sprite, 0xAFC, pictures59FE3C[picture], 0, 0);
+        Window_AddText(sprite, FILE_season_search_search, pictures59FE3C[picture], 0, 0);
         if (texts != 0)
-            Window_AddPictureAtXY(sprite, 0xAFC, texts[i], x, y);
+            Window_AddPictureAtXY(sprite, FILE_season_search_search, texts[i], x, y);
         Window_FlushBatch(sprite);
         Pane_SetPos(sprite, &place);
         SearchChoiceNodeList_Add(self->rows, &sprite);
-        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(0xAFC, namePlace59FE3C[0]));
-        place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(0xAFC, namePlace59FE3C[0], namePlace59FE3C[1]));
+        Math_CopyVec4_F118(&place, &SeasonLayout_GetPicturePosition(FILE_season_search_search, namePlace59FE3C[0]));
+        place.y += i * Rect_GetHeight(&SeasonLayout_GetIntegerBounds(FILE_season_search_search, namePlace59FE3C[0], namePlace59FE3C[1]));
         sprite = (Sprite59FE3C *)Window_New(ScrollListBase_GetContentNode(self));
         Pane_SetRoot(sprite, 0);
-        Window_AddText(sprite, 0xAFC, namePicture59FE3C, 0, 0);
+        Window_AddText(sprite, FILE_season_search_search, namePicture59FE3C, 0, 0);
         Pane_SetPos(sprite, &place);
         BOOL shown = IsMarked59FE3C(self, i, count);
         CardEntryList_Add(self->flags, shown);
@@ -467,7 +470,7 @@ extern "C" void PlayerSearchChoiceList_BuildRows(void *arg0) {
         SearchChoiceNodeList_Add(self->names, &sprite);
         ScrollListBase_AddRowNode(self, (void *)*SearchChoiceNodeList_Get(self->rows, i), 0);
     }
-    ScrollListBase_AddScrollBarByIds(self, 0xAFC, helpPlace59FE3C, 1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_search_search, helpPlace59FE3C, 1);
 }
 #undef self
 #pragma cplusplus reset

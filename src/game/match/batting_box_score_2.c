@@ -1,5 +1,6 @@
 /* Functions from 0x001A1B84 to 0x001A3DA4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/2d/update_task.h"
@@ -169,7 +170,7 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
 
     BoxScoreTable_BuildFrame(((Obj1A283C *)self));
     u8 *team = (u8 *)Match_GetSide(((Obj1A283C *)self)->vfDC());
-    Screen_AddPicture(((Obj1A283C *)self), 0x7cb, lbl_1_data_3F780, 0xc);
+    Screen_AddPicture(((Obj1A283C *)self), FILE_env_result_common, lbl_1_data_3F780, 0xc);
     PlayerRowList_Create((s32)orderList);
     Match_ListBattersByOrder(((Obj1A283C *)self)->vfDC(), orderList, 1);
 
@@ -191,8 +192,8 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
     Math_ClearVec4(pos1);
     Math_ClearVec4(pos2);
     Math_ClearVec4(pos3);
-    Layout_LoadPoint(pos1, 0x847, 0x40000058);
-    Layout_LoadPoint(pos2, 0x847, 0x40000060);
+    Layout_LoadPoint(pos1, FILE_env_result_pitcher_batter, 0x40000058);
+    Layout_LoadPoint(pos2, FILE_env_result_pitcher_batter, 0x40000060);
 
     obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 0));
     Pane_SetRoot(obj, 0);
@@ -209,13 +210,14 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
         TableRow_AddCell(obj, 0, col->width, x, y);
         TableRow_BuildPicture(obj);
         ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
-        void *lbl = Picture_AddFromFileAt(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 3), 0x847, col->id, x + col->offX, y + 5.0f);
+        void *lbl = Picture_AddFromFileAt(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 3),
+            FILE_env_result_pitcher_batter, col->id, x + col->offX, y + 5.0f);
         ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(lbl);
         x += col->width;
     }
 
     s32 count = PlayerRowList_GetCount(orderList);
-    Layout_LoadPoint(pos3, 0x847, 0x4000005c);
+    Layout_LoadPoint(pos3, FILE_env_result_pitcher_batter, 0x4000005c);
     for (s32 row = 0; row < count; row++) {
         u8 playerIdx = PlayerRowList_GetAt(orderList, row);
         u8 *stats = Match_GetBattingStats(((Obj1A283C *)self)->vfDC(), playerIdx);
@@ -250,7 +252,8 @@ extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
     TableRow_BuildPicture(obj);
     ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
 
-    void *totLbl = Picture_AddFromFile(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2), 0x847, lbl_1_data_3F784, 0x40000064);
+    void *totLbl = Picture_AddFromFile(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2),
+        FILE_env_result_pitcher_batter, lbl_1_data_3F784, 0x40000064);
     ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(totLbl);
 
     x = pos2[0] + (f32)PlayerPlate_GetWidth();
@@ -478,7 +481,7 @@ extern "C" void *BattingBoxScore_CreateStat(Obj1A283C *arg0, void *arg1, u8 *arg
             if (arg2[10] != 0) {
                 f32 x = farg0;
                 x += -23.0f;
-                void *h = Picture_AddFromFileAt(arg1, 0x847, 0x40000634, x, farg1 + -(rowHeight_1A3DA4 - 3.0f));
+                void *h = Picture_AddFromFileAt(arg1, FILE_env_result_pitcher_batter, 0x40000634, x, farg1 + -(rowHeight_1A3DA4 - 3.0f));
                 ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3884))->vf10(h);
             }
         }

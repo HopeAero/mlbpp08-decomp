@@ -1,5 +1,6 @@
 /* Functions from 0x00570D4C to 0x005713B0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -396,12 +397,12 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     }
     Vec570F48 c[3];
     Vec570F48 vB0;
-    SeasonLayout_GetPicturePosition(&vB0, (void *)0xD4B, lbl_1_data_149F5C);
+    SeasonLayout_GetPicturePosition(&vB0, (void *)FILE_season_dream_draft, lbl_1_data_149F5C);
     Vec570F48 vA0;
     Vec570F48 v90;
     Vec570F48 v80;
     Vec_Divide((f32 *)&v80, &vB0, 2.0f);
-    SeasonLayout_GetPicturePosition(&v90, (void *)0xD4B, lbl_1_data_149F58);
+    SeasonLayout_GetPicturePosition(&v90, (void *)FILE_season_dream_draft, lbl_1_data_149F58);
     Vec_Add(&vA0, &v90, &v80);
     Pane_SetPosXY(self, vA0.x, vA0.y);
     self->v3C(vB0.x, vB0.y);
@@ -409,11 +410,11 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
         self->x14c = 1;
         Panel_PlacePieces(self);
     }
-    self->x188 = (V570F48 *)Picture_AddFromFile(self, 0xD4B, lbl_1_data_149F50, 0);
+    self->x188 = (V570F48 *)Picture_AddFromFile(self, FILE_season_dream_draft, lbl_1_data_149F50, 0);
     Pane_SetRoot(self->x188, 0);
     self->x188->v10(0);
     Pane_AddPosXY(self->x188, -vB0.x / 2.0f, -vB0.y / 2.0f);
-    self->x18c = (V570F48 *)Picture_AddFromFile(self, 0xD4B, lbl_1_data_149F54, 0);
+    self->x18c = (V570F48 *)Picture_AddFromFile(self, FILE_season_dream_draft, lbl_1_data_149F54, 0);
     Pane_SetRoot(self->x18c, 0);
     self->x18c->v10(0);
     Pane_AddPosXY(self->x18c, -vB0.x / 2.0f, -vB0.y / 2.0f);
@@ -428,7 +429,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     Vec570F48 v60;
     Vec570F48 v50;
     Vec_Divide((f32 *)&v50, &vB0, 2.0f);
-    SeasonLayout_GetPicturePosition(&v60, (void *)0xD4B, lbl_1_data_149F64);
+    SeasonLayout_GetPicturePosition(&v60, (void *)FILE_season_dream_draft, lbl_1_data_149F64);
     Vec_Subtract(&v70, &v60, &v50);
     c[0].x = v70.x;
     c[0].y = v70.y;
@@ -444,7 +445,7 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
     Vec570F48 v30;
     Vec570F48 v20;
     Vec_Divide((f32 *)&v20, &vB0, 2.0f);
-    SeasonLayout_GetPicturePosition(&v30, (void *)0xD4B, lbl_1_data_149F60);
+    SeasonLayout_GetPicturePosition(&v30, (void *)FILE_season_dream_draft, lbl_1_data_149F60);
     Vec_Subtract(&v40, &v30, &v20);
     Pane_SetPos(self->x184, &v40);
     ((V570F48 *)self->x184)->v10(0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
@@ -289,7 +290,7 @@ extern "C" void RecordScene_Release(u8 *arg0) {
 
 void RecordScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBFC);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_record);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
 #pragma function_align 4
@@ -391,7 +392,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
         if (self->st == 0) self->st = 4;
     }
     ModelSet_Init(self->x70, self->x48, 0);
-    RecordedCamera_Load(self->x1a10, 0xbfc, 0x40009ca4);
+    RecordedCamera_Load(self->x1a10, FILE_demo_record, 0x40009ca4);
     RecordedCamera_Start(self->x1a10, 0);
     ang = 0.0f;
     switch (self->st) {
@@ -480,7 +481,7 @@ extern "C" void RecordScene_Build(S_52A8C0 *self) {
                 SceneMan_SetPosition(self->o[n], &v1, 1);
                 setPoint_52A8C0(&v2, 0.0f, ang, 0.0f);
                 Model_SetRotation(self->o[n]->x18, &v2);
-                SceneMan_StartClip(self->o[n], 0xbfc, 0x40000024, 0);
+                SceneMan_StartClip(self->o[n], FILE_demo_record, 0x40000024, 0);
                 if (self->st != 5 && GAME_52A8C0->cheer != 0) Model_SetSide(self->o[n]->x18, 1);
             } else {
                 if (SceneMan_SetupMember(self->o[n], n, (void *)a, 0) == 0) SceneMan_SetVisible(self->o[n], 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -738,7 +739,7 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void fn_1_75709C(char *arg0);
-const s32 s_textures_755FAC[2] = { 214, 0 };
+const s32 s_textures_755FAC[2] = { FILE_env_vs, 0 };
 
 extern "C" void fn_1_756810(void *arg0) {
     RuleScreen_755FAC *self = (RuleScreen_755FAC *)arg0;
@@ -861,16 +862,16 @@ extern "C" void fn_1_756810(void *arg0) {
         row = ListCursor_GetIndex(self->cursor);
         self->frame->show(1);
         if (self->onButton != 0) {
-            CursorFrame_FitPictureFromFile(self->frame, 0xD6, 0x4028A76C, 1);
+            CursorFrame_FitPictureFromFile(self->frame, FILE_env_vs, 0x4028A76C, 1);
         } else {
             s16 *place;
             f32 y, x, dx, dy;
             CursorFrame_SetSize(self->frame, 233.0f, 33.0f);
-            place = Layout_GetPlace(0xD6, s_markPlaces_755FAC[0]);
+            place = Layout_GetPlace(FILE_env_vs, s_markPlaces_755FAC[0]);
             x = place[0];
             y = place[1];
-            dx = Layout_GetPlace(0xD6, s_markPlaces_755FAC[1])[0] - x;
-            dy = Layout_GetPlace(0xD6, s_markPlaces_755FAC[2])[1] - y;
+            dx = Layout_GetPlace(FILE_env_vs, s_markPlaces_755FAC[1])[0] - x;
+            dy = Layout_GetPlace(FILE_env_vs, s_markPlaces_755FAC[2])[1] - y;
             y += dy * ListCursor_GetVisibleRow(self->cursor);
             setPlace_755FAC(self->frame, x + dx * ListCursor_GetVisibleColumn(self->cursor), y);
         }
@@ -885,13 +886,13 @@ extern "C" void fn_1_756810(void *arg0) {
     }
     if (newValue == 1) {
         row = ListCursor_GetIndex(self->cursor);
-        setText_755FAC(self->values[row], 0xD6, s_texts_755FAC[row][self->rules[row]].text);
+        setText_755FAC(self->values[row], FILE_env_vs, s_texts_755FAC[row][self->rules[row]].text);
         Picture_SetPalettes(self->values[row], &self->palettes[s_texts_755FAC[row][self->rules[row]].palette]);
         if (row == 6) {
             if (self->rules[6] != 1) {
-                setText_755FAC(self->values[16], 0xD6, 0x4028B0D8);
+                setText_755FAC(self->values[16], FILE_env_vs, 0x4028B0D8);
             } else {
-                setText_755FAC(self->values[16], 0xD6, 0x4028B120);
+                setText_755FAC(self->values[16], FILE_env_vs, 0x4028B120);
             }
             Picture_SetPalettes(self->values[16], &self->palettes[s_texts_755FAC[row][self->rules[row]].palette]);
         } else if (row == 8) {
@@ -964,7 +965,7 @@ extern "C" void RulesMenu_Build(void *arg0) {
     s32 k;
     s16 *place;
     Rect_755FAC area;
-    Screen_AddTitle(self, 0xD6, 0x4028A700);
+    Screen_AddTitle(self, FILE_env_vs, 0x4028A700);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
@@ -972,25 +973,25 @@ extern "C" void RulesMenu_Build(void *arg0) {
     Screen_AddHelpButton(self, 5, 5);
     Screen_AttachNode(self->title, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self->title, 0);
-    setText_755FAC(self->title, 0xD6, 0x4028A76C);
+    setText_755FAC(self->title, FILE_env_vs, 0x4028A76C);
     Screen_AttachNode(self->clip, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self->clip, 0);
     Pane_SetClipping(self->clip, 1);
     Pane_SetRectTransformed(self->clip, 1);
-    place = Layout_GetArea(0xD6, 0x40288014);
+    place = Layout_GetArea(FILE_env_vs, 0x40288014);
     Pane_SetTreeRect(self->clip, Math_SetRect(&area, place[0], place[1], place[0] + place[2], place[1] + place[3]));
     Screen_AttachNode(self->scroller, self->clip);
     Pane_SetRoot(self->scroller, 0);
     for (k = 0; k < 16; k++) {
         self->rowModels[k] = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->rowModels[k], 0xD6, s_rowModels_755FAC[k]);
+        SurfBuilder_AddGroup(self->rowModels[k], FILE_env_vs, s_rowModels_755FAC[k]);
         Screen_AttachNode(self->rows[k], self->scroller);
         Pane_SetRoot(self->rows[k], 0);
         Picture_SetAutoPos(self->rows[k], 0);
         Picture_SetData(self->rows[k], SurfBuilder_Build(self->rowModels[k], 1));
     }
     for (s32 i = 0; i < 7; i++) {
-        self->colors[i] = FileData_LoadPalette(0xD6, s_colors_755FAC[i]);
+        self->colors[i] = FileData_LoadPalette(FILE_env_vs, s_colors_755FAC[i]);
         self->palettes[i].count = 1;
         self->palettes[i].colors = &self->colors[i];
     }
@@ -998,36 +999,36 @@ extern "C" void RulesMenu_Build(void *arg0) {
         if (i <= 15U) {
             Screen_AttachNode(self->cells[i], self->rows[i]);
             Pane_SetRoot(self->cells[i], 0);
-            place = Layout_GetPlace(0xD6, s_cellPlaces_755FAC[i]);
+            place = Layout_GetPlace(FILE_env_vs, s_cellPlaces_755FAC[i]);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->cells[i], place[0], place[1]);
             Screen_AttachNode(self->values[i], self->cells[i]);
             Pane_SetRoot(self->values[i], 0);
             if (isEnabled_755FAC(self, i) != 0) {
-                setText_755FAC(self->values[i], 0xD6, s_texts_755FAC[i][self->rules[i]].text);
+                setText_755FAC(self->values[i], FILE_env_vs, s_texts_755FAC[i][self->rules[i]].text);
                 Picture_SetPalettes(self->values[i], &self->palettes[s_texts_755FAC[i][self->rules[i]].palette]);
             } else {
-                setText_755FAC(self->values[i], 0xD6, 0x4028B1B0);
+                setText_755FAC(self->values[i], FILE_env_vs, 0x4028B1B0);
             }
         } else if (i == 16) {
             Screen_AttachNode(self->values[i], self->cells[6]);
             Pane_SetRoot(self->values[i], 0);
             if (self->rules[6] != 1) {
-                setText_755FAC(self->values[i], 0xD6, 0x4028B0D8);
+                setText_755FAC(self->values[i], FILE_env_vs, 0x4028B0D8);
             } else {
-                setText_755FAC(self->values[i], 0xD6, 0x4028B120);
+                setText_755FAC(self->values[i], FILE_env_vs, 0x4028B120);
             }
             Picture_SetPalettes(self->values[i], &self->palettes[s_texts_755FAC[6][self->rules[6]].palette]);
         } else if (i == 17) {
             Screen_AttachNode(self->values[i], self->cells[8]);
             Pane_SetRoot(self->values[i], 0);
-            setText_755FAC(self->values[i], 0xD6, 0x4028B0D8);
+            setText_755FAC(self->values[i], FILE_env_vs, 0x4028B0D8);
             Picture_SetAutoPos(self->values[i], 0);
             ((Part_755FAC *)self->values[i])->show(s_shown8_755FAC[self->rules[8]]);
             Picture_SetPalettes(self->values[i], &self->palettes[s_texts_755FAC[8][self->rules[8]].palette]);
         } else if (i == 18) {
             Screen_AttachNode(self->values[i], self->cells[10]);
             Pane_SetRoot(self->values[i], 0);
-            setText_755FAC(self->values[i], 0xD6, 0x4028B168);
+            setText_755FAC(self->values[i], FILE_env_vs, 0x4028B168);
             Picture_SetAutoPos(self->values[i], 0);
             ((Part_755FAC *)self->values[i])->show(s_shown10_755FAC[self->rules[10]]);
             Picture_SetPalettes(self->values[i], &self->palettes[s_texts_755FAC[10][self->rules[10]].palette]);
@@ -1036,27 +1037,27 @@ extern "C" void RulesMenu_Build(void *arg0) {
     for (s32 i = 0; i < 16; i++) {
         Screen_AttachNode(self->marks[i], self->rows[i]);
         Pane_SetRoot(self->marks[i], 0);
-        setText_755FAC(self->marks[i], 0xD6, 0x4028B2A8);
+        setText_755FAC(self->marks[i], FILE_env_vs, 0x4028B2A8);
         Node_SetAlpha(self->marks[i], 0.5f);
         ((Part_755FAC *)self->marks[i])->show((s_enabled_755FAC + self->mode * 16)[i] == 0);
-        place = Layout_GetPlace(0xD6, s_markPlaces_755FAC[i]);
+        place = Layout_GetPlace(FILE_env_vs, s_markPlaces_755FAC[i]);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->marks[i], place[0], place[1]);
     }
     self->scrollBar = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 4), ListCursor_CountRows(self->cursor, 0), ListCursor_GetVisibleRows(self->cursor), 0, 0xF9, 0.125f, 0, 0);
     Pane_SetRoot(fn_1_10D1C(self->scrollBar), 0);
-    place = Layout_GetPlace(0xD6, 0x40288010);
+    place = Layout_GetPlace(FILE_env_vs, 0x40288010);
     ScrollBar_SetPos(self->scrollBar, place[0], place[1]);
     ScrollBar_SetPosition(self->scrollBar, ListCursor_GetFirstRow(self->cursor) + ListCursor_GetVisibleRows(self->cursor) - 1, 0);
     ScrollBar_Show(self->scrollBar, 1);
     self->help = (Part_755FAC *)HelpBox_New((void *)Screen_GetLayer(self, 10), 0x80, 0x32);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
-    place = Layout_GetPlace(0xD6, 0x40287F84);
+    place = Layout_GetPlace(FILE_env_vs, 0x40287F84);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->help, place[0], place[1]);
     HelpBox_SetText(self->help, Text_GetMatchSetupText(0x19));
     self->frame = (Part_755FAC *)CursorFrame_New((void *)Screen_GetLayer(self, 10), 0);
     CursorFrame_SetKind(self->frame, 0);
-    CursorFrame_FitPictureFromFile(self->frame, 0xD6, 0x4028A76C, 1);
+    CursorFrame_FitPictureFromFile(self->frame, FILE_env_vs, 0x4028A76C, 1);
     self->frame->show(0);
     if (self->mode <= 1U) {
         self->unk6E28 = MainSavePort_New(self, 0);

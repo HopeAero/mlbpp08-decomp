@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -455,60 +456,60 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
     s32 l;
     Screen_AttachNode(&p->x40, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x38 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)p->x38, 0xBDB, 0x4000009C);
-    Picture_Load(&p->x40, 0xBDB, (s32)SurfBuilder_Build((void *)p->x38, 1));
+    SurfBuilder_AddFromFile((void *)p->x38, FILE_ScsStartup, 0x4000009C);
+    Picture_Load(&p->x40, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x38, 1));
     Screen_AttachNode(&p->x150, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x140 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040550);
-    Picture_Load(&p->x150, 0xBDB, (s32)SurfBuilder_Build((void *)p->x140, 1));
+    SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040550);
+    Picture_Load(&p->x150, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x140, 1));
     ((V *)&p->x150)->v10(0);
     Screen_AttachNode(&p->x260, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x250 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080C24);
-    SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080C90);
-    SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080CFC);
-    SurfBuilder_AddFromFile((void *)p->x250, 0xBDB, 0x40080D68);
-    Picture_Load(&p->x260, 0xBDB, (s32)SurfBuilder_Build((void *)p->x250, 1));
+    SurfBuilder_AddFromFile((void *)p->x250, FILE_ScsStartup, 0x40080C24);
+    SurfBuilder_AddFromFile((void *)p->x250, FILE_ScsStartup, 0x40080C90);
+    SurfBuilder_AddFromFile((void *)p->x250, FILE_ScsStartup, 0x40080CFC);
+    SurfBuilder_AddFromFile((void *)p->x250, FILE_ScsStartup, 0x40080D68);
+    Picture_Load(&p->x260, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x250, 1));
     Node_SetAlpha(&p->x260, 0.0f);
     ((V *)&p->x260)->v10(0);
     Screen_AttachNode(&p->x370, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x360 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)p->x360, 0xBDB, 0x40040694);
-    SurfBuilder_AddGroup((void *)p->x360, 0xBDB, 0x40040880);
-    Picture_Load(&p->x370, 0xBDB, (s32)SurfBuilder_Build((void *)p->x360, 1));
+    SurfBuilder_AddFromFile((void *)p->x360, FILE_ScsStartup, 0x40040694);
+    SurfBuilder_AddGroup((void *)p->x360, FILE_ScsStartup, 0x40040880);
+    Picture_Load(&p->x370, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x360, 1));
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(&p->x480[i], (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
         p->x470[i] = (s32)SurfBuilder_Create(0x40);
     }
-    SurfBuilder_AddGroup((void *)p->x470[0], 0xBDB, 0x400C11CC);
-    SurfBuilder_AddGroup((void *)p->x470[1], 0xBDB, 0x400C1284);
-    SurfBuilder_AddGroup((void *)p->x470[2], 0xBDB, 0x400C12F0);
-    SurfBuilder_AddGroup((void *)p->x470[2], 0xBDB, 0x400D2204);
+    SurfBuilder_AddGroup((void *)p->x470[0], FILE_ScsStartup, 0x400C11CC);
+    SurfBuilder_AddGroup((void *)p->x470[1], FILE_ScsStartup, 0x400C1284);
+    SurfBuilder_AddGroup((void *)p->x470[2], FILE_ScsStartup, 0x400C12F0);
+    SurfBuilder_AddGroup((void *)p->x470[2], FILE_ScsStartup, 0x400D2204);
     for (i = 0; i < 3; i++) {
-        Picture_Load(&p->x480[i], 0xBDB, (s32)SurfBuilder_Build((void *)p->x470[i], 1));
+        Picture_Load(&p->x480[i], FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x470[i], 1));
         ((V *)&p->x480[i])->v10(0);
     }
     Screen_AttachNode(&p->x790, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
     p->x780 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)p->x780, 0xBDB, 0x400D1AC4);
-    Picture_Load(&p->x790, 0xBDB, (s32)SurfBuilder_Build((void *)p->x780, 1));
+    SurfBuilder_AddFromFile((void *)p->x780, FILE_ScsStartup, 0x400D1AC4);
+    Picture_Load(&p->x790, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x780, 1));
     ((V *)&p->x790)->v10(0);
     for (j = 0; j < 4; j++) {
         Screen_AttachNode(&p->x8A0[j], (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
         p->x890[j] = (s32)SurfBuilder_Create(0x40);
     }
-    SurfBuilder_AddGroup((void *)p->x890[0], 0xBDB, 0x400D1C64);
-    SurfBuilder_AddGroup((void *)p->x890[1], 0xBDB, 0x400D1BAC);
-    SurfBuilder_AddGroup((void *)p->x890[2], 0xBDB, 0x400D1DD4);
-    SurfBuilder_AddGroup((void *)p->x890[3], 0xBDB, 0x400D1D1C);
+    SurfBuilder_AddGroup((void *)p->x890[0], FILE_ScsStartup, 0x400D1C64);
+    SurfBuilder_AddGroup((void *)p->x890[1], FILE_ScsStartup, 0x400D1BAC);
+    SurfBuilder_AddGroup((void *)p->x890[2], FILE_ScsStartup, 0x400D1DD4);
+    SurfBuilder_AddGroup((void *)p->x890[3], FILE_ScsStartup, 0x400D1D1C);
     for (k = 0; k < 4; k++) {
-        Picture_Load(&p->x8A0[k], 0xBDB, (s32)SurfBuilder_Build((void *)p->x890[k], 1));
+        Picture_Load(&p->x8A0[k], FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x890[k], 1));
         ((V *)&p->x8A0[k])->v10(0);
     }
-    p->xCA0 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, 0xBDB, 0x400D1E8C, 0x400D1F44, 8, 0, 0.0f, 0.0f);
+    p->xCA0 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, FILE_ScsStartup, 0x400D1E8C, 0x400D1F44, 8, 0, 0.0f, 0.0f);
     BlinkPicture_Hide(p->xCA0);
     Pane_SetRoot(fn_1_2239F0((u8 *)p->xCA0), 1);
-    p->xCA4 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, 0xBDB, 0x400D1FFC, 0x400D20B4, 8, 0, 0.0f, 0.0f);
+    p->xCA4 = BlinkPicture_New(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, FILE_ScsStartup, 0x400D1FFC, 0x400D20B4, 8, 0, 0.0f, 0.0f);
     BlinkPicture_Hide(p->xCA4);
     Pane_SetRoot(fn_1_2239F0((u8 *)p->xCA4), 1);
     if (p->xEB0 != 0) {
@@ -598,28 +599,28 @@ extern "C" void SuccessStart_StepIntro(u8 *arg0) {
         break;
     case 1:
         if (p->xEBC >= 20) {
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040550);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x400405BC);
-            Picture_Load(&p->x150, 0xBDB, (s32)SurfBuilder_Build((void *)p->x140, 1));
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040550);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x400405BC);
+            Picture_Load(&p->x150, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x140, 1));
             p->xEB8++;
         }
         break;
     case 2:
         if (p->xEBC >= 30) {
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040550);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x400405BC);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040628);
-            Picture_Load(&p->x150, 0xBDB, (s32)SurfBuilder_Build((void *)p->x140, 1));
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040550);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x400405BC);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040628);
+            Picture_Load(&p->x150, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x140, 1));
             p->xEB8++;
         }
         break;
     case 3:
         if (p->xEBC >= 40) {
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040550);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x400405BC);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040628);
-            SurfBuilder_AddFromFile((void *)p->x140, 0xBDB, 0x40040700);
-            Picture_Load(&p->x150, 0xBDB, (s32)SurfBuilder_Build((void *)p->x140, 1));
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040550);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x400405BC);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040628);
+            SurfBuilder_AddFromFile((void *)p->x140, FILE_ScsStartup, 0x40040700);
+            Picture_Load(&p->x150, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->x140, 1));
             p->xEB8++;
         }
         break;
@@ -711,31 +712,31 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
     switch (strlen(buf)) {
     case 3: {
         s16 *pos;
-        pos = Layout_GetPlace(0xBDB, 0x400D1470);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
-        pos = Layout_GetPlace(0xBDB, 0x400D1474);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[1] - '0'], pos[0] - 6, pos[1]);
-        pos = Layout_GetPlace(0xBDB, 0x400D1478);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[2] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1470);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1474);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[1] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1478);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[2] - '0'], pos[0] - 6, pos[1]);
         break;
     }
     case 2: {
         s16 *pos;
-        pos = Layout_GetPlace(0xBDB, 0x400D1474);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
-        pos = Layout_GetPlace(0xBDB, 0x400D1478);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[1] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1474);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1478);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[1] - '0'], pos[0] - 6, pos[1]);
         break;
     }
     case 1: {
         s16 *pos;
-        pos = Layout_GetPlace(0xBDB, 0x400D1478);
-        SurfBuilder_AddFromFileAt((void *)p->xCA8, 0xBDB, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1478);
+        SurfBuilder_AddFromFileAt((void *)p->xCA8, FILE_ScsStartup, sDigits5F760[buf[0] - '0'], pos[0] - 6, pos[1]);
         break;
     }
     }
     Screen_AttachNode(&p->xCB0, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
-    Picture_Load(&p->xCB0, 0xBDB, (s32)SurfBuilder_Build((void *)p->xCA8, 1));
+    Picture_Load(&p->xCB0, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->xCA8, 1));
     if (p->xCAC != 0) {
         V *o = (V *)p->xCAC;
         if (o != 0) {
@@ -749,21 +750,21 @@ extern "C" void SuccessStart_StepDrawFreePlaces(u8 *arg0) {
     switch (strlen(buf)) {
     case 2: {
         s16 *pos;
-        pos = Layout_GetPlace(0xBDB, 0x400D147C);
-        SurfBuilder_AddFromFileAt((void *)p->xCAC, 0xBDB, sDigits5F738[buf[0] - '0'], pos[0], pos[1]);
-        pos = Layout_GetPlace(0xBDB, 0x400D1480);
-        SurfBuilder_AddFromFileAt((void *)p->xCAC, 0xBDB, sDigits5F738[buf[1] - '0'], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D147C);
+        SurfBuilder_AddFromFileAt((void *)p->xCAC, FILE_ScsStartup, sDigits5F738[buf[0] - '0'], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1480);
+        SurfBuilder_AddFromFileAt((void *)p->xCAC, FILE_ScsStartup, sDigits5F738[buf[1] - '0'], pos[0], pos[1]);
         break;
     }
     case 1: {
         s16 *pos;
-        pos = Layout_GetPlace(0xBDB, 0x400D1480);
-        SurfBuilder_AddFromFileAt((void *)p->xCAC, 0xBDB, sDigits5F738[buf[0] - '0'], pos[0], pos[1]);
+        pos = Layout_GetPlace(FILE_ScsStartup, 0x400D1480);
+        SurfBuilder_AddFromFileAt((void *)p->xCAC, FILE_ScsStartup, sDigits5F738[buf[0] - '0'], pos[0], pos[1]);
         break;
     }
     }
     Screen_AttachNode(&p->xDB0, (void *)(((MatchState *)gMatch)->unk1A0AC + 0x380));
-    Picture_Load(&p->xDB0, 0xBDB, (s32)SurfBuilder_Build((void *)p->xCAC, 1));
+    Picture_Load(&p->xDB0, FILE_ScsStartup, (s32)SurfBuilder_Build((void *)p->xCAC, 1));
     p->xEBC = 0;
     s = *(struct Unk12 *)sState5F7FC;
     SuccessStart_SetStep(arg0, &s);

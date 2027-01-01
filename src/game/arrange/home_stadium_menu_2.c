@@ -1,5 +1,6 @@
 /* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -314,7 +315,8 @@ extern s32 lbl_1_data_4D10[38];
 void Screen_WaitFiles(void*);
 void HomeStadiumMenu_DrawPhoto(void*, s32, s32);
 void Screen_SetState(void*, s32);
-static const s32 lbl_1_rodata_3598[] = { 0x1F, 0x959, 0x8E2, 0x93B, 0 };
+static const s32 lbl_1_rodata_3598[] = { FILE_env_common, FILE_env_arrange_team_stadium, FILE_env_stadium_menu,
+    FILE_env_arrange_original_common, 0 };
 
 /* Base step when the Home Stadium screen closes. */
 void HomeStadiumMenu_Release(void) {
@@ -636,15 +638,15 @@ extern "C" void HomeStadiumMenu_Build(HomeStadiumScene *s) {
 
     s->bg = Screen_CreatePanel((void *)Screen_GetLayer(s, 4), 0);
     Pane_SetRoot(s->bg, 0);
-    pos = Layout_GetPlace(0x959, 0x400000E4);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x400000E4);
     Pane_SetPosXY(s->bg, pos[0], pos[1]);
     ((VObj53388 *)s->bg)->vf3C(492.0f, 158.0f);
-    pos = Layout_GetPlace(0x959, 0x400000F8);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x400000F8);
     s->rowX = pos[0];
     s->rowY = pos[1];
-    pos = Layout_GetPlace(0x959, 0x400000FC);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x400000FC);
     s->rowDX = pos[0] - s->rowX;
-    pos = Layout_GetPlace(0x959, 0x40000100);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x40000100);
     s->rowDY = pos[1] - s->rowY;
     Screen_AttachNode(s->rootNode, (void *)Screen_GetLayer(s, 4));
     Pane_SetRoot(s->rootNode, 0);
@@ -653,21 +655,21 @@ extern "C" void HomeStadiumMenu_Build(HomeStadiumScene *s) {
     Pane_SetTreeRect(s->rootNode, Math_SetRect(rect, s->rowX, s->rowY, s->rowX + s->rowDX * 2, s->rowY + s->rowDY * 4));
     Screen_AttachNode(s->listNode, s->rootNode);
     Pane_SetRoot(s->listNode, 0);
-    ofs = Layout_GetPlace(0x959, 0x40000120);
+    ofs = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x40000120);
     for (i = 0; i < s->count; i++) {
         s->rows[i] = (struct HsObj *)Button_Create(s, s->listNode);
         Pane_SetRoot(s->rows[i], 0);
-        Button_SetPicture(s->rows[i], 0x959, 0x40000D8C);
+        Button_SetPicture(s->rows[i], FILE_env_arrange_team_stadium, 0x40000D8C);
         row = i / 2;
         col = i % 2;
         Pane_SetPosXY(s->rows[i], s->rowX + col * s->rowDX, s->rowY + row * s->rowDY);
         Screen_AttachNode(s->names[i], s->listNode);
         Pane_SetRoot(s->names[i], 0);
-        Picture_Load(s->names[i], 0x93B, TeamPanel_GetStadiumPicture(s->list[i]));
+        Picture_Load(s->names[i], FILE_env_arrange_original_common, TeamPanel_GetStadiumPicture(s->list[i]));
         Pane_SetPosXY(s->names[i], col * s->rowDX + (ofs[0] + s->rowX), row * s->rowDY + (ofs[1] + s->rowY));
     }
-    h = Layout_GetPlace(0x959, 0x40000128)[1];
-    pos = Layout_GetPlace(0x959, 0x40000124);
+    h = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x40000128)[1];
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x40000124);
     h -= pos[1];
     s->scrollBar = ScrollBar_Add(s, (void *)Screen_GetLayer(s, 4), ListCursor_CountRows(s->cursor, 0), 4, 0, h, 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(s->scrollBar), 0);
@@ -675,7 +677,7 @@ extern "C" void HomeStadiumMenu_Build(HomeStadiumScene *s) {
     ScrollBar_SetPosY(s->scrollBar, pos[1]);
     ScrollBar_SetPosition(s->scrollBar, ListCursor_GetFirstRow(s->cursor) + ListCursor_GetVisibleRows(s->cursor) - 1, 0);
     ScrollBar_Show(s->scrollBar, 1);
-    pos = Layout_GetPlace(0x959, 0x4000012C);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x4000012C);
     s->cursorX = s->rowX + pos[0];
     s->cursorY = s->rowY + pos[1];
     s->cursorDX = s->rowDX;
@@ -690,27 +692,27 @@ extern "C" void HomeStadiumMenu_Build(HomeStadiumScene *s) {
     Pane_SetRoot(s->view, 0);
     StadiumPicture_Show(s->view, 1, s->list[ListCursor_GetIndex(s->cursor)]);
     s->labels = SurfBuilder_Create(0x40);
-    pos = Layout_GetPlace(0x959, 0x400000F4);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x400000F4);
     bx = pos[0];
     by = pos[1];
     for (i = 0; i < 5; i++) {
-        ofs = Layout_GetPlace(0x959, lbl_1_data_4DBC[i]);
-        SurfBuilder_AddFromFileAt(s->labels, 0x959, 0x40000DC8, ofs[0], ofs[1]);
-        SurfBuilder_AddFromFile(s->labels, 0x959, lbl_1_data_4DA8[i]);
-        SurfBuilder_AddFromFileAt(s->labels, 0x959, 0x40001348, bx + ofs[0], by + ofs[1]);
+        ofs = Layout_GetPlace(FILE_env_arrange_team_stadium, lbl_1_data_4DBC[i]);
+        SurfBuilder_AddFromFileAt(s->labels, FILE_env_arrange_team_stadium, 0x40000DC8, ofs[0], ofs[1]);
+        SurfBuilder_AddFromFile(s->labels, FILE_env_arrange_team_stadium, lbl_1_data_4DA8[i]);
+        SurfBuilder_AddFromFileAt(s->labels, FILE_env_arrange_team_stadium, 0x40001348, bx + ofs[0], by + ofs[1]);
     }
-    SurfBuilder_AddGroup(s->labels, 0x959, 0x40000EFC);
-    SurfBuilder_AddFromFile(s->labels, 0x959, 0x400010A8);
+    SurfBuilder_AddGroup(s->labels, FILE_env_arrange_team_stadium, 0x40000EFC);
+    SurfBuilder_AddFromFile(s->labels, FILE_env_arrange_team_stadium, 0x400010A8);
     Screen_AttachNode(s->labelNode, (void *)Screen_GetLayer(s, 1));
     Pane_SetRoot(s->labelNode, 0);
     Picture_SetData(s->labelNode, SurfBuilder_Build(s->labels, 1));
     Screen_AttachNode(s->roofNode, (void *)Screen_GetLayer(s, 1));
     Pane_SetRoot(s->roofNode, 0);
-    pos = Layout_GetPlace(0x959, 0x400000F0);
+    pos = Layout_GetPlace(FILE_env_arrange_team_stadium, 0x400000F0);
     bx = pos[0];
     by = pos[1];
     for (i = 0; i < 5; i++) {
-        ofs = Layout_GetPlace(0x959, lbl_1_data_4DBC[i]);
+        ofs = Layout_GetPlace(FILE_env_arrange_team_stadium, lbl_1_data_4DBC[i]);
         s->nums[i] = (struct HsObj *)NumberText_Create((void *)Screen_GetLayer(s, 1), 2, 5);
         Pane_SetRoot(s->nums[i], 0);
         NumberText_SetColor(s->nums[i], 3);
@@ -739,10 +741,10 @@ extern "C" void HomeStadiumMenu_DrawDimensions(HomeStadiumScene *s) {
     NumberText_SetValue(s->nums[3], Stadium_GetRightCenterDistance(st, 1), 1, 0);
     NumberText_SetValue(s->nums[4], Stadium_GetRightFieldDistance(st, 1), 1, 0);
     if (Stadium_GetDimensionKind(st) == 0) {
-        Picture_Load(s->roofNode, 0x959, lbl_1_data_4DD0[0]);
+        Picture_Load(s->roofNode, FILE_env_arrange_team_stadium, lbl_1_data_4DD0[0]);
         ((VObj52164 *)s->roofNode)->vf10(1);
     } else if (Stadium_GetDimensionKind(st) == 1) {
-        Picture_Load(s->roofNode, 0x959, lbl_1_data_4DD0[1]);
+        Picture_Load(s->roofNode, FILE_env_arrange_team_stadium, lbl_1_data_4DD0[1]);
         ((VObj52164 *)s->roofNode)->vf10(1);
     } else {
         ((VObj52164 *)s->roofNode)->vf10(0);
@@ -827,8 +829,16 @@ extern void fn_1_14340(void);
 extern void fn_1_14348(void);
 extern void fn_1_17308(void *);
 s32 lbl_1_data_4D10[38] = {
-    0, 2275, 2276, 2277, 2278, 2279, 2280, 2281, 2282, 2283, 2284, 2285, 2286, 2287, 2288, 2289, 2290, 2291, 2308,
-    2292, 2293, 2294, 2295, 2296, 2297, 2298, 2299, 2300, 2301, 2302, 2303, 2304, 2305, 2306, 2307, 3947, 3948, 4006
+    0, FILE_env_stadium_menu01, FILE_env_stadium_menu02, FILE_env_stadium_menu03, FILE_env_stadium_menu04,
+    FILE_env_stadium_menu05, FILE_env_stadium_menu06, FILE_env_stadium_menu07, FILE_env_stadium_menu08,
+    FILE_env_stadium_menu09, FILE_env_stadium_menu10, FILE_env_stadium_menu11, FILE_env_stadium_menu12,
+    FILE_env_stadium_menu13, FILE_env_stadium_menu14, FILE_env_stadium_menu15, FILE_env_stadium_menu16,
+    FILE_env_stadium_menu17, FILE_env_stadium_menu18, FILE_env_stadium_menu19, FILE_env_stadium_menu20,
+    FILE_env_stadium_menu21, FILE_env_stadium_menu22, FILE_env_stadium_menu23, FILE_env_stadium_menu24,
+    FILE_env_stadium_menu25, FILE_env_stadium_menu26, FILE_env_stadium_menu27, FILE_env_stadium_menu28,
+    FILE_env_stadium_menu29, FILE_env_stadium_menu30, FILE_env_stadium_menu31, FILE_env_stadium_menu32,
+    FILE_env_stadium_menu33, FILE_env_stadium_menu34, FILE_env_stadium_menu35, FILE_env_stadium_menu36,
+    FILE_env_stadium_menu100
 };
 s32 lbl_1_data_4DA8[5] = { 0x400010f0, 0x40001138, 0x400011c8, 0x40001180, 0x40001210 };
 s32 lbl_1_data_4DBC[5] = { 0x40000104, 0x40000108, 0x4000010c, 0x40000110, 0x40000114 };

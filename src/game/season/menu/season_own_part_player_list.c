@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -520,12 +521,12 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
     WindowHolder_Set((u8 *)self + 0x918, Window_New(ScrollListBase_GetBackNode(self)));
     Pane_SetRoot(WindowHolder_Access((u8 *)self + 0x918), 0);
     Window_SetImmediateDraw(WindowHolder_Access((u8 *)self + 0x918), 0);
-    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), 0xbeb, lbl_1_data_162C78, 0, 0);
-    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), 0xbeb, lbl_1_data_162C80, 1, 0);
-    Window_AddPictureArray(WindowHolder_Access((u8 *)self + 0x918), 0xbeb, lbl_1_data_162C70, 1, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C78, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C80, 1, 0);
+    Window_AddPictureArray(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C70, 1, 0, 0);
     Window_FlushBatch(WindowHolder_Access((u8 *)self + 0x918));
     for (i = 0; i < 0x2c; i++) {
-        SeasonLayout_GetGridCellPosition(&v, 0xbeb, lbl_1_data_162C90, i, 3);
+        SeasonLayout_GetGridCellPosition(&v, FILE_season_turn, lbl_1_data_162C90, i, 3);
         PlayerRowCellHolder_Set(self->m91c[i], SeasonRosterNameRow_New(ScrollListBase_GetContentNode(self), 1));
         Pane_SetRoot((s32 *)PlayerRowCellHolder_Access((s32 *)self->m91c[i]), 0);
         Pane_SetPos((s32 *)PlayerRowCellHolder_Access((s32 *)self->m91c[i]), &v);
@@ -534,7 +535,7 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
     self->m9d0 = SeasonPlayerCard_New(self, ScrollListBase_GetBackNode(self), 1, 0, 0);
     Pane_SetRoot((void *)PlayerCard_GetNode(self->m9d0), 0);
     V6CF798 w;
-    SeasonLayout_GetPicturePosition(&w, 0xbeb, (void *)lbl_1_data_162C9C);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_turn, (void *)lbl_1_data_162C9C);
     Pane_SetPos((void *)PlayerCard_GetNode(self->m9d0), &w);
     CursorFrameHolder_Set(self->m9cc, CursorFrame_New(ScrollListBase_GetRootNode(self), 0));
     CursorFrame_SetSizeKind(CursorFrameHolder_Access(self->m9cc), 1);
@@ -542,12 +543,12 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     V6CF798 u;
-    SeasonLayout_GetPicturePosition(&u, 0xbeb, (void *)lbl_1_data_162C90[0]);
+    SeasonLayout_GetPicturePosition(&u, FILE_season_turn, (void *)lbl_1_data_162C90[0]);
     Math_CopyVec4_F118(&b, &u);
-    a.x = SeasonLayout_GetMarkerWidth(0xbeb, lbl_1_data_162C90[0], lbl_1_data_162C90[1]);
-    a.y = SeasonLayout_GetMarkerHeight(0xbeb, lbl_1_data_162C90[0], lbl_1_data_162C90[2]);
+    a.x = SeasonLayout_GetMarkerWidth(FILE_season_turn, lbl_1_data_162C90[0], lbl_1_data_162C90[1]);
+    a.y = SeasonLayout_GetMarkerHeight(FILE_season_turn, lbl_1_data_162C90[0], lbl_1_data_162C90[2]);
     ScrollList_Init(self, CursorFrameHolder_Get_38AA84(self->m9cc), &a, &b, 0x12, 0x28, 3);
-    ScrollListBase_AddScrollBarByIds(self, 0xbeb, lbl_1_data_162C88, 1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_turn, lbl_1_data_162C88, 1);
     SeasonOwnPartPlayerList_SetStep(self, 1);
 }
 #pragma cplusplus reset

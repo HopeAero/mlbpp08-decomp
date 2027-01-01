@@ -1,5 +1,6 @@
 /* Functions from 0x00433024 to 0x00437210 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "engine/sound/sound.h"
@@ -109,8 +110,8 @@ void LifeCareerSheetMenu_BuildStep(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     LifeCareerSheetMenu_BuildButtons(arg0);
-    SeasonLayout_GetPicturePosition(v, 0x1052, lbl_1_data_135E08[0]);
-    Screen_AddTitleAt(arg0, 0x1052, lbl_1_data_135DF8[((LifeCareerSheetMenu *)arg0)->unk2B98], v[0], v[1]);
+    SeasonLayout_GetPicturePosition(v, FILE_mylife_mydata_menu, lbl_1_data_135E08[0]);
+    Screen_AddTitleAt(arg0, FILE_mylife_mydata_menu, lbl_1_data_135DF8[((LifeCareerSheetMenu *)arg0)->unk2B98], v[0], v[1]);
     Screen_SetState(arg0, 5);
 }
 void Pane_SetPos(void *, void *);
@@ -255,7 +256,7 @@ extern "C" void Screen_UpdateReturn(void *);
 extern "C" void Screen_UpdateSheet(void *);
 extern "C" void Screen_WaitFiles(void *);
 extern "C" void SeasonScreen_UpdateHelpOverlay(void *);
-const s32 gLifeCareerSheetFiles[2] = { 4178, 0 };
+const s32 gLifeCareerSheetFiles[2] = { FILE_mylife_mydata_menu, 0 };
 
 extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
     u8 *self = (u8 *)self_;
@@ -289,22 +290,24 @@ extern "C" void LifeCareerSheetMenu_BuildButtons(void *self_) {
         break;
     }
     if (self[0x2bb4] != 0) return;
-    width = SeasonLayout_GetMarkerWidthByPair(0x1052, &lbl_1_data_135E28[0]);
+    width = SeasonLayout_GetMarkerWidthByPair(FILE_mylife_mydata_menu, &lbl_1_data_135E28[0]);
     
     for (i = 0, ofs = 0; i < 4; i++, ofs += width) {
-        ((Obj436504 *)self)->arr[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E10[i], 0);
+        ((Obj436504 *)self)->arr[i] = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_mydata_menu,
+            lbl_1_data_135E10[i], 0);
         Pane_SetRoot(((Obj436504 *)self)->arr[i], 0);
-        SeasonLayout_GetPicturePosition((f32 *)&v, 0x1052, lbl_1_data_135E28[0]);
+        SeasonLayout_GetPicturePosition((f32 *)&v, FILE_mylife_mydata_menu, lbl_1_data_135E28[0]);
         Pane_SetPos(((Obj436504 *)self)->arr[i], &v);
         Pane_AddX(((Obj436504 *)self)->arr[i], (f32)ofs);
         ((Obj436504 *)self)->arr[i]->v10(1);
     }
-    *(V436504 **)(self + 0x2bac) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), 0x1052, lbl_1_data_135E20[0], 0);
+    *(V436504 **)(self + 0x2bac) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_mydata_menu,
+        lbl_1_data_135E20[0], 0);
     Pane_SetRoot(*(void **)(self + 0x2bac), 0);
     (*(V436504 **)(self + 0x2bac))->v10(1);
     *(V436504 **)(self + 0x2bb0) = (V436504 *)CursorFrame_New((void *)Screen_GetLayer(self, 0xc), 0);
     Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2bb0), 0x1052, lbl_1_data_135E10[0], 1);
+    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2bb0), FILE_mylife_mydata_menu, lbl_1_data_135E10[0], 1);
     (*(V436504 **)(self + 0x2bb0))->v10(1);
     Pane_SetPos(*(void **)(self + 0x2bac), Pane_GetPos(((V436504 **)(self + 0x2b9c))[*(s32 *)(self + 0x2b98)]));
     Pane_SetPos(*(void **)(self + 0x2bb0), Pane_GetPos(*(void **)(self + 0x2bac)));

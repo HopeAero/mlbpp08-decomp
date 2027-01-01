@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
@@ -532,7 +533,7 @@ extern "C" void RemoteRunSign_Update(u8 *self)
                     *(f32 *)(self + i * 4 + 0x38) = 0.0f;
                 }
             } else {
-                Picture_LoadPalettes(&((SB4204 *)self)->c[i], 0xDAF, 0x40000078);
+                Picture_LoadPalettes(&((SB4204 *)self)->c[i], FILE_env_game_remopawa, 0x40000078);
             }
         }
         Pane_SetPosXY(&((SB4204 *)self)->b[i], x, y);
@@ -563,28 +564,28 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
         Pane_SetRoot(&self->b[i], 0);
         Screen_AttachNode(&self->c[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->c[i], 0);
-        Picture_Load(&self->c[i], 0xDAF, 0x400366B4);
+        Picture_Load(&self->c[i], FILE_env_game_remopawa, 0x400366B4);
         Screen_AttachNode(&self->d[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->d[i], 0);
-        Picture_Load(&self->d[i], 0xDAF, 0x40036624);
+        Picture_Load(&self->d[i], FILE_env_game_remopawa, 0x40036624);
         Screen_AttachNode(&self->e[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->e[i], 0);
-        Picture_Load(&self->e[i], 0xDAF, 0x4003666C);
+        Picture_Load(&self->e[i], FILE_env_game_remopawa, 0x4003666C);
         Screen_AttachNode(&self->f[i], (void *)&self->b[i]);
         Pane_SetRoot(&self->f[i], 0);
-        Picture_Load(&self->f[i], 0xDAF, lbl_1_data_EC30[first != i]);
+        Picture_Load(&self->f[i], FILE_env_game_remopawa, lbl_1_data_EC30[first != i]);
         Screen_AttachNode(&self->g[i], (void *)&self->a[i]);
         Pane_SetRoot(&self->g[i], 0);
-        Picture_Load(&self->g[i], 0xDAF, lbl_1_data_EC38[i]);
+        Picture_Load(&self->g[i], FILE_env_game_remopawa, lbl_1_data_EC38[i]);
         if (gGameState[0xE] == 1) {
-            p = Layout_GetPlace(0xDAF, lbl_1_data_EC40[i]);
+            p = Layout_GetPlace(FILE_env_game_remopawa, lbl_1_data_EC40[i]);
         } else {
-            p = Layout_GetPlace(0xDAF, lbl_1_data_EC40[1]);
+            p = Layout_GetPlace(FILE_env_game_remopawa, lbl_1_data_EC40[1]);
         }
         Pane_SetPosXY(&self->a[i], p[0], p[1]);
         ((OB4458 *)&self->a[i])->v10(!((u8 *)gMatch)[i * 0x89C + 0x6DC]);
     }
-    self->h = (s32)FileData_LoadPalette(0xDAF, 0x400363C0);
+    self->h = (s32)FileData_LoadPalette(FILE_env_game_remopawa, 0x400363C0);
     self->n = 1;
     self->p = &self->h;
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -174,8 +175,8 @@ extern "C" void *LifeFamilyCard_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-static s32 s00_47D[1] = { 4012 };
-static s32 s04_47D[1] = { 4053 };
+static s32 s00_47D[1] = { FILE_mylife_opening_family_list };
+static s32 s04_47D[1] = { FILE_mylife_chara };
 static s32 s08_47D[6] = { 31, 1607, 0, 0, 0, 0 };
 static s32 s20_47D[4] = { 0x40000CAC, 0x40000CF4, 0x40000D3C, 0x40000C64 };
 static s32 s30_47D[1] = { 0x40000900 };

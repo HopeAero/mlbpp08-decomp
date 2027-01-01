@@ -1,5 +1,6 @@
 /* Functions from 0x00233AFC to 0x002351D8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
@@ -1019,12 +1020,12 @@ extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 ext
 
     list->count = wide ? 10 : 9;
     list->res0 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(list->res0, 0x69B, 0x400007CC);
+    SurfBuilder_AddGroup(list->res0, FILE_env_order_common, 0x400007CC);
     Screen_AttachNode(list->panel0, list);
     Pane_SetRoot(list->panel0, 0);
     Picture_SetData(list->panel0, SurfBuilder_Build(list->res0, 1));
     list->res1 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(list->res1, 0x69B, lbl_1_data_612D8[0]);
+    SurfBuilder_AddGroup(list->res1, FILE_env_order_common, lbl_1_data_612D8[0]);
     Screen_AttachNode(list->panel1, list);
     Pane_SetRoot(list->panel1, 0);
     Picture_SetData(list->panel1, SurfBuilder_Build(list->res1, 1));
@@ -1032,9 +1033,9 @@ extern "C" void LineupColumn_Build(List234E14 *list, s32 type, s32 wide, s32 ext
     Math_ClearVec4(numberPos);
     Math_ClearVec4(namePos);
     Math_ClearVec4(valuePos);
-    Layout_LoadPoint(numberPos, 0x69B, 0x40000068);
-    Layout_LoadPoint(namePos, 0x69B, 0x40000060);
-    Layout_LoadPoint(valuePos, 0x69B, 0x40000064);
+    Layout_LoadPoint(numberPos, FILE_env_order_common, 0x40000068);
+    Layout_LoadPoint(namePos, FILE_env_order_common, 0x40000060);
+    Layout_LoadPoint(valuePos, FILE_env_order_common, 0x40000064);
 
     for (s32 i = 0; i < list->count; i++) {
         f32 y = namePos[1] + (f32)(i * PlayerPlate_GetHeight());

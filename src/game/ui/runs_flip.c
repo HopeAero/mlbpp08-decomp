@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -627,25 +628,25 @@ extern "C" void RunsFlip_Update(void *arg0) {
     Math_SplitTwoDigits(((MatchTeam *)gMatch->away)->runs, &tens, &ones);
     if (tens != 0) {
         self->pitcherTens->vf10(1);
-        Picture_Load(self->pitcherTens, 0x2A4, digits_50EEE0[tens]);
-        Picture_Load(self->pitcherOnes, 0x2A4, digits_50EEE0[ones]);
+        Picture_Load(self->pitcherTens, FILE_season_speed_game_common, digits_50EEE0[tens]);
+        Picture_Load(self->pitcherOnes, FILE_season_speed_game_common, digits_50EEE0[ones]);
         Pane_SetPosXY(self->pitcherTens, 144.0f, 180.0f);
         Pane_SetPosXY(self->pitcherOnes, 200.0f, 180.0f);
     } else {
         self->pitcherTens->vf10(0);
-        Picture_Load(self->pitcherOnes, 0x2A4, digits_50EEE0[ones]);
+        Picture_Load(self->pitcherOnes, FILE_season_speed_game_common, digits_50EEE0[ones]);
         Pane_SetPosXY(self->pitcherOnes, 192.0f, 180.0f);
     }
     Math_SplitTwoDigits(((MatchTeam *)gMatch->home)->runs, &tens, &ones);
     if (tens != 0) {
         self->batterTens->vf10(1);
-        Picture_Load(self->batterTens, 0x2A4, digits_50EEE0[tens]);
-        Picture_Load(self->batterOnes, 0x2A4, digits_50EEE0[ones]);
+        Picture_Load(self->batterTens, FILE_season_speed_game_common, digits_50EEE0[tens]);
+        Picture_Load(self->batterOnes, FILE_season_speed_game_common, digits_50EEE0[ones]);
         Pane_SetPosXY(self->batterTens, 312.0f, 180.0f);
         Pane_SetPosXY(self->batterOnes, 368.0f, 180.0f);
     } else {
         self->batterTens->vf10(0);
-        Picture_Load(self->batterOnes, 0x2A4, digits_50EEE0[ones]);
+        Picture_Load(self->batterOnes, FILE_season_speed_game_common, digits_50EEE0[ones]);
         Pane_SetPosXY(self->batterOnes, 320.0f, 180.0f);
     }
     self->angle += 20.0f;

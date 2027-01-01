@@ -1,5 +1,6 @@
 /* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -1261,7 +1262,7 @@ extern "C" void SeasonTextRollPostseasonPanel_Build(void *self_) {
             ((void (*)(void *, void *))TeamNameHolder_Set)(&self->m114[j][i], ((void *(*)(void *, s32, s32))TeamName_Create)(self, 1, 1));
             Pane_SetRoot(((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]), 0);
             ((O67B884 *)((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]))->v10(0);
-            SeasonLayout_GetPicturePosition(&v, 0xF8B, cardPos_67B9F8[j]);
+            SeasonLayout_GetPicturePosition(&v, FILE_season_ending, cardPos_67B9F8[j]);
             Pane_SetPos(((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]), &v);
         }
     }
@@ -1293,8 +1294,8 @@ extern "C" void SeasonTextRollPostseasonPanel_FillRound(void *self_, int side) {
         s32 q1 = ((s32 (*)(s32, s32))Postseason_GetSeriesTeam)(idx, 1);
         ((O67B9F8 *)WindowHolder_Access(&self->e4[i]))->v10(1);
         Window_SetImmediateDraw(WindowHolder_Access(&self->e4[i]), 0);
-        Window_AddPictureAtXY(WindowHolder_Access(&self->e4[i]), 0xF8B, labelMsg_67B9F8[0], 0, self->dc);
-        Window_AddTextAtXY(WindowHolder_Access(&self->e4[i]), 0xF8B, sepMsg_67B9F8[0], 0, self->dc);
+        Window_AddPictureAtXY(WindowHolder_Access(&self->e4[i]), FILE_season_ending, labelMsg_67B9F8[0], 0, self->dc);
+        Window_AddTextAtXY(WindowHolder_Access(&self->e4[i]), FILE_season_ending, sepMsg_67B9F8[0], 0, self->dc);
         Window_FlushBatch(WindowHolder_Access(&self->e4[i]));
         s32 j;
         for (j = 0; j < 2; j++) {
@@ -1306,15 +1307,18 @@ extern "C" void SeasonTextRollPostseasonPanel_FillRound(void *self_, int side) {
             }
             ((O67B9F8 *)PaletteWindowHolder_Access(&self->f4[j][i]))->v10(1);
             Window_SetImmediateDraw(PaletteWindowHolder_Access(&self->f4[j][i]), 0);
-            Window_AddPictureAtXY(PaletteWindowHolder_Access(&self->f4[j][i]), 0xF8B, labelMsg_67B9F8[(u32)(j + 1)], 0, self->dc);
-            Window_AddPictureAtXY(PaletteWindowHolder_Access(&self->f4[j][i]), 0xF8B, rankMsg_67B9F8[c], ((Pos67B9F8)SeasonLayout_GetPicturePosition)(0xF8B, rankPos_67B9F8[j]).x, self->dc);
+            Window_AddPictureAtXY(PaletteWindowHolder_Access(&self->f4[j][i]), FILE_season_ending,
+                labelMsg_67B9F8[(u32)(j + 1)], 0, self->dc);
+            Window_AddPictureAtXY(PaletteWindowHolder_Access(&self->f4[j][i]), FILE_season_ending, rankMsg_67B9F8[c],
+                ((Pos67B9F8)SeasonLayout_GetPicturePosition)(FILE_season_ending, rankPos_67B9F8[j]).x, self->dc);
             Window_FlushBatch(PaletteWindowHolder_Access(&self->f4[j][i]));
-            PaletteWindow_SetPalette(PaletteWindowHolder_Access(&self->f4[j][i]), 0xF8B, iconMsg_67B9F8[j]);
+            PaletteWindow_SetPalette(PaletteWindowHolder_Access(&self->f4[j][i]), FILE_season_ending, iconMsg_67B9F8[j]);
             ((O67B9F8 *)((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]))->v10(1);
             Pane_AddY(((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]), (f32)self->dc);
             ((void (*)(void *, s32))TeamName_ShowTeam)(((void *(*)(void *))TeamNameHolder_Access)(&self->m114[j][i]), t);
         }
-        self->dc += Rect_GetHeight(&((GetSize67B9F8)SeasonLayout_GetIntegerBounds)(0xF8B, rowRect_67B9F8[0], rowRect_67B9F8[1]));
+        self->dc += Rect_GetHeight(&((GetSize67B9F8)SeasonLayout_GetIntegerBounds)(FILE_season_ending,
+            rowRect_67B9F8[0], rowRect_67B9F8[1]));
     }
 }
 #pragma pop

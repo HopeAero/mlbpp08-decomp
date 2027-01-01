@@ -1,5 +1,6 @@
 /* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -1405,7 +1406,7 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
             Effect_SetParent(arg0->unk150, (void *)((s32)Ballpark_GetNode(Stadium_Get())));
         }
     }
-    ((Setup3797F0)PlayScene_CreateProp)(arg0, 0, arg0->unk58, 12, 0x40003400, 0.0f, 0.25f, -18.44f, 1);
+    ((Setup3797F0)PlayScene_CreateProp)(arg0, 0, arg0->unk58, FILE_model_game, 0x40003400, 0.0f, 0.25f, -18.44f, 1);
     if (Match_IsHomeRunMode()) {
         f32 size = 0.940437f;
         ((Obj98_3797F0 *)arg0->obj98[0])->x = size;
@@ -1428,7 +1429,8 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
     Node_SetAlpha(arg0->obj98[0], Model_GetRoundShadowOpacity());
     Node_SetDrawPass(arg0->obj98[0], 5);
     releaseState3797F0(state);
-    ((Setup3797F0)PlayScene_CreateProp)(arg0, 1, (s32)Ballpark_GetNode(Stadium_Get()), 12, 0x400045E0, 0.0f, 0.25f, -18.44f, 1);
+    ((Setup3797F0)PlayScene_CreateProp)(arg0, 1, (s32)Ballpark_GetNode(Stadium_Get()), FILE_model_game, 0x400045E0,
+        0.0f, 0.25f, -18.44f, 1);
     if (Match_IsHomeRunMode()) {
         PlayScene_SetPropScale(arg0, arg0->obj98[1], 0.626958f);
     } else {
@@ -1561,11 +1563,11 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
 
     if (arg0->mode == 0) {
         for (i = 0; i < 2; i++) {
-            ((Setup3797F0)PlayScene_CreateProp)(arg0, i + 2, arg0->unk54, 12, 0x4000E400, 0.0f, 0.25f, -18.44f, 0);
+            ((Setup3797F0)PlayScene_CreateProp)(arg0, i + 2, arg0->unk54, FILE_model_game, 0x4000E400, 0.0f, 0.25f, -18.44f, 0);
             PlayScene_SetPropScale(arg0, arg0->obj98[i + 2], 1.206894f);
         }
     }
-    ((Setup3797F0)PlayScene_CreateProp)(arg0, 4, arg0->unk54, 12, 0x400045E0, 0.0f, 0.25f, -18.44f, 0);
+    ((Setup3797F0)PlayScene_CreateProp)(arg0, 4, arg0->unk54, FILE_model_game, 0x400045E0, 0.0f, 0.25f, -18.44f, 0);
     PlayScene_SetPropScale(arg0, arg0->obj98[4], 1.0579915f);
     state4 = RenderState_Create();
     RenderState_SetLighting(state4, 0);
@@ -1574,9 +1576,9 @@ void PlayScene_CreateModels(Obj3797F0 *arg0) {
     ModelNode_SetRenderState(arg0->obj98[4], state4);
     releaseState3797F0(state4);
     if (arg0->mode == 0) {
-        ((Setup3797F0)PlayScene_CreateProp)(arg0, 10, arg0->unk54, 12, 0x4000CE80, 0.0f, 0.0f, -18.44f, 1);
+        ((Setup3797F0)PlayScene_CreateProp)(arg0, 10, arg0->unk54, FILE_model_game, 0x4000CE80, 0.0f, 0.0f, -18.44f, 1);
         Node_SetAlpha(arg0->obj98[10], 0.5f);
-        ((Setup3797F0)PlayScene_CreateProp)(arg0, 5, arg0->unk54, 12, 0x4000C200, 0.0f, 0.0f, -18.44f, 1);
+        ((Setup3797F0)PlayScene_CreateProp)(arg0, 5, arg0->unk54, FILE_model_game, 0x4000C200, 0.0f, 0.0f, -18.44f, 1);
         PlayScene_SetPropScale(arg0, arg0->obj98[5], 2.5f);
         state5 = RenderState_Create();
         RenderState_SetDepthTest(state5, 1);
@@ -1839,14 +1841,14 @@ void PlayScene_SetFieldPos(void *arg0, void *arg1, f32 a, f32 b, f32 c) {
 
 #pragma use_lmw_stmw on
 /* Makes one of the plain objects of the scene, such as the ball, its shadow or a mark. */
-void PlayScene_CreateProp(void *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void PlayScene_CreateProp(void *arg0, u8 arg1, s32 arg2, s32 file, s32 offset) {
     void *p = Memory_New(0x110);
     if (p != 0) {
         p = ModelNode_Init();
     }
     *(void **)((char *)arg0 + arg1 * 4 + 0x98) = p;
     Screen_AttachNode(p, (void *)arg2);
-    SceneObject_SetShape(p, arg3, arg4);
+    SceneObject_SetShape(p, file, offset);
     Node_SetDrawPass(p, 5);
 }
 #pragma use_lmw_stmw reset
@@ -2430,7 +2432,7 @@ extern "C" void PlayScene_SetCursorShape(u8 *arg0, u8 arg1, s32 arg2) {
         }
         s32 idx = arg2 + 2;
         if (*(void **)(arg0 + idx * 4 + 0x98) != 0) {
-            PlayScene_ReplaceProp(arg0, (u8)idx, 0xC, gCursorShapes[arg1]);
+            PlayScene_ReplaceProp(arg0, (u8)idx, FILE_model_game, gCursorShapes[arg1]);
             if (*(void **)(arg0 + idx * 4 + 0x98) != 0) {
                 PlayScene_SetPropScale(arg0, *(void **)(arg0 + idx * 4 + 0x98), 1.206894f);
             }
@@ -2533,7 +2535,7 @@ void Play_HideLandingMark(void)
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Changes the model of one of the plain objects, keeping its place and size. */
-extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 arg2, u32 arg3) {
+extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 file, u32 offset) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 scale[4] __attribute__((aligned(16)));
     Sprite37C38C **slot;
@@ -2556,7 +2558,7 @@ extern "C" void PlayScene_ReplaceProp(void *arg0, u8 arg1, s32 arg2, u32 arg3) {
     }
     *slot = obj;
     Screen_AttachNode(obj, (void *)(((PlayScene *)arg0)->unk54));
-    SceneObject_SetShape(obj, arg2, arg3);
+    SceneObject_SetShape(obj, file, offset);
     Node_SetDrawPass(obj, 5);
     Math_CopyVec4_F118(obj->pos, pos);
     Math_CopyVec4_F118(obj->scale, scale);
@@ -2617,7 +2619,7 @@ void PlayScene_SetLights(void *arg0) {
     Entry37C698 *ent;
     f32 *e;
     void *p;
-    base = (Entry37C698 *)FileData_GetAddress(0xbff, 0x40000020);
+    base = (Entry37C698 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020);
     if (Stadium_Get() != 0) {
         ent = &base[Ballpark_GetLightSet(Stadium_Get())];
         e = ent->v;

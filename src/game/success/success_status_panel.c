@@ -1,5 +1,6 @@
 /* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/success/types.h"
 #include "game/screen.h"
@@ -193,13 +194,13 @@ extern "C" void SuccessStatusPanel_Build(void *arg0) {
     Screen_DetachNode(p->x6C[2]);
     Screen_AttachNode(p->x6C[2], (void *)p->x6C[1]);
     p->x78 = Picture_AddEmpty(p->x6C[1]);
-    Picture_Load(p->x78, 0x109B, lbl_1_data_53AF0[21]);
+    Picture_Load(p->x78, FILE_ScsParamPlate, lbl_1_data_53AF0[21]);
     Pane_SetPosXY(p->x78, 64.0f, 357.0f);
     ((V *)p->x78)->v10(0);
     p->x7C = Picture_AddEmpty(p->x6C[1]);
-    q = Layout_GetArea(0x109B, 0x400254EC);
+    q = Layout_GetArea(FILE_ScsParamPlate, 0x400254EC);
     Picture_SetClipSides(p->x7C, q[0] + 8, -1, -1, -1);
-    Picture_Load(p->x7C, 0x109B, lbl_1_data_53AF0[20]);
+    Picture_Load(p->x7C, FILE_ScsParamPlate, lbl_1_data_53AF0[20]);
     Pane_SetPosXY(p->x7C, 64.0f, 357.0f);
     p->x80 = PlayerPlate_New(p->x6C[1], 1);
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(p->x80), (s32)(0));
@@ -838,7 +839,7 @@ extern "C" void SuccessStatusPanel_DrawVitality(void *arg0) {
 
 /* Draws one small picture or digit on a layer of the panel. */
 extern "C" void SuccessStatusPanel_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x60)), 0x109B, lbl_1_data_53AF0[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x60)), FILE_ScsParamPlate, lbl_1_data_53AF0[arg2], arg3, arg4);
 }
 
 extern "C" {
@@ -934,14 +935,14 @@ extern "C" u8 Player_GetAptitude(void *, s32);
 
 /* Draws the plate behind the abilities. */
 extern "C" void SuccessStatusPanel_DrawPlate(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x9C)), 0x109B, lbl_1_data_53B48[arg0[0x14D]][arg1], arg2, arg3);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x9C)), FILE_ScsParamPlate, lbl_1_data_53B48[arg0[0x14D]][arg1], arg2, arg3);
     *(u16 *)(arg0 + 0x14E) |= 1;
 }
 
 /* Draws a digit, letter or position on a layer, coloured by the bonus. */
 extern "C" void SuccessStatusPanel_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s32 arg5) {
     u16 *flags;
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53B78[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), FILE_ScsParamPlate, lbl_1_data_53B78[arg2], arg3, arg4);
     if (arg1 > 1) {
         (arg0 + arg1)[0x144] = arg5 < 0 ? 3 : arg5 > 0;
     }
@@ -957,7 +958,7 @@ extern "C" void SuccessStatusPanel_LoadColors(u8 *arg0) {
     s32 *b = (s32 *)(arg0 + 0x198);
     s32 i;
     for (i = 0; i < 5; i++) {
-        a[0x66] = (s32)FileData_LoadPalette(0x109B, lbl_1_data_5405C[i]);
+        a[0x66] = (s32)FileData_LoadPalette(FILE_ScsParamPlate, lbl_1_data_5405C[i]);
         a++;
         *(s32 *)(q + 0x170) = 1;
         *(s32 **)(q + 0x174) = b;

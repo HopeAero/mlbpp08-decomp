@@ -1,5 +1,6 @@
 /* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/update_task.h"
@@ -277,8 +278,8 @@ void LifeMarriageMenu_Update(void *arg0) {
     LifeMarriageMenu_PlaceCursors(arg0);
 }
 /* The files of the screen: the last two are the same as in the list, that the start-up code completes. */
-s32 lbl_1_data_134FC8 = 0xFAB;
-static s32 id1 = 0xFAE;
+s32 lbl_1_data_134FC8 = FILE_mylife_opening_family;
+static s32 id1 = FILE_mylife_opening_family_sub;
 #pragma cplusplus on
 extern "C" s32 lbl_1_data_134FD0[6] = { 0x1F, 0x647, lbl_1_data_134FC8, id1, 0, 0 };
 #pragma cplusplus reset

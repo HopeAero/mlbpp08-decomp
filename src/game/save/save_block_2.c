@@ -1,5 +1,6 @@
 /* Functions from 0x0005EC88 to 0x000622AC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -352,19 +353,19 @@ extern "C" void ButtonBar_Build(void *arg0, void *arg1) {
         Screen_AttachNode(p + 0x3E0, p + 0xE0);
         Pane_SetRoot(p + 0x3E0, 0);
         *(void **)(p + 0x4E0) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(p + 0x4E0), 0x647, 0x40079A38);
+        SurfBuilder_AddGroup(*(void **)(p + 0x4E0), FILE_env_menu_common, 0x40079A38);
         Picture_SetData(p + 0x3E0, SurfBuilder_Build(*(void **)(p + 0x4E0), 1));
     }
     Screen_AttachNode(p + 0x1C0, p + 0xE0);
     Pane_SetRoot(p + 0x1C0, 0);
     Screen_AttachNode(p + 0x2D0, p + 0xE0);
     Pane_SetRoot(p + 0x2D0, 0);
-    Layout_LoadPoint(p + 0x4F0, 0x647, 0x40079884);
+    Layout_LoadPoint(p + 0x4F0, FILE_env_menu_common, 0x40079884);
     a[2] = 0.0f;
     a[1] = 0.0f;
     a[0] = 0.0f;
     a[3] = 1.0f;
-    Layout_LoadPoint(a, 0x647, 0x40079888);
+    Layout_LoadPoint(a, FILE_env_menu_common, 0x40079888);
     *(f32 *)(p + 0x500) = a[1] - *(f32 *)(p + 0x4F4);
 }
 
@@ -401,8 +402,8 @@ extern "C" void ButtonBar_AddImage(void *arg0, void *arg1) {
 #pragma pop
 
 /* Adds an image of a file to the help bar, without a button. */
-extern "C" void ButtonBar_AddImageFromFile(void *arg0, s32 arg1, void *arg2) {
-    void *p = Picture_ResolveData(arg1, (u32)arg2);
+extern "C" void ButtonBar_AddImageFromFile(void *arg0, s32 file, void *offset) {
+    void *p = Picture_ResolveData(file, (u32)offset);
     if (p != 0) {
         ButtonBar_AddImage(arg0, p);
     }
@@ -440,8 +441,8 @@ extern "C" void ButtonBar_AddPicture(void *arg0, void *a, void *p_) {
 #pragma cplusplus reset
 
 /* Adds a button with a label taken from a picture file. */
-extern "C" void ButtonBar_AddLabel(void *arg0, void *arg1, s32 arg2, void *arg3) {
-    ButtonBar_AddPicture(arg0, arg1, Picture_ResolveData(arg2, (u32)arg3));
+extern "C" void ButtonBar_AddLabel(void *arg0, void *arg1, s32 file, void *offset) {
+    ButtonBar_AddPicture(arg0, arg1, Picture_ResolveData(file, (u32)offset));
 }
 
 #pragma dont_inline on
@@ -471,7 +472,7 @@ extern "C" void ButtonBar_Clear(u8 *arg0) {
         *(Obj59BB0 **)(arg0 + 0x3D0) = 0;
     }
     Picture_SetData(arg0 + 0x2D0, 0);
-    Layout_LoadPoint(arg0 + 0x4F0, 0x647, 0x40079884);
+    Layout_LoadPoint(arg0 + 0x4F0, FILE_env_menu_common, 0x40079884);
     *(arg0 + 0x4E4) = 0;
 }
 
@@ -500,7 +501,7 @@ extern "C" void ButtonBar_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
     a[1] = 0.0f;
     a[0] = 0.0f;
     a[3] = 1.0f;
-    Layout_LoadPoint(a, 0x647, 0x40079884);
+    Layout_LoadPoint(a, FILE_env_menu_common, 0x40079884);
     Pane_SetPosXY(arg0 + 0xE0, arg1 - a[0], arg2 - a[1]);
 }
 

@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006925E0 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
@@ -200,7 +201,7 @@ extern "C" void *OfficeHeader_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-u32 lbl_1_data_15F148 = 122;
+u32 lbl_1_data_15F148 = FILE_season_main;
 u32 lbl_1_data_15F150[2][3] = { { 0x40000B70, 0x40000BB8, 0x40000B28 }, { 0x40000C48, 0x40000C90, 0x40000C00 } };
 static u32 marks691690[5] = { 0x40000DD8, 0x40000E90, 0x40000F48, 0x40001000, 0x40001150 };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) B691690;

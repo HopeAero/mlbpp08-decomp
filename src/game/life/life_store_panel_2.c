@@ -1,5 +1,6 @@
 /* Functions from 0x00462A08 to 0x004633E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -295,18 +296,18 @@ void LifeMoodPanel_Build(u8 *self) {
     ComposedPictureHolder_Set(self + 0x1A4, SurfBuilder_Create(0x40));
     Screen_AttachNode(self + 0x1B0, TalkPanel_GetContent(self));
     Pane_SetRoot(self + 0x1B0, 0);
-    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A4), 0x1118, 0x4000011C);
+    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A4), FILE_mylife_event_mood, 0x4000011C);
     Picture_SetData(self + 0x1B0, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x1A4), 1));
-    p = Layout_GetPlace(0x10AD, 0x40000050);
+    p = Layout_GetPlace(FILE_mylife_disp_event, 0x40000050);
     Pane_SetPosXY(self + 0x1B0, p[0], p[1]);
     ComposedPictureHolder_Set(self + 0x1A8, SurfBuilder_Create(0x40));
     Screen_AttachNode(self + 0x2B0, self + 0x1B0);
     Pane_SetRoot(self + 0x2B0, 0);
-    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A8), 0x1118, 0x40000188);
+    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A8), FILE_mylife_event_mood, 0x40000188);
     Picture_SetData(self + 0x2B0, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x1A8), 1));
     SeasonTeamCellHolder_Set(self + 0x1A0, SeasonTeamCell_New(self + 0x2B0, 0, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self + 0x1A0), 0);
-    p = Layout_GetPlace(0x1118, 0x40000050);
+    p = Layout_GetPlace(FILE_mylife_event_mood, 0x40000050);
     Pane_SetPosXY(SeasonTeamCellHolder_Access(self + 0x1A0), p[0], p[1]);
     v = Season_GetMode();
     n = ((V462E3C *)v)->v28();
@@ -316,10 +317,10 @@ void LifeMoodPanel_Build(u8 *self) {
     } else {
         SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(self + 0x1A0), (s32)n, 2, 1);
     }
-    p = Layout_GetPlace(0x1118, 0x40000054);
+    p = Layout_GetPlace(FILE_mylife_event_mood, 0x40000054);
     fn_1_71920(self + 0x3B4, p);
     a = p[0];
-    p = Layout_GetPlace(0x1118, 0x40000058);
+    p = Layout_GetPlace(FILE_mylife_event_mood, 0x40000058);
     fn_1_71920(self + 0x3B0, p);
     ((LifeMoodPanel *)self)->unk3C0 = (p[0] - a) / 100.0f;
     w = (s32)LifeSeason_GetTeamState();
@@ -421,4 +422,5 @@ void *lbl_1_data_13ABA0[24] = {
     (void *)fn_1_5E2AC4, (void *)TalkPanel_NeedsAccept, (void *)fn_1_457928, (void *)InsertPanel_StepNone, (void *)TalkPanel_StepEnter,
     (void *)LifeMoodPanel_UpdateOpen, (void *)InsertPanel_StepDone, (void *)TalkPanel_StepLeave, (void *)InsertPanel_LoadFiles
 };
-__declspec(section ".rodata") Unk20_463398 lbl_1_rodata_2B580 = { 0x687, 0xbdd, 0x1036, 0x1118, 0 };
+__declspec(section ".rodata") Unk20_463398 lbl_1_rodata_2B580 = {
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_team_logo_aaa, FILE_mylife_event_mood, 0 };

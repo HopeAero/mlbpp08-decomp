@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"
 #include "engine/2d/pane.h"
@@ -365,70 +366,70 @@ void TradeReportList_BuildRows(void *arg0, s32 arg1) {
 
     Math_ClearVec4(&c0);
     StatsListDisplay_Create(&list);
-    Layout_LoadPoint(&c0, 0x6aa, area.a[0]);
+    Layout_LoadPoint(&c0, FILE_season_transaction, area.a[0]);
     list.a = 3;
     list.b = 4;
     list.c = 0x1e;
     list.d = 0xb;
-    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&ve0, 0x6aa, steps.a[0], steps.a[1]);
+    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&ve0, FILE_season_transaction, steps.a[0], steps.a[1]);
     list.x254 = (void *)Rect_GetHeight(&ve0);
-    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vd0, 0x6aa, steps.a[1], steps.a[2]);
+    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vd0, FILE_season_transaction, steps.a[1], steps.a[2]);
     list.x250 = (void *)Rect_GetHeight(&vd0);
     for (i = 0; i < 4; i++) {
-        ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vc0, 0x6aa, starts.a[i], starts.a[i + 1]);
+        ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vc0, FILE_season_transaction, starts.a[i], starts.a[i + 1]);
         f = Rect_GetWidth(&vc0);
         ColumnWidthList_Add(list.x10, &f);
     }
-    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vb0, 0x6aa, area.a[0], area.a[1]);
+    ((void (*)(void *, s32, s32, s32))SeasonLayout_GetIntegerBounds)(&vb0, FILE_season_transaction, area.a[0], area.a[1]);
     list.x258 = (void *)Rect_GetHeight(&vb0);
     Math_CopyVec4_F118(&list.x260, &c0);
     TabbedRowList_SetDisplay(self, &list);
     TabbedRowList_BuildRows(self, arg1);
     self->title = Window_New(TabbedRowList_GetPanel(self));
     Pane_SetRoot(self->title, 0);
-    Window_AddPictureArray(self->title, 0x6aa, titles.a, 4, 0, 0);
+    Window_AddPictureArray(self->title, FILE_season_transaction, titles.a, 4, 0, 0);
     for (i = 0; i < 11; i++) {
         p = TabbedRowList_GetRow(self, i);
         self->panel[i] = Node_AddChild(p);
         self->name[i] = SeasonRosterNameRow_New(p, 1);
         Pane_SetRoot(self->name[i], 0);
-        SeasonLayout_GetPicturePosition(&va0, 0x6aa, 0x40020bf8);
+        SeasonLayout_GetPicturePosition(&va0, FILE_season_transaction, 0x40020bf8);
         Pane_SetPos(self->name[i], &va0);
         self->picture[i] = Window_New(self->panel[i]);
         Pane_SetRoot(self->picture[i], 0);
         Window_SetImmediateDraw(self->picture[i], 0);
-        Window_AddPictureArray(self->picture[i], 0x6aa, pictures.a, 2, 0x6aa, numberAt.a);
-        Window_AddPicture(self->picture[i], 0x6aa, icon, 0, 0);
+        Window_AddPictureArray(self->picture[i], FILE_season_transaction, pictures.a, 2, FILE_season_transaction, numberAt.a);
+        Window_AddPicture(self->picture[i], FILE_season_transaction, icon, 0, 0);
         Window_FlushBatch(self->picture[i]);
         self->number[i] = MonthIcon_New(self->panel[i], 1);
         Pane_SetRoot(self->number[i], 0);
-        SeasonLayout_GetPicturePosition(&v90, 0x6aa, numberAt.a[1]);
+        SeasonLayout_GetPicturePosition(&v90, FILE_season_transaction, numberAt.a[1]);
         Pane_SetPos(self->number[i], &v90);
         n = i * 2;
         self->mark[n] = NumberText_Create(self->panel[i], 0, 0x10);
         Pane_SetRoot(self->mark[n], 0);
         NumberText_SetAlign(self->mark[n], 1);
-        SeasonLayout_GetPicturePosition(&v80, 0x6aa, markAt.a[0]);
+        SeasonLayout_GetPicturePosition(&v80, FILE_season_transaction, markAt.a[0]);
         Pane_SetPos(self->mark[n], &v80);
         self->mark[n + 1] = NumberText_Create(self->panel[i], 0, 0x10);
         Pane_SetRoot(self->mark[n + 1], 0);
         NumberText_SetAlign(self->mark[n + 1], 1);
-        SeasonLayout_GetPicturePosition(&v70, 0x6aa, markAt.a[1]);
+        SeasonLayout_GetPicturePosition(&v70, FILE_season_transaction, markAt.a[1]);
         Pane_SetPos(self->mark[n + 1], &v70);
         self->star[n] = SeasonTeamCell_New(self->panel[i], 0, 0);
         Pane_SetRoot(self->star[n], 0);
-        SeasonLayout_GetPicturePosition(&v60, 0x6aa, starAt.a[0]);
+        SeasonLayout_GetPicturePosition(&v60, FILE_season_transaction, starAt.a[0]);
         Pane_SetPos(self->star[n], &v60);
         self->star[n + 1] = SeasonTeamCell_New(self->panel[i], 0, 0);
         Pane_SetRoot(self->star[n + 1], 0);
-        SeasonLayout_GetPicturePosition(&v50, 0x6aa, starAt.a[1]);
+        SeasonLayout_GetPicturePosition(&v50, FILE_season_transaction, starAt.a[1]);
         Pane_SetPos(self->star[n + 1], &v50);
         self->face[i] = TeamName_Create(self->panel[i], 1, 1);
         Pane_SetRoot(self->face[i], 0);
-        SeasonLayout_GetPicturePosition(&v40, 0x6aa, starAt.a[2]);
+        SeasonLayout_GetPicturePosition(&v40, FILE_season_transaction, starAt.a[2]);
         Pane_SetPos(self->face[i], &v40);
     }
-    ScrollListBase_ShowPageCounter(self, 0x6aa, last.a);
+    ScrollListBase_ShowPageCounter(self, FILE_season_transaction, last.a);
     StatsListDisplay_ReleaseParts(&list, -1);
 }
 #pragma dont_inline reset

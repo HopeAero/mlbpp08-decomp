@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -494,7 +495,7 @@ extern "C" void LifeAmountInput_Build(void *self_, void *src) {
     Obj4BF3AC *self = (Obj4BF3AC *)self_;
     Vec4BF3AC v[3];
     self->unkE8 = Node_AddChild(src);
-    self->unkEC = Picture_AddFromFile(self->unkE8, 0x29, lbl_1_data_13DF28[0], 0);
+    self->unkEC = Picture_AddFromFile(self->unkE8, FILE_season_common, lbl_1_data_13DF28[0], 0);
     ((VObj4BF3AC *)self->unkEC)->vf10(0);
     Math_SetRect(&v[0], -60.0f, -lbl_1_bss_1DF90.y, 0.0f, 0.0f);
     Math_SetRect(&v[1], -133.0f, -lbl_1_bss_1DF90.y, -73.0f, 0.0f);

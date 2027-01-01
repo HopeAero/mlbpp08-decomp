@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -774,13 +775,13 @@ extern "C" void StandingsRow_Build(S6068D8 *self, s32 a1, s32 a2) {
             f32 buf[4] __attribute__((aligned(16)));
             v.a = 0;
             v.b = 0;
-            SeasonLayout_GetIntegerBounds(buf, 0xD2F, p[0], p[1]);
+            SeasonLayout_GetIntegerBounds(buf, FILE_season_team_stats_order, p[0], p[1]);
             v.c = (s32)Rect_GetWidth(buf);
         } else {
             f32 buf2[4] __attribute__((aligned(16)));
             v.a = i == 0;
             { s32 n = 6; if (a2 != 0) n = 5; v.b = n; }
-            SeasonLayout_GetIntegerBounds(buf2, 0xD2F, p[0], p[1]);
+            SeasonLayout_GetIntegerBounds(buf2, FILE_season_team_stats_order, p[0], p[1]);
             v.c = (s32)Rect_GetWidth(buf2);
         }
         CellStrip_AddCellsFrom(self->xE0, &v, 1);
@@ -804,7 +805,7 @@ extern "C" void StandingsRow_BuildHeadings(u8 *arg0) {
     void *p = Window_New((u8 *)self);
     self->unkE8 = p;
     Pane_SetRoot(p, 0);
-    Window_AddPictureArray(self->unkE8, 0xD2F, titlePictures_154B10, 7, 0, 0);
+    Window_AddPictureArray(self->unkE8, FILE_season_team_stats_order, titlePictures_154B10, 7, 0, 0);
 }
 #pragma cplusplus on
 struct V606AEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
@@ -840,7 +841,7 @@ static inline void *newSprite606AEC() {
 }
 static inline void place606AEC(void *sprite, s32 cell) {
     Place606AEC at;
-    SeasonLayout_GetPicturePosition(&at, 0xD2F, cell);
+    SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, cell);
     Pane_SetPos(sprite, &at);
 }
 #pragma inline_depth(8)
@@ -859,14 +860,14 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
     Pane_SetRoot(self->name, 0);
     {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, namePlace_154B68);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, namePlace_154B68);
         Pane_SetPos(self->name, &at);
     }
     self->level = TeamName_Create(self->front, 1, 1);
     Pane_SetRoot(self->level, 0);
     {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, levelPlace_154B6C);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, levelPlace_154B6C);
         Pane_SetPos(self->level, &at);
     }
     self->grade = newSprite606AEC();
@@ -875,10 +876,10 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
     Picture_SetAutoPos(self->grade, 0);
     {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, gradePlace);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, gradePlace);
         Pane_SetPos(self->grade, &at);
     }
-    Picture_Load(self->grade, 0xD2F, gradePictures[0]);
+    Picture_Load(self->grade, FILE_season_team_stats_order, gradePictures[0]);
     for (i = 0; i < 4; i++) {
         number = NumberText_Create(self->front, 0, 0x10);
         self->number[i] = number;
@@ -887,7 +888,7 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
         NumberText_SetAlign(number, 1);
         {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, numberPlaces_154B78[i]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, numberPlaces_154B78[i]);
         Pane_SetPos(number, &at);
     }
         CellStrip_PlaceNumber(self->bars, i + 3, number, numberWidths[i]);
@@ -898,7 +899,7 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
     NumberText_SetAlign(self->count, 1);
     {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, countPlace);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, countPlace);
         Pane_SetPos(self->count, &at);
     }
     CellStrip_PlaceNumber(self->bars, 0, self->count, 2);
@@ -907,10 +908,10 @@ extern "C" void StandingsRow_BuildFigures(void *arg0) {
         self->mark[j] = mark;
         Screen_AttachNode(mark, self->front);
         Pane_SetRoot(mark, 0);
-        Picture_Load(mark, 0xD2F, markPictures_154B38[j]);
+        Picture_Load(mark, FILE_season_team_stats_order, markPictures_154B38[j]);
         {
         Place606AEC at;
-        SeasonLayout_GetPicturePosition(&at, 0xD2F, markPlaces_154B8C[j]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_team_stats_order, markPlaces_154B8C[j]);
         Pane_SetPos(mark, &at);
     }
         ((V606AEC *)mark)->vf10(0);
@@ -929,7 +930,7 @@ extern "C" void StandingsRow_ShowBadge(u8 *, u8 *);
 extern "C" void StandingsRow_SetTeam(u8 *arg0, u8 *arg1) {
     SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xEC), *(s32 *)(arg1 + 4), 2, 0);
     TeamName_ShowTeam(*(void **)(arg0 + 0xF0), *(s32 *)(arg1 + 4));
-    Picture_Load(*(void **)(arg0 + 0xF4), 0xD2F, gradePictures[*(s32 *)(arg1 + 0xC)]);
+    Picture_Load(*(void **)(arg0 + 0xF4), FILE_season_team_stats_order, gradePictures[*(s32 *)(arg1 + 0xC)]);
     NumberText_SetValue(*(void **)(arg0 + 0xF8), *(s32 *)(arg1 + 0x10), 1, 0);
     NumberText_SetValue(*(void **)(arg0 + 0xFC), *(s32 *)(arg1 + 0x14), 1, 0);
     NumberText_SetPercentage(*(void **)(arg0 + 0x100), *(s32 *)(arg1 + 0x18), 0);

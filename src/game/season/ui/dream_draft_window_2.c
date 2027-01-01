@@ -1,5 +1,6 @@
 /* Functions from 0x005713B0 to 0x005718C8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -525,7 +526,7 @@ extern "C" void SeasonAnimatedPicture_BuildDefault(void *arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 /* Builds the picture child and allocates its slide, fader and timer. */
-extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 file, s32 arg2, s32 arg3) {
     f32 buf[4] __attribute__((aligned(16)));
     u8 *self = (u8 *)arg0;
     void *p = Memory_New(0x80);
@@ -541,13 +542,13 @@ extern "C" void SeasonAnimatedPicture_Build(void *arg0, s32 arg1, s32 arg2, s32 
     *(void **)(self + 0xE8) = TimedValue_New();
     *(void **)(self + 0xDC) = Node_AddChild(arg0);
     if (arg3 != 0) {
-        SeasonLayout_GetPicturePosition(buf, (void *)arg1, arg3);
+        SeasonLayout_GetPicturePosition(buf, (void *)file, arg3);
         Pane_SetPos(*(void **)(self + 0xDC), buf);
     }
     *(void **)(self + 0xE0) = Picture_AddEmpty(*(void **)(self + 0xDC));
     ((Unk56093C *)*(void **)(self + 0xE0))->vf10(0);
     if (arg2 != 0) {
-        Picture_Load(*(void **)(self + 0xE0), arg1, arg2);
+        Picture_Load(*(void **)(self + 0xE0), file, arg2);
     }
 }
 #pragma dont_inline reset
@@ -558,16 +559,16 @@ void SeasonAnimatedPicture_PlaceSelectedArtwork(void) {
 
 #pragma dont_inline on
 /* Positions the image root and changes the child artwork. */
-void SeasonAnimatedPicture_PlacePicture(void *self, s32 arg1, s32 arg2, s32 arg3) {
+void SeasonAnimatedPicture_PlacePicture(void *self, s32 file, s32 arg2, s32 arg3) {
     u8 buf[16] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(buf, (void *)0xD49, arg3);
+    SeasonLayout_GetPicturePosition(buf, (void *)FILE_season_parts_character_common, arg3);
     Pane_SetPos(((void **)self)[0xDC / 4], buf);
-    Picture_Load(((void **)self)[0xE0 / 4], arg1, arg2);
+    Picture_Load(((void **)self)[0xE0 / 4], file, arg2);
 }
 #pragma dont_inline reset
 
 void *SeasonAnimatedPicture_GetLayoutId(void *self) {
-    return (void *)0xD49;
+    return (void *)FILE_season_parts_character_common;
 }
 
 #pragma cplusplus on

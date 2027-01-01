@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/update_task.h"
@@ -417,7 +418,7 @@ extern "C" void WalkedInRunScene_Release(u8 *arg0) {
 /* Asks for the files of the scene of a run walked in. */
 void WalkedInRunScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), 0xBCC);
+    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_oshidashi);
     FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
 }
 #pragma cplusplus on
@@ -471,7 +472,7 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     Ballpark_SetFieldView(gStadium, 0);
     Ballpark_GetStadium();
     Stadium_ShowOutside();
-    RecordedCamera_Load((u8 *)self + 0x1A10, 0xBCC, 0x40005F7C);
+    RecordedCamera_Load((u8 *)self + 0x1A10, FILE_demo_oshidashi, 0x40005F7C);
     ModelSet_Init((u8 *)self + 0x70, (void *)self->unk48, 0);
     for (i = 0; i < 5; i++) {
         void *p = Memory_New(0x70);
@@ -496,14 +497,14 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
         }
     }
     SceneMan_Dress(self->items[1], 1, team, player);
-    SceneMan_StartClip(self->items[1], 0xBCC, 0x40005024, 0);
+    SceneMan_StartClip(self->items[1], FILE_demo_oshidashi, 0x40005024, 0);
     T4E2A48 t = *Ballpark_GetBattingOnDeckSpot(gStadium);
     if (t.x < 0.0f) {
-        SceneMan_StartClip(self->items[0], 0xBCC, 0x40002664, 0);
+        SceneMan_StartClip(self->items[0], FILE_demo_oshidashi, 0x40002664, 0);
         SceneMan_Update(self->items[0]);
     } else {
         RecordedCamera_Start((u8 *)self + 0x1A10, 1);
-        SceneMan_StartClip(self->items[0], 0xBCC, 0x40000024, 0);
+        SceneMan_StartClip(self->items[0], FILE_demo_oshidashi, 0x40000024, 0);
         SceneMan_Update(self->items[0]);
     }
     {
@@ -631,35 +632,35 @@ s32 WalkedInRunScene_Destroy(s32 arg0, int arg1) {
 }
 
 u32 fn_1_4E324C(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141600);
+    return *(u32 *)FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_141600);
 }
 
 extern void *lbl_1_data_141604;
 u32 MenuBackgroundMotion_GetFrameCount(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141604);
+    return *(u32 *)FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_141604);
 }
 
 extern void *lbl_1_data_141608;
 u32 fn_1_4E32AC(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141608);
+    return *(u32 *)FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_141608);
 }
 
 extern void *lbl_1_data_14160C;
 u32 fn_1_4E32DC(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (s32)lbl_1_data_14160C);
+    return *(u32 *)FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_14160C);
 }
 
 extern f32 lbl_1_data_141610[];
 u32 fn_1_4E330C(void) {
-    return *(u32 *)FileData_GetAddress(0x647, (s32)((*(void * *)lbl_1_data_141610)));
+    return *(u32 *)FileData_GetAddress(FILE_env_menu_common, (s32)((*(void * *)lbl_1_data_141610)));
 }
 
 void *fn_1_4E333C(void *arg0, int arg1) {
-    return FileData_GetAddress(0x647, (s32)lbl_1_data_141618[arg1]);
+    return FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_141618[arg1]);
 }
 
 void *MenuBackgroundMotion_GetFrame(void *arg0, int arg1, int arg2) {
-    return (u8 *)FileData_GetAddress(0x647, (s32)lbl_1_data_141628[arg1]) + arg2 * 0x28;
+    return (u8 *)FileData_GetAddress(FILE_env_menu_common, (s32)lbl_1_data_141628[arg1]) + arg2 * 0x28;
 }
 
 extern void *lbl_1_data_141638[];

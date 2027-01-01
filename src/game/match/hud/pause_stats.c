@@ -1,5 +1,6 @@
 /* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/match/hud/types.h"
 #include "engine/file/surf_builder.h"
@@ -435,14 +436,14 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
             self->sliding = 0;
         }
     } else if (self->pageCount > 1 && Input_IsGroupLeftPressed_7A1F0(0) != 0) {
-        Picture_Load(&self->oldPageName, 0x1117, pageNames_BCCAC[self->page]);
+        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
         self->oldPageName.show(1);
         Pane_SetX(&self->oldPageName, 33.0f);
         if (++self->pageIndex >= self->pageCount) {
             self->pageIndex = 0;
         }
         self->page = self->pages[self->pageIndex];
-        Picture_Load(&self->pageName, 0x1117, pageNames_BCCAC[self->page]);
+        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
         Pane_SetX(&self->pageName, 154.0f);
         if (self->pitching == 0) {
             PauseStats_RefreshBatter(self);
@@ -452,14 +453,14 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
         self->slide = 0.0f;
         self->sliding = 1;
     } else if (self->pageCount > 1 && Input_IsGroupRightPressed_7A150(0) != 0) {
-        Picture_Load(&self->oldPageName, 0x1117, pageNames_BCCAC[self->page]);
+        Picture_Load(&self->oldPageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
         self->oldPageName.show(1);
         Pane_SetX(&self->oldPageName, 33.0f);
         if (--self->pageIndex < 0) {
             self->pageIndex = self->pageCount - 1;
         }
         self->page = self->pages[self->pageIndex];
-        Picture_Load(&self->pageName, 0x1117, pageNames_BCCAC[self->page]);
+        Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
         Pane_SetX(&self->pageName, -88.0f);
         if (self->pitching == 0) {
             PauseStats_RefreshBatter(self);
@@ -507,13 +508,13 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->head, (void *)&self->body);
     Pane_SetRoot(&self->head, 0);
     self->headImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->headImage, 0x78, 0x40008D78);
+    SurfBuilder_AddGroup(self->headImage, FILE_env_game, 0x40008D78);
     Screen_AttachNode(&self->headSprite, (void *)&self->head);
     Pane_SetRoot(&self->headSprite, 0);
     Picture_SetData(&self->headSprite, SurfBuilder_Build(self->headImage, 1));
     self->uniformNumber = NumberText_Create(&self->head, 6, 1);
     Pane_SetRoot(self->uniformNumber, 0);
-    place = Layout_GetPlace(0x78, 0x40006580);
+    place = Layout_GetPlace(FILE_env_game, 0x40006580);
     Pane_SetPosXY(self->uniformNumber, place[0], place[1]);
     NumberText_SetValue((void *)self->uniformNumber, 1, 1, 0);
     {
@@ -522,21 +523,21 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
         Pane_SetRoot(self->name, 0);
         ((Name_BD804 *)self->name)->setColors(colors.v, 7, 6);
     }
-    place = Layout_GetPlace(0x78, 0x40006588);
+    place = Layout_GetPlace(FILE_env_game, 0x40006588);
     Pane_SetPosXY(self->name, place[0], place[1]);
     self->mark = (Part_BCCAC *)FormIcon_New(&self->head, self);
     Pane_SetRoot(self->mark, 0);
-    place = Layout_GetPlace(0x78, 0x4000658C);
+    place = Layout_GetPlace(FILE_env_game, 0x4000658C);
     Pane_SetPosXY(self->mark, place[0], place[1]);
     FormIcon_SetPlaying(self->mark, 0);
     self->mark->show((*(u32 *)Match_GetRules() >> 18 & 1) ^ 1);
     self->bodyImage = SurfBuilder_Create(0x40);
     if (self->pitching == 0) {
-        SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400015B8);
-        SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400017EC);
+        SurfBuilder_AddGroup(self->bodyImage, FILE_env_game_season_info, 0x400015B8);
+        SurfBuilder_AddGroup(self->bodyImage, FILE_env_game_season_info, 0x400017EC);
     } else {
-        SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400020E8);
-        SurfBuilder_AddGroup(self->bodyImage, 0x1117, 0x400022D0);
+        SurfBuilder_AddGroup(self->bodyImage, FILE_env_game_season_info, 0x400020E8);
+        SurfBuilder_AddGroup(self->bodyImage, FILE_env_game_season_info, 0x400022D0);
     }
     Screen_AttachNode(&self->bodySprite, (void *)&self->body);
     Pane_SetRoot(&self->bodySprite, 0);
@@ -562,14 +563,14 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     }
     Screen_AttachNode(&self->noRecord, (void *)&self->bodySprite);
     Pane_SetRoot(&self->noRecord, 0);
-    Picture_Load(&self->noRecord, 0x1117, 0x4000230C);
+    Picture_Load(&self->noRecord, FILE_env_game_season_info, 0x4000230C);
     self->noRecord.show(0);
     Screen_AttachNode(&self->noSaves, (void *)&self->bodySprite);
     Pane_SetRoot(&self->noSaves, 0);
-    Picture_Load(&self->noSaves, 0x1117, 0x40002354);
+    Picture_Load(&self->noSaves, FILE_env_game_season_info, 0x40002354);
     self->noSaves.show(0);
     self->titleImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->titleImage, 0x1117, 0x400025BC);
+    SurfBuilder_AddGroup(self->titleImage, FILE_env_game_season_info, 0x400025BC);
     Screen_AttachNode(&self->title, (void *)&self->body);
     Pane_SetRoot(&self->title, 0);
     Picture_SetData(&self->title, SurfBuilder_Build(self->titleImage, 1));
@@ -578,49 +579,49 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     Screen_AttachNode(&self->pageName, (void *)&self->window);
     Pane_SetRoot(&self->pageName, 0);
     Pane_SetClipping(&self->pageName, 1);
-    Picture_Load(&self->pageName, 0x1117, pageNames_BCCAC[self->page]);
+    Picture_Load(&self->pageName, FILE_env_game_season_info, pageNames_BCCAC[self->page]);
     Screen_AttachNode(&self->oldPageName, (void *)&self->window);
     Pane_SetRoot(&self->oldPageName, 0);
     Pane_SetClipping(&self->oldPageName, 1);
-    Picture_Load(&self->oldPageName, 0x1117, 0x400025F8);
+    Picture_Load(&self->oldPageName, FILE_env_game_season_info, 0x400025F8);
     self->oldPageName.show(0);
     if (self->pageCount > 1) {
         controller = Input_GetControllerType(0);
         self->leftButton = Screen_CreateButtonIcon(&self->title, 0);
         Pane_SetRoot(self->leftButton, 0);
         if (controller == 2) {
-            place = Layout_GetPlace(0x1117, 0x4000014C);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x4000014C);
         } else if (controller == 3) {
-            place = Layout_GetPlace(0x1117, 0x4000015C);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x4000015C);
         } else {
-            place = Layout_GetPlace(0x1117, 0x4000013C);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x4000013C);
         }
         Pane_SetPosXY(self->leftButton, place[0], place[1]);
         self->rightButton = Screen_CreateButtonIcon(&self->title, 1);
         Pane_SetRoot(self->rightButton, 0);
         if (controller == 2) {
-            place = Layout_GetPlace(0x1117, 0x40000150);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000150);
         } else if (controller == 3) {
-            place = Layout_GetPlace(0x1117, 0x40000160);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000160);
         } else {
-            place = Layout_GetPlace(0x1117, 0x40000140);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000140);
         }
         Pane_SetPosXY(self->rightButton, place[0], place[1]);
         self->arrowImage = SurfBuilder_Create(0x40);
         if (controller == 2) {
-            place = Layout_GetPlace(0x1117, 0x40000164);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000164);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(8, 0), place);
-            place = Layout_GetPlace(0x1117, 0x40000168);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000168);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(9, 0), place);
         } else if (controller == 3) {
-            place = Layout_GetPlace(0x1117, 0x40000154);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000154);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(8, 0), place);
-            place = Layout_GetPlace(0x1117, 0x40000158);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000158);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(9, 0), place);
         } else {
-            place = Layout_GetPlace(0x1117, 0x40000144);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000144);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(8, 0), place);
-            place = Layout_GetPlace(0x1117, 0x40000148);
+            place = Layout_GetPlace(FILE_env_game_season_info, 0x40000148);
             SurfBuilder_AddSurfAtPos(self->arrowImage, Input_GetButtonPicture(9, 0), place);
         }
         Screen_AttachNode(&self->arrows, (void *)&self->title);
@@ -633,22 +634,22 @@ extern "C" void PauseStats_Build(void *arg0, void *parent) {
     Pane_SetRoot(self->helpButton, 0);
     if (Input_GetControllerType(0) == 3) {
         ButtonPicture_SetButton(self->helpButton, 0xC, 1);
-        place = Layout_GetPlace(0x1117, 0x400000D4);
+        place = Layout_GetPlace(FILE_env_game_season_info, 0x400000D4);
     } else {
         ButtonPicture_SetButton(self->helpButton, 2, 1);
-        place = Layout_GetPlace(0x1117, 0x400000D0);
+        place = Layout_GetPlace(FILE_env_game_season_info, 0x400000D0);
     }
     Pane_SetPosXY(self->helpButton, place[0], place[1]);
     Screen_AttachNode(&self->helpText, (void *)&self->help);
     Pane_SetRoot(&self->helpText, 0);
-    Picture_Load(&self->helpText, 0x1117, 0x40001270);
-    place = Layout_GetPlace(0x1117, 0x40000190);
+    Picture_Load(&self->helpText, FILE_env_game_season_info, 0x40001270);
+    place = Layout_GetPlace(FILE_env_game_season_info, 0x40000190);
     self->helpX[0] = place[0];
     self->helpY[0] = place[1];
-    place = Layout_GetPlace(0x1117, 0x40000180);
+    place = Layout_GetPlace(FILE_env_game_season_info, 0x40000180);
     self->helpX[1] = place[0];
     self->helpY[1] = place[1];
-    place = Layout_GetPlace(0x1117, 0x400001A0);
+    place = Layout_GetPlace(FILE_env_game_season_info, 0x400001A0);
     self->helpX[2] = place[0];
     self->helpY[2] = place[1];
 }
@@ -998,30 +999,30 @@ void PauseStats_UpdatePlace(void * self_) {
     s32 i;
 
     if (self[0x35] == 0) {
-        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000184);
-        else p = Layout_GetPlace(0x1117, 0x40000174);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000184);
+        else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000174);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000194);
-        else p = Layout_GetPlace(0x78, 0x40006574);
+        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000194);
+        else p = Layout_GetPlace(FILE_env_game, 0x40006574);
     }
     Pane_SetPosXY(self + 0x60, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x4000018C);
-        else p = Layout_GetPlace(0x1117, 0x4000017C);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000018C);
+        else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000017C);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000198);
-        else p = Layout_GetPlace(0x1117, 0x40000170);
+        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000198);
+        else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000170);
     }
     Pane_SetPosXY(self + 0x350, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000188);
-        else p = Layout_GetPlace(0x1117, 0x40000178);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000188);
+        else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000178);
     } else {
-        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x4000019C);
-        else p = Layout_GetPlace(0x1117, 0x4000016C);
+        if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000019C);
+        else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000016C);
     }
     Pane_SetPosXY(self + 0x460, p[0], p[1]);
-    p = Layout_GetArea(0x1117, 0x400001A4);
+    p = Layout_GetArea(FILE_env_game_season_info, 0x400001A4);
     x = p[0] + Pane_GetWorldX(self + 0x460);
     y = p[1] + Pane_GetWorldY(self + 0x460);
     {
@@ -1092,7 +1093,7 @@ s32 PauseStats_GetNumberPlace(void *arg0, s32 type, s32 idx) {
         }
     }
     if (v != 0) {
-        v = (s32)Layout_GetPlace(0x1117, v);
+        v = (s32)Layout_GetPlace(FILE_env_game_season_info, v);
     }
     return v;
 }

@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -145,19 +146,19 @@ extern "C" void RetiredPlayersPanel_Build(void *arg0) {
     s32 down[2] = { 0x4000004C, 0x40000058 };
     f32 step[4] __attribute__((aligned(16)));
     Math_ClearVec4(step);
-    step[0] = SeasonLayout_GetMarkerWidthByPair(0xDAA, across);
-    step[1] = SeasonLayout_GetMarkerHeightByPair(0xDAA, down);
+    step[0] = SeasonLayout_GetMarkerWidthByPair(FILE_season_event_retire, across);
+    step[1] = SeasonLayout_GetMarkerHeightByPair(FILE_season_event_retire, down);
     Grid_5EEF30 *self = (Grid_5EEF30 *)arg0;
     n = 0;
     for (s32 row = 0; row < 5; row++) {
         for (s32 column = 0; column < 3; column++) {
             PlayerRowHolder_Set(&self->card[n], PlayerNameCard_New(TalkPanel_GetContent(self)));
             Pane_SetRoot(PlayerRowHolder_Get(&self->card[n]), 0);
-            Window_AddText((void *)PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 0xDAA, image, 0, 0);
+            Window_AddText((void *)PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), FILE_season_event_retire, image, 0, 0);
             vis5EEF30((void *)PlayerNameCard_GetWindow(PlayerRowHolder_Get(&self->card[n])), 1);
-            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(&self->card[n]), 0xDAA, anims);
+            PlayerNameCard_PlaceParts(PlayerRowHolder_Get(&self->card[n]), FILE_season_event_retire, anims);
             f32 place[4] __attribute__((aligned(16)));
-            SeasonLayout_GetPicturePosition(place, 0xDAA, cell);
+            SeasonLayout_GetPicturePosition(place, FILE_season_event_retire, cell);
             Pane_SetPos(PlayerRowHolder_Get(&self->card[n]), place);
             Pane_AddPosXY(PlayerRowHolder_Get(&self->card[n]), step[0] * (f32)column, step[1] * (f32)row);
             n++;
@@ -173,7 +174,7 @@ extern "C" void RetiredPlayersPanel_Build(void *arg0) {
 
 const f32 lbl_1_rodata_3DD88[2] = { 0.0f, 1.0f };
 struct SceneFiles2 { s32 a, b; };
-__declspec(section ".rodata") static struct SceneFiles2 lbl_1_rodata_3DD90 = { 0xDAA, 0 };
+__declspec(section ".rodata") static struct SceneFiles2 lbl_1_rodata_3DD90 = { FILE_season_event_retire, 0 };
 void RetiredPlayersPanel_RequestFiles(void *arg0) {
     struct SceneFiles2 s = lbl_1_rodata_3DD90;
     EventPanel_LoadFiles(arg0, &s);

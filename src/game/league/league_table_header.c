@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -21,10 +22,10 @@
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
+    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, 0x945, x, 0x93E, p->b);
+    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
 }
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
@@ -807,11 +808,11 @@ class Face3A43E8 { public: virtual void v08(); virtual void v0C(); virtual void 
 extern "C" void LeagueTableHeader_SetKind(Panel3A416C *self, s32 kind, s32 n) {
     s32 i;
     SurfBuilder_Clear(self->canvas);
-    SurfBuilder_AddGroup(self->canvas, 0xbf9, backTex3A4[n]);
+    SurfBuilder_AddGroup(self->canvas, FILE_league_record, backTex3A4[n]);
     for (s32 i = 0; i < 6; i++) {
-        SurfBuilder_AddFromFileAt(self->canvas, 0xbf9, cellTex3A4[n], 0x4e + i * 0x44, 0);
+        SurfBuilder_AddFromFileAt(self->canvas, FILE_league_record, cellTex3A4[n], 0x4e + i * 0x44, 0);
     }
-    SurfBuilder_AddFromFile(self->canvas, 0xbf9, titleTex3A4[kind]);
+    SurfBuilder_AddFromFile(self->canvas, FILE_league_record, titleTex3A4[kind]);
     Picture_SetData(self->picture, SurfBuilder_Build(self->canvas, 1));
     if (kind == 1) {
         if (self->face[0] != 0) {
@@ -836,7 +837,7 @@ void LeagueTableHeader_BuildLogos(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     u8 *t;
     s32 i;
-    SeasonLayout_GetPicturePosition(v, 0xBF9, firstFacePos3A4);
+    SeasonLayout_GetPicturePosition(v, FILE_league_record, firstFacePos3A4);
     t = (u8 *)League_GetStandings();
     for (i = 0; i < ((s32 (*)(void))League_GetTeamCount)(); i++) {
         void *p = SeasonTeamCell_New(arg0, 0, 0);

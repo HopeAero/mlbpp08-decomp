@@ -1,5 +1,6 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -1273,7 +1274,8 @@ extern "C" void LeagueTeamNameMenu_PressCancel(u8 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
 }
 #pragma cplusplus reset
-const s32 lbl_1_rodata_28760[9] = { 31, 2373, 2381, 2383, 1671, 3037, 537, 515, 0 };
+const s32 lbl_1_rodata_28760[9] = { FILE_env_common, FILE_league_com, FILE_league_teamentry, FILE_league_teamnameentry,
+    FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_keyboard, 0 };
 
 void LeagueTeamNameMenu_BuildCursor(LeagueTeamNameMenu *self) {
     extern void Pane_SetPos(void *, void *);
@@ -1357,10 +1359,10 @@ void LeagueTeamNameMenu_BuildTitle(LeagueTeamNameMenu *self) {
     u32 *d = lbl_1_data_12D020;
     f32 v[4] __attribute__((aligned(16)));
     void *b = (void *)Screen_GetLayer((void *)self, 0xC);
-    Screen_AddTitle(self, 0x94F, d[0]);
-    self->picture = Picture_AddFromFile(b, 0x945, d[1], 0);
+    Screen_AddTitle(self, FILE_league_teamnameentry, d[0]);
+    self->picture = Picture_AddFromFile(b, FILE_league_com, d[1], 0);
     Pane_SetRoot(self->picture, 0);
-    SeasonLayout_GetPicturePosition(v, 0x94F, d[2]);
+    SeasonLayout_GetPicturePosition(v, FILE_league_teamnameentry, d[2]);
     Pane_SetPos(self->picture, v);
 }
 
@@ -1369,7 +1371,7 @@ void LeagueTeamNameMenu_BuildCards(LeagueTeamNameMenu *self) {
     f32 v[4] __attribute__((aligned(16)));
     self->leagueTeamCards = LeagueTeamCards_New((void *)Screen_GetLayer((void *)self, 0xC), 0);
     Pane_SetRoot(self->leagueTeamCards, 0);
-    SeasonLayout_GetPicturePosition(v, 0x94F, lbl_1_data_12D02C);
+    SeasonLayout_GetPicturePosition(v, FILE_league_teamnameentry, lbl_1_data_12D02C);
     Pane_SetPos(self->leagueTeamCards, v);
     LeagueTeamCards_ShowCursor(self->leagueTeamCards, 0);
 }
@@ -1416,7 +1418,7 @@ void LeagueTeamNameMenu_BuildButtons(void *arg0) {
     r = (void *)Screen_GetLayer((void *)arg0, 0xB);
     KeyboardScreen_BuildParts((s32)arg0, r, 4, 1, 0);
     for (i = 0; i < 3; i++) {
-        void *w = Picture_AddFromFile(r, 0x94F, lbl_1_data_12D030[i], 0);
+        void *w = Picture_AddFromFile(r, FILE_league_teamnameentry, lbl_1_data_12D030[i], 0);
         *(void **)(self + i * 4 + 0x2C0C) = w;
         Pane_SetRoot(w, 0);
     }
@@ -1635,7 +1637,7 @@ void LeagueTeamNamePlate_SetBack(void *arg0, s32 arg1) {
     } else {
         idx = 2;
     }
-    Picture_Load(((LeagueTeamNamePlate *)arg0)->unkF4, 0x945, lbl_1_data_12D128[idx]);
+    Picture_Load(((LeagueTeamNamePlate *)arg0)->unkF4, FILE_league_com, lbl_1_data_12D128[idx]);
 }
 
 #pragma cplusplus on
@@ -1686,7 +1688,8 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
     TeamPicker_InitPlace(&a, self + 0x658);
     TeamPicker_InitPlace(&b, self + 0x658);
     if (((LeagueTeamPicker *)self)->unk69C != 0) {
-        Picture_Load(((LeagueTeamPicker *)self)->unk69C, 0xBDD, (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[2]]);
+        Picture_Load(((LeagueTeamPicker *)self)->unk69C, FILE_env_team_logo_bg,
+            (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[2]]);
     }
     if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658) + 0x11) != 0) {
         TeamLogo_ShowLeagueTeam(((LeagueTeamPicker *)self)->teamLogo, (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(self + 0x658)[5]);
@@ -1699,7 +1702,8 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
         TeamPicker_MovePlace(self, &a, 0);
         p = self + (3 - i) * 4;
         if (*(void **)(p + 0x690) != 0) {
-            Picture_Load(*(void **)(p + 0x690), 0xBDD, (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(&a)[2]]);
+            Picture_Load(*(void **)(p + 0x690), FILE_env_team_logo_bg,
+                (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(&a)[2]]);
         }
         if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(&a) + 0x11) != 0) {
             TeamLogo_ShowLeagueTeam(*(void **)(p + 0x660), (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&a)[5]);
@@ -1709,7 +1713,8 @@ void LeagueTeamPicker_DrawLogos(u8 *self) {
         TeamPicker_MovePlace(self, &b, 1);
         q = self + i * 4;
         if (*(void **)(q + 0x69C) != 0) {
-            Picture_Load(*(void **)(q + 0x69C), 0xBDD, (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[2]]);
+            Picture_Load(*(void **)(q + 0x69C), FILE_env_team_logo_bg,
+                (s32)lbl_1_data_12D170[((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[2]]);
         }
         if (*(u8 *)((u8 *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b) + 0x11) != 0) {
             TeamLogo_ShowLeagueTeam(*(void **)(q + 0x66C), (void *)((s32 *(*)(void *))TeamPicker_GetEntry)(&b)[5]);

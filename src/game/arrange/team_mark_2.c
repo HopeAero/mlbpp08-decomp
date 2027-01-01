@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/arrange/types.h"
 #include "engine/sound/sound.h"
 #include "engine/2d/picture.h"
@@ -254,7 +255,9 @@ extern "C" void TeamNameMarkMenu_Release(u8 *self) {
 
 #pragma dont_inline on
 typedef struct { s32 v[9]; } Tbl4BBFC;
-__declspec(section ".rodata") static Tbl4BBFC t4BBFC = { { 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x21A, 0x219, 0x84, 0 } };
+__declspec(section ".rodata") static Tbl4BBFC t4BBFC = { {
+    FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_original_team,
+    FILE_env_arrange_original_common, FILE_env_arrange_teamlogo, FILE_env_arrange_teamflag, FILE_env_teamname, 0 } };
 /* Asks for the files of the Team Name/Mark screen. */
 void TeamNameMarkMenu_LoadFiles(void *self) {
     void *list[20] = { 0 };

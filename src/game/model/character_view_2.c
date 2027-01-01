@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/gfx/gfx.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -964,7 +965,7 @@ extern "C" void CharacterView_Build(void *arg0) {
     Camera_SetUp(p + 0x140, setVec14CB60(c, 0.0f, 1.0f, 0.0f, 1.0f));
     Camera_SetFov(p + 0x140, 0.38397247f);
     Screen_AttachNode(p + 0x400, (void *)((p + 0x40)));
-    set = (f32 *)((u8 *)FileData_GetAddress(0xBFF, 0x40000020) + 0xC70);
+    set = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + 0xC70);
     Node_SetColor(p + 0x400, setVec14CB60(d, set[0], set[1], set[2], 1.0f));
     Screen_AttachNode(p + 0x440, (void *)((p + 0x40)));
     Node_SetColor(p + 0x440, setVec14CB60(e, set[3], set[4], set[5], 1.0f));
@@ -1505,7 +1506,7 @@ void* Look_GetFaceEntry(s32 arg0) {
 
 /* Tells which file has the skin and eye colours of the faces. */
 s32 Look_GetEyeColorFile(void) {
-    return 0x6A1;
+    return FILE_PWM_mdl_main_Common;
 }
 
 /* Tells which colours go with a player's skin and eyes. */

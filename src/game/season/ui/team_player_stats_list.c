@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
@@ -533,33 +534,33 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
     o.x8 = 0x2c;
     o.xC = 0xb;
     o.x270 = 5;
-    o.x254 = SeasonLayout_GetMarkerHeight((void *)0xC1E, steps.v[0], steps.v[1]);
-    o.x250 = SeasonLayout_GetMarkerHeight((void *)0xC1E, steps.v[1], steps.v[2]);
+    o.x254 = SeasonLayout_GetMarkerHeight((void *)FILE_season_list, steps.v[0], steps.v[1]);
+    o.x250 = SeasonLayout_GetMarkerHeight((void *)FILE_season_list, steps.v[1], steps.v[2]);
     o.x25C = 2;
     {
-        f32 f = SeasonLayout_GetMarkerWidth((void *)0xC1E, sides.v[0], sides.v[1]);
+        f32 f = SeasonLayout_GetMarkerWidth((void *)FILE_season_list, sides.v[0], sides.v[1]);
         ColumnWidthList_Add(o.x10, &f);
     }
     {
-        f32 f = SeasonLayout_GetMarkerWidth((void *)0xC1E, sides.v[1], sides.v[2]);
+        f32 f = SeasonLayout_GetMarkerWidth((void *)FILE_season_list, sides.v[1], sides.v[2]);
         ColumnWidthList_Add(o.x10, &f);
     }
     for (s32 k = 0; k < 9; k++) {
-        f32 f = SeasonLayout_GetMarkerWidth((void *)0xC1E, columns.v[k], columns.v[k + 1]);
+        f32 f = SeasonLayout_GetMarkerWidth((void *)FILE_season_list, columns.v[k], columns.v[k + 1]);
         ColumnWidthList_Add(o.x10, &f);
     }
     {
         V572120 t0;
-        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&t0, (void *)0xC1E, area.v[0], area.v[1]);
+        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&t0, (void *)FILE_season_list, area.v[0], area.v[1]);
         o.x258 = Rect_GetHeight(&t0);
         V572120 t1;
-        SeasonLayout_GetPicturePosition(&t1, (void *)0xC1E, area.v[0]);
+        SeasonLayout_GetPicturePosition(&t1, (void *)FILE_season_list, area.v[0]);
         Math_CopyVec4_F118(&o.x260, &t1);
         V572120 t2;
-        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&t2, (void *)0xC1E, area.v[2], area.v[3]);
+        ((void (*)(void *, void *, s32, s32))SeasonLayout_GetIntegerBounds)(&t2, (void *)FILE_season_list, area.v[2], area.v[3]);
         o.x274 = Rect_GetWidth(&t2);
         V572120 t3;
-        SeasonLayout_GetPicturePosition(&t3, (void *)0xC1E, area.v[2]);
+        SeasonLayout_GetPicturePosition(&t3, (void *)FILE_season_list, area.v[2]);
         Math_CopyVec4_F118(&o.x280, &t3);
     }
     StatsRowList_SetDisplay(self, &o);
@@ -567,12 +568,12 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
     self->x100c = Window_New(StatsRowList_GetHeaderStrip(self, 0));
     Pane_SetRoot(self->x100c, 0);
     Window_SetImmediateDraw(self->x100c, 0);
-    Window_AddPictureArray(self->x100c, 0xC1E, titles.v, 2, 0, 0);
+    Window_AddPictureArray(self->x100c, FILE_season_list, titles.v, 2, 0, 0);
     Window_FlushBatch(self->x100c);
     self->x1010 = Window_New(StatsRowList_GetHeaderStrip(self, 1));
     Pane_SetRoot(self->x1010, 0);
     Window_SetImmediateDraw(self->x1010, 0);
-    Window_AddText(self->x1010, 0xC1E, subtitle, 0, 0);
+    Window_AddText(self->x1010, FILE_season_list, subtitle, 0, 0);
     Window_FlushBatch(self->x1010);
     for (i = 0; i < 11; i++) {
         p = StatsRowList_GetRowWidget(self, 0, i);
@@ -581,12 +582,12 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
         self->x106c[i] = SeasonRosterNameRow_New(p, 1);
         Pane_SetRoot(self->x106c[i], 0);
         V572120 t4;
-        SeasonLayout_GetPicturePosition(&t4, (void *)0xC1E, marks.v[0]);
+        SeasonLayout_GetPicturePosition(&t4, (void *)FILE_season_list, marks.v[0]);
         Pane_SetPos(self->x106c[i], &t4);
         self->x1098[i] = FormIcon_New(p, self);
         Pane_SetRoot(self->x1098[i], 0);
         V572120 t5;
-        SeasonLayout_GetPicturePosition(&t5, (void *)0xC1E, marks.v[1]);
+        SeasonLayout_GetPicturePosition(&t5, (void *)FILE_season_list, marks.v[1]);
         Pane_SetPos(self->x1098[i], &t5);
         p = StatsRowList_GetRowWidget(self, 1, i);
         Pane_SetRoot(p, 0);
@@ -596,7 +597,7 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
             Pane_SetRoot(self->x10c4[at], 0);
             NumberText_SetAlign(self->x10c4[at], 1);
             V572120 t6;
-            SeasonLayout_GetPicturePosition(&t6, (void *)0xC1E, pictures.v[j]);
+            SeasonLayout_GetPicturePosition(&t6, (void *)FILE_season_list, pictures.v[j]);
             Pane_SetPos(self->x10c4[at], &t6);
         }
         self->x10c4[i * 9 + 0]->m10(0);
@@ -606,11 +607,11 @@ extern "C" void TeamPlayerStatsList_BuildColumns(S572120 *self, void *arg1) {
             self->x1250[at] = SeasonGradeIcon_New(p);
             Pane_SetRoot(self->x1250[at], 0);
             V572120 t7;
-            SeasonLayout_GetPicturePosition(&t7, (void *)0xC1E, numbers.v[j]);
+            SeasonLayout_GetPicturePosition(&t7, (void *)FILE_season_list, numbers.v[j]);
             Pane_SetPos(self->x1250[at], &t7);
         }
     }
-    ScrollListBase_ShowPageCounter(self, 0xC1E, last.v);
+    ScrollListBase_ShowPageCounter(self, FILE_season_list, last.v);
     StatsListDisplay_Destroy((s32)&o, -1);
 }
 #pragma legacy_struct_alignment reset
@@ -710,9 +711,9 @@ extern "C" void TeamPlayerStatsList_DrawVisibleRows(S5729AC *self) {
                 a = ScrollRangeListIter_Deref(&it)[1];
                 b = ScrollRangeListIter_Deref(&it)[0];
                 e = self->f5c[b];
-                Picture_Load(self->x1014[a][0], 0xC1E, lbl_1_data_14A660[e->type]);
+                Picture_Load(self->x1014[a][0], FILE_season_list, lbl_1_data_14A660[e->type]);
                 Vec5729AC v;
-                SeasonLayout_GetPicturePosition(&v, (void *)0xC1E, lbl_1_data_14A668);
+                SeasonLayout_GetPicturePosition(&v, (void *)FILE_season_list, lbl_1_data_14A668);
                 Pane_SetPos(self->x1014[a][0], &v);
                 self->x106c[a]->v48(e->x8);
                 FormIcon_SetForm(self->x1098[a], e->x4);

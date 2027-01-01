@@ -1,6 +1,7 @@
 /* Functions from 0x006E0FF8 to 0x006F51B8 of ovl_main, found by decomp-toolkit. */
 #pragma ipa file
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/2d/picture.h"
@@ -132,7 +133,7 @@ static inline void fn_1_6E4C74_Set(u8 *arg0) {
 static inline void fn_1_6E4C74_Show(u8 *arg0) {
     s32 i;
     for (i = 1; i <= 5; i++) {
-        Picture_Load(arg0 + 0x4910 + i * 0x100, 0x946, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
+        Picture_Load(arg0 + 0x4910 + i * 0x100, FILE_env_soundsetting, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
     }
 }
 

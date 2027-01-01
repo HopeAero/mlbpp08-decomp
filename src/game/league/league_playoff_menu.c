@@ -1,5 +1,6 @@
 /* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/league/types.h"
@@ -55,10 +56,10 @@ typedef struct LeaguePlayoffMenu {
 } LeaguePlayoffMenu;
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
 static inline void fn_398330_inl_a(void *o, T398330_A *p) {
-    StretchBar_LoadPictures(o, 0x945, p->a, p->b, p->c);
+    StretchBar_LoadPictures(o, FILE_league_com, p->a, p->b, p->c);
 }
 static inline void fn_398330_inl_b(void *o, u32 x, T398330_B *p) {
-    Window_AddPicture(o, 0x945, x, 0x93E, p->b);
+    Window_AddPicture(o, FILE_league_com, x, FILE_league_main, p->b);
 }
 static inline void fn_3FF27C_append(LList3FF27C *list, LNode3FF27C *n) {
     n->prev = list->tail;
@@ -924,7 +925,8 @@ static s32 menuPos39E[5] = { 0x400010A8, 0x400010AC, 0x400010B0, 0x400010B4, 0x4
 static s32 lockedText39E = 0x400007F0;
 static s32 helpText39E = 0x40022BF4;
 static s32 helpPos39E = 0x40001094;
-static const Tbl39EE78 pageFiles39E = { { 0x1F, 0x647, 0x45D, 0x945, 0x93E, 0x687, 0xBDD, 0x219, 0, 0xD96, 0 } };
+static const Tbl39EE78 pageFiles39E = { { FILE_env_common, FILE_env_menu_common, FILE_league_playoff, FILE_league_com,
+    FILE_league_main, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0, FILE_env_remocon, 0 } };
 void LeaguePlayoffMenu_FillWinners(u8 *arg0) {
     LeaguePlayoffMenu *self = (LeaguePlayoffMenu *)arg0;
     s32 *e = ((s32 **)matchTables39E)[self->unk2BF8];
@@ -1257,8 +1259,8 @@ extern "C" void LeaguePlayoffMenu_BuildParts(void *arg0) {
     self->h2c08 = Picture_AddFromFile(a, LeagueTeam_GetBackdropFile(self->f2bf4), LeagueTeam_GetBackdropPicture((void *)self->f2bf4), 0);
     Pane_SetRoot(self->h2c08, 0);
     self->h2c14 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->h2c14, 0x45d, bracketPics39E[self->f2bf8]);
-    SurfBuilder_AddGroup(self->h2c14, 0x45d, bracketFrames39E[self->f2bf8]);
+    SurfBuilder_AddGroup(self->h2c14, FILE_league_playoff, bracketPics39E[self->f2bf8]);
+    SurfBuilder_AddGroup(self->h2c14, FILE_league_playoff, bracketFrames39E[self->f2bf8]);
     LeaguePlayoffMenu_AddWinLines((u8 *)self);
     self->h2c0c = ((void *(*)(void *))Picture_AddEmpty)(c);
     Picture_SetData(self->h2c0c, SurfBuilder_Build(self->h2c14, 1));
@@ -1268,7 +1270,8 @@ extern "C" void LeaguePlayoffMenu_BuildParts(void *arg0) {
             if (self->a2bc0[i] != 0x2c) {
                 self->a2c38[i] = SeasonTeamCell_New(c, 2, 0);
                 Pane_SetRoot(self->a2c38[i], 0);
-        ((void (*)(void *, const Vec39F748 &))Pane_SetPos)(self->a2c38[i], ((Vec39F748 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x45d, brackets39E[self->f2bf8].markPos[i]));
+        ((void (*)(void *, const Vec39F748 &))Pane_SetPos)(self->a2c38[i], ((Vec39F748 (*)(s32,
+            s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, brackets39E[self->f2bf8].markPos[i]));
                 SeasonTeamCell_SetTeam(self->a2c38[i], self->a2bc0[i], 2, 0);
             }
         }
@@ -1277,19 +1280,20 @@ extern "C" void LeaguePlayoffMenu_BuildParts(void *arg0) {
         s32 r = LeaguePlayoff_GetTeam(j);
         self->a2c20[j] = LeagueTeamNamePlate_New(c, 1, 0, 0);
         Pane_SetRoot(self->a2c20[j], 0);
-        ((void (*)(void *, const Vec39F748 &))Pane_SetPos)(self->a2c20[j], ((Vec39F748 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x45d, brackets39E[self->f2bf8].namePos[j]));
+        ((void (*)(void *, const Vec39F748 &))Pane_SetPos)(self->a2c20[j], ((Vec39F748 (*)(s32,
+            s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, brackets39E[self->f2bf8].namePos[j]));
         LeagueTeamNamePlate_SetBackByIndex(self->a2c20[j], r);
         LeagueTeamNamePlate_SetTeam(self->a2c20[j], r);
     }
     LeaguePlayoffMenu_BuildScores((u8 *)self);
     self->h2c18 = SurfBuilder_Create(0x40);
     for (k = 0; k < 5; k++) {
-        SurfBuilder_AddFromFileAtPlace(self->h2c18, 0x945, menuTexts39E[k], 0x93e, menuPos39E[k]);
+        SurfBuilder_AddFromFileAtPlace(self->h2c18, FILE_league_com, menuTexts39E[k], FILE_league_main, menuPos39E[k]);
         if (self->b2bfc[k] == 0) {
-            SurfBuilder_AddFromFileAtPlace(self->h2c18, 0x945, lockedText39E, 0x93e, menuPos39E[k]);
+            SurfBuilder_AddFromFileAtPlace(self->h2c18, FILE_league_com, lockedText39E, FILE_league_main, menuPos39E[k]);
         }
     }
-    SurfBuilder_AddFromFileAtPlace(self->h2c18, 0x945, helpText39E, 0x93e, helpPos39E);
+    SurfBuilder_AddFromFileAtPlace(self->h2c18, FILE_league_com, helpText39E, FILE_league_main, helpPos39E);
     self->h2c10 = ((void *(*)(void *))Picture_AddEmpty)(b);
     Picture_SetData(self->h2c10, SurfBuilder_Build(self->h2c18, 1));
     Pane_SetRoot(self->h2c10, 0);
@@ -1344,7 +1348,7 @@ void LeaguePlayoffMenu_BuildScores(u8 *self) {
                 *(void **)(self + idx * 4 + 0x2C74) = NumberText_Create(o, 0, 0x10);
                 Pane_SetRoot(*(void **)(self + idx * 4 + 0x2C74), 0);
                 NumberText_SetSpacing(*(void **)(self + idx * 4 + 0x2C74), -2);
-                SeasonLayout_GetPicturePosition(&buf, 0x45D, brackets39E[((LeaguePlayoffMenu *)self)->unk2BF8].scorePos[idx]);
+                SeasonLayout_GetPicturePosition(&buf, FILE_league_playoff, brackets39E[((LeaguePlayoffMenu *)self)->unk2BF8].scorePos[idx]);
                 ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + idx * 4 + 0x2C74), &buf);
                 NumberText_SetAlign(*(void **)(self + idx * 4 + 0x2C74), 2);
                 ((void (*)(void *, u32, s32, s32))NumberText_SetValue)(*(void **)(self + idx * 4 + 0x2C74), (u32)v[j] <= 0x63 ? v[j] : 0x63, 1, 0);
@@ -1372,7 +1376,7 @@ extern "C" void LeaguePlayoffMenu_PlaceCursor(void *arg0) {
         (*(Obj3B00C0 **)(self + 0x2c6c))->v10(1);
         (*(Obj3B00C0 **)(self + 0x2c70))->v10(0);
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x93e, menuPos39E[*(s32 *)(self + 0x2bb0)]);
+        SeasonLayout_GetPicturePosition(v, FILE_league_main, menuPos39E[*(s32 *)(self + 0x2bb0)]);
         ((s32 (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2c6c), v);
         break;
     }
@@ -1386,8 +1390,8 @@ extern "C" void LeaguePlayoffMenu_PlaceCursor(void *arg0) {
         f32 a[4] __attribute__((aligned(16)));
         f32 b[4] __attribute__((aligned(16)));
         f32 c[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(a, 0x45d, names[p->upper]);
-        SeasonLayout_GetPicturePosition(b, 0x45d, names[p->lower]);
+        SeasonLayout_GetPicturePosition(a, FILE_league_playoff, names[p->upper]);
+        SeasonLayout_GetPicturePosition(b, FILE_league_playoff, names[p->lower]);
         Vec_Subtract(c, b, a);
         (*(Obj3B00C0 **)(self + 0x2c6c))->v10(0);
         (*(Obj3B00C0 **)(self + 0x2c70))->v10(1);
@@ -1408,12 +1412,12 @@ void LeaguePlayoffMenu_AddWinLines(u8 *arg0) {
         ((void (*)(Rec39EE3C *, void *))LeagueGame_Copy)(&o, LeaguePlayoff_GetMatch(e[0], e[1]));
         if (o.a == 2) {
             if (o.f == *(s32 *)((u8 *)self + e[2] * 4 + 0x2BC0)) {
-                SurfBuilder_AddGroup(self->unk2C14, 0x45D, brackets39E[self->unk2BF8].winLines[e[2]]);
+                SurfBuilder_AddGroup(self->unk2C14, FILE_league_playoff, brackets39E[self->unk2BF8].winLines[e[2]]);
             } else {
-                SurfBuilder_AddGroup(self->unk2C14, 0x45D, brackets39E[self->unk2BF8].winLines[e[3]]);
+                SurfBuilder_AddGroup(self->unk2C14, FILE_league_playoff, brackets39E[self->unk2BF8].winLines[e[3]]);
             }
             if (e[5] != -1) {
-                SurfBuilder_AddGroup(self->unk2C14, 0x45D, brackets39E[self->unk2BF8].winLines[e[5]]);
+                SurfBuilder_AddGroup(self->unk2C14, FILE_league_playoff, brackets39E[self->unk2BF8].winLines[e[5]]);
             }
         }
     }
@@ -1513,12 +1517,14 @@ extern "C" void LeaguePlayoffMenu_MoveToMatch(void *arg0, s32 dir) {
     Math_ClearVec4(cur);
     Math_ClearVec4(best);
     Math_ClearVec4(base);
-    Math_CopyVec4_F118(base, ((void *(*)(void *, const Vec3A02C8 &))Math_CopyVec4_F118)(best, ((Vec3A02C8 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x45d, names[tbl[idx].c])));
+    Math_CopyVec4_F118(base, ((void *(*)(void *, const Vec3A02C8 &))Math_CopyVec4_F118)(best, ((Vec3A02C8 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, names[tbl[idx].c])));
     for (u32 i = 0; i < *(u32 *)(self + 0x2bbc); i++) {
         if (i != idx) {
             R3A02C8 *p = tbl + i;
             if (((s32 *)(self + 0x2bc0))[p->c] != 0x2c && ((s32 *)(self + 0x2bc0))[p->d] != 0x2c && ((s32 *)(self + 0x2bc0))[p->e] == 0x2c) {
-                Math_CopyVec4_F118(cur, (void *)&((Vec3A02C8 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0x45d, names[p->c]));
+                Math_CopyVec4_F118(cur, (void *)&((Vec3A02C8 (*)(s32,
+                    s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, names[p->c]));
                 f32 dx = cur[0] - base[0];
                 f32 db = best[0] - base[0];
                 switch (dir) {

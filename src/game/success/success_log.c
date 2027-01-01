@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -764,8 +765,8 @@ void SuccessFace_SetPlayerPicture(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 /* Adds the common bar behind the title of the screens. */
 void SuccessWindow_AddTitleBar(void *arg0, void *arg1) {
-    s16 *p = Layout_GetPlace(0xEF5, 0x400445A0);
-    SurfBuilder_AddGroupAt(arg1, 0xEF5, 0x40044750, p[0], (s16)(p[1] - 12));
+    s16 *p = Layout_GetPlace(FILE_ScsDispBase1, 0x400445A0);
+    SurfBuilder_AddGroupAt(arg1, FILE_ScsDispBase1, 0x40044750, p[0], (s16)(p[1] - 12));
 }
 
 #pragma cplusplus on
@@ -779,7 +780,7 @@ extern "C" void SuccessWindow_SetHelpBox(void *arg0, V1B2C8C *arg1, void *arg2, 
     } else {
         id = 0x4003FD08;
     }
-    SurfBuilder_AddGroupAt(arg2, 0xEF5, id, arg4, arg5);
+    SurfBuilder_AddGroupAt(arg2, FILE_ScsDispBase1, id, arg4, arg5);
     Picture_SetData(arg1, SurfBuilder_Build(arg2, 1));
     arg1->vf10(1);
 }
@@ -809,7 +810,7 @@ extern "C" void SuccessLog_Build(u8 *arg0) {
         p += 4;
     }
     *(void **)(arg0 + 0x274) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x274), 0xEF5, 0x4000C838);
+    SurfBuilder_AddGroup(*(void **)(arg0 + 0x274), FILE_ScsDispBase1, 0x4000C838);
     *(void **)(arg0 + 0x278) = Picture_AddFromImage(*(void **)(arg0 + 0x58), SurfBuilder_Build(*(void **)(arg0 + 0x274), 1), 0);
     q = arg0;
     for (j = 0; j < 3; j++) {
@@ -1102,7 +1103,7 @@ extern "C" void SuccessLog_DrawArrows(void *arg0) {
         entry = obj;
         text = lbl_1_data_48150;
         for (i = 0; i < 3; i++) {
-            Picture_Load(*(void **)(entry + 0x27C), 0xEF5, (*text)[(s8)obj[0x30CD]]);
+            Picture_Load(*(void **)(entry + 0x27C), FILE_ScsDispBase1, (*text)[(s8)obj[0x30CD]]);
             text++;
             entry += 4;
         }

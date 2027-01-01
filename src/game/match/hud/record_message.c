@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -488,11 +489,11 @@ void *RecordMessage_New(void *arg0) {
     p->label = HelpBox_New(p->group, 0x100, 0x100);
     Pane_SetRoot(p->label, 0);
     HelpBox_SetLines(p->label, 2);
-    pos = Layout_GetPlace(0xBFC, 0x40000FC0);
+    pos = Layout_GetPlace(FILE_demo_record, 0x40000FC0);
     Pane_SetPosXY(p->label, (f32)pos[0], (f32)pos[1]);
     Screen_AttachNode(p->unk3D0, (void *)p->group);
     Pane_SetRoot(p->unk3D0, 0);
-    Picture_Load(p->unk3D0, 0xBFC, 0x4000104C);
+    Picture_Load(p->unk3D0, FILE_demo_record, 0x4000104C);
     return p;
 }
 

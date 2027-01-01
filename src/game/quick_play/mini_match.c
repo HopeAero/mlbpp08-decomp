@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"
@@ -493,7 +494,7 @@ void MiniMatch_UpdatePlay(void) {
         if (far >= 100.0f) {
             FD287938->fielder[FD287938->unk31FC].unk80 = far;
             st = ST287938;
-            m = (u32)FileData_GetAddress(0x2A4, 0x40120C68);
+            m = (u32)FileData_GetAddress(FILE_season_speed_game_common, 0x40120C68);
             man = &st->man[i];
             if (man->unk50 == m && man->unk4A < 4) {
                 man->unk49 = 0;
@@ -501,7 +502,7 @@ void MiniMatch_UpdatePlay(void) {
                 MiniMatch_AnimateFielder(i);
             } else {
                 st = ST287938;
-                m = (u32)FileData_GetAddress(0x2A4, 0x40120C98);
+                m = (u32)FileData_GetAddress(FILE_season_speed_game_common, 0x40120C98);
                 man = &st->man[i];
                 if (man->unk50 == m && man->unk4A < 3) {
                     man->unk49 = 0;
@@ -4221,9 +4222,9 @@ void MiniMatch_StartMark(S291 *arg0, s32 arg1) {
     s32 *p;
     arg0->a = 1;
     arg0->c = 1;
-    p = FileData_GetAddress(0x2A4);
+    p = FileData_GetAddress(FILE_season_speed_game_common);
     arg0->e = p;
-    arg0->d = Picture_ResolveData(0x2A4, p[arg0->c * 2]);
+    arg0->d = Picture_ResolveData(FILE_season_speed_game_common, p[arg0->c * 2]);
     arg0->b = ((u8 *)(p + arg0->c * 2))[4];
 }
 
@@ -4270,22 +4271,22 @@ void MiniMatch_SetManMovement(Unk28FA58Elem *arg, u32 x) {
     F291494 *p;
     u8 r;
     if (Match_IsSuccessMode() != 0 || ((s32 (*)())Match_IsLifeMode)() != 0) return;
-    t = (E291494 *)FileData_GetAddress(0x2A4, x);
+    t = (E291494 *)FileData_GetAddress(FILE_season_speed_game_common, x);
     e->m50 = t;
     e->h4a = 1;
     r = MiniMatch_GetFacingPicture(e->h36, e->h6f);
     e->h38 = r;
-    p = (F291494 *)FileData_GetAddress(0x2A4, t[e->h4a].a);
-    e->m58 = Picture_ResolveData(0x2A4, p[r].a);
-    e->m5C = Picture_ResolveData(0x2A4, p[r].b);
-    e->m60 = Picture_ResolveData(0x2A4, p[r].c);
-    e->m64 = Picture_ResolveData(0x2A4, p[r].d);
+    p = (F291494 *)FileData_GetAddress(FILE_season_speed_game_common, t[e->h4a].a);
+    e->m58 = Picture_ResolveData(FILE_season_speed_game_common, p[r].a);
+    e->m5C = Picture_ResolveData(FILE_season_speed_game_common, p[r].b);
+    e->m60 = Picture_ResolveData(FILE_season_speed_game_common, p[r].c);
+    e->m64 = Picture_ResolveData(FILE_season_speed_game_common, p[r].d);
     e->h49 = t[e->h4a].b;
 }
 
 /* Small field: goes to the next picture of a mark when its time is up. */
 u8 MiniMatch_StepMark(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
-    u8 *table = FileData_GetAddress(0x2A4, arg3);
+    u8 *table = FileData_GetAddress(FILE_season_speed_game_common, arg3);
     if (*arg0 == 0 || (*arg1)-- != 0) {
         return 0;
     }
@@ -4294,7 +4295,7 @@ u8 MiniMatch_StepMark(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
         *arg0 = 0;
         return 1;
     }
-    *(void **)arg2 = Picture_ResolveData(0x2A4, *(s32 *)(table + *arg0 * 8));
+    *(void **)arg2 = Picture_ResolveData(FILE_season_speed_game_common, *(s32 *)(table + *arg0 * 8));
     *arg1 = *(table + *arg0 * 8 + 4);
     return 0;
 }
@@ -4321,27 +4322,27 @@ s32 MiniMatch_StepMovement(void *count, void *timer, void *o1, void *o2, void *o
         return 0;
     }
     (*now)++;
-    step = (Step291664 *)FileData_GetAddress(0x2A4, id);
+    step = (Step291664 *)FileData_GetAddress(FILE_season_speed_game_common, id);
     loop = step->id;
     if (*now > step->wait) {
         if (loop == 1) {
             *now = 1;
-            shape = (Shape291664 *)FileData_GetAddress(0x2A4, step[1].id);
-            *out1 = Picture_ResolveData(0x2A4, shape[at].a);
-            *out2 = Picture_ResolveData(0x2A4, shape[at].b);
-            *out3 = Picture_ResolveData(0x2A4, shape[at].c);
-            *out4 = Picture_ResolveData(0x2A4, shape[at].d);
+            shape = (Shape291664 *)FileData_GetAddress(FILE_season_speed_game_common, step[1].id);
+            *out1 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].a);
+            *out2 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].b);
+            *out3 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].c);
+            *out4 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].d);
             *wait = step[*now].wait;
             return 0;
         }
         *now = 0;
         return 1;
     }
-    shape = (Shape291664 *)FileData_GetAddress(0x2A4, step[*now].id);
-    *out1 = Picture_ResolveData(0x2A4, shape[at].a);
-    *out2 = Picture_ResolveData(0x2A4, shape[at].b);
-    *out3 = Picture_ResolveData(0x2A4, shape[at].c);
-    *out4 = Picture_ResolveData(0x2A4, shape[at].d);
+    shape = (Shape291664 *)FileData_GetAddress(FILE_season_speed_game_common, step[*now].id);
+    *out1 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].a);
+    *out2 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].b);
+    *out3 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].c);
+    *out4 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].d);
     *wait = step[*now].wait;
     return 0;
 }
@@ -4369,36 +4370,36 @@ s32 MiniMatch_StepFielderMovement(u8 *count, u8 *timer, u8 *o1, u8 *o2, u8 *o3, 
         return 0;
     }
     (*now)++;
-    step = (Step291664 *)FileData_GetAddress(0x2A4, id);
+    step = (Step291664 *)FileData_GetAddress(FILE_season_speed_game_common, id);
     loop = step->id;
     if (*now > step->wait) {
         if (loop == 1) {
             *now = 1;
-            shape = (Shape291664 *)FileData_GetAddress(0x2A4, step[1].id);
-            *out1 = Picture_ResolveData(0x2A4, shape[at].a);
-            *out2 = Picture_ResolveData(0x2A4, shape[at].b);
-            *out3 = Picture_ResolveData(0x2A4, shape[at].c);
-            *out4 = Picture_ResolveData(0x2A4, shape[at].d);
+            shape = (Shape291664 *)FileData_GetAddress(FILE_season_speed_game_common, step[1].id);
+            *out1 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].a);
+            *out2 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].b);
+            *out3 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].c);
+            *out4 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].d);
             *wait = step[*now].wait;
             return 0;
         }
         *now = 0;
         return 1;
     }
-    shape = (Shape291664 *)FileData_GetAddress(0x2A4, step[*now].id);
-    *out1 = Picture_ResolveData(0x2A4, shape[at].a);
-    *out2 = Picture_ResolveData(0x2A4, shape[at].b);
-    *out3 = Picture_ResolveData(0x2A4, shape[at].c);
-    *out4 = Picture_ResolveData(0x2A4, shape[at].d);
+    shape = (Shape291664 *)FileData_GetAddress(FILE_season_speed_game_common, step[*now].id);
+    *out1 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].a);
+    *out2 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].b);
+    *out3 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].c);
+    *out4 = Picture_ResolveData(FILE_season_speed_game_common, shape[at].d);
     *wait = step[*now].wait;
-    if (step == (Step291664 *)FileData_GetAddress(0x2A4, 0x40120C68)) {
+    if (step == (Step291664 *)FileData_GetAddress(FILE_season_speed_game_common, 0x40120C68)) {
         if (((MatchState *)gMatch)->unk60 != 0) {
             *wait = lbl_1_data_143B6C[lbl_1_data_6E210[(gField + who * 0x150)[0x308]]][*now];
         } else {
             *wait = lbl_1_data_143B48[lbl_1_data_6E210[(gField + who * 0x150)[0x308]]][*now];
         }
     }
-    if (step == (Step291664 *)FileData_GetAddress(0x2A4, 0x40120C98)) {
+    if (step == (Step291664 *)FileData_GetAddress(FILE_season_speed_game_common, 0x40120C98)) {
         *wait = lbl_1_data_143B90[lbl_1_data_6E210[(gField + who * 0x150)[0x308]]][*now];
     }
     return 0;

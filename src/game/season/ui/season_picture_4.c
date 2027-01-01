@@ -1,5 +1,6 @@
 /* Functions from 0x005EBED8 to 0x005EC5C8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -146,7 +147,7 @@ void *ComposedPictureHolder_Get(void *);
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_152CD0[];
-#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
+#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, FILE_season_event_personal_title, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
@@ -225,15 +226,16 @@ extern "C" void SeasonPictureBand_SetPlace(void *p, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     *(s32 *)(arg0 + 0xDC) = arg1;
     if (arg1 == 2) {
-        Picture_Load(*(void **)(arg0 + 0xE8), 0xB80, *(s32 *)(((u8 *)lbl_1_data_152DC8) + arg1 * 16));
+        Picture_Load(*(void **)(arg0 + 0xE8), FILE_season_picture_text, *(s32 *)(((u8 *)lbl_1_data_152DC8) + arg1 * 16));
         ((Obj5ED3 *)*(void **)(arg0 + 0xE8))->vf10(1);
     } else {
-        Window_AddPictureArray(*(void **)(arg0 + 0xE4), 0xB80, ((u8 *)lbl_1_data_152DC8) + arg1 * 16, 3, 0, 0);
+        Window_AddPictureArray(*(void **)(arg0 + 0xE4), FILE_season_picture_text, ((u8 *)lbl_1_data_152DC8) + arg1 * 16, 3, 0, 0);
         ((Obj5ED3 *)*(void **)(arg0 + 0xE4))->vf10(1);
     }
     {
         void *o = *(void **)(arg0 + 0xE0);
-        SeasonLayout_GetPicturePosition(v, 0xB80, *(s32 *)(((u8 *)lbl_1_data_152DC8) + *(s32 *)(arg0 + 0xDC) * 16 + 0xC));
+        SeasonLayout_GetPicturePosition(v, FILE_season_picture_text,
+            *(s32 *)(((u8 *)lbl_1_data_152DC8) + *(s32 *)(arg0 + 0xDC) * 16 + 0xC));
         Pane_SetPos(o, v);
     }
 }

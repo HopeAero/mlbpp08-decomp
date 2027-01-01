@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -1897,7 +1898,7 @@ extern "C" void RenewalMenu_StartLeave(L6410_Obj *arg0) {
 #pragma cplusplus reset
 
 extern const s32 lbl_1_rodata_3FA48[];
-const s32 lbl_1_rodata_3FA48[3] = { 2273, 4020, 0 };
+const s32 lbl_1_rodata_3FA48[3] = { FILE_season_contract, FILE_season_sub_infomation, 0 };
 /* Loads the resources for the contract renewals screen. */
 void RenewalMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
@@ -1912,7 +1913,7 @@ extern f32 lbl_1_data_156C30[];
 /* Sets up the contract renewals screen. */
 void RenewalMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x8E1, (*(s32 *)lbl_1_data_156C30));
+    Screen_AddTitle(arg0, FILE_season_contract, (*(s32 *)lbl_1_data_156C30));
     RenewalMenu_BuildRenewalControls(arg0);
     RenewalMenu_FillContractRows(arg0);
     RenewalMenu_SetStep(arg0, 0);
@@ -2290,23 +2291,23 @@ extern "C" void RenewalMenu_BuildRenewalControls(void *arg0) {
     for (i = 0; i < 2; i++) {
         *(void **)(p + 0x32C8) = SeasonButton_New((void *)Screen_GetLayer(self, 0xC), i);
         Pane_SetRoot(*(void **)(p + 0x32C8), 0);
-        SeasonLayout_GetPicturePosition(pos0, 0x8E1, *src);
+        SeasonLayout_GetPicturePosition(pos0, FILE_season_contract, *src);
         Pane_SetPos(*(void **)(p + 0x32C8), pos0);
         p += 4;
         src++;
     }
     *(void **)(self + 0x32DC) = RosterPanel_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(*(void **)(self + 0x32DC), 0);
-    SeasonLayout_GetPicturePosition(pos1, 0x8E1, 0x40000074);
+    SeasonLayout_GetPicturePosition(pos1, FILE_season_contract, 0x40000074);
     Pane_SetPos(*(void **)(self + 0x32DC), pos1);
     RosterPanel_SetMode(*(void **)(self + 0x32DC), 2);
     *(void **)(self + 0x32D8) = RenewalPlayerList_New(self, (void *)Screen_GetLayer(self, 9));
-    SeasonLayout_GetPicturePosition(pos2, 0x8E1, 0x4000007C);
+    SeasonLayout_GetPicturePosition(pos2, FILE_season_contract, 0x4000007C);
     (*(VObj641C90 **)(self + 0x32D8))->vf28(pos2);
     p = self;
     for (i = 0; i < 2; i++) {
         *(void **)(p + 0x32D0) = OfferDialog_New(self, (void *)Screen_GetLayer(self, 9), i != 0, 0);
-        SeasonLayout_GetPicturePosition(pos3, 0x8E1, 0x40000080);
+        SeasonLayout_GetPicturePosition(pos3, FILE_season_contract, 0x40000080);
         Pane_SetPos(OfferDialog_GetRoot(*(void **)(p + 0x32D0)), pos3);
         ((VObj64160C *)OfferDialog_GetRoot(*(void **)(p + 0x32D0)))->vf10(0);
         p += 4;
@@ -2419,15 +2420,16 @@ extern "C" void RenewalMenu_FillContractRows(void *a0) {
     int n = arg0->count ? arg0->count : 1;
     Math_ClearVec4(&v60);
     Math_ClearVec4(&v50);
-    SeasonLayout_GetIntegerBounds(&a40, 0x8e1, lbl_1_data_156C38[0], lbl_1_data_156C38[1]);
+    SeasonLayout_GetIntegerBounds(&a40, FILE_season_contract, lbl_1_data_156C38[0], lbl_1_data_156C38[1]);
     v60.x = (f32)Rect_GetWidth(&a40);
     v60.y = 0.0f;
-    SeasonLayout_GetPicturePosition(&a30, 0x8e1, lbl_1_data_156C38[0]);
+    SeasonLayout_GetPicturePosition(&a30, FILE_season_contract, lbl_1_data_156C38[0]);
     v50.x = a30.x;
-    SeasonLayout_GetPicturePosition(&a20, 0x8e1, lbl_1_data_156C38[0]);
+    SeasonLayout_GetPicturePosition(&a20, FILE_season_contract, lbl_1_data_156C38[0]);
     v50.y = a20.y;
-    CursorFrame_FitPictureFromFile(*(void **)((u8 *)a0 + 0x32c4), 0x29, SeasonButton_GetPictureId(*(void **)((u8 *)a0 + 0x32c8), 0), 1);
-    SeasonLayout_GetPicturePosition(&a10, 0x8e1, lbl_1_data_156C38[0]);
+    CursorFrame_FitPictureFromFile(*(void **)((u8 *)a0 + 0x32c4), FILE_season_common,
+        SeasonButton_GetPictureId(*(void **)((u8 *)a0 + 0x32c8), 0), 1);
+    SeasonLayout_GetPicturePosition(&a10, FILE_season_contract, lbl_1_data_156C38[0]);
     TabbedScrollList_InitHeader(*(void **)((u8 *)a0 + 0x32d8), *(void **)((u8 *)a0 + 0x32c4), &a10, &v60, 2, 0, 0);
     ScrollList_SetCount(*(void **)((u8 *)a0 + 0x32d8), n, -1);
     RosterPanel_SetCellValue(*(void **)((u8 *)a0 + 0x32dc), 3, 0, Finance_GetYearPayroll(Season_GetYearIndex()));

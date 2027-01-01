@@ -1,5 +1,6 @@
 /* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "engine/scene/node.h"
@@ -803,7 +804,7 @@ extern void Pane_SetPos(void *, void *);
 void SeasonCharacter_SetPlace(void *arg0, s32 arg1) {
     u8 buf[0x10] __attribute__((aligned(16)));
     ((SeasonCharacter *)arg0)->unk100 = arg1;
-    SeasonLayout_GetPicturePosition(buf, 0xD49, ((s32 *)gSeasonCharacterPlaces)[arg1]);
+    SeasonLayout_GetPicturePosition(buf, FILE_season_parts_character_common, ((s32 *)gSeasonCharacterPlaces)[arg1]);
     Pane_SetPos(((SeasonCharacter *)arg0)->unkDC, buf);
 }
 #pragma pool_data reset
@@ -811,7 +812,7 @@ void SeasonCharacter_SetPlace(void *arg0, s32 arg1) {
 #pragma pool_data off
 void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
     f32 v[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(v, 0xD49, ((s32 *)gSeasonCharacterPlaces)[arg2]);
+    SeasonLayout_GetPicturePosition(v, FILE_season_parts_character_common, ((s32 *)gSeasonCharacterPlaces)[arg2]);
     arg1[0] = v[0];
     arg1[1] = v[1];
     arg1[2] = v[2];

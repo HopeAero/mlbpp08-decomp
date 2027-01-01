@@ -1,5 +1,6 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/scene/node.h"
@@ -352,7 +353,7 @@ typedef struct E687 { s32 x0; s32 x4; s32 x8; D687 xc; s32 x10; s32 x14; s32 x18
 extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2);
 typedef struct O686 { u8 a0[0xdc]; void *pdc[2]; void *pe4; void *pe8; void *pec; void *pf0; void *pf4; void *pf8; void *pfc; void *p100; void *p104; void *p108; void *p10c; void *p110; void *p114; void *p118; void *p11c; void *p120; void *p124; void *p128; void *p12c; } O686;
 #define S686 ((O686 *)arg0)
-#define V(t, rect) ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&t, 0x848, rect[0])
+#define V(t, rect) ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&t, FILE_season_saveload, rect[0])
 #define AC(p) ((void (*)(void *, s32))Pane_SetRoot)((p), 0)
 #define F2(f, p, a) ((void (*)(void *, s32))f)((p), (a))
 #pragma use_lmw_stmw on
@@ -371,18 +372,19 @@ extern "C" void SeasonSaveCard_Build(void *arg0, s32 arg1, void *arg2) {
     s32 i;
     S686->p12c = ((void *(*)(void *))Window_New)(arg0);
     AC(S686->p12c);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(S686->p12c, 0x848, emptyMsg686C3C[0], 0, 0);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(S686->p12c, FILE_season_saveload, emptyMsg686C3C[0], 0, 0);
     for (i = 0; i < 2; i++) {
-        S686->pdc[i] = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(arg0, 0x848, ((s32 *)titleMsgs686C3C)[i * 3 + arg1], titleRects686C3C[i]);
+        S686->pdc[i] = ((void *(*)(void *, s32, s32, s32))Picture_AddFromFile)(arg0, FILE_season_saveload,
+            ((s32 *)titleMsgs686C3C)[i * 3 + arg1], titleRects686C3C[i]);
     }
     S686->pe4 = ((void *(*)(void *))Window_New)(arg0);
     AC(S686->pe4);
-    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(S686->pe4, 0x848, framePieces686C3C, 5, 0, 0);
+    ((void (*)(void *, s32, s32 *, s32, s32, s32))Window_AddTextArray)(S686->pe4, FILE_season_saveload, framePieces686C3C, 5, 0, 0);
     S686->pe8 = ((void *(*)(void *))PaletteWindow_New)(S686->pe4);
     AC(S686->pe8);
     F2(Window_SetImmediateDraw, S686->pe8, 0);
-    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(S686->pe8, 0x848, ampmMsg686C3C[0], 0, 0);
-    ((void (*)(void *, s32, s32))PaletteWindow_SetPalette)(S686->pe8, 0x848, clockMsg686C3C[0]);
+    ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(S686->pe8, FILE_season_saveload, ampmMsg686C3C[0], 0, 0);
+    ((void (*)(void *, s32, s32))PaletteWindow_SetPalette)(S686->pe8, FILE_season_saveload, clockMsg686C3C[0]);
     ((void (*)(void *))Window_FlushBatch)(S686->pe8);
     S686->pec = ((void *(*)(void *, s32, s32))NumberText_Create)(S686->pe4, 8, 0x10);
     AC(S686->pec);
@@ -517,10 +519,12 @@ extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2) {
     } else {
         E5AA(((SeasonSaveCard *)arg0)->unkEC, arg1->xc.year);
         E5AA(((SeasonSaveCard *)arg0)->unkF0, arg1->xc.month);
-        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.month); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v0, 0x848, monthRects6871FC[wide]);
+        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.month); ((void (*)(V687 *, s32,
+            s32))SeasonLayout_GetPicturePosition)(&v0, FILE_season_saveload, monthRects6871FC[wide]);
         ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unkF0, &v0);
         E5AA(((SeasonSaveCard *)arg0)->unkF4, arg1->xc.day);
-        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.day); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v1, 0x848, dayRects6871FC[wide]);
+        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->xc.day); ((void (*)(V687 *, s32,
+            s32))SeasonLayout_GetPicturePosition)(&v1, FILE_season_saveload, dayRects6871FC[wide]);
         ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unkF4, &v1);
         {
             void *t = ((void *(*)(void))Season_GetCalendar)();
@@ -541,15 +545,19 @@ extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2) {
         E5AA(((SeasonSaveCard *)arg0)->unk108, arg1->x1c);
         E5AA(((SeasonSaveCard *)arg0)->unk10C, arg1->x20.top);
         E5AA(((SeasonSaveCard *)arg0)->unk110, arg1->x20.v15);
-        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v15); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v2, 0x848, hourRects6871FC[wide]);
+        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v15); ((void (*)(V687 *, s32,
+            s32))SeasonLayout_GetPicturePosition)(&v2, FILE_season_saveload, hourRects6871FC[wide]);
         ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unk110, &v2);
         E5AA(((SeasonSaveCard *)arg0)->unk114, arg1->x20.v22);
-        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v22); ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v3, 0x848, minuteRects6871FC[wide]);
+        wide = ((s32 (*)(void *, s32))SeasonSaveCard_HasTwoDigits)(arg0, arg1->x20.v22); ((void (*)(V687 *, s32,
+            s32))SeasonLayout_GetPicturePosition)(&v3, FILE_season_saveload, minuteRects6871FC[wide]);
         ((void (*)(void *, V687 *))Pane_SetPos)(((SeasonSaveCard *)arg0)->unk114, &v3);
         ((void (*)(void *))Window_ClearDrawLists)(((SeasonSaveCard *)arg0)->unkE8);
         ((void (*)(void *, s32))Window_SetImmediateDraw)(((SeasonSaveCard *)arg0)->unkE8, 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((SeasonSaveCard *)arg0)->unkE8, 0x848, halfDayMsgs686C3C[arg1->x24.h / 12], 0, 0);
-        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((SeasonSaveCard *)arg0)->unkE8, 0x848, ampmMsg686C3C[0], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddPicture)(((SeasonSaveCard *)arg0)->unkE8, FILE_season_saveload,
+            halfDayMsgs686C3C[arg1->x24.h / 12], 0, 0);
+        ((void (*)(void *, s32, s32, s32, s32))Window_AddText)(((SeasonSaveCard *)arg0)->unkE8, FILE_season_saveload,
+            ampmMsg686C3C[0], 0, 0);
         ((void (*)(void *))Window_FlushBatch)(((SeasonSaveCard *)arg0)->unkE8);
         if (arg1->x24.h % 12 == 0) {
             E5AA(((SeasonSaveCard *)arg0)->unk118, 12);
@@ -562,10 +570,11 @@ extern "C" void SeasonSaveCard_Show(void *arg0, E687 *arg1, s32 arg2) {
         ((void (*)(void *))Window_Clear)(((SeasonSaveCard *)arg0)->unk128);
         ((void (*)(void *, s32))Window_SetImmediateDraw)(((SeasonSaveCard *)arg0)->unk128, 0);
         {
-            ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v4, 0x848, placeRect686C3C[0]);
+            ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v4, FILE_season_saveload, placeRect686C3C[0]);
             x = v4.x;
-            ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v5, 0x848, placeRect686C3C[0]);
-            ((void (*)(void *, s32, s32, s16, s16))Window_AddPictureAtXY)(((SeasonSaveCard *)arg0)->unk128, 0x848, placeMsgs686C3C[arg1->x0][arg1->x4], x, v5.y);
+            ((void (*)(V687 *, s32, s32))SeasonLayout_GetPicturePosition)(&v5, FILE_season_saveload, placeRect686C3C[0]);
+            ((void (*)(void *, s32, s32, s16, s16))Window_AddPictureAtXY)(((SeasonSaveCard *)arg0)->unk128,
+                FILE_season_saveload, placeMsgs686C3C[arg1->x0][arg1->x4], x, v5.y);
         }
         ((void (*)(void *))Window_FlushBatch)(((SeasonSaveCard *)arg0)->unk128);
         a = 1;

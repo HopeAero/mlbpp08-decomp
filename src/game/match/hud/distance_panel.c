@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
 #include "game/screen.h"
@@ -480,23 +481,23 @@ extern "C" void DistancePanel_Build(void *arg0) {
     Pane_SetPosXY(self->window, 400.0f, 300.0f);
     Screen_AttachNode(self->unit, (void *)self->window);
     Pane_SetRoot(self->unit, 0);
-    Picture_Load(self->unit, 0x78, 0x40043C6C);
+    Picture_Load(self->unit, FILE_env_game, 0x40043C6C);
     ((Sprite_A1388 *)self->unit)->vf10(0);
     self->images = SurfBuilder_Create(0x40);
     Screen_AttachNode(self->picture, (void *)self->window);
     Pane_SetRoot(self->picture, 0);
     if (Match_GetGameMode() == 8) {
-        SurfBuilder_AddFromFile(self->images, 0x5A8, 0x40000424);
-        SurfBuilder_AddFromFile(self->images, 0x5A8, 0x4000046C);
+        SurfBuilder_AddFromFile(self->images, FILE_env_homerun_game, 0x40000424);
+        SurfBuilder_AddFromFile(self->images, FILE_env_homerun_game, 0x4000046C);
         Picture_SetData(self->picture, SurfBuilder_Build(self->images, 1));
     } else {
-        SurfBuilder_AddFromFile(self->images, 0x78, 0x40043BB4);
-        SurfBuilder_AddFromFile(self->images, 0x78, 0x40043BFC);
+        SurfBuilder_AddFromFile(self->images, FILE_env_game, 0x40043BB4);
+        SurfBuilder_AddFromFile(self->images, FILE_env_game, 0x40043BFC);
         Picture_SetData(self->picture, SurfBuilder_Build(self->images, 1));
     }
     ((Sprite_A1388 *)self->picture)->vf10(0);
 
-    self->layout.file = 0x78;
+    self->layout.file = FILE_env_game;
     self->layout.x = 0;
     self->layout.y = 0;
     self->layout.width = 17;
@@ -510,7 +511,7 @@ extern "C" void DistancePanel_Build(void *arg0) {
     Pane_SetRoot(self->speed, 0);
     NumberText_SetAlign(self->speed, 1);
     NumberText_SetSpacing(self->speed, -3);
-    pos = Layout_GetPlace(0x78, 0x40041D74);
+    pos = Layout_GetPlace(FILE_env_game, 0x40041D74);
     Pane_SetPosXY(self->speed, pos[0], pos[1]);
     ((Sprite_A1388 *)self->speed)->vf10(0);
 
@@ -519,9 +520,9 @@ extern "C" void DistancePanel_Build(void *arg0) {
     NumberText_SetAlign(self->distance, 1);
     NumberText_SetSpacing(self->distance, -3);
     if (Match_GetGameMode() == 8) {
-        pos = Layout_GetPlace(0x5A8, 0x40000074);
+        pos = Layout_GetPlace(FILE_env_homerun_game, 0x40000074);
     } else {
-        pos = Layout_GetPlace(0x78, 0x40041D78);
+        pos = Layout_GetPlace(FILE_env_game, 0x40041D78);
     }
     Pane_SetPosXY(self->distance, pos[0], pos[1]);
     ((Sprite_A1388 *)self->distance)->vf10(0);

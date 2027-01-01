@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -487,15 +488,15 @@ extern u32 lbl_1_data_72750[];
 void CreditsScreen_LoadTimeline(u8 *self) {
     u8 *p;
     u32 i;
-    ((CreditsScreen *)self)->unk560A0 = FileData_GetAddress(0xC1D, 0x40005864);
+    ((CreditsScreen *)self)->unk560A0 = FileData_GetAddress(FILE_env_credit_animetion, 0x40005864);
     memset(self + 0x560B8, 0, 0x64);
     p = self;
     for (i = 0; i < 0x2C; i++, p += 4) {
-        *(void **)(p + 0x560B8) = FileData_GetAddress(0xC1D, lbl_1_data_72750[i]);
+        *(void **)(p + 0x560B8) = FileData_GetAddress(FILE_env_credit_animetion, lbl_1_data_72750[i]);
     }
-    ((CreditsScreen *)self)->unk560AC = FileData_GetAddress(0xC1D, 0x400054E0);
-    ((CreditsScreen *)self)->unk560B0 = FileData_GetAddress(0xC1D, 0x40005608);
-    ((CreditsScreen *)self)->unk560B4 = FileData_GetAddress(0xC1D, 0x40005730);
+    ((CreditsScreen *)self)->unk560AC = FileData_GetAddress(FILE_env_credit_animetion, 0x400054E0);
+    ((CreditsScreen *)self)->unk560B0 = FileData_GetAddress(FILE_env_credit_animetion, 0x40005608);
+    ((CreditsScreen *)self)->unk560B4 = FileData_GetAddress(FILE_env_credit_animetion, 0x40005730);
 }
 
 #pragma cplusplus on
@@ -539,8 +540,8 @@ void fn_1_2B9774(void) {
 #pragma cplusplus on
 extern "C" int Surf_Create(int, u32 *, int, u32 *, int);
 extern "C" void CreditsScreen_BuildTitle(u8 *arg0) {
-    ((CreditsScreen *)arg0)->unk3D00 = (u32)FileData_LoadTexture(0x9d5, 0x40076F80);
-    ((CreditsScreen *)arg0)->unk3D04 = (u32)FileData_LoadPalette(0x9d5, 0x400871C0);
+    ((CreditsScreen *)arg0)->unk3D00 = (u32)FileData_LoadTexture(FILE_env_credit, 0x40076F80);
+    ((CreditsScreen *)arg0)->unk3D04 = (u32)FileData_LoadPalette(FILE_env_credit, 0x400871C0);
     ((CreditsScreen *)arg0)->surf = Surf_Create(1, (u32 *)(arg0 + 0x3D00), 1, (u32 *)(arg0 + 0x3D04), 1);
     Picture_SetPieceArea((void *)(((CreditsScreen *)arg0)->surf), 0, 0, 0, 0, 0x200, 0x50, 0);
     Screen_AttachNode(arg0 + 0x3C00, arg0 + 0x3910);
@@ -813,8 +814,8 @@ extern "C" int CreditsScreen_BuildTextItem(u8 *self, u32 id, TextIcon_2B9FB4 *ic
     } else {
         SET_2B9FB4(icon->scale, t5, 1.0f, 1.0f, 1.0f);
     }
-    u32 texture = (u32)FileData_LoadTexture(0x9D5, (u32)lbl_1_data_72800[sheet]);
-    icon->shownPalette = icon->palette = (u32)FileData_LoadPalette(0x9D5, (u32)lbl_1_data_7284C[sheet]);
+    u32 texture = (u32)FileData_LoadTexture(FILE_env_credit, (u32)lbl_1_data_72800[sheet]);
+    icon->shownPalette = icon->palette = (u32)FileData_LoadPalette(FILE_env_credit, (u32)lbl_1_data_7284C[sheet]);
     icon->quad = TexQuad_New(icon, texture, icon->palette, 0x10, WHITE_2B9FB4, WHITE_2B9FB4, WHITE_2B9FB4, WHITE_2B9FB4);
     TexQuad_SetIgnoreParent(icon->quad, 0);
     TexQuad_Show(icon->quad, 1);
@@ -878,7 +879,7 @@ extern "C" int CreditsScreen_BuildPictureItem(u8 *self, s32 id, s32 percent, Tex
     icon->unkF58 = 0;
     icon->unkF5C = 0.0f;
     icon->unkE0C = 0.0f;
-    sheet = (IconSheet_2BA534 *)Picture_ResolveData(0x9D5, file->file);
+    sheet = (IconSheet_2BA534 *)Picture_ResolveData(FILE_env_credit, file->file);
     texture = *sheet->texture->image;
     icon->shownPalette = icon->palette = *sheet->palette->image;
     format = 0x22;
@@ -1009,8 +1010,8 @@ __declspec(section ".rodata") static Rod12_2BACA4 palettes_2BACA4 = { 0x400709E4
 extern "C" void CreditsScreen_SetGlobeTexture(int arg0, u8 arg1, u8 *arg2) {
     Rod12_2BACA4 b = textures_2BACA4;
     Rod12_2BACA4 a = palettes_2BACA4;
-    *(u32 *)(arg2 + 0x130) = (u32)FileData_LoadPalette(0x9d5, (u32)a.v[arg1]);
-    *(u32 *)(arg2 + 0x134) = (u32)FileData_LoadTexture(0x9d5, (u32)b.v[arg1]);
+    *(u32 *)(arg2 + 0x130) = (u32)FileData_LoadPalette(FILE_env_credit, (u32)a.v[arg1]);
+    *(u32 *)(arg2 + 0x134) = (u32)FileData_LoadTexture(FILE_env_credit, (u32)b.v[arg1]);
     TextureSwap_SetPictures(arg2 + 0x110, arg2 + 0x134, 1);
     TextureSwap_SetPalettes(arg2 + 0x110, (s32)(arg2 + 0x130), 1);
 }
@@ -1030,7 +1031,7 @@ extern "C" void CreditsScreen_BuildGlobe(void *self, u8 *arg1, void *arg2) {
     RenderState_SetDepthTest(o, 1);
     RenderState_SetDepthWrite(o, 1);
     Screen_AttachNode(arg1, arg2);
-    SceneObject_SetShape(arg1, 0x9D5, 0x4006AA30);
+    SceneObject_SetShape(arg1, FILE_env_credit, 0x4006AA30);
     ((V2BAD58 *)arg1)->vf10(0);
     Node3D_SetChanged(arg1, 1);
     ModelNode_SetRenderState(arg1, o);
@@ -1066,7 +1067,7 @@ extern "C" void CreditsScreen_BuildLights(u8 *self, s32 index) {
     void *light;
     u32 i;
 
-    set = (f32 *)FileData_GetAddress(0xBFF, 0x40000020) + index * 15;
+    set = (f32 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + index * 15;
     ((void (*)(void *, void *))Node_SetColor)(self + 0x39F0, Math_SetFourFloats(&a, set[1], set[2], set[3], 1.0f));
     Screen_AttachNode(self + 0x3A30, self + 0x2930);
     ((void (*)(void *, void *))Node_SetColor)(self + 0x3A30, Math_SetFourFloats(&b, set[4], set[5], set[6], 1.0f));

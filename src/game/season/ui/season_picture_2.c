@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x005EE9B4 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -492,7 +493,8 @@ extern "C" void SeasonPictureFigure_DrawPart(void *arg0, s32 arg1, s32 arg2) {
                 void **p = &self->slots[arg1];
                 Window_Clear(PaletteWindowHolder_Access(p));
                 Window_AddPicture(PaletteWindowHolder_Access(p), SeasonPictureKind_GetFile(self->type), SeasonPictureKind_GetPartPicture(arg0, self->type, arg1), 0, 0);
-                PaletteWindow_SetPalette(PaletteWindowHolder_Access(p), 0xB7E, (s32)SeasonPictureColors_Get(arg1, arg2));
+                PaletteWindow_SetPalette(PaletteWindowHolder_Access(p), FILE_season_picture_common,
+                    (s32)SeasonPictureColors_Get(arg1, arg2));
             } else {
                 Window_Clear(PaletteWindowHolder_Access(&self->slots[arg1]));
             }

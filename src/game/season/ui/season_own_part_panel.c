@@ -1,5 +1,6 @@
 /* Functions from 0x006CFA78 to 0x006D1FF8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -652,11 +653,11 @@ extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self) {
     ((V6D0184 *)(self + 0x130))->v28();
     if (q == 1) {
         ((V6D0184 *)(self + 0x130))->v18(WindowHolder_Get(self + 0x1D0));
-        r = SeasonLayout_GetMarkerHeight(0xBEB, areaA6CFA[0], areaB6CFA[0]);
+        r = SeasonLayout_GetMarkerHeight(FILE_season_turn, areaA6CFA[0], areaB6CFA[0]);
         ((void (*)(void *, void *, s32))SeasonOwnPartPlayerList_SetPlayers)(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, self + 0xB8, ((SeasonOwnPartPanel *)self)->unk110);
     } else {
         ((V6D0184 *)(self + 0x130))->v18(WindowHolder_Get(self + 0x1D4));
-        r = SeasonLayout_GetMarkerHeight(0xBEB, areaA6CFA[0], areaC6CFA[0]);
+        r = SeasonLayout_GetMarkerHeight(FILE_season_turn, areaA6CFA[0], areaC6CFA[0]);
         ((void (*)(void *, void *, s32))SeasonOwnPartPlayerList_SetPlayers)(((SeasonOwnPartPanel *)self)->seasonOwnPartPlayerList, self + ((SeasonOwnPartPanel *)self)->unk110 * 2 + 0xB8, ((SeasonOwnPartPanel *)self)->unk114);
     }
     ((V6D0184 *)(self + 0x130))->v18(CursorFrameHolder_Get_38AA84(self + 0x210));
@@ -798,7 +799,7 @@ extern "C" void SeasonOwnPartPanel_RefreshCursor(u8 *self, s32 on) {
         } else {
             if (a) a = a + q * 3 - 1;
             else a += q * 3;
-            CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(self + 0x210), 0xBEB, (s32)buttonPics6CFA[a * 2], 1);
+            CursorFrame_FitPictureFromFile(CursorFrameHolder_Access(self + 0x210), FILE_season_turn, (s32)buttonPics6CFA[a * 2], 1);
             PictureHolder_Access(self + a * 4 + 0x1E4);
             a = (s32)Pane_GetPos();
             Pane_SetPos(CursorFrameHolder_Access(self + 0x210), (void *)a);
@@ -817,9 +818,9 @@ void SeasonOwnPartPanel_RefreshOptions(u8 * self_) {
     S6D0950 * self = (S6D0950 *)self_;
     s32 i;
     for (i = 0; i < 9; i++) {
-        Picture_Load(PictureHolder_Access(&self->a[i]), 0xbeb, buttonPics6CFA[i * 2 + self->b[i]]);
+        Picture_Load(PictureHolder_Access(&self->a[i]), FILE_season_turn, buttonPics6CFA[i * 2 + self->b[i]]);
         V6D0950 v;
-        SeasonLayout_GetPicturePosition(&v, 0xbeb, (void *)buttonPos6CFA[i]);
+        SeasonLayout_GetPicturePosition(&v, FILE_season_turn, (void *)buttonPos6CFA[i]);
         Pane_SetPos(PictureHolder_Access(&self->a[i]), &v);
     }
     ((O6D0950 *)PlayerRowCellHolder_Access((s32 *)self->m208))->v48(PlayerTable_GetById(self->mB4));
@@ -1062,20 +1063,23 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
         Pane_SetRoot(WindowHolder_Access(&((S6D123C *)page)->b[i]), 0);
         ((O6D123C *)WindowHolder_Access(&((S6D123C *)page)->b[i]))->v10(0);
         if (i == 0) {
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaA6CFA, 0, 0);
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaA2_6CFA, 0, 0);
-            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, columnsA6CFA, 5, 0, 0);
-            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), 0xBEB, frames6CFA, 2, 0xBEB, (s32)pointA6CFA);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaA6CFA, 0, 0);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaA2_6CFA, 0, 0);
+            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, columnsA6CFA, 5, 0, 0);
+            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), FILE_season_turn, frames6CFA, 2,
+                FILE_season_turn, (s32)pointA6CFA);
         } else if (i == 1) {
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaB6CFA, 0, 2);
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaB2_6CFA, 0, 2);
-            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, columnsB6CFA, 3, 0, 0);
-            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), 0xBEB, frames6CFA, 2, 0xBEB, (s32)pointB6CFA);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaB6CFA, 0, 2);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaB2_6CFA, 0, 2);
+            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, columnsB6CFA, 3, 0, 0);
+            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), FILE_season_turn, frames6CFA, 2,
+                FILE_season_turn, (s32)pointB6CFA);
         } else if (i == 2) {
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaC6CFA, 0, 3);
-            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, areaC2_6CFA, 0, 3);
-            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), 0xBEB, columnsC6CFA, 3, 0, 0);
-            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), 0xBEB, frames6CFA, 2, 0xBEB, (s32)pointC6CFA);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaC6CFA, 0, 3);
+            Window_AddPanelByPair(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, areaC2_6CFA, 0, 3);
+            Window_AddPictureArray(WindowHolder_Access(&((S6D123C *)page)->a[i]), FILE_season_turn, columnsC6CFA, 3, 0, 0);
+            Window_AddTextArray(WindowHolder_Access(&((S6D123C *)page)->b[i]), FILE_season_turn, frames6CFA, 2,
+                FILE_season_turn, (s32)pointC6CFA);
         }
         Window_FlushBatch(WindowHolder_Access(&((S6D123C *)page)->a[i]));
     }
@@ -1083,7 +1087,7 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
         PlayerRowCellHolder_Set(&((S6D123C *)page)->g[i], SeasonRosterNameRow_New(WindowHolder_Get((u8 *)page + (i + 1) * 4 + 0x1CC), 1));
         Pane_SetRoot((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), 0);
         V2_6D123C v;
-        SeasonLayout_GetPicturePosition(&v, 0xBEB, (void *)logoPos6CFA[i]);
+        SeasonLayout_GetPicturePosition(&v, FILE_season_turn, (void *)logoPos6CFA[i]);
         Pane_SetPos((s32 *)PlayerRowCellHolder_Access((s32 *)(&((S6D123C *)page)->g[i])), &v);
     }
     for (i = 0; i < 9; i++) {
@@ -1094,7 +1098,7 @@ extern "C" void SeasonOwnPartPanel_BuildParts(void *page, void *parent) {
     ((SeasonOwnPartPanel *)page)->seasonOwnPartPlayerList = SeasonOwnPartPlayerList_New((u8 *)page, parent);
     ((O6D123C *)ScrollListBase_GetLayerNode(((SeasonOwnPartPanel *)page)->seasonOwnPartPlayerList, 0))->v10(0);
     V2_6D123C w;
-    SeasonLayout_GetPicturePosition(&w, 0xBEB, (void *)windowPos6CFA);
+    SeasonLayout_GetPicturePosition(&w, FILE_season_turn, (void *)windowPos6CFA);
     Pane_SetPos(ScrollListBase_GetLayerNode(((SeasonOwnPartPanel *)page)->seasonOwnPartPlayerList, 0), &w);
     ScrollList_SetCursorStill(((SeasonOwnPartPanel *)page)->seasonOwnPartPlayerList, 1);
     ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(((SeasonOwnPartPanel *)page)->seasonOwnPartPlayerList, 1);

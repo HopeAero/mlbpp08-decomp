@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
@@ -577,10 +578,10 @@ void AllStarPanel_Init(AllStarPanel *self, void *arg1) {
     V16S local10;
     s32 *d = (s32 *)lbl_1_data_150120;
     self->pageScrollList = PageScrollList_New(arg1, (u8 *)self, 0);
-    SeasonLayout_GetPicturePosition(&local10, 0x9D2, d[4]);
+    SeasonLayout_GetPicturePosition(&local10, FILE_season_stats_all_star, d[4]);
     Pane_SetPos(ScrollListBase_GetContentNode(self->pageScrollList), &local10);
-    self->unkF4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[2]);
-    self->unkE4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[6]);
+    self->unkF4 = SeasonLayout_GetMarkerHeightByPair(FILE_season_stats_all_star, &d[2]);
+    self->unkE4 = SeasonLayout_GetMarkerHeightByPair(FILE_season_stats_all_star, &d[6]);
 }
 
 int AllStarRowList_ReadCount(int *);
@@ -693,7 +694,7 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
         ScrollListBase_SetExtraRows((*(O5C56C8 **)((u8 *)self + 0x100)), 2);
         void *pp = ((void *(*)(void *))Math_ClearVec4)(&pos);
         PageScrollList_Init((*(O5C56C8 **)((u8 *)self + 0x100)), 6, count, pp);
-        ScrollListBase_AddScrollBarByIds((*(O5C56C8 **)((u8 *)self + 0x100)), 0x9D2, lbl_1_data_150120, 1);
+        ScrollListBase_AddScrollBarByIds((*(O5C56C8 **)((u8 *)self + 0x100)), FILE_season_stats_all_star, lbl_1_data_150120, 1);
         for (ids = (u8 *)self + 0x104, k = 0; k < 10; k++, list += 0x120, ids += 4) {
             It5C56C8 it;
             It5C56C8 end;
@@ -706,7 +707,7 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
                 (*(O5C56C8 **)((u8 *)self + 0x100))->v1C((u8 *)self + 0xE0);
             }
         }
-        SeasonLayout_GetPictureBoundsByPair(&v, 0x9D2, lbl_1_data_150140);
+        SeasonLayout_GetPictureBoundsByPair(&v, FILE_season_stats_all_star, lbl_1_data_150140);
         v.x = 0.0f;
         v.z = (f32)Layout_GetWidth();
         PageScrollList_SetClipRect((*(O5C56C8 **)((u8 *)self + 0x100)), &v);

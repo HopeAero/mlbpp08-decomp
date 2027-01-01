@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -339,11 +340,11 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
             if (self->source == 0) {
                 s16 *pos;
                 if (gAtBat[0x375D8] == 2) {
-                    pos = Layout_GetPlace(0x7EE, 0x4000F810);
+                    pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F810);
                 } else if (gMatch->leftBatter != 0) {
-                    pos = Layout_GetPlace(0x7EE, 0x4000F808);
+                    pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F808);
                 } else {
-                    pos = Layout_GetPlace(0x7EE, 0x4000F804);
+                    pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F804);
                 }
                 Pane_SetPosXY(self->back, pos[0], pos[1]);
             }
@@ -395,29 +396,29 @@ extern "C" void SkillStrip_Build(void *arg0, void *parent) {
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
             self->texture = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(self->texture, 0x7EE, 0x400105F4);
+            SurfBuilder_AddGroup(self->texture, FILE_env_game_batter_result, 0x400105F4);
             Screen_AttachNode(self->back, (void *)self->all);
             Pane_SetRoot(self->back, 0);
             Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
-            pos = Layout_GetPlace(0x7EE, 0x4000F814);
+            pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F814);
             Pane_SetPosXY(self->back, pos[0], pos[1]);
         } else {
             self->texture = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(self->texture, 0x7EE, 0x4001005C);
+            SurfBuilder_AddGroup(self->texture, FILE_env_game_batter_result, 0x4001005C);
             Screen_AttachNode(self->back, (void *)self->all);
             Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
         }
     } else {
         self->texture = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(self->texture, 0x7EE, 0x40010328);
+        SurfBuilder_AddGroup(self->texture, FILE_env_game_batter_result, 0x40010328);
         Screen_AttachNode(self->back, (void *)self->all);
         Picture_SetData(self->back, SurfBuilder_Build(self->texture, 1));
-        pos = Layout_GetPlace(0x7EE, 0x4000F80C);
+        pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F80C);
         Pane_SetPosXY(self->back, pos[0], pos[1]);
     }
     self->text = Label_Add(self->back, 0x80, lbl_1_rodata_14CE8);
     Pane_SetRoot(self->text, 0);
-    pos = Layout_GetPlace(0x7EE, 0x4000F800);
+    pos = Layout_GetPlace(FILE_env_game_batter_result, 0x4000F800);
     Pane_SetPosXY(self->text, pos[0], pos[1]);
     ((s32 (*)(s32, s32))SkillStrip_SetVisible)((s32)(self), (s32)(0));
 }
@@ -469,13 +470,13 @@ extern "C" void HitSign_Show(S8D56C *arg0, s32 arg1, u8 arg2) {
         ((VObjB8094Cls *)arg0->sign)->vf10(1);
         switch (arg1) {
         case 0:
-            Button_SetPicture(arg0->sign, 0x78, 0x40042E54);
+            Button_SetPicture(arg0->sign, FILE_env_game, 0x40042E54);
             break;
         case 1:
-            Button_SetPicture(arg0->sign, 0x78, lbl_1_data_9548[arg2]);
+            Button_SetPicture(arg0->sign, FILE_env_game, lbl_1_data_9548[arg2]);
             break;
         case 2:
-            Button_SetPicture(arg0->sign, 0x78, 0x40043390);
+            Button_SetPicture(arg0->sign, FILE_env_game, 0x40043390);
             break;
         }
     }

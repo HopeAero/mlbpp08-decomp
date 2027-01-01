@@ -1,5 +1,6 @@
 /* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -189,10 +190,10 @@ extern "C" void FinanceDisplay_Build(void *self_) {
     *(void **)(self + 0xdc) = (void *)Window_New(self);
     Pane_SetRoot(*(void **)(self + 0xdc), 0);
     type = *(s32 *)(self + 0x160);
-    Window_AddPanelByIds(*(void **)(self + 0xdc), 0x949, (u32)pa[type][0], (u32)pa[type][1], 0, (void *)n[type]);
-    if (*(s32 *)(self + 0x160) == 2) Window_AddPanelByPair(*(void **)(self + 0xdc), 0x949, q3, 1, 0);
-    Window_AddTextArray(*(void **)(self + 0xdc), 0x949, pb[*(s32 *)(self + 0x160)], m[*(s32 *)(self + 0x160)], 0, 0);
-    w = SeasonLayout_GetMarkerHeight(0x949, 0x400000e0, 0x400000e4);
+    Window_AddPanelByIds(*(void **)(self + 0xdc), FILE_season_money, (u32)pa[type][0], (u32)pa[type][1], 0, (void *)n[type]);
+    if (*(s32 *)(self + 0x160) == 2) Window_AddPanelByPair(*(void **)(self + 0xdc), FILE_season_money, q3, 1, 0);
+    Window_AddTextArray(*(void **)(self + 0xdc), FILE_season_money, pb[*(s32 *)(self + 0x160)], m[*(s32 *)(self + 0x160)], 0, 0);
+    w = SeasonLayout_GetMarkerHeight(FILE_season_money, 0x400000e0, 0x400000e4);
     for (i = 0; i < 16; i++) {
         s32 f = 0;
         if (*(s32 *)(self + 0x160) == 0) {
@@ -211,17 +212,17 @@ extern "C" void FinanceDisplay_Build(void *self_) {
             NumberText_SetSymbol(item, 0xc);
             if ((u32)i <= 4) {
                 B6984A0 b;
-                SeasonLayout_GetPicturePosition(&b, 0x949, 0x400000e0);
+                SeasonLayout_GetPicturePosition(&b, FILE_season_money, 0x400000e0);
                 ((void (*)(void *, void *))Pane_SetPos)(item, &b);
                 Pane_AddY(item, w * i);
             } else if ((u32)(i - 5) <= 4) {
                 B6984A0 b;
-                SeasonLayout_GetPicturePosition(&b, 0x949, 0x400000f4);
+                SeasonLayout_GetPicturePosition(&b, FILE_season_money, 0x400000f4);
                 ((void (*)(void *, void *))Pane_SetPos)(item, &b);
                 Pane_AddY(item, (i - 5) * w);
             } else {
                 B6984A0 b;
-                SeasonLayout_GetPicturePosition(&b, 0x949, c[i - 10]);
+                SeasonLayout_GetPicturePosition(&b, FILE_season_money, c[i - 10]);
                 ((void (*)(void *, void *))Pane_SetPos)(item, &b);
             }
             {
@@ -329,7 +330,7 @@ extern u32 lbl_1_data_15F538[4];
 
 /* Changes the heading of a financial report category. */
 void FinanceDisplay_SetCategoryLabel(void *arg0, s32 arg1, s32 arg2) {
-    Picture_Load(M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x120), 0x949, lbl_1_data_15F538[arg2]);
+    Picture_Load(M2C_FIELD((u8 *)arg0 + arg1 * 4, void **, 0x120), FILE_season_money, lbl_1_data_15F538[arg2]);
 }
 
 #pragma dont_inline off

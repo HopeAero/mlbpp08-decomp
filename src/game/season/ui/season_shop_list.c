@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "engine/scene/node.h"
@@ -452,29 +453,30 @@ extern "C" void SeasonShopList_Build(u8 *self) {
     s32 i;
     TabbedScrollList_Build(self);
     SeasonOptionsTabHolder_Replace(self + 0xa2c, TabPanel_New(ScrollListBase_GetBackNode(self), 6, 0));
-    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(self + 0xa2c), 0x9d8, lbl_1_data_162860);
-    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(self + 0xa2c), 0x9d8, lbl_1_data_162868);
+    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(self + 0xa2c), FILE_season_shop, lbl_1_data_162860);
+    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(self + 0xa2c), FILE_season_shop, lbl_1_data_162868);
     TabPanel_SetAllTabTexts(SeasonOptionsTabHolder_Get(self + 0xa2c), 0x9d8, r_6C61D4, 6);
     WindowHolder_Set(self + 0xa30, Window_New(ScrollListBase_GetBackNode(self)));
-    Window_AddPanelByPair(WindowHolder_Access(self + 0xa30), 0x9d8, lbl_1_data_162870, 1, 0);
-    Window_AddText(WindowHolder_Access(self + 0xa30), 0x9d8, (void *)lbl_1_data_162858, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(self + 0xa30), FILE_season_shop, lbl_1_data_162870, 1, 0);
+    Window_AddText(WindowHolder_Access(self + 0xa30), FILE_season_shop, (void *)lbl_1_data_162858, 0, 0);
     for (i = 0; i < 6; i++) {
         SeasonShopRowHolder_Set((VObjDel44E4D4 **)(&((S6C61D4 *)self)->m[i]), (VObjDel44E4D4 *)SeasonShopRow_New(ScrollListBase_GetContentNode(self)));
         SeasonShopRow_ShowItem((u8 *)SeasonShopRowHolder_Access((int *)(&((S6C61D4 *)self)->m[i])), i, SeasonTuning_GetTable(5)[i], 2);
     }
     WindowHolder_Set(self + 0x95c, Window_New(ScrollListBase_GetBackNode(self)));
     Pane_SetRoot(WindowHolder_Access(self + 0x95c), 0);
-    Window_AddText(WindowHolder_Access(self + 0x95c), 0x9d8, (void *)lbl_1_data_16285C, 0x9d8, (void *)lbl_1_data_1628B0);
+    Window_AddText(WindowHolder_Access(self + 0x95c), FILE_season_shop, (void *)lbl_1_data_16285C, FILE_season_shop,
+        (void *)lbl_1_data_1628B0);
     V6C61D4 a;
-    SeasonLayout_GetPicturePosition(&a, 0x9d8, (void *)lbl_1_data_1628A0);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_shop, (void *)lbl_1_data_1628A0);
     Pane_SetPos(ScrollListBase_GetContentNode(self), &a);
     CursorFrameHolder_Set(self + 0x958, CursorFrame_New(ScrollListBase_GetRootNode(self), 6));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x958), 0);
     {
         P6C61D4 r;
         P6C61D4 q;
-        SeasonLayout_GetPictureSpanByPair(&q, 0x9d8, lbl_1_data_162890);
-        SeasonLayout_GetPictureSpanByPair(&r, 0x9d8, lbl_1_data_162890);
+        SeasonLayout_GetPictureSpanByPair(&q, FILE_season_shop, lbl_1_data_162890);
+        SeasonLayout_GetPictureSpanByPair(&r, FILE_season_shop, lbl_1_data_162890);
         f32 x = r.x;
         CursorFrame_SetSize(CursorFrameHolder_Access(self + 0x958), x, q.y);
     }
@@ -483,15 +485,15 @@ extern "C" void SeasonShopList_Build(u8 *self) {
     {
         P6C61D4 r;
         P6C61D4 q;
-        SeasonLayout_GetPictureSpanByPair(&q, 0x9d8, lbl_1_data_162880);
-        SeasonLayout_GetPictureSpanByPair(&r, 0x9d8, lbl_1_data_162880);
+        SeasonLayout_GetPictureSpanByPair(&q, FILE_season_shop, lbl_1_data_162880);
+        SeasonLayout_GetPictureSpanByPair(&r, FILE_season_shop, lbl_1_data_162880);
         f32 x = r.x;
         CursorFrame_SetSize(CursorFrameHolder_Access(self + 0x954), x, q.y);
     }
-    ScrollListBase_ShowPageCounter(self, 0x9d8, lbl_1_data_1628A4);
-    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(self + 0x958), 0x9d8, lbl_1_data_162898, 4, 0x2d, -1);
-    ScrollListBase_AddScrollBarByIds(self, 0x9d8, lbl_1_data_162878, 1);
-    TabbedScrollList_InitHeaderByIds(self, CursorFrameHolder_Get_38AA84(self + 0x954), 0x9d8, lbl_1_data_162888, 2, 1, 0);
+    ScrollListBase_ShowPageCounter(self, FILE_season_shop, lbl_1_data_1628A4);
+    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(self + 0x958), FILE_season_shop, lbl_1_data_162898, 4, 0x2d, -1);
+    ScrollListBase_AddScrollBarByIds(self, FILE_season_shop, lbl_1_data_162878, 1);
+    TabbedScrollList_InitHeaderByIds(self, CursorFrameHolder_Get_38AA84(self + 0x954), FILE_season_shop, lbl_1_data_162888, 2, 1, 0);
     for (i = 0; i < 0x2d; i++) {
         NodeHolder_Set(((S6C61D4 *)self)->n + i, Node_AddChild(ScrollListBase_GetContentNode(self)));
         ScrollListBase_AddRowNode(self, NodeHolder_Get(((S6C61D4 *)self)->n + i), 1);

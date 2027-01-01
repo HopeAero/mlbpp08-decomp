@@ -1,6 +1,7 @@
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/edit/looks_editor.h"
@@ -12,15 +13,15 @@
 
 
 // The texture ids are separate variables; the static initialiser copies them into the list.
-u32 lbl_1_data_1380A8 = 0x10BF;
-u32 lbl_1_data_1380AC = 0x10C0;
-u32 lbl_1_data_1380B0 = 0xF95;
-u32 lbl_1_data_1380B4 = 0x1095;
-u32 lbl_1_data_1380B8 = 0x104A;
-u32 lbl_1_data_1380BC = 0xF94;
-u32 lbl_1_data_1380C0 = 0xF87;
-u32 lbl_1_data_1380C4 = 0x687;
-u32 lbl_1_data_1380C8 = 0xBDD;
+u32 lbl_1_data_1380A8 = FILE_mylife_system_save_load;
+u32 lbl_1_data_1380AC = FILE_mylife_system_save_load_file;
+u32 lbl_1_data_1380B0 = FILE_mylife_com_profile;
+u32 lbl_1_data_1380B4 = FILE_mylife_common_week;
+u32 lbl_1_data_1380B8 = FILE_mylife_common_number;
+u32 lbl_1_data_1380BC = FILE_mylife_directory_file;
+u32 lbl_1_data_1380C0 = FILE_mylife_system_option;
+u32 lbl_1_data_1380C4 = FILE_env_team_logo;
+u32 lbl_1_data_1380C8 = FILE_env_team_logo_bg;
 u32 idList1380CC[11] = { 0x1F, 0x647 };
 
 void LifeSaveMenu_InitStatics(void) {

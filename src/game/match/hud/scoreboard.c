@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -731,41 +732,41 @@ ImageAt_AE61C s_practiceAlt_AE61C[17] = {
     { 0, 0 },
 };
 FileImageAt_AE61C s_contest_AE61C[17] = {
-    { 0x1C7, 0x40001BE8, 0, 0 },
-    { 0x1C7, 0x40001C30, 0, 0 },
-    { 0x1C7, 0x40001C78, 0, 0 },
-    { 0x1C7, 0x40001CC0, 0, 0 },
-    { 0x1C7, 0x40001D08, 0, 0 },
-    { 0x1C7, 0x40001D50, 0, 0 },
-    { 0x1C7, 0x40001D98, 0, 0 },
-    { 0x1C7, 0x40001DE0, 0, 0 },
-    { 0x1C7, 0x40001E28, 0, 0 },
-    { 0x78, 0x400084E0, 0x1C7, 0x40000134 },
-    { 0x78, 0x40008498, 0x1C7, 0x40000130 },
-    { 0x78, 0x40008BF8, 0x1C7, 0x40000128 },
-    { 0x78, 0x40008C40, 0x1C7, 0x40000128 },
-    { 0x78, 0x40008AF4, 0x1C7, 0x4000012C },
-    { 0x78, 0x40008B3C, 0x1C7, 0x4000012C },
-    { 0x78, 0x40008B84, 0x1C7, 0x4000012C },
+    { FILE_env_camp_batting, 0x40001BE8, 0, 0 },
+    { FILE_env_camp_batting, 0x40001C30, 0, 0 },
+    { FILE_env_camp_batting, 0x40001C78, 0, 0 },
+    { FILE_env_camp_batting, 0x40001CC0, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D08, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D50, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D98, 0, 0 },
+    { FILE_env_camp_batting, 0x40001DE0, 0, 0 },
+    { FILE_env_camp_batting, 0x40001E28, 0, 0 },
+    { FILE_env_game, 0x400084E0, FILE_env_camp_batting, 0x40000134 },
+    { FILE_env_game, 0x40008498, FILE_env_camp_batting, 0x40000130 },
+    { FILE_env_game, 0x40008BF8, FILE_env_camp_batting, 0x40000128 },
+    { FILE_env_game, 0x40008C40, FILE_env_camp_batting, 0x40000128 },
+    { FILE_env_game, 0x40008AF4, FILE_env_camp_batting, 0x4000012C },
+    { FILE_env_game, 0x40008B3C, FILE_env_camp_batting, 0x4000012C },
+    { FILE_env_game, 0x40008B84, FILE_env_camp_batting, 0x4000012C },
     { 0, 0, 0, 0 },
 };
 FileImageAt_AE61C s_contestAlt_AE61C[17] = {
-    { 0x1C7, 0x40001BE8, 0, 0 },
-    { 0x1C7, 0x40001C30, 0, 0 },
-    { 0x1C7, 0x40001C78, 0, 0 },
-    { 0x1C7, 0x40001CC0, 0, 0 },
-    { 0x1C7, 0x40001D08, 0, 0 },
-    { 0x1C7, 0x40001D50, 0, 0 },
-    { 0x1C7, 0x40001D98, 0, 0 },
-    { 0x1C7, 0x40001DE0, 0, 0 },
-    { 0x1C7, 0x40001E28, 0, 0 },
-    { 0x78, 0x40008498, 0x1C7, 0x40000134 },
-    { 0x78, 0x400084E0, 0x1C7, 0x40000130 },
-    { 0x78, 0x40008AF4, 0x1C7, 0x40000128 },
-    { 0x78, 0x40008B3C, 0x1C7, 0x40000128 },
-    { 0x78, 0x40008B84, 0x1C7, 0x40000128 },
-    { 0x78, 0x40008BF8, 0x1C7, 0x4000012C },
-    { 0x78, 0x40008C40, 0x1C7, 0x4000012C },
+    { FILE_env_camp_batting, 0x40001BE8, 0, 0 },
+    { FILE_env_camp_batting, 0x40001C30, 0, 0 },
+    { FILE_env_camp_batting, 0x40001C78, 0, 0 },
+    { FILE_env_camp_batting, 0x40001CC0, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D08, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D50, 0, 0 },
+    { FILE_env_camp_batting, 0x40001D98, 0, 0 },
+    { FILE_env_camp_batting, 0x40001DE0, 0, 0 },
+    { FILE_env_camp_batting, 0x40001E28, 0, 0 },
+    { FILE_env_game, 0x40008498, FILE_env_camp_batting, 0x40000134 },
+    { FILE_env_game, 0x400084E0, FILE_env_camp_batting, 0x40000130 },
+    { FILE_env_game, 0x40008AF4, FILE_env_camp_batting, 0x40000128 },
+    { FILE_env_game, 0x40008B3C, FILE_env_camp_batting, 0x40000128 },
+    { FILE_env_game, 0x40008B84, FILE_env_camp_batting, 0x40000128 },
+    { FILE_env_game, 0x40008BF8, FILE_env_camp_batting, 0x4000012C },
+    { FILE_env_game, 0x40008C40, FILE_env_camp_batting, 0x4000012C },
     { 0, 0, 0, 0 },
 };
 /* top and bottom of the inning, and their places */
@@ -883,7 +884,7 @@ extern "C" void Scoreboard_SetState(Board_AE61C *self, void *arg1, void *arg2, u
     self->onBase[2] = onThird;
     self->view = view;
     NumberText_SetValue(self->inningNumber, self->inning, 1, 0);
-    Picture_Load(&self->half, 0x78, s_half_AE61C[self->isBottom]);
+    Picture_Load(&self->half, FILE_env_game, s_half_AE61C[self->isBottom]);
     Scoreboard_RefreshLamps(self);
     Scoreboard_SetBases((u8 *)self, 0, 0, 0, 0);
     self->windPanel->show(arg6 != 0);
@@ -895,93 +896,93 @@ extern "C" void Scoreboard_SetState(Board_AE61C *self, void *arg1, void *arg2, u
         SPRITE_AE61C(&self->half)->show(0);
         SPRITE_AE61C(&self->arrow)->show(0);
         Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
-        PLACE_AE61C(&self->board, 0x1C7, 0x40000124);
+        PLACE_AE61C(&self->board, FILE_env_camp_batting, 0x40000124);
     } else if (Practice_IsFullBatting() || Practice_IsFullPitching()) {
         self->inningNumber->show(0);
         SPRITE_AE61C(&self->half)->show(0);
         SPRITE_AE61C(&self->arrow)->show(0);
         Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
-        PLACE_AE61C(&self->board, 0x78, 0x40006554);
-        PLACE_AE61C(self->teamMark[0], 0x78, 0x40006558);
+        PLACE_AE61C(&self->board, FILE_env_game, 0x40006554);
+        PLACE_AE61C(self->teamMark[0], FILE_env_game, 0x40006558);
         Scoreboard_SetRuns((u8 *)self, 0, self->runs[0], 0x4000655C, 0x40006560);
     } else {
         MatchLoad_Get();
         if (MatchLoad_IsInQuickPlay()) {
             Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
-            PLACE_AE61C(&self->board, 0x78, 0x40006664);
-            PLACE_AE61C(self->inningNumber, 0x78, 0x4000664C);
-            PLACE_AE61C(&self->half, 0x78, s_halfPlaceWide_AE61C);
-            PLACE_AE61C(self->teamMark[0], 0x78, 0x4000663C);
-            PLACE_AE61C(self->teamMark[1], 0x78, 0x40006640);
-            Picture_Load(&self->arrow, 0x78, 0x400087A0);
-            PLACE_AE61C(&self->arrow, 0x78, s_arrowPlaceWide_AE61C[self->isBottom]);
+            PLACE_AE61C(&self->board, FILE_env_game, 0x40006664);
+            PLACE_AE61C(self->inningNumber, FILE_env_game, 0x4000664C);
+            PLACE_AE61C(&self->half, FILE_env_game, s_halfPlaceWide_AE61C);
+            PLACE_AE61C(self->teamMark[0], FILE_env_game, 0x4000663C);
+            PLACE_AE61C(self->teamMark[1], FILE_env_game, 0x40006640);
+            Picture_Load(&self->arrow, FILE_env_game, 0x400087A0);
+            PLACE_AE61C(&self->arrow, FILE_env_game, s_arrowPlaceWide_AE61C[self->isBottom]);
             Scoreboard_SetRuns((u8 *)self, 0, self->runs[0], 0x40006654, 0x40006658);
             Scoreboard_SetRuns((u8 *)self, 1, self->runs[1], 0x40006660, 0x4000665C);
             switch (inning) {
             case 1:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalWide_AE61C[0]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalWide_AE61C[0]);
                 break;
             case 2:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalWide_AE61C[1]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalWide_AE61C[1]);
                 break;
             case 3:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalWide_AE61C[2]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalWide_AE61C[2]);
                 break;
             default:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalWide_AE61C[3]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalWide_AE61C[3]);
                 break;
             }
             self->windPanel->show(0);
         } else if (self->view == 2) {
             Picture_SetData(&self->back, SurfBuilder_Build(self->imageSmall, 1));
-            PLACE_AE61C(&self->board, 0x78, 0x400489C8);
-            PLACE_AE61C(self->inningNumber, 0x78, 0x400489B0);
-            PLACE_AE61C(&self->half, 0x78, s_halfPlaceSmall_AE61C);
-            PLACE_AE61C(self->teamMark[0], 0x78, 0x400489A0);
-            PLACE_AE61C(self->teamMark[1], 0x78, 0x400489A4);
-            Picture_Load(&self->arrow, 0x78, 0x400495E8);
-            PLACE_AE61C(&self->arrow, 0x78, s_arrowPlaceSmall_AE61C[self->isBottom]);
+            PLACE_AE61C(&self->board, FILE_env_game, 0x400489C8);
+            PLACE_AE61C(self->inningNumber, FILE_env_game, 0x400489B0);
+            PLACE_AE61C(&self->half, FILE_env_game, s_halfPlaceSmall_AE61C);
+            PLACE_AE61C(self->teamMark[0], FILE_env_game, 0x400489A0);
+            PLACE_AE61C(self->teamMark[1], FILE_env_game, 0x400489A4);
+            Picture_Load(&self->arrow, FILE_env_game, 0x400495E8);
+            PLACE_AE61C(&self->arrow, FILE_env_game, s_arrowPlaceSmall_AE61C[self->isBottom]);
             Scoreboard_SetRuns((u8 *)self, 0, self->runs[0], 0x400489B8, 0x400489BC);
             Scoreboard_SetRuns((u8 *)self, 1, self->runs[1], 0x400489C0, 0x400489C4);
             switch (inning) {
             case 1:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalSmall_AE61C[0]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalSmall_AE61C[0]);
                 break;
             case 2:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalSmall_AE61C[1]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalSmall_AE61C[1]);
                 break;
             case 3:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalSmall_AE61C[2]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalSmall_AE61C[2]);
                 break;
             default:
-                Picture_Load(&self->ordinal, 0x78, s_ordinalSmall_AE61C[3]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinalSmall_AE61C[3]);
                 break;
             }
             Scoreboard_SetBases((u8 *)self, 1, self->onBase[0] != 0, self->onBase[1] != 0, self->onBase[2] != 0);
             self->windPanel->show(0);
         } else {
             Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
-            PLACE_AE61C(&self->board, 0x78, 0x40006510);
-            PLACE_AE61C(self->inningNumber, 0x78, 0x40006528);
-            PLACE_AE61C(&self->half, 0x78, s_halfPlace_AE61C);
-            PLACE_AE61C(self->teamMark[0], 0x78, 0x40006514);
-            PLACE_AE61C(self->teamMark[1], 0x78, 0x40006518);
-            Picture_Load(&self->arrow, 0x78, 0x40008758);
-            PLACE_AE61C(&self->arrow, 0x78, s_arrowPlace_AE61C[self->isBottom]);
+            PLACE_AE61C(&self->board, FILE_env_game, 0x40006510);
+            PLACE_AE61C(self->inningNumber, FILE_env_game, 0x40006528);
+            PLACE_AE61C(&self->half, FILE_env_game, s_halfPlace_AE61C);
+            PLACE_AE61C(self->teamMark[0], FILE_env_game, 0x40006514);
+            PLACE_AE61C(self->teamMark[1], FILE_env_game, 0x40006518);
+            Picture_Load(&self->arrow, FILE_env_game, 0x40008758);
+            PLACE_AE61C(&self->arrow, FILE_env_game, s_arrowPlace_AE61C[self->isBottom]);
             Scoreboard_SetRuns((u8 *)self, 0, self->runs[0], 0x4000652C, 0x40006534);
             Scoreboard_SetRuns((u8 *)self, 1, self->runs[1], 0x40006530, 0x40006538);
             switch (inning) {
             case 1:
-                Picture_Load(&self->ordinal, 0x78, s_ordinal_AE61C[0]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinal_AE61C[0]);
                 break;
             case 2:
-                Picture_Load(&self->ordinal, 0x78, s_ordinal_AE61C[1]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinal_AE61C[1]);
                 break;
             case 3:
-                Picture_Load(&self->ordinal, 0x78, s_ordinal_AE61C[2]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinal_AE61C[2]);
                 break;
             default:
-                Picture_Load(&self->ordinal, 0x78, s_ordinal_AE61C[3]);
+                Picture_Load(&self->ordinal, FILE_env_game, s_ordinal_AE61C[3]);
                 break;
             }
         }
@@ -1022,9 +1023,9 @@ s32 MatchLoad_IsOnField(void);
 #define ADD_IMAGES_AF1EC(table, target) \
     for (i = 0; table[i].image != 0; i++) { \
         if (table[i].place != 0) { \
-            SurfBuilder_AddFromFileAtPlace(target, 0x78, table[i].image, 0x78, table[i].place); \
+            SurfBuilder_AddFromFileAtPlace(target, FILE_env_game, table[i].image, FILE_env_game, table[i].place); \
         } else { \
-            SurfBuilder_AddFromFile(target, 0x78, table[i].image); \
+            SurfBuilder_AddFromFile(target, FILE_env_game, table[i].image); \
         } \
     }
 #define ADD_FILE_IMAGES_AF1EC(table, target) \
@@ -1044,7 +1045,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
     Screen_AttachNode(&self->root, (void *)self->parent);
     Screen_AttachNode(&self->board, (void *)&self->root);
     Pane_SetRoot(&self->board, 0);
-    PLACE_AE61C(&self->board, 0x78, 0x40006510);
+    PLACE_AE61C(&self->board, FILE_env_game, 0x40006510);
     Screen_AttachNode(&self->back, (void *)&self->board);
     Pane_SetRoot(&self->back, 0);
     if (Practice_IsFullBatting() || Practice_IsFullPitching()) {
@@ -1122,12 +1123,12 @@ extern "C" void Scoreboard_Build(void *arg0) {
     Pane_SetRoot(self->inningNumber, 0);
     NumberText_SetAlign(self->inningNumber, 1);
     NumberText_SetColor(self->inningNumber, 3);
-    PLACE_AE61C(self->inningNumber, 0x78, 0x40006528);
+    PLACE_AE61C(self->inningNumber, FILE_env_game, 0x40006528);
     Screen_AttachNode(&self->half, (void *)&self->board);
     Picture_SetAutoPos(&self->half, 0);
     Pane_SetRoot(&self->half, 0);
-    Picture_Load(&self->half, 0x78, s_half_AE61C[0]);
-    PLACE_AE61C(&self->half, 0x78, s_halfPlace_AE61C);
+    Picture_Load(&self->half, FILE_env_game, s_half_AE61C[0]);
+    PLACE_AE61C(&self->half, FILE_env_game, s_halfPlace_AE61C);
     for (i = 0; i < 2; i++) {
         self->score[i] = NumberText_Create(&self->board, 7, 2);
         Pane_SetRoot(self->score[i], 0);
@@ -1136,50 +1137,50 @@ extern "C" void Scoreboard_Build(void *arg0) {
     }
     Screen_AttachNode(&self->arrow, (void *)&self->board);
     Pane_SetRoot(&self->arrow, 0);
-    Picture_Load(&self->arrow, 0x78, 0x40008758);
-    PLACE_AE61C(&self->arrow, 0x78, s_arrowPlace_AE61C[0]);
+    Picture_Load(&self->arrow, FILE_env_game, 0x40008758);
+    PLACE_AE61C(&self->arrow, FILE_env_game, s_arrowPlace_AE61C[0]);
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->lampsA[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsA[i], 0);
-        Picture_Load(&self->lampsA[i], 0x78, 0x400083C0);
-        at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][0]);
+        Picture_Load(&self->lampsA[i], FILE_env_game, 0x400083C0);
+        at = Layout_GetPlace(FILE_env_game, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][0]);
         Pane_SetPosXY(&self->lampsA[i], at[0] + i * 13, at[1]);
     }
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(&self->lampsB[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsB[i], 0);
-        Picture_Load(&self->lampsB[i], 0x78, 0x40008408);
-        at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][1]);
+        Picture_Load(&self->lampsB[i], FILE_env_game, 0x40008408);
+        at = Layout_GetPlace(FILE_env_game, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][1]);
         Pane_SetPosXY(&self->lampsB[i], at[0] + i * 13, at[1]);
     }
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(&self->lampsC[i], (void *)&self->board);
         Pane_SetRoot(&self->lampsC[i], 0);
-        Picture_Load(&self->lampsC[i], 0x78, 0x40008450);
-        at = Layout_GetPlace(0x78, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][2]);
+        Picture_Load(&self->lampsC[i], FILE_env_game, 0x40008450);
+        at = Layout_GetPlace(FILE_env_game, s_lamps_AE61C[*(s8 *)Text_GetLanguage()][2]);
         Pane_SetPosXY(&self->lampsC[i], at[0] + i * 13, at[1]);
     }
     self->baseImage = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->baseImage, 0x78, 0x40049AFC);
+    SurfBuilder_AddGroup(self->baseImage, FILE_env_game, 0x40049AFC);
     Screen_AttachNode(&self->bases, (void *)&self->board);
     Picture_SetData(&self->bases, SurfBuilder_Build(self->baseImage, 1));
-    PLACE_AE61C(&self->bases, 0x78, 0x400489D8);
+    PLACE_AE61C(&self->bases, FILE_env_game, 0x400489D8);
     for (i = 0; i < 3; i++) {
         Screen_AttachNode(&self->runner[i], (void *)&self->bases);
-        Picture_Load(&self->runner[i], 0x78, 0x40049B38);
+        Picture_Load(&self->runner[i], FILE_env_game, 0x40049B38);
     }
-    PLACE_AE61C(&self->runner[0], 0x78, 0x400489CC);
-    PLACE_AE61C(&self->runner[1], 0x78, 0x400489D0);
-    PLACE_AE61C(&self->runner[2], 0x78, 0x400489D4);
+    PLACE_AE61C(&self->runner[0], FILE_env_game, 0x400489CC);
+    PLACE_AE61C(&self->runner[1], FILE_env_game, 0x400489D0);
+    PLACE_AE61C(&self->runner[2], FILE_env_game, 0x400489D4);
     self->windPanel = (Object_AE61C *)WindPanel_New(&self->board, self->owner);
     if (gAtBat[0x375D8] == 1) {
         if (Input_GetControllerType(0) == 0) {
-            at = Layout_GetPlace(0x78, 0x40049BDC);
+            at = Layout_GetPlace(FILE_env_game, 0x40049BDC);
         } else {
-            at = Layout_GetPlace(0x78, 0x40049BD8);
+            at = Layout_GetPlace(FILE_env_game, 0x40049BD8);
         }
     } else {
-        at = Layout_GetPlace(0x78, 0x400065D0);
+        at = Layout_GetPlace(FILE_env_game, 0x400065D0);
     }
     Pane_SetPosXY(self->windPanel, at[0], at[1]);
     self->windPanel->show(0);
@@ -1193,13 +1194,13 @@ extern "C" void Scoreboard_SetRuns(u8 *arg0, s32 index, u32 value, s32 msg, s32 
     s16 *xy;
 
     if (value < 10) {
-        xy = Layout_GetPlace(0x78, msg);
+        xy = Layout_GetPlace(FILE_env_game, msg);
         Pane_SetPosXY(((void **)(arg0 + 0x4F0))[index], xy[0], xy[1]);
         fn_1_A4334(((void **)(arg0 + 0x4F0))[index], 0x1B);
         fn_1_A433C(((u8 **)(arg0 + 0x4F0))[index], 0x1B);
         NumberText_SetValue(((void **)(arg0 + 0x4F0))[index], value, 1, 0);
     } else {
-        xy = Layout_GetPlace(0x78, overMsg);
+        xy = Layout_GetPlace(FILE_env_game, overMsg);
         Pane_SetPosXY(((void **)(arg0 + 0x4F0))[index], xy[0], xy[1]);
         fn_1_A4334(((void **)(arg0 + 0x4F0))[index], 0x11);
         fn_1_A433C(((u8 **)(arg0 + 0x4F0))[index], 0xE);
@@ -1228,25 +1229,25 @@ extern "C" void Scoreboard_RefreshLamps(void *arg0) {
         SPRITE_AE61C(&self->lampsC[i])->show(0);
     }
     if (SuccessMatch_IsChallenge()) {
-        LAMPS_AFFC4(s_lampsContest_AE61C, 0, 0x1C7, lampsA, countA, 2)
-        LAMPS_AFFC4(s_lampsContest_AE61C, 1, 0x1C7, lampsB, countB, 3)
+        LAMPS_AFFC4(s_lampsContest_AE61C, 0, FILE_env_camp_batting, lampsA, countA, 2)
+        LAMPS_AFFC4(s_lampsContest_AE61C, 1, FILE_env_camp_batting, lampsB, countB, 3)
     } else if (Practice_IsFullBatting() || Practice_IsFullPitching()) {
-        LAMPS_AFFC4(s_lampsPractice_AE61C, 0, 0x78, lampsA, countA, 2)
-        LAMPS_AFFC4(s_lampsPractice_AE61C, 1, 0x78, lampsB, countB, 3)
+        LAMPS_AFFC4(s_lampsPractice_AE61C, 0, FILE_env_game, lampsA, countA, 2)
+        LAMPS_AFFC4(s_lampsPractice_AE61C, 1, FILE_env_game, lampsB, countB, 3)
     } else {
         MatchLoad_Get();
         if (MatchLoad_IsInQuickPlay()) {
-            LAMPS_AFFC4(s_lampsWide_AE61C, 0, 0x78, lampsA, countA, 2)
-            LAMPS_AFFC4(s_lampsWide_AE61C, 1, 0x78, lampsB, countB, 3)
-            LAMPS_AFFC4(s_lampsWide_AE61C, 2, 0x78, lampsC, countC, 2)
+            LAMPS_AFFC4(s_lampsWide_AE61C, 0, FILE_env_game, lampsA, countA, 2)
+            LAMPS_AFFC4(s_lampsWide_AE61C, 1, FILE_env_game, lampsB, countB, 3)
+            LAMPS_AFFC4(s_lampsWide_AE61C, 2, FILE_env_game, lampsC, countC, 2)
         } else if (self->view == 2) {
-            LAMPS_AFFC4(s_lampsSmall_AE61C, 0, 0x78, lampsA, countA, 2)
-            LAMPS_AFFC4(s_lampsSmall_AE61C, 1, 0x78, lampsB, countB, 3)
-            LAMPS_AFFC4(s_lampsSmall_AE61C, 2, 0x78, lampsC, countC, 2)
+            LAMPS_AFFC4(s_lampsSmall_AE61C, 0, FILE_env_game, lampsA, countA, 2)
+            LAMPS_AFFC4(s_lampsSmall_AE61C, 1, FILE_env_game, lampsB, countB, 3)
+            LAMPS_AFFC4(s_lampsSmall_AE61C, 2, FILE_env_game, lampsC, countC, 2)
         } else {
-            LAMPS_AFFC4(s_lamps_AE61C, 0, 0x78, lampsA, countA, 2)
-            LAMPS_AFFC4(s_lamps_AE61C, 1, 0x78, lampsB, countB, 3)
-            LAMPS_AFFC4(s_lamps_AE61C, 2, 0x78, lampsC, countC, 2)
+            LAMPS_AFFC4(s_lamps_AE61C, 0, FILE_env_game, lampsA, countA, 2)
+            LAMPS_AFFC4(s_lamps_AE61C, 1, FILE_env_game, lampsB, countB, 3)
+            LAMPS_AFFC4(s_lamps_AE61C, 2, FILE_env_game, lampsC, countC, 2)
         }
     }
 }

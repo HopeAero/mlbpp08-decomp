@@ -1,5 +1,6 @@
 /* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/pane.h"
 #include "game/menu/ability_plate.h"
@@ -558,7 +559,8 @@ void SuccessStatusPanel_DrawPitching(void * self_) {
 
 /* Draws one picture of the breaking ball chart. */
 extern "C" void SuccessStatusPanel_DrawPitchPicture(u8 *arg0, s32 arg1) {
-    SurfBuilder_AddFromFileAt((void *)(((SuccessStatusPanel *)arg0)->unkB0), 0x109B, arg1, 0x148, ((SuccessStatusPanel *)arg0)->unk150);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessStatusPanel *)arg0)->unkB0), FILE_ScsParamPlate, arg1, 0x148,
+        ((SuccessStatusPanel *)arg0)->unk150);
     ((SuccessStatusPanel *)arg0)->unk14E |= 0x20;
 }
 
@@ -587,11 +589,12 @@ extern "C" void SuccessStatusPanel_DrawPitchName(u8 *arg0, s32 arg1, s32 arg2, s
     } else {
         id = lbl_1_data_53FB8[arg2 % 100];
     }
-    pos = Layout_GetPlace(0x109B, id);
+    pos = Layout_GetPlace(FILE_ScsParamPlate, id);
     if (arg3 >= 28) {
         arg3 = 27;
     }
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), 0x109B, lbl_1_data_53FE8[arg3], pos[0] + 0x149, ((SuccessStatusPanel *)arg0)->unk150 + pos[1]);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x9C)), FILE_ScsParamPlate, lbl_1_data_53FE8[arg3],
+        pos[0] + 0x149, ((SuccessStatusPanel *)arg0)->unk150 + pos[1]);
     ((SuccessStatusPanel *)arg0)->unk14E |= 1 << arg1;
 }
 
@@ -616,7 +619,7 @@ extern "C" void SuccessStatusPanel_DrawPitchLevel(Obj1FDAE8 *self, s32 idx, s32 
         i = 0;
         while (i < count) {
             if (ids[i] == 0) break;
-            SurfBuilder_AddFromFileAt((void *)self->res[idx], 0x109B, ids[i++], 0x148, self->y);
+            SurfBuilder_AddFromFileAt((void *)self->res[idx], FILE_ScsParamPlate, ids[i++], 0x148, self->y);
         }
         if (i != 0) {
             Picture_SetData((void *)self->spr[idx], (void *)((s32)SurfBuilder_Build((void *)self->res[idx], 1)));
@@ -957,7 +960,7 @@ extern "C" void SuccessAbilityList_LoadColors(u8 *arg0) {
     s32 *b = (s32 *)(arg0 + 0x148);
     s32 i;
     for (i = 0; i < 3; i++) {
-        a[0x52] = (s32)FileData_LoadPalette(0x10BC, lbl_1_data_54480[i]);
+        a[0x52] = (s32)FileData_LoadPalette(FILE_ScsPmPlayer, lbl_1_data_54480[i]);
         a++;
         *(s32 *)(q + 0x130) = 1;
         *(s32 **)(q + 0x134) = b;
@@ -993,7 +996,7 @@ extern "C" void SuccessAbilityList_ShowPage(u8 *arg0) {
         p->xF8 = 0;
     }
     p->xF8 = (V *)SurfBuilder_Create(0x40);
-    SuccessWindow_DrawPictureList(p->xFC, (s32)p->xF8, 0x10BC, ((u8 (*)[0xC0])lbl_1_data_540A0)[p->xF4]);
+    SuccessWindow_DrawPictureList(p->xFC, (s32)p->xF8, FILE_ScsPmPlayer, ((u8 (*)[0xC0])lbl_1_data_540A0)[p->xF4]);
     for (i = 0; i < 6; i++) {
         p->x118[i]->v10(0);
         if (p->x100[i] != 0) {
@@ -1018,11 +1021,13 @@ extern "C" void SuccessAbilityList_ShowPage(u8 *arg0) {
     }
     SuccessAbilityList_DrawAtLayout((u8 *)p, 0, id, 0x400106D8);
     if ((*(u8 **)&gGameState)[0x2B8] <= 1) {
-        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x15, 0x48);
-        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CF, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], FILE_ScsButton, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x15, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], FILE_ScsButton,
+            ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CF, 0x48);
     } else {
-        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x1A, 0x48);
-        SurfBuilder_AddFromFileAt((void *)p->x100[0], 0x10E5, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CC, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], FILE_ScsButton, ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(0)), 0x1A, 0x48);
+        SurfBuilder_AddFromFileAt((void *)p->x100[0], FILE_ScsButton,
+            ((s32 (*)(s32))SuccessWindow_GetButtonPicture)((s32)(1)), 0x1CC, 0x48);
     }
     SuccessAbilityList_ShowLayer((u8 *)p, 0);
     for (j = 0; j < 40; j++) {
@@ -1081,28 +1086,28 @@ extern "C" void SuccessAbilityList_PlacePlate(u8 *arg0, s32 arg1, s32 arg2, s32 
 #pragma cplusplus reset
 /* Draws one picture of its own set on a layer. */
 void SuccessAbilityList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543A0[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), FILE_ScsPmPlayer, lbl_1_data_543A0[arg2], arg3, arg4);
 }
 
 /* Draws one picture of the common set on a layer. */
 void SuccessAbilityList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0xEF5, lbl_1_data_543A0[arg2], arg3, arg4);
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), FILE_ScsDispBase1, lbl_1_data_543A0[arg2], arg3, arg4);
 }
 
 /* Draws a small piece of its own set on a layer. */
 void SuccessAbilityList_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), FILE_ScsPmPlayer, lbl_1_data_543B8[arg2], arg3, arg4);
 }
 
 /* Draws the plate of an illness or a growth type. */
 void SuccessAbilityList_DrawStatePlate(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0xEF5, lbl_1_data_543B8[arg2], arg3, arg4);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), FILE_ScsDispBase1, lbl_1_data_543B8[arg2], arg3, arg4);
 }
 
 /* Draws a small piece at a place of the layout. */
 void SuccessAbilityList_DrawAtLayout(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s16 *p = Layout_GetPlace(0x10BC, arg3);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), 0x10BC, lbl_1_data_543B8[arg2], p[0], p[1]);
+    s16 *p = Layout_GetPlace(FILE_ScsPmPlayer, arg3);
+    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + arg1 * 4 + 0x100)), FILE_ScsPmPlayer, lbl_1_data_543B8[arg2], p[0], p[1]);
 }
 
 #pragma cplusplus on
@@ -1311,13 +1316,13 @@ extern "C" void SuccessAbilityList_DrawHittingZone(u8 *arg0, s32 mode) {
         } else {
             pos[i] = (s16 *)0x400308D4;
         }
-        pos[i] = Layout_GetPlace(0x10BC, (s32)pos[i]);
+        pos[i] = Layout_GetPlace(FILE_ScsPmPlayer, (s32)pos[i]);
     }
     x0 = pos[0][0];
     y0 = pos[0][1];
     dx = pos[1][0] - x0;
     dy = pos[2][1] - y0;
-    pos[0] = Layout_GetPlace(0x10BC, 0x400106C8);
+    pos[0] = Layout_GetPlace(FILE_ScsPmPlayer, 0x400106C8);
     bx = x0 + pos[0][0];
     by = y0 + pos[0][1] - 7;
     if (mode == 0) {

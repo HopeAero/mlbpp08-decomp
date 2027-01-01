@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -1963,7 +1964,7 @@ extern "C" void *HomeRunMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma dont_inline reset
 
-const s32 file32FB94[1] = { 0x33F };
+const s32 file32FB94[1] = { FILE_env_homerun_mainmenu };
 void fn_1_32FB94(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)file32FB94, 1);
     Screen_SetState(arg0, 2);
@@ -2013,14 +2014,14 @@ void HomeRunMenu_Update(u8 *self) {
         if (--((HomeRunMenu *)self)->unk2948 < 0) {
             ((HomeRunMenu *)self)->unk2948 = 4;
         }
-        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (++((HomeRunMenu *)self)->unk2948 >= 5) {
             ((HomeRunMenu *)self)->unk2948 = 0;
         }
-        p = Layout_GetPlace(0x33f, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsAcceptPressed(0) != 0) {
         switch (((HomeRunMenu *)self)->unk2948) {
@@ -2154,7 +2155,7 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         NumberText_SetValue(((HomeRunMenu *)self)->unk2C54, (s32)(3.2808f * (f32)HomeRunMode_GetRanking()[0x1a]), 1, 0);
         NumberText_SetValue(((HomeRunMenu *)self)->unk2C58, *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
         ((HomeRunMenu *)self)->unk2948 = 0;
-        p = Layout_GetPlace(0x33f, ((HomeRunMenu *)self)->unk3D74);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((HomeRunMenu *)self)->unk3D74);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
         HomeRunMode_GetSettings()[0x14] = 1;
         HomeRunMenu_ShadeOptions(self);
@@ -2242,36 +2243,36 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     self->x3d60[7] = a[7];
     self->x3d60[8] = a[8];
     self->x3d60[9] = a[9];
-    Screen_AddPicture(self, 0x33F, b[0], 1);
-    Screen_AddTitle(self, 0x33F, b[1]);
-    Screen_AddPicture(self, 0x33F, b[2], 1);
+    Screen_AddPicture(self, FILE_env_homerun_mainmenu, b[0], 1);
+    Screen_AddTitle(self, FILE_env_homerun_mainmenu, b[1]);
+    Screen_AddPicture(self, FILE_env_homerun_mainmenu, b[2], 1);
     for (i = 0; i < 3; i++) {
-        Picture_Load(self->x2950[i], 0x33F, b[3 + i]);
+        Picture_Load(self->x2950[i], FILE_env_homerun_mainmenu, b[3 + i]);
         Screen_AttachNode(self->x2950[i], (void *)Screen_GetLayer(self, 0xA));
         Pane_SetRoot(self->x2950[i], 0);
         V(self->x2950[i])->vf10(1);
     }
     for (i = 0; i < 3; i++) V(self->x2950[i])->vf10(1);
     for (i = 0; i < 5; i++) {
-        s16 *p = Layout_GetPlace(0x33F, self->x3d60[i]);
-        Picture_Load(self->x2c60[i], 0x33F, 0x400006B4);
+        s16 *p = Layout_GetPlace(FILE_env_homerun_mainmenu, self->x3d60[i]);
+        Picture_Load(self->x2c60[i], FILE_env_homerun_mainmenu, 0x400006B4);
         Screen_AttachNode(self->x2c60[i], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(self->x2c60[i], 0);
         V(self->x2c60[i])->vf10(1);
         Pane_SetPosXY(self->x2c60[i], p[0], p[1]);
     }
     for (i = 0; i < 2; i++) {
-        self->x3d98[i] = ((s32 (*)(s32, s32))FileData_LoadPalette)(0x33F, c[i]);
+        self->x3d98[i] = ((s32 (*)(s32, s32))FileData_LoadPalette)(FILE_env_homerun_mainmenu, c[i]);
         self->x3d88[i].n = 1;
         self->x3d88[i].p = &self->x3d98[i];
         Picture_SetPalettes(self->x3c60, &self->x3d88[i]);
     }
     for (i = 0; i < 5; i++) {
         if (Input_GetControllerType(0) == 0) {
-            if (i == 4) Picture_Load(self->x3160[i], 0x33F, b[11]);
-            else Picture_Load(self->x3160[i], 0x33F, b[6 + i]);
+            if (i == 4) Picture_Load(self->x3160[i], FILE_env_homerun_mainmenu, b[11]);
+            else Picture_Load(self->x3160[i], FILE_env_homerun_mainmenu, b[6 + i]);
         } else {
-            Picture_Load(self->x3160[i], 0x33F, b[6 + i]);
+            Picture_Load(self->x3160[i], FILE_env_homerun_mainmenu, b[6 + i]);
         }
         Screen_AttachNode(self->x3160[i], (void *)Screen_GetLayer(self, 0xB));
         Pane_SetRoot(self->x3160[i], 0);
@@ -2279,8 +2280,8 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     }
     {
         s32 n = Input_GetControllerType(0);
-        Picture_Load(self->x3660[0], 0x33F, 0x400959AC);
-        Picture_Load(self->x3660[1], 0x33F, 0x400959F4);
+        Picture_Load(self->x3660[0], FILE_env_homerun_mainmenu, 0x400959AC);
+        Picture_Load(self->x3660[1], FILE_env_homerun_mainmenu, 0x400959F4);
         for (i = 0; i < 2; i++) {
             Screen_AttachNode(self->x3660[i], (void *)Screen_GetLayer(self, 0xB));
             Pane_SetRoot(self->x3660[i], 0);
@@ -2294,16 +2295,16 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     s32 e[2] = { 2, 3 };
     for (i = 0; i < 2; i++) {
         s16 *p;
-        Picture_Load(self->x3860[i], 0x33F, 0x400006FC);
+        Picture_Load(self->x3860[i], FILE_env_homerun_mainmenu, 0x400006FC);
         Pane_SetRoot(self->x3860[i], 0);
         Screen_AttachNode(self->x3860[i], self->x3a60);
-        p = Layout_GetPlace(0x33F, a[5 + e[i]]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, a[5 + e[i]]);
         Pane_SetPosXY(self->x3860[i], p[0], p[1]);
     }
     {
-        s16 *p = Layout_GetPlace(0x33F, self->x3d60[5 + self->x2948]);
+        s16 *p = Layout_GetPlace(FILE_env_homerun_mainmenu, self->x3d60[5 + self->x2948]);
         Screen_AttachNode(self->x3c60, self->x3a60);
-        Picture_Load(self->x3c60, 0x33F, 0x400009C0);
+        Picture_Load(self->x3c60, FILE_env_homerun_mainmenu, 0x400009C0);
         Pane_SetRoot(self->x3c60, 0);
         Node_SetAlpha(self->x3c60, 1.0f);
         Pane_SetPosXY(self->x3c60, p[0], p[1]);
@@ -2313,7 +2314,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
     Pane_SetRoot(self->x3a60, 0);
     V(self->x3a60)->vf10(1);
     HomeRunMenu_ShadeOptions((u8 *)self);
-    st.a = 0x33F;
+    st.a = FILE_env_homerun_mainmenu;
     st.h0 = 0;
     st.h1 = 0;
     st.h2 = 0x11;
@@ -2329,7 +2330,7 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
         self->x2c50[i] = (O330568 *)NumberText_CreateWithStyle((void *)Screen_GetLayer(self, 0xD), &st, f[i]);
         Pane_SetRoot(self->x2c50[i], 0);
         NumberText_SetAlign(self->x2c50[i], 1);
-        p = Layout_GetPlace(0x33F, a[10 + i]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, a[10 + i]);
         Pane_SetPosXY(self->x2c50[i], p[0], p[1]);
         self->x2c50[i]->vf10(1);
         Screen_AttachNode(self->x2c50[i], (void *)Screen_GetLayer(self, 0xA));

@@ -1,5 +1,6 @@
 /* Functions from 0x00699E74 to 0x0069FDB8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
@@ -326,7 +327,7 @@ extern "C" void FinanceReportPage_Build(void *arg0) {
         void *r = FinanceDisplay_New(*(void **)((u8 *)arg0 + 0xE8), (void *)i);
         *(void **)((u8 *)arg0 + 0xDC) = r;
         Pane_SetRoot(r, 0);
-        SeasonLayout_GetPicturePosition(local10, 0x949, *q);
+        SeasonLayout_GetPicturePosition(local10, FILE_season_money, *q);
         Pane_SetPos(*(void **)((u8 *)arg0 + 0xDC), local10);
         arg0 = (u8 *)arg0 + 4;
         q++;
@@ -524,25 +525,25 @@ extern "C" void FinanceReportTitle_Build(void *arg0) {
     u8 *d = ((u8 *)lbl_1_data_15F790);
     u8 local10[16] __attribute__((aligned(16)));
     SeasonHelp_SetControllerButton(arg0);
-    PageArrows_MoveIconsToLayout(arg0, 0x949, (s32 *)(d + 0x78));
-    SeasonHelpArrows_SetButtonPositions(arg0, 0x949, (s32 *)(d + 0x80));
+    PageArrows_MoveIconsToLayout(arg0, FILE_season_money, (s32 *)(d + 0x78));
+    SeasonHelpArrows_SetButtonPositions(arg0, FILE_season_money, (s32 *)(d + 0x80));
     *(void **)(p + 0x160) = Window_New(arg0);
     Pane_SetRoot(*(void **)(p + 0x160), 0);
     Window_SetImmediateDraw(*(void **)(p + 0x160), 0);
-    Window_AddPicture(*(void **)(p + 0x160), 0x949, *(void **)d, 0, 0);
+    Window_AddPicture(*(void **)(p + 0x160), FILE_season_money, *(void **)d, 0, 0);
     if (*(s32 *)(p + 0x168) == 2) {
-        Window_AddTextArray(*(void **)(p + 0x160), 0x949, d + 0x68, 2, 0, 0);
+        Window_AddTextArray(*(void **)(p + 0x160), FILE_season_money, d + 0x68, 2, 0, 0);
     } else {
         s32 off = *(s32 *)(p + 0x168) * 4;
         u8 *a = d + 8;
-        Window_AddPicture(*(void **)(p + 0x160), 0x949, *(void **)(a + off), 0x949, *(s32 *)(d + 0x70));
+        Window_AddPicture(*(void **)(p + 0x160), FILE_season_money, *(void **)(a + off), FILE_season_money, *(s32 *)(d + 0x70));
     }
     Window_FlushBatch(*(void **)(p + 0x160));
     *(void **)(p + 0x164) = PaletteWindow_New(arg0);
     Pane_SetRoot(*(void **)(p + 0x164), 0);
     {
         s32 *b = (s32 *)(d + 0x88);
-        SeasonLayout_GetPicturePosition(local10, 0x949, b[*(s32 *)(p + 0x168)]);
+        SeasonLayout_GetPicturePosition(local10, FILE_season_money, b[*(s32 *)(p + 0x168)]);
     }
     Pane_SetPos(*(void **)(p + 0x164), local10);
     if (*(s32 *)(p + 0x168) == 2) {
@@ -559,14 +560,14 @@ s32 Finance_GetMoney(void *);
 s32 Finance_GetMonthlyItem(void *, s32);
 void MonthTitle_Show(void *arg0, s32 arg1) {
     Window_Clear(*(void **)((u8 *)arg0 + 0x164));
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), 0x949, gMonthTitlePictures[arg1], 0, 0);
+    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), FILE_season_money, gMonthTitlePictures[arg1], 0, 0);
 }
 
 extern void *lbl_1_data_15F7D0[];
 /* Shows the year as the title of the accounts. */
 void YearTitle_Show(void *arg0, s32 arg1) {
     Window_Clear(*(void **)((u8 *)arg0 + 0x164));
-    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), 0x949, lbl_1_data_15F7D0[arg1], 0, 0);
+    Window_AddPicture(*(void **)((u8 *)arg0 + 0x164), FILE_season_money, lbl_1_data_15F7D0[arg1], 0, 0);
 }
 
 /* Classifies the current balance using the finance thresholds. */

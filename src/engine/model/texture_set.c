@@ -71,8 +71,8 @@ static inline void releaseHandle(void **handle) {
 }
 
 typedef struct { u8 r, g, b, a; } Color_80015DFC; struct Palette_80015DFC; extern Color_80015DFC Palette_GetColor(const struct Palette_80015DFC *, s32);
-void Palette_GetFileColor(void* arg0, s32 arg1, s32 arg2) {
-    Palette_GetColor((const struct Palette_80015DFC *)FileData_LoadPalette((s32)arg0, arg1), arg2);
+void Palette_GetFileColor(void* file, s32 offset, s32 arg2) {
+    Palette_GetColor((const struct Palette_80015DFC *)FileData_LoadPalette((s32)file, offset), arg2);
 }
 /* one RGB5A3 palette entry, read back as an RGBA colour */
 #pragma push

@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -442,37 +443,37 @@ void ReplayOverlay_Build(void * self_, s32 parent) {
     s16 *q;
     if (*(s32 *)(self + 0x38) == 0) {
         Screen_AttachNode(self + 0x40, (void *)parent);
-        Picture_Load(self + 0x40, 0x64A, 0x400108B0);
+        Picture_Load(self + 0x40, FILE_herodemo, 0x400108B0);
         Node_SetAlpha(self + 0x40, *(f32 *)(self + 0x548));
         *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(self + 0x3C), 0x64A, 0x40010808);
+        SurfBuilder_AddGroup(*(void **)(self + 0x3C), FILE_herodemo, 0x40010808);
         Screen_AttachNode(self + 0x140, (void *)parent);
         Picture_SetData(self + 0x140, SurfBuilder_Build(*(void **)(self + 0x3C), 1));
         Pane_SetX(self + 0x140, 800.0f);
     }
     Screen_AttachNode(self + 0x240, (void *)parent);
     if (*(u32 *)(self + 0x38) <= 1) {
-        Picture_Load(self + 0x240, 0x64A, 0x40010844);
+        Picture_Load(self + 0x240, FILE_herodemo, 0x40010844);
     } else {
-        Picture_Load(self + 0x240, 0x78, 0x40009E24);
+        Picture_Load(self + 0x240, FILE_env_game, 0x40009E24);
     }
     Screen_AttachNode(self + 0x340, (void *)parent);
-    Picture_Load(self + 0x340, 0x78, 0x400D7C50);
-    p = Layout_GetPlace(0x78, 0x400D7BA4);
+    Picture_Load(self + 0x340, FILE_env_game, 0x400D7C50);
+    p = Layout_GetPlace(FILE_env_game, 0x400D7BA4);
     Pane_SetX(self + 0x340, p[0]);
     Pane_SetY(self + 0x340, p[1]);
     Screen_AttachNode(self + 0x440, (void *)((self + 0x340)));
     Pane_SetRoot(self + 0x440, 0);
     if (Input_GetControllerType(0) == 0) {
-        Picture_Load(self + 0x440, 0x1F, 0x400A8A94);
+        Picture_Load(self + 0x440, FILE_env_common, 0x400A8A94);
     } else if (Input_GetControllerType(0) == 1) {
-        Picture_Load(self + 0x440, 0x1F, 0x400A8B6C);
+        Picture_Load(self + 0x440, FILE_env_common, 0x400A8B6C);
     } else if (Input_GetControllerType(0) == 2) {
-        Picture_Load(self + 0x440, 0x1F, 0x400A8E84);
+        Picture_Load(self + 0x440, FILE_env_common, 0x400A8E84);
     } else {
-        Picture_Load(self + 0x440, 0x1F, 0x400A8430);
+        Picture_Load(self + 0x440, FILE_env_common, 0x400A8430);
     }
-    q = Layout_GetPlace(0x78, 0x400D7BA0);
+    q = Layout_GetPlace(FILE_env_game, 0x400D7BA0);
     Pane_SetX(self + 0x440, q[0]);
     Pane_SetY(self + 0x440, q[1]);
 }
@@ -668,9 +669,9 @@ void HomeRunPanel_Refresh(u8 *self) {
         }
     }
     if (n == 1) {
-        Picture_Load(self + 0x2D0, 0x5A8, 0x400003B8);
+        Picture_Load(self + 0x2D0, FILE_env_homerun_game, 0x400003B8);
     } else {
-        Picture_Load(self + 0x2D0, 0x5A8, 0x400002AC);
+        Picture_Load(self + 0x2D0, FILE_env_homerun_game, 0x400002AC);
     }
     V10_A0DC4(*(void **)(self + 0x3FC), 1);
     NumberText_SetValue(*(void **)(self + 0x3FC), n, 1, 0);
@@ -735,15 +736,15 @@ void HomeRunPanel_Build(void *self_) {
     Screen_AttachNode(self->xE0, (void *)self);
     Pane_SetRoot(self->xE0, 0);
     self->x1C0 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->x1C0, 0x5A8, 0x4000021C);
-    SurfBuilder_AddFromFile(self->x1C0, 0x5A8, 0x40000264);
+    SurfBuilder_AddFromFile(self->x1C0, FILE_env_homerun_game, 0x4000021C);
+    SurfBuilder_AddFromFile(self->x1C0, FILE_env_homerun_game, 0x40000264);
     Screen_AttachNode(self->x1D0, (void *)self->xE0);
     Pane_SetRoot(self->x1D0, 0);
     Picture_SetData(self->x1D0, SurfBuilder_Build(self->x1C0, 1));
     Screen_AttachNode(self->x2D0, (void *)self->xE0);
     Pane_SetRoot(self->x2D0, 0);
-    Picture_Load(self->x2D0, 0x5A8, 0x400002AC);
-    self->x3D0.a = 0x78;
+    Picture_Load(self->x2D0, FILE_env_homerun_game, 0x400002AC);
+    self->x3D0.a = FILE_env_game;
     self->x3D0.b = 0;
     self->x3D0.c = 0;
     self->x3D0.d = 0x11;
@@ -757,12 +758,12 @@ void HomeRunPanel_Build(void *self_) {
         self->x3EC[i] = NumberText_CreateWithStyle(self->xE0, &self->x3D0, 3);
         Pane_SetRoot(self->x3EC[i], 0);
         ((s32 (*)())NumberText_SetAlign)(self->x3EC[i], 1);
-        pos = Layout_GetPlace(0x5A8, lbl_1_data_AA30[i]);
+        pos = Layout_GetPlace(FILE_env_homerun_game, lbl_1_data_AA30[i]);
         Pane_SetPosXY(self->x3EC[i], pos[0], pos[1]);
     }
     self->x400 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(self->x400, 0x5A8, 0x400002F4);
-    SurfBuilder_AddFromFile(self->x400, 0x5A8, 0x4000033C);
+    SurfBuilder_AddFromFile(self->x400, FILE_env_homerun_game, 0x400002F4);
+    SurfBuilder_AddFromFile(self->x400, FILE_env_homerun_game, 0x4000033C);
 }
 
 extern void Pane_Update(void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -922,13 +923,13 @@ extern "C" void ScoreLine_Build(void *self_) {
     Math_ClearVec4(&v);
     self->xE4 = Window_New(self);
     Pane_SetRoot(self->xE4, 0);
-    Window_AddPanelByIds(self->xE4, 0x698, titlePlace, titleSize, 0, 0);
+    Window_AddPanelByIds(self->xE4, FILE_season_match, titlePlace, titleSize, 0, 0);
     self->xDC = (void *)Node_AddChild(self);
     for (i = 0; i < 2; i++) {
         name = SeasonTeamCell_New(self->xDC, 1, 0);
         self->xF0[i] = name;
         Pane_SetRoot(name, 0);
-        Layout_LoadPoint(&v, 0x698, namePlaces[i]);
+        Layout_LoadPoint(&v, FILE_season_match, namePlaces[i]);
         Pane_SetPos(name, &v);
     }
     for (side = 0; side < 2; side++) {
@@ -937,9 +938,9 @@ extern "C" void ScoreLine_Build(void *self_) {
         Screen_AttachNode(picture, self->xDC);
         Pane_SetRoot(picture, 0);
         Picture_SetAutoPos(picture, 0);
-        Layout_LoadPoint(&v, 0x698, sidePlace);
+        Layout_LoadPoint(&v, FILE_season_match, sidePlace);
         Pane_SetPos(picture, &v);
-        Picture_Load(picture, 0x698, sidePictures_153F68[side]);
+        Picture_Load(picture, FILE_season_match, sidePictures_153F68[side]);
         vis5F5DCC(picture, 0);
     }
     ScoreLine_ShowSideMark((u8 *)self, 1);
@@ -958,7 +959,7 @@ extern "C" void ScoreLine_Build(void *self_) {
     Pane_SetRoot(dash, 0);
     NumberText_SetAlign(dash, 1);
     NumberText_SetSymbol(dash, 0xC);
-    Layout_LoadPoint(&v, 0x698, dashPlace);
+    Layout_LoadPoint(&v, FILE_season_match, dashPlace);
     Pane_SetPos(dash, &v);
     Node_SetDrawPassTree(self->xE0, 8);
 }
@@ -1025,20 +1026,20 @@ extern "C" void ScoreLine_ShowResult(u8 *arg0, u32 arg1, u32 arg2) {
 extern "C" void ScoreLine_SetNumbers(u8 *arg0, u32 arg1, u32 arg2) {
     if (arg1 >= 10) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x698, numberPlaces_153F88[1]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[1]);
         Pane_SetPos(*(void **)(arg0 + 0xF8), v);
     } else {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x698, numberPlaces_153F88[2]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[2]);
         Pane_SetPos(*(void **)(arg0 + 0xF8), v);
     }
     if (arg2 >= 10) {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x698, numberPlaces_153F88[4]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[4]);
         Pane_SetPos(*(void **)(arg0 + 0xFC), v);
     } else {
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, 0x698, numberPlaces_153F88[5]);
+        SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[5]);
         Pane_SetPos(*(void **)(arg0 + 0xFC), v);
     }
     NumberText_SetValue(*(void **)(arg0 + 0xF8), Math_LimitRange(0, arg1, 99), 1, 0);
@@ -9224,7 +9225,7 @@ extern "C" void StandingsTable_Build(Obj605F00 *arg0, void *arg1) {
     s32 i;
     arg0->m_BC = PageScrollList_New(arg0, arg1, 0);
     f32 pos[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(pos, 0xD2F, lbl_1_data_154AE0[0]);
+    SeasonLayout_GetPicturePosition(pos, FILE_season_team_stats_order, lbl_1_data_154AE0[0]);
     Pane_SetPos(ScrollListBase_GetContentNode(arg0->m_BC), pos);
     MatchStadiums ids = *(MatchStadiums *)lbl_1_rodata_3EB30;
     p = (VObj606088 **)arg0;
@@ -9236,8 +9237,8 @@ extern "C" void StandingsTable_Build(Obj605F00 *arg0, void *arg1) {
     }
     arg0->m_38 = StandingsRow_New(arg1, 0, 0);
     Pane_SetRoot(arg0->m_38, 0);
-    PageScrollList_InitByIds(arg0->m_BC, 9, 0x20, 0xD2F, lbl_1_data_154AE0);
-    ScrollListBase_AddScrollBarByIds(arg0->m_BC, 0xD2F, lbl_1_data_154AE8, 1);
+    PageScrollList_InitByIds(arg0->m_BC, 9, 0x20, FILE_season_team_stats_order, lbl_1_data_154AE0);
+    ScrollListBase_AddScrollBarByIds(arg0->m_BC, FILE_season_team_stats_order, lbl_1_data_154AE8, 1);
     q = (VObj606088 **)arg0;
     for (i = 0; i < 0x20; i++) {
         ScrollListBase_AddRowNode(arg0->m_BC, q[0xF], 1);

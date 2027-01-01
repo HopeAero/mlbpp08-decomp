@@ -1,5 +1,6 @@
 /* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -1567,14 +1568,14 @@ extern "C" void SuccessItemMenu_Build(void *arg0) {
     if (m != 0) {
         ((s32 (*)(s32, s32))SuccessWindow_AddTitleBar)((s32)(m), (s32)(p->text));
     }
-    SurfBuilder_AddFromFileAt((void *)p->text, 0x10E8, 0x40009430, 0, 0);
-    SurfBuilder_AddGroupAt((void *)p->text, 0x10E8, 0x40000C08, 0, 0);
+    SurfBuilder_AddFromFileAt((void *)p->text, FILE_ScsItemUse, 0x40009430, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text, FILE_ScsItemUse, 0x40000C08, 0, 0);
     p->w[0] = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->font), (s32)((s32)SurfBuilder_Build((void *)p->text, 1)), (s32)(0));
     ((s32 (*)(s32, s32))Pane_SetRoot)((s32)(p->w[0]), (s32)(1));
     p->text2 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt((void *)p->text2, 0x10E8, 0x40001134, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text2, FILE_ScsItemUse, 0x40001134, 0, 0);
     SuccessWindow_DrawButton(2, p->text2, 0x139, 0x93);
-    SurfBuilder_AddGroupAt((void *)p->text2, 0x10E8, 0x40001134, 0, 0);
+    SurfBuilder_AddGroupAt((void *)p->text2, FILE_ScsItemUse, 0x40001134, 0, 0);
     SuccessWindow_DrawButton(5, p->text2, 0x189, 0x93);
     p->pic = ((s32 (*)(s32, s32, s32))Picture_AddFromImage)((s32)(p->w[0]), (s32)((s32)SurfBuilder_Build((void *)p->text2, 1)), (s32)(0));
     for (i = 1; i <= 3; i++) {

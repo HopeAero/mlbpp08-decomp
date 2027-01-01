@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/match/hud/types.h"
@@ -643,9 +644,9 @@ extern "C" void BatterPanel_UpdateSwingSign(u8 *arg0) {
         } else if (gAtBat[0x3767C] != 0) {
             ((VCallObjA9020 *)(arg0 + 0x510))->vf10(1);
             if (*(s32 *)(gAtBat + 0x37654) == 8) {
-                Picture_Load(arg0 + 0x510, 0x78, 0x4000983C);
+                Picture_Load(arg0 + 0x510, FILE_env_game, 0x4000983C);
             } else {
-                Picture_Load(arg0 + 0x510, 0x78, 0x400097F4);
+                Picture_Load(arg0 + 0x510, FILE_env_game, 0x400097F4);
             }
         } else {
             ((VCallObjA9020 *)(arg0 + 0x510))->vf10(0);
@@ -690,7 +691,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Pane_SetRoot(&self->recordNode, 0);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
-            pos = Layout_GetPlace(0x78, 0x40048974);
+            pos = Layout_GetPlace(FILE_env_game, 0x40048974);
             self->places[0].x = pos[0];
             self->places[0].y = pos[1] - 9.0f;
             self->places[1].x = pos[0];
@@ -698,18 +699,18 @@ extern "C" void BatterPanel_Build(void *arg0) {
             self->places[4].x = 0.0f;
             self->places[4].y = 0.0f;
         } else {
-            pos = Layout_GetPlace(0x78, 0x4000659C);
+            pos = Layout_GetPlace(FILE_env_game, 0x4000659C);
             self->places[0].x = pos[0];
             self->places[0].y = pos[1];
-            pos = Layout_GetPlace(0x78, 0x400065A0);
+            pos = Layout_GetPlace(FILE_env_game, 0x400065A0);
             self->places[1].x = pos[0];
             self->places[1].y = pos[1];
-            pos = Layout_GetPlace(0x78, 0x40048974);
+            pos = Layout_GetPlace(FILE_env_game, 0x40048974);
             self->places[4].x = pos[0];
             self->places[4].y = pos[1];
         }
     } else {
-        pos = Layout_GetPlace(0x344, 0x4005279C);
+        pos = Layout_GetPlace(FILE_env_fast, 0x4005279C);
         self->places[0].x = pos[0];
         self->places[0].y = pos[1];
         self->places[1].x = pos[0];
@@ -720,11 +721,11 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Pane_SetPosXY(&self->recordNode, self->places[0].x, self->places[0].y);
     self->recordTexture = SurfBuilder_Create(0x40);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-        SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x40009434);
-        SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400097B8);
+        SurfBuilder_AddGroup(self->recordTexture, FILE_env_game, 0x40009434);
+        SurfBuilder_AddGroup(self->recordTexture, FILE_env_game, 0x400097B8);
     } else {
-        SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400096B4);
-        SurfBuilder_AddGroup(self->recordTexture, 0x78, 0x400097B8);
+        SurfBuilder_AddGroup(self->recordTexture, FILE_env_game, 0x400096B4);
+        SurfBuilder_AddGroup(self->recordTexture, FILE_env_game, 0x400097B8);
     }
     Screen_AttachNode(&self->recordBack, (void *)&self->recordNode);
     Picture_SetData(&self->recordBack, SurfBuilder_Build(self->recordTexture, 1));
@@ -733,25 +734,25 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Pane_SetRoot(self->average, 0);
     NumberText_SetAlign(self->average, 1);
     NumberText_SetColor(self->average, 3);
-    pos = Layout_GetPlace(0x78, 0x400065A8);
+    pos = Layout_GetPlace(FILE_env_game, 0x400065A8);
     Pane_SetPosXY(self->average, pos[0], pos[1]);
     self->homeRuns = (Part_8AD48 *)NumberText_Create(&self->recordNode, 2, 5);
     Pane_SetRoot(self->homeRuns, 0);
     NumberText_SetAlign(self->homeRuns, 1);
     NumberText_SetColor(self->homeRuns, 3);
-    pos = Layout_GetPlace(0x78, 0x400065AC);
+    pos = Layout_GetPlace(FILE_env_game, 0x400065AC);
     Pane_SetPosXY(self->homeRuns, pos[0], pos[1]);
     self->runsBatted = (Part_8AD48 *)NumberText_Create(&self->recordNode, 2, 5);
     Pane_SetRoot(self->runsBatted, 0);
     NumberText_SetAlign(self->runsBatted, 1);
     NumberText_SetColor(self->runsBatted, 3);
-    pos = Layout_GetPlace(0x78, 0x400065B0);
+    pos = Layout_GetPlace(FILE_env_game, 0x400065B0);
     Pane_SetPosXY(self->runsBatted, pos[0], pos[1]);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->position = (Part_8AD48 *)PositionBadge_New(&self->recordNode);
         PositionBadge_SetPosition(self->position, 10);
         Pane_SetRoot(self->position, 0);
-        pos = Layout_GetPlace(0x78, 0x400065A4);
+        pos = Layout_GetPlace(FILE_env_game, 0x400065A4);
         Pane_SetPosXY(self->position, pos[0], pos[1]);
     }
 
@@ -760,7 +761,7 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Pane_SetRoot(&self->nameNode, 0);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         if (gAtBat[0x375D8] == 1) {
-            pos = Layout_GetPlace(0x78, 0x40048970);
+            pos = Layout_GetPlace(FILE_env_game, 0x40048970);
             self->places[2].x = pos[0];
             self->places[2].y = pos[1] - 9.0f;
             self->places[3].x = pos[0];
@@ -768,18 +769,18 @@ extern "C" void BatterPanel_Build(void *arg0) {
             self->places[5].x = 0.0f;
             self->places[5].y = 0.0f;
         } else {
-            pos = Layout_GetPlace(0x78, 0x40006578);
+            pos = Layout_GetPlace(FILE_env_game, 0x40006578);
             self->places[2].x = pos[0];
             self->places[2].y = pos[1];
-            pos = Layout_GetPlace(0x78, 0x4000657C);
+            pos = Layout_GetPlace(FILE_env_game, 0x4000657C);
             self->places[3].x = pos[0];
             self->places[3].y = pos[1];
-            pos = Layout_GetPlace(0x78, 0x40048970);
+            pos = Layout_GetPlace(FILE_env_game, 0x40048970);
             self->places[5].x = pos[0];
             self->places[5].y = pos[1];
         }
     } else {
-        pos = Layout_GetPlace(0x344, 0x40052794);
+        pos = Layout_GetPlace(FILE_env_fast, 0x40052794);
         self->places[2].x = pos[0];
         self->places[2].y = pos[1];
         self->places[3].x = pos[0];
@@ -790,28 +791,28 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Pane_SetPosXY(&self->nameNode, self->places[2].x, self->places[2].y);
     self->nameTexture = SurfBuilder_Create(0x40);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-        SurfBuilder_AddGroup(self->nameTexture, 0x78, 0x40008D78);
+        SurfBuilder_AddGroup(self->nameTexture, FILE_env_game, 0x40008D78);
     } else {
-        SurfBuilder_AddGroup(self->nameTexture, 0x78, 0x40008E7C);
+        SurfBuilder_AddGroup(self->nameTexture, FILE_env_game, 0x40008E7C);
     }
     Screen_AttachNode(&self->nameBack, (void *)&self->nameNode);
     Pane_SetRoot(&self->nameBack, 0);
     Picture_SetData(&self->nameBack, SurfBuilder_Build(self->nameTexture, 1));
     self->order = (Part_8AD48 *)NumberText_Create(&self->nameNode, 6, 1);
     Pane_SetRoot(self->order, 0);
-    pos = Layout_GetPlace(0x78, 0x40006580);
+    pos = Layout_GetPlace(FILE_env_game, 0x40006580);
     Pane_SetPosXY(self->order, pos[0], pos[1]);
     NumberText_SetValue(self->order, 1, 1, 0);
     u16 letters[6] = { 0xDF, 0xF0, 0xE8, 0xE8, 0xF4, 0xFFFF };
     self->name = (Part_8AD48 *)PlayerPlate_New(&self->nameNode, 1);
     Pane_SetRoot(self->name, 0);
     self->name->setText(letters, 7, 6);
-    pos = Layout_GetPlace(0x78, 0x40006588);
+    pos = Layout_GetPlace(FILE_env_game, 0x40006588);
     Pane_SetPosXY(self->name, pos[0], pos[1]);
     if ((s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
         self->mark = (Part_8AD48 *)FormIcon_New(&self->nameNode, self->owner);
         Pane_SetRoot(self->mark, 0);
-        pos = Layout_GetPlace(0x78, 0x4000658C);
+        pos = Layout_GetPlace(FILE_env_game, 0x4000658C);
         Pane_SetPosXY(self->mark, pos[0], pos[1]);
         FormIcon_SetPlaying(self->mark, 0);
         if (Match_IsSuccessMode() != 0) {
@@ -825,13 +826,13 @@ extern "C" void BatterPanel_Build(void *arg0) {
     Screen_AttachNode(&self->arrow, (void *)self->parent);
     Picture_SetAutoPos(&self->arrow, 0);
     ((Part_8AD48 *)&self->arrow)->show(0);
-    pos = Layout_GetPlace(0x78, 0x400065DC);
+    pos = Layout_GetPlace(FILE_env_game, 0x400065DC);
     self->places[6].x = pos[0];
     self->places[6].y = pos[1];
-    pos = Layout_GetPlace(0x78, 0x400065E0);
+    pos = Layout_GetPlace(FILE_env_game, 0x400065E0);
     self->places[7].x = pos[0];
     self->places[7].y = pos[1];
-    pos = Layout_GetPlace(0x78, 0x40049BCC);
+    pos = Layout_GetPlace(FILE_env_game, 0x40049BCC);
     self->places[8].x = pos[0];
     self->places[8].y = pos[1];
     Pane_SetPosXY(&self->arrow, self->places[6].x, self->places[6].y);

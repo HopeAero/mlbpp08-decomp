@@ -2,6 +2,7 @@
 /* every empty name of the step tables is a string of its own */
 #pragma dont_reuse_strings on
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/anim/types.h"
 #include "engine/memory.h"
@@ -1432,7 +1433,7 @@ extern "C" void MenuBatterAnim_BeginHitting(SeqHost11B558 *arg0) {
 /* Starts the motion the batter of the menu does before each ball. */
 extern "C" void MenuBatterAnim_StartHittingIntro(Counter11D4C0 *arg0) {
     int i;
-    Anim_StartMotion(arg0->anim, 0xC04, 0x40000024, 0, 2);
+    Anim_StartMotion(arg0->anim, FILE_PWM_season, 0x40000024, 0, 2);
     arg0->count[arg0->index] += 1;
     for (i = arg0->index + 1; i < 3; i += 1) {
         arg0->count[i] = 0;
@@ -1544,7 +1545,7 @@ extern "C" void MenuBatterAnim_WaitHittingContact(Unk11DB08 *arg0) {
     arg0->framesToContact += 1;
     Anim_Advance(arg0->anim, 0, 0, 2, 1.0f);
     if (Anim_IsOnFrame(arg0, 8.0f)) {
-        Anim_StartMotion(arg0->anim, 0xC04, 0x40000CE4, 0, 2);
+        Anim_StartMotion(arg0->anim, FILE_PWM_season, 0x40000CE4, 0, 2);
         Anim_SetFrame(arg0->anim, 0, 2, 13.0f);
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {

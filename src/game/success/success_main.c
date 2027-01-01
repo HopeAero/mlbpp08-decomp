@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/success/types.h"
@@ -1097,12 +1098,12 @@ extern "C" void SuccessMain_Build(void *arg0) {
     s32 k;
     g = (void *)SuccessStage_GetCommandLayer(*(void **)((u8 *)p + 0x5C));
     *(void **)((u8 *)p + 0x128) = (void *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)((u8 *)p + 0x128), 0xEF5, 0x4002DE14);
+    SurfBuilder_AddGroup(*(void **)((u8 *)p + 0x128), FILE_ScsDispBase1, 0x4002DE14);
     *(void **)((u8 *)p + 0x12C) = (void *)Picture_AddFromImage(g, (void *)SurfBuilder_Build(*(void **)((u8 *)p + 0x128), 1), 0);
     (*(V **)((u8 *)p + 0x12C))->v10(0);
     *(s16 *)((u8 *)p + 0x322) = 0;
     *(void **)((u8 *)p + 0x130) = (void *)SurfBuilder_Create(0x40);
-    fn_1_1F044C(*(void **)((u8 *)p + 0x130), 0x1049, (u8 *)lbl_1_data_46660);
+    fn_1_1F044C(*(void **)((u8 *)p + 0x130), FILE_ScsDispBase2, (u8 *)lbl_1_data_46660);
     *(void **)((u8 *)p + 0x134) = (void *)Picture_AddFromImage(g, (void *)SurfBuilder_Build(*(void **)((u8 *)p + 0x130), 1), 0);
     for (i = 0; i < 2; i++) {
         p->x138[i] = (void *)Picture_AddEmpty(g);
@@ -1115,7 +1116,7 @@ extern "C" void SuccessMain_Build(void *arg0) {
     ((u8 *)p)[0x310] = 0;
     *(f32 *)((u8 *)p + 0x314) = 0.0f;
     *(void **)((u8 *)p + 0x14C) = (void *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)((u8 *)p + 0x14C), 0xEF5, 0x4003F4A4);
+    SurfBuilder_AddGroup(*(void **)((u8 *)p + 0x14C), FILE_ScsDispBase1, 0x4003F4A4);
     *(void **)((u8 *)p + 0x150) = (void *)Picture_AddFromImage(g, (void *)SurfBuilder_Build(*(void **)((u8 *)p + 0x14C), 1), 0);
     (*(V **)((u8 *)p + 0x150))->v10(0);
     *(void **)((u8 *)p + 0x154) = (void *)SuccessWindow_CreateText(g, 0x16, 0x16, 0);
@@ -1315,7 +1316,7 @@ extern "C" void SuccessMain_UpdateFigure(void *arg0) {
 extern "C" void SuccessMain_SetFigurePicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *p = *(void **)(arg0 + arg2 * 4 + 0x138);
     u8 v;
-    Picture_Load(p, 0x1049, arg1 != 0 ? lbl_1_data_46760[arg3] : lbl_1_data_46690[arg3]);
+    Picture_Load(p, FILE_ScsDispBase2, arg1 != 0 ? lbl_1_data_46760[arg3] : lbl_1_data_46690[arg3]);
     switch (Player_GetSkinColor(lbl_1_bss_BA58)) {
     default:
         v = 0;
@@ -1400,7 +1401,7 @@ extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
                 }
                 p->spr = (V *)SurfBuilder_Create(0x40);
                 k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
-                Picture_Load(p->w2, 0x1049, ((s32 *)lbl_1_data_46690)[27]);
+                Picture_Load(p->w2, FILE_ScsDispBase2, ((s32 *)lbl_1_data_46690)[27]);
                 Pane_SetPosXY(p->w2, 160.0f, 192.0f);
                 p->w2->v10(1);
                 ((s32 (*)(s32, s32, s32))SuccessMain_AddWaitingPicture)((s32)(p), (s32)(k), (s32)(0x1C));
@@ -1446,7 +1447,7 @@ extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
 #pragma cplusplus reset
 /* Adds a picture to the sign of who is waiting. */
 void SuccessMain_AddWaitingPicture(u8 *arg0, s32 arg1, s32 arg2) {
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x140), 0x1049,
+    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x140), FILE_ScsDispBase2,
                 arg1 != 0 ? lbl_1_data_46760[arg2] : lbl_1_data_46690[arg2],
                 0xA0, 0xC0);
 }
@@ -1580,7 +1581,7 @@ extern "C" void SuccessMain_DrawCursor(u8 *arg0) {
         ((SuccessMain *)arg0)->surfBuilder38 = 0;
     }
     ((SuccessMain *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((SuccessMain *)arg0)->surfBuilder38, 0x103D, lbl_1_data_463C8[(s8)((SuccessMain *)arg0)->unk42]);
+    SurfBuilder_AddGroup(((SuccessMain *)arg0)->surfBuilder38, FILE_ScsComMain, lbl_1_data_463C8[(s8)((SuccessMain *)arg0)->unk42]);
     Picture_SetData(((SuccessMain *)arg0)->child, SurfBuilder_Build(((SuccessMain *)arg0)->surfBuilder38, 1));
     sel = (s8)((SuccessMain *)arg0)->unk40;
     if (((SuccessMain *)arg0)->unk300 == 1) {
@@ -1732,11 +1733,12 @@ extern "C" void SuccessMain_DrawIcon(void *arg0, s32 kind, s32 slot, s32 idx) {
             p->x64[slot] = 0;
         }
         p->x64[slot] = (V *)SurfBuilder_Create(0x40);
-        ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)((s32)p->x64[slot]), (s32)(0x103D), (s32)(d->a));
-        ((s32 (*)(s32, s32, s32))SurfBuilder_AddFromFile)((s32)((s32)p->x64[slot]), (s32)(0x103D), (s32)(d->b));
-        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)((s32)p->x64[slot]), (s32)(0x103D), (s32)(d->c), (s32)(-1), (s32)(-2));
+        ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)((s32)p->x64[slot]), (s32)(FILE_ScsComMain), (s32)(d->a));
+        ((s32 (*)(s32, s32, s32))SurfBuilder_AddFromFile)((s32)((s32)p->x64[slot]), (s32)(FILE_ScsComMain), (s32)(d->b));
+        ((s32 (*)(s32, s32, s32, s32, s32))SurfBuilder_AddFromFileAt)((s32)((s32)p->x64[slot]), (s32)(FILE_ScsComMain),
+            (s32)(d->c), (s32)(-1), (s32)(-2));
         ((s32 (*)(s32, s32))Picture_SetData)((s32)((s32)p->xA0[slot]), (s32)(((s32 (*)(s32, s32))SurfBuilder_Build)((s32)((s32)p->x64[slot]), (s32)(1))));
-        Picture_Load(p->xDC[slot], 0x103D, d->c);
+        Picture_Load(p->xDC[slot], FILE_ScsComMain, d->c);
         p->xDC[slot]->v10(0);
         for (i = 0; i < 15; i++) {
             if (c->id == p->x118[i]) {
@@ -1859,7 +1861,7 @@ extern "C" void SuccessMain_BuildCommandGauge(SuccessMain *self) {
         *(void **)((u8 *)self + i * 4 + 0x15C) = Picture_AddEmpty(tmp);
         Pane_SetRoot(*(void **)((u8 *)self + i * 4 + 0x15C), 1);
     }
-    position = Layout_GetPlace(0x103D, 0x4000EA30);
+    position = Layout_GetPlace(FILE_ScsComMain, 0x4000EA30);
     Picture_SetClipSides(self->unk160, position[0] + 2, -1, -1, -1);
     self->unk32A = 0;
     SuccessMain_RefreshCommandGauge((u8 *)self, 0);
@@ -1930,7 +1932,7 @@ extern "C" void SuccessMain_RefreshCommandGauge(void *arg0, s32 mode) {
 /* Changes one of the pictures of the gauge of weekly commands. */
 extern "C" void SuccessMain_SetGaugePicture(u8 *arg0, s32 arg1, s32 arg2) {
     V1B2C8C *p = *(V1B2C8C **)(arg0 + arg1 * 4 + 0x15C);
-    Picture_Load(p, 0x103D, lbl_1_data_46830[arg2]);
+    Picture_Load(p, FILE_ScsComMain, lbl_1_data_46830[arg2]);
     p->vf10(1);
 }
 #pragma cplusplus reset
@@ -1943,13 +1945,13 @@ void SuccessMain_AddGaugePicture(u8 *arg0, s32 arg1) {
         x = 20;
         y = 2;
     }
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x158), 0x103D, lbl_1_data_46830[arg1], x, y);
+    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x158), FILE_ScsComMain, lbl_1_data_46830[arg1], x, y);
 }
 
 #pragma cplusplus on
 /* Puts the gauge of weekly commands at its place with the bar at its length. */
 extern "C" void SuccessMain_PlaceCommandGauge(SuccessMain *self) {
-    s16 *position = Layout_GetPlace(0x103D, 0x4000EA30);
+    s16 *position = Layout_GetPlace(FILE_ScsComMain, 0x4000EA30);
     s32 i;
     for (i = 0; i < 3; i++) {
         s32 x = position[0];
@@ -2130,12 +2132,12 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
 
 /* Changes one of the pictures of the small map. */
 void SuccessMain_SetMiniMapPicture(u8 *arg0, s32 arg1, s32 arg2) {
-    Picture_Load(*(void **)(arg0 + arg1 * 4 + 0x16C), 0x103D, lbl_1_data_46880[arg2]);
+    Picture_Load(*(void **)(arg0 + arg1 * 4 + 0x16C), FILE_ScsComMain, lbl_1_data_46880[arg2]);
 }
 
 /* Adds a picture to the small map. */
 void SuccessMain_AddMiniMapPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddFromFileAt(((SuccessMain *)arg0)->surfBuilder168, 0x103D, lbl_1_data_46880[arg1], (s16)arg2, (s16)arg3);
+    SurfBuilder_AddFromFileAt(((SuccessMain *)arg0)->surfBuilder168, FILE_ScsComMain, lbl_1_data_46880[arg1], (s16)arg2, (s16)arg3);
 }
 
 #pragma cplusplus on
@@ -2210,7 +2212,7 @@ extern s16 lbl_1_bss_9398[4];
 /* Gives the place of a point on the small map. */
 s16 *SuccessMain_GetMiniMapPos(void *unused, s32 index)
 {
-    s16 *position = Layout_GetPlace(0x103D, lbl_1_data_468B0[index]);
+    s16 *position = Layout_GetPlace(FILE_ScsComMain, lbl_1_data_468B0[index]);
 
     lbl_1_bss_9398[0] = position[0];
     lbl_1_bss_9398[1] = position[1];
@@ -2523,13 +2525,13 @@ extern "C" void SuccessMain_AddInjuryPicture(u8 *arg0, s32 arg1, s32 arg2, s32 a
         zero[1] = 0;
         position = zero;
     } else {
-        position = Layout_GetPlace(0x103D, lbl_1_data_46978[arg2]);
+        position = Layout_GetPlace(FILE_ScsComMain, lbl_1_data_46978[arg2]);
     }
 
-    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x174), 0x103D, lbl_1_data_468E8[arg1],
+    SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x174), FILE_ScsComMain, lbl_1_data_468E8[arg1],
                 position[0] + arg3, position[1] + arg4);
     if (arg1 == 0x21) {
-        SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x174), 0x103D, lbl_1_data_468E8[0x22],
+        SurfBuilder_AddFromFileAt(*(void **)(arg0 + 0x174), FILE_ScsComMain, lbl_1_data_468E8[0x22],
                     position[0] + arg3, position[1] + arg4);
     }
 }
@@ -2706,7 +2708,7 @@ extern "C" void SuccessMain_BuildWeekPicture(void *arg0, s32 arg1) {
 
     p->x17C[arg1] = SurfBuilder_Create(0x40);
     if (arg1 == 0) {
-        fn_1_1F044C(p->x17C[0], 0x103D, (u8 *)lbl_1_data_469F0[p->no]);
+        fn_1_1F044C(p->x17C[0], FILE_ScsComMain, (u8 *)lbl_1_data_469F0[p->no]);
     } else {
         fn_1_1F044C(p->x17C[1], ((Res1C710C *)lbl_1_rodata_17878)[p->no].id, (u8 *)lbl_1_data_46990[p->no]);
     }

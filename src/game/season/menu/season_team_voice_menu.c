@@ -353,19 +353,19 @@ s32 SeasonLayout_GetMarkerHeight(void *, s32, s32);
 void NumberText_SetAlign(void *, s32);
 
 /* Finds where a picture belongs on a Season screen. */
-void SeasonLayout_GetPicturePosition(void *arg0, void *arg1, s32 arg2) {
+void SeasonLayout_GetPicturePosition(void *arg0, void *file, s32 offset) {
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(arg0, (s32)arg1, arg2);
+    Layout_LoadPoint(arg0, (s32)file, offset);
 }
 
 /* Finds the size between two picture markers supplied together. */
-void SeasonLayout_GetPictureSpanByPair(void *arg0, void *arg1, s32 *arg2) {
-    SeasonLayout_GetPictureSpan(arg0, arg1, arg2[0], arg2[1]);
+void SeasonLayout_GetPictureSpanByPair(void *arg0, void *file, s32 *arg2) {
+    SeasonLayout_GetPictureSpan(arg0, file, arg2[0], arg2[1]);
 }
 
 const f32 lbl_1_rodata_39FE8[1] = { 0.0f };
 /* Finds the width and height between two picture markers. */
-void SeasonLayout_GetPictureSpan(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void SeasonLayout_GetPictureSpan(void *arg0, void *file, s32 arg2, s32 arg3) {
     s32 buf[4];
     f32 y;
     SeasonLayout_GetIntegerBounds(buf);
@@ -374,35 +374,35 @@ void SeasonLayout_GetPictureSpan(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 /* Builds integer picture bounds from a pair of markers. */
-void SeasonLayout_GetIntegerBoundsByPair(void *arg0, void *arg1, s32 *arg2) {
-    SeasonLayout_GetIntegerBounds(arg0, arg1, arg2[0], arg2[1]);
+void SeasonLayout_GetIntegerBoundsByPair(void *arg0, void *file, s32 *arg2) {
+    SeasonLayout_GetIntegerBounds(arg0, file, arg2[0], arg2[1]);
 }
 
 /* Builds whole-pixel bounds between two layout markers. */
-void SeasonLayout_GetIntegerBounds(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void SeasonLayout_GetIntegerBounds(void *arg0, void *file, s32 arg2, s32 arg3) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (s32)arg1, arg2);
-    Layout_LoadPoint(b, (s32)arg1, arg3);
+    Layout_LoadPoint(a, (s32)file, arg2);
+    Layout_LoadPoint(b, (s32)file, arg3);
     Math_SetIntRect(arg0, (s32)a[0], (s32)a[1], (s32)b[0], (s32)b[1]);
 }
 
 void SeasonLayout_GetPictureBounds(void *, void *, s32, s32);
 /* Builds picture bounds from a pair of layout markers. */
-void SeasonLayout_GetPictureBoundsByPair(void *arg0, void *arg1, s32 *arg2) {
-    SeasonLayout_GetPictureBounds(arg0, arg1, arg2[0], arg2[1]);
+void SeasonLayout_GetPictureBoundsByPair(void *arg0, void *file, s32 *arg2) {
+    SeasonLayout_GetPictureBounds(arg0, file, arg2[0], arg2[1]);
 }
 
 /* Builds precise bounds between two layout markers. */
-void SeasonLayout_GetPictureBounds(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void SeasonLayout_GetPictureBounds(void *arg0, void *file, s32 arg2, s32 arg3) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (s32)arg1, arg2);
-    Layout_LoadPoint(b, (s32)arg1, arg3);
+    Layout_LoadPoint(a, (s32)file, arg2);
+    Layout_LoadPoint(b, (s32)file, arg3);
     Math_SetRect(arg0, a[0], a[1], b[0], b[1]);
 }
 
@@ -413,32 +413,32 @@ s32 SeasonLayout_GetMarkerWidthByPair(s32 arg0_, s32 *arg1) {
 }
 
 /* Measures the horizontal distance between two layout markers. */
-s32 SeasonLayout_GetMarkerWidth(void *arg0, s32 arg1, s32 arg2) {
+s32 SeasonLayout_GetMarkerWidth(void *file, s32 arg1, s32 arg2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 d;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (s32)arg0, arg1);
-    Layout_LoadPoint(b, (s32)arg0, arg2);
+    Layout_LoadPoint(a, (s32)file, arg1);
+    Layout_LoadPoint(b, (s32)file, arg2);
     d = b[0] - a[0];
     return d >= lbl_1_rodata_39FE8[0] ? d : -d;
 }
 
 /* Measures the vertical distance between a pair of markers. */
-s32 SeasonLayout_GetMarkerHeightByPair(void *arg0, s32 *arg1) {
-    return SeasonLayout_GetMarkerHeight(arg0, arg1[0], arg1[1]);
+s32 SeasonLayout_GetMarkerHeightByPair(void *file, s32 *arg1) {
+    return SeasonLayout_GetMarkerHeight(file, arg1[0], arg1[1]);
 }
 
 /* Measures the vertical distance between two layout markers. */
-s32 SeasonLayout_GetMarkerHeight(void *arg0, s32 arg1, s32 arg2) {
+s32 SeasonLayout_GetMarkerHeight(void *file, s32 arg1, s32 arg2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 d;
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, (s32)arg0, arg1);
-    Layout_LoadPoint(b, (s32)arg0, arg2);
+    Layout_LoadPoint(a, (s32)file, arg1);
+    Layout_LoadPoint(b, (s32)file, arg2);
     d = b[1] - a[1];
     return d >= lbl_1_rodata_39FE8[0] ? d : -d;
 }
@@ -493,7 +493,7 @@ s16 NumberText_GetSpacing(u8 *arg0) {
 
 #pragma fp_contract off
 /* Finds where to place an item in a grid. */
-void SeasonLayout_GetGridCellPosition(f32 *arg0, void *arg1, s32 *arg2, s32 arg3, s32 arg4) {
+void SeasonLayout_GetGridCellPosition(f32 *arg0, void *file, s32 *arg2, s32 arg3, s32 arg4) {
     f32 origin[4] __attribute__((aligned(16)));
     f32 down[4] __attribute__((aligned(16)));
     f32 right[4] __attribute__((aligned(16)));
@@ -501,15 +501,15 @@ void SeasonLayout_GetGridCellPosition(f32 *arg0, void *arg1, s32 *arg2, s32 arg3
     Math_ClearVec4(down);
     Math_ClearVec4(right);
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(origin, (s32)arg1, arg2[0]);
-    Layout_LoadPoint(right, (s32)arg1, arg2[1]);
-    Layout_LoadPoint(down, (s32)arg1, arg2[2]);
+    Layout_LoadPoint(origin, (s32)file, arg2[0]);
+    Layout_LoadPoint(right, (s32)file, arg2[1]);
+    Layout_LoadPoint(down, (s32)file, arg2[2]);
     arg0[0] = origin[0] + (right[0] - origin[0]) * (arg3 % arg4);
     arg0[1] = origin[1] + (down[1] - origin[1]) * (arg3 / arg4);
 }
 
 /* Finds a grid cell by counting down each column first. */
-void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *arg1, s32 *arg2, s32 arg3, s32 arg4) {
+void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *file, s32 *arg2, s32 arg3, s32 arg4) {
     f32 origin[4] __attribute__((aligned(16)));
     f32 down[4] __attribute__((aligned(16)));
     f32 right[4] __attribute__((aligned(16)));
@@ -517,9 +517,9 @@ void SeasonLayout_GetColumnFirstCellPosition(f32 *arg0, void *arg1, s32 *arg2, s
     Math_ClearVec4(down);
     Math_ClearVec4(right);
     Math_ClearVec4(arg0);
-    Layout_LoadPoint(origin, (s32)arg1, arg2[0]);
-    Layout_LoadPoint(right, (s32)arg1, arg2[1]);
-    Layout_LoadPoint(down, (s32)arg1, arg2[2]);
+    Layout_LoadPoint(origin, (s32)file, arg2[0]);
+    Layout_LoadPoint(right, (s32)file, arg2[1]);
+    Layout_LoadPoint(down, (s32)file, arg2[2]);
     arg0[0] = origin[0] + (right[0] - origin[0]) * (arg3 / arg4);
     arg0[1] = origin[1] + (down[1] - origin[1]) * (arg3 % arg4);
 }
@@ -592,14 +592,14 @@ s32 Season_GetShownTeam(s32 self, s32 bits, s32 mode) {
 
 #pragma dont_inline on
 /* Creates a number label at a position from the layout. */
-void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 file, s32 offset, s32 arg3) {
     void *p = NumberText_Create(arg0, arg3, 0x10);
     f32 buf[4] __attribute__((aligned(16)));
     Pane_SetRoot(p, 0);
     NumberText_SetColor(p, 4);
     NumberText_SetAlign(p, 1);
-    if (arg1 != 0) {
-        SeasonLayout_GetPicturePosition(buf, (void *)arg1, arg2);
+    if (file != 0) {
+        SeasonLayout_GetPicturePosition(buf, (void *)file, offset);
         Pane_SetPos(p, buf);
     }
     return p;
@@ -607,8 +607,8 @@ void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 arg1, s32 arg2, s32 arg3
 #pragma dont_inline reset
 void *Picture_ResolveData(s32, u32);
 /* Measures a source picture’s width and height in pixels. */
-void SeasonLayout_GetPicturePixelSize(void *arg0, s32 arg1, s32 arg2) {
-    s16 *r = *(s16 **)((u8 *)Picture_ResolveData(arg1, arg2) + 0x18);
+void SeasonLayout_GetPicturePixelSize(void *arg0, s32 file, s32 offset) {
+    s16 *r = *(s16 **)((u8 *)Picture_ResolveData(file, offset) + 0x18);
     Math_SetPoint(arg0, (f32)(s16)(r[4] - r[2]), (f32)(s16)(r[5] - r[3]));
 }
 

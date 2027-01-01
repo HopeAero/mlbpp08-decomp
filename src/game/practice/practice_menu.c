@@ -1,5 +1,6 @@
 /* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/practice/types.h"
 #include "engine/sound/sound.h"
@@ -271,7 +272,7 @@ typedef struct S2A8078 {
 #pragma cplusplus reset
 
 /* packs of the main menu (0 ends the list) */
-const u32 packs_2A8004[4] = { 0x1F, 0x647, 0x495, 0 };
+const u32 packs_2A8004[4] = { FILE_env_common, FILE_env_menu_common, FILE_env_camp, 0 };
 /* for each item of the menu: its help text and its texture; and where the help goes */
 s32 helpTexts_2A8004[8] = {
     0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7
@@ -494,25 +495,25 @@ typedef struct Places_2A8748 { s32 id[3]; } Places_2A8748;
 extern "C" void PracticeMenu_BuildParts(void *arg0) {
     Menu_2A8004 *self = (Menu_2A8004 *)arg0;
     s32 i;
-    Screen_AddTitle(self, 0x495, 0x4000029C);
-    Screen_AddPicture(self, 0x495, 0x40000308, 1);
+    Screen_AddTitle(self, FILE_env_camp, 0x4000029C);
+    Screen_AddPicture(self, FILE_env_camp, 0x40000308, 1);
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
     for (i = 0; i < 8; i++) {
-        Screen_AddPicture(self, 0x495, itemTextures_2A8004[i], 12);
+        Screen_AddPicture(self, FILE_env_camp, itemTextures_2A8004[i], 12);
     }
     self->pointer = (VDelObj *)CursorFrame_New((void *)Screen_GetLayer(self, 12), 0);
     CursorFrame_SetSize(self->pointer, 111.0f, 42.0f);
     CursorFrame_SetKind(self->pointer, 3);
     Places_2A8748 places = { { 0x40000060, 0x40000064, 0x40000068 } };
-    Layout_LoadPoint(&self->first, 0x495, places.id[0]);
+    Layout_LoadPoint(&self->first, FILE_env_camp, places.id[0]);
     Point_2A8004 right;
     Point_2A8004 below;
     Math_ClearVec4(&right);
     Math_ClearVec4(&below);
-    Layout_LoadPoint(&right, 0x495, places.id[1]);
-    Layout_LoadPoint(&below, 0x495, places.id[2]);
+    Layout_LoadPoint(&right, FILE_env_camp, places.id[1]);
+    Layout_LoadPoint(&below, FILE_env_camp, places.id[2]);
     self->step.x = right.x - self->first.x;
     self->step.y = below.y - self->first.y;
     s32 item = ListCursor_GetIndex(self->cursor);
@@ -523,7 +524,7 @@ extern "C" void PracticeMenu_BuildParts(void *arg0) {
     self->help = (VDelObj *)HelpBox_New((void *)Screen_GetLayer(self, 11), 0x100, 0x35);
     Pane_SetRoot(self->help, 0);
     HelpBox_SetLines(self->help, 2);
-    s16 *at = Layout_GetPlace(0x495, helpPlace_2A8004);
+    s16 *at = Layout_GetPlace(FILE_env_camp, helpPlace_2A8004);
     Pane_SetPosXY(self->help, at[0], at[1]);
     HelpBox_SetText(self->help, PracticeHelp_GetText(helpTexts_2A8004[item]));
 }

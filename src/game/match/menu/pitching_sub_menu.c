@@ -1,5 +1,6 @@
 /* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/menu/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -245,25 +246,25 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     Math_ClearVec4(&b);
     f32 px;
     if (((PitchingSubMenu *)self)->unk3B80) {
-        Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D40, 9);
-        Layout_LoadPoint(&a, 0x6af, 0x40010be8);
-        Layout_LoadPoint(&b, 0x6af, 0x40010bec);
+        Screen_AddPictureGroup(self, FILE_env_time_defense, lbl_1_data_64D40, 9);
+        Layout_LoadPoint(&a, FILE_env_time_defense, 0x40010be8);
+        Layout_LoadPoint(&b, FILE_env_time_defense, 0x40010bec);
         px = 170.0f;
     } else if (((PitchingSubMenu *)self)->unk3B82) {
-        Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D38, 9);
-        Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D3C, 9);
-        Layout_LoadPoint(&a, 0x6af, 0x40010c14);
-        Layout_LoadPoint(&b, 0x6af, 0x40010c18);
+        Screen_AddPictureGroup(self, FILE_env_time_defense, lbl_1_data_64D38, 9);
+        Screen_AddPictureGroup(self, FILE_env_time_defense, lbl_1_data_64D3C, 9);
+        Layout_LoadPoint(&a, FILE_env_time_defense, 0x40010c14);
+        Layout_LoadPoint(&b, FILE_env_time_defense, 0x40010c18);
         px = 150.0f;
     } else {
-        Screen_AddPictureGroup(self, 0x6af, lbl_1_data_64D44, 9);
-        Layout_LoadPoint(&a, 0x6af, 0x40010bdc);
-        Layout_LoadPoint(&b, 0x6af, 0x40010be0);
+        Screen_AddPictureGroup(self, FILE_env_time_defense, lbl_1_data_64D44, 9);
+        Layout_LoadPoint(&a, FILE_env_time_defense, 0x40010bdc);
+        Layout_LoadPoint(&b, FILE_env_time_defense, 0x40010be0);
         px = 150.0f;
     }
     V254D1C c;
     Math_ClearVec4(&c);
-    Layout_LoadPoint(&c, 0x6af, 0x40010bb8);
+    Layout_LoadPoint(&c, FILE_env_time_defense, 0x40010bb8);
     Screen_AttachNode(self + 0x2ef0, (void *)Screen_GetLayer(self, 2));
     Pane_SetRoot(self + 0x2ef0, 0);
     ((PitchingSubMenu *)self)->panel = Screen_CreatePanel(self + 0x2ef0, 0);
@@ -286,7 +287,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     Pane_SetRoot(self + 0x30b0, 0);
     V254D1C d;
     Math_ClearVec4(&d);
-    Layout_LoadPoint(&d, 0x6af, 0x40010bb4);
+    Layout_LoadPoint(&d, FILE_env_time_defense, 0x40010bb4);
     ((PitchingSubMenu *)self)->lineupColumn = LineupColumn_New((void *)Screen_GetLayer(self, 0xa), self, Match_IsDhUsed(), ((PitchingSubMenu *)self)->unk3B82);
     Pane_SetRoot(((PitchingSubMenu *)self)->lineupColumn, 0);
     Pane_SetPosXY(((PitchingSubMenu *)self)->lineupColumn, d.x, d.y);
@@ -295,7 +296,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         C254D1C col = lbl_1_rodata_205B0;
         V254D1C e;
         Math_ClearVec4(&e);
-        Layout_LoadPoint(&e, 0x6af, 0x40010bbc);
+        Layout_LoadPoint(&e, FILE_env_time_defense, 0x40010bbc);
         e.y -= (f32)PlayerPlate_GetHeight();
         for (s32 i = 0; i < 2; i++) {
             Screen_AttachNode(me->b[i].s, (void *)Screen_GetLayer(self, 9));
@@ -325,9 +326,9 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     V254D1C f;
     Math_ClearVec4(&f);
     if (((PitchingSubMenu *)self)->unk3B82) {
-        Layout_LoadPoint(&f, 0x6af, 0x40010c1c);
+        Layout_LoadPoint(&f, FILE_env_time_defense, 0x40010c1c);
     } else {
-        Layout_LoadPoint(&f, 0x6af, 0x40010bbc);
+        Layout_LoadPoint(&f, FILE_env_time_defense, 0x40010bbc);
     }
     for (s32 i = 0; i < 0x28; i++) {
         void *p = PlayerRow_New(self + 0x30b0, self, n, 1);
@@ -346,7 +347,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
     }
     for (s32 i = 0; i < 2; i++) {
         void *p = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(p, 0x6af, v[i]);
+        SurfBuilder_AddGroup(p, FILE_env_time_defense, v[i]);
         me->a[i].p = p;
         Screen_AttachNode(me->a[i].s, self + 0x30b0);
         Pane_SetRoot(me->a[i].s, 0);
@@ -366,7 +367,7 @@ extern "C" void PitchingSubMenu_BuildParts(u8 *self) {
         void *w = (void *)LineupMenu_GetTeamLogo(self);
         V254D1C g;
         Math_ClearVec4(&g);
-        Layout_LoadPoint(&g, 0x6af, 0x40010bf0);
+        Layout_LoadPoint(&g, FILE_env_time_defense, 0x40010bf0);
         Pane_SetPosXY(w, g.x, g.y);
     }
 }
@@ -393,12 +394,12 @@ extern "C" void PitchingSubMenu_BuildTopButtons(void *arg0) {
     Math_ClearVec4(pos[4]);
     Math_ClearVec4(pos[5]);
     if (M2C_FIELD(self, u8 *, 0x3B82) != 0) {
-        Layout_LoadPoint(pos[0], 0x6AF, 0x40010BFC);
-        Layout_LoadPoint(pos[1], 0x6AF, 0x40010C00);
-        Layout_LoadPoint(pos[2], 0x6AF, 0x40010C04);
-        Layout_LoadPoint(pos[3], 0x6AF, 0x40010C08);
-        Layout_LoadPoint(pos[4], 0x6AF, 0x40010C0C);
-        Layout_LoadPoint(pos[5], 0x6AF, 0x40010C10);
+        Layout_LoadPoint(pos[0], FILE_env_time_defense, 0x40010BFC);
+        Layout_LoadPoint(pos[1], FILE_env_time_defense, 0x40010C00);
+        Layout_LoadPoint(pos[2], FILE_env_time_defense, 0x40010C04);
+        Layout_LoadPoint(pos[3], FILE_env_time_defense, 0x40010C08);
+        Layout_LoadPoint(pos[4], FILE_env_time_defense, 0x40010C0C);
+        Layout_LoadPoint(pos[5], FILE_env_time_defense, 0x40010C10);
         ids[0] = 6;
         ids[1] = 2;
         ids[2] = 7;
@@ -406,11 +407,11 @@ extern "C" void PitchingSubMenu_BuildTopButtons(void *arg0) {
         ids[4] = 8;
         ids[5] = 1;
     } else {
-        Layout_LoadPoint(pos[0], 0x6AF, 0x40010BC0);
-        Layout_LoadPoint(pos[1], 0x6AF, 0x40010BC4);
-        Layout_LoadPoint(pos[2], 0x6AF, 0x40010BC8);
-        Layout_LoadPoint(pos[3], 0x6AF, 0x40010BCC);
-        Layout_LoadPoint(pos[5], 0x6AF, 0x40010BD0);
+        Layout_LoadPoint(pos[0], FILE_env_time_defense, 0x40010BC0);
+        Layout_LoadPoint(pos[1], FILE_env_time_defense, 0x40010BC4);
+        Layout_LoadPoint(pos[2], FILE_env_time_defense, 0x40010BC8);
+        Layout_LoadPoint(pos[3], FILE_env_time_defense, 0x40010BCC);
+        Layout_LoadPoint(pos[5], FILE_env_time_defense, 0x40010BD0);
         ids[0] = 6;
         ids[1] = 2;
         ids[2] = 7;
@@ -572,9 +573,9 @@ extern "C" void PitchingSubMenu_FillLists(u8 *self_) {
     V25580C pos;
     Math_ClearVec4(&pos);
     if (self->replacing) {
-        Layout_LoadPoint(&pos, 0x6AF, 0x40010C1C);
+        Layout_LoadPoint(&pos, FILE_env_time_defense, 0x40010C1C);
     } else {
-        Layout_LoadPoint(&pos, 0x6AF, 0x40010BBC);
+        Layout_LoadPoint(&pos, FILE_env_time_defense, 0x40010BBC);
     }
     self->pitcherCount = MatchSub_GetRelieverGroupACount();
     self->batterCount = MatchSub_GetRelieverGroupBCount();

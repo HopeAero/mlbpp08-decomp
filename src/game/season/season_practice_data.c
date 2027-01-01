@@ -1,5 +1,6 @@
 /* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -498,7 +499,7 @@ void SeasonFriendshipPlayer_SetIndex(void *arg0, s32 arg1) {
 extern "C" void SeasonFriendshipPlayer_ShowPlayer(void *arg0, s32 arg1, u16 arg2) {
     u8 tmp[16] __attribute__((aligned(16)));
     void *r = PlayerTable_GetById((void *)arg2);
-    SeasonLayout_GetPicturePosition(tmp, 0x13A, ((u32 *)((u8 *)lbl_1_data_160720 + arg1 * 12))[*(s32 *)((u8 *)arg0 + 0xE8)]);
+    SeasonLayout_GetPicturePosition(tmp, FILE_season_practice, ((u32 *)((u8 *)lbl_1_data_160720 + arg1 * 12))[*(s32 *)((u8 *)arg0 + 0xE8)]);
     Pane_SetPos(PlayerPlateHolder_Access((u8 *)arg0 + 0xDC), tmp);
     ((V6A9830 *)PlayerPlateHolder_Access((u8 *)arg0 + 0xDC))->vf48(r);
 }
@@ -512,10 +513,10 @@ extern "C" void SeasonFriendshipPlayer_ShowLevel(void *self, s32 arg1, s32 arg2)
     row = (u32 *)((u8 *)lbl_1_data_160708 + off);
     if (row[*(s32 *)(arg0 + 0xE8)] != 0) {
         Window_Clear(PaletteWindowHolder_Access(arg0 + 0xE0));
-        Window_AddPicture(PaletteWindowHolder_Access(arg0 + 0xE0), (void *)0x13A, (void *)row[*(s32 *)(arg0 + 0xE8)], 0, 0);
-        PaletteWindow_SetPalette(PaletteWindowHolder_Access(arg0 + 0xE0), 0x13A, lbl_1_data_160750[arg2]);
+        Window_AddPicture(PaletteWindowHolder_Access(arg0 + 0xE0), (void *)FILE_season_practice, (void *)row[*(s32 *)(arg0 + 0xE8)], 0, 0);
+        PaletteWindow_SetPalette(PaletteWindowHolder_Access(arg0 + 0xE0), FILE_season_practice, lbl_1_data_160750[arg2]);
         SeasonFriendshipFace_SetLevel(SeasonFriendshipFaceHolder_Access(arg0 + 0xE4), arg2);
-        SeasonLayout_GetPicturePosition(tmp, 0x13A, ((u32 *)((u8 *)lbl_1_data_160738 + off))[*(s32 *)(arg0 + 0xE8)]);
+        SeasonLayout_GetPicturePosition(tmp, FILE_season_practice, ((u32 *)((u8 *)lbl_1_data_160738 + off))[*(s32 *)(arg0 + 0xE8)]);
         Pane_SetPos(SeasonFriendshipFaceHolder_Access(arg0 + 0xE4), tmp);
     }
 }
@@ -646,8 +647,8 @@ extern "C" void SeasonFriendshipChart_Build(u8 *arg0) {
         delete old;
     }
     *(VObjDel44E4D4 **)(arg0 + 0xDC) = n;
-    Window_AddPanelByPair(n, 0x13A, ((u8 *)lbl_1_data_160808), 0, 0);
-    Window_AddTextArray(*(void **)(arg0 + 0xDC), 0x13A, ((u8 *)lbl_1_data_1607E8), 1, 0, 0);
+    Window_AddPanelByPair(n, FILE_season_practice, ((u8 *)lbl_1_data_160808), 0, 0);
+    Window_AddTextArray(*(void **)(arg0 + 0xDC), FILE_season_practice, ((u8 *)lbl_1_data_1607E8), 1, 0, 0);
     n = (VObjDel44E4D4 *)Window_New(arg0);
     old = *(VObjDel44E4D4 **)(arg0 + 0xE0);
     if (old != 0 && old != n) {
@@ -703,7 +704,7 @@ extern "C" void SeasonFriendshipChart_SetSize(void *arg0, s32 arg1) {
         obj->unkF0 = (*(u32 *)lbl_1_data_160810);
     }
     Window_Clear(obj->unkE0);
-    Window_AddTextArray(obj->unkE0, 0x13A, lbl_1_data_160800[obj->unkF0 - (*(u32 *)lbl_1_data_160810)], 2, 0, 0);
+    Window_AddTextArray(obj->unkE0, FILE_season_practice, lbl_1_data_160800[obj->unkF0 - (*(u32 *)lbl_1_data_160810)], 2, 0, 0);
     for (i = 0; i < 3; i++) {
         if (i < obj->unkF0) {
             obj->unkE4[i]->vf10(1);
@@ -2837,7 +2838,7 @@ extern "C" void SeasonFieldViewStatus_Build(u8 *arg0) {
     s32 i;
     NodeHolder_Set(arg0 + 0xDC, Node_AddChild(arg0));
     WindowHolder_Set(arg0 + 0xE0, Window_New(NodeHolder_Get(arg0 + 0xDC)));
-    Window_AddText(WindowHolder_Access(arg0 + 0xE0), 0x13A, lbl_1_data_160970[0], 0, 0);
+    Window_AddText(WindowHolder_Access(arg0 + 0xE0), FILE_season_practice, lbl_1_data_160970[0], 0, 0);
     ((V6A6918 *)WindowHolder_Access(arg0 + 0xE0))->vf10(0);
     PictureHolder_Set(arg0 + 0xE4, ((void *(*)(void *))Picture_AddEmpty)(NodeHolder_Get(arg0 + 0xDC)));
     ((V6A6918 *)PictureHolder_Access(arg0 + 0xE4))->vf10(0);
@@ -2850,7 +2851,7 @@ extern "C" void SeasonFieldViewStatus_Build(u8 *arg0) {
         Pane_SetRoot(NumberTextHolder_Access(p), 0);
         NumberText_SetAlign(NumberTextHolder_Access(p), 1);
         NumberText_SetColor(NumberTextHolder_Access(p), 1);
-        SeasonLayout_GetPicturePosition(pos, 0x13A, *picture);
+        SeasonLayout_GetPicturePosition(pos, FILE_season_practice, *picture);
         Pane_SetPos(NumberTextHolder_Access(p), pos);
     }
 }
@@ -2867,7 +2868,7 @@ extern "C" void SeasonFieldViewStatus_ShowMessage(u8 *arg0, s32 arg1) {
     } else if (arg1 < 4) {
         ((V6A6918 *)PictureHolder_Access(arg0 + 0xE4))->vf10(1);
         ((V6A6918 *)WindowHolder_Access(arg0 + 0xE0))->vf10(1);
-        Picture_Load(PictureHolder_Access(arg0 + 0xE4), 0x13A, lbl_1_data_160978[arg1]);
+        Picture_Load(PictureHolder_Access(arg0 + 0xE4), FILE_season_practice, lbl_1_data_160978[arg1]);
     }
     if (arg1 == 2 || arg1 == 3) {
         ((V6A6918 *)NodeHolder_Access(arg0 + 0xE8))->vf10(1);
@@ -2895,7 +2896,7 @@ extern "C" void SeasonFieldViewStatus_SetNumbers(u8 *arg0, s32 arg1, s32 arg2) {
 extern u32 lbl_1_data_160990[2];
 void SeasonFieldViewStatus_SetPlace(u8 *arg0, s32 arg1) {
     u8 buf[0x10] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(buf, 0x13A, lbl_1_data_160990[arg1]);
+    SeasonLayout_GetPicturePosition(buf, FILE_season_practice, lbl_1_data_160990[arg1]);
     Pane_SetPos(NodeHolder_Access(arg0 + 0xDC), buf);
 }
 

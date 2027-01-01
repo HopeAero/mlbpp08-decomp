@@ -1,5 +1,6 @@
 /* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/roster/player.h"
 #include "game/arrange/types.h"
 #include "game/screen.h"
@@ -385,7 +386,9 @@ extern "C" void PlayerPickMenu_Release(u8 *arg0) {
 
 #pragma scheduling reset
 /* the scenes this screen needs in memory */
-const s32 scenes4D7F0[12] = { 0x1F, 0x647, 0x687, 0xBDD, 0x219, 0xAB2, 0x134, 0x689, 0x29F, 0x7BF, 0xADE, 0 };
+const s32 scenes4D7F0[12] = { FILE_env_common, FILE_env_menu_common, FILE_env_team_logo, FILE_env_team_logo_bg,
+    FILE_env_arrange_teamflag, FILE_env_arrange_player, FILE_env_ability_block, FILE_env_ability_chr,
+    FILE_env_ability_plate, FILE_env_special_ability, FILE_env_arrange_position_number, 0 };
 #pragma cplusplus on
 /* where the texts are allowed to show: the names of a group, one name and the board */
 static f32 groupFrame4D7F0[4];
@@ -1430,7 +1433,7 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     Screen_AttachNode(self + 0x2BC0, (void *)Screen_GetLayer(self, 10));
     Pane_SetRoot(self + 0x2BC0, 0);
     Math_ClearVec4(v50);
-    Layout_LoadPoint(v50, 0xAB2, 0x40000000 + 0x50);
+    Layout_LoadPoint(v50, FILE_env_arrange_player, 0x40000000 + 0x50);
     *(void **)(self + 0x2D20) = Screen_CreatePanel(self + 0x2BC0, 0);
     Pane_SetRoot(*(void **)(self + 0x2D20), 0);
     (*(V4F528 **)(self + 0x2D20))->v3C(99.0f, 227.0f);
@@ -1438,7 +1441,7 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     ((VObj48DB4 *)self)->vEC();
     PlayerPickMenu_BuildTables(self);
     Math_ClearVec4(v40);
-    Layout_LoadPoint(v40, 0xAB2, 0x40000000 + 0x8C);
+    Layout_LoadPoint(v40, FILE_env_arrange_player, 0x40000000 + 0x8C);
     *(void **)(self + 0x2D4C) = TeamPicker_CreateIn(self, (void *)Screen_GetLayer(self, 9), 7);
     TeamPicker_SetPos(*(void **)(self + 0x2D4C), ((f32 *(*)(f32 *, f32, f32))Math_SetPoint)(v10, v40[0], v40[1]));
     *(void **)(self + 0x2D40) = CursorFrame_New((void *)Screen_GetLayer(self, 10), 6);
@@ -1475,8 +1478,8 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     (*(V4F528 **)(self + 0x2D58))->v10(0);
     Math_ClearVec4(v30);
     Math_ClearVec4(v20);
-    Layout_LoadPoint(v30, 0xAB2, 0x40000000 + 0x98);
-    Layout_LoadPoint(v20, 0xAB2, 0x40000000 + 0x9C);
+    Layout_LoadPoint(v30, FILE_env_arrange_player, 0x40000000 + 0x98);
+    Layout_LoadPoint(v20, FILE_env_arrange_player, 0x40000000 + 0x9C);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 0), v30[0], v30[1]);
     Pane_SetPosXY(LineupMenu_GetCardSlot(self, 1), v20[0], v20[1]);
 }
@@ -1522,7 +1525,7 @@ extern "C" void PlayerPickMenu_BuildOptions(void *arg0) {
         }
         Screen_AttachNode(p, (u8 *)arg0 + 0x2BC0);
         Pane_SetRoot(p, 0);
-        Picture_Load(p, 0xAB2, *q);
+        Picture_Load(p, FILE_env_arrange_player, *q);
         ((VObj4FA00 *)((u8 *)arg0 + 0x2D24))->vf10(p);
     }
     ListCursor_InitLine((u8 *)arg0 + 0x2B4C, 4, 0, 0);
@@ -1593,22 +1596,22 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
         obj = self + 0x2D70 + i * 0x3E30;
         Screen_AttachNode(obj, (void *)Screen_GetLayer(self, 9));
         Pane_SetRoot(obj, 0);
-        Layout_LoadPoint(v50, 0xAB2, ids[i][0]);
+        Layout_LoadPoint(v50, FILE_env_arrange_player, ids[i][0]);
         *(void **)(obj + 0xE0) = Screen_CreatePanel(obj, 0);
         Pane_SetRoot(*(void **)(obj + 0xE0), 0);
         (*(V4FAEC **)(obj + 0xE0))->v3C(391.0f, 194.0f);
         Pane_SetPosXY(*(void **)(obj + 0xE0), v50[0], v50[1]);
         Math_ClearVec4(v40);
-        Layout_LoadPoint(v50, 0xAB2, ids[i][1]);
+        Layout_LoadPoint(v50, FILE_env_arrange_player, ids[i][1]);
         *(void **)(obj + 0xE4) = Screen_CreatePanel(obj, 4);
         Pane_SetRoot(*(void **)(obj + 0xE4), 0);
         (*(V4FAEC **)(obj + 0xE4))->v3C(78.0f, 65.0f);
         Pane_SetPosXY(*(void **)(obj + 0xE4), v50[0], v50[1]);
         Math_ClearVec4(v30);
-        Layout_LoadPoint(v30, 0x1F, 0x40091500);
+        Layout_LoadPoint(v30, FILE_env_common, 0x40091500);
         *(void **)(obj + 0xE8) = TeamCell_CreateForMatch(obj, 0, 0, 2, v50[0] + v30[0], v50[1] + v30[1]);
         *(void **)(obj + 0xEC) = TeamLogo_CreateForMatch(obj, 0, 1, 0, v50[0] + v30[0], v50[1] + v30[1]);
-        Layout_LoadPoint(v50, 0xAB2, ids[i][4]);
+        Layout_LoadPoint(v50, FILE_env_arrange_player, ids[i][4]);
         *(void **)(obj + 0x3E24) = PositionBoard_CreateIn(obj);
         Pane_SetRoot(*(void **)(obj + 0x3E24), 0);
         Pane_SetPosXY(*(void **)(obj + 0x3E24), v50[0], v50[1]);
@@ -1624,8 +1627,8 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
             f32 v10[4] __attribute__((aligned(16)));
             Math_ClearVec4(v20);
             Math_ClearVec4(v10);
-            Layout_LoadPoint(v20, 0xAB2, ids[i][2]);
-            Layout_LoadPoint(v10, 0xAB2, ids[i][3]);
+            Layout_LoadPoint(v20, FILE_env_arrange_player, ids[i][2]);
+            Layout_LoadPoint(v10, FILE_env_arrange_player, ids[i][3]);
             *(void **)(obj + 0xF0) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), 2);
             *(void **)(obj + 0xF4) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 13), 3);
             (*(V4FAEC **)(obj + 0xF0))->v10(0);
@@ -1895,13 +1898,13 @@ void PickPage_Build(u8 *self, void *parent, s32 mode) {
     Math_ClearVec4(v20);
     Math_ClearVec4(v10);
     if (mode == 0) {
-        Layout_LoadPoint(v30, 0xAB2, 0x40000000 + 0x64);
-        Layout_LoadPoint(v20, 0xAB2, 0x40000000 + 0x68);
-        Layout_LoadPoint(v10, 0xAB2, 0x40000000 + 0x6C);
+        Layout_LoadPoint(v30, FILE_env_arrange_player, 0x40000000 + 0x64);
+        Layout_LoadPoint(v20, FILE_env_arrange_player, 0x40000000 + 0x68);
+        Layout_LoadPoint(v10, FILE_env_arrange_player, 0x40000000 + 0x6C);
     } else {
-        Layout_LoadPoint(v30, 0xAB2, 0x40000000 + 0x70);
-        Layout_LoadPoint(v20, 0xAB2, 0x40000000 + 0x74);
-        Layout_LoadPoint(v10, 0xAB2, 0x40000000 + 0x78);
+        Layout_LoadPoint(v30, FILE_env_arrange_player, 0x40000000 + 0x70);
+        Layout_LoadPoint(v20, FILE_env_arrange_player, 0x40000000 + 0x74);
+        Layout_LoadPoint(v10, FILE_env_arrange_player, 0x40000000 + 0x78);
     }
     dx = v20[0] - v30[0];
     dy = v10[1] - v30[1];

@@ -1,5 +1,6 @@
 /* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
@@ -1251,7 +1252,7 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    f32 *e = (f32 *)FileData_GetAddress(0xbff, 0x40000020);
+    f32 *e = (f32 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020);
     void *p;
     p = Memory_New(0x40);
     if (p != 0) {

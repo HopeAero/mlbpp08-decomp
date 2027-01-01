@@ -1,5 +1,6 @@
 /* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
@@ -124,7 +125,7 @@ static inline void Call5F59EC(VObj5F59EC *o) {
 #define VCALL(o, off) (*(void (**)(void *, int))((u8 *)*(void **)(o) + (off)))
 
 typedef struct Unk3DDC0 { u32 unk0; u32 unk4; } Unk3DDC0;
-__declspec(section ".rodata") static Unk3DDC0 cardPacks = { 0xD9A, 0 };
+__declspec(section ".rodata") static Unk3DDC0 cardPacks = { FILE_season_event_trade, 0 };
 extern void *TradePanel_Create(void *, void *, void *);
 extern void *WindowHolder_Destroy(void *, s32);
 extern void *SeasonTeamCellHolder_Destroy(void *, s32);
@@ -424,15 +425,15 @@ extern "C" void TradePanel_Build(void *arg0) {
 
     EventPanel_Build(self);
     WindowHolder_Set(&self->title, Window_New(TalkPanel_GetContent(self)));
-    Window_AddPanelByPair(WindowHolder_Access(&self->title), 0xD9A, &titleA, 1, 0);
-    Window_AddPanelByPair(WindowHolder_Access(&self->title), 0xD9A, &titleB, 1, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->title), FILE_season_event_trade, &titleA, 1, 0);
+    Window_AddPanelByPair(WindowHolder_Access(&self->title), FILE_season_event_trade, &titleB, 1, 0);
     if (Match_IsSeasonMode() != 0) {
-        Window_AddPanelByPair(WindowHolder_Access(&self->title), 0xD9A, &titleC, 0, 4);
-        Window_AddPanelByPair(WindowHolder_Access(&self->title), 0xD9A, &titleD, 0, 4);
-        Window_AddTextArray(WindowHolder_Access(&self->title), 0xD9A, &bothSides, 1, 0, 0);
-        Window_AddTextArray(WindowHolder_Access(&self->title), 0xD9A, &secondOnly, 1, 0, 0);
+        Window_AddPanelByPair(WindowHolder_Access(&self->title), FILE_season_event_trade, &titleC, 0, 4);
+        Window_AddPanelByPair(WindowHolder_Access(&self->title), FILE_season_event_trade, &titleD, 0, 4);
+        Window_AddTextArray(WindowHolder_Access(&self->title), FILE_season_event_trade, &bothSides, 1, 0, 0);
+        Window_AddTextArray(WindowHolder_Access(&self->title), FILE_season_event_trade, &secondOnly, 1, 0, 0);
     } else {
-        Window_AddTextArray(WindowHolder_Access(&self->title), 0xD9A, &bothSides, 1, 0, 0);
+        Window_AddTextArray(WindowHolder_Access(&self->title), FILE_season_event_trade, &bothSides, 1, 0, 0);
     }
     Flags5F07A8 shown = shownTable;
     Place5F07A8 spots[3];
@@ -442,17 +443,17 @@ extern "C" void TradePanel_Build(void *arg0) {
     Math_ClearVec4(&spots[2]);
     {
         Place5F07A8 at;
-        SeasonLayout_GetPicturePosition(&at, 0xD9A, cardCells.v[0]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_event_trade, cardCells.v[0]);
         Math_CopyVec4_F118(&spots[0], &at);
     }
     {
         Place5F07A8 at;
-        SeasonLayout_GetPicturePosition(&at, 0xD9A, cardCells.v[1]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_event_trade, cardCells.v[1]);
         Math_CopyVec4_F118(&spots[2], &at);
     }
     for (i = 0; i < 6; i++) {
         WindowHolder_Set(&self->frame[i], Window_New(TalkPanel_GetContent(self)));
-        Window_AddText(WindowHolder_Access(&self->frame[i]), 0xD9A, 0x40000354, 0, 0);
+        Window_AddText(WindowHolder_Access(&self->frame[i]), FILE_season_event_trade, 0x40000354, 0, 0);
         ((V5F07A8 *)WindowHolder_Access(&self->frame[i]))->vf10(0);
         PlayerRowHolder_Set(&self->card[i], PlayerNameCard_New(WindowHolder_Get(&self->frame[i])));
         Pane_SetRoot(PlayerRowHolder_Get(&self->card[i]), 0);
@@ -465,21 +466,21 @@ extern "C" void TradePanel_Build(void *arg0) {
         NumberText_SetColor(NumberTextHolder_Access(&self->number[i]), 4);
         {
             Place5F07A8 at;
-            SeasonLayout_GetPicturePosition(&at, 0xD9A, numberCells.v[i]);
+            SeasonLayout_GetPicturePosition(&at, FILE_season_event_trade, numberCells.v[i]);
             Pane_SetPos(NumberTextHolder_Access(&self->number[i]), &at);
         }
         SeasonTeamCellHolder_Set(&self->stars[i], SeasonTeamCell_New(TalkPanel_GetContent(self), 0, 0));
         Pane_SetRoot(SeasonTeamCellHolder_Access(&self->stars[i]), 0);
         {
             Place5F07A8 at;
-            SeasonLayout_GetPicturePosition(&at, 0xD9A, starCells.v[i]);
+            SeasonLayout_GetPicturePosition(&at, FILE_season_event_trade, starCells.v[i]);
             Pane_SetPos(SeasonTeamCellHolder_Access(&self->stars[i]), &at);
         }
         TeamNameHolder_Set(&self->grade[i], (VObjDel44E4D4 *)TeamName_Create(TalkPanel_GetContent(self), 1, 1));
         Pane_SetRoot(TeamNameHolder_Access(&self->grade[i]), 0);
         {
             Place5F07A8 at;
-            SeasonLayout_GetPicturePosition(&at, 0xD9A, gradeCells.v[i]);
+            SeasonLayout_GetPicturePosition(&at, FILE_season_event_trade, gradeCells.v[i]);
             Pane_SetPos(TeamNameHolder_Access(&self->grade[i]), &at);
         }
     }
@@ -487,7 +488,7 @@ extern "C" void TradePanel_Build(void *arg0) {
     for (i = 0; i < 2; i++) {
         s32 n = fn_1_873A4(&data->side[i]);
         for (j = 0; j < n; j++) {
-            SeasonLayout_GetPicturePosition(&cell, 0xD9A, frameCells.v[0][i * 9 + (n - 1) * 3 + j]);
+            SeasonLayout_GetPicturePosition(&cell, FILE_season_event_trade, frameCells.v[0][i * 9 + (n - 1) * 3 + j]);
             Pane_SetPos(WindowHolder_Access(&self->frame[j + i * 3]), &cell);
             ((V5F07A8 *)WindowHolder_Access(&self->frame[j + i * 3]))->vf10(1);
             u16 *name = fn_1_87ED4(&data->side[i], j);

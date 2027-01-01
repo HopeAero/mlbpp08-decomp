@@ -1,5 +1,6 @@
 /* Functions from 0x0068546C to 0x006895DC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"
@@ -260,28 +261,28 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
     O685738 obj;
     B685738 a2;
     ((s32(*)(s32))Math_ClearVec4)((s32)&b0);
-    Layout_LoadPoint(&b0, 0x944, 0x4001874C);
+    Layout_LoadPoint(&b0, FILE_season_famove, 0x4001874C);
     StatsListDisplay_Create(&obj);
     obj.a = 3;
     obj.b = 4;
     obj.c = 0x220;
     obj.d = 0xb;
     {
-        SeasonLayout_GetIntegerBounds(&a0, 0x944, 0x40018730, 0x40018744);
+        SeasonLayout_GetIntegerBounds(&a0, FILE_season_famove, 0x40018730, 0x40018744);
         obj.x254 = (void *)Rect_GetHeight(&a0);
     }
     {
-        SeasonLayout_GetIntegerBounds(&a1, 0x944, 0x40018744, 0x40018748);
+        SeasonLayout_GetIntegerBounds(&a1, FILE_season_famove, 0x40018744, 0x40018748);
         obj.x250 = (void *)Rect_GetHeight(&a1);
     }
     for (s32 i = 0; i < 4; i++) {
-        SeasonLayout_GetIntegerBounds(&a2, 0x944, lbl_1_rodata_41490[i], lbl_1_rodata_41490[i + 1]);
+        SeasonLayout_GetIntegerBounds(&a2, FILE_season_famove, lbl_1_rodata_41490[i], lbl_1_rodata_41490[i + 1]);
         f32 f = Rect_GetWidth(&a2);
         ColumnWidthList_Add(obj.vec, &f);
     }
     {
         B685738 a3;
-        SeasonLayout_GetIntegerBounds(&a3, 0x944, 0x4001874C, 0x40018750);
+        SeasonLayout_GetIntegerBounds(&a3, FILE_season_famove, 0x4001874C, 0x40018750);
         obj.x258 = (void *)Rect_GetHeight(&a3);
     }
     Math_CopyVec4_F118(&obj.v260, &b0);
@@ -290,7 +291,7 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
     TabbedRowList_BuildRows(self, (void *)arg1);
     self->x1AD8 = Window_New(TabbedRowList_GetPanel(self));
     ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1AD8, 0);
-    Window_AddPictureArray(self->x1AD8, 0x944, lbl_1_data_15E0C0, 3, 0, 0);
+    Window_AddPictureArray(self->x1AD8, FILE_season_famove, lbl_1_data_15E0C0, 3, 0, 0);
     for (s32 i = 0; i < 11; i++) {
         V685738 *p = TabbedRowList_GetRow(self, i);
         self->x1ADC[i] = (V685738 *)Node_AddChild(p);
@@ -299,43 +300,43 @@ extern "C" void PlayerMoveList_Build(void *self_, s32 arg1) {
         ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1B08[i], 0);
         {
             B685738 b;
-            SeasonLayout_GetPicturePosition(&b, 0x944, lbl_1_data_15E0CC);
+            SeasonLayout_GetPicturePosition(&b, FILE_season_famove, lbl_1_data_15E0CC);
             ((s32(*)(s32, s32))Pane_SetPos)((s32)self->x1B08[i], (s32)&b);
         }
         self->x1B34[i] = Window_New(self->x1ADC[i]);
         ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1B34[i], 0);
-        Window_AddPicture(self->x1B34[i], 0x944, lbl_1_data_15E0D0, 0, 0);
+        Window_AddPicture(self->x1B34[i], FILE_season_famove, lbl_1_data_15E0D0, 0, 0);
         self->x1B60[(u32)i].a = ((s32(*)(s32, s32, s32))SeasonTeamCell_New)((s32)self->x1ADC[i], 0, 0);
         ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1B60[(u32)i].a, 0);
         {
             B685738 b;
-            SeasonLayout_GetPicturePosition(&b, 0x944, lbl_1_data_15E0D8[0]);
+            SeasonLayout_GetPicturePosition(&b, FILE_season_famove, lbl_1_data_15E0D8[0]);
             ((s32(*)(s32, s32))Pane_SetPos)((s32)self->x1B60[(u32)i].a, (s32)&b);
         }
         self->x1B60[(u32)i].b = ((s32(*)(s32, s32, s32))SeasonTeamCell_New)((s32)self->x1ADC[i], 0, 0);
         ((s32(*)(s32, s32))Pane_SetRoot)(self->x1B60[(u32)i].b, 0);
         {
             B685738 b;
-            SeasonLayout_GetPicturePosition(&b, 0x944, lbl_1_data_15E0D8[1]);
+            SeasonLayout_GetPicturePosition(&b, FILE_season_famove, lbl_1_data_15E0D8[1]);
             ((s32(*)(s32, s32))Pane_SetPos)((s32)self->x1B60[(u32)i].b, (s32)&b);
         }
         self->x1BB8[(u32)i].a = ((s32(*)(s32, s32, s32))TeamName_Create)((s32)self->x1ADC[i], 1, 1);
         ((s32(*)(s32, s32))Pane_SetRoot)(self->x1BB8[(u32)i].a, 0);
         {
             B685738 b;
-            SeasonLayout_GetPicturePosition(&b, 0x944, lbl_1_data_15E0E0[0]);
+            SeasonLayout_GetPicturePosition(&b, FILE_season_famove, lbl_1_data_15E0E0[0]);
             ((s32(*)(s32, s32))Pane_SetPos)((s32)self->x1BB8[(u32)i].a, (s32)&b);
         }
         self->x1BB8[(u32)i].b = ((s32(*)(s32, s32, s32))TeamName_Create)((s32)self->x1ADC[i], 1, 1);
         ((s32(*)(s32, s32))Pane_SetRoot)((s32)self->x1BB8[(u32)i].b, 0);
         {
             B685738 b;
-            SeasonLayout_GetPicturePosition(&b, 0x944, lbl_1_data_15E0E0[1]);
+            SeasonLayout_GetPicturePosition(&b, FILE_season_famove, lbl_1_data_15E0E0[1]);
             ((s32(*)(s32, s32))Pane_SetPos)((s32)self->x1BB8[(u32)i].b, (s32)&b);
         }
     }
     TabbedRowList_GetRow(self, 0)->f10(1);
-    ScrollListBase_ShowPageCounter(self, 0x944, lbl_1_data_15E0E8);
+    ScrollListBase_ShowPageCounter(self, FILE_season_famove, lbl_1_data_15E0E8);
     StatsListDisplay_ReleaseParts(&obj, -1);
 }
 #pragma cplusplus reset

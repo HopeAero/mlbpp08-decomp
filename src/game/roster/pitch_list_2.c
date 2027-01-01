@@ -1,5 +1,6 @@
 /* Functions from 0x00089124 to 0x00089F2C of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/file/surf_builder.h"
@@ -105,9 +106,9 @@ extern "C" void *PitchName_New(s32 arg0, u8 arg1) {
     if (obj == 0) {
         return 0;
     }
-    *(void **)(obj + 4) = FileData_LoadTexture(0x78, 0x40000020);
-    *(void **)(obj + 8) = FileData_LoadTexture(0x78, 0x40004060);
-    *(void **)(obj + 0xC) = FileData_LoadPalette(0x78, 0x400060C0);
+    *(void **)(obj + 4) = FileData_LoadTexture(FILE_env_game, 0x40000020);
+    *(void **)(obj + 8) = FileData_LoadTexture(FILE_env_game, 0x40004060);
+    *(void **)(obj + 0xC) = FileData_LoadPalette(FILE_env_game, 0x400060C0);
     *(u8 **)(obj + 0x10) = (u8 *)Surf_Create(2, obj + 4, 1, obj + 0xC, 0x12);
     Screen_AttachNode(obj + 0x20, (void *)arg0);
     Picture_SetAutoPos(obj + 0x20, 0);
@@ -396,18 +397,18 @@ void PitchCount_Build(void * self_, void * arg1_) {
     if (*(s32 *)(((u8 *)gMatch) + 0x19FAC) == 0) return;
     Math_SetFourOnes(c);
     self->res = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->res, 0x78, 0x4000A3A0);
-    SurfBuilder_AddFromFile(self->res, 0x78, 0x40009E90);
-    SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009FB0, 0x78, 0x400065F4);
-    SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009F20, 0x78, 0x400065FC);
-    SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009F68, 0x78, 0x400065F8);
-    SurfBuilder_AddFromFileAtPlace(self->res, 0x78, 0x40009ED8, 0x78, 0x40006600);
+    SurfBuilder_AddGroup(self->res, FILE_env_game, 0x4000A3A0);
+    SurfBuilder_AddFromFile(self->res, FILE_env_game, 0x40009E90);
+    SurfBuilder_AddFromFileAtPlace(self->res, FILE_env_game, 0x40009FB0, FILE_env_game, 0x400065F4);
+    SurfBuilder_AddFromFileAtPlace(self->res, FILE_env_game, 0x40009F20, FILE_env_game, 0x400065FC);
+    SurfBuilder_AddFromFileAtPlace(self->res, FILE_env_game, 0x40009F68, FILE_env_game, 0x400065F8);
+    SurfBuilder_AddFromFileAtPlace(self->res, FILE_env_game, 0x40009ED8, FILE_env_game, 0x40006600);
     Screen_AttachNode(self->obj, (void *)arg1);
     Picture_SetData(self->obj, SurfBuilder_Build(self->res, 1));
-    v = Layout_GetPlace(0x78, 0x40006604);
+    v = Layout_GetPlace(FILE_env_game, 0x40006604);
     self->x[0] = v[0];
     self->y[0] = v[1];
-    v = Layout_GetPlace(0x78, 0x40006608);
+    v = Layout_GetPlace(FILE_env_game, 0x40006608);
     self->x[1] = v[0];
     self->y[1] = v[1];
     Pane_SetX(self->obj, self->x[gMatch->leftBatter]);
@@ -415,7 +416,7 @@ void PitchCount_Build(void * self_, void * arg1_) {
     self->p140 = NumberText_Create(self->obj, 2, 3);
     Pane_SetRoot(self->p140, 0);
     ((s32 (*)())NumberText_SetAlign)(self->p140, 1);
-    v = Layout_GetPlace(0x78, 0x400065E8);
+    v = Layout_GetPlace(FILE_env_game, 0x400065E8);
     Pane_SetPosXY(self->p140, v[0], v[1]);
     self->p144 = NumberText_Create(self->obj, 2, 3);
     Pane_SetRoot(self->p144, 0);
@@ -423,7 +424,7 @@ void PitchCount_Build(void * self_, void * arg1_) {
     Color_SetFromInts(c, 0xF2, 0xEE, 0x57, 0x80);
     Node_SetColor(self->p144, c);
     ((s32 (*)())Text_GetLanguage)();
-    v = Layout_GetPlace(0x78, 0x400065F0);
+    v = Layout_GetPlace(FILE_env_game, 0x400065F0);
     Pane_SetPosXY(self->p144, v[0], v[1]);
     self->p148 = NumberText_Create(self->obj, 2, 3);
     Pane_SetRoot(self->p148, 0);
@@ -431,7 +432,7 @@ void PitchCount_Build(void * self_, void * arg1_) {
     Color_SetFromInts(c, 0x69, 0xF4, 0xF8, 0x80);
     Node_SetColor(self->p148, c);
     ((s32 (*)())Text_GetLanguage)();
-    v = Layout_GetPlace(0x78, 0x400065EC);
+    v = Layout_GetPlace(FILE_env_game, 0x400065EC);
     Pane_SetPosXY(self->p148, v[0], v[1]);
 }
 

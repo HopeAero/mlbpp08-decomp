@@ -1,5 +1,6 @@
 /* Functions from 0x0022CF0C to 0x002316B8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/menu/types.h"
 #include "game/screen.h"
@@ -347,7 +348,7 @@ extern "C" void NameKeyboard_Release(u8 *arg0) {
 #pragma cplusplus reset
 
 /* the screen files of the names */
-const s32 lbl_1_rodata_1ACB8[4] = { 0x1F, 0x203, 0x36B, 0 };
+const s32 lbl_1_rodata_1ACB8[4] = { FILE_env_common, FILE_env_keyboard, FILE_env_nameentry, 0 };
 /* Asks for the files of the screen of the names. */
 void NameKeyboard_LoadFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_1ACB8, 1);
@@ -419,7 +420,7 @@ void NameKeyboard_Build(void *arg0) {
     Scene_GetCurrent(Scene_GetManager());
     if (Scene_GetCurrent(Scene_GetManager()) == 0x19E) {
         Screen_AddHelpButtonPicture(arg0, 0xD, 0);
-        Screen_AddHelpPicture(arg0, 0x1F, 0x400C0000 - 0x7AE4);
+        Screen_AddHelpPicture(arg0, FILE_env_common, 0x400C0000 - 0x7AE4);
     }
     Screen_AddHelpItem(arg0, 4);
     NameKeyboard_BuildParts(arg0);
@@ -886,7 +887,7 @@ void fn_1_22E368(void) {
 extern void Screen_AddTitle(void *, s32, s32);
 /* Puts the title of the screen of the names. */
 void NameKeyboard_AddTitle(void *arg0) {
-    Screen_AddTitle(arg0, 0x36B, 0x4002BD08);
+    Screen_AddTitle(arg0, FILE_env_nameentry, 0x4002BD08);
 }
 
 #pragma cplusplus on
@@ -902,21 +903,21 @@ extern "C" void NameKeyboard_BuildPanel(void *self) {
     f32 pos[2] __attribute__((aligned(16)));
 
     Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, 0x36B, 0x400000B0);
+    Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000B0);
     *(void **)(arg0 + 0x2B58) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(*(void **)(arg0 + 0x2B58), 0);
     (*(VObj22E37C **)(arg0 + 0x2B58))->vf3C(446.0f, 120.0f);
     Pane_SetPosXY(*(void **)(arg0 + 0x2B58), pos[0], pos[1]);
     Panel_SetPalette(*(void **)(arg0 + 0x2B58), 3);
-    Screen_AddPictureGroup(arg0, 0x36B, 0x40000DCC, 0xC);
-    Screen_AddPicture(arg0, 0x36B, 0x40000BB4, 0xC);
+    Screen_AddPictureGroup(arg0, FILE_env_nameentry, 0x40000DCC, 0xC);
+    Screen_AddPicture(arg0, FILE_env_nameentry, 0x40000BB4, 0xC);
 
-    Layout_LoadPoint(pos, 0x36B, 0x400000BC);
+    Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000BC);
     *(void **)(arg0 + 0x2C9C) = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(arg0 + 0x2C9C), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2C9C), pos[0], (-5.0f) + pos[1]);
 
-    Layout_LoadPoint(pos, 0x36B, 0x400000C4);
+    Layout_LoadPoint(pos, FILE_env_nameentry, 0x400000C4);
     *(void **)(arg0 + 0x2CA0) = Label_Add((void *)Screen_GetLayer(arg0, 0xC), 0xF, lbl_1_rodata_14CE8);
     Pane_SetRoot(*(void **)(arg0 + 0x2CA0), 0);
     Pane_SetPosXY(*(void **)(arg0 + 0x2CA0), pos[0], (-5.0f) + pos[1]);
@@ -936,7 +937,7 @@ extern "C" void NameKeyboard_BuildTabs(u8 *arg0) {
     s32 tbl[4] = { 0x4002BA68, 0x4002BAB0, 0x4002BAF8, 0x4002BB40 };
     s32 i;
     for (i = 0; i < 4; i++) {
-        ((VObj22FCAC *)(arg0 + 0x2C74))->vf10((s32)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), 0x36B, tbl[i], 0));
+        ((VObj22FCAC *)(arg0 + 0x2C74))->vf10((s32)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xC), FILE_env_nameentry, tbl[i], 0));
     }
     ListCursor_InitLine(arg0 + 0x2B5C, 4, 0, 0);
 }
@@ -953,10 +954,10 @@ extern "C" void NameKeyboard_BuildSideButtons(void *self) {
     f32 w;
     f32 h;
     *(void **)(arg0 + 0x2CA4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x2CA4), 0x36B, 0x40000ED0);
+    SurfBuilder_AddGroup(*(void **)(arg0 + 0x2CA4), FILE_env_nameentry, 0x40000ED0);
     tex = SurfBuilder_Build(*(void **)(arg0 + 0x2CA4), 1);
     for (i = 0; i < 4; i++) {
-        icon = (VObj22FCAC *)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xB), 0x36B, tbl[i], 0);
+        icon = (VObj22FCAC *)Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xB), FILE_env_nameentry, tbl[i], 0);
         ((VObj22FCAC *)(arg0 + 0x2C3C))->vf10((s32)icon);
         h = Pane_GetY(icon);
         w = Pane_GetX(icon);
@@ -1012,9 +1013,9 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
     Math_ClearVec4(origin);
     Math_ClearVec4(right);
     Math_ClearVec4(below);
-    Layout_LoadPoint(origin, 0x36B, 0x400000EC);
-    Layout_LoadPoint(right, 0x36B, 0x400000F0);
-    Layout_LoadPoint(below, 0x36B, 0x400000F8);
+    Layout_LoadPoint(origin, FILE_env_nameentry, 0x400000EC);
+    Layout_LoadPoint(right, FILE_env_nameentry, 0x400000F0);
+    Layout_LoadPoint(below, FILE_env_nameentry, 0x400000F8);
     dx = right[0] - origin[0];
     dy = below[1] - origin[1];
 
@@ -1025,7 +1026,7 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
 
     *(void **)(arg0 + 0x2DC4) = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x2DC4), 0x36B, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
+        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x2DC4), FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
                     (s16)(origin[1] + dy * (f32)(i / 3)));
     }
     Screen_AttachNode(arg0 + 0x2DD0, list);
@@ -1061,8 +1062,8 @@ extern "C" void NameKeyboard_BuildNameList(void *self) {
 
     Math_ClearVec4(barTop);
     Math_ClearVec4(barEnd);
-    Layout_LoadPoint(barTop, 0x203, 0x400001B8);
-    Layout_LoadPoint(barEnd, 0x203, 0x400001BC);
+    Layout_LoadPoint(barTop, FILE_env_keyboard, 0x400001B8);
+    Layout_LoadPoint(barEnd, FILE_env_keyboard, 0x400001BC);
     void *bar = ScrollBar_Add(arg0, list, *(s16 *)(arg0 + 0x2EDC) * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(bar), 0);
     ScrollBar_SetPos(bar, barTop[0], barTop[1]);
@@ -1574,7 +1575,7 @@ extern "C" void CallText_Show(void *arg0, s32 arg1) {
 
 /* Changes the call written on the screen: strike, ball, out and others. */
 void CallText_SetCall(void *arg0, s32 arg1) {
-    Button_SetPicture(*(void **)((u8 *)arg0 + 0xC), 0x460, *(s32 *)(((u8 *)lbl_1_data_60268) + arg1 * 4 + 0x80));
+    Button_SetPicture(*(void **)((u8 *)arg0 + 0xC), FILE_env_game_mlb, *(s32 *)(((u8 *)lbl_1_data_60268) + arg1 * 4 + 0x80));
 }
 
 /* Puts the word of the umpire's call at a place. */

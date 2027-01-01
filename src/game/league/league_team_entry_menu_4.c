@@ -1,5 +1,6 @@
 /* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/league/types.h"
 #include "engine/sound/sound.h"
@@ -764,9 +765,9 @@ extern "C" void LeagueTeamCards_Build(u8 *arg0) {
     q[1] = c[4];
     q[0] = c[4];
     q[3] = c[5];
-    SeasonLayout_GetPicturePosition(a, 0x945, lbl_1_data_12D210[0]);
+    SeasonLayout_GetPicturePosition(a, FILE_league_com, lbl_1_data_12D210[0]);
     tab = lbl_1_data_12D1F8;
-    SeasonLayout_GetPicturePosition(b, 0x94D, *tab);
+    SeasonLayout_GetPicturePosition(b, FILE_league_teamentry, *tab);
     Vec_Add(r, b, a);
     q[0] = r[0];
     q[1] = r[1];

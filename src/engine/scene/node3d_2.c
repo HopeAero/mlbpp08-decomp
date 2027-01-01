@@ -97,7 +97,7 @@ void fn_800139E4(void *arg0, s32 arg1) {
 }
 
 /* Adds a file to a list of files to load, twenty at most. */
-void FileList_AddFile(Obj80013AE0 *arg0, s32 arg1) {
+void FileList_AddFile(Obj80013AE0 *arg0, s32 file) {
     u32 n;
 
     if (arg0->loading) {
@@ -110,7 +110,7 @@ void FileList_AddFile(Obj80013AE0 *arg0, s32 arg1) {
     arg0->count = n + 1;
     arg0->slots[n].requested = 0;
     arg0->slots[n].loaded = 0;
-    arg0->slots[n].fileId = arg1;
+    arg0->slots[n].fileId = file;
 }
 
 void FileList_SetLoading(void *arg0, s32 arg1) {

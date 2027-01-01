@@ -1,5 +1,6 @@
 /* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/quick_play/types.h"
@@ -1108,7 +1109,7 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
     for (i = 0; i < 4; i++) {
         Vec51474C at;
         Math_ClearVec4(&at);
-        Layout_LoadPoint(&at, 0x344, sHeadPosition[i]);
+        Layout_LoadPoint(&at, FILE_env_fast, sHeadPosition[i]);
         self->head[i] = (Part51474C *)Screen_CreatePanel((void *)((s32)parts[sHead51474C[i].part]), sHead51474C[i].id);
         Pane_SetRoot(self->head[i], 0);
         Pane_SetPos(self->head[i], &at);
@@ -1119,21 +1120,21 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
         Vec51474C first, second;
         Math_ClearVec4(&first);
         Math_ClearVec4(&second);
-        Layout_LoadPoint(&first, 0x344, sInningPosition[0]);
-        Layout_LoadPoint(&second, 0x344, sInningPosition[1]);
+        Layout_LoadPoint(&first, FILE_env_fast, sInningPosition[0]);
+        Layout_LoadPoint(&second, FILE_env_fast, sInningPosition[1]);
         for (inning = 0; inning < 7; inning++) {
-            self->inning[inning] = Picture_AddFromFile(parts[0], 0x344, sInningText, 0);
+            self->inning[inning] = Picture_AddFromFile(parts[0], FILE_env_fast, sInningText, 0);
             Pane_SetPosXY(self->inning[inning], first.x, first.y + inning * (second.y - first.y));
         }
     }
     self->text = SurfBuilder_Create(0x40);
     self->image = Picture_AddEmpty(parts[0]);
-    self->side[0] = (Part51474C *)Picture_AddFromFile(parts[2], 0x344, sSideText[0], 0);
-    self->side[1] = (Part51474C *)Picture_AddFromFile(parts[3], 0x344, sSideText[1], 0);
+    self->side[0] = (Part51474C *)Picture_AddFromFile(parts[2], FILE_env_fast, sSideText[0], 0);
+    self->side[1] = (Part51474C *)Picture_AddFromFile(parts[3], FILE_env_fast, sSideText[1], 0);
     for (team = 0; team < 2; team++) {
         Vec51474C at;
         Math_ClearVec4(&at);
-        Layout_LoadPoint(&at, 0x344, sTeamPosition[team]);
+        Layout_LoadPoint(&at, FILE_env_fast, sTeamPosition[team]);
         self->team[team] = Screen_CreateButtonIcon(parts[0], team == 0 ? TEAM_VISITOR_51474C : TEAM_HOME_51474C);
         Pane_SetRoot(self->team[team], 0);
         Pane_SetPos(self->team[team], &at);
@@ -1141,11 +1142,11 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
     {
         Vec51474C at;
         Math_ClearVec4(&at);
-        Layout_LoadPoint(&at, 0x344, sCountPosition[0]);
+        Layout_LoadPoint(&at, FILE_env_fast, sCountPosition[0]);
         self->count = InningBoard_Add(self, parts[1], at.x, at.y);
         fn_1_1B332C(self->count, 0);
         fn_1_A52D0((u8 *)self->count, 1);
-        Layout_LoadPoint(&at, 0x344, sCountPosition[1]);
+        Layout_LoadPoint(&at, FILE_env_fast, sCountPosition[1]);
         self->balls = CountPanel_Add(parts[1], 0);
         Pane_SetRoot(self->balls, 0);
         Pane_SetPos(self->balls, &at);
@@ -1158,23 +1159,23 @@ extern "C" void QuickPauseMenu_Build(Board51474C *self, void **parts) {
             Vec51474C first, second;
             Math_ClearVec4(&first);
             Math_ClearVec4(&second);
-            Layout_LoadPoint(&first, 0x344, sRowPosition[side * 8]);
-            Layout_LoadPoint(&second, 0x344, sRowPosition[side * 8 + 1]);
+            Layout_LoadPoint(&first, FILE_env_fast, sRowPosition[side * 8]);
+            Layout_LoadPoint(&second, FILE_env_fast, sRowPosition[side * 8 + 1]);
             self->name[side][row] = (Part51474C *)NumberText_Create(part, 6, 0x10);
             Pane_SetRoot(self->name[side][row], 0);
             Pane_SetPosXY(self->name[side][row], first.x, first.y + row * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x344, sRowPosition[side * 8 + 2]);
-            Layout_LoadPoint(&second, 0x344, sRowPosition[side * 8 + 3]);
+            Layout_LoadPoint(&first, FILE_env_fast, sRowPosition[side * 8 + 2]);
+            Layout_LoadPoint(&second, FILE_env_fast, sRowPosition[side * 8 + 3]);
             self->order[side][row] = (Name51474C *)PlayerPlate_New(part, 1);
             Pane_SetRoot(self->order[side][row], 0);
             Pane_SetPosXY(self->order[side][row], first.x, first.y + row * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x344, sRowPosition[side * 8 + 4]);
-            Layout_LoadPoint(&second, 0x344, sRowPosition[side * 8 + 5]);
+            Layout_LoadPoint(&first, FILE_env_fast, sRowPosition[side * 8 + 4]);
+            Layout_LoadPoint(&second, FILE_env_fast, sRowPosition[side * 8 + 5]);
             self->face[side][row] = (Part51474C *)FormIcon_New(part, self);
             Pane_SetRoot(self->face[side][row], 0);
             Pane_SetPosXY(self->face[side][row], first.x, first.y + row * (second.y - first.y));
-            Layout_LoadPoint(&first, 0x344, sRowPosition[side * 8 + 6]);
-            Layout_LoadPoint(&second, 0x344, sRowPosition[side * 8 + 7]);
+            Layout_LoadPoint(&first, FILE_env_fast, sRowPosition[side * 8 + 6]);
+            Layout_LoadPoint(&second, FILE_env_fast, sRowPosition[side * 8 + 7]);
             self->mark[side][row] = (Part51474C *)PositionBadge_New(part);
             Pane_SetRoot(self->mark[side][row], 0);
             Pane_SetPosXY(self->mark[side][row], first.x, first.y + row * (second.y - first.y));
@@ -1223,22 +1224,23 @@ extern "C" void QuickPauseMenu_Open(void *self) {
     ListCursor_SetCount(BOARD_514D30->list, BOARD_514D30->players * 3);
     Math_ClearVec4(&first);
     Math_ClearVec4(&second);
-    Layout_LoadPoint(&first, 0x344, sInningPosition[0]);
-    Layout_LoadPoint(&second, 0x344, sInningPosition[1]);
+    Layout_LoadPoint(&first, FILE_env_fast, sInningPosition[0]);
+    Layout_LoadPoint(&second, FILE_env_fast, sInningPosition[1]);
     SurfBuilder_Clear(BOARD_514D30->text);
-    SurfBuilder_AddGroup(BOARD_514D30->text, 0x344, sStartText);
+    SurfBuilder_AddGroup(BOARD_514D30->text, FILE_env_fast, sStartText);
     for (i = 0; i < 7; i++) {
         if (!Match_GetBattingSide() && i == 2) {
-            SurfBuilder_AddFromFile(BOARD_514D30->text, 0x344, sHeadText[7]);
+            SurfBuilder_AddFromFile(BOARD_514D30->text, FILE_env_fast, sHeadText[7]);
         } else if (!Match_GetBattingSide() && i == 3) {
-            SurfBuilder_AddFromFile(BOARD_514D30->text, 0x344, sHeadText[8]);
+            SurfBuilder_AddFromFile(BOARD_514D30->text, FILE_env_fast, sHeadText[8]);
         } else {
-            SurfBuilder_AddFromFile(BOARD_514D30->text, 0x344, sHeadText[i]);
+            SurfBuilder_AddFromFile(BOARD_514D30->text, FILE_env_fast, sHeadText[i]);
         }
     }
     Season_GetCalendar();
     if (Season_IsAllStarDay() != 0) {
-        SurfBuilder_AddGroupAt(BOARD_514D30->text, 0x344, sExtraText, first.x, first.y + (*(f32 *)lbl_1_rodata_35F18) * (second.y - first.y));
+        SurfBuilder_AddGroupAt(BOARD_514D30->text, FILE_env_fast, sExtraText, first.x,
+            first.y + (*(f32 *)lbl_1_rodata_35F18) * (second.y - first.y));
     }
     Picture_SetData(BOARD_514D30->image, (void *)SurfBuilder_Build(BOARD_514D30->text, 1));
     if (Match_GetBattingSide()) {

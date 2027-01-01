@@ -1,5 +1,6 @@
 /* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/menu/types.h"
 #include "engine/sound/sound.h"
@@ -318,7 +319,7 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 typedef struct { s32 heading; s32 id; s32 total; } Row558;
-static const struct { s32 file; s32 kind; } screenFiles558[1] = { { 0xBDE, 0 } };
+static const struct { s32 file; s32 kind; } screenFiles558[1] = { { FILE_season_player_stats_record, 0 } };
 static const s32 averageRows558[2] = { 2, 3 };
 static const s32 rowCount558[2] = { 15, 25 };
 static s32 titleTex558[2] = { 0x40146768, 0x401466FC };
@@ -731,10 +732,10 @@ void LeagueRecordsMenu_HandlePageInput(void *self_) {
     }
     for (i = 0; i < averageRows558[self->page]; i++) {
         if (((s32 (*)(s32))Node_IsVisible)((s32)(self->it[self->page].e[i].a))) {
-            Picture_Load(self->it[self->page].e[i].a, 0xbde, markTex558[(self->anim >> 3) % 2]);
+            Picture_Load(self->it[self->page].e[i].a, FILE_season_player_stats_record, markTex558[(self->anim >> 3) % 2]);
         }
         if (((s32 (*)(s32))Node_IsVisible)((s32)(self->it[self->page].e[i].b))) {
-            Picture_Load(self->it[self->page].e[i].b, 0xbde, markTex558[(self->anim >> 3) % 2]);
+            Picture_Load(self->it[self->page].e[i].b, FILE_season_player_stats_record, markTex558[(self->anim >> 3) % 2]);
         }
     }
     self->anim++;
@@ -812,9 +813,9 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
     s32 day;
     s32 suffix;
 
-    Picture_Load(self->title, 0xBDE, titleTex558[self->page]);
+    Picture_Load(self->title, FILE_season_player_stats_record, titleTex558[self->page]);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        Picture_Load(self->kindLabel, 0xBDE, kindTex558[self->kind]);
+        Picture_Load(self->kindLabel, FILE_season_player_stats_record, kindTex558[self->kind]);
     }
     PageScrollList_ResetToTop(self->board[0], 0);
     PageScrollList_ResetToTop(self->board[1], 0);
@@ -872,9 +873,9 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
                 NumberText_SetValue(self->value[self->page][i], rec->value, 1, 0);
                 PlayerNameCard_ShowRecord(self->player[self->page][i][0], rec);
                 if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                    Picture_Load(self->month[self->page][i][0], 0xBDE, monthTex558[rec->month - 1]);
+                    Picture_Load(self->month[self->page][i][0], FILE_season_player_stats_record, monthTex558[rec->month - 1]);
                     if (total) {
-                        Picture_LoadPalettes(self->month[self->page][i][0], 0xBDE, &self->colors[0]);
+                        Picture_LoadPalettes(self->month[self->page][i][0], FILE_season_player_stats_record, &self->colors[0]);
                     }
                     day = rec->day;
                     suffix = 0;
@@ -894,18 +895,18 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
                     suffix = day == 13 ? suffix : 4;
                     break;
                 }
-                Picture_Load(self->suffix[self->page][i][0], 0xBDE, suffixTex558[suffix]);
+                Picture_Load(self->suffix[self->page][i][0], FILE_season_player_stats_record, suffixTex558[suffix]);
                 if (total) {
-                    Picture_LoadPalettes(self->suffix[self->page][i][0], 0xBDE, &self->colors[0]);
+                    Picture_LoadPalettes(self->suffix[self->page][i][0], FILE_season_player_stats_record, &self->colors[0]);
                 }
                 SeasonTeamCell_SetTeam(self->team[self->page][i][0], rec->team, 2, 0);
             }
             if (count > 1) {
                 PlayerNameCard_ShowRecord(self->player[self->page][i][1], &rec[1]);
                 if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                    Picture_Load(self->month[self->page][i][1], 0xBDE, monthTex558[rec[1].month - 1]);
+                    Picture_Load(self->month[self->page][i][1], FILE_season_player_stats_record, monthTex558[rec[1].month - 1]);
                     if (total) {
-                        Picture_LoadPalettes(self->month[self->page][i][1], 0xBDE, &self->colors[0]);
+                        Picture_LoadPalettes(self->month[self->page][i][1], FILE_season_player_stats_record, &self->colors[0]);
                     }
                     day = rec[1].day;
                     suffix = 0;
@@ -925,9 +926,9 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
                     suffix = day == 13 ? suffix : 4;
                     break;
                 }
-                Picture_Load(self->suffix[self->page][i][1], 0xBDE, suffixTex558[suffix]);
+                Picture_Load(self->suffix[self->page][i][1], FILE_season_player_stats_record, suffixTex558[suffix]);
                 if (total) {
-                    Picture_LoadPalettes(self->suffix[self->page][i][1], 0xBDE, &self->colors[0]);
+                    Picture_LoadPalettes(self->suffix[self->page][i][1], FILE_season_player_stats_record, &self->colors[0]);
                 }
                 SeasonTeamCell_SetTeam(self->team[self->page][i][1], rec[1].team, 2, 0);
             }
@@ -938,7 +939,7 @@ extern "C" void LeagueRecordsMenu_FillRecordPage(Screen558 *self)
         self->many[self->page][i][1]->show(2 < count && count < 12);
         if (Node_IsVisible(self->many[self->page][i][1])) {
             NumberText_SetValue(self->others[self->page][i], count - 2, 1, 0);
-            Picture_Load(self->othersText[self->page][i], 0xBDE, othersTex558[count == 3 ? 4 : 3]);
+            Picture_Load(self->othersText[self->page][i], FILE_season_player_stats_record, othersTex558[count == 3 ? 4 : 3]);
         }
     }
 }
@@ -989,105 +990,107 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
     s32 page;
     s32 i;
 
-    self->title = (Picture558 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xBDE, titleTex558[self->page], 0);
+    self->title = (Picture558 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), FILE_season_player_stats_record,
+        titleTex558[self->page], 0);
     Pane_SetRoot(self->title, 0);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        self->kindLabel = (Picture558 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC), 0xBDE, kindTex558[self->kind], 0);
+        self->kindLabel = (Picture558 *)Picture_AddFromFile((void *)Screen_GetLayer(self, 0xC),
+            FILE_season_player_stats_record, kindTex558[self->kind], 0);
         Pane_SetRoot(self->kindLabel, 0);
     }
     self->pages = (Picture558 *)SeasonHelpArrows_New((void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self->pages, 0);
-    PageArrows_MoveIconsToLayout(self->pages, 0xBDE, arrowPos558);
-    SeasonHelpArrows_SetButtonPositions(self->pages, 0xBDE, barPos558);
-    self->totalTex = (s32)FileData_LoadPalette(0xBDE, groupTex558[0]);
+    PageArrows_MoveIconsToLayout(self->pages, FILE_season_player_stats_record, arrowPos558);
+    SeasonHelpArrows_SetButtonPositions(self->pages, FILE_season_player_stats_record, barPos558);
+    self->totalTex = (s32)FileData_LoadPalette(FILE_season_player_stats_record, groupTex558[0]);
     self->colors[0].count = 1;
     self->colors[0].list = &self->totalTex;
-    self->plainTex = (s32)FileData_LoadPalette(0xBDE, groupTex558[1]);
+    self->plainTex = (s32)FileData_LoadPalette(FILE_season_player_stats_record, groupTex558[1]);
     self->colors[1].count = 1;
     self->colors[1].list = &self->plainTex;
-    SeasonLayout_GetPicturePosition(&window, 0xBDE, windowPos558[0]);
-    SeasonLayout_GetPicturePosition(&panelAt, 0xBDE, panelPos558[0]);
+    SeasonLayout_GetPicturePosition(&window, FILE_season_player_stats_record, windowPos558[0]);
+    SeasonLayout_GetPicturePosition(&panelAt, FILE_season_player_stats_record, panelPos558[0]);
     Math_ClearVec4(&cellAt[0]);
     Math_ClearVec4(&cellAt[1]);
     Math_ClearVec4(&cellAt[2]);
     {
         V558 rel;
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, panelPos558[1]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, panelPos558[1]);
         Vec_Subtract(&rel, &at, &panelAt);
         Math_CopyVec4_F118(&cellAt[0], &rel);
     }
     {
         V558 rel;
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, panelPos558[2]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, panelPos558[2]);
         Vec_Subtract(&rel, &at, &panelAt);
         Math_CopyVec4_F118(&cellAt[1], &rel);
     }
     {
         V558 rel;
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, panelPos558[3]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, panelPos558[3]);
         Vec_Subtract(&rel, &at, &panelAt);
         Math_CopyVec4_F118(&cellAt[2], &rel);
     }
-    SeasonLayout_GetPictureSpan(&rowStep, 0xBDE, panelPos558[3], windowPos558[0]);
-    SeasonLayout_GetPicturePosition(&labelAt, 0xBDE, labelPos558);
-    SeasonLayout_GetPicturePosition(&valueAt, 0xBDE, valuePos558);
-    SeasonLayout_GetPicturePosition(&averageAt, 0xBDE, averagePos558);
-    SeasonLayout_GetPicturePosition(&rowAt, 0xBDE, rowPos558);
+    SeasonLayout_GetPictureSpan(&rowStep, FILE_season_player_stats_record, panelPos558[3], windowPos558[0]);
+    SeasonLayout_GetPicturePosition(&labelAt, FILE_season_player_stats_record, labelPos558);
+    SeasonLayout_GetPicturePosition(&valueAt, FILE_season_player_stats_record, valuePos558);
+    SeasonLayout_GetPicturePosition(&averageAt, FILE_season_player_stats_record, averagePos558);
+    SeasonLayout_GetPicturePosition(&rowAt, FILE_season_player_stats_record, rowPos558);
     Math_ClearVec4(&suffixAt[0]);
     Math_ClearVec4(&suffixAt[1]);
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, suffixPos558[0]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, suffixPos558[0]);
         Math_CopyVec4_F118(&suffixAt[0], &at);
     }
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, suffixPos558[1]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, suffixPos558[1]);
         Math_CopyVec4_F118(&suffixAt[1], &at);
     }
-    SeasonLayout_GetPicturePosition(&monthAt, 0xBDE, monthPos558);
+    SeasonLayout_GetPicturePosition(&monthAt, FILE_season_player_stats_record, monthPos558);
     Math_ClearVec4(&dayAt[0]);
     Math_ClearVec4(&dayAt[1]);
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, dayPos558[0]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, dayPos558[0]);
         Math_CopyVec4_F118(&dayAt[0], &at);
     }
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, dayPos558[1]);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, dayPos558[1]);
         Math_CopyVec4_F118(&dayAt[1], &at);
     }
-    SeasonLayout_GetPicturePosition(&teamAt, 0xBDE, teamPos558);
-    SeasonLayout_GetPicturePosition(&othersAt, 0xBDE, othersPos558);
+    SeasonLayout_GetPicturePosition(&teamAt, FILE_season_player_stats_record, teamPos558);
+    SeasonLayout_GetPicturePosition(&othersAt, FILE_season_player_stats_record, othersPos558);
     Kinds558 nameKinds = nameKinds558;
     Math_ClearVec4(&playerAt[0]);
     Math_ClearVec4(&playerAt[1]);
     Math_ClearVec4(&playerAt[2]);
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, playerPos558);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, playerPos558);
         Math_CopyVec4_F118(&playerAt[0], &at);
     }
     {
         V558 at;
-        SeasonLayout_GetPicturePosition(&at, 0xBDE, markPos558);
+        SeasonLayout_GetPicturePosition(&at, FILE_season_player_stats_record, markPos558);
         Math_CopyVec4_F118(&playerAt[1], &at);
     }
     for (page = 0; page < 2; page++) {
         self->board[page] = (Picture558 *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 4), 0);
         PageScrollList_Init(self->board[page], 1, rowCount558[page] + 2, &rowStep);
         ScrollListBase_SetExtraRows(self->board[page], 2);
-        ScrollListBase_AddScrollBarByIds(self->board[page], 0xBDE, cursorPos558, 1);
+        ScrollListBase_AddScrollBarByIds(self->board[page], FILE_season_player_stats_record, cursorPos558, 1);
         Math_CopyVec4_F118(&self->place, &window);
         for (i = 0; i < rowCount558[page]; i++) {
             if (i == 0) {
                 self->panel[page][0] = (Picture558 *)Window_New(ScrollListBase_GetContentNode(self->board[page]));
                 Pane_SetRoot(self->panel[page][0], 0);
-                Window_AddText(self->panel[page][0], 0xBDE, panelTex558[0], 0, 0);
+                Window_AddText(self->panel[page][0], FILE_season_player_stats_record, panelTex558[0], 0, 0);
                 Pane_SetPos(self->panel[page][0], &self->place);
                 ScrollListBase_AddRowNode(self->board[page], self->panel[page][0], 0);
                 {
@@ -1100,7 +1103,7 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
                 self->place.x = window.x;
                 self->panel[page][1] = (Picture558 *)Window_New(ScrollListBase_GetContentNode(self->board[page]));
                 Pane_SetRoot(self->panel[page][1], 0);
-                Window_AddText(self->panel[page][1], 0xBDE, panelTex558[1], 0, 0);
+                Window_AddText(self->panel[page][1], FILE_season_player_stats_record, panelTex558[1], 0, 0);
                 Pane_SetPos(self->panel[page][1], &self->place);
                 ScrollListBase_AddRowNode(self->board[page], self->panel[page][1], 0);
                 {
@@ -1126,23 +1129,24 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
             }
             self->rowBack[page][i] = (Picture558 *)PaletteWindow_New(ScrollListBase_GetContentNode(self->board[page]));
             Pane_SetRoot(self->rowBack[page][i], 0);
-            Window_AddText(self->rowBack[page][i], 0xBDE, rowTex558[0], 0, 0);
+            Window_AddText(self->rowBack[page][i], FILE_season_player_stats_record, rowTex558[0], 0, 0);
             Pane_SetPos(self->rowBack[page][i], &self->place);
             if (total) {
-                PaletteWindow_SetPalette(self->rowBack[page][i], 0xBDE, self->totalTex);
+                PaletteWindow_SetPalette(self->rowBack[page][i], FILE_season_player_stats_record, self->totalTex);
             }
-            self->label[page][i] = (Picture558 *)Picture_AddFromFileAt(self->rowBack[page][i], 0xBDE, (void *)labelTex558[page][i], labelAt.x, labelAt.y);
+            self->label[page][i] = (Picture558 *)Picture_AddFromFileAt(self->rowBack[page][i],
+                FILE_season_player_stats_record, (void *)labelTex558[page][i], labelAt.x, labelAt.y);
             Pane_SetRoot(self->label[page][i], 0);
             if (total) {
-                Picture_LoadPalettes(self->label[page][i], 0xBDE, &self->colors[page ^ 1]);
+                Picture_LoadPalettes(self->label[page][i], FILE_season_player_stats_record, &self->colors[page ^ 1]);
             }
             for (s32 k = 0; k < 2; k++) {
                 self->cell[page][i][k] = (Picture558 *)PaletteWindow_New(self->rowBack[page][i]);
                 Pane_SetRoot(self->cell[page][i][k], 0);
-                Window_AddText(self->cell[page][i][k], 0xBDE, rowTex558[1], 0, 0);
+                Window_AddText(self->cell[page][i][k], FILE_season_player_stats_record, rowTex558[1], 0, 0);
                 Pane_SetPos(self->cell[page][i][k], &cellAt[k]);
                 if (total) {
-                    PaletteWindow_SetPalette(self->cell[page][i][k], 0xBDE, self->totalTex);
+                    PaletteWindow_SetPalette(self->cell[page][i][k], FILE_season_player_stats_record, self->totalTex);
                 }
                 if (k == 0) {
                     self->value[page][i] = (Picture558 *)NumberText_Create(self->cell[page][i][0], 0, 0x10);
@@ -1168,21 +1172,24 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
                 Pane_SetRoot(self->player[page][i][k], 0);
                 PlayerNameCard_PlacePartsAt(self->player[page][i][k], nameKinds.v, playerAt);
                 if (i < averageRows558[page]) {
-                    self->mark[page][i][k] = (Picture558 *)Picture_AddFromFile(self->cell[page][i][k], 0xBDE, markTex558[0], 0);
+                    self->mark[page][i][k] = (Picture558 *)Picture_AddFromFile(self->cell[page][i][k],
+                        FILE_season_player_stats_record, markTex558[0], 0);
                     Pane_SetRoot(self->mark[page][i][k], 0);
                 } else {
                     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                        self->suffix[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k], 0xBDE, (void *)suffixTex558[0], suffixAt[0].x, suffixAt[0].y);
+                        self->suffix[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k],
+                            FILE_season_player_stats_record, (void *)suffixTex558[0], suffixAt[0].x, suffixAt[0].y);
                         Pane_SetRoot(self->suffix[page][i][k], 0);
                         Picture_SetAutoPos(self->suffix[page][i][k], 0);
                         if (total) {
-                            Picture_LoadPalettes(self->suffix[page][i][k], 0xBDE, &self->colors[0]);
+                            Picture_LoadPalettes(self->suffix[page][i][k], FILE_season_player_stats_record, &self->colors[0]);
                         }
-                        self->month[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k], 0xBDE, (void *)monthTex558[0], monthAt.x, monthAt.y);
+                        self->month[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k],
+                            FILE_season_player_stats_record, (void *)monthTex558[0], monthAt.x, monthAt.y);
                         Pane_SetRoot(self->month[page][i][k], 0);
                         Picture_SetAutoPos(self->month[page][i][k], 0);
                         if (total) {
-                            Picture_LoadPalettes(self->month[page][i][k], 0xBDE, &self->colors[0]);
+                            Picture_LoadPalettes(self->month[page][i][k], FILE_season_player_stats_record, &self->colors[0]);
                         }
                         self->day[page][i][k] = (Picture558 *)NumberText_Create(self->cell[page][i][k], 0, 0x10);
                         Pane_SetRoot(self->day[page][i][k], 0);
@@ -1191,11 +1198,12 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
                         NumberText_SetAlign(self->day[page][i][k], 1);
                         NumberText_SetValue(self->day[page][i][k], 0, 1, 0);
                     } else {
-                        self->suffix[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k], 0xBDE, (void *)suffixTex558[1], suffixAt[1].x, suffixAt[1].y);
+                        self->suffix[page][i][k] = (Picture558 *)Picture_AddFromFileAt(self->cell[page][i][k],
+                            FILE_season_player_stats_record, (void *)suffixTex558[1], suffixAt[1].x, suffixAt[1].y);
                         Pane_SetRoot(self->suffix[page][i][k], 0);
                         Picture_SetAutoPos(self->suffix[page][i][k], 0);
                         if (total) {
-                            Picture_LoadPalettes(self->suffix[page][i][k], 0xBDE, &self->colors[0]);
+                            Picture_LoadPalettes(self->suffix[page][i][k], FILE_season_player_stats_record, &self->colors[0]);
                         }
                         self->day[page][i][k] = (Picture558 *)NumberText_Create(self->cell[page][i][k], 0, 0x10);
                         Pane_SetRoot(self->day[page][i][k], 0);
@@ -1211,23 +1219,24 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
             }
             self->many[page][i][0] = (Picture558 *)PaletteWindow_New(self->rowBack[page][i]);
             Pane_SetRoot(self->many[page][i][0], 0);
-            Window_AddText(self->many[page][i][0], 0xBDE, rowTex558[2], 0, 0);
+            Window_AddText(self->many[page][i][0], FILE_season_player_stats_record, rowTex558[2], 0, 0);
             Pane_SetPos(self->many[page][i][0], &cellAt[2]);
             if (total) {
-                PaletteWindow_SetPalette(self->many[page][i][0], 0xBDE, self->totalTex);
+                PaletteWindow_SetPalette(self->many[page][i][0], FILE_season_player_stats_record, self->totalTex);
             }
             self->many[page][i][1] = (Picture558 *)PaletteWindow_New(self->rowBack[page][i]);
             Pane_SetRoot(self->many[page][i][1], 0);
-            Window_AddPicture(self->many[page][i][1], 0xBDE, othersTex558[0], 0, 0);
-            Window_AddPicture(self->many[page][i][1], 0xBDE, othersTex558[1], 0, 0);
-            Window_AddPicture(self->many[page][i][1], 0xBDE, othersTex558[2], 0, 0);
-            self->othersText[page][i] = (Picture558 *)Picture_AddFromFile(self->many[page][i][1], 0xBDE, othersTex558[3], 0);
+            Window_AddPicture(self->many[page][i][1], FILE_season_player_stats_record, othersTex558[0], 0, 0);
+            Window_AddPicture(self->many[page][i][1], FILE_season_player_stats_record, othersTex558[1], 0, 0);
+            Window_AddPicture(self->many[page][i][1], FILE_season_player_stats_record, othersTex558[2], 0, 0);
+            self->othersText[page][i] = (Picture558 *)Picture_AddFromFile(self->many[page][i][1],
+                FILE_season_player_stats_record, othersTex558[3], 0);
             Pane_SetRoot(self->othersText[page][i], 0);
             Picture_SetAutoPos(self->othersText[page][i], 0);
             Pane_SetPos(self->many[page][i][1], &cellAt[2]);
             if (total) {
-                PaletteWindow_SetPalette(self->many[page][i][1], 0xBDE, self->totalTex);
-                Picture_LoadPalettes(self->othersText[page][i], 0xBDE, &self->colors[0]);
+                PaletteWindow_SetPalette(self->many[page][i][1], FILE_season_player_stats_record, self->totalTex);
+                Picture_LoadPalettes(self->othersText[page][i], FILE_season_player_stats_record, &self->colors[0]);
             }
             self->others[page][i] = (Picture558 *)NumberText_Create(self->many[page][i][1], 0, 0x10);
             Pane_SetRoot(self->others[page][i], 0);
@@ -1240,8 +1249,8 @@ extern "C" void LeagueRecordsMenu_BuildRecordLists(Screen558 *self)
             self->board[page]->moveTo(&rowStep);
         }
         PageScrollList_UpdateVisibleRows(self->board[page], 1.0f);
-        SeasonLayout_GetPicturePosition(&clipFrom, 0xBDE, clipPos558[0]);
-        SeasonLayout_GetPicturePosition(&clipTo, 0xBDE, clipPos558[1]);
+        SeasonLayout_GetPicturePosition(&clipFrom, FILE_season_player_stats_record, clipPos558[0]);
+        SeasonLayout_GetPicturePosition(&clipTo, FILE_season_player_stats_record, clipPos558[1]);
         Math_SetRect(&clip, clipFrom.x, clipFrom.y, clipTo.x, clipTo.y);
         PageScrollList_SetClipRect(self->board[page], &clip);
         self->board[page]->select(page == self->page);

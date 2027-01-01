@@ -1,5 +1,6 @@
 /* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/screen.h"
@@ -76,9 +77,9 @@ void CountPanel_Build(void * self_) {
     self->xE0 = SurfBuilder_Create(0x40);
     for (i = (s32)lbl_1_data_40D08[(s8)gGameState[0x154]][self->xDC]; ((E1B226C *)i)->anim != 0; i += 8) {
         if (((E1B226C *)i)->pos != 0) {
-            SurfBuilder_AddGroupAtPlace(self->xE0, 0x463, ((E1B226C *)i)->anim, 0x463, ((E1B226C *)i)->pos);
+            SurfBuilder_AddGroupAtPlace(self->xE0, FILE_env_sbo_count, ((E1B226C *)i)->anim, FILE_env_sbo_count, ((E1B226C *)i)->pos);
         } else {
-            SurfBuilder_AddGroup(self->xE0, 0x463, ((E1B226C *)i)->anim);
+            SurfBuilder_AddGroup(self->xE0, FILE_env_sbo_count, ((E1B226C *)i)->anim);
         }
     }
     ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->xF0), (s32)(self));
@@ -87,20 +88,20 @@ void CountPanel_Build(void * self_) {
     for (i = 0; i < 2; i++) {
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x1F0 + i * 0x100), (s32)(self));
         Pane_SetRoot(self->x1F0 + i * 0x100, 0);
-        Picture_Load(self->x1F0 + i * 0x100, 0x463, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].anim);
-        p = Layout_GetPlace(0x463, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].pos);
+        Picture_Load(self->x1F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40D78[(s8)gGameState[0x154]][self->xDC][i].pos);
         Pane_SetPosXY(self->x1F0 + i * 0x100, p[0], p[1]);
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x6F0 + i * 0x100), (s32)(self));
         Pane_SetRoot(self->x6F0 + i * 0x100, 0);
-        Picture_Load(self->x6F0 + i * 0x100, 0x463, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].anim);
-        p = Layout_GetPlace(0x463, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].pos);
+        Picture_Load(self->x6F0 + i * 0x100, FILE_env_sbo_count, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E78[(s8)gGameState[0x154]][self->xDC][i].pos);
         Pane_SetPosXY(self->x6F0 + i * 0x100, p[0], p[1]);
     }
     for (j = 0; j < 3; j++) {
         ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self->x3F0 + j * 0x100), (s32)(self));
         Pane_SetRoot(self->x3F0 + j * 0x100, 0);
-        Picture_Load(self->x3F0 + j * 0x100, 0x463, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].anim);
-        p = Layout_GetPlace(0x463, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].pos);
+        Picture_Load(self->x3F0 + j * 0x100, FILE_env_sbo_count, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].anim);
+        p = Layout_GetPlace(FILE_env_sbo_count, lbl_1_data_40E08[(s8)gGameState[0x154]][self->xDC][j].pos);
         Pane_SetPosXY(self->x3F0 + j * 0x100, p[0], p[1]);
     }
     if (self->xDC == 0) {
@@ -110,7 +111,7 @@ void CountPanel_Build(void * self_) {
         NumberText_SetAlign(self->x8F0, 1);
         NumberText_SetColor(self->x8F0, 3);
         NumberText_SetSpacing(self->x8F0, -2);
-        p = Layout_GetPlace(0x463, 0x4000010c);
+        p = Layout_GetPlace(FILE_env_sbo_count, 0x4000010c);
         Pane_SetPosXY(self->x8F0, p[0], p[1]);
     }
 }

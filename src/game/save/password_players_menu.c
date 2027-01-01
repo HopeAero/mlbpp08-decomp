@@ -1,5 +1,6 @@
 /* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/save/types.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
@@ -144,7 +145,7 @@ extern void YesNoWindow_Open(void *, s32, s32);
 #pragma cplusplus reset
 
 /* files this screen loads */
-const s32 screenFiles2CDC80[5] = { 0x29F, 0x689, 0x7BF, 0x60E, 0 };
+const s32 screenFiles2CDC80[5] = { FILE_env_ability_plate, FILE_env_ability_chr, FILE_env_special_ability, FILE_env_password, 0 };
 /* order buttons, with and without the second page */
 const s32 lbl_1_rodata_251D4[3] = { 1, 2, 3 };
 const s32 lbl_1_rodata_251E0[3] = { 1, 2, 3 };
@@ -581,12 +582,12 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Cam2CE080(self);
     Screen_AttachNode(self + 0x5350, self + 0x5270);
     Pane_SetRoot(self + 0x5350, 0);
-    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D0FC);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D0FC);
     *(f32 *)(self + 0x1A058) = p[0];
     *(f32 *)(self + 0x1A05C) = p[1];
-    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D100);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D100);
     *(f32 *)(self + 0x1A060) = (f32)p[0] - *(f32 *)(self + 0x1A058);
-    p = (s16 *)FileData_GetAddress(0x60E, 0x4001D104);
+    p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D104);
     *(f32 *)(self + 0x1A064) = (f32)p[1] - *(f32 *)(self + 0x1A05C);
     Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
     {
@@ -607,9 +608,9 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     }
     Pane_SetRoot(*(void **)(self + 0x54C4), 0);
     if (mode == 1) {
-        p = Layout_GetPlace(0x60E, 0x4001D0EC);
+        p = Layout_GetPlace(FILE_env_password, 0x4001D0EC);
     } else {
-        p = Layout_GetPlace(0x60E, 0x4001D6C4);
+        p = Layout_GetPlace(FILE_env_password, 0x4001D6C4);
     }
     Pane_SetX(*(void **)(self + 0x54C4), p[0]);
     Pane_SetY(*(void **)(self + 0x54C4), p[1]);
@@ -621,25 +622,25 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     }
     Pane_SetRoot(*(void **)(self + 0x54C8), 0);
     if (mode == 1) {
-        p = Layout_GetPlace(0x60E, 0x4001D0F0);
+        p = Layout_GetPlace(FILE_env_password, 0x4001D0F0);
     } else {
-        p = Layout_GetPlace(0x60E, 0x4001D6C8);
+        p = Layout_GetPlace(FILE_env_password, 0x4001D6C8);
     }
     Pane_SetX(*(void **)(self + 0x54C8), p[0]);
     Pane_SetY(*(void **)(self + 0x54C8), p[1]);
     (*(V2CE080 **)(self + 0x54C8))->vf10(0);
     *(void **)(self + 0x54CC) = ScrollBar_Add(self, self + 0x2AA0, 0, 0, 0, 0.125f, 0x58, 0, 0);
-    p = Layout_GetPlace(0x60E, 0x4001D108);
+    p = Layout_GetPlace(FILE_env_password, 0x4001D108);
     Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x54CC)), 0);
     ScrollBar_SetPos(*(void **)(self + 0x54CC), p[0], p[1]);
     Pane_SetRoot(*(void **)(self + 0x54D0) = HelpBox_New(self + 0x2C60, 0x100, 0x30), 0);
     HelpBox_SetLines(*(void **)(self + 0x54D0), 2);
-    p = Layout_GetPlace(0x60E, 0x4001D6B0);
+    p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
     Pane_SetPosXY(*(void **)(self + 0x54D0), 12.0f, (f32)(p[1] - 8));
     HelpBox_SetText(*(void **)(self + 0x54D0), DataMenu_GetText(1));
     Pane_SetRoot(*(void **)(self + 0x54D4) = HelpBox_New(self + 0x2B80, 0x100, 0x30), 0);
     HelpBox_SetLines(*(void **)(self + 0x54D4), 1);
-    p = Layout_GetPlace(0x60E, 0x4001D6B0);
+    p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
     Pane_SetPosXY(*(void **)(self + 0x54D4), 8.0f, (f32)(p[1] + 0x19));
     HelpBox_SetText(*(void **)(self + 0x54D4), DataMenu_GetText(1));
     *(void **)(self + 0x29B8) = PlayerSheet_CreateIn(self, self + 0x29C0);
@@ -655,11 +656,15 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     fn_1_DB74(*(void **)(self + 0x29B8), 0);
     *(void **)(self + 0x5040) = SurfBuilder_Create(0x40);
     if (mode == 1) {
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), 0x1F, Input_GetButtonPicture(8, 0), 0x60E, 0x4001D0DC);
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), 0x1F, Input_GetButtonPicture(9, 0), 0x60E, 0x4001D0E0);
+        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(8, 0),
+            FILE_env_password, 0x4001D0DC);
+        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(9, 0),
+            FILE_env_password, 0x4001D0E0);
     } else {
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), 0x1F, Input_GetButtonPicture(8, 0), 0x60E, 0x4001D0D0);
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), 0x1F, Input_GetButtonPicture(9, 0), 0x60E, 0x4001D0D4);
+        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(8, 0),
+            FILE_env_password, 0x4001D0D0);
+        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(9, 0),
+            FILE_env_password, 0x4001D0D4);
     }
     Screen_AttachNode(self + 0x5050, self + 0x2AA0);
     Pane_SetRoot(self + 0x5050, 0);
@@ -673,16 +678,16 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     {
         for (q = self + 0x3240, id = cardParts2CE080; *id != 0; q += 0x100, id++) {
             Screen_AttachNode(q, (void *)Screen_GetLayer(self, 0xB));
-            Picture_Load(q, 0x60E, *id);
+            Picture_Load(q, FILE_env_password, *id);
             Pane_SetRoot(q, 0);
             ((V2CE080 *)q)->vf10(0);
         }
     }
-    SurfBuilder_AddGroup(*(void **)(self + 0x2E2C) = SurfBuilder_Create(0x40), 0x60E, 0x4001D974);
+    SurfBuilder_AddGroup(*(void **)(self + 0x2E2C) = SurfBuilder_Create(0x40), FILE_env_password, 0x4001D974);
     Screen_AttachNode(self + 0x3130, self + 0x2B80);
     Pane_SetRoot(self + 0x3130, 0);
     Picture_SetData(self + 0x3130, SurfBuilder_Build(*(void **)(self + 0x2E2C), 1));
-    SurfBuilder_AddGroup(*(void **)(self + 0x5150) = SurfBuilder_Create(0x40), 0x60E, 0x4001D654);
+    SurfBuilder_AddGroup(*(void **)(self + 0x5150) = SurfBuilder_Create(0x40), FILE_env_password, 0x4001D654);
     Screen_AttachNode(self + 0x5160, self + 0x2B80);
     Pane_SetRoot(self + 0x5160, 0);
     Picture_SetData(self + 0x5160, SurfBuilder_Build(*(void **)(self + 0x5150), 1));
@@ -692,7 +697,7 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Pane_SetRoot(*(void **)(self + 0x54D8), 0);
     (*(V2CE080 **)(self + 0x54D8))->vf10(0);
     CursorFrame_SetKind(*(void **)(self + 0x54D8), 0);
-    p = Layout_GetPlace(0x60E, 0x4001D0FC);
+    p = Layout_GetPlace(FILE_env_password, 0x4001D0FC);
     *(f32 *)(self + 0x55D4) = p[0];
     *(f32 *)(self + 0x55E4) = p[1];
     *(void **)(self + 0x54DC) = CursorFrame_New(self + 0x2B80, 0);
@@ -700,7 +705,7 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Pane_SetRoot(*(void **)(self + 0x54DC), 0);
     (*(V2CE080 **)(self + 0x54DC))->vf10(0);
     CursorFrame_SetKind(*(void **)(self + 0x54DC), 0);
-    p = Layout_GetPlace(0x60E, 0x4001D6B0);
+    p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
     *(f32 *)(self + 0x55D8) = p[0] + 9;
     *(f32 *)(self + 0x55E8) = p[1] - 5;
     Screen_AddHelpItem(self, 0);

@@ -1,5 +1,6 @@
 /* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/life/types.h"
 #include "game/screen.h"
@@ -155,7 +156,7 @@ extern "C" void *LifePrizeRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 class O49A780 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V49A780;
-s32 lbl_1_data_13CC78[2] = { 0x1054, 0x0 };
+s32 lbl_1_data_13CC78[2] = { FILE_mylife_mydata_profile_cell, 0x0 };
 s32 lbl_1_data_13CC80[18] = { 0x4000131C, 0x4000128C, 0x400014CC, 0x40001484, 0x40001364, 0x400013F4, 0x400012D4, 0x40001634, 0x4000167C, 0x400016C4, 0x4000170C, 0x400015A4, 0x40001514, 0x4000155C, 0x400015EC, 0x400013AC, 0x4000143C, 0x40001754 };
 s32 lbl_1_data_13CCC8[11] = { 0x40001804, 0x4000184C, 0x40001894, 0x400018DC, 0x40001924, 0x4000196C, 0x400019B4, 0x400019FC, 0x40001A44, 0x40001A8C, 0x40001B1C };
 s32 lbl_1_data_13CCF4[1] = { 0x40001E18 };

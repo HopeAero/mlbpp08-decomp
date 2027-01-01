@@ -1,5 +1,6 @@
 /* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "game/season/types.h"
@@ -328,20 +329,20 @@ void SeasonHelpWindow_Build(void *arg0, void *arg1) {
     f32 v2[4] __attribute__((aligned(16)));
     f32 v0[4] __attribute__((aligned(16)));
     N(NodeHolder_Set)(self + 0x3c, V(Node_AddChild)(arg1));
-    SeasonLayout_GetPicturePosition(v0, 0xf2e, panelPos5C0);
+    SeasonLayout_GetPicturePosition(v0, FILE_season_tutorial, panelPos5C0);
     N(Pane_SetPos)(V(NodeHolder_Access)(self + 0x3c), v0);
     N(WindowHolder_Set)(self + 0x40, V(Window_New)(V(NodeHolder_Get)(self + 0x3c)));
-    N(Window_AddText)(V(WindowHolder_Access)(self + 0x40), 0xf2e, panelLayout5C0, 0, 0);
+    N(Window_AddText)(V(WindowHolder_Access)(self + 0x40), FILE_season_tutorial, panelLayout5C0, 0, 0);
     for (i = 0; i < 2; i++) {
         h = V(SeasonMessage_Add)(self, V(WindowHolder_Get)(self + 0x40), slotOrder5C0[i].y, slotOrder5C0[i].x, 0);
         ((void **)(self + 0x54))[i] = h;
         {
             f32 v1[4] __attribute__((aligned(16)));
-            SeasonLayout_GetPicturePosition(v1, 0xf2e, slotPos5C0[i]);
+            SeasonLayout_GetPicturePosition(v1, FILE_season_tutorial, slotPos5C0[i]);
             N(TextWindow_SetPos)(h, v1);
         }
         N(TextWindow_SetWaitMarkEnabled)(h, 0);
-        N(TextWindow_SetLineHeight)(h, 0xf2e, slotFrames5C0);
+        N(TextWindow_SetLineHeight)(h, FILE_season_tutorial, slotFrames5C0);
         N(TextWindow_SetBaseColor)(h, 0xd02a);
         N(TextWindow_SetCursorEnabled)(h, 0);
         N(TextWindow_SetSpeed)(h, 3);
@@ -351,12 +352,12 @@ void SeasonHelpWindow_Build(void *arg0, void *arg1) {
     N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 0, 2);
     N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 1, 2);
     N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 2, 1);
-    N(ScrollPageCounter_SetPositions)(V(fn_1_D88E0)(self + 0x48), 0xf2e, dotTex5C0);
+    N(ScrollPageCounter_SetPositions)(V(fn_1_D88E0)(self + 0x48), FILE_season_tutorial, dotTex5C0);
     N(ScrollPageCounter_SetColor)(V(fn_1_D88E0)(self + 0x48), 0);
-    N(PictureHolder_Set)(self + 0x4c, V(Picture_AddFromFile)(V(WindowHolder_Get)(self + 0x40), 0xf2e, cursorTex5C0, 0));
+    N(PictureHolder_Set)(self + 0x4c, V(Picture_AddFromFile)(V(WindowHolder_Get)(self + 0x40), FILE_season_tutorial, cursorTex5C0, 0));
     N(ButtonBarHolder_Set)(self + 0x50, V(ButtonBar_New)(V(WindowHolder_Get)(self + 0x40), 0));
     Pane_SetRoot(V(ButtonBarHolder_Access)(self + 0x50), 0);
-    SeasonLayout_GetPicturePosition(v2, 0xf2e, effectPos5C0);
+    SeasonLayout_GetPicturePosition(v2, FILE_season_tutorial, effectPos5C0);
     N(ButtonBar_SetPos)(V(ButtonBarHolder_Access)(self + 0x50), v2[0], v2[1]);
     SeasonHelpWindow_FillButtons(self);
     {
@@ -441,7 +442,7 @@ extern "C" void SeasonHelpWindow_FillButtons(u8 *arg0) {
     ButtonBar_AddItem(ButtonBarHolder_Access(arg0 + 0x50), 1);
     if (((VCls5C0B *)arg0)->vf24() > 1) {
         ButtonBar_AddPicture(ButtonBarHolder_Access(arg0 + 0x50), 4, 0);
-        ButtonBar_AddLabel(ButtonBarHolder_Access(arg0 + 0x50), 5, 0x1f, shadowTex5C0);
+        ButtonBar_AddLabel(ButtonBarHolder_Access(arg0 + 0x50), 5, FILE_env_common, shadowTex5C0);
     }
     ButtonBar_Finish(ButtonBarHolder_Access(arg0 + 0x50));
 }

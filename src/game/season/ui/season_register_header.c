@@ -1,5 +1,6 @@
 /* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "engine/sound/sound.h"
@@ -121,35 +122,35 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
     self->m2938 = Picture_AddEmpty(arg);
     self->m29C4[0] = Window_New(self->m2938);
     Pane_SetRoot(self->m29C4[0], 0);
-    Window_AddPanelByPair(self->m29C4[0], 0xd2e, lbl_1_data_162090[0], 0, 0);
+    Window_AddPanelByPair(self->m29C4[0], FILE_season_register, lbl_1_data_162090[0], 0, 0);
     self->m29C4[1] = Window_New(self->m29C4[0]);
     Pane_SetRoot(self->m29C4[1], 0);
-    Window_AddPanelByPair(self->m29C4[1], 0xd2e, lbl_1_data_162090[1], 1, 0);
+    Window_AddPanelByPair(self->m29C4[1], FILE_season_register, lbl_1_data_162090[1], 1, 0);
     self->m29C4[2] = Window_New((void *)Screen_GetLayer(self, 9));
     Pane_SetRoot(self->m29C4[2], 0);
-    Window_AddPanelByPair(self->m29C4[2], 0xd2e, lbl_1_data_162090[2], 0, 4);
+    Window_AddPanelByPair(self->m29C4[2], FILE_season_register, lbl_1_data_162090[2], 0, 4);
     ((O6C2D50 *)self->m29C4[2])->v10(0);
     self->m29E0 = SeasonButton_New(self->m29C4[0], 0);
     Pane_SetRoot(self->m29E0, 0);
     V6C2D50 a;
-    SeasonLayout_GetPicturePosition(&a, 0xd2e, (void *)lbl_1_data_1620A8[0]);
+    SeasonLayout_GetPicturePosition(&a, FILE_season_register, (void *)lbl_1_data_1620A8[0]);
     Pane_SetPos(self->m29E0, &a);
-    self->m29D4 = Picture_AddFromFile(self->m29C4[0], 0xd2e, (void *)lbl_1_data_162078[self->m2940], 0);
+    self->m29D4 = Picture_AddFromFile(self->m29C4[0], FILE_season_register, (void *)lbl_1_data_162078[self->m2940], 0);
     Pane_SetRoot(self->m29D4, 0);
     V6C2D50 b;
-    SeasonLayout_GetPicturePosition(&b, 0xd2e, (void *)lbl_1_data_1620A8[1]);
+    SeasonLayout_GetPicturePosition(&b, FILE_season_register, (void *)lbl_1_data_1620A8[1]);
     Pane_SetPos(self->m29D4, &b);
     Picture_SetAutoPos(self->m29D4, 0);
-    self->m29F4 = (O6C2D50 *)Picture_AddFromFile(self->m29D4, 0x29, (void *)lbl_1_data_16208C, 0);
+    self->m29F4 = (O6C2D50 *)Picture_AddFromFile(self->m29D4, FILE_season_common, (void *)lbl_1_data_16208C, 0);
     Pane_SetRoot(self->m29F4, 0);
     self->m29F4->v10(0);
     self->m29E8 = SeasonButton_New(self->m29C4[0], 1);
     Pane_SetRoot(self->m29E8, 0);
     V6C2D50 c;
-    SeasonLayout_GetPicturePosition(&c, 0xd2e, (void *)lbl_1_data_1620A8[2]);
+    SeasonLayout_GetPicturePosition(&c, FILE_season_register, (void *)lbl_1_data_1620A8[2]);
     Pane_SetPos(self->m29E8, &c);
     for (i = 0; i < 3; i++) {
-        self->m29B8[i] = Picture_AddFromFile(self->m29C4[i], 0xd2e, (void *)lbl_1_data_162080[i], 0);
+        self->m29B8[i] = Picture_AddFromFile(self->m29C4[i], FILE_season_register, (void *)lbl_1_data_162080[i], 0);
         Pane_SetRoot(self->m29B8[i], 0);
     }
     self->m29B4 = CursorFrame_New(self->m29C4[0], 0);
@@ -158,7 +159,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
         self->m2A00[i] = NumberText_Create(self->m29C4[1], 2, 0x10);
         Pane_SetRoot(self->m2A00[i], 0);
         V6C2D50 d;
-        SeasonLayout_GetPicturePosition(&d, 0xd2e, (void *)lbl_1_data_1620B8[i]);
+        SeasonLayout_GetPicturePosition(&d, FILE_season_register, (void *)lbl_1_data_1620B8[i]);
         Pane_SetPos(self->m2A00[i], &d);
         NumberText_SetAlign(self->m2A00[i], 1);
         NumberText_SetColor(self->m2A00[i], 3);
@@ -168,7 +169,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
         self->m2A00[i] = NumberText_Create(self->m29C4[0], 2, 0x10);
         Pane_SetRoot(self->m2A00[i], 0);
         V6C2D50 e;
-        SeasonLayout_GetPicturePosition(&e, 0xd2e, (void *)lbl_1_data_1620B8[i]);
+        SeasonLayout_GetPicturePosition(&e, FILE_season_register, (void *)lbl_1_data_1620B8[i]);
         Pane_SetPos(self->m2A00[i], &e);
         NumberText_SetAlign(self->m2A00[i], 1);
         NumberText_SetColor(self->m2A00[i], 4);
@@ -178,7 +179,7 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
         self->m2A00[j] = NumberText_Create(self->m29C4[2], 2, 0x10);
         Pane_SetRoot(self->m2A00[j], 0);
         V6C2D50 f;
-        SeasonLayout_GetPicturePosition(&f, 0xd2e, (void *)lbl_1_data_1620B8[j]);
+        SeasonLayout_GetPicturePosition(&f, FILE_season_register, (void *)lbl_1_data_1620B8[j]);
         Pane_SetPos(self->m2A00[j], &f);
         NumberText_SetAlign(self->m2A00[j], 1);
         NumberText_SetColor(self->m2A00[j], 4);
@@ -201,8 +202,9 @@ extern "C" void SeasonRegisterHeader_Build(void *self_, void *arg) {
 void SeasonRegisterHeader_PlaceCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2944);
-    CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, 0xd2e, (s32)((void * *)lbl_1_data_162078)[((SeasonRegisterHeader *)arg0)->unk2940], 1);
-    SeasonLayout_GetPicturePosition(v, 0xd2e, ((void * *)lbl_1_data_1620A8)[i]);
+    CursorFrame_FitPictureFromFile(((SeasonRegisterHeader *)arg0)->unk29B4, FILE_season_register,
+        (s32)((void * *)lbl_1_data_162078)[((SeasonRegisterHeader *)arg0)->unk2940], 1);
+    SeasonLayout_GetPicturePosition(v, FILE_season_register, ((void * *)lbl_1_data_1620A8)[i]);
     Pane_SetPos(((SeasonRegisterHeader *)arg0)->unk29B4, v);
 }
 #pragma pool_data reset

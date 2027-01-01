@@ -1,5 +1,6 @@
 /* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -330,14 +331,17 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
     NodeHolder_Set(self + 0xE8, (void *)Node_AddChild(self));
     WindowHolder_Set(self + 0xF0, (void *)Window_New((void *)NodeHolder_Get(self + 0xE8)));
     Pane_SetRoot((void *)WindowHolder_Access(self + 0xF0), 0);
-    Window_AddPanelByPair((void *)WindowHolder_Access(self + 0xF0), 0xD47, &titleTex578864, 0, 0);
+    Window_AddPanelByPair((void *)WindowHolder_Access(self + 0xF0), FILE_season_parts_character_spout, &titleTex578864, 0, 0);
     ((void (*)(void *, void *))SeasonMessagePanel_ReplaceCharacter)((void *)(self + 0xF4), (void *)SeasonCharacter_New((void *)NodeHolder_Get(self + 0xE8)));
     Pane_SetRoot((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), 0);
     SeasonCharacter_ResetPosition((void *)SeasonMessagePanel_GetCharacter(self + 0xF4));
-    Pane_SetPos((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), &((V578864 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xD47, listPos578864));
+    Pane_SetPos((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), &((V578864 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_parts_character_spout, listPos578864));
     ((void (*)(void *, f32, f32))Pane_SetScaleXY)((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), 0.7f, 0.7f);
     {
-        Math_SetRect(&v40, 0.0f, -50.0f, (f32)Layout_GetWidth(), ((V578864 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xD47, listEnd578864).v[1] - 2.0f * Pane_GetY((void *)SeasonMessagePanel_GetCharacter(self + 0xF4)));
+        Math_SetRect(&v40, 0.0f, -50.0f, (f32)Layout_GetWidth(), ((V578864 (*)(s32,
+            s32))SeasonLayout_GetPicturePosition)(FILE_season_parts_character_spout,
+            listEnd578864).v[1] - 2.0f * Pane_GetY((void *)SeasonMessagePanel_GetCharacter(self + 0xF4)));
     }
     Pane_SetRectTransformed((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), 1);
     Pane_SetClipping((void *)SeasonMessagePanel_GetCharacter(self + 0xF4), 1);
@@ -346,7 +350,8 @@ extern "C" void SeasonMessagePanel_Build(void *arg0, void *arg1) {
     Pane_SetRoot((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), 0);
     c_578864((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), 3);
     *(void **)(self + 0xFC) = SeasonMessage_Add(arg1, (void *)NodeHolder_Get(self + 0xE8), 2, 1, 0);
-    TextWindow_SetPos(*(void **)(self + 0xFC), (f32 *)(&((V578864 (*)(s32, s32))SeasonLayout_GetPicturePosition)(0xA69, cursorPos578864)));
+    TextWindow_SetPos(*(void **)(self + 0xFC), (f32 *)(&((V578864 (*)(s32,
+        s32))SeasonLayout_GetPicturePosition)(FILE_season_window_message, cursorPos578864)));
     TextWindow_SetWaitMarkEnabled(*(void **)(self + 0xFC), 0);
     SpeechBalloon_SetMessage((void *)SeasonMessagePanel_GetDetailWidget((s32 *)(self + 0xF8)), *(void **)(self + 0xFC));
     SeasonMessagePanel_SetChildVisibilityMode((u8 *)self, 0);
@@ -599,12 +604,12 @@ extern void *WindowHolder_Access(void *);
 extern void Window_AddTextArray(void *, s32, s32, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 /* Sets the total’s label and places its number on the screen. */
-void SeasonValueDisplay_SetLabelAndPosition(O3A *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SeasonValueDisplay_SetLabelAndPosition(O3A *arg0, s32 file, s32 arg2, s32 offset) {
     u8 tmp[16] __attribute__((aligned(16)));
     Window_Clear(WindowHolder_Access(&arg0->f_e4));
-    Window_AddTextArray(WindowHolder_Access(&arg0->f_e4), arg1, arg2, 2, 0, 0);
+    Window_AddTextArray(WindowHolder_Access(&arg0->f_e4), file, arg2, 2, 0, 0);
     Window_FlushBatch(WindowHolder_Access(&arg0->f_e4));
-    SeasonLayout_GetPicturePosition(tmp, arg1, arg3);
+    SeasonLayout_GetPicturePosition(tmp, file, offset);
     Pane_SetPos(NumberTextHolder_Access(&arg0->f_e0), tmp);
 }
 
@@ -807,7 +812,7 @@ void SeasonMatchNumberGrid_Build(void *arg0) {
                 obj = MonthlyAwardDisplay_New(arg0);
                 *(void **)(pp + 0xDC) = obj;
                 Pane_SetRoot(obj, 0);
-                SeasonLayout_GetPicturePosition(tmp, 0x93C, *tt);
+                SeasonLayout_GetPicturePosition(tmp, FILE_season_player_stats, *tt);
                 Pane_SetPos(obj, tmp);
             }
             tt++;
@@ -876,8 +881,8 @@ void MonthIcon_Build(O3A *arg0) {
 /* Updates the icon for the player kind and current style. */
 void MonthIcon_SetMonth(O3A *arg0, s32 arg1) {
     Window_Clear(arg0->f_dc);
-    Window_AddPicture(arg0->f_dc, 0x29, *(u32 *)((u8 *)lbl_1_data_14B278 + (arg1 - 1) * 4), 0, 0);
-    PaletteWindow_SetPalette(arg0->f_dc, 0x29, lbl_1_data_14B2A8[(s32)arg0->f_e0]);
+    Window_AddPicture(arg0->f_dc, FILE_season_common, *(u32 *)((u8 *)lbl_1_data_14B278 + (arg1 - 1) * 4), 0, 0);
+    PaletteWindow_SetPalette(arg0->f_dc, FILE_season_common, lbl_1_data_14B2A8[(s32)arg0->f_e0]);
 }
 
 extern void Pane_Update(void *);

@@ -1,5 +1,6 @@
 /* Functions from 0x0047E368 to 0x0047E974 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/picture.h"
@@ -114,7 +115,7 @@ extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 typedef f32 V47E5F8[4] __attribute__((aligned(16)));
-s32 sBase47E5F8 = 0xFAE;
+s32 sBase47E5F8 = FILE_mylife_opening_family_sub;
 s32 lbl_1_data_13B1EC[5] = { 0x0, 0x1F, 0x647, 0x0, 0x0 };
 s32 sName47E5F8[20] = { 0x400009D8, 0x40000A20, 0x40000900, 0x40000948, 0x40000990, 0x400007E0, 0x40000828, 0x40000870, 0x400008B8, 0x40000678, 0x400006C0, 0x40000708, 0x40000750, 0x40000798, 0x400004C8, 0x40000510, 0x40000558, 0x400005A0, 0x400005E8, 0x40000630 };
 /* corners of the two pictures of 47E7F4 */

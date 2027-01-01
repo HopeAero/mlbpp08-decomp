@@ -1,5 +1,6 @@
 /* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -245,30 +246,30 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
     V574280 v30;
     Math_ClearVec4(&vc0);
     StatsListDisplay_Create(&list);
-    Layout_LoadPoint(&vc0, 0x6AA, area.a);
+    Layout_LoadPoint(&vc0, FILE_season_transaction, area.a);
     list.a = 3;
     list.b = 4;
     list.c = 0x1E;
     list.d = 0xB;
-    SeasonLayout_GetIntegerBounds(&vb0, 0x6AA, steps.a, steps.b);
+    SeasonLayout_GetIntegerBounds(&vb0, FILE_season_transaction, steps.a, steps.b);
     list.x254 = Rect_GetHeight(&vb0);
-    SeasonLayout_GetIntegerBounds(&va0, 0x6AA, steps.b, steps.c);
+    SeasonLayout_GetIntegerBounds(&va0, FILE_season_transaction, steps.b, steps.c);
     list.x250 = Rect_GetHeight(&va0);
     for (i = 0; i < 4; i++) {
-        SeasonLayout_GetIntegerBounds(&v90, 0x6AA, starts.v[i], starts.v[i + 1]);
+        SeasonLayout_GetIntegerBounds(&v90, FILE_season_transaction, starts.v[i], starts.v[i + 1]);
         {
             f32 f = Rect_GetWidth(&v90);
             ColumnWidthList_Add(list.list, &f);
         }
     }
-    SeasonLayout_GetIntegerBounds(&v80, 0x6AA, area.a, area.b);
+    SeasonLayout_GetIntegerBounds(&v80, FILE_season_transaction, area.a, area.b);
     list.x258 = Rect_GetHeight(&v80);
     Math_CopyVec4_F118(&list.x260, &vc0);
     TabbedRowList_SetDisplay(self, &list);
     TabbedRowList_BuildRows(self, arg1);
     self->title = (void *)Window_New(TabbedRowList_GetPanel(self));
     Pane_SetRoot(self->title, 0);
-    Window_AddPictureArray(self->title, 0x6AA, titles.v, 4, 0, 0);
+    Window_AddPictureArray(self->title, FILE_season_transaction, titles.v, 4, 0, 0);
     {
         s32 j;
         s32 n;
@@ -276,9 +277,9 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
         Math_ClearVec4(&part[0]);
         Math_ClearVec4(&part[1]);
         Math_ClearVec4(&part[2]);
-        SeasonLayout_GetPicturePosition(&v70, 0x6AA, marks.a);
+        SeasonLayout_GetPicturePosition(&v70, FILE_season_transaction, marks.a);
         Math_CopyVec4_F118(&part[0], &v70);
-        SeasonLayout_GetPicturePosition(&v60, 0x6AA, marks.b);
+        SeasonLayout_GetPicturePosition(&v60, FILE_season_transaction, marks.b);
         Math_CopyVec4_F118(&part[1], &v60);
         for (j = 0; j < 11; j++) {
             item = TabbedRowList_GetRow(self, j);
@@ -293,21 +294,21 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
             self->mark[n] = (void *)NumberText_Create(self->panel[j], 0, 0x10);
             Pane_SetRoot(self->mark[n], 0);
             NumberText_SetAlign(self->mark[n], 1);
-            SeasonLayout_GetPicturePosition(&v50, 0x6AA, lbl_1_data_14AA80[0]);
+            SeasonLayout_GetPicturePosition(&v50, FILE_season_transaction, lbl_1_data_14AA80[0]);
             Pane_SetPos(self->mark[n], &v50);
             self->mark[n + 1] = (void *)NumberText_Create(self->panel[j], 0, 0x10);
             Pane_SetRoot(self->mark[n + 1], 0);
             NumberText_SetAlign(self->mark[n + 1], 1);
-            SeasonLayout_GetPicturePosition(&v40, 0x6AA, lbl_1_data_14AA80[1]);
+            SeasonLayout_GetPicturePosition(&v40, FILE_season_transaction, lbl_1_data_14AA80[1]);
             Pane_SetPos(self->mark[n + 1], &v40);
             self->number[j] = (void *)Label_Add(self->panel[j], 0x80, (u16)lbl_1_rodata_14CE8);
             Pane_SetRoot(self->number[j], 0);
-            SeasonLayout_GetPicturePosition(&v30, 0x6AA, lbl_1_data_14AA88[0]);
+            SeasonLayout_GetPicturePosition(&v30, FILE_season_transaction, lbl_1_data_14AA88[0]);
             Pane_SetPos(self->number[j], &v30);
             Pane_AddY(self->number[j], -2.0f);
         }
     }
-    ScrollListBase_ShowPageCounter(self, 0x6AA, last.v);
+    ScrollListBase_ShowPageCounter(self, FILE_season_transaction, last.v);
     StatsListDisplay_ReleaseParts(&list, -1);
 }
 #pragma legacy_struct_alignment reset
@@ -385,7 +386,8 @@ extern "C" void InjuryReportList_DrawVisibleRows(Obj57477C *arg0) {
             if (level != 0) {
                 arg0->icons[row]->vf40(StatText_Get(0, level - 1));
                 if (Condition_GetListDays(info->state) != 0) {
-                    Window_AddPictureArray(arg0->frames[row], 0x6AA, onPics_14AA50, 3, 0x6AA, onPlaces_14AA68);
+                    Window_AddPictureArray(arg0->frames[row], FILE_season_transaction, onPics_14AA50, 3,
+                        FILE_season_transaction, onPlaces_14AA68);
                     if (kind == 1) {
                         NumberText_SetValue(arg0->numbers[row][0], 15, 1, 0);
                     } else if (kind == 2) {
@@ -393,7 +395,8 @@ extern "C" void InjuryReportList_DrawVisibleRows(Obj57477C *arg0) {
                     }
                     arg0->numbers[row][0]->vf10(1);
                 } else {
-                    Window_AddPictureArray(arg0->frames[row], 0x6AA, offPics_14AA5C, 3, 0x6AA, offPlaces_14AA74);
+                    Window_AddPictureArray(arg0->frames[row], FILE_season_transaction, offPics_14AA5C, 3,
+                        FILE_season_transaction, offPlaces_14AA74);
                     arg0->numbers[row][0]->vf10(0);
                 }
                 NumberText_SetValue(arg0->numbers[row][1], Condition_GetInjuryDays(info->state), 1, 0);

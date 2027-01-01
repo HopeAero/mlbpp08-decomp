@@ -1,5 +1,6 @@
 /* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/life/types.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
@@ -204,8 +205,8 @@ extern "C" void LifeNoticeList_Build(u8 *self) {
     Screen_AttachNode(self + 0x100, self + 0x1e0);
     Pane_SetRoot(self + 0x100, 0);
     ComposedPictureHolder_Set(self + 0x2fc, SurfBuilder_Create(0x40));
-    ((LifeNoticeList *)self)->place = Layout_GetPlace(0x1092, 0x4000004c)[1];
-    ((LifeNoticeList *)self)->place -= Layout_GetPlace(0x1092, 0x40000048)[1];
+    ((LifeNoticeList *)self)->place = Layout_GetPlace(FILE_mylife_main, 0x4000004c)[1];
+    ((LifeNoticeList *)self)->place -= Layout_GetPlace(FILE_mylife_main, 0x40000048)[1];
 }
 
 /* Adds a notice to the home screen, or changes it if it was there. */
@@ -353,15 +354,17 @@ extern "C" void LifeNoticeList_Draw(void *arg0) {
 
         LifeNotice_Copy(tmp, (s32 *)LifeNoticeEntryListIter_GetValue(it));
         s32 k = tmp[0];
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), 0x1092, tblC4BE3AC[lbl_1_data_13DD90[k]], 0, (s16)(n * *(s32 *)(self + 0x300)));
-        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), 0x1092, tblB4BE3AC[k], 0, (s16)(n * *(s32 *)(self + 0x300)));
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), FILE_mylife_main,
+            tblC4BE3AC[lbl_1_data_13DD90[k]], 0, (s16)(n * *(s32 *)(self + 0x300)));
+        SurfBuilder_AddFromFileAt(ComposedPictureHolder_Get(self + 0x2fc), FILE_mylife_main, tblB4BE3AC[k], 0,
+            (s16)(n * *(s32 *)(self + 0x300)));
         if (k >= 3) {
             p = NumberText_Create(self + 0x100, 2, 0x10);
             Pane_SetRoot(p, 0);
             NumberText_SetColor(p, tblD4BE3AC[lbl_1_data_13DD90[k]]);
             NumberText_SetAlign(p, 1);
             NumberText_SetValue(p, tmp[1], 1, 0);
-            s16 *q = Layout_GetPlace(0x1092, tblE4BE3AC[k][0]);
+            s16 *q = Layout_GetPlace(FILE_mylife_main, tblE4BE3AC[k][0]);
             Pane_SetPosXY(p, q[0], q[1] + n * *(s32 *)(self + 0x300));
             ((V4BE3AC *)(self + 0x2e0))->v10(p);
         }

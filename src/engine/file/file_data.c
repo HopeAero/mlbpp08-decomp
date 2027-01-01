@@ -103,56 +103,56 @@ void *FileLoader_GetBuffer(void *, s32);
 #pragma push
 #pragma optimize_for_size off
 /* Turns a reference inside a loaded file (0x4... an offset, 0x6... through the table of the file) into an address. */
-void *FileData_GetAddress(s32 arg0, s32 arg1) {
+void *FileData_GetAddress(s32 file, s32 offset) {
     u32 context[3];
     u8 *base;
 
-    if (arg1 == 0) {
+    if (offset == 0) {
         return 0;
     }
     PackFile_Init(context);
-    switch ((u32)arg1 & 0xF0000000) {
+    switch ((u32)offset & 0xF0000000) {
     case 0x40000000:
-        base = FileLoader_GetBuffer(Engine_GetFiles(), arg0);
+        base = FileLoader_GetBuffer(Engine_GetFiles(), file);
         if (base == 0) {
             PackFile_Destroy(context, -1);
             return 0;
         }
-        arg1 = (s32)(base + (arg1 & 0x0FFFFFFF));
+        offset = (s32)(base + (offset & 0x0FFFFFFF));
         break;
     case 0x60000000:
-        base = FileLoader_GetBuffer(Engine_GetFiles(), arg0);
+        base = FileLoader_GetBuffer(Engine_GetFiles(), file);
         if (base == 0) {
             PackFile_Destroy(context, -1);
             return 0;
         }
-        PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), arg0), arg0);
-        arg1 = (s32)(base + (PackFile_FindOffset(context, arg1) & 0x0FFFFFFF));
+        PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), file), file);
+        offset = (s32)(base + (PackFile_FindOffset(context, offset) & 0x0FFFFFFF));
         break;
     }
     PackFile_Destroy(context, -1);
-    return (void *)arg1;
+    return (void *)offset;
 }
 #pragma pop
-s32 FileData_GetOffset(s32 arg0, s32 arg1) {
+s32 FileData_GetOffset(s32 file, s32 offset) {
     u32 context[3];
     s32 result;
 
-    if (arg1 == 0) {
+    if (offset == 0) {
         return 0;
     }
     PackFile_Init(context);
-    switch ((u32)arg1 & 0xF0000000) {
+    switch ((u32)offset & 0xF0000000) {
     case 0x40000000:
         PackFile_Destroy(context, -1);
-        return arg1 - 0x40000000;
+        return offset - 0x40000000;
     case 0x60000000:
-        if (FileLoader_GetBuffer(Engine_GetFiles(), arg0) == 0) {
+        if (FileLoader_GetBuffer(Engine_GetFiles(), file) == 0) {
             PackFile_Destroy(context, -1);
             return 0;
         }
-        PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), arg0), arg0);
-        result = PackFile_FindOffset(context, arg1);
+        PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), file), file);
+        result = PackFile_FindOffset(context, offset);
         PackFile_Destroy(context, -1);
         return result;
     }
@@ -262,17 +262,17 @@ void *FileData_LoadShape(s32 file, s32 offset) {
 }
 #pragma pop
 
-void *FileData_LoadMotion(s32 arg0, u32 arg1) {
-    MotionData *p = FileData_GetAddress(arg0, arg1);
+void *FileData_LoadMotion(s32 file, u32 offset) {
+    MotionData *p = FileData_GetAddress(file, offset);
     if (p != 0) {
-        p->keyTimes = FileData_GetAddress(arg0, (s32)p->keyTimes);
-        p->bones = FileData_GetAddress(arg0, (s32)p->bones);
-        p->rotationKeys = FileData_GetAddress(arg0, (s32)p->rotationKeys);
-        p->placeBones = FileData_GetAddress(arg0, (s32)p->placeBones);
-        p->placeKeys = FileData_GetAddress(arg0, (s32)p->placeKeys);
-        p->scaleBones = FileData_GetAddress(arg0, (s32)p->scaleBones);
-        p->scaleKeys = FileData_GetAddress(arg0, (s32)p->scaleKeys);
-        p->boneLinks = FileData_GetAddress(arg0, (s32)p->boneLinks);
+        p->keyTimes = FileData_GetAddress(file, (s32)p->keyTimes);
+        p->bones = FileData_GetAddress(file, (s32)p->bones);
+        p->rotationKeys = FileData_GetAddress(file, (s32)p->rotationKeys);
+        p->placeBones = FileData_GetAddress(file, (s32)p->placeBones);
+        p->placeKeys = FileData_GetAddress(file, (s32)p->placeKeys);
+        p->scaleBones = FileData_GetAddress(file, (s32)p->scaleBones);
+        p->scaleKeys = FileData_GetAddress(file, (s32)p->scaleKeys);
+        p->boneLinks = FileData_GetAddress(file, (s32)p->boneLinks);
     }
     return p;
 }
@@ -319,14 +319,14 @@ void *FileData_LoadGeometry(void *base, void *data) {
 }
 #pragma pop
 
-void *FileData_LoadTexture(s32 arg0, s32 arg1) {
+void *FileData_LoadTexture(s32 file, s32 offset) {
     s32 KeyTable_Find(void *, s32);
     extern const u8 lbl_80129EE0[112];
     extern u8 lbl_80145F80[32];
     extern u8 lbl_80145FA0[56];
-    TextureData *p = FileData_GetAddress(arg0, arg1);
+    TextureData *p = FileData_GetAddress(file, offset);
     if (p != NULL) {
-        p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+        p->pixels = FileData_GetAddress(file, (s32)p->pixels);
         p->format = KeyTable_Find((void *)lbl_80129EE0, p->format);
         p->wrapS = KeyTable_Find(lbl_80145F80, p->wrapS);
         p->wrapT = KeyTable_Find(lbl_80145F80, p->wrapT);
@@ -338,24 +338,24 @@ void *FileData_LoadTexture(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma optimize_for_size off
-void *FileData_LoadPalette(s32 arg0, s32 arg1) {
+void *FileData_LoadPalette(s32 file, s32 offset) {
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
     s32 Texture_IsImageFormat(void *);
     extern const u8 lbl_80129EE0[112];
     typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Head;
-    TextureData *p = FileData_GetAddress(arg0, arg1);
+    TextureData *p = FileData_GetAddress(file, offset);
     if (p != NULL) {
         Head head = *(Head *)p;
-        head.unk8 = (s32)FileData_GetAddress(arg0, (s32)p->pixels);
+        head.unk8 = (s32)FileData_GetAddress(file, (s32)p->pixels);
         head.unk4 = KeyTable_Find(lbl_80145F60, p->format);
         if (Texture_IsPaletteFormat(&head) != 0) {
-            p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+            p->pixels = FileData_GetAddress(file, (s32)p->pixels);
             p->format = KeyTable_Find(lbl_80145F60, p->format);
         } else if (Texture_IsImageFormat(&head) != 0) {
-            p = FileData_GetAddress(arg0, (s32)p);
+            p = FileData_GetAddress(file, (s32)p);
             if (p != NULL) {
-                p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+                p->pixels = FileData_GetAddress(file, (s32)p->pixels);
                 p->format = KeyTable_Find((void *)lbl_80129EE0, p->format);
                 p->wrapS = KeyTable_Find(lbl_80145F80, p->wrapS);
                 p->wrapT = KeyTable_Find(lbl_80145F80, p->wrapT);

@@ -1,5 +1,6 @@
 /* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -528,10 +529,10 @@ extern "C" void BracketDatePanel_Build(BracketDatePanel *self) {
     f32 b[4] __attribute__((aligned(16)));
     self->window = Window_New();
     Pane_SetRoot(self->window, 0);
-    Window_AddTextArray(self->window, 0x714, lbl_1_data_1551D0, 3, 0, 0);
+    Window_AddTextArray(self->window, FILE_season_playoff, lbl_1_data_1551D0, 3, 0, 0);
     self->unkEC = ((void *(*)(void *))SeasonValueDisplay_New)(self);
     Pane_SetRoot(self->unkEC, 0);
-    SeasonValueDisplay_SetLabelAndPosition(self->unkEC, 0x714, lbl_1_data_1551E0, count_6138);
+    SeasonValueDisplay_SetLabelAndPosition(self->unkEC, FILE_season_playoff, lbl_1_data_1551E0, count_6138);
     o = (void **)self;
     q = (s32 *)lbl_1_data_155208;
     for (i = 0; i < 3; i++, o++, q++) {
@@ -539,15 +540,15 @@ extern "C" void BracketDatePanel_Build(BracketDatePanel *self) {
         o[0xE0 / 4] = p;
         Pane_SetRoot(p, 0);
         NumberText_SetAlign(p, 1);
-        SeasonLayout_GetPicturePosition(a, 0x714, *q);
+        SeasonLayout_GetPicturePosition(a, FILE_season_playoff, *q);
         Pane_SetPos(p, a);
         NumberText_SetSpacing(p, -4);
     }
     self->empty = Picture_AddEmpty(self);
     Picture_SetAutoPos(self->empty, 0);
-    SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_155214);
+    SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_155214);
     Pane_SetPos(self->empty, b);
-    p = Picture_AddFromFile(self, 0x714, face_6138, 0);
+    p = Picture_AddFromFile(self, FILE_season_playoff, face_6138, 0);
     self->unkF4 = p;
     ((VObj625740 *)p)->vf10(0);
 }
@@ -565,7 +566,7 @@ void BracketDatePanel_SetDate(BracketDatePanel *self, s32 arg1, s32 arg2, s32 ar
     NumberText_SetValue(self->unkE0, arg1, 1, 0);
     NumberText_SetValue(self->unkE4, arg2, 1, 0);
     NumberText_SetValue(self->unkE8, arg3, 1, 0);
-    Picture_Load(self->empty, 0x714, lbl_1_data_1551E8[arg4]);
+    Picture_Load(self->empty, FILE_season_playoff, lbl_1_data_1551E8[arg4]);
 }
 
 extern void SeasonValueDisplay_SetTargetValue(s32);

@@ -1,5 +1,6 @@
 /* Functions from 0x00689648 to 0x006912CC of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/types.h"
 #include "engine/sound/sound.h"
@@ -177,14 +178,14 @@ s32 HelpText_CountPages(s32 arg0) {
 /* Gives the title of a page of the Season help. */
 void *HelpText_GetTitle(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
-    return FileData_GetAddress(0xF2D, lbl_1_data_15ED20[arg0]->unk4[arg1]);
+    return FileData_GetAddress(FILE_season_help_code, lbl_1_data_15ED20[arg0]->unk4[arg1]);
 }
 
 extern void *lbl_1_data_15EE18[];
 /* Gives the text of a page of the Season help. */
 void *HelpText_GetBody(void *arg0_, s32 arg1) {
     s32 arg0 = (s32)arg0_;
-    return FileData_GetAddress(0xF2D, lbl_1_data_15ED20[arg0]->unk8[arg1]);
+    return FileData_GetAddress(FILE_season_help_code, lbl_1_data_15ED20[arg0]->unk8[arg1]);
 }
 
 void *SeasonHelpPanel_Create(void *arg0) {
@@ -292,27 +293,27 @@ extern "C" void SeasonHelpPanel_Build(void *arg0, void *arg1) {
     *(void **)(self + 0x50) = TabPanel_New(arg1, 3, 0);
     Pane_SetRoot(*(void **)(self + 0x50), 0);
     for (i = 0; i < 3; i++) {
-        TabPanel_SetTabPictures(*(void **)(self + 0x50), 0x844, tbl[i], 0xf);
+        TabPanel_SetTabPictures(*(void **)(self + 0x50), FILE_season_help, tbl[i], 0xf);
     }
-    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x50), 0x844, (s32 *)(data + 0x10));
-    PageArrows_MoveIconsToLayout(*(void **)(self + 0x50), 0x844, (s32 *)(data + 0x18));
+    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x50), FILE_season_help, (s32 *)(data + 0x10));
+    PageArrows_MoveIconsToLayout(*(void **)(self + 0x50), FILE_season_help, (s32 *)(data + 0x18));
     *(void **)(self + 0x26FC) = PaletteWindow_New(arg1);
     Pane_SetRoot(*(void **)(self + 0x26FC), 0);
     (*(O68ECEC **)(self + 0x26FC))->v10(0);
-    *(f32 *)(self + 0x44) = SeasonLayout_GetMarkerHeight(0x844, *(s32 *)(data + 0x20), *(s32 *)(data + 0x24));
+    *(f32 *)(self + 0x44) = SeasonLayout_GetMarkerHeight(FILE_season_help, *(s32 *)(data + 0x20), *(s32 *)(data + 0x24));
     *(void **)(self + 0x26F4) = ScrollList_New(self, arg1, 0);
-    SeasonLayout_GetPicturePosition(&pos, 0x844, *(s32 *)(data + 0x20));
+    SeasonLayout_GetPicturePosition(&pos, FILE_season_help, *(s32 *)(data + 0x20));
     Pane_SetPos(ScrollListBase_GetContentNode(*(void **)(self + 0x26F4)), &pos);
     *(void **)(self + 0x26F8) = CursorFrame_New(ScrollListBase_GetLayerNode(*(void **)(self + 0x26F4), 0), 0);
     Pane_SetRoot(*(void **)(self + 0x26F8), 0);
     CursorFrame_SetKind(*(void **)(self + 0x26F8), 1);
-    SeasonLayout_GetPicturePosition(&pos2, 0x844, *(s32 *)(data + 0x20));
+    SeasonLayout_GetPicturePosition(&pos2, FILE_season_help, *(s32 *)(data + 0x20));
     Pane_SetPos(*(void **)(self + 0x26F8), &pos2);
     {
         s32 r = (s32)Pane_GetPos(*(void **)(self + 0x26F8));
         ScrollList_Init(*(void **)(self + 0x26F4), *(void **)(self + 0x26F8), self + 0x40, r, 8, 8, -1);
     }
-    ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x26F4), 0x844, data + 0x28, 1);
+    ScrollListBase_AddScrollBarByIds(*(void **)(self + 0x26F4), FILE_season_help, data + 0x28, 1);
     *(void **)(self + 0x2700) = BonusMarkEffect_New();
 }
 #pragma cplusplus reset
@@ -411,8 +412,8 @@ extern "C" void SeasonHelpPanel_ShowTab(void *arg0, s32 arg1) {
         c2C_68F20C(*(void **)(self + 0x26F4), 0);
         c50_68F20C(*(void **)(self + 0x26F4), 0, 1);
         Window_Clear(*(void **)(self + 0x26FC));
-        Window_AddText(*(void **)(self + 0x26FC), 0x844, lbl_1_data_15EDE8, 0, 0);
-        PaletteWindow_SetPalette(*(void **)(self + 0x26FC), 0x844, lbl_1_data_15EDEC[arg1]);
+        Window_AddText(*(void **)(self + 0x26FC), FILE_season_help, lbl_1_data_15EDE8, 0, 0);
+        PaletteWindow_SetPalette(*(void **)(self + 0x26FC), FILE_season_help, lbl_1_data_15EDEC[arg1]);
         c10_68F20C(*(void **)(self + 0x26FC), 1);
     } else {
         c10_68F20C(*(void **)(self + 0x26FC), 0);

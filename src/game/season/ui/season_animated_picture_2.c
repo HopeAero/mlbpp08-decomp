@@ -1,5 +1,6 @@
 /* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"
 #include "game/screen.h"
@@ -421,14 +422,14 @@ extern "C" void SeasonEnergyBar_Build(u8 *arg0) {
     vec[1] = 0.0f;
     vec[0] = 0.0f;
     vec[3] = 1.0f;
-    n = (V571C28 *)Picture_AddFromFile(arg0, 0x29, lbl_1_data_14A608, 0);
+    n = (V571C28 *)Picture_AddFromFile(arg0, FILE_season_common, lbl_1_data_14A608, 0);
     old = *(V571C28 **)(arg0 + 0xDC);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
     *(V571C28 **)(arg0 + 0xDC) = n;
     Pane_SetRoot(n, 0);
-    n = (V571C28 *)Picture_AddFromFile(arg0, 0x29, s_571C28_1[1], 0);
+    n = (V571C28 *)Picture_AddFromFile(arg0, FILE_season_common, s_571C28_1[1], 0);
     old = *(V571C28 **)(arg0 + 0xE0);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
@@ -436,7 +437,7 @@ extern "C" void SeasonEnergyBar_Build(u8 *arg0) {
     *(V571C28 **)(arg0 + 0xE0) = n;
     Pane_SetRoot(n, 0);
     p = *(void **)(arg0 + 0xE0);
-    SeasonLayout_GetPicturePosition(buf, (void *)0x29, s_571C28_2);
+    SeasonLayout_GetPicturePosition(buf, (void *)FILE_season_common, s_571C28_2);
     Pane_SetPos(p, buf);
     *(f32 *)(arg0 + 0xE4) = (f32)SeasonTuning_GetValue(0, 0);
 }

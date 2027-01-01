@@ -166,12 +166,12 @@ f32 Math_CosFloat_5B8FE0(f32 arg0) {
     return Math_CosFloat(arg0);
 }
 
-void DriftingTeamMark_PlaceMarks(DriftingTeamMark *self, s32 arg1, s32 *arg2) {
+void DriftingTeamMark_PlaceMarks(DriftingTeamMark *self, s32 file, s32 *arg2) {
     u8 a[16] __attribute__((aligned(16)));
     u8 b[16] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(a, arg1, arg2[0]);
+    SeasonLayout_GetPicturePosition(a, file, arg2[0]);
     Pane_SetPos(self->childE8, a);
-    SeasonLayout_GetPicturePosition(b, arg1, arg2[1]);
+    SeasonLayout_GetPicturePosition(b, file, arg2[1]);
     Pane_SetPos(self->childF0, b);
 }
 

@@ -471,13 +471,13 @@ void SeasonHelpArrows_SetButtonPair(void *arg0, s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 /* Positions both navigation icons using layout markers. */
-void SeasonHelpArrows_SetButtonPositions(void *arg0, s32 arg1, s32 *arg2) {
+void SeasonHelpArrows_SetButtonPositions(void *arg0, s32 file, s32 *arg2) {
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
     u8 *p = (u8 *)arg0 + 0x154;
     s32 i;
     for (i = 0; i < 2; i++) {
-        SeasonLayout_GetPicturePosition(buf, arg1, *q);
+        SeasonLayout_GetPicturePosition(buf, file, *q);
         Pane_AddPos(IconHolder_Access(p), buf);
         q++;
         p += 4;

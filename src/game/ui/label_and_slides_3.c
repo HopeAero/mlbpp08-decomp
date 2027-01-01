@@ -210,22 +210,22 @@ static inline void *createTextInline(void *arg0, void *arg1, s16 *color) {
 
 #pragma dont_inline off
 /* Makes a picture from a file and puts it where the file says. */
-void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3) {
+void *Picture_AddFromFile(void *arg0, void *file, void *arg2, s16 *arg3) {
     f32 buf[4] __attribute__((aligned(16)));
-    void *p = createTextInline(arg0, Picture_ResolveData(arg1, arg2), 0);
+    void *p = createTextInline(arg0, Picture_ResolveData(file, arg2), 0);
     if (arg3 != 0) {
         buf[0] = buf[1] = buf[2] = 0.0f;
         buf[3] = 1.0f;
-        Layout_LoadPoint(buf, (s32)arg1, (s32)arg3);
+        Layout_LoadPoint(buf, (s32)file, (s32)arg3);
         Pane_SetPos(p, buf);
     }
     return p;
 }
 #pragma dont_inline reset
 /* Makes a picture from a file and puts it at a given place. */
-void *Picture_AddFromFileAt(void *arg0, s32 arg1_, void *arg2, f32 arg3, f32 arg4) {
+void *Picture_AddFromFileAt(void *arg0, s32 arg1_, void *offset, f32 arg3, f32 arg4) {
     void *arg1 = (void *)arg1_;
-    void *q = Picture_ResolveData(arg1, arg2);
+    void *q = Picture_ResolveData(arg1, offset);
     void *p = Memory_NewInHeap(0x100, 1);
     if (p != 0) {
         p = ((void *(*)(void *))Picture_Create)(p);

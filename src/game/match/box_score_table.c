@@ -1,5 +1,6 @@
 /* Functions from 0x001AC50C to 0x001AD6EC of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -268,7 +269,7 @@ void BoxScoreTable_LoadFiles(void *arg0) {
     s32 Match_GetGameMode(void);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_data_40528), 1);
     if (Match_GetGameMode() == 11) {
-        Scene_AddFile(Scene_GetManager(), 0x1036);
+        Scene_AddFile(Scene_GetManager(), FILE_env_team_logo_aaa);
     }
     Screen_SetState(arg0, 2);
 }
@@ -334,16 +335,16 @@ extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 0x10);
     Screen_AddHelpItem(arg0, 0xA);
-    Screen_AddTitle(arg0, 0x7CB, lbl_1_data_4054C);
+    Screen_AddTitle(arg0, FILE_env_result_common, lbl_1_data_4054C);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, 0x847, 0x4000006C);
-    Layout_LoadPoint(b, 0x847, 0x40000070);
+    Layout_LoadPoint(a, FILE_env_result_pitcher_batter, 0x4000006C);
+    Layout_LoadPoint(b, FILE_env_result_pitcher_batter, 0x40000070);
     M2C_FIELD(arg0, void **, 0x2C20) = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[1] - a[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0x2C20)), 0);
     ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0x2C20), a[0], a[1]);
-    Layout_LoadPoint(a, 0x847, 0x40000074);
-    Layout_LoadPoint(b, 0x847, 0x40000078);
+    Layout_LoadPoint(a, FILE_env_result_pitcher_batter, 0x40000074);
+    Layout_LoadPoint(b, FILE_env_result_pitcher_batter, 0x40000078);
     M2C_FIELD(arg0, void **, 0x2C24) = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[0] - a[0]), 1, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0x2C24)), 0);
     ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0x2C24), a[0], a[1]);
@@ -519,7 +520,9 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_144D0[2] = { 11, 9 };
-s32 lbl_1_data_40528[9] = { 31, 1691, 1995, 2119, 1671, 3037, 537, 2124, 0 };
+s32 lbl_1_data_40528[9] = { FILE_env_common, FILE_env_order_common, FILE_env_result_common,
+    FILE_env_result_pitcher_batter, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag,
+    FILE_record_rect, 0 };
 s32 lbl_1_data_4054C = 0x400005ac;
 void *lbl_1_data_40550[72] = {
     0, 0, (void *)BoxScoreTable_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

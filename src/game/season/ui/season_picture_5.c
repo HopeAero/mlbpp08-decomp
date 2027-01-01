@@ -1,5 +1,6 @@
 /* Functions from 0x005EC5C8 to 0x005ECD84 of ovl_main. */
 #include "common.h"
+#include "engine/file/files.h"
 #include "game/season/types.h"
 #include "game/season/ui/types.h"
 #include "engine/scene/node.h"
@@ -36,24 +37,24 @@ extern const u32 lbl_1_rodata_3DAD8[10];
 extern const u32 lbl_1_rodata_3DB00[10];
 extern const u32 lbl_1_rodata_3DB28[10];
 const Row5EC5C8 gSeasonPictureKinds[18] = {
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2959, lbl_1_rodata_3DB00, { 0, 0 }, 0x400006b4 },
-    { 2959, lbl_1_rodata_3DB00, { 0, 0 }, 0x40000720 },
-    { 2952, lbl_1_rodata_3DAD8, { 0, 0 }, 0x400007d0 },
-    { 3379, 0, { 0x40000404, 0x4000034c }, 0x40000264 },
-    { 2949, 0, { 0x4000029c, 0 }, 0x40000200 },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
-    { 2948, 0, { 0x40000210, 0 }, 0x40000174 },
-    { 2947, 0, { 0x40000210, 0 }, 0x40000174 },
-    { 2950, 0, { 0x40000200, 0 }, 0x40000164 },
-    { 2951, lbl_1_rodata_3DB28, { 0x4000065c, 0 }, 0 },
-    { 2949, 0, { 0x40000308, 0 }, 0 },
-    { 2943, lbl_1_rodata_3DAB0, { 0, 0 }, 0 }
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_open_game, lbl_1_rodata_3DB00, { 0, 0 }, 0x400006b4 },
+    { FILE_season_picture_open_game, lbl_1_rodata_3DB00, { 0, 0 }, 0x40000720 },
+    { FILE_season_picture_spring, lbl_1_rodata_3DAD8, { 0, 0 }, 0x400007d0 },
+    { FILE_season_picture_all_star, 0, { 0x40000404, 0x4000034c }, 0x40000264 },
+    { FILE_season_picture_draft, 0, { 0x4000029c, 0 }, 0x40000200 },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0x4000062c },
+    { FILE_season_picture_contract, 0, { 0x40000210, 0 }, 0x40000174 },
+    { FILE_season_picture_award, 0, { 0x40000210, 0 }, 0x40000174 },
+    { FILE_season_picture_fa, 0, { 0x40000200, 0 }, 0x40000164 },
+    { FILE_season_picture_grow, lbl_1_rodata_3DB28, { 0x4000065c, 0 }, 0 },
+    { FILE_season_picture_draft, 0, { 0x40000308, 0 }, 0 },
+    { FILE_season_picture_series, lbl_1_rodata_3DAB0, { 0, 0 }, 0 }
 };
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -182,7 +183,7 @@ void *ComposedPictureHolder_Get(void *);
 #pragma cplusplus reset
 
 extern s32 lbl_1_data_152CD0[];
-#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, 0x111f, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
+#define DRAW_5EA834(X, D) do { void *spr = (void *)ComposedPictureHolder_Get(&self->h[a]); SurfBuilder_AddFromFileAt(spr, FILE_season_event_personal_title, lbl_1_data_152CD0[D], (X), self->y + b * self->lh); } while (0)
 #undef DRAW_5EA834
 #pragma use_lmw_stmw reset
 
