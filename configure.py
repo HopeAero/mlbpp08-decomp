@@ -1961,6 +1961,7 @@ config.progress_report_args = [
 
 # Files that are linked from our source, and not only compared: config/<version>/linked.txt
 LINKED = Path("config") / config.version / "linked.txt"
+config.reconfig_deps = [*(config.reconfig_deps or []), LINKED]  # a change in the list writes build.ninja again
 linked = {n for n in LINKED.read_text(encoding="utf-8").split("\n") if n and n[0] != "#"} if LINKED.exists() else set()
 for lib in config.libs:
     for obj in lib["objects"]:

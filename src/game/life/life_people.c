@@ -160,8 +160,6 @@ typedef struct Ev487 {
 } Ev487;
 extern void LifeContactBook_Add(void *, void *);
 extern void *LifeMatchSetup_Create(void *);
-extern s8 lbl_1_bss_1D870;
-extern Date489 lbl_1_bss_1D874;
 extern const u8 gLifeRomances[6][48];
 
 extern void *PlainScreen_Destroy(void *, s32);
@@ -1691,18 +1689,20 @@ const u8 gLifeRomances[6][48] = {
     { 89, 6, 23, 0, 30, 0, 0, 10, 70, 1, 0, 0, 1, 1, 1, 1, 0, 0, 255, 1, 255, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 255, 0, 1, 255, 0, 0, 0, 0, 0, 0 }
 };
 Date489 *LifeGirl_GetBirthDate(int arg0) {
+    static s8 initialized;
+    static Date489 date;
     u8 *entry;
-    if (!lbl_1_bss_1D870) {
-        lbl_1_bss_1D874.year = 0;
-        lbl_1_bss_1D874.month = 0;
-        lbl_1_bss_1D874.day = 0;
-        lbl_1_bss_1D870 = 1;
+    if (!initialized) {
+        date.year = 0;
+        date.month = 0;
+        date.day = 0;
+        initialized = 1;
     }
     entry = (u8 *)gLifeRomances[arg0];
-    lbl_1_bss_1D874.year = entry[0];
-    lbl_1_bss_1D874.month = entry[1];
-    lbl_1_bss_1D874.day = entry[2];
-    return &lbl_1_bss_1D874;
+    date.year = entry[0];
+    date.month = entry[1];
+    date.day = entry[2];
+    return &date;
 }
 
 u8 LifeGirl_GetLook(s32 arg0) {
@@ -2138,8 +2138,3 @@ void *lbl_1_data_13BC18[14] = {
 void *lbl_1_data_13BC50[8] = {
     0, 0, (void *)fn_1_48934C, (void *)fn_1_489348, (void *)fn_1_4892B4, (void *)fn_1_489314, (void *)fn_1_48930C, 0
 };
-extern s8 lbl_1_bss_1D870;
-extern Date489 lbl_1_bss_1D874;
-
-s8 lbl_1_bss_1D870;
-Date489 lbl_1_bss_1D874;

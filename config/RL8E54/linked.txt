@@ -229,6 +229,7 @@ game/life/life_origin_box.c
 game/life/life_past_player_menu.c
 game/life/life_past_player_options.c
 game/life/life_past_player_options_init.c
+game/life/life_people.c
 game/life/life_phone_menu.c
 game/life/life_pitch_chart.c
 game/life/life_pitching_stats_menu.c
@@ -521,6 +522,7 @@ game/roster/pitch_list_3.c
 game/roster/player_card.c
 game/roster/player_code.c
 game/roster/player_list_sort.c
+game/roster/player_ranking.c
 game/roster/player_sheet.c
 game/roster/player_table.c
 game/save/file_save_block.c
@@ -750,6 +752,7 @@ game/season/ui/trade_panel.c
 game/season/ui/trade_report_list.c
 game/season/ui/travel_map.c
 game/season/ui/unsigned_players_panel.c
+game/sound/commentary_facts.c
 game/sound/commentary_task.c
 game/sound/commentary_task_2.c
 game/sound/voice_letter_menu.c
@@ -915,6 +918,7 @@ libs/MSL/MSL_C/MSL_Common/Src/math_api.c
 libs/MSL/MSL_C/MSL_Common/Src/mem_funcs.c
 libs/MSL/MSL_C/MSL_Common/Src/printf.c
 libs/MSL/MSL_C/MSL_Common/Src/scanf.c
+libs/MSL/MSL_C/MSL_Common/Src/string.c
 libs/MSL/MSL_C/MSL_Common/Src/strtoul.c
 libs/MSL/MSL_C/MSL_Common/Src/wchar_io.c
 libs/MSL/MSL_C/MSL_Common/Src/wctype.c
@@ -967,6 +971,7 @@ libs/MetroTRK/nubevent.c
 libs/MetroTRK/nubinit.c
 libs/MetroTRK/serpoll.c
 libs/MetroTRK/support.c
+libs/MetroTRK/targimpl.c
 libs/RVLFaceLib/RFL_Controller.c
 libs/RVLFaceLib/RFL_DataUtility.c
 libs/RVLFaceLib/RFL_Database.c
@@ -1128,6 +1133,7 @@ libs/RVL_SDK/os/OSSync.c
 libs/RVL_SDK/os/OSThread.c
 libs/RVL_SDK/os/OSTime.c
 libs/RVL_SDK/pad/Pad.c
+libs/RVL_SDK/pad/rvlPad.c
 libs/RVL_SDK/sc/scapi.c
 libs/RVL_SDK/sc/scapi_prdinfo.c
 libs/RVL_SDK/sc/scsystem.c
@@ -1156,6 +1162,7 @@ libs/THP/THPVideoDecode_2.c
 libs/THP/THPVideoDecode_3.c
 libs/THP/THPVideoDecode_4.c
 libs/from/brawl/RVL_SDK/os/OSLink.c
+libs/from/cf/MSL/src/ansi_fp.c
 libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c
 libs/from/cf/RVL_SDK/ax/AXAlloc.c
 libs/from/cf/RVL_SDK/dsp/dsp_task.c
