@@ -4,6 +4,7 @@
 #include "engine/file/flip_sprite.h"
 #include "engine/gfx/texture_scroll.h"
 #include "engine/memory.h"
+#include "engine/file/file_format.h"
 
 
 u8 *Picture_GetPalettes(s32);
@@ -77,13 +78,10 @@ Unk80021FCC *PaletteAnim_Create(Unk80021FCC *);
 #pragma use_lmw_stmw reset
 
 
-/* one key of an animation: the picture it shows and the frame where it ends */
-typedef struct Key_80021D74 { s16 index; s16 end; } Key_80021D74;
-typedef struct Track_80021D74 { u8 pad0[0xA]; u8 count; u8 padB; Key_80021D74 *keys; u32 *values; } Track_80021D74;
 typedef struct Parts_80021D74 { u32 count; u32 *ids; } Parts_80021D74;
 typedef struct Anim_80021D74 {
     u8 pad0[0x38];
-    Track_80021D74 *track;
+    PaletteAnimData *track;
     void *target;
     Parts_80021D74 *parts;
     u32 id;
@@ -98,10 +96,10 @@ typedef struct Anim_80021D74 {
     f32 speed;
     f32 time;
 } Anim_80021D74;
-static inline u32 Length_80021D74(const Track_80021D74 *track) {
+static inline u32 Length_80021D74(const PaletteAnimData *track) {
     u32 length = 0;
-    const Key_80021D74 *keys = track->keys;
-    if (keys != 0) length = keys[track->count - 1].end;
+    const PaletteAnimKey *keys = track->keys;
+    if (keys != 0) length = keys[track->keyCount - 1].end;
     return length;
 }
 static inline void Wrap_80021D74(f32 *time, f32 first, u32 last) {
@@ -130,9 +128,9 @@ static inline s32 Clamp_80021D74(f32 *time, f32 first, u32 last) {
 }
 static inline u32 Value_80021D74(const Anim_80021D74 *a) {
     s32 i;
-    for (i = 0; i < a->track->count; i++) {
+    for (i = 0; i < a->track->keyCount; i++) {
         if (a->track->keys[i].end >= a->time) {
-            return a->track->values[a->track->keys[i].index];
+            return (u32)a->track->palettes[a->track->keys[i].palette];
         }
     }
     return 0;
