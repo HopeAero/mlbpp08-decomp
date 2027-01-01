@@ -782,12 +782,6 @@ void PracticeState_RunPause(u8 *arg0);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
 extern s32 fn_1_2F0CA4(void);
-s32 lbl_1_data_120954[1] = { 0 };
-s32 lbl_1_data_120958[1] = { 0 };
-s32 lbl_1_data_12095C[1] = { 0 };
-s32 lbl_1_data_120960[1] = { 0 };
-s32 lbl_1_data_120964[1] = { 0 };
-s32 lbl_1_data_120968[2] = { 0, 0 };
 Step16 lbl_1_data_120970[6] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }
@@ -835,9 +829,6 @@ void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 PracticeState_IsInnerOver(void *arg0, s32 arg1);
 void PracticeState_NextStep(void *arg0);
 
-s32 lbl_1_data_120A18[1] = { 0 };
-s32 lbl_1_data_120A1C[1] = { 0 };
-s32 lbl_1_data_120A20[2] = { 0, 0 };
 Step16 lbl_1_data_120A28[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -941,36 +932,6 @@ void PracticeState_PrepareNextFullAtBat(u8 *arg0);
 void fn_1_2F95DC(u8 *arg0);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_120A7C[1] = { 0 };
-s32 lbl_1_data_120A80[1] = { 0 };
-s32 lbl_1_data_120A84[1] = { 0 };
-s32 lbl_1_data_120A88[1] = { 0 };
-s32 lbl_1_data_120A8C[1] = { 0 };
-s32 lbl_1_data_120A90[1] = { 0 };
-s32 lbl_1_data_120A94[1] = { 0 };
-s32 lbl_1_data_120A98[1] = { 0 };
-s32 lbl_1_data_120A9C[1] = { 0 };
-s32 lbl_1_data_120AA0[1] = { 0 };
-s32 lbl_1_data_120AA4[1] = { 0 };
-s32 lbl_1_data_120AA8[1] = { 0 };
-s32 lbl_1_data_120AAC[1] = { 0 };
-s32 lbl_1_data_120AB0[1] = { 0 };
-s32 lbl_1_data_120AB4[1] = { 0 };
-s32 lbl_1_data_120AB8[1] = { 0 };
-s32 lbl_1_data_120ABC[1] = { 0 };
-s32 lbl_1_data_120AC0[1] = { 0 };
-s32 lbl_1_data_120AC4[1] = { 0 };
-s32 lbl_1_data_120AC8[1] = { 0 };
-s32 lbl_1_data_120ACC[1] = { 0 };
-s32 lbl_1_data_120AD0[1] = { 0 };
-s32 lbl_1_data_120AD4[1] = { 0 };
-s32 lbl_1_data_120AD8[1] = { 0 };
-s32 lbl_1_data_120ADC[1] = { 0 };
-s32 lbl_1_data_120AE0[1] = { 0 };
-s32 lbl_1_data_120AE4[1] = { 0 };
-s32 lbl_1_data_120AE8[1] = { 0 };
-s32 lbl_1_data_120AEC[1] = { 0 };
-s32 lbl_1_data_120AF0[1] = { 0 };
 Step16 lbl_1_data_120AF8[31] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1492,10 +1453,6 @@ void PracticeState_Finish(u8 *arg0);
 void fn_1_2F97FC(void);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_120E5C[1] = { 0 };
-s32 lbl_1_data_120E60[1] = { 0 };
-s32 lbl_1_data_120E64[1] = { 0 };
-s32 lbl_1_data_120E68[1] = { 0 };
 Step16 lbl_1_data_120E70[5] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1593,26 +1550,6 @@ void PracticeState_Quit(u8 *arg0);
 void fn_1_2FA4AC(void);
 void PracticeState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_120EFC[1] = { 0 };
-s32 lbl_1_data_120F00[1] = { 0 };
-s32 lbl_1_data_120F04[1] = { 0 };
-s32 lbl_1_data_120F08[1] = { 0 };
-s32 lbl_1_data_120F0C[1] = { 0 };
-s32 lbl_1_data_120F10[1] = { 0 };
-s32 lbl_1_data_120F14[1] = { 0 };
-s32 lbl_1_data_120F18[1] = { 0 };
-s32 lbl_1_data_120F1C[1] = { 0 };
-s32 lbl_1_data_120F20[1] = { 0 };
-s32 lbl_1_data_120F24[1] = { 0 };
-s32 lbl_1_data_120F28[1] = { 0 };
-s32 lbl_1_data_120F2C[1] = { 0 };
-s32 lbl_1_data_120F30[1] = { 0 };
-s32 lbl_1_data_120F34[1] = { 0 };
-s32 lbl_1_data_120F38[1] = { 0 };
-s32 lbl_1_data_120F3C[1] = { 0 };
-s32 lbl_1_data_120F40[1] = { 0 };
-s32 lbl_1_data_120F44[1] = { 0 };
-s32 lbl_1_data_120F48[2] = { 0, 0 };
 Step16 lbl_1_data_120F50[20] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },

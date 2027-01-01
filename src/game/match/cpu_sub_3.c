@@ -839,6 +839,15 @@ extern f32 lbl_1_data_617A0[4];
 extern f32 lbl_1_data_617B0[4];
 extern f32 lbl_1_data_617C0[4];
 s32 lbl_1_data_617D0[4] = { 0, 0x40004560, 0x40000040, 0 };
+void *lbl_1_data_617E0[26] = {
+    0, 0, (void *)TeamCell_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
+    (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
+    (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)fn_1_23C444,
+    (void *)fn_1_23C44C, (void *)TeamCell_SetTeam, (void *)TeamCell_SetTeamAndColor, (void *)fn_1_23C5D8,
+    (void *)TeamCell_ShowMark, (void *)TeamCell_IsMarked, (void *)TeamCell_ShowBackground, (void *)TeamCell_Build,
+    (void *)fn_1_23C5D0, (void *)TeamCell_SetColor
+};
+
 void *lbl_1_data_61848[18] = {
     0, 0, (void *)LogoText_Destroy, (void *)Picture_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
@@ -849,12 +858,3 @@ u32 lbl_1_bss_E9C0[4];
 u32 lbl_1_bss_E9B0[4];
 u32 lbl_1_bss_E9A0[4];
 void * lbl_1_bss_E970[12];
-
-void *lbl_1_data_617E0[26] = {
-    0, 0, (void *)TeamCell_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw,
-    (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
-    (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)fn_1_23C444,
-    (void *)fn_1_23C44C, (void *)TeamCell_SetTeam, (void *)TeamCell_SetTeamAndColor, (void *)fn_1_23C5D8,
-    (void *)TeamCell_ShowMark, (void *)TeamCell_IsMarked, (void *)TeamCell_ShowBackground, (void *)TeamCell_Build,
-    (void *)fn_1_23C5D0, (void *)TeamCell_SetColor
-};

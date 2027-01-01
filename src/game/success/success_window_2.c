@@ -359,6 +359,3 @@ void SuccessPage_AddPicture(void *arg0, s32 file, void *arg2, s32 arg3, s32 arg4
         SurfBuilder_AddGroup(arg2, file, arg3);
     }
 }
-
-const f32 lbl_1_rodata_184A0 = 0.0f;
-const f32 lbl_1_rodata_184A4 = 1.0f;

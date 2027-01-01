@@ -1934,7 +1934,7 @@ void Defense_RestoreFormations(void *arg0) {
 #pragma legacy_struct_alignment reset
 #pragma use_lmw_stmw reset
 
-void *fn_1_9A84C(void *self) {
+__declspec(noinline) void *fn_1_9A84C(void *self) {
     return Match_GetMenuSide();
 }
 

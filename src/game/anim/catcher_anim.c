@@ -2492,7 +2492,7 @@ void *PitcherAnim_Create(void *arg0) {
     s32 one = 1;
     f32 f;
     Anim_CreateMover(arg0);
-    f = 1.0f;
+    f = lbl_1_rodata_12BF0;
     ((void **)arg0)[0] = lbl_1_data_1D220;
     ((s32 *)arg0)[3] = zero;
     ((s32 *)arg0)[4] = zero;

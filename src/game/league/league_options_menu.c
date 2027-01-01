@@ -938,6 +938,10 @@ s32 LeagueOptionsMenu_GetControlChoice(void *arg0, s32 arg1) {
     return r;
 }
 #pragma opt_optimizecontrolflow reset
+s8 fn_1_399E0C(u8 *arg0) { return (s8)arg0[1]; }
+
+s8 SideOptions_GetControlType(u8 *arg0) { return (s8)arg0[0]; }
+
 #pragma opt_strength_reduction off
 typedef struct S399E24 { u8 pad0[0x2BB0]; s32 n; u8 pad1[0x94]; s32 a[12]; s32 b[12]; u8 pad2[0x48]; u8 c[0x9B][1]; } S399E24;
 void LeagueOptionsMenu_LoadOptions(void *obj) {
@@ -1001,10 +1005,6 @@ void LeagueOptionsMenu_LoadOptions(void *obj) {
 }
 #undef self
 #pragma opt_strength_reduction reset
-
-s8 fn_1_399E0C(u8 *arg0) { return (s8)arg0[1]; }
-
-s8 SideOptions_GetControlType(u8 *arg0) { return (s8)arg0[0]; }
 
 s32 SideOptions_GetRumble(u8 *arg0) {
     return (s8)arg0[2];
@@ -1140,6 +1140,11 @@ void LeagueOptionsMenu_StoreControlChoice(void *arg0, s32 arg1, s8 arg2) {
     SideOptions_SetControlType(p, b);
 }
 #pragma optimize_for_size reset
+void fn_1_39A314(void *, s32);
+void fn_1_39A314(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
+
+void SideOptions_SetControlType(u8 *arg0, u8 arg1) { *arg0 = arg1; }
+
 void LeagueOptionsMenu_StoreOptions(u8 *self) {
     void LeagueOptionsMenu_ApplyFixedOptions(u8 *arg0);
     void SideOptions_SetPitchMark(void *arg0, u8 arg1);
@@ -1190,11 +1195,6 @@ void LeagueOptionsMenu_StoreOptions(u8 *self) {
         ((void (*)(void *, s8))SideOptions_SetPitchMark)(h, self[i + 0x2D4A]);
     }
 }
-
-void fn_1_39A314(void *, s32);
-void fn_1_39A314(void *arg0, s32 arg1) { ((u8 *)arg0)[1] = arg1; }
-
-void SideOptions_SetControlType(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 
 void fn_1_39A4F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
@@ -1576,6 +1576,8 @@ void LeagueOptionsMenu_Update(u8 *arg0) {
         LeagueOptionsMenu_DrawTable(arg0);
     }
 }
+s32 LeagueOptionsMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
+
 #define Q ((void *)((u8 *)self + 0x2bb4))
 #define SE() Sound_PlayEffect(Engine_GetSound(), 0x1000)
 void LeagueOptionsMenu_PlaceCursor(void *);
@@ -1671,8 +1673,6 @@ void LeagueOptionsMenu_UpdateInput(void *self) {
 #undef Q
 #undef SE
 #pragma opt_common_subs reset
-
-s32 LeagueOptionsMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
 
 s32 LeagueOptionsMenu_GetFocus(void *arg0) {
     return ((LeagueOptionsMenu *)arg0)->unk2BAC;

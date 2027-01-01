@@ -43,9 +43,15 @@ struct VObj5B979C {
 
 extern void *lbl_1_data_14F700[16];
 #pragma cplusplus on
+extern "C" __attribute__((never_inline)) inline void Math_SetPoint(f32 *v, f32 x, f32 y) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = 0.0f;
+    v[3] = 1.0f;
+}
 struct Size5B9C90 {
     f32 v[4];
-    Size5B9C90(f32 width, f32 height) { v[0] = width; v[1] = height; v[2] = 0.0f; v[3] = 1.0f; } /* Math_SetPoint */
+    Size5B9C90(f32 width, f32 height) { Math_SetPoint(v, width, height); }
 };
 static Size5B9C90 lbl_1_bss_20480(50.0f, 46.0f);
 static Size5B9C90 lbl_1_bss_20490(40.0f, 40.0f);
@@ -199,6 +205,3 @@ void * lbl_1_data_14F700[16] = {
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonTeamLogo_Build
 };
-
-/* The start-up code calls the constructor of the sizes, it does not inline it. */
-#pragma dont_inline on

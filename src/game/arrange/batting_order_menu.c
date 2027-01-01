@@ -923,6 +923,15 @@ extern "C" void *PictureList_GetEntry(void *arg0) {
 }
 #pragma cplusplus reset
 
+void PictureList_CopyPlace(s32 *, s32 *);
+#pragma cplusplus on
+/* Goes to the next place of a list of pictures. */
+extern "C" void PictureList_MoveNext(void *arg0, void *arg1, int arg2) {
+    PictureList_CopyPlace((s32 *)arg0, (s32 *)arg1);
+    *(void **)arg1 = (*(T15F34Obj **)arg1)->vf10();
+}
+#pragma cplusplus reset
+
 /* Makes a new place of a list of pictures equal to another one. */
 void PictureList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
@@ -951,14 +960,6 @@ void *BattingOrderMenu_Destroy(void *arg0, int arg1) {
     }
     return arg0;
 }
-
-#pragma cplusplus on
-/* Goes to the next place of a list of pictures. */
-extern "C" void PictureList_MoveNext(void *arg0, void *arg1, int arg2) {
-    PictureList_CopyPlace((s32 *)arg0, (s32 *)arg1);
-    *(void **)arg1 = (*(T15F34Obj **)arg1)->vf10();
-}
-#pragma cplusplus reset
 
 void fn_1_1B448(u8 *, u8);
 void *fn_1_1B450(u8 *);
@@ -2006,26 +2007,6 @@ s32 BattingOrderMenu_GetPickedPlayer(void *arg0) {
 
 #pragma dont_inline reset
 
-void CursorList_AddLink(void *, void *);
-/* Adds a cursor at the end of a list. */
-void CursorList_Add(void *arg0, void *arg1) {
-    void *local = arg1;
-    CursorList_AddLink((char *)arg0 + 4, &local);
-}
-
-void *CursorList_CreateLink(void *, void *);
-/* Adds a link at the end of a list of cursors. */
-void CursorList_AddLink(void *arg0, void *arg1) {
-    void *node = (void *)Memory_NewInHeap(0x10, 1);
-    if (node != 0) {
-        node = CursorList_CreateLink(node, *(void **)arg1);
-    }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
-}
 /* a point at the origin: the weak copy of the header constructor */
 #pragma dont_inline on
 __declspec(weak) void Math_ClearVec4(void *point) {
@@ -2185,6 +2166,27 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
 /* Tells whether the order on the screen is the one with a designated hitter. */
 s32 BattingOrderMenu_UsesDh(void *arg0) {
     return *((u8 *)arg0 + 0x2F00);
+}
+
+void CursorList_AddLink(void *, void *);
+/* Adds a cursor at the end of a list. */
+void CursorList_Add(void *arg0, void *arg1) {
+    void *local = arg1;
+    CursorList_AddLink((char *)arg0 + 4, &local);
+}
+
+void *CursorList_CreateLink(void *, void *);
+/* Adds a link at the end of a list of cursors. */
+void CursorList_AddLink(void *arg0, void *arg1) {
+    void *node = (void *)Memory_NewInHeap(0x10, 1);
+    if (node != 0) {
+        node = CursorList_CreateLink(node, *(void **)arg1);
+    }
+    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
+    *(void **)((char *)node + 8) = (char *)arg0 + 4;
+    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
+    *(void **)((char *)arg0 + 8) = node;
+    *(unsigned int *)((char *)arg0 + 0x14) += 1;
 }
 
 /* Prepares a link of a list of cursors with its cursor. */
@@ -2469,6 +2471,36 @@ extern "C" void BattingOrderMenu_DrawOrder(void *a0) {
 
 void BattingOrderMenu_DrawOtherOrder(void *);
 void BattingOrderMenu_DrawViewButton(u8 *);
+void *BattingOrderMenu_GetOtherEntry(void *, s32);
+struct F054Obj;
+void OrderRow_SetMark(struct F054Obj *, s32);
+#pragma cplusplus on
+struct Unk1E700Cls { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
+    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
+    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
+    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
+    virtual void vf48(); virtual void vf4C(void *, s32, s32); };
+#pragma use_lmw_stmw on
+/* Writes the names, positions and marks of the other batting order. */
+extern "C" void BattingOrderMenu_DrawOtherOrder(void *a0) {
+    u8 *p = (u8 *)a0 + 0x3BA0;
+    s32 i;
+    u8 *arg0 = (u8 *)a0;
+    for (i = 0; i < 9; i++) {
+        u8 *e = (u8 *)BattingOrderMenu_GetOtherEntry(arg0, i);
+        if (e[1] == 1) {
+            (*(Unk1E700Cls **)(p + 4))->vf4C((void *)emptyName, 0, 6);
+        } else {
+            (*(Unk1E700Cls **)(p + 4))->vf44(Arrange_GetEditedPlayer(e[0]));
+        }
+        PositionBadge_SetPosition(*(void **)(p + 8), e[1]);
+        OrderRow_SetMark((struct F054Obj *)p, e[2] != 0);
+        p += 0x110;
+    }
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma dont_inline on
 #pragma cplusplus on
 struct Obj1E7C8 { u8 pad[0x2DD4]; Obj1 menu; };
@@ -2556,36 +2588,6 @@ void *BattingOrderMenu_GetTeamEntry(void *arg0, s32 arg1) {
     }
     return base + arg1 * 3 + 3;
 }
-
-void *BattingOrderMenu_GetOtherEntry(void *, s32);
-struct F054Obj;
-void OrderRow_SetMark(struct F054Obj *, s32);
-#pragma cplusplus on
-struct Unk1E700Cls { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
-    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44(void *);
-    virtual void vf48(); virtual void vf4C(void *, s32, s32); };
-#pragma use_lmw_stmw on
-/* Writes the names, positions and marks of the other batting order. */
-extern "C" void BattingOrderMenu_DrawOtherOrder(void *a0) {
-    u8 *p = (u8 *)a0 + 0x3BA0;
-    s32 i;
-    u8 *arg0 = (u8 *)a0;
-    for (i = 0; i < 9; i++) {
-        u8 *e = (u8 *)BattingOrderMenu_GetOtherEntry(arg0, i);
-        if (e[1] == 1) {
-            (*(Unk1E700Cls **)(p + 4))->vf4C((void *)emptyName, 0, 6);
-        } else {
-            (*(Unk1E700Cls **)(p + 4))->vf44(Arrange_GetEditedPlayer(e[0]));
-        }
-        PositionBadge_SetPosition(*(void **)(p + 8), e[1]);
-        OrderRow_SetMark((struct F054Obj *)p, e[2] != 0);
-        p += 0x110;
-    }
-}
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 /* Gives a place of the order this screen does not show. */
 void *BattingOrderMenu_GetOtherEntry(void *arg0, s32 arg1) {

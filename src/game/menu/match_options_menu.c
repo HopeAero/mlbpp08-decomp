@@ -2794,11 +2794,7 @@ s32 MatchOptionItem_GetBaseRightId(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xFC);
 }
 
-/* Gets the default option item to the left of this one. */
-s32 MatchOptionItem_GetBaseLeftId(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xF8);
-}
-
+s32 MatchOptionItem_GetBaseLeftId(void *);
 #pragma cplusplus on
 struct fn_1_EB958_Obj {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
@@ -2821,6 +2817,11 @@ extern "C" s32 MatchOptionItem_GetLeftId(fn_1_EB958_Obj *arg0) {
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
+
+/* Gets the default option item to the left of this one. */
+s32 MatchOptionItem_GetBaseLeftId(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xF8);
+}
 
 /* Destroys a split-row option item widget. */
 s32 MatchOptionItem_Destroy(s32 arg0, int arg1) {

@@ -951,6 +951,29 @@ extern "C" void TextWindow_SetVisible(Hold2809DC *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Hold280B3C { u8 pad[0xcc]; VObj2809DC *obj; };
+extern "C" void TextWindow_ShowChoiceBar(Hold280B3C *, s32);
+#pragma cplusplus reset
+void TextWindow_SetWaitMarkEnabled(u8 *arg0, s32 arg1) {
+    arg0[0xd9] = arg1;
+    if ((u8)arg1 != 0) {
+        return;
+    }
+    AcceptPrompt_SetVisible(*(void **)(arg0 + 0xd0), 0);
+}
+
+#pragma dont_inline on
+void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
+    f32 rect[4];
+
+    TextWindow_ShowChoiceBar((struct Hold280B3C *)arg0, 1);
+    Math_SetRect(rect, Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)), 0.0f,
+               Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)) * 0x2F, Label_GetLetterHeight(***(u8 ****)(arg0 + 0x1E4)));
+    fn_1_22B944(((TextWindow *)arg0)->unkCC, rect);
+    Pane_SetY(((TextWindow *)arg0)->unkCC, arg1 * ((TextWindow *)arg0)->unk1A824);
+}
+#pragma dont_inline reset
+
+#pragma cplusplus on
 #pragma cplusplus on
 extern "C" void TextWindow_ShowChoiceBar(Hold280B3C *arg0, s32 arg1) {
     arg0->obj->vf10();
@@ -1053,25 +1076,6 @@ extern "C" s32 TextWindow_IsLineEnd(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-void TextWindow_SetWaitMarkEnabled(u8 *arg0, s32 arg1) {
-    arg0[0xd9] = arg1;
-    if ((u8)arg1 != 0) {
-        return;
-    }
-    AcceptPrompt_SetVisible(*(void **)(arg0 + 0xd0), 0);
-}
-
-#pragma dont_inline on
-void TextWindow_SetChoiceRow(u8 *arg0, s32 arg1) {
-    f32 rect[4];
-
-    TextWindow_ShowChoiceBar((struct Hold280B3C *)arg0, 1);
-    Math_SetRect(rect, Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)), 0.0f,
-               Label_GetLetterWidth(***(u8 ****)(arg0 + 0x1E4)) * 0x2F, Label_GetLetterHeight(***(u8 ****)(arg0 + 0x1E4)));
-    fn_1_22B944(((TextWindow *)arg0)->unkCC, rect);
-    Pane_SetY(((TextWindow *)arg0)->unkCC, arg1 * ((TextWindow *)arg0)->unk1A824);
-}
-#pragma dont_inline reset
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma fp_contract off
@@ -1244,6 +1248,14 @@ extern "C" void TextWindow_TypeLetters(S280EB4 *self)
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset
+s32 TextWindow_DrawCode(void) { return 0; }
+
+s32 TextWindow_ReadCode(void) { return 0; }
+
+s32 TextWindow_WriteWordForNumber(void) { return 0; }
+
+void TextWindow_StartPage(void *arg0) { TextWindow_ClearLines(arg0); }
+
 static inline f32 U2815F8(u32 x) { return x; }
 extern s32 Label_GetWidth(void *);
 void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
@@ -1278,14 +1290,6 @@ void TextWindow_ShowWaitMark(void *p_, s32 unused1) {
     }
 }
 #pragma opt_propagation reset
-
-s32 TextWindow_DrawCode(void) { return 0; }
-
-s32 TextWindow_ReadCode(void) { return 0; }
-
-s32 TextWindow_WriteWordForNumber(void) { return 0; }
-
-void TextWindow_StartPage(void *arg0) { TextWindow_ClearLines(arg0); }
 
 void TextWindow_SetBaseColor(u8 *arg0, s32 arg1) {
     arg0[0xF1] = arg1 - 0xD02A;

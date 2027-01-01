@@ -115,7 +115,7 @@ struct V595898 {
     virtual void vf48(); virtual void vf4C();
 };
 #pragma cplusplus reset
-extern const s32 lbl_1_rodata_3BF98[];
+extern const f32 lbl_1_rodata_3BF98[];
 extern void *lbl_1_data_14CF68[];
 void *RankNumber_Create(void *arg0);
 void *RankNumber_Create(void *arg0) {
@@ -323,6 +323,115 @@ void StandingsCalc_AssignRanks(void *arg0, u8 *p, u32 n) {
 }
 #pragma optimize_for_size reset
 #pragma opt_propagation reset
+
+#pragma push
+#pragma optimize_for_size on
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" int StandingsCalc_FindTeamWithMostWins(V5945E4 *arg0, u8 *arg1, s32 arg2) {
+    s32 i;
+    int ret = 0x2c;
+    s32 best = 0;
+    u8 a = Standings_GetRowPlace(arg1 + 4);
+    u8 b = Standings_GetRowPlace(arg1);
+    if (b == a) {
+        return 0x2c;
+    }
+    for (i = 0; i < arg2; i++) {
+        int v = arg0->vf14((void *)StandingsRow_GetTeam(arg1));
+        if (v > best) {
+            best = v;
+            ret = (int)StandingsRow_GetTeam(arg1);
+        }
+        arg1 += 4;
+    }
+    return ret;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+extern "C" int StandingsCalc_CalcMagicNumber(V5945E4 *arg0, u8 *arg1, s32 arg2) {
+    u8 a = Standings_GetRowPlace(arg1 + 4);
+    u8 b = Standings_GetRowPlace(arg1);
+    u8 *p;
+    s32 best;
+    s32 i;
+    s32 d;
+    if (b == a) {
+        return 200;
+    }
+    p = arg1 + 4;
+    best = 0;
+    for (i = 1; i < arg2; i++) {
+        int v = arg0->vf14((void *)StandingsRow_GetTeam(p));
+        if (v > best) {
+            best = v;
+        }
+        p += 4;
+    }
+    d = best - TeamRecord_GetWins((void *)StandingsRow_GetTeam(arg1)) + 1;
+    if (d <= 0) {
+        return 0;
+    }
+    if (d > 20) {
+        return 200;
+    }
+    return d;
+}
+#pragma use_lmw_stmw reset
+
+#pragma optimize_for_size reset
+
+#pragma use_lmw_stmw on
+extern "C" void *RowWidget_Destroy(void *arg0, s32 arg1) {
+    long off;
+    int i;
+    register u8 *self = (u8 *)arg0;
+    if (arg0) {
+        *(void **)self = ((u8 *)lbl_1_data_14CDC0);
+        for (i = 0, off = 0; i < 2; i++, off += 4) {
+            V59476C *q = *(V59476C **)(self + off + 0xDC);
+            if (q) {
+                if (q) {
+                    q->vf08(1);
+                }
+                *(V59476C **)(self + (u32)off + 0xDC) = 0;
+            }
+        }
+        Pane_Destroy(arg0, 0);
+        if (0 < arg1) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+#pragma use_lmw_stmw reset
+extern "C" void *RowWidget_New(void *arg0) {
+    u8 *obj = (u8 *)Memory_New(0xF0);
+    if (obj != 0) {
+        Pane_Create(obj);
+        *(void **)obj = ((u8 *)lbl_1_data_14CDC0);
+        *(s32 *)(obj + 0xDC) = 0;
+        *(s32 *)(obj + 0xE0) = 0;
+    }
+    if (obj != 0) {
+        Screen_AttachNode(obj, arg0);
+        ((V594110 *)obj)->vf3C();
+    }
+    return obj;
+}
+
+extern "C" void *CellStrip_New(void *);
+extern "C" void RowWidget_Build(u8 *arg0) {
+    u8 *p = arg0;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        *(void **)(p + 0xDC) = CellStrip_New(arg0);
+        Pane_SetRoot(*(void **)(p + 0xDC), 0);
+        (*(V5948A4 **)(p + 0xDC))->vf10(0);
+        p += 4;
+    }
+}
+#pragma cplusplus reset
+#pragma pop
 
 void RowWidget_AddCells(u8 *arg0, s32 arg1, void *arg2_, s32 arg3) {
     s32 arg2 = (s32)arg2_;
@@ -560,12 +669,6 @@ f32 CellStrip_CalcWidth(u8 *arg0) {
     return sum;
 }
 
-s32 *CellBoxList_Get(void *);
-void *CellStrip_GetCell(void *arg0) {
-    s32 *p = CellBoxList_Get((char *)arg0 + 0xdc);
-    return (void *)*p;
-}
-
 extern void CellStrip_AddCells(u8 *, s32, s32, f32 *, s32, float);
 void CellStrip_AddCellsFrom(void *arg0, s32 arg1, s32 arg2) {
     u8 *p = (u8 *)arg1;
@@ -587,6 +690,12 @@ void CellStrip_PlaceNumber(void *arg0, s32 arg1, void *arg2, void *arg3) {
         v[0] += (f32)((s32 (*)(void *))SeasonLayout_MeasurePictureStripWidth)(((void *(*)(s32))CellBox_GetImage)(*p));
     }
     Pane_SetPos(arg2, v);
+}
+
+s32 *CellBoxList_Get(void *);
+void *CellStrip_GetCell(void *arg0) {
+    s32 *p = CellBoxList_Get((char *)arg0 + 0xdc);
+    return (void *)*p;
 }
 
 #pragma dont_inline reset
@@ -716,7 +825,7 @@ extern "C" void *CellBoxList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma scheduling 750
 void *CellBox_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CF68); *(s32 *)((char *)arg0 + 0xdc) = 0; *(s32 *)((char *)arg0 + 0xe0) = 0; *(float *)((char *)arg0 + 0xe4) = 0.0f;
+    *(void **)arg0 = ((u8 *)lbl_1_data_14CF68); *(s32 *)((char *)arg0 + 0xdc) = 0; *(s32 *)((char *)arg0 + 0xe0) = 0; *(float *)((char *)arg0 + 0xe4) = lbl_1_rodata_3BF98[0];
     return arg0;
 }
 #pragma scheduling reset
@@ -951,117 +1060,12 @@ extern "C" void SeasonStretchEffect_PlaceSelectedArtwork(u8 *arg0) {
 
 #pragma cplusplus reset
 
-#pragma optimize_for_size on
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-extern "C" int StandingsCalc_FindTeamWithMostWins(V5945E4 *arg0, u8 *arg1, s32 arg2) {
-    s32 i;
-    int ret = 0x2c;
-    s32 best = 0;
-    u8 a = Standings_GetRowPlace(arg1 + 4);
-    u8 b = Standings_GetRowPlace(arg1);
-    if (b == a) {
-        return 0x2c;
-    }
-    for (i = 0; i < arg2; i++) {
-        int v = arg0->vf14((void *)StandingsRow_GetTeam(arg1));
-        if (v > best) {
-            best = v;
-            ret = (int)StandingsRow_GetTeam(arg1);
-        }
-        arg1 += 4;
-    }
-    return ret;
-}
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-extern "C" int StandingsCalc_CalcMagicNumber(V5945E4 *arg0, u8 *arg1, s32 arg2) {
-    u8 a = Standings_GetRowPlace(arg1 + 4);
-    u8 b = Standings_GetRowPlace(arg1);
-    u8 *p;
-    s32 best;
-    s32 i;
-    s32 d;
-    if (b == a) {
-        return 200;
-    }
-    p = arg1 + 4;
-    best = 0;
-    for (i = 1; i < arg2; i++) {
-        int v = arg0->vf14((void *)StandingsRow_GetTeam(p));
-        if (v > best) {
-            best = v;
-        }
-        p += 4;
-    }
-    d = best - TeamRecord_GetWins((void *)StandingsRow_GetTeam(arg1)) + 1;
-    if (d <= 0) {
-        return 0;
-    }
-    if (d > 20) {
-        return 200;
-    }
-    return d;
-}
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size reset
-
-#pragma use_lmw_stmw on
-extern "C" void *RowWidget_Destroy(void *arg0, s32 arg1) {
-    long off;
-    int i;
-    register u8 *self = (u8 *)arg0;
-    if (arg0) {
-        *(void **)self = ((u8 *)lbl_1_data_14CDC0);
-        for (i = 0, off = 0; i < 2; i++, off += 4) {
-            V59476C *q = *(V59476C **)(self + off + 0xDC);
-            if (q) {
-                if (q) {
-                    q->vf08(1);
-                }
-                *(V59476C **)(self + (u32)off + 0xDC) = 0;
-            }
-        }
-        Pane_Destroy(arg0, 0);
-        if (0 < arg1) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-#pragma use_lmw_stmw reset
-extern "C" void *RowWidget_New(void *arg0) {
-    u8 *obj = (u8 *)Memory_New(0xF0);
-    if (obj != 0) {
-        Pane_Create(obj);
-        *(void **)obj = ((u8 *)lbl_1_data_14CDC0);
-        *(s32 *)(obj + 0xDC) = 0;
-        *(s32 *)(obj + 0xE0) = 0;
-    }
-    if (obj != 0) {
-        Screen_AttachNode(obj, arg0);
-        ((V594110 *)obj)->vf3C();
-    }
-    return obj;
-}
-
-extern "C" void RowWidget_Build(u8 *arg0) {
-    u8 *p = arg0;
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        *(void **)(p + 0xDC) = CellStrip_New(arg0);
-        Pane_SetRoot(*(void **)(p + 0xDC), 0);
-        (*(V5948A4 **)(p + 0xDC))->vf10(0);
-        p += 4;
-    }
-}
-#pragma cplusplus reset
 
 extern "C" void SeasonAnimatedPicture_Draw(void *);
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-const s32 lbl_1_rodata_3BF98[2] = { 0, 0 };
+const f32 lbl_1_rodata_3BF98[2] = { 0, 0 };
 const f32 lbl_1_rodata_3BFA0[1] = { 30.0f };
 const f32 lbl_1_rodata_3BFA4[1] = { 24.0f };
 const f32 lbl_1_rodata_3BFA8[4] = { 0.0f, 50.0f, 100.0f, 1.0f };

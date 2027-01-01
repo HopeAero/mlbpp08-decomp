@@ -357,12 +357,12 @@ void WiiRemoteMenu_AnimateCards(ModeScreen_19F254 *);
 extern u8 *gGameState;
 }
 #define VEC_19F254(x, y, z) (((void *(*)(const NewVec_19F254 &, f32, f32, f32))Math_SetVec4)(NewVec_19F254(), x, y, z))
-/* The screen's own numbers and tables. */
+/* fn_1_1A1B5C copies the picture and palette into both cards at startup. */
 u32 facePicture_19F254 = 0x4002A920;
 static u32 facePalette_19F254 = 0x4006AB60;
 static Card_19F254 cards_19F254[2] = {
-    { 7, facePicture_19F254, facePalette_19F254, { 0, 0, 0xA6, 0x40 }, { 0, 0x100, 0xA6, 0x40 } },
-    { 0x37, facePicture_19F254, facePalette_19F254, { 0xA6, 0x40, 0xA6, 0x40 }, { 0xA6, 0x140, 0xA6, 0x40 } },
+    { 7, 0, 0, { 0, 0, 0xA6, 0x40 }, { 0, 0x100, 0xA6, 0x40 } },
+    { 0x37, 0, 0, { 0xA6, 0x40, 0xA6, 0x40 }, { 0xA6, 0x140, 0xA6, 0x40 } },
 };
 static Rect_19F254 plateRects_19F254[2] = { { 0, 0, 0x80, 0x88 }, { 0x80, 0, 0x80, 0x88 } };
 static Rect_19F254 frameRects_19F254[2] = { { 0, 0x33, 0x89, 0x51 }, { 0, 0xAE, 0x89, 0x51 } };

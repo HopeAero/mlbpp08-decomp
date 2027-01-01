@@ -32,8 +32,6 @@ static inline void E592C_Free(void **slot) {
     *slot = 0;
 }
 extern void *lbl_1_data_161A8[];
-static const f32 lbl_1_rodata_E3E8 = 12000.0f;
-static const f32 lbl_1_rodata_E3EC = 0.9f;
 static inline int fn_1_E740C_valid(u32 idx) {
     if (idx > 14) {
         return 0;
@@ -373,19 +371,6 @@ static inline void DD6A8_SetVoice(u8 *out, s32 index, u16 c)
 
 #pragma cplusplus reset
 
-const f32 lbl_1_rodata_E3F8[][2] = {
-    { 416.0f, 124.0f },
-    { 400.0f, 108.0f }
-};
-const f32 lbl_1_rodata_E408[] = {
-    3.1415927f, 180.0f, 6.2831855f, -3.1415927f, 2.0f, 10.0f
-};
-const f32 lbl_1_rodata_E420[] = {
-    3.0f, 150.0f, 40.0f, 0.8f, 0.06f, 1.1f, 0.1f, 0.04f, 5.0f
-};
-const f64 lbl_1_rodata_E448 = 0.3;
-const f32 lbl_1_rodata_E450[] = { -230.0f, -320.0f, 320.0f, 0.3f };
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -435,7 +420,6 @@ extern "C" void *TextField_Destroy(void *arg0, s32 arg1) {
 
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
-const f32 lbl_1_rodata_E460[4] = { 0.02f, 1.3f, 176.0f, 0.0f };
 void *lbl_1_data_161A8[18] = {
     0, 0, (void *)TextField_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)TextField_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,

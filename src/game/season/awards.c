@@ -960,9 +960,11 @@ extern s32 MonthStats_GetLosses(void *);
 extern s32 MonthStats_GetBlownSaves(void *);
 extern s32 MonthStats_GetEra(s32);
 extern s32 MonthStats_GetStrikeouts(void *);
-void MonthlyAward_RunRelievers(void) {
+#pragma force_active on
+__declspec(noinline) void MonthlyAward_RunRelievers(void) {
     MonthlyAward_PickReliever();
 }
+#pragma force_active reset
 
 extern void PlayerSearch_FillFromOtherTeams(void *, s32, u8, s32, u8, u8, u8);
 extern int PlayerRanking_GetCount();

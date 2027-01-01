@@ -879,6 +879,8 @@ const u8 lbl_1_rodata_18824[182] = {
     252, 1, 15, 1, 0, 0, 4, 255, 255
 };
 
+const f32 lbl_1_rodata_188DC[1] = { 0.0f };
+
 /* Slides the page of abilities in or out sideways. */
 extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     s32 r;
@@ -893,7 +895,7 @@ extern "C" u32 SuccessAbilityList_Slide(void *arg0, int arg1) {
     r = ((VObj_1FE2B0 *)arg0)->vf34();
     p = ((SuccessAbilityList *)arg0)->unkFC;
     if (p != 0) {
-        Pane_SetPosXY(p, ((SuccessAbilityList *)arg0)->unk52, 0.0f);
+        Pane_SetPosXY(p, ((SuccessAbilityList *)arg0)->unk52, lbl_1_rodata_188DC[0]);
     }
     return r != 0;
 }

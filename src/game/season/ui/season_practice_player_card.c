@@ -840,18 +840,6 @@ void *SeasonPracticeSavedList_Create(void *arg0) {
     return arg0;
 }
 
-extern void *SeasonPracticeSavedLink_DestroyBase(void *, int);
-extern void SeasonPracticeSavedList_DeleteLink(void *);
-#pragma dont_inline on
-s32 SeasonPracticeSavedList_DestroyLink(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        SeasonPracticeSavedLink_DestroyBase((void *)arg0, 0);
-        if (arg1 > 0) SeasonPracticeSavedList_DeleteLink((void *)arg0);
-    }
-    return arg0;
-}
-#pragma dont_inline reset
-
 extern unsigned int lbl_1_data_161AD8[6];
 extern void *lbl_1_data_161AC0[];
 void *SeasonPracticeSavedList_CreateEnd(void *arg0);
@@ -869,6 +857,18 @@ void SeasonPracticeSavedList_CreateLinkBase(void *arg0) {
     *(void **)arg0 = lbl_1_data_161AD8;
 }
 #pragma dont_inline reset
+extern void *SeasonPracticeSavedLink_DestroyBase(void *, int);
+extern void SeasonPracticeSavedList_DeleteLink(void *);
+#pragma dont_inline on
+s32 SeasonPracticeSavedList_DestroyLink(s32 arg0, int arg1) {
+    if (arg0 != 0) {
+        SeasonPracticeSavedLink_DestroyBase((void *)arg0, 0);
+        if (arg1 > 0) SeasonPracticeSavedList_DeleteLink((void *)arg0);
+    }
+    return arg0;
+}
+#pragma dont_inline reset
+
 void SeasonPracticeSavedList_DeleteLink(void *arg0) {
     Memory_Delete(arg0);
 }
@@ -915,8 +915,9 @@ extern "C" void SeasonPracticeSavedList_RemoveLast(void *arg0) {
 #pragma cplusplus reset
 void SeasonPracticeSavedIter_Set(int* arg0, int arg1);
 void SeasonPracticeSavedList_Begin(void *arg0, void *arg1) { SeasonPracticeSavedIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+__declspec(noinline) void SeasonPracticeSavedIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
+
 void SeasonPracticeSavedList_End(void *arg0, void *arg1) { SeasonPracticeSavedIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
-void SeasonPracticeSavedIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 int SeasonPracticeSavedIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
@@ -1746,6 +1747,8 @@ void SeasonPracticeRoster_PickTrait(void *arg0);
 void SeasonPracticeRoster_PickBattingForm(void *arg0, u8 *arg1);
 void SeasonPracticeRoster_PickPitchingForm(void *arg0, u8 *arg1);
 void *SeasonPracticeEntryMap_Destroy(void *arg0, int arg1);
+void SeasonPracticePickList_Add(void *arg0, void *arg1) { SeasonPracticePickList_Append(); }
+
 s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
     R6B981C it60;
     u8 bigB[0xa8];
@@ -1859,8 +1862,6 @@ s32 SeasonPracticeRoster_MovePicked(u8 *self, s32 a, s32 b) {
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-void SeasonPracticePickList_Add(void *arg0, void *arg1) { SeasonPracticePickList_Append(); }
 
 #pragma dont_inline on
 int SeasonPracticeEntryMap_ArePositionsDifferent(void *arg0, void *arg1) {

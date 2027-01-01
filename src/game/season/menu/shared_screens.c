@@ -886,14 +886,6 @@ void AllStarTeamMenu_Build(void *a) { ((void (*)(void *))AllStarVoteMenu_Build)(
 void AllStarTeamMenu_Update(u8 *arg0) { AllStarVoteMenu_Update(arg0); }
 #pragma dont_inline reset
 
-s32 AllStarTeamMenu_GetVoteStage(void) {
-    return 8;
-}
-
-s32 AllStarTeamMenu_GetVotePhase(void) { return 0; }
-
-s32 AllStarTeamMenu_HasExtraText(void) { return 0; }
-
 extern ScreenCallback lbl_1_data_150CD0[];
 extern void AllStarTeamPanel_New(void);
 extern void *SeasonScreen_Create(void *);
@@ -912,6 +904,16 @@ extern void AllStarPanelHolder_InitElement(int *);
 
 #pragma dont_inline on
 void AllStarTeamMenu_CreatePanel(void) { AllStarTeamPanel_New(); }
+
+#pragma dont_inline reset
+s32 AllStarTeamMenu_GetVoteStage(void) {
+    return 8;
+}
+
+s32 AllStarTeamMenu_GetVotePhase(void) { return 0; }
+
+s32 AllStarTeamMenu_HasExtraText(void) { return 0; }
+#pragma dont_inline on
 
 Unk8003E330* AllStarVoteMenu_Create(Unk8003E330* arg0) {
     SeasonScreen_Create(arg0);
@@ -2241,15 +2243,14 @@ extern "C" void CalendarBaseMenu_Build(void *arg0) {
 }
 #pragma cplusplus reset
 
-void CalendarBaseMenu_FillDayGames(void *arg0) {
-    DayGamesBoard_SetDate(*(void **)((u8 *)arg0 + 0x2B98));
-}
-
-void CalendarBaseMenu_ShowGamesHelp(void *arg0) {
-    Screen_ClearHelpBar(arg0);
-    SeasonScreen_AddConfiguredHelpButtons(arg0, SeasonHelpSet_GetCalendarGames());
-    Screen_FinishHelpBar(arg0);
-    CalendarBaseMenu_ShowGamesPicture(arg0, 1);
+extern int Node_IsVisible(void *);
+extern s32 Input_IsCancelPressed(s32);
+extern void Screen_Update(void *);
+void CalendarBaseMenu_Update(void *arg0) {
+    Screen_Update(arg0);
+    if (Node_IsVisible(*(void **)((u8 *)arg0 + 0x2B9C)) != 0 && Input_IsCancelPressed(0) != 0) {
+        CalendarBaseMenu_ShowGamesPane(arg0, 0);
+    }
 }
 
 #pragma cplusplus on
@@ -2264,22 +2265,21 @@ extern "C" void CalendarBaseMenu_ShowGamesPane(void *arg0, int unused) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern int Node_IsVisible(void *);
-extern s32 Input_IsCancelPressed(s32);
-extern void Screen_Update(void *);
-void CalendarBaseMenu_Update(void *arg0) {
-    Screen_Update(arg0);
-    if (Node_IsVisible(*(void **)((u8 *)arg0 + 0x2B9C)) != 0 && Input_IsCancelPressed(0) != 0) {
-        CalendarBaseMenu_ShowGamesPane(arg0, 0);
-    }
+void CalendarBaseMenu_FillDayGames(void *arg0) {
+    DayGamesBoard_SetDate(*(void **)((u8 *)arg0 + 0x2B98));
 }
 
-s32 LeagueStandingsMenu_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        SeasonScreen_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
+#pragma cplusplus on
+extern "C" __declspec(noinline) void CalendarBaseMenu_ShowGamesPicture(void *arg0, s32 arg1) {
+    (*(VObj5DC190 **)((u8 *)arg0 + 0x2BA0))->vf10();
+}
+#pragma cplusplus reset
+
+void CalendarBaseMenu_ShowGamesHelp(void *arg0) {
+    Screen_ClearHelpBar(arg0);
+    SeasonScreen_AddConfiguredHelpButtons(arg0, SeasonHelpSet_GetCalendarGames());
+    Screen_FinishHelpBar(arg0);
+    CalendarBaseMenu_ShowGamesPicture(arg0, 1);
 }
 
 void *LeagueStandingsMenu_Create(void *arg0) {
@@ -2290,6 +2290,15 @@ void *LeagueStandingsMenu_Create(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x2BA0) = 0;
     return arg0;
 }
+
+s32 LeagueStandingsMenu_Destroy(s32 arg0, int arg1) {
+    if (arg0 != 0) {
+        SeasonScreen_Destroy((void *)arg0, 0);
+        if (arg1 > 0) Memory_Delete((void *)arg0);
+    }
+    return arg0;
+}
+
 #pragma dont_inline on
 void *LeagueStandingsMenu_New(s32 arg0) {
     void *p = Memory_New(0x2BB0);
@@ -2316,12 +2325,6 @@ extern "C" void LeagueStandingsMenu_Release(void *arg0) {
         ((LeagueStandingsMenu *)arg0)->standingsHeading = 0;
     }
     fn_1_E4D1C(arg0);
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void CalendarBaseMenu_ShowGamesPicture(void *arg0, s32 arg1) {
-    (*(VObj5DC190 **)((u8 *)arg0 + 0x2BA0))->vf10();
 }
 #pragma cplusplus reset
 
@@ -2673,15 +2676,21 @@ void PlayoffDayMenu_Build(u8 *arg0) {
     PlayoffSkipMenu_Build(arg0);
 }
 
-void PlayoffDayMenu_Finish(void *arg0, s32 arg1) {
-    SeasonScreen_FinishWithSound(arg0, 2, arg1);
+#pragma cplusplus on
+extern "C" void PlayoffSkipMenu_StartMoves(Obj5DD5F0 *);
+extern "C" void PlayoffDayMenu_Update(Obj5DD454 *arg0) {
+    PlayoffSkipMenu_Update(arg0);
 }
 
-int fn_1_5DCFB4(void) { return 1; }
+extern "C" void PlayoffDayMenu_StartDay(Obj5DD5F0 *arg0) {
+    PlayoffSkipMenu_StartMoves(arg0);
+}
+#pragma cplusplus reset
 
 extern void PlayoffSkipMenu_ShowAcceptPrompt(void *);
 extern s32 Input_IsAcceptPressed(s32);
 #pragma dont_inline on
+void PlayoffDayMenu_Finish(void *, s32);
 void PlayoffDayMenu_StepWaitAccept(void *arg0) {
     ((void (*)(void *, int))PlayoffSkipMenu_ShowAcceptPrompt)(arg0, 1);
     if (Input_IsAcceptPressed(0) != 0) {
@@ -2690,6 +2699,10 @@ void PlayoffDayMenu_StepWaitAccept(void *arg0) {
     }
 }
 #pragma dont_inline reset
+
+void PlayoffDayMenu_Finish(void *arg0, s32 arg1) {
+    SeasonScreen_FinishWithSound(arg0, 2, arg1);
+}
 
 extern void *BracketMenu_GetBracket(void *);
 extern void PlayoffSkipMenu_StartFades(void *);
@@ -2707,6 +2720,8 @@ extern "C" void *BracketMenu_GetBracket(void *arg0) {
 }
 
 #pragma cplusplus reset
+int fn_1_5DCFB4(void) { return 1; }
+
 extern ScreenCallback lbl_1_data_15181C[];
 extern void *lbl_1_data_1516B4[];
 void *PlayoffSkipMenu_Create(void *arg0) {
@@ -2953,9 +2968,6 @@ extern "C" void PlayoffSkipMenu_Update(Obj5DD454 *arg0) {
     }
 }
 #pragma dont_inline reset
-extern "C" void PlayoffDayMenu_Update(Obj5DD454 *arg0) {
-    PlayoffSkipMenu_Update(arg0);
-}
 #pragma cplusplus reset
 
 void PlayoffSkipMenu_StepRequestParks(void *arg0) {
@@ -2992,9 +3004,6 @@ extern "C" void PlayoffSkipMenu_StartMoves(Obj5DD5F0 *arg0) {
     }
 }
 #pragma dont_inline reset
-extern "C" void PlayoffDayMenu_StartDay(Obj5DD5F0 *arg0) {
-    PlayoffSkipMenu_StartMoves(arg0);
-}
 #pragma cplusplus reset
 extern void BracketScreen_StartFades(void*);
 void PlayoffSkipMenu_StartFades(void *arg0) { BracketScreen_StartFades(((void *(*)(void *))BracketMenu_GetBracket)(arg0)); }
@@ -3173,6 +3182,9 @@ void PlayoffSkipMenu_StepNextMessage(Unk5DDD88_Obj *arg0) {
 int IntList_GetCount(int *);
 void IntList_End(void *, void *);
 void IntListIter_Set(void *, s32, s32);
+int IntList_GetSize(int *);
+int IntList_IsEmpty(void *arg0) { return !IntList_GetSize(arg0); }
+
 int IntList_GetSize(int *arg0) { return IntList_GetCount(arg0); }
 
 void IntList_Last(void *arg0, void *arg1) {
@@ -3182,8 +3194,6 @@ void IntList_Last(void *arg0, void *arg1) {
         IntListIter_Set(arg0, IntList_GetSize(arg1) - 1, (s32)arg1);
     }
 }
-
-int IntList_IsEmpty(void *arg0) { return !IntList_GetSize(arg0); }
 
 void IntList_End(void *, void *);
 void IntList_End(void *arg0, void *arg1) {

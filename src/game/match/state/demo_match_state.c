@@ -689,14 +689,6 @@ void DemoMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 DemoMatchState_IsInnerOver(void *arg0, s32 arg1);
 void DemoMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_121434[1] = { 0 };
-s32 lbl_1_data_121438[1] = { 0 };
-s32 lbl_1_data_12143C[1] = { 0 };
-s32 lbl_1_data_121440[1] = { 0 };
-s32 lbl_1_data_121444[1] = { 0 };
-s32 lbl_1_data_121448[1] = { 0 };
-s32 lbl_1_data_12144C[1] = { 0 };
-s32 lbl_1_data_121450[1] = { 0 };
 Step16 lbl_1_data_121458[9] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
@@ -755,8 +747,6 @@ void DemoMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 DemoMatchState_IsInnerOver(void *arg0, s32 arg1);
 void DemoMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_121554[1] = { 0 };
-s32 lbl_1_data_121558[1] = { 0 };
 Step16 lbl_1_data_121560[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -808,8 +798,6 @@ void DemoMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 DemoMatchState_IsInnerOver(void *arg0, s32 arg1);
 void DemoMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_1215B4[1] = { 0 };
-s32 lbl_1_data_1215B8[1] = { 0 };
 Step16 lbl_1_data_1215C0[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -879,24 +867,6 @@ void DemoMatchState_StartDemoEnd(u8 *arg0);
 void DemoMatchState_WaitDemoEnd(u8 *arg0);
 void DemoMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_121614[1] = { 0 };
-s32 lbl_1_data_121618[1] = { 0 };
-s32 lbl_1_data_12161C[1] = { 0 };
-s32 lbl_1_data_121620[1] = { 0 };
-s32 lbl_1_data_121624[1] = { 0 };
-s32 lbl_1_data_121628[1] = { 0 };
-s32 lbl_1_data_12162C[1] = { 0 };
-s32 lbl_1_data_121630[1] = { 0 };
-s32 lbl_1_data_121634[1] = { 0 };
-s32 lbl_1_data_121638[1] = { 0 };
-s32 lbl_1_data_12163C[1] = { 0 };
-s32 lbl_1_data_121640[1] = { 0 };
-s32 lbl_1_data_121644[1] = { 0 };
-s32 lbl_1_data_121648[1] = { 0 };
-s32 lbl_1_data_12164C[1] = { 0 };
-s32 lbl_1_data_121650[1] = { 0 };
-s32 lbl_1_data_121654[1] = { 0 };
-s32 lbl_1_data_121658[1] = { 0 };
 Step16 lbl_1_data_121660[19] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },

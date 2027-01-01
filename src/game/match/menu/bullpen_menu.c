@@ -905,10 +905,6 @@ void BullpenMenu_UpdateTopButtons(void * arg_) {
 #pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma dont_inline off
-static inline s32 closing_247C90(void *self) { extern s32 BullpenMenu_IsScrolling(void *); return BullpenMenu_IsScrolling(self); }
-static inline void leave_247C90(void *self, s32 how) { extern void BullpenMenu_ScrollRelieverList(void *, s32); BullpenMenu_ScrollRelieverList(self, how); }
-#pragma dont_inline reset
-#pragma dont_inline off
 static inline s32 closing_2477C4(void *self) { extern s32 BullpenMenu_IsScrolling(void *); return BullpenMenu_IsScrolling(self); }
 static inline void leave_2477C4(void *self, s32 how) { extern void BullpenMenu_ScrollRelieverList(void *, s32); BullpenMenu_ScrollRelieverList(self, how); }
 #pragma dont_inline reset
@@ -1049,12 +1045,15 @@ class C2477C4 { public: virtual void a0(); virtual void a1(); virtual void a2();
 extern "C" { void ListCursor_SetVisiblePlace(void *, u8, u8); }
 #pragma dont_inline on
 #pragma opt_propagation off
+class Unk24A254;
+extern "C" s32 BullpenMenu_IsScrolling(Unk24A254 *);
+extern "C" void BullpenMenu_ScrollRelieverList(S24A0B4 *, s32);
 /* Handles controller input while selecting between the two bullpen warm-up slots. */
 extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
 {
     s32 a;
     s32 sel;
-    if (closing_247C90(self)) return;
+    if (BullpenMenu_IsScrolling((Unk24A254 *)self)) return;
     SELF->vDC();
     a = Input_GetSidePort();
     sel = *(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C4);
@@ -1102,7 +1101,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
             W(0x3384) = 1;
-            leave_247C90(self, 0);
+            BullpenMenu_ScrollRelieverList((S24A0B4 *)self, 0);
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1112,7 +1111,7 @@ extern "C" void BullpenMenu_UpdateWarmupSlots(u8 *self)
             ListCursor_SetVisiblePlace(self + 0x32AC, 0, 1);
             if (*(s32 *)(self + ListCursor_GetIndex(self + 0x32AC) * 8 + 0x49C8) == 1) ListCursor_MoveDown(self + 0x32AC);
             W(0x3384) = 1;
-            leave_247C90(self, 0);
+            BullpenMenu_ScrollRelieverList((S24A0B4 *)self, 0);
             BullpenMenu_FillStatsPanel(self);
             SELF->vEC();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1167,7 +1166,6 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     extern void ListCursor_SetVisibleColumns(void *, s32);
     extern void ListCursor_SetVisibleRows(void *, s32);
     extern void ListCursor_SetScrollByLine(void *, s32);
-    extern void BullpenMenu_ScrollRelieverList(void *, s32);
     ((void (*)(void *))MatchSub_UndoBullpenAndSubs)(arg0);
     BullpenMenu_SetResetEnabled(arg0, 0);
     BullpenMenu_CollectRelievers(arg0);
@@ -1182,7 +1180,7 @@ void BullpenMenu_ResetChanges(u8 *arg0) {
     ListCursor_SetHorizontalMode(arg0 + 0x32AC, 0);
     ListCursor_SetScrollByLine(arg0 + 0x32AC, 1);
     ScrollBar_SetCount(((BullpenMenu *)arg0)->unk4130, ((BullpenMenu *)arg0)->unk49C0 == 0 ? 0xB : ((BullpenMenu *)arg0)->unk49C1);
-    BullpenMenu_ScrollRelieverList(arg0, 1);
+    BullpenMenu_ScrollRelieverList((struct S24A0B4 *)arg0, 1);
     BullpenMenu_FillRelieverList(arg0);
     BullpenMenu_FillWarmupSlots(arg0);
 }

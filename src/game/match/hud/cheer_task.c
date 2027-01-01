@@ -453,6 +453,14 @@ extern "C" void CheerTask_RunSteps(u8 *);
 extern "C" void *CheerPanel_New(void *);
 extern "C" void CheerTask_Update(void) { ((void (*)(void))CheerTask_RunSteps)(); }
 extern "C" void fn_1_6D319C(void) {}
+extern "C" void CheerPanel_SetVisible(void *, s32);
+extern "C" s32 CheerTask_Init(void *arg0) {
+    void *r = CheerPanel_New(arg0);
+    ((CheerTask *)arg0)->unk38 = r;
+    CheerPanel_SetVisible(r, 0);
+    return 1;
+}
+
 extern "C" void CheerPanel_SetVisible(void *arg0, s32 arg1) {
     VCls40 *p = (VCls40 *)((u8 *)arg0 + 0x60);
     p->vf10();
@@ -496,12 +504,6 @@ void CheerTask_RunSteps(u8 *arg0) {
 #pragma dont_reuse_strings reset
 #pragma pool_data reset
 #pragma cplusplus reset
-extern "C" s32 CheerTask_Init(void *arg0) {
-    void *r = CheerPanel_New(arg0);
-    ((CheerTask *)arg0)->unk38 = r;
-    CheerPanel_SetVisible(r, 0);
-    return 1;
-}
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -696,6 +698,5 @@ void *lbl_1_data_163230[8] = {
 };
 s8 lbl_1_bss_23110;
 s8 lbl_1_bss_23111;
-u8 lbl_1_bss_23112[6];
-void * gGameState[1];
+void *gGameState[1] __attribute__((aligned(8)));
 s32 lbl_1_bss_2311C;

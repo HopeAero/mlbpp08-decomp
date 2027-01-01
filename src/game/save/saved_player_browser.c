@@ -689,6 +689,11 @@ extern "C" void SavedPlayerBrowser_Update(Unk2C2D7C *self) {
     }
 }
 #pragma cplusplus reset
+void fn_1_2C2E14(void) {}
+
+/* Switches the custom player browser into its interactive browsing state. */
+void SavedPlayerBrowser_StartInput(void *arg0) { M2C_FIELD(arg0, s32 *, 0x2F0) = 1; }
+
 s32 ListCursor_IsAtBottom(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
@@ -799,11 +804,6 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
 #undef X
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
-void fn_1_2C2E14(void) {}
-
-/* Switches the custom player browser into its interactive browsing state. */
-void SavedPlayerBrowser_StartInput(void *arg0) { M2C_FIELD(arg0, s32 *, 0x2F0) = 1; }
 
 #pragma cplusplus on
 extern "C" void ScrollBar_Show(void *, s32);

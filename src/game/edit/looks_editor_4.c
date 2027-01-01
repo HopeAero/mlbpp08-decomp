@@ -793,6 +793,43 @@ int fn_1_16EAC(void *arg0, void *arg1) {
     return PlayerList_Add(arg0, arg1);
 }
 
+#pragma cplusplus on
+struct Sub171CC {
+    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
+    virtual void vf18(); virtual void vf1C(s32);
+};
+struct Obj171CC {
+    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
+    u8 pad04[0xFC];
+    Sub171CC sub100;
+    u8 pad104[0xFC];
+    Sub171CC sub200;
+    u8 pad204[0x108];
+    Sub171CC sub30C;
+};
+extern "C" void TeamListTab_SetSelected(Obj171CC *, s32);
+/* Shows the list of names of the chosen tab and hides the other. */
+extern "C" void TeamListsMenu_DrawTabs(void *arg0) {
+    u8 *a = (u8 *)arg0;
+    s32 side = fn_1_16FF0(arg0);
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        TeamListTab_SetSelected((Obj171CC *)(a + 0x2A90 + i * 0x330), i == side);
+    }
+    if (side == 0) {
+        ((Obj2 *)(a + 0x3100))->vf10(0);
+        ((Obj2 *)(a + 0x3200))->vf10(1);
+        (*(Obj2 **)(a + 0x30F8))->vf10(0);
+        (*(Obj2 **)(a + 0x30FC))->vf10(1);
+    } else {
+        ((Obj2 *)(a + 0x3100))->vf10(1);
+        ((Obj2 *)(a + 0x3200))->vf10(0);
+        (*(Obj2 **)(a + 0x30F8))->vf10(1);
+        (*(Obj2 **)(a + 0x30FC))->vf10(0);
+    }
+}
+#pragma cplusplus reset
+
 s32 fn_1_16FF0(void *arg0) {
     return ListCursor_GetIndex((char *)arg0 + 0x2A20);
 }
@@ -856,45 +893,12 @@ extern "C" void TeamListTab_Release(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct Sub171CC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
-    virtual void vf18(); virtual void vf1C(s32);
-};
-struct Obj171CC {
-    virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);
-    u8 pad04[0xFC];
-    Sub171CC sub100;
-    u8 pad104[0xFC];
-    Sub171CC sub200;
-    u8 pad204[0x108];
-    Sub171CC sub30C;
-};
 /* Shows a list of names with its tab lit, or hides it with its tab dark. */
 extern "C" void TeamListTab_SetSelected(Obj171CC *arg0, s32 arg1) {
     arg0->sub200.vf10(arg1);
     arg0->vf10(arg1);
     arg0->sub100.vf10(arg1 == 0);
     arg0->sub30C.vf1C(arg1);
-}
-/* Shows the list of names of the chosen tab and hides the other. */
-extern "C" void TeamListsMenu_DrawTabs(void *arg0) {
-    u8 *a = (u8 *)arg0;
-    s32 side = fn_1_16FF0(arg0);
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        TeamListTab_SetSelected((Obj171CC *)(a + 0x2A90 + i * 0x330), i == side);
-    }
-    if (side == 0) {
-        ((Obj2 *)(a + 0x3100))->vf10(0);
-        ((Obj2 *)(a + 0x3200))->vf10(1);
-        (*(Obj2 **)(a + 0x30F8))->vf10(0);
-        (*(Obj2 **)(a + 0x30FC))->vf10(1);
-    } else {
-        ((Obj2 *)(a + 0x3100))->vf10(1);
-        ((Obj2 *)(a + 0x3200))->vf10(0);
-        (*(Obj2 **)(a + 0x30F8))->vf10(1);
-        (*(Obj2 **)(a + 0x30FC))->vf10(0);
-    }
 }
 #pragma cplusplus reset
 

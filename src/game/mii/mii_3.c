@@ -328,6 +328,8 @@ extern u16 fn_1_DB668(u16);
 extern u16 fn_1_DB618(s32, s32, s32);
 extern u32 fn_1_DB7F4(void *);
 extern s32 fn_1_DB800(void *);
+__declspec(noinline) u32 fn_1_DB7F4(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 18) & 0xF; }
+
 __declspec(noinline) s32 fn_1_DB800(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 17) & 1; }
 
 extern s32 RFLGetModelBufferSize(s32, s32);
@@ -410,8 +412,6 @@ void MiiSlot_MakeColors(void *p) {
 
 extern u32 fn_1_DB7DC(void *);
 extern u32 fn_1_DB7E8(void *);
-__declspec(noinline) u32 fn_1_DB7F4(void *p) { return (*(u32 *)((u8 *)p + 0xE0) >> 18) & 0xF; }
-
 __declspec(section ".rodata") u16 lbl_1_rodata_CF58[100][8] = {
     { 220, 252, 269, 266, 265, 0, 0, 0 },
     { 220, 255, 252, 264, 0, 0, 0, 0 },

@@ -215,6 +215,16 @@ void Match_FreeSeasonTotals(void) {
     }
 }
 
+void *ProfileMainMenu_Create(void *);
+void *ProfileMainMenu_New(void *arg0) {
+    void *p = Memory_NewInHeap(0x3870, 1);
+    if (p != 0) {
+        p = ProfileMainMenu_Create(p);
+    }
+    Task_Start(p, arg0, -1);
+    return p;
+}
+
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *ProfileMainTab_Create(void *, int);
 void *ProfileMainTab_Destroy(void *, int);
@@ -236,15 +246,6 @@ void *ProfileMainMenu_Create(void *arg0) {
     __construct_array((u8 *)arg0 + 0x2C10, ProfileMainTab_Create, ProfileMainTab_Destroy, 0x310, 4);
     ProfileCardList_Create((u8 *)arg0 + 0x3850);
     return arg0;
-}
-
-void *ProfileMainMenu_New(void *arg0) {
-    void *p = Memory_NewInHeap(0x3870, 1);
-    if (p != 0) {
-        p = ProfileMainMenu_Create(p);
-    }
-    Task_Start(p, arg0, -1);
-    return p;
 }
 
 void *ProfileMainTab_Destroy(void *arg0, int arg1) {
@@ -1141,6 +1142,34 @@ void *ProfileCardList_CreateLink(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
+extern "C" int ProfileMainMenu_GetTab(void *arg0) {
+    return ListCursor_GetIndex((u8 *)arg0 + 0x2B14);
+}
+#pragma dont_inline reset
+extern "C" int ProfileMainMenu_GetSlot(u8 *arg0) {
+    if (ProfileMainMenu_GetTab(arg0) == 0) {
+        return ((ProfileMainMenu *)arg0)->unk2C00 + ((ProfileMainMenu *)arg0)->unk2C04;
+    }
+    return ((ProfileMainMenu *)arg0)->unk2C04;
+}
+#pragma cplusplus reset
+
+#pragma scheduling on
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" void ProfileMainMenu_UpdateScroll(fn_1_5184C0_obj *arg0) {
+    if (arg0->sub.vf1C() != 0) {
+        arg0->sub.vf28();
+        ProfileMainMenu_PlaceCursor(arg0);
+        arg0->f2B10 = 0;
+    }
+}
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma scheduling reset
+
+#pragma cplusplus on
 extern "C" void ProfileMainMenu_ScrollUp(fn_1_5185DC_obj *arg0) {
     f32 f = 42.0f;
     arg0->sub.vf28();
@@ -1203,30 +1232,6 @@ extern "C" void ProfileMainTab_SetSelected(fn_1_518790_obj *arg0, s32 arg1) {
     arg0->sub100.vf10(arg1 == 0);
 }
 
-#pragma scheduling on
-#pragma cplusplus on
-#pragma cplusplus on
-extern "C" void ProfileMainMenu_UpdateScroll(fn_1_5184C0_obj *arg0) {
-    if (arg0->sub.vf1C() != 0) {
-        arg0->sub.vf28();
-        ProfileMainMenu_PlaceCursor(arg0);
-        arg0->f2B10 = 0;
-    }
-}
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma scheduling reset
-#pragma dont_inline on
-extern "C" int ProfileMainMenu_GetTab(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x2B14);
-}
-#pragma dont_inline reset
-extern "C" int ProfileMainMenu_GetSlot(u8 *arg0) {
-    if (ProfileMainMenu_GetTab(arg0) == 0) {
-        return ((ProfileMainMenu *)arg0)->unk2C00 + ((ProfileMainMenu *)arg0)->unk2C04;
-    }
-    return ((ProfileMainMenu *)arg0)->unk2C04;
-}
 #pragma cplusplus reset
 
 s32 ProfileCardList_GetCount(void *arg0) {

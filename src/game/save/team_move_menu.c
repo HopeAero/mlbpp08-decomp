@@ -294,6 +294,67 @@ void *PasswordNameScreen_New(void *arg0) {
 
 s32 PasswordNameScreen_GoBack(void) { return 0; }
 
+#pragma pool_data on
+/* a player name built once: `ready` guards the construction of its forty letters */
+typedef struct { u8 used; u8 id; u8 pad2[0x7A]; u8 letters[40][0xE4]; u8 pad241C[0x2C]; } Name_2E18F4;
+#pragma cplusplus on
+u32 nameChain_2E18F4[3];
+static Name_2E18F4 name_2E18F4 __attribute__((aligned(16)));
+static s8 nameReady_2E18F4;
+#pragma pool_data on
+extern "C" s32 TeamMoveMenu_GetBlankTeam(s32 arg0) {
+    if (nameReady_2E18F4 == 0) {
+        Player_Create(name_2E18F4.letters[0]);
+        Player_Create(name_2E18F4.letters[1]);
+        Player_Create(name_2E18F4.letters[2]);
+        Player_Create(name_2E18F4.letters[3]);
+        Player_Create(name_2E18F4.letters[4]);
+        Player_Create(name_2E18F4.letters[5]);
+        Player_Create(name_2E18F4.letters[6]);
+        Player_Create(name_2E18F4.letters[7]);
+        Player_Create(name_2E18F4.letters[8]);
+        Player_Create(name_2E18F4.letters[9]);
+        Player_Create(name_2E18F4.letters[10]);
+        Player_Create(name_2E18F4.letters[11]);
+        Player_Create(name_2E18F4.letters[12]);
+        Player_Create(name_2E18F4.letters[13]);
+        Player_Create(name_2E18F4.letters[14]);
+        Player_Create(name_2E18F4.letters[15]);
+        Player_Create(name_2E18F4.letters[16]);
+        Player_Create(name_2E18F4.letters[17]);
+        Player_Create(name_2E18F4.letters[18]);
+        Player_Create(name_2E18F4.letters[19]);
+        Player_Create(name_2E18F4.letters[20]);
+        Player_Create(name_2E18F4.letters[21]);
+        Player_Create(name_2E18F4.letters[22]);
+        Player_Create(name_2E18F4.letters[23]);
+        Player_Create(name_2E18F4.letters[24]);
+        Player_Create(name_2E18F4.letters[25]);
+        Player_Create(name_2E18F4.letters[26]);
+        Player_Create(name_2E18F4.letters[27]);
+        Player_Create(name_2E18F4.letters[28]);
+        Player_Create(name_2E18F4.letters[29]);
+        Player_Create(name_2E18F4.letters[30]);
+        Player_Create(name_2E18F4.letters[31]);
+        Player_Create(name_2E18F4.letters[32]);
+        Player_Create(name_2E18F4.letters[33]);
+        Player_Create(name_2E18F4.letters[34]);
+        Player_Create(name_2E18F4.letters[35]);
+        Player_Create(name_2E18F4.letters[36]);
+        Player_Create(name_2E18F4.letters[37]);
+        Player_Create(name_2E18F4.letters[38]);
+        Player_Create(name_2E18F4.letters[39]);
+        __register_global_object(&name_2E18F4, fn_1_2CF18, nameChain_2E18F4);
+        nameReady_2E18F4 = 1;
+    }
+    name_2E18F4.used = 0;
+    name_2E18F4.id = arg0;
+    return (s32)&name_2E18F4;
+}
+#pragma pool_data reset
+#pragma cplusplus reset
+#pragma pool_data reset
+
 #pragma dont_inline on
 s32 TeamMoveMenu_IsTeamUsed(u8 *arg0) {
     if (arg0 == 0) {
@@ -407,67 +468,6 @@ void *TeamMoveMenu_Create(void *self) {
 #pragma opt_common_subs reset
 
 #pragma dont_inline reset
-
-#pragma pool_data on
-/* a player name built once: `ready` guards the construction of its forty letters */
-typedef struct { u8 used; u8 id; u8 pad2[0x7A]; u8 letters[40][0xE4]; u8 pad241C[0x2C]; } Name_2E18F4;
-#pragma cplusplus on
-u32 nameChain_2E18F4[3];
-static Name_2E18F4 name_2E18F4 __attribute__((aligned(16)));
-static s8 nameReady_2E18F4;
-#pragma pool_data on
-extern "C" s32 TeamMoveMenu_GetBlankTeam(s32 arg0) {
-    if (nameReady_2E18F4 == 0) {
-        Player_Create(name_2E18F4.letters[0]);
-        Player_Create(name_2E18F4.letters[1]);
-        Player_Create(name_2E18F4.letters[2]);
-        Player_Create(name_2E18F4.letters[3]);
-        Player_Create(name_2E18F4.letters[4]);
-        Player_Create(name_2E18F4.letters[5]);
-        Player_Create(name_2E18F4.letters[6]);
-        Player_Create(name_2E18F4.letters[7]);
-        Player_Create(name_2E18F4.letters[8]);
-        Player_Create(name_2E18F4.letters[9]);
-        Player_Create(name_2E18F4.letters[10]);
-        Player_Create(name_2E18F4.letters[11]);
-        Player_Create(name_2E18F4.letters[12]);
-        Player_Create(name_2E18F4.letters[13]);
-        Player_Create(name_2E18F4.letters[14]);
-        Player_Create(name_2E18F4.letters[15]);
-        Player_Create(name_2E18F4.letters[16]);
-        Player_Create(name_2E18F4.letters[17]);
-        Player_Create(name_2E18F4.letters[18]);
-        Player_Create(name_2E18F4.letters[19]);
-        Player_Create(name_2E18F4.letters[20]);
-        Player_Create(name_2E18F4.letters[21]);
-        Player_Create(name_2E18F4.letters[22]);
-        Player_Create(name_2E18F4.letters[23]);
-        Player_Create(name_2E18F4.letters[24]);
-        Player_Create(name_2E18F4.letters[25]);
-        Player_Create(name_2E18F4.letters[26]);
-        Player_Create(name_2E18F4.letters[27]);
-        Player_Create(name_2E18F4.letters[28]);
-        Player_Create(name_2E18F4.letters[29]);
-        Player_Create(name_2E18F4.letters[30]);
-        Player_Create(name_2E18F4.letters[31]);
-        Player_Create(name_2E18F4.letters[32]);
-        Player_Create(name_2E18F4.letters[33]);
-        Player_Create(name_2E18F4.letters[34]);
-        Player_Create(name_2E18F4.letters[35]);
-        Player_Create(name_2E18F4.letters[36]);
-        Player_Create(name_2E18F4.letters[37]);
-        Player_Create(name_2E18F4.letters[38]);
-        Player_Create(name_2E18F4.letters[39]);
-        __register_global_object(&name_2E18F4, fn_1_2CF18, nameChain_2E18F4);
-        nameReady_2E18F4 = 1;
-    }
-    name_2E18F4.used = 0;
-    name_2E18F4.id = arg0;
-    return (s32)&name_2E18F4;
-}
-#pragma pool_data reset
-#pragma cplusplus reset
-#pragma pool_data reset
 
 void TeamMovePick_Create(s32 *arg0) {
     arg0[0] = 0;

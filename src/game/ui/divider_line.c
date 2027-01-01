@@ -825,6 +825,8 @@ extern "C" void DividerFrameList_RemoveAt(int *arg0, void *arg1, L5D0D0_Node **a
 #pragma cplusplus reset
 #pragma scheduling reset
 #pragma dont_inline reset
+L5D0D0_Node *DividerFrameList_GetLinkAtPlace(void *arg0, L5D0D0_Node **arg1) { return *arg1; }
+
 extern int abs(int);
 extern void DividerLine_AddHorizontalPiece();
 #pragma scheduling on
@@ -874,8 +876,6 @@ void DividerLine_AddHorizontalPiece(void *a, f32 *__restrict pos, s32 n) {
 }
 #pragma scheduling reset
 
-L5D0D0_Node *DividerFrameList_GetLinkAtPlace(void *arg0, L5D0D0_Node **arg1) { return *arg1; }
-
 void *DividerLine_GetPiece(void *arg0, u32 arg1) {
     if (arg1 <= 9) {
         return ((void **)((char *)arg0 + 0xe4))[arg1];
@@ -891,16 +891,7 @@ void DividerLine_AddPiece(void *arg0, s32 arg1, s32 arg2) {
     DividerFrameList_AddLink((char *)arg0 + 0x1c8, &arg2);
 }
 #pragma scheduling reset
-#pragma scheduling on
-void *DividerPieceList_CreateLink(void *arg0, void *arg1) {
-    DividerPieceList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
-    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_6458);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
-    return arg0;
-}
-#pragma scheduling reset
+void *DividerPieceList_CreateLink(void *, void *);
 void *DividerFrameList_CreateLink(void *, void *);
 #pragma scheduling on
 void DividerPieceList_AddLink(void *arg0, s32 *arg1) {
@@ -913,6 +904,17 @@ void DividerPieceList_AddLink(void *arg0, s32 *arg1) {
     *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
     *(void **)((char *)arg0 + 8) = node;
     *(unsigned int *)((char *)arg0 + 0x14) += 1;
+}
+#pragma scheduling reset
+
+#pragma scheduling on
+void *DividerPieceList_CreateLink(void *arg0, void *arg1) {
+    DividerPieceList_InitLink(arg0);
+    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_6458);
+    *(void **)((char *)arg0 + 8) = arg0;
+    *(void **)((char *)arg0 + 4) = arg0;
+    return arg0;
 }
 #pragma scheduling reset
 extern void DividerFrameList_AddLink(void *, s32 *);

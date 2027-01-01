@@ -875,16 +875,6 @@ static V12D s_30B160_src4 = { 0, -1, 1 };
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
-#pragma cplusplus on
-typedef void (Base30C208::*BaseFn30C208)();
-struct Step30C208 {
-    BaseFn30C208 fn;
-    const char *name;
-};
-static Step30C208 s_table_30C208[6] = {
-    { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" },
-};
-#pragma cplusplus reset
 
 #pragma push
 #pragma cplusplus on
