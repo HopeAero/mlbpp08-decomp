@@ -5,6 +5,26 @@
 #include "engine/anim/motion.h"
 #include "engine/math/vec.h"
 
+/* The last pose worked out, so that it is not done twice. */
+typedef struct MotionCache {
+    /* 00 */ s32 unk0;
+    /* 04 */ u8 unk4;
+    /* 08 */ s32 unk8;
+    /* 0C */ s32 unkC;
+    /* 10 */ u8 unk10;
+    /* 11 */ u8 unk11;
+    /* 14 */ u8 unk14[4];
+    /* 18 */ void **pose;        /* places, turns and scales of 70 bones */
+} MotionCache;
+
+/* Bones that go together in a motion. */
+typedef struct MotionGroup {
+    /* 00 */ u8 unk0[0x14];
+    /* 14 */ s32 boneCount;
+    /* 18 */ u8 *bones;
+} MotionGroup;
+
+
 extern s32 gBoneTableCount;
 extern void *gBoneTreeSkeleton;
 extern void *gBoneTreeGroup;
@@ -45,35 +65,35 @@ void *fn_8005B294(void *arg0, s32 arg1) {
 }
 
 void *MotionCache_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = -1;
-    M2C_FIELD(arg0, u8 *, 0x10) = 0;
-    M2C_FIELD(arg0, u8 *, 0x11) = 0;
-    M2C_FIELD(arg0, u8 *, 4) = 0;
-    M2C_FIELD(arg0, void ***, 0x18) = Memory_New(0xC);
-    M2C_FIELD(arg0, void ***, 0x18)[0] = Memory_NewArray(0x460);
-    M2C_FIELD(arg0, void ***, 0x18)[1] = Memory_NewArray(0x460);
-    M2C_FIELD(arg0, void ***, 0x18)[2] = Memory_NewArray(0x460);
-    Vec4_FillZero(M2C_FIELD(arg0, void ***, 0x18)[0], 0x46);
-    Vec4_FillZero(M2C_FIELD(arg0, void ***, 0x18)[1], 0x46);
-    Vec4_FillOnes(M2C_FIELD(arg0, void ***, 0x18)[2], 0x46);
+    ((MotionCache *)arg0)->unk0 = 0;
+    ((MotionCache *)arg0)->unk8 = 0;
+    ((MotionCache *)arg0)->unkC = -1;
+    ((MotionCache *)arg0)->unk10 = 0;
+    ((MotionCache *)arg0)->unk11 = 0;
+    ((MotionCache *)arg0)->unk4 = 0;
+    ((MotionCache *)arg0)->pose = Memory_New(0xC);
+    ((MotionCache *)arg0)->pose[0] = Memory_NewArray(0x460);
+    ((MotionCache *)arg0)->pose[1] = Memory_NewArray(0x460);
+    ((MotionCache *)arg0)->pose[2] = Memory_NewArray(0x460);
+    Vec4_FillZero(((MotionCache *)arg0)->pose[0], 0x46);
+    Vec4_FillZero(((MotionCache *)arg0)->pose[1], 0x46);
+    Vec4_FillOnes(((MotionCache *)arg0)->pose[2], 0x46);
     return arg0;
 }
 
 void *MotionCache_Destroy(void *arg0, s32 arg1) {
     if ((s32)arg0 != 0) {
-        if ((s32)M2C_FIELD(arg0, void ***, 0x18)[0] != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void ***, 0x18)[0]);
+        if ((s32)((MotionCache *)arg0)->pose[0] != 0) {
+            Memory_DeleteArray(((MotionCache *)arg0)->pose[0]);
         }
-        if ((s32)M2C_FIELD(arg0, void ***, 0x18)[1] != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void ***, 0x18)[1]);
+        if ((s32)((MotionCache *)arg0)->pose[1] != 0) {
+            Memory_DeleteArray(((MotionCache *)arg0)->pose[1]);
         }
-        if ((s32)M2C_FIELD(arg0, void ***, 0x18)[1] != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void ***, 0x18)[2]);
+        if ((s32)((MotionCache *)arg0)->pose[1] != 0) {
+            Memory_DeleteArray(((MotionCache *)arg0)->pose[2]);
         }
-        if ((s32)M2C_FIELD(arg0, void ***, 0x18) != 0) {
-            Memory_Delete(M2C_FIELD(arg0, void ***, 0x18));
+        if ((s32)((MotionCache *)arg0)->pose != 0) {
+            Memory_Delete(((MotionCache *)arg0)->pose);
         }
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -598,11 +618,11 @@ void Motion_BlendRotations(void *arg0, u8 **arg1, u8 **arg2, u8 **arg3, u16 *arg
         u8 *a;
         u8 *b;
         u8 *c;
-        n = M2C_FIELD(arg0, s32 *, 0x14);
+        n = ((MotionGroup *)arg0)->boneCount;
         a = *arg1;
         b = *arg2;
         c = *arg3;
-        p = arg4 + *M2C_FIELD(arg0, u8 **, 0x18);
+        p = arg4 + *((MotionGroup *)arg0)->bones;
         while (n != 0) {
             if (!(*p & 0x1000)) {
                 s32 off = (*p & 0xFFF) * 16;
@@ -612,8 +632,8 @@ void Motion_BlendRotations(void *arg0, u8 **arg1, u8 **arg2, u8 **arg3, u16 *arg
             p++;
         }
     } else {
-        s32 off = *M2C_FIELD(arg0, u8 **, 0x18) * 16;
-        Motion_SlerpQuats(*arg1 + off, *arg2 + off, *arg3 + off, M2C_FIELD(arg0, s32 *, 0x14), arg5);
+        s32 off = *((MotionGroup *)arg0)->bones * 16;
+        Motion_SlerpQuats(*arg1 + off, *arg2 + off, *arg3 + off, ((MotionGroup *)arg0)->boneCount, arg5);
     }
 }
 #pragma use_lmw_stmw reset

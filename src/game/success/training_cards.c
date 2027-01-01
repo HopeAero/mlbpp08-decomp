@@ -773,7 +773,7 @@ s32 TrainingCards_Close(u8 *arg0) {
         return 0;
     }
     Sound_Post(0x40E);
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

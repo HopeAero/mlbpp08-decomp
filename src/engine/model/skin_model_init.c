@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gSkinModelType;
-void fn_80011CDC(void) {
+void SkinModel_InitTypeId(void) {
     gSkinModelType = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_80011CDC_ctor)(void) = fn_80011CDC;
+__declspec(section ".ctors") static void (*const SkinModel_InitTypeId_ctor)(void) = SkinModel_InitTypeId;
 #pragma force_active reset

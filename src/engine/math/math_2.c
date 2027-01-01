@@ -122,13 +122,13 @@ s32 Math_AreVec4Equal(void *arg0, void *arg1) {
     s32 xy;
 
     xy = xyz = xyzw = 0;
-    if ((M2C_FIELD(arg0, f32 *, 0) == M2C_FIELD(arg1, f32 *, 0)) && (M2C_FIELD(arg0, f32 *, 4) == M2C_FIELD(arg1, f32 *, 4))) {
+    if ((((f32 *)arg0)[0] == ((f32 *)arg1)[0]) && (((f32 *)arg0)[1] == ((f32 *)arg1)[1])) {
         xy = 1;
     }
-    if ((xy != 0) && (M2C_FIELD(arg0, f32 *, 8) == M2C_FIELD(arg1, f32 *, 8))) {
+    if ((xy != 0) && (((f32 *)arg0)[2] == ((f32 *)arg1)[2])) {
         xyz = 1;
     }
-    if ((xyz != 0) && (M2C_FIELD(arg0, f32 *, 0xC) == M2C_FIELD(arg1, f32 *, 0xC))) {
+    if ((xyz != 0) && (((f32 *)arg0)[3] == ((f32 *)arg1)[3])) {
         xyzw = 1;
     }
     return xyzw;

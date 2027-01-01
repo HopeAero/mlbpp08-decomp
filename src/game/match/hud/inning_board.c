@@ -495,7 +495,7 @@ void fn_1_1B3FA0(void *arg0) {
 #pragma cplusplus on
 /* Goes on with the job after a stop. */
 extern "C" void StepTask_Resume(Obj1B0E9C *arg0) {
-    fn_800224E4(arg0, 0);
+    UpdateTask_SetChildrenStopped(arg0, 0);
     *(s32 *)((u8 *)arg0 + 0x38) = 6;
     arg0->vf68();
 }
@@ -515,7 +515,7 @@ extern "C" void fn_1_1B3FF8(fn_1_1B9E18_cls *arg0, void *arg1) {
 #pragma cplusplus on
 /* Stops the job while something else is on. */
 extern "C" void StepTask_Suspend(B4054Cls *arg0) {
-    fn_800224E4(arg0, 1);
+    UpdateTask_SetChildrenStopped(arg0, 1);
     arg0->vf68();
     arg0->state = 10;
 }

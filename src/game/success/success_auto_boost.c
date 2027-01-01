@@ -2574,7 +2574,7 @@ s32 SuccessBoostMenu_Finish(void *arg0) {
     if (entry != 0 && FileList_IsLoaded(entry) == 0) {
         return 0;
     }
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

@@ -1,11 +1,23 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
+
+/* Clears the depth of a rectangle of the screen (0 to 1). */
+typedef struct DepthClear {
+    /* 00 */ Node node;
+    /* 40 */ void *renderState;
+    /* 44 */ f32 left;
+    /* 48 */ f32 top;
+    /* 4C */ f32 right;
+    /* 50 */ f32 bottom;
+} DepthClear;
+
 
 #pragma dont_inline on
 
@@ -23,13 +35,13 @@
 void *DepthClear_Init(void *arg0) {
     extern void *lbl_80145F28[];
     Node_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_80145F28;
+    ((DepthClear *)arg0)->node.vtbl = lbl_80145F28;
     Node_SetDrawPass(arg0, 5);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 1.0f;
+    ((DepthClear *)arg0)->renderState = 0;
+    ((DepthClear *)arg0)->left = 0.0f;
+    ((DepthClear *)arg0)->top = 0.0f;
+    ((DepthClear *)arg0)->right = 1.0f;
+    ((DepthClear *)arg0)->bottom = 1.0f;
     return arg0;
 }
 
@@ -190,17 +202,17 @@ extern "C" void DepthClear_Draw(void *arg0) {
 
 s32 DepthClear_CreateRenderState(void *arg0) {
     s32 value;
-    if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
+    if (((DepthClear *)arg0)->renderState == 0) {
         value = (s32)RenderState_Create();
-        M2C_FIELD(arg0, s32 *, 0x40) = value;
+        ((DepthClear *)arg0)->renderState = (void *)value;
         if (value == 0) return 0;
         RenderState_SetDepthTest((void *)value, 1);
-        RenderState_SetDepthCompare((void *)M2C_FIELD(arg0, s32 *, 0x40), 3);
-        RenderState_SetDepthWrite((void *)M2C_FIELD(arg0, s32 *, 0x40), 1);
-        RenderState_SetBlend((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetAlphaTest((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetLighting((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
-        RenderState_SetFog((void *)M2C_FIELD(arg0, s32 *, 0x40), 0);
+        RenderState_SetDepthCompare((void *)((DepthClear *)arg0)->renderState, 3);
+        RenderState_SetDepthWrite((void *)((DepthClear *)arg0)->renderState, 1);
+        RenderState_SetBlend((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetAlphaTest((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetLighting((void *)((DepthClear *)arg0)->renderState, 0);
+        RenderState_SetFog((void *)((DepthClear *)arg0)->renderState, 0);
     }
     return 1;
 }

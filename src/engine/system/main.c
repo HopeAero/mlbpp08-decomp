@@ -1,5 +1,6 @@
 /* Functions from 0x8005DE5C to 0x8005E4C4. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -7,6 +8,13 @@
 #include "engine/math/vec.h"
 #include "engine/sound/sound_director.h"
 #include "engine/gfx/gfx.h"
+
+/* A link of a list; prevLink is the pointer that points to this one. */
+typedef struct ListNode {
+    struct ListNode *next;
+    struct ListNode **prevLink;
+} ListNode;
+
 
 /* Directional Light: 0x60 bytes. */
 typedef struct DirectionalLight {
@@ -53,10 +61,10 @@ s32 Light_Destroy(s32 arg0, int arg1) {
 void *AmbientLight_Init(void *arg0) {
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_801688B0);
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x28030000;
+    ((Node *)arg0)->unkC = 0x28030000;
     Node_SetDrawPass(arg0, 3);
     *(void **)arg0 = ((u8 *)lbl_80168878);
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x28031000;
+    ((Node *)arg0)->unkC = 0x28031000;
     return arg0;
 }
 
@@ -75,8 +83,8 @@ s32 AmbientLight_Destroy(s32 arg0, int arg1) {
 extern "C" void AmbientLight_AddToDrawList(VObj8005DF7C *arg0) {
     u8 *p = (u8 *)arg0;
     if ((p[0x24] >> 6) & 1) {
-        u8 *temp = *(u8 **)(p + 0x14);
-        if ((*(u32 *)(temp + 0xC) & 0xFFFF0000) == 0x20010000) {
+        u8 *temp = (u8 *)((Node *)p)->parent;
+        if (((u32)((Node *)temp)->unkC & 0xFFFF0000) == 0x20010000) {
             DrawList_Add(arg0, 5);
         } else if (gCurrentCamera == (u32)temp) {
             DrawList_Add(arg0, 5);
@@ -98,7 +106,7 @@ void *DirectionalLight_Init(void *arg0) {
     f32 b;
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_801688B0);
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x28030000;
+    ((Node *)arg0)->unkC = 0x28030000;
     Node_SetDrawPass(arg0, 3);
     a = lbl_8031C024;
     b = lbl_8031C028;
@@ -107,7 +115,7 @@ void *DirectionalLight_Init(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x44) = a;
     *(f32 *)((u8 *)arg0 + 0x40) = a;
     *(f32 *)((u8 *)arg0 + 0x4C) = b;
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x28032000;
+    ((Node *)arg0)->unkC = 0x28032000;
     Vec4_Set((u8 *)arg0 + 0x40, a, a, b, b);
     v[0] = lbl_8031C028;
     v[1] = lbl_8031C028;
@@ -129,8 +137,8 @@ s32 DirectionalLight_Destroy(s32 arg0, int arg1) {
 extern "C" void DirectionalLight_AddToDrawList(VObj8005E150 *arg0) {
     u8 *p = (u8 *)arg0;
     if ((p[0x24] >> 6) & 1) {
-        u8 *temp = *(u8 **)(p + 0x14);
-        if ((*(u32 *)(temp + 0xC) & 0xFFFF0000) == 0x20010000) {
+        u8 *temp = (u8 *)((Node *)p)->parent;
+        if (((u32)((Node *)temp)->unkC & 0xFFFF0000) == 0x20010000) {
             s32 idx = *(s32 *)(gCurrentScene + 0xFC);
             ((s32 *)(p + 0x50))[idx] = arg0->v38();
             DrawList_Add(arg0, 5);
@@ -204,7 +212,7 @@ extern void *lbl_80168800[];
 void *LightSlots_Init(void *arg0) {
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_801688B0);
-    *(s32 *)((u8 *)arg0 + 0xC) = 0x28030000;
+    ((Node *)arg0)->unkC = 0x28030000;
     Node_SetDrawPass(arg0, 3);
     *(void **)arg0 = ((u8 *)lbl_80168800);
     return arg0;
@@ -233,17 +241,17 @@ void ListNode_Init(void **arg0) {
 }
 
 void *ListNode_Destroy(void *arg0, s32 arg1) {
-    void **temp_r5;
+    ListNode **temp_r5;
     void *temp_r5_2;
 
     if (arg0 != NULL) {
-        temp_r5 = M2C_FIELD(arg0, void ***, 4);
+        temp_r5 = ((ListNode *)arg0)->prevLink;
         if (temp_r5 != NULL) {
-            *temp_r5 = M2C_FIELD(arg0, void **, 0);
+            *temp_r5 = ((ListNode *)arg0)->next;
         }
-        temp_r5_2 = M2C_FIELD(arg0, void **, 0);
+        temp_r5_2 = ((ListNode *)arg0)->next;
         if (temp_r5_2 != NULL) {
-            M2C_FIELD(temp_r5_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+            ((ListNode *)temp_r5_2)->prevLink = ((ListNode *)arg0)->prevLink;
         }
         if (arg1 > 0) {
             Memory_Delete(arg0);

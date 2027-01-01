@@ -684,7 +684,7 @@ extern "C" void PitchNameKeyboard_Update(SelfFEB80 *s) {
         }
         break;
     case 7:
-        fn_800224D4(s, 1);
+        UpdateTask_SetFinished(s, 1);
         break;
     }
 }
@@ -1028,7 +1028,7 @@ void PitchNameTask_Update(void *arg0) {
         }
         break;
     case 9:
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
         break;
     }
 }

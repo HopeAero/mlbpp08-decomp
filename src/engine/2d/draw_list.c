@@ -484,8 +484,8 @@ extern "C" void DrawList_Draw(void) {
 #pragma cplusplus reset
 
 void DrawListNode_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((s32 *)arg0)[0] = 0;
+    ((s32 *)arg0)[1] = 0;
 }
 
 int DrawListNode_Destroy(int arg0, int arg1) {

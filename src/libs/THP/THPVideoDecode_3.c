@@ -7,7 +7,7 @@ extern void *memset(void *, int, u32);
 extern void KPADDisableDPD(u32);
 extern void __construct_array(void*, void*, void*, s32, s32);
 extern void __destroy_arr(void*, void*, s32, s32);
-extern void fn_80010C78(void*, s32);
+extern void NullPad_Destroy(void*, s32);
 extern void Remote_Create(void);
 extern void Remote_Destroy(void);
 extern void Memory_Free(void);
@@ -157,7 +157,7 @@ typedef struct Unk8003E330 {
  void* history;
 } Unk8003E330;
 extern u8* gPadManager;
-extern void fn_80010C5C(void);
+extern void NullPad_Create(void);
 extern f32 lbl_8031A070;
 extern void* memset(void*, int, u32);
 extern u8* Pad_GetManager(void*);
@@ -323,7 +323,7 @@ void* Remote_Destroy_8003E36C(void* arg0, int arg1);
 s32 MergedPad_Init(Unk8003E330* arg0, s32 arg1);
 
 
-extern void fn_80010C5C(void);
+extern void NullPad_Create(void);
 extern f32 lbl_8031A070;
 #pragma cplusplus on
 #pragma function_align reset
@@ -339,7 +339,7 @@ extern "C" void PADControlMotor(s32, u32);
 #pragma dont_inline on
 
 
-extern void fn_80010C78(void *, s32);
+extern void NullPad_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gPadManager;
 #pragma dont_inline off
@@ -370,13 +370,13 @@ extern u8 *gPadManager;
 
 #pragma dont_inline off
 #pragma function_align 4
-extern "C" void fn_80010CEC(void);
-extern "C" void fn_80010CF0(void);
-extern "C" void fn_80010D2C(void);
-extern "C" void fn_80010D44(void);
-extern "C" void fn_80010D4C(void);
-extern "C" void fn_80010D54(void);
-extern "C" void fn_80010D64(void);
+extern "C" void NullPad_StartRumblePattern(void);
+extern "C" void NullPad_StartRumble(void);
+extern "C" void NullPad_GetPressure(void);
+extern "C" void NullPad_IsAnyReleased(void);
+extern "C" void NullPad_IsAnyPressed(void);
+extern "C" void NullPad_IsAnyHeld(void);
+extern "C" void NullPad_IsKnownDevice(void);
 extern "C" void* Remote_Destroy_800400C8(void* arg0, int arg1);
 extern "C" void* PadManager_Destroy(void* arg0, int arg1);
 extern "C" s32 fn_80040E44(u8 *arg0);
@@ -540,7 +540,7 @@ s32 PadManager_FreeWpadMemory(s32 arg0) {
 
 /* The pad manager (gPad): four merged pads at +0x10, four Wii Remotes at +0x230, four GameCube pads at +0x450. */
 void* PadManager_Create(void* arg0) {
-    fn_80010C5C();
+    NullPad_Create();
     *(void**)arg0 = ((u8 *)lbl_80155C88);
     __construct_array((u8*)arg0 + 0x10, MergedPad_Create, Remote_Destroy_8003E36C, 0x88, 4);
     __construct_array((u8*)arg0 + 0x230, Remote_Create, Remote_Destroy, 0x88, 4);
@@ -557,7 +557,7 @@ void* PadManager_Destroy(void* arg0, int arg1) {
         __destroy_arr((u8*)arg0 + 0x450, Remote_Destroy_800400C8, 0x88, 4);
         __destroy_arr((u8*)arg0 + 0x230, Remote_Destroy, 0x88, 4);
         __destroy_arr((u8*)arg0 + 0x10, Remote_Destroy_8003E36C, 0x88, 4);
-        fn_80010C78(arg0, 0);
+        NullPad_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -649,10 +649,10 @@ void PadManager_OnRemoteConnect(u32 arg0, s32 arg1);
 #pragma auto_inline reset
 
 void *lbl_80155C88[26] = {
-    0, 0, (void *)PadManager_Destroy, (void *)fn_80010D64, (void *)fn_80040E44, (void *)PadManager_IsHeld, (void *)PadManager_IsPressed,
-    (void *)PadManager_IsReleased, (void *)PadManager_IsRepeating, (void *)fn_80010D54, (void *)fn_80010D4C, (void *)fn_80010D44,
-    (void *)PadManager_GetAxisWithDeadZone, (void *)PadManager_GetAxisWithDeadZone_80041190, (void *)fn_80010D2C, (void *)PadManager_IsButtonOrStickHeld, (void *)PadManager_IsButtonOrStickPressed,
+    0, 0, (void *)PadManager_Destroy, (void *)NullPad_IsKnownDevice, (void *)fn_80040E44, (void *)PadManager_IsHeld, (void *)PadManager_IsPressed,
+    (void *)PadManager_IsReleased, (void *)PadManager_IsRepeating, (void *)NullPad_IsAnyHeld, (void *)NullPad_IsAnyPressed, (void *)NullPad_IsAnyReleased,
+    (void *)PadManager_GetAxisWithDeadZone, (void *)PadManager_GetAxisWithDeadZone_80041190, (void *)NullPad_GetPressure, (void *)PadManager_IsButtonOrStickHeld, (void *)PadManager_IsButtonOrStickPressed,
     (void *)PadManager_IsButtonOrStickReleased, (void *)PadManager_IsButtonOrStickRepeating, (void *)PadManager_IsStickHeld, (void *)PadManager_IsStickPressed, (void *)PadManager_IsStickReleased,
-    (void *)PadManager_IsStickRepeating, (void *)fn_80010CF0, (void *)fn_80010CEC, 0
+    (void *)PadManager_IsStickRepeating, (void *)NullPad_StartRumble, (void *)NullPad_StartRumblePattern, 0
 };
 extern u8 * gPadManager;

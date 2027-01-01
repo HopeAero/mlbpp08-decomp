@@ -361,7 +361,7 @@ static inline void PhraseStream_SetVolumeGroup(u32 index, u32 group) {
 
 #pragma push
 #pragma function_align 4
-void fn_80034E78(u32 group) {
+void PhraseStream_SetAllVolumeGroups(u32 group) {
     u32 i;
     for (i = 0; (s32)i < 4; i++) {
         PhraseStream_SetVolumeGroup(i, group);
@@ -495,7 +495,7 @@ void fn_80035460(u32 arg0, s32 arg1) {
     }
 }
 
-void fn_80035488(u32 arg0, u32 arg1) {
+void PhraseStream_SetVolumeGroupAt(u32 arg0, u32 arg1) {
     PhraseStream *object;
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
@@ -569,13 +569,13 @@ s32 PhraseStream_RequestPhrase(u32 arg0, void *arg1) {
 }
 
 void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_800267C8(s32, s32);
+    s32 SoundDirector_CanFadeOutPhrase(s32, s32);
     PhraseStream *stream;
     u32 var_r30;
     var_r30 = arg1;
     if (arg0 <= 3U) {
         stream = gPhraseStreams[arg0];
-        if ((stream != NULL) && (stream->state != 0) && ((1 << (((stream->kind >> 3U) & 3) - 1)) & arg2) && (fn_800267C8(stream->index, stream->phrase) != 0)) {
+        if ((stream != NULL) && (stream->state != 0) && ((1 << (((stream->kind >> 3U) & 3) - 1)) & arg2) && (SoundDirector_CanFadeOutPhrase(stream->index, stream->phrase) != 0)) {
             if (var_r30 < 5U) {
                 var_r30 = 5;
             }
@@ -654,7 +654,7 @@ static inline s32 PhraseLocal(s32 id) {
 }
 
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_LoadTableHeader(void *);
 extern void PhraseStream_Update(PhraseStream *);
@@ -715,7 +715,7 @@ static inline s32 PhraseStream_ReadRest(PhraseStream *s, s32 offset, s32 size) {
 static inline void PhraseStream_GetPitchRatio(PhraseStream *s, s32 freq, u32 *ratio) {
     s32 pitch = freq;
     if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
+    SoundDirector_AdjustPhrasePitch(s->phrase, &pitch);
     *ratio = (pitch << 12) / 2000;
     if (s->f830 != 0) *ratio = 0;
 }
@@ -725,7 +725,7 @@ static inline void PhraseStream_SetPitch(PhraseStream *s, s32 freq) {
     s32 pitch = freq;
     u32 ratio;
     if (gSoundPaused != 0) pitch = 0;
-    fn_80026A20(s->phrase, &pitch);
+    SoundDirector_AdjustPhrasePitch(s->phrase, &pitch);
     ratio = (pitch << 12) / 2000;
     if (s->f830 != 0) ratio = 0;
     s->ratio = ratio;
@@ -796,8 +796,8 @@ void PhraseStream_UpdateAll(void) {
 }
 /* State 2: waits for permission and starts both voices. */
 static inline s32 PhraseStream_Start(PhraseStream *s) {
-    s32 fn_800267C0(s32);
-    if (fn_800267C0(s->phrase) == 0) {
+    s32 SoundDirector_CanStartPhrase(s32);
+    if (SoundDirector_CanStartPhrase(s->phrase) == 0) {
         s->f8ec = 400;
         return 2;
     }
@@ -1188,7 +1188,7 @@ void PhraseStream_SetVolume(PhraseStream *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void PhraseStream_StartVoices(PhraseStream *arg0) {
     s32 sp8;
@@ -1203,7 +1203,7 @@ void PhraseStream_StartVoices(PhraseStream *arg0) {
     if (gSoundPaused != 0) {
         sp8 = 0;
     }
-    fn_80026A20(arg0->phrase, &sp8);
+    SoundDirector_AdjustPhrasePitch(arg0->phrase, &sp8);
     var_r31 = (sp8 << 12) / 2000;
     if (arg0->f830 != 0) {
         var_r31 = 0;

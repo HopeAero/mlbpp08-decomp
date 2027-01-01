@@ -62,13 +62,13 @@ StepList80010D6C lbl_801464D8[11] = {
 const f32 Step80010D6C::kEnd = 0.0f;
 
 extern "C" {
-void fn_80010C5C(void *arg0) {
+void NullPad_Create(void *arg0) {
     *(void **)arg0 = lbl_80146530;
     *(int *)((char *)arg0 + 4) = 0;
     *((char *)arg0 + 8) = 0;
 }
 
-int fn_80010C78(int arg0, int arg1) {
+int NullPad_Destroy(int arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete();
@@ -77,11 +77,11 @@ int fn_80010C78(int arg0, int arg1) {
     return arg0;
 }
 
-void fn_80010CB8(void *arg0, signed char arg1) {
+void Pad_SetRumblePaused(void *arg0, signed char arg1) {
     *((char *)arg0 + 8) = arg1;
 }
 
-void *fn_80010CC0(int arg0) {
+void *RumblePattern_Get(int arg0) {
     unsigned char *base;
     int offset;
     if (arg0 < 0 || (unsigned int)arg0 >= 11) {
@@ -92,47 +92,47 @@ void *fn_80010CC0(int arg0) {
     return base + (offset << 3);
 }
 
-void fn_80010CEC(void) {
+void NullPad_StartRumblePattern(void) {
 }
 
-void fn_80010CF0(void) {
+void NullPad_StartRumble(void) {
 }
 
-s32 fn_80010CF4(void) { return 0; }
+s32 NullPad_IsStickRepeating(void) { return 0; }
 
-s32 fn_80010CFC(void) { return 0; }
+s32 NullPad_IsStickReleased(void) { return 0; }
 
-s32 fn_80010D04(void) { return 0; }
+s32 NullPad_IsStickPressed(void) { return 0; }
 
-s32 fn_80010D0C(void) { return 0; }
+s32 NullPad_IsStickHeld(void) { return 0; }
 
-s32 fn_80010D14(void) { return 0; }
+s32 NullPad_IsButtonOrStickReleased(void) { return 0; }
 
-s32 fn_80010D1C(void) { return 0; }
+s32 NullPad_IsButtonOrStickPressed(void) { return 0; }
 
-s32 fn_80010D24(void) { return 0; }
+s32 NullPad_IsButtonOrStickHeld(void) { return 0; }
 
-f32 fn_80010D2C(void) { return 0.0f; }
+f32 NullPad_GetPressure(void) { return 0.0f; }
 
-f32 fn_80010D34(void) { return 0.0f; }
+f32 NullPad_GetAxis(void) { return 0.0f; }
 
-s32 fn_80010D3C(void) { return 0; }
+s32 NullPad_IsReleased(void) { return 0; }
 
-s32 fn_80010D44(void) { return 0; }
+s32 NullPad_IsAnyReleased(void) { return 0; }
 
-s32 fn_80010D4C(void) { return 0; }
+s32 NullPad_IsAnyPressed(void) { return 0; }
 
-s32 fn_80010D54(void) { return 0; }
+s32 NullPad_IsAnyHeld(void) { return 0; }
 
 s32 fn_80010D5C(void) { return 0; }
 
-s32 fn_80010D64(void) { return 0; }
+s32 NullPad_IsKnownDevice(void) { return 0; }
 
 void *lbl_80146530[26] = {
-    0, 0, (void *)fn_80010C78, (void *)fn_80010D64, (void *)fn_80010D5C, (void *)fn_8000AC68, (void *)fn_8000AC70,
-    (void *)fn_80010D3C, (void *)fn_8000AC58, (void *)fn_80010D54, (void *)fn_80010D4C, (void *)fn_80010D44,
-    (void *)fn_8000AC60, (void *)fn_80010D34, (void *)fn_80010D2C, (void *)fn_80010D24, (void *)fn_80010D1C,
-    (void *)fn_80010D14, (void *)fn_8000AC50, (void *)fn_80010D0C, (void *)fn_80010D04, (void *)fn_80010CFC,
-    (void *)fn_80010CF4, (void *)fn_80010CF0, (void *)fn_80010CEC, 0
+    0, 0, (void *)NullPad_Destroy, (void *)NullPad_IsKnownDevice, (void *)fn_80010D5C, (void *)NullPad_IsHeld, (void *)NullPad_IsPressed,
+    (void *)NullPad_IsReleased, (void *)NullPad_IsRepeating, (void *)NullPad_IsAnyHeld, (void *)NullPad_IsAnyPressed, (void *)NullPad_IsAnyReleased,
+    (void *)NullPad_GetAxisWithDeadZone, (void *)NullPad_GetAxis, (void *)NullPad_GetPressure, (void *)NullPad_IsButtonOrStickHeld, (void *)NullPad_IsButtonOrStickPressed,
+    (void *)NullPad_IsButtonOrStickReleased, (void *)NullPad_IsButtonOrStickRepeating, (void *)NullPad_IsStickHeld, (void *)NullPad_IsStickPressed, (void *)NullPad_IsStickReleased,
+    (void *)NullPad_IsStickRepeating, (void *)NullPad_StartRumble, (void *)NullPad_StartRumblePattern, 0
 };
 }

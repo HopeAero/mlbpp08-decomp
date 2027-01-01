@@ -230,7 +230,7 @@ s32 HomeMenuFiles_Get(void) {
 }
 
 s32 HomeMenuFiles_IsLoaded(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 0x38) - 2) == 0;
+    return (((Unk8004E52CObject *)arg0)->state - 2) == 0;
 }
 
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1) {

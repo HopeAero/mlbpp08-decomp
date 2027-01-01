@@ -296,7 +296,7 @@ void PieceMesh_Draw(PieceMesh *self) {
 #pragma pop
 
 
-void *fn_800188CC(void *arg0) {
+void *TextScene_Create(void *arg0) {
     void *BuiltinText_Create(void *);
     void __construct_array(void *, void *(*)(void *), void *(*)(void *, s32), s32, s32);
     *(void **)arg0 = ((u8 *)lbl_801468D0);
@@ -305,16 +305,16 @@ void *fn_800188CC(void *arg0) {
     Quad_Create((u8 *)arg0 + 0x3E0);
     BuiltinText_Create((u8 *)arg0 + 0x4E0);
     __construct_array((u8 *)arg0 + 0x600, BuiltinText_Create, BuiltinText_Destroy, 0x120, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x4) = 0;
-    M2C_FIELD(arg0, u8 *, 0x8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    ((s32 *)arg0)[1] = 0;
+    *((u8 *)arg0 + 8) = 0;
+    ((s32 *)arg0)[3] = 0;
+    ((s32 *)arg0)[4] = 0;
+    ((s32 *)arg0)[5] = 0;
+    ((s32 *)arg0)[6] = 0;
     return arg0;
 }
 
-void *fn_80018960(void *arg0, s32 arg1) {
+void *TextScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_801468D0);
         __destroy_arr((u8 *)arg0 + 0x600, BuiltinText_Destroy, 0x120, 0x10);
@@ -479,7 +479,7 @@ void *lbl_80146890[16] = {
     (void *)ModelRender_EndPass, (void *)PieceMesh_Draw, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };
-void *lbl_801468D0[4] = { 0, 0, (void *)fn_80018960, 0 };
+void *lbl_801468D0[4] = { 0, 0, (void *)TextScene_Destroy, 0 };
 void *lbl_801468E0[4] = { 0, 0, (void *)PackFile_Destroy, 0 };
 
 #pragma cplusplus reset

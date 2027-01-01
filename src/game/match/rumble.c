@@ -18,7 +18,7 @@ extern "C" {
 Vt327B3C *PadManager_GetRemote(void *, s32);
 Vt327B3C *PadManager_GetGcPad(void *, s32);
 Vt2F172C *PadManager_GetMergedPad(void *, s32);
-void fn_80010CB8(void *, s32);
+void Pad_SetRumblePaused(void *, s32);
 s32 fn_1_17C268(void);
 }
 
@@ -61,7 +61,7 @@ extern "C" void Input_StartRumble(u8 arg0, s32 arg1, u8 arg2, u8 arg3) {
     lbl_1_bss_12018[arg3].b = 1.0f;
     lbl_1_bss_12018[arg3].c = 0;
     lbl_1_bss_12018[arg3].d = 0.0f;
-    fn_80010CB8(PadManager_GetMergedPad(Engine_GetPad(), arg3), 1);
+    Pad_SetRumblePaused(PadManager_GetMergedPad(Engine_GetPad(), arg3), 1);
     switch (*(u8 *)(gGameState + arg3 + 0x2B8)) {
     case 3:
         PadManager_GetGcPad(Engine_GetPad(), arg3)->v60((u8 *)&lbl_1_data_125AA0[arg3]);

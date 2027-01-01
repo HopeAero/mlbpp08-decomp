@@ -1,7 +1,7 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
 extern void *memset(void *, int, u32);
-extern void fn_80010C78(void*, s32);
+extern void NullPad_Destroy(void*, s32);
 
 
 /* Controllers. Each pad keeps a ring of its last 60 states, how long each button and stick direction has been
@@ -145,8 +145,8 @@ struct V14V18 {
 #pragma cplusplus reset
 extern void Memory_DeleteArray(s32);
 extern u8* gPadManager;
-extern void* fn_80010CC0(int);
-extern void fn_80010C5C(void);
+extern void* RumblePattern_Get(int);
+extern void NullPad_Create(void);
 extern void *lbl_80155BBC[];
 extern f32 lbl_8031A070;
 extern void* Memory_NewArray(u32);
@@ -310,8 +310,8 @@ extern void* Pad_Destroy(void*, int);
 extern void Memory_Delete(void*);
 
 
-extern void* fn_80010CC0(int);
-extern void fn_80010C5C(void);
+extern void* RumblePattern_Get(int);
+extern void NullPad_Create(void);
 extern void *lbl_80155BBC[];
 extern f32 lbl_8031A070;
 #pragma cplusplus on
@@ -323,7 +323,7 @@ extern f32 lbl_8031A070;
 #pragma dont_inline on
 void* Pad_Create(void* p) {
     Unk8003E330* arg0 = (Unk8003E330*)p;
-    fn_80010C5C();
+    NullPad_Create();
     arg0->vtable = ((u8 *)lbl_80155BBC);
     lbl_8031A070 = 0.4375f; M2C_FIELD(arg0, s32*, 0x10) = 0; arg0->count = 0;memset(arg0->unk18, 0, 0x4C); memset((u8*)arg0 + 0x64, 0, 0x10); arg0->history = 0;
     return arg0;
@@ -337,7 +337,7 @@ extern "C" void *Pad_Destroy(void *arg0, int arg1) {
             M2C_FIELD(arg0, s32 *, 0x74) = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        fn_80010C78(arg0, 0);
+        NullPad_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -346,7 +346,7 @@ extern "C" void *Pad_Destroy(void *arg0, int arg1) {
 }
 
 extern void Memory_DeleteArray(s32);
-extern void fn_80010C78(void *, s32);
+extern void NullPad_Destroy(void *, s32);
 extern void Memory_Delete(void *);
 extern u8 *gPadManager;
 #pragma dont_inline off
@@ -657,7 +657,7 @@ extern "C" s32 Pad_IsStickRepeating(void* arg0, s32 arg1) {
 #pragma cplusplus reset
 void Remote_StartRumble_8003FDC8(void* arg0, s32 arg1) {
     M2C_FIELD(arg0, s32*, 0xC) = arg1;
-    M2C_FIELD(arg0, void**, 0x7C) = fn_80010CC0(arg1);
+    M2C_FIELD(arg0, void**, 0x7C) = RumblePattern_Get(arg1);
     M2C_FIELD(arg0, s32*, 0x80) = 0;
     M2C_FIELD(arg0, s32*, 0x84) = 0;
 }
@@ -829,7 +829,7 @@ s32 GcPad_IsKnownDevice(Unk8003E330* arg0) {
 #pragma dont_inline reset
 void Remote_StartRumble_800401EC(void* arg0, s32 arg1) {
     M2C_FIELD(arg0, s32*, 0xC) = arg1;
-    M2C_FIELD(arg0, void**, 0x7C) = fn_80010CC0(arg1);
+    M2C_FIELD(arg0, void**, 0x7C) = RumblePattern_Get(arg1);
     M2C_FIELD(arg0, s32*, 0x80) = 0;
     M2C_FIELD(arg0, s32*, 0x84) = 0;
 }

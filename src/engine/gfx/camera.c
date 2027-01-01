@@ -186,7 +186,7 @@ extern MethodData lbl_801567F8;
 extern MethodData __ptmf_null; /* no method */
 extern Vec4f gColorBlack; /* 0, 0, 0, 1 */
 extern Vec4f lbl_802B59B0; /* 0, 1, 0, 0 */
-void fn_80054B1C(void);
+void Camera_EmptyCallback(void);
 void Node_SetDrawPass(void *, s32);
 void Mtx44_SetIdentity(f32 (*)[4]);
 f64 tan(f64);
@@ -239,7 +239,7 @@ void Camera_Init(Camera *camera) {
     camera->clearsColor = 0;
     camera->changed = 1;
     camera->update = __ptmf_null;
-    camera->callback = fn_80054B1C;
+    camera->callback = Camera_EmptyCallback;
     Mtx_SetIdentity(camera->view);
     Mtx44_SetIdentity(camera->projection);
     Mtx44_SetIdentity(camera->unkD4);
@@ -270,7 +270,7 @@ void Camera_Init(Camera *camera) {
 }
 #pragma pop
 
-void fn_80054B1C(void) {
+void Camera_EmptyCallback(void) {
 
 }
 
@@ -631,7 +631,7 @@ MethodData lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
 /* three more that no function of the game uses */
 MethodData lbl_80156888 = { 0, -1, Camera_UpdateByRotation };
 MethodData lbl_80156894 = { 0, -1, Camera_UpdateByTarget };
-MethodData lbl_801568A0 = { 0, -1, fn_80055DEC };
+MethodData lbl_801568A0 = { 0, -1, Camera_UpdateNone };
 extern void Node_SetVisible(void);
 extern void Camera_UpdateMatrices(void);
 extern void Node_DrawEntry(void);

@@ -261,7 +261,7 @@ void Camera_UpdateFlat(Camera *arg0) {
     arg0->view[2][3] = -(arg0->nearPlane + (arg0->farPlane - arg0->nearPlane) / 2.0f);
 }
 #pragma fp_contract reset
-void fn_80055DEC(void) {
+void Camera_UpdateNone(void) {
 
 }
 #pragma push

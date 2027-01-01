@@ -425,8 +425,10 @@ typedef struct AdditiveShader {
     /* 0C */ u8 unkC[4];
     /* 10 */ s32 texture;        /* of the reflection */
     /* 14 */ s32 palette;
-    /* 18 */ s32 unk18;          /* 0: there is no second pass */
-    /* 1C */ s32 unk1C[3];
+    /* 18 */ void *shape;        /* copy of the model for the second pass; 0: there is none */
+    /* 1C */ u32 meshCount;
+    /* 20 */ void **boneIndices; /* for each mesh */
+    /* 24 */ void *model;
 } AdditiveShader;
 
 void TextureSwap_Init(void *arg0) {
@@ -508,18 +510,18 @@ void TextureSwap_SetPalettePair(void *arg0, s32 arg1, s32 arg2) {
 }
 
 void TextureSwap_ApplyLists(u8 *arg0, u32 *arg1, u32 *arg2) {
-    if (*(u32 *)(arg0 + 0x10) != 0) {
+    if ((u32)((TextureSwap *)arg0)->image != 0) {
         while (*arg1 != 0) {
-            if (*arg1 == *(u32 *)(arg0 + 0x10)) {
-                *arg1 = *(u32 *)(arg0 + 0x14);
+            if (*arg1 == (u32)((TextureSwap *)arg0)->image) {
+                *arg1 = (u32)((TextureSwap *)arg0)->newImage;
             }
             arg1 += 2;
         }
     }
-    if (*(u32 *)(arg0 + 0x18) != 0) {
+    if ((u32)((TextureSwap *)arg0)->palette != 0) {
         while (*arg2 != 0) {
-            if (*arg2 == *(u32 *)(arg0 + 0x18)) {
-                *arg2 = *(u32 *)(arg0 + 0x1C);
+            if (*arg2 == (u32)((TextureSwap *)arg0)->palette) {
+                *arg2 = (u32)((TextureSwap *)arg0)->newPalette;
             }
             arg2 += 2;
         }
@@ -569,10 +571,10 @@ void* AdditiveShader_Create(void) {
         result->vtbl = lbl_80146018;
         result->texture = 0;
         result->palette = 0;
-        result->unk18 = 0;
-        result->unk1C[0] = 0;
-        result->unk1C[1] = 0;
-        result->unk1C[2] = 0;
+        result->shape = 0;
+        result->meshCount = 0;
+        result->boneIndices = 0;
+        result->model = 0;
     }
     if (result != NULL) {
         result->counted = 1;
@@ -589,7 +591,7 @@ void AdditiveShader_QueryType(void) {
 void AdditiveShader_DrawPass(void *arg0, void *arg1) {
     if (gModelRenderPass == 0) {
         DefaultRender_DrawPass(arg0, arg1);
-    } else if (((AdditiveShader *)arg0)->unk18 != 0) {
+    } else if (((AdditiveShader *)arg0)->shape != 0) {
         AdditiveShader_DrawReflection(arg0, arg1);
     }
 }
@@ -613,45 +615,45 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
     s32 off;
     s32 off2;
     u32 j;
-    if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-        for (i = 0, off = 0; i < *(u32 *)((u8 *)arg0 + 0x1C); off += 4, i++) {
-            if (*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) != 0) {
-                Memory_DeleteArray(*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off));
-                *(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) = 0;
+    if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+        for (i = 0, off = 0; i < ((AdditiveShader *)arg0)->meshCount; off += 4, i++) {
+            if (*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) != 0) {
+                Memory_DeleteArray(*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off));
+                *(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) = 0;
             }
         }
-        if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-            Memory_DeleteArray(*(u8 **)((u8 *)arg0 + 0x20));
-            *(void **)((u8 *)arg0 + 0x20) = 0;
+        if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+            Memory_DeleteArray((u8 *)((AdditiveShader *)arg0)->boneIndices);
+            ((AdditiveShader *)arg0)->boneIndices = (void **)0;
         }
     }
-    VObj8000CB18 *obj = *(VObj8000CB18 **)((u8 *)arg0 + 0x18);
+    VObj8000CB18 *obj = (VObj8000CB18 *)((AdditiveShader *)arg0)->shape;
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(VObj8000CB18 **)((u8 *)arg0 + 0x18) = 0;
+        ((AdditiveShader *)arg0)->shape = (void *)0;
     }
-    *(void **)((u8 *)arg0 + 0x24) = arg1;
+    ((AdditiveShader *)arg0)->model = arg1;
     if (arg1 != 0 && AdditiveShader_CopyShape(arg0, *(void **)(*(u8 **)((u8 *)arg1 + 0xC) + 4)) == 0) {
-        if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-            for (j = 0, off2 = 0; j < *(u32 *)((u8 *)arg0 + 0x1C); off2 += 4, j++) {
-                if (*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off2) != 0) {
-                    Memory_DeleteArray(*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off2));
-                    *(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off2) = 0;
+        if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+            for (j = 0, off2 = 0; j < ((AdditiveShader *)arg0)->meshCount; off2 += 4, j++) {
+                if (*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2) != 0) {
+                    Memory_DeleteArray(*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2));
+                    *(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2) = 0;
                 }
             }
-            if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-                Memory_DeleteArray(*(u8 **)((u8 *)arg0 + 0x20));
-                *(void **)((u8 *)arg0 + 0x20) = 0;
+            if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+                Memory_DeleteArray((u8 *)((AdditiveShader *)arg0)->boneIndices);
+                ((AdditiveShader *)arg0)->boneIndices = (void **)0;
             }
         }
-        VObj8000CB18 *old = *(VObj8000CB18 **)((u8 *)arg0 + 0x18);
+        VObj8000CB18 *old = (VObj8000CB18 *)((AdditiveShader *)arg0)->shape;
         if (old != 0) {
             if (old != 0) {
                 old->vf08(1);
             }
-            *(VObj8000CB18 **)((u8 *)arg0 + 0x18) = 0;
+            ((AdditiveShader *)arg0)->shape = (void *)0;
         }
         return 0;
     }
@@ -672,24 +674,24 @@ extern "C" void *AdditiveShader_Destroy(void *arg0, s32 arg1) {
     s32 off;
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_80146018);
-        if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-            for (i = 0, off = 0; i < *(u32 *)((u8 *)arg0 + 0x1C); off += 4, i++) {
-                if (*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) != 0) {
-                    Memory_DeleteArray(*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off));
-                    *(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) = 0;
+        if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+            for (i = 0, off = 0; i < ((AdditiveShader *)arg0)->meshCount; off += 4, i++) {
+                if (*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) != 0) {
+                    Memory_DeleteArray(*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off));
+                    *(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) = 0;
                 }
             }
-            if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-                Memory_DeleteArray(*(u8 **)((u8 *)arg0 + 0x20));
-                *(void **)((u8 *)arg0 + 0x20) = 0;
+            if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+                Memory_DeleteArray((u8 *)((AdditiveShader *)arg0)->boneIndices);
+                ((AdditiveShader *)arg0)->boneIndices = (void **)0;
             }
         }
-        VObj8000CB18 *obj = *(VObj8000CB18 **)((u8 *)arg0 + 0x18);
+        VObj8000CB18 *obj = (VObj8000CB18 *)((AdditiveShader *)arg0)->shape;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj8000CB18 **)((u8 *)arg0 + 0x18) = 0;
+            ((AdditiveShader *)arg0)->shape = (void *)0;
         }
         DefaultRender_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -927,38 +929,38 @@ extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
     s32 off;
     u32 j;
     s32 off2;
-    if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-        for (i = 0, off = 0; i < *(u32 *)((u8 *)arg0 + 0x1C); off += 4, i++) {
-            if (*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) != 0) {
-                Memory_DeleteArray(*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off));
-                *(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off) = 0;
+    if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+        for (i = 0, off = 0; i < ((AdditiveShader *)arg0)->meshCount; off += 4, i++) {
+            if (*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) != 0) {
+                Memory_DeleteArray(*(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off));
+                *(void **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off) = 0;
             }
         }
-        if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
-            Memory_DeleteArray(*(u8 **)((u8 *)arg0 + 0x20));
-            *(void **)((u8 *)arg0 + 0x20) = 0;
+        if ((u8 *)((AdditiveShader *)arg0)->boneIndices != 0) {
+            Memory_DeleteArray((u8 *)((AdditiveShader *)arg0)->boneIndices);
+            ((AdditiveShader *)arg0)->boneIndices = (void **)0;
         }
     }
-    VObj8000CB18 *obj = *(VObj8000CB18 **)((u8 *)arg0 + 0x18);
+    VObj8000CB18 *obj = (VObj8000CB18 *)((AdditiveShader *)arg0)->shape;
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(VObj8000CB18 **)((u8 *)arg0 + 0x18) = 0;
+        ((AdditiveShader *)arg0)->shape = (void *)0;
     }
-    if ((*(void **)((u8 *)arg0 + 0x18) = Shape_Create(arg1, 2)) == 0) {
+    if ((((AdditiveShader *)arg0)->shape = Shape_Create(arg1, 2)) == 0) {
         return 0;
     }
-    if (Shape_CopyUVs(*(void **)((u8 *)arg0 + 0x18)) == 0) {
+    if (Shape_CopyUVs(((AdditiveShader *)arg0)->shape) == 0) {
         return 0;
     }
-    *(u32 *)((u8 *)arg0 + 0x1C) = Shape_GetMeshCount(*(void **)((u8 *)arg0 + 0x18));
-    if ((*(void **)((u8 *)arg0 + 0x20) = Memory_NewArray(*(u32 *)((u8 *)arg0 + 0x1C) * 4)) == 0) {
+    ((AdditiveShader *)arg0)->meshCount = Shape_GetMeshCount(((AdditiveShader *)arg0)->shape);
+    if ((((AdditiveShader *)arg0)->boneIndices = (void **)Memory_NewArray(((AdditiveShader *)arg0)->meshCount * 4)) == 0) {
         return 0;
     }
-    for (j = 0, off2 = 0; j < *(u32 *)((u8 *)arg0 + 0x1C); off2 += 4, j++) {
-        AdditiveShader_ReadBoneIndices(arg0, (u8 **)(*(u8 **)((u8 *)arg0 + 0x20) + off2),
-                    (DisplayList_8000D57C *)*Shape_GetMesh(*(void **)((u8 *)arg0 + 0x18), j), *(void **)((u8 *)arg1 + 0x20));
+    for (j = 0, off2 = 0; j < ((AdditiveShader *)arg0)->meshCount; off2 += 4, j++) {
+        AdditiveShader_ReadBoneIndices(arg0, (u8 **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2),
+                    (DisplayList_8000D57C *)*Shape_GetMesh(((AdditiveShader *)arg0)->shape, j), *(void **)((u8 *)arg1 + 0x20));
     }
     return 1;
 }

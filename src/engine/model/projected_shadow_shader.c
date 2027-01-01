@@ -1,5 +1,6 @@
 /* Functions from 0x8000DCA0 to 0x8000E18C. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/file/file_format.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
@@ -19,11 +20,11 @@ void *ProjectedShadowShader_Create(void) {
     void *p = Memory_New(0x10);
     if (p != NULL) {
         DefaultRender_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80146058);
+        ((RefObject *)p)->vtbl = (void *)lbl_80146058;
     }
     if (p != NULL) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     return p;
 }
@@ -99,7 +100,7 @@ extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     GXSetTevColorIn(stage, 0xF, 0xF, 0xF, 2);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 7, 7, 1);
-    arg0->vf24(M2C_FIELD(arg1, s32 *, 4));
+    arg0->vf24(((s32 *)arg1)[1]);
     Gfx_SetZTexture(gGraphics, zTextureOp, zTextureFormat, zTextureBias);
     Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, comp0, ref0, alphaOp, comp1, ref1);

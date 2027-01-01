@@ -1450,13 +1450,13 @@ u32 KssStream_UpdatePlay(KssStream *s) {
     return 4;
 }
 void KssStream_EndPhrase(KssStream *s) {
-    void fn_80026710(s32, s32);
+    void SoundDirector_OnKssEnd(s32, s32);
     void fn_8002670C(s32, s32, s32 *);
     extern s32 gKssLastEndReason;
     s32 ms;
 
     if (s->dataRead != 0) DiscQueue_CancelHandle(DiscQueue_Get(), &s->dataRead);
-    fn_80026710(s->phrase, s->endReason);
+    SoundDirector_OnKssEnd(s->phrase, s->endReason);
     gKssLastEndReason = s->endReason;
     s->state = 0;
     s->f82c = 0;

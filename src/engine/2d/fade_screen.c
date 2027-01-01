@@ -1,5 +1,6 @@
 /* Functions from 0x80013324 to 0x80013940. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"
 #include "engine/memory.h"
@@ -8,6 +9,13 @@
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/gfx.h"
 #include "engine/file/disc_queue.h"
+
+/* A node that applies a screen effect when its turn to be drawn comes. */
+typedef struct EffectNode {
+    /* 00 */ Node node;
+    /* 40 */ s32 effect;
+} EffectNode;
+
 
 /* Fade Screen: 0x190 bytes. */
 typedef struct FadeScreen {
@@ -33,15 +41,15 @@ typedef struct FadeScreen {
 
 void EffectNode_SetEffect(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((EffectNode *)arg0)->effect = arg1;
 }
 
 extern void *lbl_801466E0[];
 void *EffectNode_Init(void *arg0) {
     Node_Init(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_801466E0);
+    ((EffectNode *)arg0)->node.vtbl = (void *)lbl_801466E0;
     Node_SetDrawPass(arg0, 5);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((EffectNode *)arg0)->effect = 0;
     return arg0;
 }
 
@@ -79,7 +87,7 @@ void EffectNode_DrawSelf(void *arg0) {
     s32 value;
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    value = M2C_FIELD(arg0, s32 *, 0x40);
+    value = ((EffectNode *)arg0)->effect;
     if (value != 0) {
         ScreenEffect_Apply((void *)value);
     }
@@ -101,10 +109,10 @@ extern "C" void *FadeScreen_Create(void *arg0) {
         Sprite_SetImage(p + 0x40, &gFadeScreenSprd);
         ((Sprite80013418 *)(p + 0x40))->vf10(0);
         Node_SetColor(p + 0x40, p + 0x160);
-        mode = M2C_FIELD(p, s32 *, 0x3C);
-        M2C_FIELD(p, s32 *, 0x38) = -1;
+        mode = ((FadeScreen *)p)->unk3C;
+        ((FadeScreen *)p)->unk38 = -1;
         if (mode != 0) {
-            Node_InsertAt(p + 0x40, (void *)mode, M2C_FIELD(p, s32 *, 0x38));
+            Node_InsertAt(p + 0x40, (void *)mode, ((FadeScreen *)p)->unk38);
         } else {
             Node_Detach(p + 0x40);
         }

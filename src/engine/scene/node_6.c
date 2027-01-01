@@ -44,7 +44,7 @@ extern u8 gNodeType[4];
 
 #pragma dont_inline on
 #pragma dont_inline on
-extern void *fn_80013264(void *arg0, s32 arg1);
+extern void *NodeBase_Destroy(void *arg0, s32 arg1);
 
 #pragma dont_inline reset
 #pragma dont_inline reset
@@ -460,7 +460,7 @@ extern "C" void Node_DrawChildren(void *arg0) {
     dst->b = src->b;
 }
 
-extern "C" void *fn_80013264(void *arg0, s32 arg1) {
+extern "C" void *NodeBase_Destroy(void *arg0, s32 arg1) {
     Node *next;
     Node *node;
     if (arg0 != NULL) {
@@ -487,6 +487,6 @@ void *lbl_80146698[14] = {
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged, (void *)Node_DrawSelf,
     (void *)Node_EndDraw
 };
-void *lbl_801466D0[4] = { 0, 0, (void *)fn_80013264, 0 };
+void *lbl_801466D0[4] = { 0, 0, (void *)NodeBase_Destroy, 0 };
 s32 gNodeCount;
 u8 gNodeType[4];

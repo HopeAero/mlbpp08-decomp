@@ -1,6 +1,6 @@
 {
  "SoundCmd_Resume": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to __sinit_\\lyt_pane_cpp in Petari src/nw4r/lyt/lyt_pane",
- "fn_80041738": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to __sinit_\\snd_SoundSystem_cpp in ogws src/nw4r/snd/snd_SoundSystem",
+ "NullPad_InitGlobal": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to __sinit_\\snd_SoundSystem_cpp in ogws src/nw4r/snd/snd_SoundSystem",
  "FileLoader_IsBusy": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to IsAttachedTempGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv in ogws src/nw4r/snd/snd_BasicSound",
  "fn_8005145C": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to __ct__Q34nw4r2ef13CreationQueueFv in ogws src/nw4r/ef/ef_creationqueue",
  "Mtx_GetTranslation3": "Nintendo library code (RVL SDK, NW4R, RFL, THP, HBM, MSL C, Runtime or MetroTRK), not the game's own; byte-identical to MtxGetTranslate__Q24nw4r2efFRCQ34nw4r4math5MTX34PQ34nw4r4math4VEC3 in ogws src/nw4r/ef/ef_util",

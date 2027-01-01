@@ -3680,16 +3680,16 @@ struct Unk7ADE0Cls {
     virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
     virtual void vf58(); virtual void vf5C(); virtual void vf60(void *);
 };
-extern "C" void fn_80010CB8(void *, s32);
+extern "C" void Pad_SetRumblePaused(void *, s32);
 static inline void Send7ADE0(s32 arg0) {
     Unk7ADE0B *q = lbl_1_bss_7410;
     q[arg0].a = 0;
     q[arg0].p = &lbl_1_bss_7400[arg0];
     if ((s32)Input_GetControllerType(arg0) == 3) {
-        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
+        Pad_SetRumblePaused(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
         ((Unk7ADE0Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     } else {
-        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
+        Pad_SetRumblePaused(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
         ((Unk7ADE0Cls *)PadManager_GetRemote((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     }
 }
@@ -3744,10 +3744,10 @@ static inline void fn_1_7AEF8_send(s32 arg0) {
     q[arg0].a = 0;
     q[arg0].p = &lbl_1_bss_7400[arg0];
     if ((s32)Input_GetControllerType(arg0) == 3) {
-        fn_80010CB8(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
+        Pad_SetRumblePaused(PadManager_GetGcPad((s32)Engine_GetPad(), arg0), 1);
         ((Unk7ADE0Cls *)PadManager_GetGcPad((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     } else {
-        fn_80010CB8(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
+        Pad_SetRumblePaused(PadManager_GetRemote((s32)Engine_GetPad(), arg0), 1);
         ((Unk7ADE0Cls *)PadManager_GetRemote((s32)Engine_GetPad(), arg0))->vf60(&q[arg0]);
     }
 }

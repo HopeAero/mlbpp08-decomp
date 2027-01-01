@@ -1,5 +1,6 @@
 /* Functions from 0x8000F7C4 to 0x80010B40. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/files.h"
 #include "engine/model/types.h"
 #include "engine/2d/update_task.h"
@@ -18,7 +19,9 @@
 
 /* Loading Sign: 0xAC0 bytes. */
 typedef struct LoadingSign {
-    u8 pad0[0xA4];
+    u8 pad0[0x38];
+    /* 038 */ s32 unk38;
+    u8 pad3C[0x68];
     /* 0A4 */ u8 unkA4;
     u8 padA5[0xA1B];
 } LoadingSign;
@@ -52,7 +55,7 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
 
     if (gLoadingSign != NULL) {
         p = gLoadingSign;
-        M2C_FIELD(p, s32 *, 0x38) = arg1;
+        ((LoadingSign *)p)->unk38 = arg1;
         Node_Attach((u8 *)p + 0x40);
         return gLoadingSign;
     }
@@ -540,19 +543,19 @@ void Node_Attach_80010A64(void *arg0, void *arg1) {
     void *var_r3;
 
     if (arg1 != NULL && arg1 != arg0) {
-        if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+        if (((Node *)arg0)->parent != NULL) {
             Node_Detach_80010AEC(arg0);
         }
-        M2C_FIELD(arg0, void **, 0x14) = arg1;
-        var_r3 = M2C_FIELD(arg1, void **, 0x20);
+        ((Node *)arg0)->parent = arg1;
+        var_r3 = ((Node *)arg1)->child;
         if (var_r3 == NULL) {
-            M2C_FIELD(arg1, void **, 0x20) = arg0;
+            ((Node *)arg1)->child = arg0;
         } else {
-            while (M2C_FIELD(var_r3, void **, 0x18) != NULL) {
-                var_r3 = M2C_FIELD(var_r3, void **, 0x18);
+            while (((Node *)var_r3)->next != NULL) {
+                var_r3 = ((Node *)var_r3)->next;
             }
-            M2C_FIELD(var_r3, void **, 0x18) = arg0;
-            M2C_FIELD(arg0, void **, 0x1C) = var_r3;
+            ((Node *)var_r3)->next = arg0;
+            ((Node *)arg0)->prev = var_r3;
         }
     }
 }
@@ -562,23 +565,23 @@ void Node_Detach_80010AEC(void *arg0) {
     void *temp_r5;
     void *temp_r6;
 
-    temp_r5 = M2C_FIELD(arg0, void **, 0x1C);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x18);
-    temp_r6 = M2C_FIELD(arg0, void **, 0x14);
+    temp_r5 = ((Node *)arg0)->prev;
+    temp_r4 = ((Node *)arg0)->next;
+    temp_r6 = ((Node *)arg0)->parent;
     if ((s32)temp_r5 != 0) {
-        M2C_FIELD(temp_r5, void **, 0x18) = temp_r4;
+        ((Node *)temp_r5)->next = temp_r4;
         if ((s32)temp_r4 != 0) {
-            M2C_FIELD(temp_r4, void **, 0x1C) = temp_r5;
+            ((Node *)temp_r4)->prev = temp_r5;
         }
     } else if ((s32)temp_r6 != 0) {
-        M2C_FIELD(temp_r6, void **, 0x20) = temp_r4;
+        ((Node *)temp_r6)->child = temp_r4;
         if ((s32)temp_r4 != 0) {
-            M2C_FIELD(temp_r4, void **, 0x1C) = temp_r5;
+            ((Node *)temp_r4)->prev = temp_r5;
         }
     }
-    M2C_FIELD(arg0, void **, 0x14) = NULL;
-    M2C_FIELD(arg0, void **, 0x1C) = NULL;
-    M2C_FIELD(arg0, void **, 0x18) = NULL;
+    ((Node *)arg0)->parent = NULL;
+    ((Node *)arg0)->prev = NULL;
+    ((Node *)arg0)->next = NULL;
 }
 
 const T6_10208 lbl_80129F50 = { { 0x400001a8, 0x400001f0, 0x40000238, 0x40000280, 0x400002c8, 0x40000310 } };

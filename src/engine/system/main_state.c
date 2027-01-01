@@ -246,7 +246,7 @@ s32 MainState_Boot(s32 arg0, s32 arg1) {
 }
 #pragma opt_propagation reset
 
-s32 fn_8005E934(s32 arg0, s32 arg1) {
+s32 MainState_StartLoadingSign(s32 arg0, s32 arg1) {
     if (arg0 != 0 && arg0 != 2) {
         if (arg0 == 1) {
             LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (s32)Engine_GetRootNode()));
@@ -478,7 +478,7 @@ done:
 char lbl_801688F8[12] = "main.cpp";
 char lbl_80168904[12] = "End of Game";
 StateTable8005E934 gMainStates = {
-    { (void *)MainState_Boot, (void *)fn_8005E934, (void *)MainState_LoadArchive, (void *)MainState_LoadHomeMenu, (void *)MainState_LoadModule, (void *)MainState_Run }
+    { (void *)MainState_Boot, (void *)MainState_StartLoadingSign, (void *)MainState_LoadArchive, (void *)MainState_LoadHomeMenu, (void *)MainState_LoadModule, (void *)MainState_Run }
 };
 s32 lbl_8031A230 = 120;
 s32 lbl_8031A234 = 90;

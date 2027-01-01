@@ -301,10 +301,10 @@ void Vec4_SetFromVec3(f32 *__restrict arg0, f32 *__restrict arg1, f32 arg2) {
 }
 
 void Vec4_Set(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
-    M2C_FIELD(arg0, f32 *, 0xC) = farg3;
+    ((f32 *)arg0)[0] = farg0;
+    ((f32 *)arg0)[1] = farg1;
+    ((f32 *)arg0)[2] = farg2;
+    ((f32 *)arg0)[3] = farg3;
 }
 
 #pragma fp_contract off

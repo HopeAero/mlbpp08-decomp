@@ -316,7 +316,7 @@ extern u8 lbl_1_bss_E850[];
 
 #pragma cplusplus reset
 
-extern void fn_800224D4(void*, int);
+extern void UpdateTask_SetFinished(void*, int);
 
 #pragma cplusplus on
 
@@ -1066,7 +1066,7 @@ void Success_StepExit(u8 *arg0)
 {
     extern s32 Sound_IsLoading();
     extern void Scene_RequestChange(void *, int);
-    extern void fn_800224D4(void*, int);
+    extern void UpdateTask_SetFinished(void*, int);
     s32 v;
     Engine_GetSound();
     if (Sound_IsLoading() == 0) {
@@ -1078,7 +1078,7 @@ void Success_StepExit(u8 *arg0)
             Scene_RequestChange(Scene_GetManager(), 0x139);
         }
         LoadingSign_Show(0);
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 
@@ -1452,13 +1452,13 @@ void SuccessMatch_StepGoToField(void *arg0) {
     extern u8 lbl_1_bss_9539;
     extern void Scene_RequestChange();
     extern void SuccessMatchTask_Open();
-    extern void fn_800224D4();
+    extern void UpdateTask_SetFinished();
     lbl_1_bss_BA58[0x13C] = 0;
     lbl_1_bss_9550 = (s32)Engine_GetFrameCount();
     lbl_1_bss_9539 = 1;
     Scene_RequestChange(Scene_GetManager(), 0x19F);
     SuccessMatchTask_Open(0, Scene_GetManager(), -1);
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 
 /* Goes to the field for a practice against a team mate. */
@@ -1467,11 +1467,11 @@ void SuccessMatch_StepGoToPractice(void *arg0) {
     extern void Scene_RequestChange();
     extern s32 Engine_GetRootTask();
     extern void SuccessMatchTask_Open();
-    extern void fn_800224D4();
+    extern void UpdateTask_SetFinished();
     lbl_1_bss_9539 = 1;
     Scene_RequestChange(Scene_GetManager(), 0x19F);
     SuccessMatchTask_Open(1, Engine_GetRootTask(), -1);
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 
 /* Goes to the field for a one-inning challenge against a team mate. */
@@ -1480,11 +1480,11 @@ void SuccessMatch_StepGoToChallenge(void *arg0) {
     extern void Scene_RequestChange();
     extern s32 Engine_GetRootTask();
     extern void SuccessMatchTask_Open();
-    extern void fn_800224D4();
+    extern void UpdateTask_SetFinished();
     lbl_1_bss_9539 = 1;
     Scene_RequestChange(Scene_GetManager(), 0x19F);
     SuccessMatchTask_Open(1, Engine_GetRootTask(), -1);
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 
 /* Shows the final score of the match. */

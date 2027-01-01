@@ -9,19 +9,27 @@
 #include "engine/gfx/render_state.h"
 #include "engine/system/tex_set.h"
 
+/* A model that uses the bones of another one. */
+typedef struct SharedSkin {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x144];
+    /* 148 */ s32 source;
+} SharedSkin;
+
+
 void *ScreenEffect_Destroy(void *, int);
 
 void SharedSkin_SetSource(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x148) = arg1;
+    ((SharedSkin *)arg0)->source = arg1;
 }
 
 void *SharedSkin_Init(void *arg0) {
     M2C_UNK SkinModel_Init();
     extern void *lbl_801465F8[];
     SkinModel_Init();
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_801465F8);
-    M2C_FIELD(arg0, s32 *, 0x148) = 0;
+    ((SharedSkin *)arg0)->vtbl = (void *)lbl_801465F8;
+    ((SharedSkin *)arg0)->source = 0;
     return arg0;
 }
 
@@ -40,7 +48,7 @@ void SharedSkin_LoadMatrix(void *arg0) {
     M2C_UNK SkinModel_LoadBones(s32);
     M2C_UNK Node3D_LoadMatrix();
     Node3D_LoadMatrix();
-    SkinModel_LoadBones(M2C_FIELD(arg0, s32 *, 0x148));
+    SkinModel_LoadBones(((SharedSkin *)arg0)->source);
 }
 
 void **ScreenEffect_Init(void **arg0) {

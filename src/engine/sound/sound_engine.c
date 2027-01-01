@@ -44,7 +44,7 @@ void OSSleepThread(void *);
 void fn_8002809C(void);
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 void SoundEngine_RunOrders(void);
-void fn_80027F60(void);
+void SoundEngine_RunQueuedSounds(void);
 void SoundEngine_RunEvents(void);
 
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
@@ -350,7 +350,7 @@ static inline void startPending8002790C(void) {
 void SoundEngine_RunFrame(void) {
     SoundEngine_RunOrders();
     SoundEngine_RunChanges();
-    fn_80027F60();
+    SoundEngine_RunQueuedSounds();
     fn_8002809C();
     SoundEngine_RunEvents();
     startPending8002790C();
@@ -370,7 +370,7 @@ s32 SoundEngine_WorkerMain(void) {
         SoundLoad_Update(lbl_8031ACA0++);
         SoundEngine_RunOrders();
         SoundEngine_RunChanges();
-        fn_80027F60();
+        SoundEngine_RunQueuedSounds();
         fn_8002809C();
         SoundEngine_RunEvents();
         if (lbl_8023FD00[0] != 0) {
@@ -514,7 +514,7 @@ void SoundEngine_RunEvents(void) {
     }
 }
 
-void fn_80027F60(void) {
+void SoundEngine_RunQueuedSounds(void) {
     u8 work[0x64];
     QueuedSound *entry;
     s32 i;
@@ -2591,15 +2591,15 @@ void fn_8002B150(s32 arg0) {
     }
 }
 
-void fn_8002B16C(s32 arg0, s32 arg1) {
-    void fn_80034E78(s32);
-    void fn_80035488(s32, s32);
+void SoundCmd_SetPhraseVolumeGroup(s32 arg0, s32 arg1) {
+    void PhraseStream_SetAllVolumeGroups(s32);
+    void PhraseStream_SetVolumeGroupAt(s32, s32);
     s32 idx = arg0 & 0xF;
 
     if (idx == 0) {
-        fn_80034E78(arg1);
+        PhraseStream_SetAllVolumeGroups(arg1);
     } else {
-        fn_80035488(idx - 1, arg1);
+        PhraseStream_SetVolumeGroupAt(idx - 1, arg1);
     }
 }
 
@@ -2723,7 +2723,7 @@ void (*lbl_80154108[32])(u16, s32) = {
     (void (*)(u16, s32))SoundCmd_FadeOutKssFast, (void (*)(u16, s32))SoundCmd_ClearKss, (void (*)(u16, s32))fn_8002B074,
     (void (*)(u16, s32))fn_8002B090, (void (*)(u16, s32))SoundCmd_SetKssMixOn, (void (*)(u16, s32))SoundCmd_SetKssMixOff,
     (void (*)(u16, s32))SoundCmd_SetKssMixIndex, (void (*)(u16, s32))fn_8002B0FC, (void (*)(u16, s32))fn_8002B118,
-    (void (*)(u16, s32))fn_8002B134, (void (*)(u16, s32))fn_8002B150, (void (*)(u16, s32))fn_8002B16C,
+    (void (*)(u16, s32))fn_8002B134, (void (*)(u16, s32))fn_8002B150, (void (*)(u16, s32))SoundCmd_SetPhraseVolumeGroup,
     (void (*)(u16, s32))fn_80027174, (void (*)(u16, s32))fn_80027178
 };
 u8 lbl_8031A1A8[6] = { 0, 0, 1, 10, 0, 3 };

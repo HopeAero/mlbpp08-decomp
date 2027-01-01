@@ -12,6 +12,35 @@
 #include "engine/memory.h"
 #include "engine/model/shape.h"
 #include "engine/system/engine.h"
+
+/* The HOME menu: its files, its data for the SDK, and the icon that says it is not available. */
+typedef struct HomeMenu {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 state;
+    /* 0008 */ u8 unk8[0x18];
+    /* 0020 */ s32 renderMode;
+    /* 0024 */ void *iconPalette;
+    /* 0028 */ s32 unk28;
+    /* 002C */ u8 unk2C[0x80];
+    /* 00AC */ s32 wideScreen;
+    /* 00B0 */ s32 iconState;
+    /* 00B4 */ s8 filesReady;
+    /* 00B8 */ u32 startTick;
+    /* 00BC */ u8 iconAlpha;
+    /* 00C0 */ u8 unkC0[0x24];
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ u8 unkEC[0x4200];
+    /* 42EC */ s32 unk42EC;
+    /* 42F0 */ u8 unk42F0;
+    /* 42F4 */ u8 unk42F4[0x30];
+    /* 4324 */ s32 blocked;
+    /* 4328 */ s32 soundWork;
+    /* 432C */ void *soundFile;
+    /* 4330 */ u8 savedLighting;
+    /* 4334 */ s32 files;
+} HomeMenu;
+
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -256,22 +285,22 @@ extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
     u8 *p = (u8 *)arg0;
     s32 zero = 0;
     *(void **)p = ((u8 *)lbl_80155E78);
-    *(s32 *)(p + 0x20) = zero;
-    *(s32 *)(p + 0x28) = zero;
-    *(s32 *)(p + 0xAC) = zero;
-    *(s32 *)(p + 0xB0) = zero;
-    *(s32 *)(p + 0xB8) = zero;
-    *(u8 *)(p + 0xBC) = zero;
-    *(s32 *)(p + 0xE4) = zero;
-    *(s32 *)(p + 0xE8) = 0x3C0;
-    *(s32 *)(p + 0x42EC) = 5;
-    *(u8 *)(p + 0x42F0) = zero;
-    *(s32 *)(p + 0x4324) = 1;
-    *(s32 *)(p + 0x4328) = zero;
-    *(s32 *)(p + 0x432C) = zero;
-    *(s32 *)(p + 0x4334) = zero;
+    ((HomeMenu *)p)->renderMode = zero;
+    ((HomeMenu *)p)->unk28 = zero;
+    ((HomeMenu *)p)->wideScreen = zero;
+    ((HomeMenu *)p)->iconState = zero;
+    ((HomeMenu *)p)->startTick = zero;
+    ((HomeMenu *)p)->iconAlpha = zero;
+    ((HomeMenu *)p)->unkE4 = zero;
+    ((HomeMenu *)p)->unkE8 = 0x3C0;
+    ((HomeMenu *)p)->unk42EC = 5;
+    ((HomeMenu *)p)->unk42F0 = zero;
+    ((HomeMenu *)p)->blocked = 1;
+    ((HomeMenu *)p)->soundWork = zero;
+    ((HomeMenu *)p)->soundFile = (void *)zero;
+    ((HomeMenu *)p)->files = zero;
     gHomeMenu = (s32)arg0;
-    *(s32 *)(p + 4) = zero;
+    ((HomeMenu *)p)->state = zero;
     arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[zero];
     gHomeMenuDrawState = gHomeMenuDrawState;
     *(void (PtmfHolder::**)())(p + 0x14) = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
@@ -290,13 +319,13 @@ void *HomeMenu_Destroy(void *arg0, s32 arg1) {
     void HBMDeleteSound(void);
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_80155E78);
-        if (*(s32 *)((char *)arg0 + 4) == 3) {
+        if (((HomeMenu *)arg0)->state == 3) {
             HBMDelete();
             HBMDeleteSound();
-            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x4328)));
-            Memory_Free((void *)(*(s32 *)((char *)arg0 + 0x432C)));
-            *(s32 *)((char *)arg0 + 0x4328) = 0;
-            *(s32 *)((char *)arg0 + 0x432C) = 0;
+            Memory_Free((void *)(((HomeMenu *)arg0)->soundWork));
+            Memory_Free((void *)((s32)((HomeMenu *)arg0)->soundFile));
+            ((HomeMenu *)arg0)->soundWork = 0;
+            ((HomeMenu *)arg0)->soundFile = (void *)0;
         }
         gHomeMenuDrawState = 0;
         lbl_8031AE10 = 0;
@@ -317,18 +346,18 @@ extern "C" void HomeMenu_CheckBlockedPress(void *);
 #pragma opt_propagation off
 extern "C" void HomeMenu_UpdateFindFiles(PtmfHolder *arg0) {
     HomeMenu_CheckBlockedPress(arg0);
-    if ((*(s32 *)((char *)arg0 + 0x4334) = HomeMenuFiles_Get()) != 0) {
+    if ((((HomeMenu *)arg0)->files = HomeMenuFiles_Get()) != 0) {
         s32 i = 1;
-        *(s32 *)((char *)arg0 + 0x4) = i;
+        ((HomeMenu *)arg0)->state = i;
         arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[i];
     }
 }
 
 extern "C" void HomeMenu_UpdateWaitFiles(PtmfHolder *arg0) {
     HomeMenu_CheckBlockedPress(arg0);
-    if ((u32)HomeMenuFiles_IsLoaded(*(void **)((char *)arg0 + 0x4334)) == 1) {
+    if ((u32)HomeMenuFiles_IsLoaded((void *)((HomeMenu *)arg0)->files) == 1) {
         s32 state = 2;
-        *(s32 *)((char *)arg0 + 0x4) = state;
+        ((HomeMenu *)arg0)->state = state;
         arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[state];
     }
 }
@@ -416,24 +445,24 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
         s32 state;
         HomeMenu_SetupData(p, p + 0x2C);
         HBMCreate(p + 0x2C);
-        *(s32 *)(p + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
-        *(s32 *)(p + 0x42EC) = 5;
-        *(s32 *)(p + 0xE8) = 0x3C0;
+        ((HomeMenu *)p)->renderMode = (s32)&Engine_GetGraphics()->renderMode;
+        ((HomeMenu *)p)->unk42EC = 5;
+        ((HomeMenu *)p)->unkE8 = 0x3C0;
         gHomeMenuSpeakerOn[0] = 0;
         gHomeMenuSpeakerOn[1] = 0;
         gHomeMenuSpeakerOn[2] = 0;
         gHomeMenuSpeakerOn[3] = 0;
-        *(s32 *)(p + 0x4328) = (s32)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
-        file = HomeMenuFiles_GetFile((Unk8004E52CObject *)*(s32 *)(p + 0x4334), 4);
+        ((HomeMenu *)p)->soundWork = (s32)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
+        file = HomeMenuFiles_GetFile((Unk8004E52CObject *)((HomeMenu *)p)->files, 4);
         size = file.unk8;
         data = (void *)file.unk0;
         copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 0x20);
         memcpy(copy, data, size);
-        *(void **)(p + 0x432C) = copy;
-        HBMCreateSound((s32)copy, *(s32 *)(p + 0x4328), 0x18700);
+        ((HomeMenu *)p)->soundFile = copy;
+        HBMCreateSound((s32)copy, ((HomeMenu *)p)->soundWork, 0x18700);
         SoundChannel_ResetAllVoices();
         state = 3;
-        *(s32 *)(p + 4) = state;
+        ((HomeMenu *)p)->state = state;
         h->pmf8 = ((StepMethod *)gHomeMenuStates)[state];
         gHomeMenuDrawState = 1;
         *(void (PtmfHolder::**)())(p + 0x14) = ((StepMethod *)gHomeMenuDrawStates)[gHomeMenuDrawState];
@@ -596,29 +625,29 @@ extern "C" void HomeMenu_CheckBlockedPress(void *arg0) {
     f32 matrix[4][4];
     u8 *self = (u8 *)arg0;
     if (gHomeMenuIconShown == 0) {
-        switch (*(s32 *)(self + 0x4324)) {
+        switch (((HomeMenu *)self)->blocked) {
         case 1:
-            *(u8 *)(self + 0x42F0) = 0;
+            ((HomeMenu *)self)->unk42F0 = 0;
             if (((Pad *)Engine_GetPad())->v18(0xE) != 0) {
-                *(u8 *)(self + 0x42F0) = 1;
+                ((HomeMenu *)self)->unk42F0 = 1;
             }
             if (lbl_8031AE10 == 1) {
-                *(u8 *)(self + 0x42F0) = 1;
+                ((HomeMenu *)self)->unk42F0 = 1;
             }
-            if ((s32)*(u8 *)(self + 0x42F0) != 0) {
+            if ((s32)((HomeMenu *)self)->unk42F0 != 0) {
                 s32 zero;
-                if (*(s32 *)(self + 0xAC) == 0) {
+                if (((HomeMenu *)self)->wideScreen == 0) {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-304.0f), 304.0f, 0.0f, 500.0f);
                 } else {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-416.0f), 416.0f, 0.0f, 500.0f);
                 }
                 GXSetProjection(matrix, 1);
-                *(s32 *)(self + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
+                ((HomeMenu *)self)->renderMode = (s32)&Engine_GetGraphics()->renderMode;
                 zero = 0;
-                *(s32 *)(self + 0xB0) = zero;
+                ((HomeMenu *)self)->iconState = zero;
                 gHomeMenuIconShown = 1;
-                *(u32 *)(self + 0xB8) = OSGetTick();
-                *(u8 *)(self + 0xBC) = zero;
+                ((HomeMenu *)self)->startTick = OSGetTick();
+                ((HomeMenu *)self)->iconAlpha = zero;
             }
             lbl_8031AE10 = 0;
             break;
@@ -643,7 +672,7 @@ typedef struct HomeMenu_8004D48C {
     u8 padBD[0x42F4 - 0xBD];
     GfxMtx34 view;
     u8 pad4324[0x4330 - 0x4324];
-    u8 savedZCompLoc;
+    u8 savedLighting;
 } HomeMenu_8004D48C;
 #pragma push
 #pragma dont_inline off
@@ -848,7 +877,7 @@ void HomeMenu_Draw(void *arg0) {
         Gfx_ResetTevStages(Engine_GetGraphics());
         Gfx_ResetTexMaps(Engine_GetGraphics());
         Gfx_ResetTexCoords(Engine_GetGraphics());
-        Gfx_SetLighting(Engine_GetGraphics(), self->savedZCompLoc);
+        Gfx_SetLighting(Engine_GetGraphics(), self->savedLighting);
     }
 }
 #pragma pop
@@ -866,7 +895,7 @@ s32 HomeMenu_Get(void) {
 s32 HomeMenu_SoundCallback(void) { return 0; }
 
 void HomeMenu_SetFilesReady(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xB4) = 1;
+    ((HomeMenu *)arg0)->filesReady = 1;
 }
 
 #pragma cplusplus on
@@ -880,11 +909,11 @@ void fn_8004D91C(void *arg0) { HomeMenu_Draw(arg0); }
 /* HOME is blocked while a movie plays or when the game asked for it. */
 void HomeMenu_UpdateBlocked(void *arg0) {
     if ((u32)Movie_IsAnyPlaying() == 1) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 1;
+        ((HomeMenu *)arg0)->blocked = 1;
     } else if ((u8)gHomeMenuBlocked == 1) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 1;
-    } else if (M2C_FIELD(arg0, s32 *, 4) == 3) {
-        M2C_FIELD(arg0, s32 *, 0x4324) = 0;
+        ((HomeMenu *)arg0)->blocked = 1;
+    } else if (((s32 *)arg0)[1] == 3) {
+        ((HomeMenu *)arg0)->blocked = 0;
     }
 }
 
@@ -995,7 +1024,7 @@ static inline void *Load_8004DA90(u8 *self, s32 index) {
     void *copy;
     s32 size;
     void *data;
-    f = HomeMenuFiles_GetFile(*(Unk8004E52CObject **)(self + 0x4334), index);
+    f = HomeMenuFiles_GetFile((Unk8004E52CObject *)((HomeMenu *)self)->files, index);
     size = f.unk8;
     data = (void *)f.unk0;
     copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 32);
@@ -1007,7 +1036,7 @@ static inline void *Load0_8004DA90(u8 *self, s32 index) {
     s32 size;
     void *data;
     void *copy;
-    f = HomeMenuFiles_GetFile(*(Unk8004E52CObject **)(self + 0x4334), index);
+    f = HomeMenuFiles_GetFile((Unk8004E52CObject *)((HomeMenu *)self)->files, index);
     size = f.unk8;
     data = (void *)f.unk0;
     copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 32);
@@ -1025,7 +1054,7 @@ extern "C" void HomeMenu_SetupData(void *arg0, void *arg1) {
     res->file[1] = Load_8004DA90(self, 2);
     res->file[2] = Load_8004DA90(self, 1);
     res->file[3] = Load_8004DA90(self, 3);
-    res->configBufSize = HomeMenuFiles_GetFileSize(*(Unk8004E52CObject **)(self + 0x4334), 3);
+    res->configBufSize = HomeMenuFiles_GetFileSize((Unk8004E52CObject *)((HomeMenu *)self)->files, 3);
     res->soundCallback = HomeMenu_SoundCallback;
     res->backFlag = 0;
     res->cursor = 0;
@@ -1037,14 +1066,14 @@ extern "C" void HomeMenu_SetupData(void *arg0, void *arg1) {
     res->allocator = 0;
     res->messageFlag = 0;
     res->backFlag = 1;
-    if (*(s32 *)(self + 0xAC) == 0) {
+    if (((HomeMenu *)self)->wideScreen == 0) {
         res->width = 1.0f;
         res->height = 1.0f;
     } else {
         res->width = 1.3684211f;
         res->height = 1.0f;
     }
-    if (*(s32 *)(self + 0x28) == 0) {
+    if (((HomeMenu *)self)->unk28 == 0) {
         res->scale = 1.0f;
     } else {
         res->scale = 1.2f;
@@ -1059,7 +1088,7 @@ void HomeMenu_PrepareDraw(void *arg0) {
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
     if (gHomeMenuIconShown != 0) {
-        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn(Engine_GetGraphics());
+        ((HomeMenu_8004D48C *)arg0)->savedLighting = Gfx_IsLightingOn(Engine_GetGraphics());
         Gfx_SetLighting(Engine_GetGraphics(), 0);
     }
     GXSetNumChans(1);
@@ -1136,7 +1165,7 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     GXSetBlendMode(1, 4, 5, 0);
     GXSetZMode(0, 3, 0);
-    TPLGetGXTexObjFromPalette(M2C_FIELD(self, void **, 0x24), texObj, 0);
+    TPLGetGXTexObjFromPalette(((void **)self)[9], texObj, 0);
     GXLoadTexObj(texObj, 0);
     GXBegin(0x80, 5, 4);
     GX_FIFO_S16_8004DD84 = -256;

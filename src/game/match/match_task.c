@@ -705,7 +705,7 @@ void MatchTask_RunSteps(u8 *arg0) {
     }
     MatchTask_RunLevel(arg0 + 0x40, lbl_1_data_16AD28, 5);
     if (MatchTask_IsInnerOver(arg0 + 0x40, 5)) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 #pragma use_lmw_stmw reset

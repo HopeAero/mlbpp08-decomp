@@ -1182,13 +1182,13 @@ void SoundSeq_StopAllExcept(s32 arg0) {
     u8 *p = ((u8 *)lbl_80236930);
     s32 i = 0;
     do {
-        if (*(s32 *)(p + 0x230) == 0 && !(*(u32 *)(p + 0x2C) & arg0) && *(s32 *)(p + 8) != 0) {
+        if (((SndChannel *)p)->owner == 0 && !(((SndChannel *)p)->flags & arg0) && ((SndChannel *)p)->id != 0) {
             SoundChannel_SetVolume(*(u16 *)(p + 4), 0);
             SoundChannel_Release(*(u16 *)(p + 4));
-            *(s32 *)(p + 8) = 0;
-            *(s32 *)(p + 0x50) = 0;
-            *(s16 *)(p + 0x12) = 0;
-            *(s16 *)(p + 0x16) = 3;
+            ((SndChannel *)p)->id = 0;
+            ((SndChannel *)p)->level = 0;
+            ((SndChannel *)p)->priority = 0;
+            ((SndChannel *)p)->releaseWait = 3;
         }
         i++;
         p += 0x254;
@@ -1206,8 +1206,8 @@ void Sound_SetChannelOwner(s32 arg0, s32 arg1) {
     u8 *p;
     if (arg0 < 0x37) {
         p = ((u8 *)lbl_80236930) + arg0 * 0x254;
-        if (p != NULL && *(u32 *)p == 0x5A5A5A5A && *(u32 *)(p + 0x250) == 0x8A8A8A8A) {
-            *(s32 *)(p + 0x230) = arg1;
+        if (p != NULL && *(u32 *)p == 0x5A5A5A5A && ((SndChannel *)p)->magicEnd == 0x8A8A8A8A) {
+            ((SndChannel *)p)->owner = arg1;
         }
     }
 }
@@ -1348,7 +1348,7 @@ void SoundSeq_SetInstrumentWave(SndChannel *p, s32 bank, s32 wave, s32 note) {
         setup.release = record->release;
         mode = 1;
     }
-    ((void (*)(void *, s32, WaveSetup80030F68 *))fn_8002716C)(p, mode, &setup);
+    ((void (*)(void *, s32, WaveSetup80030F68 *))SoundDirector_AdjustWaveSetup)(p, mode, &setup);
     p->transposeWave = setup.transpose;
     p->tuneWave = setup.tune;
     p->release = setup.release;
@@ -1388,7 +1388,7 @@ void SoundSeq_SetPlainWave(SndChannel *p, s32 bank, s32 wave) {
     setup.sustain = 0;
     setup.hold = 0;
     setup.release = 31;
-    ((void (*)(void *, s32, WaveSetup80031104 *))fn_8002716C)(p, 2, &setup);
+    ((void (*)(void *, s32, WaveSetup80031104 *))SoundDirector_AdjustWaveSetup)(p, 2, &setup);
     p->transposeWave = setup.transpose;
     p->tuneWave = setup.tune;
     p->release = setup.release;
@@ -1435,14 +1435,14 @@ s32 SoundSeq_CmdRest(SndChannel *arg0, u8 *volatile *arg1) {
 }
 
 s32 SoundSeq_CmdSetLengthAndGate(u8* arg0, u8 *volatile *arg1) {
-    *(s16*)(arg0 + 0x44) = *(*arg1)++;
-    *(s16*)(arg0 + 0x4A) = *(*arg1)++;
-    if (*(s16*)(arg0 + 0x4A) == 0) {
-        *(s16*)(arg0 + 0x48) = 0;
+    ((SndChannel *)arg0)->wait = *(*arg1)++;
+    ((SndChannel *)arg0)->gate = *(*arg1)++;
+    if (((SndChannel *)arg0)->gate == 0) {
+        ((SndChannel *)arg0)->gatePart = 0;
     } else {
-        *(s16*)(arg0 + 0x48) = (*(s16*)(arg0 + 0x4A) * *(s16*)(arg0 + 0x44)) >> 7;
-        if (*(s16*)(arg0 + 0x48) == 0) {
-            *(s16*)(arg0 + 0x48) = 1;
+        ((SndChannel *)arg0)->gatePart = (((SndChannel *)arg0)->gate * ((SndChannel *)arg0)->wait) >> 7;
+        if (((SndChannel *)arg0)->gatePart == 0) {
+            ((SndChannel *)arg0)->gatePart = 1;
         }
     }
     return 1;
@@ -1459,7 +1459,7 @@ extern void SoundSeq_SetWave(void *, u8, s32);
 s32 SoundSeq_CmdSetTempo(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
-    fn_80027198(arg0, &sp8);
+    SoundDirector_AdjustSeqTempo(arg0, &sp8);
     arg0->tempo = sp8 << 8;
     return 0;
 }
@@ -1508,7 +1508,7 @@ s32 SoundSeq_CmdSetWave(SndChannel *arg0, u8 *volatile *arg1) {
 s32 SoundSeq_CmdSetVolume(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     sp8 = *(*arg1)++;
-    fn_8002719C(arg0, &sp8);
+    SoundDirector_AdjustSeqVolume(arg0, &sp8);
     if (arg0->requestVolume != 0) {
         arg0->level = sp8 * arg0->requestVolume;
     } else {
@@ -1522,7 +1522,7 @@ s32 SoundSeq_CmdSetPan(SndChannel *arg0, u8 *volatile *arg1) {
     s32 sp8;
     arg0->fixedPan = (**arg1 >> 7) & 1;
     sp8 = (*(*arg1)++ & 0x7F) << 8;
-    fn_800271A0(arg0, &sp8);
+    SoundDirector_AdjustSeqPan(arg0, &sp8);
     arg0->pan = sp8;
     arg0->panTime = 0;
     return 0;
@@ -1858,7 +1858,7 @@ s32 SoundSeq_CmdPlayRandom(SndChannel *arg0, u8 *volatile *arg1) {
     u8 b = *(*arg1)++;
     sp8 = b;
     sp8 = b + (((SndChannel *)arg0)->soundBank << 8);
-    fn_80027184(arg0, &sp8);
+    SoundDirector_AdjustSeqRandomSound(arg0, &sp8);
     c = *(*arg1)++;
     SoundSeq_PlayFromGroup(arg0, sp8, 0xFF - c);
     return 0;
@@ -2109,14 +2109,14 @@ s32 SoundSeq_CmdAddPriority(SndChannel *arg0, u8 *volatile *arg1) {
     if (v > 0x80) {
         v -= 0x100;
     }
-    v += *(u16 *)((u8 *)arg0 + 0x12);
+    v += (u16)((SndChannel *)arg0)->priority;
     if (v > 0xFF) {
         v = 0xFF;
     }
     if (v < 0) {
         v = 0;
     }
-    *(u16 *)((u8 *)arg0 + 0x12) = (u8)v;
+    ((SndChannel *)arg0)->priority = (u8)v;
     return 0;
 }
 

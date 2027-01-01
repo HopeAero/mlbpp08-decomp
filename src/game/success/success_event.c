@@ -3175,7 +3175,7 @@ void SuccessScript_Update(u8 *arg0) {
     }
     SuccessTalk_ClearAfterScene(*(u8 **)(arg0 + 0x3C), f->b6);
     if (!f->b7) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 
@@ -4431,7 +4431,7 @@ s32 SuccessTalk_StartFinish(void) {
 
 /* Ends the task of the conversation. */
 s32 SuccessTalk_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

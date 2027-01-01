@@ -1,5 +1,6 @@
 /* Functions from 0x8001CFC4 to 0x8001D974, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -44,6 +45,20 @@ extern void *lbl_80146A48[];
 
 void *memset(void *, int, u32);
 
+/* A pane with one image (SPRD). */
+typedef struct Sprite {
+    /* 000 */ u8 pane[0xDC];
+    /* 0DC */ u8 unkDC[4];
+    /* 0E0 */ f32 unkE0;
+    /* 0E4 */ s32 unkE4;
+    /* 0E8 */ void *image;
+    /* 0EC */ f32 u0;            /* part of the texture */
+    /* 0F0 */ f32 v0;
+    /* 0F4 */ f32 u1;
+    /* 0F8 */ f32 v1;
+    /* 0FC */ f32 unkFC[4];          /* its corners in the layout */
+} Sprite;
+
 int Sprite_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == gSpriteTypeId) {
         *arg2 = arg0;
@@ -63,19 +78,19 @@ void *Sprite_Create(void *arg0) {
     u8 *p = arg0;
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_80146A48);
-    *(f32 *)(p + 0xEC) = 0.0f;
-    *(f32 *)(p + 0xF0) = 0.0f;
-    *(f32 *)(p + 0xF4) = 0.0f;
-    *(f32 *)(p + 0xF8) = 0.0f;
-    *(f32 *)(p + 0xFC) = 0.0f;
-    *(f32 *)(p + 0x100) = 0.0f;
-    *(f32 *)(p + 0x104) = 0.0f;
-    *(f32 *)(p + 0x108) = 0.0f;
+    ((Sprite *)p)->u0 = 0.0f;
+    ((Sprite *)p)->v0 = 0.0f;
+    ((Sprite *)p)->u1 = 0.0f;
+    ((Sprite *)p)->v1 = 0.0f;
+    ((Sprite *)p)->unkFC[0] = 0.0f;
+    ((Sprite *)p)->unkFC[1] = 0.0f;
+    ((Sprite *)p)->unkFC[2] = 0.0f;
+    ((Sprite *)p)->unkFC[3] = 0.0f;
     gSpriteCount++;
-    *(f32 *)(p + 0xE0) = 0.0f;
+    ((Sprite *)p)->unkE0 = 0.0f;
     ((Flags8 *)(p + 0xDC))->b7 = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
+    ((Sprite *)p)->unkE4 = 0;
+    ((Sprite *)p)->image = (void *)0;
     memset(p + 0xEC, 0, 0x10);
     memset(p + 0xFC, 0, 0x10);
     return p;
@@ -122,7 +137,7 @@ extern "C" u32 __cvt_fp2unsigned(f32);
 #pragma optimize_for_size on
 /* The rectangle comes from the picture size and pivot; the UVs are divided by the texture size rounded up to a power of two. */
 extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
-    *(u8 **)(arg0 + 0xE8) = arg1;
+    ((Sprite *)arg0)->image = (void *)arg1;
     if (arg1 != 0) {
         s16 x0 = *(s16 *)(arg1 + 0x10);
         s16 y0 = *(s16 *)(arg1 + 0x12);
@@ -136,7 +151,7 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
         rect.y0 = fy0;
         rect.x1 = fx1;
         rect.y1 = fy1;
-        *(Rect4_D25C *)(arg0 + 0xFC) = rect;
+        *(Rect4_D25C *)((Sprite *)arg0)->unkFC = rect;
         tex = *(u16 **)(arg1 + 8);
         if (tex != 0) {
             s32 u1;
@@ -167,10 +182,10 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
                 expH++;
             }
             texH = __cvt_fp2unsigned((f32)pow(2.0, (f32)expH));
-            *(f32 *)(arg0 + 0xEC) = (f32)u0 / (f32)texW;
-            *(f32 *)(arg0 + 0xF0) = (f32)v0 / (f32)texH;
-            *(f32 *)(arg0 + 0xF4) = (f32)u1 / (f32)texW;
-            *(f32 *)(arg0 + 0xF8) = (f32)v1 / (f32)texH;
+            ((Sprite *)arg0)->u0 = (f32)u0 / (f32)texW;
+            ((Sprite *)arg0)->v0 = (f32)v0 / (f32)texH;
+            ((Sprite *)arg0)->u1 = (f32)u1 / (f32)texW;
+            ((Sprite *)arg0)->v1 = (f32)v1 / (f32)texH;
         }
         {
             Res8001D25C **slot = (Res8001D25C **)(arg0 + 0xE4);

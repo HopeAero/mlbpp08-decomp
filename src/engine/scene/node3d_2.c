@@ -19,7 +19,7 @@ typedef struct Unk800144B0 {
     f32 scaleX;
     f32 scaleY;
     f32 scaleZ;
-    u8 unk_0x6C[4];
+    f32 scaleW;
     u8 flags;
 } Unk800144B0;
 
@@ -36,7 +36,7 @@ typedef struct Unk80013E34 {
     f32 scaleX;
     f32 scaleY;
     f32 scaleZ;
-    u8 unk_0x6C[4];
+    f32 scaleW;
     u8 flags;
 } Unk80013E34;
 
@@ -48,13 +48,13 @@ extern void *lbl_80146738[];
 void FileList_Update(void *);
 void FileLoader_Release(s32, s32);
 
-typedef struct Slot80013B94 {
+typedef struct FileListSlot {
     u8 requested : 1;
     u8 loaded : 1;
     u8 unk0_0 : 6;
     u8 pad1[3];
     s32 fileId;
-} Slot80013B94;
+} FileListSlot;
 
 typedef struct Flags80013B94 {
     u8 pad[0x35];
@@ -62,24 +62,24 @@ typedef struct Flags80013B94 {
     u8 unk35_0 : 7;
 } Flags80013B94;
 
-typedef struct Obj80013AE0 {
+typedef struct FileList {
     void *vtbl;
     u8 pad4[0x31];
     u8 loading : 1;
     u8 unk35_0 : 7;
     u8 pad36[2];
-    Slot80013B94 slots[20];
+    FileListSlot slots[20];
     u32 count;
-} Obj80013AE0;
+} FileList;
 
 extern s32 gNode3DCount;
 extern void *memset(void *, int, u32);
 
 void *FileList_New(s32 arg0) {
-    Obj80013AE0 *p = Memory_New(0xDC);
+    FileList *p = Memory_New(0xDC);
     if (p != 0) {
         UpdateTask_Create(p);
-        p->vtbl = ((u8 *)lbl_80146738);
+        p->vtbl = (void *)lbl_80146738;
         memset(p->slots, 0, sizeof(p->slots));
         p->count = 0;
         p->loading = 0;
@@ -97,7 +97,7 @@ void fn_800139E4(void *arg0, s32 arg1) {
 }
 
 /* Adds a file to a list of files to load, twenty at most. */
-void FileList_AddFile(Obj80013AE0 *arg0, s32 file) {
+void FileList_AddFile(FileList *arg0, s32 file) {
     u32 n;
 
     if (arg0->loading) {
@@ -121,17 +121,17 @@ void FileList_SetLoading(void *arg0, s32 arg1) {
 }
 
 s32 FileList_IsLoading(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x35) >> 7U) & 1;
+    return ((FileList *)arg0)->loading;
 }
 
 void FileList_FreeAll(void *arg0) {
-    Slot80013B94 *p;
+    FileListSlot *p;
     u32 i;
 
-    p = (Slot80013B94 *)((u8 *)arg0 + 0x38);
+    p = (FileListSlot *)((u8 *)arg0 + 0x38);
     i = 0;
     ((Flags80013B94 *)arg0)->loading = 0;
-    for (; i < M2C_FIELD(arg0, u32 *, 0xD8); p++, i++) {
+    for (; i < ((FileList *)arg0)->count; p++, i++) {
         if (p->requested) {
             FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
             p->requested = 0;
@@ -152,12 +152,12 @@ void *FileList_Delete(void *arg0, s32 arg1) {
     u32 off;
 
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80146738);
+        ((FileList *)arg0)->vtbl = lbl_80146738;
         ((B13AE0 *)((u8 *)arg0 + 0x35))->b0 = 0;
-        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xD8); off += 8, i++) {
+        for (i = 0, off = 0; i < ((FileList *)arg0)->count; off += 8, i++) {
             p = (u8 *)arg0 + off;
             if (((B13AE0 *)(p + 0x38))->b0) {
-                FileLoader_Release((s32)Engine_GetFiles(), M2C_FIELD(p, s32 *, 0x3C));
+                FileLoader_Release((s32)Engine_GetFiles(), ((FileList *)p)->slots[0].fileId);
                 ((B13AE0 *)(p + 0x38))->b0 = 0;
             }
         }
@@ -172,12 +172,12 @@ void *FileList_Delete(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw reset
 void FileList_End(void *arg0) {
     u32 i;
-    Slot80013B94 *p;
+    FileListSlot *p;
 
     i = 0;
-    p = (Slot80013B94 *)((u8 *)arg0 + 0x38);
+    p = (FileListSlot *)((u8 *)arg0 + 0x38);
     ((Flags80013B94 *)arg0)->loading = 0;
-    for (; i < M2C_FIELD(arg0, u32 *, 0xD8); p++, i++) {
+    for (; i < ((FileList *)arg0)->count; p++, i++) {
         if (p->requested) {
             FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
             p->requested = 0;
@@ -186,7 +186,7 @@ void FileList_End(void *arg0) {
 }
 
 void FileList_Update(void *);
-void fn_80013C1C(void *arg0) {
+void FileList_OnUpdate(void *arg0) {
     FileList_Update(arg0);
 }
 typedef struct {
@@ -543,7 +543,7 @@ void Node3D_SetUniformScale(Unk80013E34 *arg0, f32 scale) {
     arg0->scaleX = vec[0];
     arg0->scaleY = vec[1];
     arg0->scaleZ = vec[2];
-    M2C_FIELD(arg0, f32 *, 0x6C) = vec[3];
+    arg0->scaleW = vec[3];
     p->b = 1;
     if (0.0f != arg0->rotX || 0.0f != arg0->rotY || 0.0f != arg0->rotZ) {
         p->c = 1;
@@ -573,7 +573,7 @@ void Node3D_SetChanged(Unk80013E34 *arg0, s32 arg1) {
 }
 
 s32 Node3D_IsChanged(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x70) >> 6U) & 1;
+    return (((Unk80013E34 *)arg0)->flags >> 6U) & 1;
 }
 
 void Node3D_SetIgnoreParent(void *arg0, s32 arg1) {
@@ -679,7 +679,7 @@ void *Node3D_Init(void *arg0) {
     void Node_SetDrawPass(void *, s32);
     Node_80014BE8 *self = arg0;
     Node_Init(self);
-    self->vtbl = ((u8 *)lbl_80146758);
+    self->vtbl = (void *)lbl_80146758;
     self->position.x = self->position.y = self->position.z = 0.0f;
     self->position.w = 1.0f;
     self->rotation.x = self->rotation.y = self->rotation.z = 0.0f;
@@ -892,10 +892,10 @@ void Node3D_ClearChanged(void *arg0) {
         u8 b1 : 1;
         u8 b0 : 1;
     } f;
-    *(u8 *)&f = M2C_FIELD(arg0, u8 *, 0x70);
+    *(u8 *)&f = ((Unk80013E34 *)arg0)->flags;
     f.b6 = 0;
     f.b3 = 0;
-    M2C_FIELD(arg0, u8 *, 0x70) = *(u8 *)&f;
+    ((Unk80013E34 *)arg0)->flags = *(u8 *)&f;
 }
 #pragma cplusplus on
 typedef struct Vec4_8001537C { f32 x, y, z, w; } Vec4_8001537C;
@@ -1019,7 +1019,7 @@ extern void Node_SetVisible(void *, s32);
 extern void Node_DrawEntry(void *);
 extern void Node_DrawChildren(void *);
 void *lbl_80146738[8] = {
-    0, 0, (void *)FileList_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_80013C1C, (void *)FileList_End, 0
+    0, 0, (void *)FileList_Delete, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)FileList_OnUpdate, (void *)FileList_End, 0
 };
 void *lbl_80146758[16] = {
     0, 0, (void *)Node3D_Destroy, (void *)Node3D_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,

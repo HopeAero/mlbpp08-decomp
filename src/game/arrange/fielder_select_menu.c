@@ -591,7 +591,7 @@ void *ArrangeSave_Destroy(void *arg0, s32 arg1) {
 /* Asks for the end of the job that saves the Arrange teams. */
 void ArrangeSave_Stop(void) {
     if (ArrangeSave_Get() != 0) {
-        fn_800224D4(ArrangeSave_Get(), 1);
+        UpdateTask_SetFinished(ArrangeSave_Get(), 1);
     }
 }
 

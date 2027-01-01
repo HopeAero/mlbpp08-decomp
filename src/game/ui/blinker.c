@@ -153,7 +153,7 @@ extern "C" void *MenuBackground_Destroy(void *arg0, s32 arg1) {
 
 #pragma optimize_for_size reset
 void MenuBackground_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 #pragma ppc_iro_level 1
 #pragma cplusplus on

@@ -122,11 +122,11 @@ extern "C" void *Task_Destroy(void *arg0, s32 arg1) {
     Task *next;
     Task *node;
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        ((Task *)arg0)->tag = 0;
         gTaskCount--;
         if (arg0 != NULL) {
-            node = (Task *)M2C_FIELD(arg0, void **, 0x20);
-            M2C_FIELD(arg0, void **, 0) = lbl_8020FC74;
+            node = (Task *)((Task *)arg0)->child;
+            ((Task *)arg0)->vtbl = lbl_8020FC74;
             while (node != NULL) {
                 next = (Task *)node->next;
                 if (node->autoDelete) {
@@ -160,7 +160,7 @@ extern "C" void *Task_Start(void *arg0, void *arg1, s32 arg2) {
         return NULL;
     }
     if (arg0 == 0) valid = 0;
-    else valid = 0x5461736B == M2C_FIELD(arg0, s32 *, 0x24);
+    else valid = 0x5461736B == ((Task *)arg0)->tag;
     if (valid != 0) return arg0;
     return NULL;
 }
@@ -358,15 +358,15 @@ restart:
 
 /* Paused tasks do not run on Task_Update; calls nest with Task_Resume. */
 void Task_Pause(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) + 1);
+    ((Task *)arg0)->pauseCount = (s32) (((Task *)arg0)->pauseCount + 1);
 }
 
 void Task_Resume(void *arg0) {
     s32 temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_r4 = ((Task *)arg0)->pauseCount;
     if (temp_r4 > 0) {
-        M2C_FIELD(arg0, s32 *, 0x2C) = (s32) (temp_r4 - 1);
+        ((Task *)arg0)->pauseCount = (s32) (temp_r4 - 1);
     }
 }
 
@@ -374,7 +374,7 @@ extern s32 gTaskTypeTag;
 #pragma cplusplus on
 extern "C" s32 Task_OnMessage(Obj8006270C *arg0, void *arg1) {
     s32 sp8;
-    if (M2C_FIELD(arg1, s32 *, 4) != 7) {
+    if (((s32 *)arg1)[1] != 7) {
         return 0;
     }
     arg0->vf0C(&gTaskTypeTag, &sp8);
@@ -387,8 +387,8 @@ extern "C" void *TaskNode_Destroy(void *arg0, s32 arg1) {
     Task *next;
     Task *node;
     if (arg0 != NULL) {
-        node = (Task *)M2C_FIELD(arg0, void **, 0x20);
-        M2C_FIELD(arg0, void **, 0) = lbl_8020FC74;
+        node = (Task *)((Task *)arg0)->child;
+        ((Task *)arg0)->vtbl = lbl_8020FC74;
         while (node != NULL) {
             next = (Task *)node->next;
             if (node->autoDelete) {

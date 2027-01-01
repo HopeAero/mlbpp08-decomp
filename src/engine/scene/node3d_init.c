@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gNode3DType;
-void fn_800155DC(void) {
+void Node3D_InitTypeId(void) {
     gNode3DType = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_800155DC_ctor)(void) = fn_800155DC;
+__declspec(section ".ctors") static void (*const Node3D_InitTypeId_ctor)(void) = Node3D_InitTypeId;
 #pragma force_active reset

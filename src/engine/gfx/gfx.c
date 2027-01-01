@@ -220,7 +220,7 @@ s32 Remote_IsKnownDevice(Unk8003E330 *arg0) {
 
 void Remote_StartRumble(Remote *arg0, s32 arg1) {
     arg0->rumbleKind = arg1;
-    arg0->script = (RumblePattern *)fn_80010CC0(arg1);
+    arg0->script = (RumblePattern *)RumblePattern_Get(arg1);
     arg0->pos = 0;
     arg0->timer = 0;
 }
@@ -464,11 +464,11 @@ Unk800423CC *DisplayListBuffer_Destroy(Unk800423CC *arg0, s32 arg1) {
     u32 i;
     s32 offset;
     if (arg0 != NULL) {
-        arg0->vtbl = ((u8 *)lbl_80155D58);
+        arg0->vtbl = (void *)lbl_80155D58;
         Gfx_WaitDrawDone(Engine_GetGraphics());
         if (arg0->entries != 0) {
             for (i = 0, offset = 0; i < (u32)arg0->count; offset += 12, i++) {
-                Memory_Free((void *)(M2C_FIELD((u8 *)arg0->entries + offset, s32 *, 4)));
+                Memory_Free((void *)(((Unk800423CCEntry *)((u8 *)arg0->entries + offset))->data));
             }
             if (arg0->entries != 0) {
                 Memory_DeleteArray(arg0->entries);

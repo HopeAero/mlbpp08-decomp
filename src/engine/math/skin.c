@@ -38,10 +38,10 @@ extern "C" {
 #pragma pop
 
 extern void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t);
-extern s32 fn_800570A0(s32 arg0, s32 arg1);
-extern s32 fn_800570E0(s32 arg0, s32 arg1);
-extern s32 fn_80057120(s32 arg0, s32 arg1);
-extern s32 fn_80057160(s32 arg0, s32 arg1);
+extern s32 AnimTrack2C_Destroy(s32 arg0, s32 arg1);
+extern s32 AnimTrack14_Destroy(s32 arg0, s32 arg1);
+extern s32 AnimTrack30_Destroy(s32 arg0, s32 arg1);
+extern s32 AnimTrack18_Destroy(s32 arg0, s32 arg1);
 extern s32 SkinBase_Destroy(s32 arg0, s32 arg1);
 extern s32 Skin_Destroy(s32 arg0, s32 arg1);
 
@@ -183,28 +183,28 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->unk14C = 0;
 }
 
-s32 fn_800570A0(s32 arg0, s32 arg1) {
+s32 AnimTrack2C_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 fn_800570E0(s32 arg0, s32 arg1) {
+s32 AnimTrack14_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 fn_80057120(s32 arg0, s32 arg1) {
+s32 AnimTrack30_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 fn_80057160(s32 arg0, s32 arg1) {
+s32 AnimTrack18_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -517,10 +517,10 @@ void Skin_CalcBoneMatrices(Skin *skin, Matrix_800579D0 *src) {
 
 void *lbl_80156940[3] = { 0, 0, (void *)Skin_Destroy };
 void *lbl_8015694C[3] = { 0, 0, (void *)SkinBase_Destroy };
-void *lbl_80156958[6] = { 0, 0, (void *)fn_80057160, (void *)AnimKeys_FindScaledPair, (void *)fn_8005810C, (void *)fn_800581AC };
-void *lbl_80156970[6] = { 0, 0, (void *)fn_80057120, (void *)AnimKeys_FindScaledPair, (void *)fn_800581C0, (void *)fn_8005821C };
-void *lbl_80156988[6] = { 0, 0, (void *)fn_800570E0, (void *)AnimKeys_FindScaledPair, (void *)fn_80058230, (void *)fn_800582B8 };
-void *lbl_801569A0[6] = { 0, 0, (void *)fn_800570A0, (void *)AnimKeys_FindScaledPair, (void *)fn_800582CC, (void *)fn_80058328 };
+void *lbl_80156958[6] = { 0, 0, (void *)AnimTrack18_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack18_UseKey, (void *)AnimTrack18_GetKey };
+void *lbl_80156970[6] = { 0, 0, (void *)AnimTrack30_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack30_UseKey, (void *)AnimTrack30_GetKey };
+void *lbl_80156988[6] = { 0, 0, (void *)AnimTrack14_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack14_UseKey, (void *)AnimTrack14_GetKey };
+void *lbl_801569A0[6] = { 0, 0, (void *)AnimTrack2C_Destroy, (void *)AnimKeys_FindScaledPair, (void *)AnimTrack2C_UseKey, (void *)AnimTrack2C_GetKey };
 u32 lbl_802B5740[12];
 s8 lbl_8031AEAC;
 void * lbl_8031AEA8;

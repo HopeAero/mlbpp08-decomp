@@ -3,10 +3,10 @@
 #include "common.h"
 extern s32 gProjectedShadowShaderTypeTag;
 
-void fn_8000E18C(void) {
+void ProjectedShadowShader_InitTypeId(void) {
     gProjectedShadowShaderTypeTag = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_8000E18C_ctor)(void) = fn_8000E18C;
+__declspec(section ".ctors") static void (*const ProjectedShadowShader_InitTypeId_ctor)(void) = ProjectedShadowShader_InitTypeId;
 #pragma force_active reset

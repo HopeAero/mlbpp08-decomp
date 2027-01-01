@@ -395,7 +395,7 @@ void SuccessStatusPanel_UpdateMove(void * p_) {
         if (*(s16 *)(p + 0x56) >= 0x80) {
             *(s16 *)(p + 0x56) = 0x80;
             if ((s8)p[0x54] == -2) {
-                fn_800224D4(p, 1);
+                UpdateTask_SetFinished(p, 1);
             } else {
                 SuccessStatusPanel_Hide(p);
             }

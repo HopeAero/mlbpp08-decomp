@@ -347,7 +347,7 @@ void *PolygonRender_Init(void *arg0) {
     ModelRender_Init();
     *(void **)arg0 = ((s32 *)lbl_80156768);
     gPolygonRenderCount += 1;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    ((s32 *)arg0)[4] = 0;
     return arg0;
 }
 

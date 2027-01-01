@@ -980,7 +980,7 @@ void SuccessSettings_WaitExit(void *arg0)
 {
   if (((u32) SuccessSettings_Slide(arg0)) != 1)
   {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     gSuccessPhase = (((s8) ((SuccessSettings *)arg0)->unk1AC) != 0) ? (3) : (4);
   }
 }
@@ -1510,7 +1510,7 @@ u32 SuccessSettings_ReadButtons(void *arg0_) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80010CB8(...);
+extern "C" s32 Pad_SetRumblePaused(...);
 extern "C" s32 PadManager_GetMergedPad(...);
 /* Changes the marked setting or opens its window. */
 u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
@@ -1561,11 +1561,11 @@ u32 SuccessSettings_Select(u8 * arg0_, s32 unused1) {
                 Sound_Post(0x1004);
                 lbl_1_bss_E7B0[7] = (lbl_1_bss_E7B0[7] ^ 1) & 1;
                 if (lbl_1_bss_E7B0[7] != 0) {
-                    ((s32 (*)(s32, s32))fn_80010CB8)((s32)(((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0))), (s32)(1));
+                    ((s32 (*)(s32, s32))Pad_SetRumblePaused)((s32)(((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0))), (s32)(1));
                     ((V *)((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0)))->v5C(5);
                 } else {
                     ((V *)((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0)))->v5C(0);
-                    ((s32 (*)(s32, s32))fn_80010CB8)((s32)(((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0))), (s32)(0));
+                    ((s32 (*)(s32, s32))Pad_SetRumblePaused)((s32)(((s32 (*)(s32, s32))PadManager_GetMergedPad)((s32)(((s32 (*)(void))Engine_GetPad)()), (s32)(0))), (s32)(0));
                 }
                 p->dirty = 1;
             }
@@ -1857,7 +1857,7 @@ extern u32 SuccessTraining_Play(void *);
 /* Runs the training session and closes it at the end. */
 void SuccessTraining_Update(void *arg0) {
     if (SuccessTraining_Play(arg0) == 1) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 

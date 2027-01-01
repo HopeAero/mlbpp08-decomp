@@ -1,14 +1,15 @@
 /* Functions from 0x8000A594 to 0x8000AC60. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/file/types.h"
 #include "engine/memory.h"
 
 /* Surf: 0x58 bytes. */
 typedef struct Surf {
     /* 00 */ void *vtable;
-    /* 04 */ u32 unk4;
+    /* 04 */ u32 count;
     u8 pad8[0x10];
-    /* 18 */ s32 unk18;
+    /* 18 */ s32 parts;         /* PicturePart */
     u8 pad1C[0x3C];
 } Surf;
 /* not from their header: this file has another function of it with other types */
@@ -20,8 +21,8 @@ void Surf_SetPalettes(u32 *, u32, u32);
 void Surf_SetQuadColor(void *, s32, u8, u8, u8, u8);
 void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
 void Surf_SetTextures(u32 *, u32, u32);
-s32 fn_8000AC50(void);
-s32 fn_8000AC58(void);
+s32 NullPad_IsButtonOrStickRepeating(void);
+s32 NullPad_IsRepeating(void);
 #ifdef __cplusplus
 }
 #endif
@@ -94,11 +95,11 @@ void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 
 void *Surf_Destroy(void *arg0, s32 arg1) {
     void *child;
     if (arg0 != 0) {
-        child = M2C_FIELD(arg0, void **, 0x18);
+        child = (void *)((Surf *)arg0)->parts;
         ((Surf *)arg0)->vtable = lbl_80145ED8;
         if (child != 0) {
             Memory_DeleteArray(child);
-            M2C_FIELD(arg0, void **, 0x18) = NULL;
+            ((Surf *)arg0)->parts = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -118,30 +119,30 @@ void Surf_SetQuadUv(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5
     s32 temp_r9;
 
     temp_r9 = arg1 * 0x1C;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s16 *, 0xC) = arg2;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s16 *, 0xE) = arg3;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s16 *, 0x10) = arg4;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s16 *, 0x12) = arg5;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->u0 = arg2;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->v0 = arg3;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->u1 = arg4;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->v1 = arg5;
 }
 
 void Surf_SetQuadPos(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_r8;
 
     temp_r8 = arg1 * 0x1C;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 4) = arg2;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 6) = arg3;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 8) = arg2 + (M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 0x10) - M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 0xC));
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 0xA) = arg3 + (M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 0x12) - M2C_FIELD((((Surf *)arg0)->unk18 + temp_r8), s16 *, 0xE));
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->left = arg2;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->top = arg3;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->right = arg2 + (((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->u1 - ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->u0);
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->bottom = arg3 + (((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->v1 - ((PicturePart *)(((Surf *)arg0)->parts + temp_r8))->v0);
 }
 
 void Surf_SetQuadColor(void *arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5) {
     s32 temp_r9;
 
     temp_r9 = arg1 * 0x1C;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s8 *, 0x14) = arg2;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s8 *, 0x15) = arg3;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s8 *, 0x16) = arg4;
-    M2C_FIELD((((Surf *)arg0)->unk18 + temp_r9), s8 *, 0x17) = arg5;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->r = arg2;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->g = arg3;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->b = arg4;
+    ((PicturePart *)(((Surf *)arg0)->parts + temp_r9))->a = arg5;
 }
 #pragma dont_inline reset
 typedef struct { s32 pad0; s16 x0, y0, x1, y1, u0, v0, u1, v1; u8 pad14[4]; u8 t0, t1; u8 pad1A[2]; } PartA8F4;
@@ -188,17 +189,17 @@ void Surf_SetQuad(void *arg0, s32 index, u8 a, u8 b, s32 x, s32 y, s32 u, s32 v,
 #pragma pop
 
 void Surf_SetQuadArea(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s16 arg6, s16 arg7, s32 arg8) {
-    s32 temp_r11 = ((Surf *)arg0)->unk18 + arg1 * 0x1C;
-    Surf_SetQuad(arg0, arg1, M2C_FIELD(temp_r11, u8 *, 0x18), M2C_FIELD(temp_r11, u8 *, 0x19), arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+    s32 temp_r11 = ((Surf *)arg0)->parts + arg1 * 0x1C;
+    Surf_SetQuad(arg0, arg1, ((PicturePart *)temp_r11)->texture, ((PicturePart *)temp_r11)->palette, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
 }
 
 void Surf_SetAllUv(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     u32 i;
-    for (i = 0; i < ((Surf *)arg0)->unk4; i++) {
-        M2C_FIELD((((Surf *)arg0)->unk18 + i * 0x1C), s16 *, 0xC) = arg1;
-        M2C_FIELD((((Surf *)arg0)->unk18 + i * 0x1C), s16 *, 0xE) = arg2;
-        M2C_FIELD((((Surf *)arg0)->unk18 + i * 0x1C), s16 *, 0x10) = arg3;
-        M2C_FIELD((((Surf *)arg0)->unk18 + i * 0x1C), s16 *, 0x12) = arg4;
+    for (i = 0; i < ((Surf *)arg0)->count; i++) {
+        ((PicturePart *)(((Surf *)arg0)->parts + i * 0x1C))->u0 = arg1;
+        ((PicturePart *)(((Surf *)arg0)->parts + i * 0x1C))->v0 = arg2;
+        ((PicturePart *)(((Surf *)arg0)->parts + i * 0x1C))->u1 = arg3;
+        ((PicturePart *)(((Surf *)arg0)->parts + i * 0x1C))->v1 = arg4;
     }
 }
 
@@ -211,15 +212,15 @@ void Surf_SetAllAlpha(Container *p, u8 value) { u32 i; for (i = 0; i < p->count;
 #pragma use_lmw_stmw on
 void Surf_SetAllQuads(void *arg0, u8 arg1, u8 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8, s32 arg9) {
     u32 i;
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 4); i++) {
+    for (i = 0; i < ((Surf *)arg0)->count; i++) {
         Surf_SetQuad(arg0, i, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
     }
 }
 #pragma pop
 
-s32 fn_8000AC50(void) { return 0; }
+s32 NullPad_IsButtonOrStickRepeating(void) { return 0; }
 
-s32 fn_8000AC58(void) { return 0; }
+s32 NullPad_IsRepeating(void) { return 0; }
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
 void *lbl_80145ED8[4] = { 0, 0, (void *)Surf_Destroy, 0 };

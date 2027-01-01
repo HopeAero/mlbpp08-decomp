@@ -587,7 +587,7 @@ void PracticeTask_RunSteps(u8 *arg0) {
     }
     PracticeTask_RunLevel(arg0 + 0x3c, lbl_1_data_16A760, 5);
     if (PracticeTask_IsInnerOver(arg0 + 0x3c, 5) != 0) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 #pragma use_lmw_stmw reset

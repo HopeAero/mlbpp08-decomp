@@ -3,6 +3,17 @@
 #include "engine/sound/types.h"
 #include "engine/sound/sound_engine.h"
 
+/* The volumes of the options, from 0 to 3. */
+typedef struct SoundLevels {
+    s32 voice;
+    s32 unk4;
+    s32 unk8;
+    s32 crowd;
+    s32 cheering;
+    s32 unk14;
+} SoundLevels;
+
+
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
 
 extern void *lbl_80153950[];
@@ -81,7 +92,7 @@ void SoundLevels_SetVoice(s32 arg0) {
         if (value > 3) {
             value = 3;
         }
-        M2C_FIELD(gSoundLevels, s32 *, 0) = value;
+        ((SoundLevels *)gSoundLevels)->voice = value;
     }
 }
 
@@ -98,7 +109,7 @@ void fn_80023FF8(s32 arg0) {
         if (var_r3 > 3) {
             var_r3 = 3;
         }
-        M2C_FIELD(gSoundLevels, s32 *, 4) = var_r3;
+        ((SoundLevels *)gSoundLevels)->unk4 = var_r3;
     }
 }
 
@@ -115,7 +126,7 @@ void fn_8002402C(s32 arg0) {
         if (var_r3 > 3) {
             var_r3 = 3;
         }
-        M2C_FIELD(gSoundLevels, s32 *, 8) = var_r3;
+        ((SoundLevels *)gSoundLevels)->unk8 = var_r3;
     }
 }
 
@@ -128,12 +139,12 @@ void SoundLevels_SetCrowd(s32 arg0) {
         if (arg0 > 3) {
             arg0 = 3;
         }
-        M2C_FIELD(gSoundLevels, s32 *, 0xC) = arg0;
+        ((SoundLevels *)gSoundLevels)->crowd = arg0;
         state = PhraseStream_FindCurrentPhrase();
         if (state == 0x3C3C || state == 0x3C3E || state == 0x3C14 || state == 0x3C03 || state == 0x3C06) {
             return;
         }
-        if (lbl_8031AC10 != 0 && M2C_FIELD(gSoundMatchSetup, s32 *, 0x1C) != -1) {
+        if (lbl_8031AC10 != 0 && ((s32 *)gSoundMatchSetup)[7] != -1) {
             if (arg0 == 0) {
                 for (arg0 = 0x2084; arg0 < 0x20D2; arg0++) {
                     if (SoundEngine_GetPlayState(arg0)) {
@@ -156,12 +167,12 @@ void SoundLevels_SetCheering(s32 arg0) {
         if (arg0 > 3) {
             arg0 = 3;
         }
-        M2C_FIELD(gSoundLevels, s32 *, 0x10) = arg0;
+        ((SoundLevels *)gSoundLevels)->cheering = arg0;
         state = PhraseStream_FindCurrentPhrase();
         if (state == 0x3C3C || state == 0x3C3E || state == 0x3C14 || state == 0x3C03 || state == 0x3C06) {
             return;
         }
-        if (lbl_8031AC10 != 0 && M2C_FIELD(gSoundMatchSetup, s32 *, 0x1C) != -1) {
+        if (lbl_8031AC10 != 0 && ((s32 *)gSoundMatchSetup)[7] != -1) {
             if (arg0 == 0) {
                 SoundEngine_PostOrder(0x407, 0, 2, 0);
             } else if (PhraseStream_FindCurrentPhrase() == 0) {
@@ -185,11 +196,11 @@ void SoundDirector_SetMatchSetup(void *arg0_) {
     M2C_UNK memcpy(u8 *, s32, M2C_UNK);
     extern u8 gSoundMatchSetup[36];
     memcpy(gSoundMatchSetup, arg0, 0x24);
-    if ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 4) == 0) {
-        M2C_FIELD(&gSoundMatchSetup, s32 *, 4) = 0x41;
+    if ((s32) ((s32 *)gSoundMatchSetup)[1] == 0) {
+        ((s32 *)gSoundMatchSetup)[1] = 0x41;
     }
-    if ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 8) == 0) {
-        M2C_FIELD(&gSoundMatchSetup, s32 *, 8) = 0x41;
+    if ((s32) ((s32 *)gSoundMatchSetup)[2] == 0) {
+        ((s32 *)gSoundMatchSetup)[2] = 0x41;
     }
 }
 
@@ -274,7 +285,7 @@ s32 SoundLevels_ApplyVolume(s32 kind, s32 *volume) {
 
 #pragma dont_inline on
 s32 fn_80024544(void) {
-    if (!(M2C_FIELD(&gSoundSituation, s32 *, 0x20) & 1) && ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 8) != 0x1F) && ((s32) M2C_FIELD(&gSoundMatchSetup, s32 *, 8) != 0x20)) {
+    if (!(((Unk80236890 *)gSoundSituation)->half & 1) && ((s32) ((s32 *)gSoundMatchSetup)[2] != 0x1F) && ((s32) ((s32 *)gSoundMatchSetup)[2] != 0x20)) {
         return 0;
     }
     return 1;
@@ -1776,12 +1787,12 @@ void SoundEngine_CreateStreams(void) {
 
 /* Default option levels: 3, 2, 2, 3, 3 (and 3 in the sixth slot). */
 void SoundLevels_Reset(void) {
-    M2C_FIELD(gSoundLevels, s32 *, 0) = 3;
-    M2C_FIELD(gSoundLevels, s32 *, 4) = 2;
-    M2C_FIELD(gSoundLevels, s32 *, 8) = 2;
-    M2C_FIELD(gSoundLevels, s32 *, 0xC) = 3;
-    M2C_FIELD(gSoundLevels, s32 *, 0x10) = 3;
-    M2C_FIELD(gSoundLevels, s32 *, 0x14) = 3;
+    ((SoundLevels *)gSoundLevels)->voice = 3;
+    ((SoundLevels *)gSoundLevels)->unk4 = 2;
+    ((SoundLevels *)gSoundLevels)->unk8 = 2;
+    ((SoundLevels *)gSoundLevels)->crowd = 3;
+    ((SoundLevels *)gSoundLevels)->cheering = 3;
+    ((SoundLevels *)gSoundLevels)->unk14 = 3;
 }
 extern char lbl_80153878[12];
 extern char lbl_80153884[12];
@@ -2132,7 +2143,7 @@ void SoundDirector_FilterOrder(s32 arg0, u32 *arg1) {
  next = KssStream_GetPlayingPhrase(1);
  if (((u32)(next - 0xDAF4) <= 1U || next == 0xCB18 || next == 0xDAF7 || next == 0xDAF9)) { *arg1 = 0; return; }
  for (i = 0; i < 48; i++) {
- entry = M2C_FIELD(lbl_8023FD68, s32 *, i * 0x38);
+ entry = *(s32 *)((u8 *)lbl_8023FD68 + i * 0x38);
 if (entry != 0 && ((u32)(entry - 0xDAF4) <= 1U || entry == 0xCB18 || entry == 0xDAF7 || entry == 0xDAF9)) { *arg1 = 0; return; }
  }
  }
@@ -2268,7 +2279,7 @@ void fn_8002670C(void) {
 
 }
 
-void fn_80026710(void) {
+void SoundDirector_OnKssEnd(void) {
 
 }
 
@@ -2297,16 +2308,16 @@ void fn_80026780(s32 arg0, void *arg1) {
     if (arg0 == 0x3C07) goto type;
     return;
 dimensions:
-    M2C_FIELD(arg1, s32 *, 0xC) = 0x20000;
-    M2C_FIELD(arg1, s32 *, 0x10) = 0x20000;
+    ((s32 *)arg1)[3] = 0x20000;
+    ((s32 *)arg1)[4] = 0x20000;
     return;
 type:
-    M2C_FIELD(arg1, s32 *, 0) = 4;
+    ((s32 *)arg1)[0] = 4;
 }
 
-int fn_800267C0(void) { return 1; }
+int SoundDirector_CanStartPhrase(void) { return 1; }
 
-s32 fn_800267C8(s32 arg0, s32 arg1) {
+s32 SoundDirector_CanFadeOutPhrase(s32 arg0, s32 arg1) {
     extern s32 lbl_8031AC44;
     if (arg1 == 0x3C53) {
         if (lbl_8031AC44 == 0x3C54) {
@@ -2363,7 +2374,7 @@ void SoundDirector_AdjustPhraseVolume(s32 id, s32 *a, s32 *b) {
     *b = (*b << 8) >> 8;
 }
 
-void fn_80026A20(void) {
+void SoundDirector_AdjustPhrasePitch(void) {
 
 }
 
@@ -2415,7 +2426,7 @@ void SoundDirector_Update(void) {
     }
     if (SoundDirector_CanPlayCheer() != 0) {
         if (lbl_8031AC10 != 0) {
-            if (PhraseStream_FindCurrentPhrase() == 0 && M2C_FIELD(gSoundLevels, s32 *, 0x10) != 0) {
+            if (PhraseStream_FindCurrentPhrase() == 0 && ((SoundLevels *)gSoundLevels)->cheering != 0) {
                 if (lbl_8031AC14 != 0) {
                     SoundEngine_QueueEvent(lbl_8031AC14, 0, 0, 0);
                 } else {
@@ -2492,7 +2503,7 @@ static inline void add80026D28(s32 *value, s32 *extra) {
 #pragma auto_inline off
 #pragma dont_inline off
 void SoundDirector_AdjustEffectVolume(void *arg0, s32 *a, s32 *b) {
-    s32 id = M2C_FIELD(arg0, s32 *, 8);
+    s32 id = ((SndChannel *)arg0)->id;
     s32 playing;
     s32 swap;
     s32 extra;
@@ -2613,7 +2624,7 @@ s32 fn_80027134(void) {
     return 0;
 }
 
-void fn_8002716C(void) {
+void SoundDirector_AdjustWaveSetup(void) {
 
 }
 
@@ -2637,7 +2648,7 @@ void fn_80027180(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
 
 }
 
-void fn_80027184(void *arg0, s32 *arg1) {
+void SoundDirector_AdjustSeqRandomSound(void *arg0, s32 *arg1) {
 
 }
 
@@ -2651,15 +2662,15 @@ void fn_8002718C(void) {
 
 s32 fn_80027190(void *arg0, u16 * *arg1, s32 *arg2, s32 *arg3, s32 arg4) { return 0; }
 
-void fn_80027198(void *arg0, s32 *arg1) {
+void SoundDirector_AdjustSeqTempo(void *arg0, s32 *arg1) {
 
 }
 
-void fn_8002719C(void *arg0, s32 *arg1) {
+void SoundDirector_AdjustSeqVolume(void *arg0, s32 *arg1) {
 
 }
 
-void fn_800271A0(void) {
+void SoundDirector_AdjustSeqPan(void) {
 
 }
 
@@ -2687,7 +2698,7 @@ s32 SoundLoad_ClampToWaveMemory(s32 arg0, s32 arg1) {
 
 void fn_8002724C(void *arg0) {
     M2C_UNK SoundEngine_QueueEvent(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    if ((s32) M2C_FIELD(arg0, s32 *, 4) == 2) {
+    if ((s32) ((s32 *)arg0)[1] == 2) {
         SoundEngine_QueueEvent(0x101B, 0, 0, 0);
         SoundEngine_QueueEvent(0x101C, 0, 0, 0);
     }

@@ -8,14 +8,14 @@
 extern "C" {
 #endif
 
-s32 fn_8005810C(void *, u8 *);
-s32 fn_800581AC(void *, s32);
-s32 fn_800581C0(void *, s32);
-s32 fn_8005821C(void *, s32);
-s32 fn_80058230(void *, s32 *);
-s32 fn_800582B8(void *, s32);
-s32 fn_800582CC(void *, s32);
-s32 fn_80058328(void *, s32);
+s32 AnimTrack18_UseKey(void *, u8 *);
+s32 AnimTrack18_GetKey(void *, s32);
+s32 AnimTrack30_UseKey(void *, s32);
+s32 AnimTrack30_GetKey(void *, s32);
+s32 AnimTrack14_UseKey(void *, s32 *);
+s32 AnimTrack14_GetKey(void *, s32);
+s32 AnimTrack2C_UseKey(void *, s32);
+s32 AnimTrack2C_GetKey(void *, s32);
 s32 Shape_GetMeshCount(void *);
 s32 DiscCheck_Start(void);
 s32 Display_GetNode(void);

@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gPolygonRenderTypeTag;
-void fn_80053CA4(void) {
+void PolygonRender_InitTypeId(void) {
     gPolygonRenderTypeTag = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_80053CA4_ctor)(void) = fn_80053CA4;
+__declspec(section ".ctors") static void (*const PolygonRender_InitTypeId_ctor)(void) = PolygonRender_InitTypeId;
 #pragma force_active reset

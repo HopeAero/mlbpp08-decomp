@@ -2312,7 +2312,7 @@ void SuccessStart_LoadFiles(u8 *arg0) {
     *(s32 *)(arg0 + 0x898) = 0;
     *(s32 *)(arg0 + 0x89C) = 0;
     if (FileLoader_RequestList(Engine_GetFiles(), lbl_1_data_5F730) == 0) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     } else {
         p = *(u8 **)(gMatch + 0x20000 - 0x5F54);
         SuccessSavePort_StartQuietRead(*(void **)(p + 0x9F8), 9, *(void **)(p + 0x160), 0x10000 - 0x63C0);

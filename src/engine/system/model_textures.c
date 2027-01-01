@@ -1,5 +1,7 @@
 /* Functions from 0x8005E4C4 to 0x8005F370. */
 #include "common.h"
+#include "engine/file/file_format.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
 #include "engine/model/shadow.h"
 #include "engine/file/disc_queue.h"
@@ -46,19 +48,19 @@ void *NullTextures_Get(void) {
     void *p;
 
     if (gNullTextures != 0) {
-        M2C_FIELD(gNullTextures, s32 *, 8) += 1;
+        ((RefObject *)gNullTextures)->refCount += 1;
         return (void *)gNullTextures;
     }
     p = Memory_New(0x1C);
     if (p != 0) {
         TextureSource_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168998);
+        ((RefObject *)p)->vtbl = (void *)lbl_80168998;
         gModelTexturesCount += 1;
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168928);
+        ((RefObject *)p)->vtbl = (void *)lbl_80168928;
     }
     if (p != 0) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     gNullTextures = (u32)p;
     return p;
@@ -72,23 +74,23 @@ void *DefaultTextures_Get(void) {
     void *p;
 
     if (gDefaultTextures != 0) {
-        M2C_FIELD(gDefaultTextures, s32 *, 8) += 1;
+        ((RefObject *)gDefaultTextures)->refCount += 1;
         return (void *)gDefaultTextures;
     }
     p = Memory_New(0x1C);
     if (p != 0) {
         TextureSource_Init(p);
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168998);
+        ((RefObject *)p)->vtbl = ((u8 *)lbl_80168998);
         gModelTexturesCount += 1;
-        M2C_FIELD(p, void **, 0) = ((u8 *)lbl_80168960);
+        ((RefObject *)p)->vtbl = ((u8 *)lbl_80168960);
     }
     if (p != 0) {
-        M2C_FIELD(p, s8 *, 4) = 1;
-        M2C_FIELD(p, s32 *, 8) += 1;
+        ((RefObject *)p)->counted = 1;
+        ((RefObject *)p)->refCount += 1;
     }
     gDefaultTextures = (u32)p;
     if (p != 0) {
-        M2C_FIELD(p, u8 *, 0x10) |= 0x80;
+        ((TextureSource *)p)->linearFilter = 1;
     }
     return (void *)gDefaultTextures;
 }
@@ -108,7 +110,7 @@ void ModelTextures_Apply(s32 arg0, void *arg1) {
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages((void *)arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+    TextureSource_AddImages((void *)arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
 }
 
 void TextureSource_AfterDraw(void *);

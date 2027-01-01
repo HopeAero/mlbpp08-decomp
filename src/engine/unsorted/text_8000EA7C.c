@@ -3,10 +3,10 @@
 #include "common.h"
 
 extern s32 gToonShaderTypeTag;
-void fn_8000EA7C(void) {
+void ToonShader_InitTypeId(void) {
     gToonShaderTypeTag = 0x23D;
 }
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const fn_8000EA7C_ctor)(void) = fn_8000EA7C;
+__declspec(section ".ctors") static void (*const ToonShader_InitTypeId_ctor)(void) = ToonShader_InitTypeId;
 #pragma force_active reset

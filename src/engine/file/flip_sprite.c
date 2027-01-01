@@ -9,6 +9,33 @@
 #include "engine/gfx/render_state.h"
 #include "engine/model/texture_set.h"
 
+/* A model that shows one picture after another (FlipSprite_Load). Each list ends in a null picture. */
+typedef struct FlipSprite {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x3C];
+    /* 040 */ u8 model[0x110];    /* ModelNode */
+    /* 150 */ s32 (*images)[2];   /* the picture, and the frame it ends */
+    /* 154 */ s32 (*palettes)[2];
+    /* 158 */ u8 textures[0x20];  /* TextureSwap */
+    /* 178 */ s32 image;
+    /* 17C */ f32 imageTime;
+    /* 180 */ s32 palette;
+    /* 184 */ f32 paletteTime;
+    /* 188 */ f32 speed;
+    /* 18C */ s32 age;
+    /* 190 */ s32 delay;
+    /* 194 */ s32 lifetime;
+    /* 198 */ s32 imageLoops;
+    /* 19C */ s32 paletteLoops;
+    /* 1A0 */ s32 maxImageLoops;  /* -1: without end */
+    /* 1A4 */ s32 maxPaletteLoops;
+    /* 1A8 */ u8 unk1A8[0x20];
+    /* 1C8 */ s32 updateFunc;
+    /* 1CC */ s32 endFunc;
+    /* 1D0 */ u8 keepWhenDone;
+} FlipSprite;
+
+
 extern void *lbl_80145EE8[];
 extern s32 lbl_8031AA70;
 
@@ -37,22 +64,22 @@ struct Obj8000AD2C {
 #pragma cplusplus reset
 #pragma pop
 
-f32 fn_8000AC60(void) { return 0.0f; }
+f32 NullPad_GetAxisWithDeadZone(void) { return 0.0f; }
 
-s32 fn_8000AC68(void) { return 0; }
+s32 NullPad_IsHeld(void) { return 0; }
 
-s32 fn_8000AC70(void) { return 0; }
+s32 NullPad_IsPressed(void) { return 0; }
 
 void UpdateTask_End(void) {}
 
-void* fn_8000AC7C(void** arg0) {
+void* FlipSpriteBase_Create(void** arg0) {
  UpdateTask_Create(arg0);
  *arg0 = lbl_80145EE8;
  lbl_8031AA70++;
  return arg0;
 }
 
-void* fn_8000ACC4(void* arg0, s32 arg1) {
+void* FlipSpriteBase_Destroy(void* arg0, s32 arg1) {
     if (arg0 != 0) {
         lbl_8031AA70--;
         UpdateTask_Destroy(arg0, 0);
@@ -115,23 +142,23 @@ extern "C" void FlipSprite_Show(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 FlipSprite_GetFrame(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x178);
+    return ((FlipSprite *)arg0)->image;
 }
 
 void FlipSprite_SetDelay(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x190) = arg1;
+    ((FlipSprite *)arg0)->delay = arg1;
 }
 
 void FlipSprite_SetLifetime(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x194) = arg1;
+    ((FlipSprite *)arg0)->lifetime = arg1;
 }
 
 void FlipSprite_SetLoops(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1A0) = arg1;
+    ((FlipSprite *)arg0)->maxImageLoops = arg1;
 }
 
 s32 FlipSprite_GetAge(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18C);
+    return ((FlipSprite *)arg0)->age;
 }
 
 #pragma push
@@ -139,7 +166,7 @@ s32 FlipSprite_GetAge(void *arg0) {
 #pragma pop
 
 /* {key, value} lookup tables for KeyTable_Find, ended by a key of -1 */
-void *lbl_80145EE8[8] = { 0, 0, (void *)fn_8000ACC4, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
+void *lbl_80145EE8[8] = { 0, 0, (void *)FlipSpriteBase_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0 };
 /* fixes the file offsets and coded constants of a material block just after loading it */
 
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */

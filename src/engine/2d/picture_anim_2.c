@@ -7,6 +7,18 @@
 #include "engine/file/file_format.h"
 #include "engine/system/task.h"
 
+/* Shows one picture after another in a node (PictureAnim_SetData). */
+typedef struct PictureAnim {
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 unk4[0x34];
+    /* 38 */ s32 data;
+    /* 3C */ s32 picture;
+    /* 40 */ u8 flags;           /* 0x80: start again */
+    /* 44 */ f32 speed;
+    /* 48 */ f32 time;
+} PictureAnim;
+
+
 typedef struct Unk80020820 {
     u8 unk0[0x3C];
     s32 picture;
@@ -31,12 +43,12 @@ s32 PictureAnim_New(s32 arg0) {
     s32 p = (s32)Memory_New(0x4C);
     if (p != 0) {
         UpdateTask_Create((struct Unk80022380 *)p);
-        M2C_FIELD(p, void ***, 0) = lbl_8014EB30;
-        M2C_FIELD(p, s32 *, 0x38) = 0;
-        M2C_FIELD(p, s32 *, 0x3C) = 0;
-        M2C_FIELD(p, u8 *, 0x40) = (u8)(((M2C_FIELD(p, u8 *, 0x40) & ~0xE0) | 0x10) & ~0x08);
-        M2C_FIELD(p, f32 *, 0x44) = 1.0f;
-        M2C_FIELD(p, f32 *, 0x48) = 0.0f;
+        ((PictureAnim *)p)->vtbl = lbl_8014EB30;
+        ((PictureAnim *)p)->data = 0;
+        ((PictureAnim *)p)->picture = 0;
+        ((PictureAnim *)p)->flags = (u8)(((((PictureAnim *)p)->flags & ~0xE0) | 0x10) & ~0x08);
+        ((PictureAnim *)p)->speed = 1.0f;
+        ((PictureAnim *)p)->time = 0.0f;
     }
     if (p != 0) {
         p = (s32)Task_Start((void *)p, (void *)arg0, -1);
@@ -74,11 +86,11 @@ void PictureAnim_Load(u8 *arg0, s32 file, void *offset) {
 void PictureAnim_SetData(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     M2C_UNK PictureAnim_Step();
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((PictureAnim *)arg0)->data = arg1;
     if (arg1 != 0) {
-        M2C_FIELD(arg0, u8 *, 0x40) = (u8) (M2C_FIELD(arg0, u8 *, 0x40) | 0x80);
+        ((PictureAnim *)arg0)->flags = (u8) (((PictureAnim *)arg0)->flags | 0x80);
         PictureAnim_Step();
-        M2C_FIELD(arg0, u8 *, 0x40) = (u8) (M2C_FIELD(arg0, u8 *, 0x40) | 0x80);
+        ((PictureAnim *)arg0)->flags = (u8) (((PictureAnim *)arg0)->flags | 0x80);
     }
 }
 
@@ -107,15 +119,15 @@ void PictureAnim_SetLoop(Unk80020820 *arg0, s32 arg1) {
 }
 
 void PictureAnim_SetSpeed(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x44) = farg0;
+    ((PictureAnim *)arg0)->speed = farg0;
 }
 
 void PictureAnim_SetTime(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x48) = farg0;
+    ((PictureAnim *)arg0)->time = farg0;
 }
 
 f32 PictureAnim_GetTime(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x48);
+    return ((PictureAnim *)arg0)->time;
 }
 typedef struct Anim_800208D4 {
     u8 pad0[0x38];

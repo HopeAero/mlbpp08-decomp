@@ -1,5 +1,7 @@
 /* Functions from 0x80060ABC to 0x80060C54. */
 #include "common.h"
+#include "engine/file/file_format.h"
+#include "engine/gfx/types.h"
 #include "unk8003E330.h"
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/file/disc_queue.h"
@@ -17,17 +19,17 @@ void *DefaultRender_Get(void) {
     s32 temp_r3;
 
     if ((s32)gDefaultRender != 0) {
-        M2C_FIELD(gDefaultRender, s32 *, 8) += 1;
+        ((RefObject *)gDefaultRender)->refCount += 1;
         return gDefaultRender;
     }
     temp_r3 = (s32)Memory_New(0x10);
     if (temp_r3 != 0) {
         ModelRender_Init((void *)temp_r3);
-        M2C_FIELD(temp_r3, void **, 0) = ((u8 *)lbl_80168A08);
+        ((RefObject *)temp_r3)->vtbl = (void *)lbl_80168A08;
     }
     if (temp_r3 != 0) {
-        M2C_FIELD(temp_r3, s8 *, 4) = 1;
-        M2C_FIELD(temp_r3, s32 *, 8) += 1;
+        ((RefObject *)temp_r3)->counted = 1;
+        ((RefObject *)temp_r3)->refCount += 1;
     }
     gDefaultRender = (void *)temp_r3;
     return (void *)temp_r3;
@@ -46,7 +48,7 @@ int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
 extern "C" void DefaultRender_DrawPass(VObj80060B68 *arg0, void *arg1) {
     s32 value;
     gModelRenderPassArgs = arg1;
-    value = M2C_FIELD(arg1, s32 *, 4);
+    value = ((s32 *)arg1)[1];
     gCurrentModelRender = (void **)arg0;
     arg0->vf24(value);
     gCurrentModelRender = 0;

@@ -1,5 +1,6 @@
 /* Functions from 0x80015DC8 to 0x8001775C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/model/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/types.h"
@@ -11,6 +12,18 @@
 #include "engine/file/file_data.h"
 #include "engine/model/skin_model.h"
 #include "engine/system/tex_set.h"
+
+/* A texture source whose textures can be changed by the hooks each time it is used. */
+typedef struct TextureSet {
+    /* 00 */ TextureSource source;
+    /* 1C */ TextureSetHook hooks;    /* start of the list */
+    /* 2C */ void *textures;
+    /* 30 */ void *palettes;
+    /* 34 */ s16 textureCount;
+    /* 36 */ s16 paletteCount;
+    /* 38 */ u8 own[0x40];            /* room for lists of up to three */
+} TextureSet;
+
 
 typedef union Unk8001614CColor {
     u16 value;
@@ -202,7 +215,7 @@ void PaletteCopy_Free(void *arg0) {
 }
 
 static inline Unk8001614CColor *get8001614C(void *o, s32 i) {
-    Unk8001614CColor *p = M2C_FIELD(o, Unk8001614CColor **, 0x18);
+    Unk8001614CColor *p = (Unk8001614CColor *)((PaletteCopy *)o)->desc.data;
     if (p != NULL) p += i;
     return p;
 }
@@ -291,19 +304,19 @@ void* TextureSet_Create(void) {
     void* result = Memory_New(0x78);
     if ((s32)result != 0) {
         ModelTextures_Init(result);
-        M2C_FIELD(result, void**, 0) = ((u8 *)lbl_801467D8);
-        M2C_FIELD(result, s32*, 0x1C) = 0;
-        M2C_FIELD(result, s32*, 0x20) = 0;
-        M2C_FIELD(result, void**, 0x24) = lbl_80145FF0;
-        M2C_FIELD(result, s32*, 0x28) = 0;
-        M2C_FIELD(result, s32*, 0x2C) = 0;
-        M2C_FIELD(result, s32*, 0x30) = 0;
-        M2C_FIELD(result, s16*, 0x34) = 0;
-        M2C_FIELD(result, s16*, 0x36) = 0;
+        ((TextureSet *)result)->source.ref.vtbl = ((u8 *)lbl_801467D8);
+        ((TextureSet *)result)->hooks.next = 0;
+        ((TextureSet *)result)->hooks.prevLink = 0;
+        ((TextureSet *)result)->hooks.vtbl = (void **)lbl_80145FF0;
+        ((TextureSet *)result)->hooks.set = 0;
+        ((TextureSet *)result)->textures = 0;
+        ((TextureSet *)result)->palettes = 0;
+        ((TextureSet *)result)->textureCount = 0;
+        ((TextureSet *)result)->paletteCount = 0;
     }
     if ((s32)result != 0) {
-        M2C_FIELD(result, s8*, 4) = 1;
-        M2C_FIELD(result, s32*, 8) += 1;
+        ((TextureSet *)result)->source.ref.counted = 1;
+        ((TextureSet *)result)->source.ref.refCount += 1;
     }
     return result;
 }
@@ -317,17 +330,17 @@ int TextureSet_QueryType(int arg0, void *arg1, int *arg2) {
 }
 
 s16 TextureSet_GetTextureCount(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x34);
+    return ((TextureSet *)arg0)->textureCount;
 }
 
 void *TextureSet_GetTexture(void *arg0, s32 arg1) {
-    u8 *object = M2C_FIELD(arg0, u8 **, 0x2C);
+    u8 *object = (u8 *)((TextureSet *)arg0)->textures;
     if ((s32)object == 0) return NULL;
     return object + arg1 * 8;
 }
 
 void *TextureSet_GetPalette(void *arg0, s32 arg1) {
-    u8 *object = M2C_FIELD(arg0, u8 **, 0x30);
+    u8 *object = (u8 *)((TextureSet *)arg0)->palettes;
     if ((s32)object == 0) return NULL;
     return object + arg1 * 8;
 }
@@ -492,23 +505,23 @@ void ModelTextures_AfterDraw(void *);
 
 extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
     TextureSource_Apply(arg0);
-    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
-        s32 loaded = TextureSet_SetTextures(arg0, M2C_FIELD(arg1, s32 *, 8)) & 1;
-        bool valid = loaded & TextureSet_SetPalettes(arg0, M2C_FIELD(arg1, s32 *, 0xC));
-        s32 first = M2C_FIELD(arg0, s32 *, 0x2C);
-        s32 second = M2C_FIELD(arg0, s32 *, 0x30);
+    if ((s32)((ShapeData *)arg1)->textures != 0) {
+        s32 loaded = TextureSet_SetTextures(arg0, (s32)((ShapeData *)arg1)->textures) & 1;
+        bool valid = loaded & TextureSet_SetPalettes(arg0, (s32)((ShapeData *)arg1)->palettes);
+        s32 first = (s32)((TextureSet *)arg0)->textures;
+        s32 second = (s32)((TextureSet *)arg0)->palettes;
         if (valid) {
             TexSet_Reset(Gfx_GetTextures(gGraphics));
-            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
+            for (Node80016780 *node = (Node80016780 *)((TextureSet *)arg0)->hooks.next; node != 0; node = (Node80016780 *)node->next) {
                 node->vf0C(first, second);
             }
-            Gfx_SetLinearFilter(gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+            Gfx_SetLinearFilter(gGraphics, ((TextureSet *)arg0)->source.linearFilter);
             TexSet_AddImages(Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
-            for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
+            for (Node80016780 *node = (Node80016780 *)((TextureSet *)arg0)->hooks.next; node != 0; node = (Node80016780 *)node->next) {
                 node->vf10(first, second);
             }
         } else {
-            TextureSource_AddImages(arg0, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(arg1, s32 *, 0xC));
+            TextureSource_AddImages(arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
         }
     }
 }
@@ -605,7 +618,7 @@ s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
 
 extern "C" void *TextureSet_Destroy(Material_80016B38 *self, s32 arg1) {
     if (self != 0) {
-        self->vtbl = ((u8 *)lbl_801467D8);
+        self->vtbl = (void *)lbl_801467D8;
         while (self->list.next != 0) {
             Link_80016B38 *node = self->list.next;
             node->owner = 0;

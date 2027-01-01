@@ -163,7 +163,7 @@ struct V14V18 {
     virtual s32 v14(s32); virtual s32 v18(s32);
 };
 #pragma cplusplus reset
-extern void* fn_80010CC0(int);
+extern void* RumblePattern_Get(int);
 extern f32 lbl_8031A070;
 extern void* Memory_NewArray(u32);
 extern void* memset(void*, int, u32);
@@ -680,12 +680,12 @@ u32 MergedPad_IsKnownDevice(Unk8003E330* arg0) {
 
 void Remote_StartRumble_8003E5CC(void* arg0, s32 arg1) {
     M2C_FIELD(arg0, s32*, 0xC) = arg1;
-    M2C_FIELD(arg0, void**, 0x7C) = fn_80010CC0(arg1);
+    M2C_FIELD(arg0, void**, 0x7C) = RumblePattern_Get(arg1);
     M2C_FIELD(arg0, s32*, 0x80) = 0;
     M2C_FIELD(arg0, s32*, 0x84) = 0;
 }
 
-extern void* fn_80010CC0(int);
+extern void* RumblePattern_Get(int);
 extern f32 lbl_8031A070;
 #pragma cplusplus on
 extern "C" void Remote_StartRumblePattern_8003E610(VBase5C* arg0, s32 arg1) {

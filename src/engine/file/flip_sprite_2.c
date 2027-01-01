@@ -1,5 +1,6 @@
 /* Functions from 0x8000AE4C to 0x8000B4E0. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/file/types.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -9,6 +10,43 @@
 #include "engine/scene/node3d.h"
 #include "engine/2d/palette_anim.h"
 #include "engine/model/model_node.h"
+
+/* A model that shows one picture after another (FlipSprite_Load). Each list ends in a null picture. */
+typedef struct FlipSprite {
+    /* 000 */ void *vtbl;
+    /* 004 */ u8 pad4[0x3C];
+    /* 040 */ u8 model[0x110];    /* ModelNode */
+    /* 150 */ s32 (*images)[2];   /* the picture, and the frame it ends */
+    /* 154 */ s32 (*palettes)[2];
+    /* 158 */ u8 textures[0x20];  /* TextureSwap */
+    /* 178 */ s32 image;
+    /* 17C */ f32 imageTime;
+    /* 180 */ s32 palette;
+    /* 184 */ f32 paletteTime;
+    /* 188 */ f32 speed;
+    /* 18C */ s32 age;
+    /* 190 */ s32 delay;
+    /* 194 */ s32 lifetime;
+    /* 198 */ s32 imageLoops;
+    /* 19C */ s32 paletteLoops;
+    /* 1A0 */ s32 maxImageLoops;  /* -1: without end */
+    /* 1A4 */ s32 maxPaletteLoops;
+    /* 1A8 */ u8 unk1A8[0x20];
+    /* 1C8 */ s32 updateFunc;
+    /* 1CC */ s32 endFunc;
+    /* 1D0 */ u8 keepWhenDone;
+} FlipSprite;
+
+/* Clears the depth of a rectangle of the screen (0 to 1). */
+typedef struct DepthClear {
+    /* 00 */ Node node;
+    /* 40 */ void *renderState;
+    /* 44 */ f32 left;
+    /* 48 */ f32 top;
+    /* 4C */ f32 right;
+    /* 50 */ f32 bottom;
+} DepthClear;
+
 
 void ModelNode_SetModel(void *, void *);
 
@@ -33,25 +71,25 @@ extern void *ModelNode_Init(void *);
 void FlipSprite_Restart(void *arg0) {
     s32 (*p)[2];
 
-    M2C_FIELD(arg0, s32 *, 0x178) = 1;
-    M2C_FIELD(arg0, f32 *, 0x17C) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x180) = 1;
-    M2C_FIELD(arg0, f32 *, 0x184) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0;
-    M2C_FIELD(arg0, s32 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = 0;
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1A0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1A4) = -1;
+    ((FlipSprite *)arg0)->image = 1;
+    ((FlipSprite *)arg0)->imageTime = 0.0f;
+    ((FlipSprite *)arg0)->palette = 1;
+    ((FlipSprite *)arg0)->paletteTime = 0.0f;
+    ((FlipSprite *)arg0)->age = 0;
+    ((FlipSprite *)arg0)->delay = 0;
+    ((FlipSprite *)arg0)->lifetime = 0;
+    ((FlipSprite *)arg0)->imageLoops = 0;
+    ((FlipSprite *)arg0)->paletteLoops = 0;
+    ((FlipSprite *)arg0)->maxImageLoops = -1;
+    ((FlipSprite *)arg0)->maxPaletteLoops = -1;
     memset((u8 *)arg0 + 0x1A8, 0, 0x20);
-    p = M2C_FIELD(arg0, s32 (**)[2], 0x150);
+    p = ((FlipSprite *)arg0)->images;
     if (p != NULL) {
-        TextureSwap_SetPicturePair((u8 *)arg0 + 0x158, p[0][0], p[M2C_FIELD(arg0, s32 *, 0x178)][0]);
+        TextureSwap_SetPicturePair((u8 *)arg0 + 0x158, p[0][0], p[((FlipSprite *)arg0)->image][0]);
     }
-    p = M2C_FIELD(arg0, s32 (**)[2], 0x154);
+    p = ((FlipSprite *)arg0)->palettes;
     if (p != NULL) {
-        TextureSwap_SetPalettePair((u8 *)arg0 + 0x158, p[0][0], p[M2C_FIELD(arg0, s32 *, 0x180)][0]);
+        TextureSwap_SetPalettePair((u8 *)arg0 + 0x158, p[0][0], p[((FlipSprite *)arg0)->palette][0]);
     }
 }
 
@@ -60,11 +98,11 @@ s32 FlipSprite_GetModelNode(s32 arg0) {
 }
 
 void FlipSprite_SetUpdateFunc(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C8) = arg1;
+    ((FlipSprite *)arg0)->updateFunc = arg1;
 }
 
 void FlipSprite_SetEndFunc(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1CC) = arg1;
+    ((FlipSprite *)arg0)->endFunc = arg1;
 }
 
 s32 FlipSprite_GetWork(s32 arg0) {
@@ -89,7 +127,7 @@ void FlipSprite_Load(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4, s32 arg
                 q += 2;
             }
         }
-        M2C_FIELD(arg0, s32 **, 0x150) = p;
+        ((FlipSprite *)arg0)->images = (s32 (*)[2])p;
     }
     if (arg5 != 0) {
         p = (s32 *)FileData_GetAddress(file, arg5);
@@ -100,16 +138,16 @@ void FlipSprite_Load(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4, s32 arg
                 q += 2;
             }
         }
-        M2C_FIELD(arg0, s32 **, 0x154) = p;
+        ((FlipSprite *)arg0)->palettes = (s32 (*)[2])p;
     }
 }
 #pragma pop
 void FlipSprite_SetSpeed(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x188) = farg0;
+    ((FlipSprite *)arg0)->speed = farg0;
 }
 
 f32 FlipSprite_GetSpeed(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x188);
+    return ((FlipSprite *)arg0)->speed;
 }
 
 void FlipSprite_SetBillboard(void *arg0, s32 arg1) {
@@ -123,28 +161,28 @@ void FlipSprite_SetBillboard(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline on
 void *FlipSprite_Init(void *arg0) {
-    fn_8000AC7C(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_80145F08;
+    FlipSpriteBase_Create(arg0);
+    ((FlipSprite *)arg0)->vtbl = lbl_80145F08;
     ModelNode_Init((u8 *)arg0 + 0x40);
     TextureSwap_Init((u8 *)arg0 + 0x158);
-    M2C_FIELD(arg0, s32 *, 0x150) = 0;
-    M2C_FIELD(arg0, s32 *, 0x154) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 1;
-    M2C_FIELD(arg0, f32 *, 0x17C) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x180) = 1;
-    M2C_FIELD(arg0, f32 *, 0x184) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x188) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x190) = 0;
-    M2C_FIELD(arg0, s32 *, 0x194) = 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = 0;
-    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1A0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x1A4) = -1;
+    ((FlipSprite *)arg0)->images = 0;
+    ((FlipSprite *)arg0)->palettes = 0;
+    ((FlipSprite *)arg0)->image = 1;
+    ((FlipSprite *)arg0)->imageTime = 0.0f;
+    ((FlipSprite *)arg0)->palette = 1;
+    ((FlipSprite *)arg0)->paletteTime = 0.0f;
+    ((FlipSprite *)arg0)->speed = 1.0f;
+    ((FlipSprite *)arg0)->age = 0;
+    ((FlipSprite *)arg0)->delay = 0;
+    ((FlipSprite *)arg0)->lifetime = 0;
+    ((FlipSprite *)arg0)->imageLoops = 0;
+    ((FlipSprite *)arg0)->paletteLoops = 0;
+    ((FlipSprite *)arg0)->maxImageLoops = -1;
+    ((FlipSprite *)arg0)->maxPaletteLoops = -1;
     memset((u8 *)arg0 + 0x1A8, 0, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x1C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1D0) = 0;
+    ((FlipSprite *)arg0)->updateFunc = 0;
+    ((FlipSprite *)arg0)->endFunc = 0;
+    ((FlipSprite *)arg0)->keepWhenDone = 0;
     return arg0;
 }
 #pragma pop
@@ -156,7 +194,7 @@ extern "C" void *FlipSprite_Destroy(VObj8000B0FC *arg0, s32 arg1) {
         arg0->vf18();
         TextureSwap_Destroy_8000C71C((u8 *)arg0 + 0x158, -1);
         ModelNode_Destroy((u8 *)arg0 + 0x40, -1);
-        fn_8000ACC4(arg0, 0);
+        FlipSpriteBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -165,7 +203,7 @@ extern "C" void *FlipSprite_Destroy(VObj8000B0FC *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void FlipSprite_End(void *arg0) {
-    void (*func)(void *) = M2C_FIELD(arg0, void (**)(void *), 0x1CC);
+    void (*func)(void *) = (void (*)(void *))((FlipSprite *)arg0)->endFunc;
     if (func != NULL) {
         func(arg0);
     }
@@ -212,7 +250,7 @@ extern "C" {
 /* the animation is over: hide it, or delete the task */
 static inline void Finish_8000B1CC(FlipSprite_8000B1CC *self) {
     if (self->keepWhenDone == 0) {
-        fn_800224D4(self, 1);
+        UpdateTask_SetFinished(self, 1);
     } else {
         self->drawable.show(0);
     }
@@ -264,7 +302,7 @@ extern "C" void FlipSprite_Update(void *arg0) {
         }
     }
     if (self->callback != 0 && self->callback(self) == 0 && self->keepWhenDone == 0) {
-        fn_800224D4(self, 1);
+        UpdateTask_SetFinished(self, 1);
     }
     self->age++;
 }
@@ -272,11 +310,11 @@ extern "C" void FlipSprite_Update(void *arg0) {
 #pragma cplusplus reset
 
 void DepthClear_SetTop(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x48) = farg0;
+    ((DepthClear *)arg0)->top = farg0;
 }
 
 void DepthClear_SetBottom(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x50) = farg0;
+    ((DepthClear *)arg0)->bottom = farg0;
 }
 
 #pragma push

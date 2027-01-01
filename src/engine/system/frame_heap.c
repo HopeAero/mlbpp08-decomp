@@ -2,6 +2,16 @@
 #include "common.h"
 #include "engine/memory.h"
 
+/* Memory that lasts one frame: two halves, one being filled and the other in use by the GPU. */
+typedef struct FrameHeapSide { u8 *start; u8 *cur; u8 *end; } FrameHeapSide;
+typedef struct FrameHeap {
+    /* 00 */ struct FrameHeap *next;
+    /* 04 */ FrameHeapSide sides[2];
+    /* 1C */ s32 size;
+    /* 20 */ s32 used[2];
+    /* 28 */ s32 index;
+} FrameHeap;
+
 
 
 extern s32 gFrameHeap;
@@ -65,11 +75,9 @@ void Mtx44_MakePerspective(f32 *m, f32 w, f32 h, f32 d, f32 n, f32 f) {
     m[11] = (2.0f * n * f) / (f - n);
 }
 
-typedef struct { u8 *start; u8 *cur; u8 *end; } Side80061E08;
-typedef struct Dbl80061E08 { struct Dbl80061E08 *next; Side80061E08 sides[2]; s32 size; s32 used[2]; s32 index; } Dbl80061E08;
 #pragma push
 #pragma use_lmw_stmw on
-void *FrameHeap_Init(Dbl80061E08 *self, s32 size) {
+void *FrameHeap_Init(FrameHeap *self, s32 size) {
     
     s32 i;
     *(s32 *)self = gFrameHeap;
@@ -90,7 +98,7 @@ void *FrameHeap_Init(Dbl80061E08 *self, s32 size) {
 #pragma pop
 #pragma optimize_for_size reset
 extern s32 gFrameHeap;
-void *FrameHeap_Init(Dbl80061E08 *, s32);
+void *FrameHeap_Init(FrameHeap *, s32);
 extern u8 gMem2Heap[];
 void *memset(void *, int, u32);
 void DCStoreRange(s32, s32);
@@ -98,20 +106,20 @@ void FrameHeap_Create(s32 arg0) {
     s32 result;
     if (gFrameHeap == 0) {
         result = (s32)Memory_New(0x2C);
-        if (result != 0) FrameHeap_Init((Dbl80061E08 *)result, arg0);
+        if (result != 0) FrameHeap_Init((FrameHeap *)result, arg0);
     }
 }
 
 /* Writes the half used this frame back to memory and empties the other half for the next frame. */
 void FrameHeap_Swap(void) {
     s32 mgr = gFrameHeap;
-    s32 buf = mgr + M2C_FIELD(mgr, s32 *, 0x28) * 0xC;
-    DCStoreRange(M2C_FIELD(buf, s32 *, 4), M2C_FIELD(buf, s32 *, 8) - M2C_FIELD(buf, s32 *, 4));
-    if (++M2C_FIELD(mgr, s32 *, 0x28) >= 2) {
-        M2C_FIELD(mgr, s32 *, 0x28) = 0;
+    s32 buf = mgr + ((FrameHeap *)mgr)->index * 0xC;
+    DCStoreRange((s32)((FrameHeap *)buf)->sides[0].start, (s32)((FrameHeap *)buf)->sides[0].cur - (s32)((FrameHeap *)buf)->sides[0].start);
+    if (++((FrameHeap *)mgr)->index >= 2) {
+        ((FrameHeap *)mgr)->index = 0;
     }
-    buf = mgr + M2C_FIELD(mgr, s32 *, 0x28) * 0xC;
-    M2C_FIELD(buf, s32 *, 8) = M2C_FIELD(buf, s32 *, 4);
+    buf = mgr + ((FrameHeap *)mgr)->index * 0xC;
+    ((FrameHeap *)buf)->sides[0].cur = ((FrameHeap *)buf)->sides[0].start;
 }
 
 /* Memory that only lasts until the next FrameHeap_Swap of the same half; 0 when the half is full. */
@@ -123,19 +131,19 @@ u32 FrameHeap_Alloc(s32 size) {
     if (size == 0) {
         return 0;
     }
-    buf = gFrameHeap + M2C_FIELD(gFrameHeap, s32 *, 0x28) * 0xC;
-    ptr = M2C_FIELD(buf, u32 *, 8);
+    buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
+    ptr = (u32)((FrameHeap *)buf)->sides[0].cur;
     end = (ptr + size + 0x1F) & ~0x1F;
-    if (end > M2C_FIELD(buf, u32 *, 0xC)) {
+    if (end > (u32)((FrameHeap *)buf)->sides[0].end) {
         return 0;
     }
-    M2C_FIELD(buf, u32 *, 8) = end;
+    ((FrameHeap *)buf)->sides[0].cur = (u8 *)end;
     return ptr;
 }
 
 s32 FrameHeap_Contains(u32 addr) {
-    s32 buf = gFrameHeap + M2C_FIELD(gFrameHeap, s32 *, 0x28) * 0xC;
-    if (addr >= M2C_FIELD(buf, u32 *, 4) && addr < M2C_FIELD(buf, u32 *, 0xC)) {
+    s32 buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
+    if (addr >= (u32)((FrameHeap *)buf)->sides[0].start && addr < (u32)((FrameHeap *)buf)->sides[0].end) {
         return 1;
     }
     return 0;

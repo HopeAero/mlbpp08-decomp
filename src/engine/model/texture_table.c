@@ -68,7 +68,7 @@ int TextureTable_QueryType(int arg0, void *arg1, int *arg2) {
     return TextureSource_QueryType(arg0, arg1, arg2);
 }
 
-void fn_80017850(TextureTable *arg0) {
+void TextureTable_Apply(TextureTable *arg0) {
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
     void TextureSource_AddImages(void *, void *, void *);
@@ -232,7 +232,7 @@ extern void TextureSource_SetLinearFilter(void *, s32);
 extern void fn_8005F444(void *, s32);
 extern void fn_8005F454(void *, f32);
 void *lbl_80146810[14] = {
-    0, 0, (void *)RefObject_Release, (void *)TextureTable_QueryType, (void *)TextureTable_Destroy, (void *)fn_80017850, (void *)TextureSource_AfterDraw,
+    0, 0, (void *)RefObject_Release, (void *)TextureTable_QueryType, (void *)TextureTable_Destroy, (void *)TextureTable_Apply, (void *)TextureSource_AfterDraw,
     (void *)TextureTable_GetCount, (void *)TextureTable_GetTexture, (void *)TextureTable_GetPalette, (void *)TextureSource_SetLinearFilter, (void *)fn_8005F444,
     (void *)fn_8005F454, (void *)fn_8000F570
 };

@@ -3578,7 +3578,7 @@ s32 SuccessGamble_UpdateExit(struct Unk20CA1C * arg0_) {
 
 /* Ends the task of the gamble board. */
 int SuccessGamble_Finish(void *arg0) {
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
     return 1;
 }
 

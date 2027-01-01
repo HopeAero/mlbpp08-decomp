@@ -1,5 +1,6 @@
 /* Functions from 0x8006161C to 0x80061D8C. */
 #include "common.h"
+#include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
@@ -29,7 +30,7 @@ extern Obj80061914 *gCurrentScene;
 
 static inline void *fn_80061CF8_nth(void *p, s32 n) {
     for (; n > 0 && p != NULL; n--) {
-        p = M2C_FIELD(p, void **, 0x18);
+        p = ((Node *)p)->next;
     }
     return p;
 }
@@ -43,7 +44,7 @@ static inline void *fn_80061CF8_find(void *head, s32 index, s32 *count, s32 *i) 
     *i = 0;
     *count = 0;
     for (; (p = fn_80061CF8_nth(head, *i)) != NULL; (*i)++) {
-        if (kind == (M2C_FIELD(p, u32 *, 0xC) & 0xFFFF0000)) {
+        if (kind == ((u32)((Node *)p)->unkC & 0xFFFF0000)) {
             if (*count == index) {
                 return p;
             }
@@ -248,7 +249,7 @@ void Scene_Draw(Obj80061914 *arg0) {
 void *Scene_GetCamera(void *arg0, s32 arg1) {
     s32 count;
     s32 i;
-    void *head = M2C_FIELD(arg0, void **, 0x20);
+    void *head = ((Node *)arg0)->child;
     return fn_80061CF8_find(head, arg1, &count, &i);
 }
 #pragma always_inline reset

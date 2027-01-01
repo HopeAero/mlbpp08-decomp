@@ -19,14 +19,14 @@ s32 DiscCheck_Start(void);
 s32 Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
 s32 Shape_GetMeshCount(void *);
-s32 fn_8005810C(AnimTrack *, u8 *);
-s32 fn_800581AC(AnimTrack *, s32);
-s32 fn_800581C0(AnimTrack *, s32);
-s32 fn_8005821C(AnimTrack *, s32);
-s32 fn_80058230(AnimTrack *, s32 *);
-s32 fn_800582B8(AnimTrack *, s32);
-s32 fn_800582CC(AnimTrack *, s32);
-s32 fn_80058328(AnimTrack *, s32);
+s32 AnimTrack18_UseKey(AnimTrack *, u8 *);
+s32 AnimTrack18_GetKey(AnimTrack *, s32);
+s32 AnimTrack30_UseKey(AnimTrack *, s32);
+s32 AnimTrack30_GetKey(AnimTrack *, s32);
+s32 AnimTrack14_UseKey(AnimTrack *, s32 *);
+s32 AnimTrack14_GetKey(AnimTrack *, s32);
+s32 AnimTrack2C_UseKey(AnimTrack *, s32);
+s32 AnimTrack2C_GetKey(AnimTrack *, s32);
 #ifdef __cplusplus
 }
 #endif
@@ -164,7 +164,7 @@ void Skin_SetSkeleton(void *__restrict arg0, s32 *__restrict arg1) {
     ((Skin *)arg0)->rest = (f32 (*)[3][4])((ShapeData *)arg1)->restMatrices;
 }
 
-s32 fn_8005810C(AnimTrack *arg0, u8 *arg1) {
+s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
@@ -190,11 +190,11 @@ s32 fn_8005810C(AnimTrack *arg0, u8 *arg1) {
     return arg0->current;
 }
 
-s32 fn_800581AC(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack18_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((s32 *)arg0->data)[3] + (arg1 * 0x18);
 }
 
-s32 fn_800581C0(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack30_UseKey(AnimTrack *arg0, s32 arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
@@ -212,11 +212,11 @@ s32 fn_800581C0(AnimTrack *arg0, s32 arg1) {
     return arg0->current;
 }
 
-s32 fn_8005821C(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack30_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((s32 *)arg0->data)[3] + (arg1 * 0x30);
 }
 
-s32 fn_80058230(AnimTrack *arg0, s32 *arg1) {
+s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
@@ -239,11 +239,11 @@ s32 fn_80058230(AnimTrack *arg0, s32 *arg1) {
     return arg0->current;
 }
 
-s32 fn_800582B8(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack14_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((s32 *)arg0->data)[3] + (arg1 * 0x14);
 }
 
-s32 fn_800582CC(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack2C_UseKey(AnimTrack *arg0, s32 arg1) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
     extern void *lbl_8031AEA4;
     extern void *lbl_8031AEA8;
@@ -317,7 +317,7 @@ static inline void FreeShapeGroups(ShapeObject *shape) {
     }
 }
 
-s32 fn_80058328(AnimTrack *arg0, s32 arg1) {
+s32 AnimTrack2C_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((s32 *)arg0->data)[3] + (arg1 * 0x2C);
 }
 
@@ -1375,7 +1375,7 @@ s32 Project_Relocate(Project *p, void *data) {
 s32 Display_Init(s32 arg0) {
     extern void *lbl_80166F08[];
     extern s32 gDisplay;
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80166F08);
+    *(void **)arg0 = lbl_80166F08;
     Node_Init((void *)(arg0 + 0x10));
     gDisplay = arg0;
     return arg0;

@@ -2224,7 +2224,7 @@ void ScreenBase_UpdateSheet(void *arg0) {
 #pragma cplusplus on
 /* After the player's sheet closes, goes back to using the screen. */
 extern "C" void Screen_EndSheet(D67CC_Obj *arg0) {
-    fn_800224E4(arg0, 0);
+    UpdateTask_SetChildrenStopped(arg0, 0);
     arg0->state = 6;
     arg0->vf70();
 }
@@ -2249,7 +2249,7 @@ extern "C" void ScreenBase_ForgetChild(D67CC_Obj *arg0, void *arg1) {
 #pragma cplusplus on
 /* Opens the big sheet of a player over a screen. */
 extern "C" void Screen_OpenSheet(D67CC_Obj *arg0) {
-    fn_800224E4(arg0, 1);
+    UpdateTask_SetChildrenStopped(arg0, 1);
     arg0->vf68();
     arg0->state = 9;
 }
@@ -2267,13 +2267,13 @@ void ScreenBase_ShowMainLayers(void) {
 #pragma cplusplus on
 /* Leaves a screen waiting, still in view. */
 extern "C" void Screen_Suspend(D67CC_Obj *arg0) {
-    fn_800224E4(arg0, 1);
+    UpdateTask_SetChildrenStopped(arg0, 1);
     arg0->vf7C();
     arg0->state = 0xB;
 }
 /* Goes on with a screen that was waiting. */
 extern "C" void Screen_Resume(D67CC_Obj *arg0) {
-    fn_800224E4(arg0, 0);
+    UpdateTask_SetChildrenStopped(arg0, 0);
     arg0->vf80();
     arg0->state = 6;
 }

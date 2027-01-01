@@ -1,6 +1,18 @@
 /* Functions from 0x80012488 to 0x8001258C. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
+
+typedef struct ScreenEffect_80012488 {
+    /* 00 */ void *vtbl;
+    /* 04 */ s32 unk4;
+    /* 08 */ u8 unk8[8];
+    /* 10 */ Vec4f color;
+    /* 20 */ f32 unk20;
+    /* 24 */ s32 unk24;
+    /* 28 */ s32 unk28;
+} ScreenEffect_80012488;
+
 
 void *ScreenEffect_Destroy(void *, int);
 
@@ -34,15 +46,15 @@ void *fn_80012488(void *arg0) {
     k = 1.0f;
     a = 0.2f;
     b = 0.75f;
-    M2C_FIELD(arg0, u8 **, 0) = ((u8 *)lbl_80146668);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, f32 *, 0x10) = k;
-    M2C_FIELD(arg0, f32 *, 0x14) = k;
-    M2C_FIELD(arg0, f32 *, 0x18) = k;
-    M2C_FIELD(arg0, f32 *, 0x1C) = a;
-    M2C_FIELD(arg0, f32 *, 0x20) = b;
-    M2C_FIELD(arg0, s32 *, 0x24) = 3;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0x100;
+    ((ScreenEffect_80012488 *)arg0)->vtbl = (void *)lbl_80146668;
+    ((ScreenEffect_80012488 *)arg0)->unk4 = 0;
+    ((ScreenEffect_80012488 *)arg0)->color.x = k;
+    ((ScreenEffect_80012488 *)arg0)->color.y = k;
+    ((ScreenEffect_80012488 *)arg0)->color.z = k;
+    ((ScreenEffect_80012488 *)arg0)->color.w = a;
+    ((ScreenEffect_80012488 *)arg0)->unk20 = b;
+    ((ScreenEffect_80012488 *)arg0)->unk24 = 3;
+    ((ScreenEffect_80012488 *)arg0)->unk28 = 0x100;
     v[0] = k;
     v[1] = k;
     v[2] = k;
@@ -59,8 +71,8 @@ s32 fn_8001251C(s32 arg0, int arg1) {
 }
 
 void fn_80012574(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+    if (((ScreenEffect_80012488 *)arg0)->unk4 != 0) {
+        if (((ScreenEffect_80012488 *)arg0)->unk24 != 0) {
             return;
         }
     }

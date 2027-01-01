@@ -65,7 +65,7 @@ extern u8 gRemoteSpeakerAlarm[];
 extern s32 gRemoteSpeakerOn;
 extern void __construct_array(void*, void*, void*, s32, s32);
 extern void __destroy_arr(void*, void*, s32, s32);
-extern void fn_80010C78(void*, s32);
+extern void NullPad_Destroy(void*, s32);
 extern void Remote_Create(void);
 extern void Remote_Destroy(void);
 extern void Memory_Free(void);
@@ -225,8 +225,8 @@ struct V14V18 {
 #pragma cplusplus reset
 extern void Memory_DeleteArray(s32);
 extern u8* gPadManager;
-extern void* fn_80010CC0(int);
-extern void fn_80010C5C(void);
+extern void* RumblePattern_Get(int);
+extern void NullPad_Create(void);
 extern u8 lbl_80155BBC[100];
 extern f32 lbl_8031A070;
 extern f32 lbl_8031BD60;
@@ -352,12 +352,12 @@ int abs(int);
 extern s32 (*gSoundSeqCommands[])(void*, void*);
 
 extern void SoundSeq_SetWave(void *, u8, s32);
-extern void fn_80027198(void *, s32 *);
+extern void SoundDirector_AdjustSeqTempo(void *, s32 *);
 
 #pragma inline_depth(0)
 
 #pragma inline_depth(smart)
-extern void fn_8002719C(void *, s32 *);
+extern void SoundDirector_AdjustSeqVolume(void *, s32 *);
 
 extern void SoundEnvelope_SetHold(s32, s32);
 
@@ -371,7 +371,7 @@ extern void SoundFx_RequestChange(u16, u8, u8, u8, u8);
 
 #pragma dont_inline reset
 
-extern void fn_80027184(void *, s32 *);
+extern void SoundDirector_AdjustSeqRandomSound(void *, s32 *);
 extern void SoundSeq_PlayFromGroup(void *, s32, s32);
 
 extern char gSoundDir[0xC0];
@@ -602,7 +602,7 @@ static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
 }
 
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 void fn_80026780(s32, void *, s32);
 void PhraseStream_LoadTableHeader(void *);
@@ -617,7 +617,7 @@ extern s32 gPhraseStreamTick;
 
 #pragma pop
 
-M2C_UNK fn_80026A20(s32, s32 *);
+M2C_UNK SoundDirector_AdjustPhrasePitch(s32, s32 *);
 void SoundChannel_Start(s32);
 M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);

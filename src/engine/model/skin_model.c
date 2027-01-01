@@ -1,5 +1,6 @@
 /* Functions from 0x80010DEC to 0x80011CDC, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/system/engine.h"
 #include "engine/file/depth_clear.h"
 #include "engine/gfx/gfx.h"
@@ -69,7 +70,7 @@ public:
     s32 unk4;
     u8 unk8;
 };
-extern "C" Unk80011Obj *fn_80011140(Unk80011Obj *arg0, s32 arg1);
+extern "C" Unk80011Obj *OwnedMemory_Destroy(Unk80011Obj *arg0, s32 arg1);
 #pragma cplusplus reset
 extern s32 lbl_8031AB04;
 /* FAKEMATCH: volatile is a guess. For it: SkinModel_CalcPose loads this pointer and does not use the value, and only a volatile load
@@ -208,7 +209,7 @@ s32 Clock_GetDate(u16 *arg0) {
 #pragma cplusplus on
 extern "C" Unk80011Entry *__construct_new_array(void *, void *, void *, s32, s32);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void fn_8001111C(Unk80011Entry *);
+extern "C" void OwnedMemory_Init(Unk80011Entry *);
 extern "C" s32 DeferredFree_Init(s32 arg0) {
     s32 i;
     s32 off;
@@ -222,11 +223,11 @@ extern "C" s32 DeferredFree_Init(s32 arg0) {
         lbl_8031AAE8 = 0;
     }
     if ((s32)lbl_8031AAE0 != 0) {
-        __destroy_new_array(lbl_8031AAE0, (void *)fn_80011140);
+        __destroy_new_array(lbl_8031AAE0, (void *)OwnedMemory_Destroy);
         lbl_8031AAE0 = 0;
     }
     lbl_8031AAE4 = 0;
-    lbl_8031AAE0 = __construct_new_array(Memory_NewArray(arg0 * 0xC + 0x10), (void *)fn_8001111C, (void *)fn_80011140, 0xC, arg0);
+    lbl_8031AAE0 = __construct_new_array(Memory_NewArray(arg0 * 0xC + 0x10), (void *)OwnedMemory_Init, (void *)OwnedMemory_Destroy, 0xC, arg0);
     if (lbl_8031AAE0 == 0) {
         return 0;
     }
@@ -236,14 +237,14 @@ extern "C" s32 DeferredFree_Init(s32 arg0) {
 }
 #pragma cplusplus reset
 
-void fn_8001111C(Unk80011Entry *arg0) {
+void OwnedMemory_Init(Unk80011Entry *arg0) {
     arg0->vtbl = lbl_801465A8;
     arg0->unk4 = 0;
     arg0->unk8_0 = 0;
 }
 
 #pragma cplusplus on
-extern "C" Unk80011Obj *fn_80011140(Unk80011Obj *arg0, s32 arg1) {
+extern "C" Unk80011Obj *OwnedMemory_Destroy(Unk80011Obj *arg0, s32 arg1) {
     if (arg0 != NULL) {
         *(void **)arg0 = lbl_801465A8;
         arg0->vf0C();
@@ -255,7 +256,7 @@ extern "C" Unk80011Obj *fn_80011140(Unk80011Obj *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
-void fn_800111A8(Unk80011Entry *arg0) {
+void OwnedMemory_Free(Unk80011Entry *arg0) {
     if (arg0->unk4 != 0) {
         if (arg0->unk8_1) {
             if (arg0->unk8_0) {
@@ -298,7 +299,7 @@ void DeferredFree_Add(void *arg0_) {
     }
 }
 
-void fn_800112F8(Unk80011Entry *arg0) {
+void OwnedMemory_Free_800112F8(Unk80011Entry *arg0) {
     if (arg0->unk4 != 0) {
         if (arg0->unk8_1) {
             if (arg0->unk8_0) {
@@ -315,7 +316,7 @@ void fn_800112F8(Unk80011Entry *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" Unk80011Obj *fn_80011374(Unk80011Obj *arg0, s32 arg1) {
+extern "C" Unk80011Obj *OwnedMemory_Destroy_80011374(Unk80011Obj *arg0, s32 arg1) {
     if (arg0 != NULL) {
         if (arg0 != NULL) {
             *(void **)arg0 = lbl_801465A8;
@@ -333,7 +334,7 @@ s32 Motion_GetLength(void *arg0) {
     if ((s32)arg0 == 0) {
         return 0;
     }
-    return M2C_FIELD(arg0, s32 *, 4);
+    return ((MotionData *)arg0)->length;
 }
 
 extern s32 gSkinModelType;
@@ -563,13 +564,13 @@ void SkinModel_LoadMatrix(void *arg0) {
     M2C_UNK Node3D_LoadMatrix();
     extern s32 lbl_8031AAF0[2];
     Node3D_LoadMatrix();
-    SkinModel_LoadBoneMatrices(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0xF0), s32 *, 0xC), lbl_8031AAF0, 0);
+    SkinModel_LoadBoneMatrices(arg0, (s32)(*(ModelData **)((u8 *)arg0 + 0xF0))->shape, lbl_8031AAF0, 0);
 }
 
 void SkinModel_LoadBones(void *arg0) {
     M2C_UNK SkinModel_LoadBoneMatrices(void *, s32, M2C_UNK *, M2C_UNK);
     extern s32 lbl_8031AAF0[2];
-    SkinModel_LoadBoneMatrices(arg0, M2C_FIELD(M2C_FIELD(arg0, void **, 0xF0), s32 *, 0xC), lbl_8031AAF0, 0);
+    SkinModel_LoadBoneMatrices(arg0, (s32)(*(ModelData **)((u8 *)arg0 + 0xF0))->shape, lbl_8031AAF0, 0);
 }
 typedef struct { u8 pad0[0x2C]; s32 num; } Model11AE0;
 typedef struct { s32 index; void ***tables; } Sel11AE0;
@@ -624,8 +625,8 @@ extern void Node3D_Draw(void *);
 extern void Node3D_CalcMatrix(void *);
 extern void Node3D_ClearChanged(void *);
 extern void ModelNode_Draw(void *);
-void * lbl_80146598[4] = { 0, 0, (void *)fn_80011374, (void *)fn_800112F8 };
-void * lbl_801465A8[4] = { 0, 0, (void *)fn_80011140, (void *)fn_800111A8 };
+void * lbl_80146598[4] = { 0, 0, (void *)OwnedMemory_Destroy_80011374, (void *)OwnedMemory_Free_800112F8 };
+void * lbl_801465A8[4] = { 0, 0, (void *)OwnedMemory_Destroy, (void *)OwnedMemory_Free };
 void *lbl_801465B8[16] = {
     0, 0, (void *)SkinModel_Destroy, (void *)SkinModel_QueryType, (void *)Node_SetVisible, (void *)Node3D_Draw, (void *)Node3D_Update,
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,

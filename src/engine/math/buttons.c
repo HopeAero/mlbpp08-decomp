@@ -7,6 +7,14 @@
 #include "engine/system/engine.h"
 #include "game/match/match_task.h"
 
+/* The keys of the Blowfish cipher. */
+typedef struct Blowfish {
+    /* 0000 */ u8 keys[0x1048];
+    /* 1048 */ s32 unk1048;
+    /* 104C */ s32 littleEndian;  /* worked out by Blowfish_Create */
+} Blowfish;
+
+
 #pragma cplusplus on
 
 struct Obj80040E14 {
@@ -132,11 +140,11 @@ extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
 void Blowfish_Create(void *arg0) {
     s32 flag = 1;
     if (*(s8 *)&flag != 0) {
-        M2C_FIELD(arg0, s32 *, 0x104C) = 1;
+        ((Blowfish *)arg0)->littleEndian = 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x104C) = 0;
+        ((Blowfish *)arg0)->littleEndian = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1048) = 1;
+    ((Blowfish *)arg0)->unk1048 = 1;
 }
 
 s32 Blowfish_Destroy(void *arg0_, s32 arg1) {
@@ -232,7 +240,7 @@ void fn_80056B14(void *arg0, s32 arg1) {
     if ((var_r4 != 0) && (var_r4 != 1)) {
         var_r4 = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x1048) = var_r4;
+    ((Blowfish *)arg0)->unk1048 = var_r4;
 }
 #pragma push
 #pragma function_align 4

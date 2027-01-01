@@ -13,8 +13,8 @@ void Surf_SetQuadColor(void *, s32, u8, u8, u8, u8);
 void Surf_SetTextures(u32 *, u32, u32);
 void Surf_SetPalettes(u32 *, u32, u32);
 void Surf_SetFlags(s16 *, s16);
-s32 fn_8000AC50(void);
-s32 fn_8000AC58(void);
+s32 NullPad_IsButtonOrStickRepeating(void);
+s32 NullPad_IsRepeating(void);
 void *Surf_Init(void *, s32, s32, s32, s32, u32);
 void Surf_SetQuadPos(void *, s32, s32, s32);
 

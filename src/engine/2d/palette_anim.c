@@ -23,8 +23,8 @@ extern void (*lbl_8014EB70[])(void *);
 extern void *PaletteAnim_Destroy(void *arg0, s32 arg1);
 extern void PaletteAnim_End(Unk80021FCC *arg0);
 extern void PaletteAnim_Update(Unk80021FCC *arg0);
-extern void *fn_800222E8(void *arg0, s32 arg1);
-extern s32 fn_80022358(void *arg0, void *arg1);
+extern void *TextSceneTask_Destroy(void *arg0, s32 arg1);
+extern s32 TextSceneTask_OnMessage(void *arg0, void *arg1);
 extern void fn_8002235C(void);
 extern int UpdateTask_TryCast(int arg0, void *arg1, int *arg2);
 extern void *UpdateTask_Destroy(void*, int);
@@ -260,24 +260,24 @@ s32 PaletteAnim_CopyPalettes(Unk80021FCC *arg0) {
     }
     arg0->savedPalettes = (s32)Picture_GetPalettes(arg0->picture);
     src = Picture_GetPalettes(arg0->picture);
-    M2C_FIELD(arg0, s32 *, 0x48) = M2C_FIELD(src, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(src, s32 *, 4);
-    if (M2C_FIELD(arg0, s32 *, 0x48) != 0) {
-        arg0->copyBuffer = (s32)Memory_NewArray((s32)(M2C_FIELD(arg0, s32 *, 0x48) * 4));
+    ((PictureList *)arg0->palettes)->count = ((PictureList *)src)->count;
+    ((PictureList *)arg0->palettes)->items = ((PictureList *)src)->items;
+    if (((PictureList *)arg0->palettes)->count != 0) {
+        arg0->copyBuffer = (s32)Memory_NewArray((s32)(((PictureList *)arg0->palettes)->count * 4));
     }
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg0->copyBuffer;
-    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x48); i++) {
-        M2C_FIELD(arg0, s32 **, 0x4C)[i] = M2C_FIELD(arg0->savedPalettes, s32 **, 4)[i];
+    ((PictureList *)arg0->palettes)->items = (void **)arg0->copyBuffer;
+    for (i = 0; i < ((PictureList *)arg0->palettes)->count; i++) {
+        ((s32 *)((PictureList *)arg0->palettes)->items)[i] = ((s32 *)((PictureList *)arg0->savedPalettes)->items)[i];
     }
     Picture_SetPalettes((void *)arg0->picture, (void *)arg0->palettes);
     return 1;
 }
 #pragma function_align reset
-void *fn_800222A0(void *arg0) {
-    M2C_UNK fn_800188CC(void *);
+void *TextSceneTask_Create(void *arg0) {
+    M2C_UNK TextScene_Create(void *);
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void ***, 0) = lbl_8014EB90;
-    fn_800188CC((u8 *)arg0 + 0x40);
+    *(void ***)arg0 = lbl_8014EB90;
+    TextScene_Create((u8 *)arg0 + 0x40);
     lbl_8031ABC8[0] = (s32)arg0;
     return arg0;
 }
@@ -289,10 +289,10 @@ extern void *lbl_8014EBB0[];
 void Task_Init(void *);
 void *Task_Destroy(void *, s32);
 
-void *fn_800222E8(void *arg0, s32 arg1) {
+void *TextSceneTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         lbl_8031ABC8[0] = 0;
-        fn_80018960((u8 *)arg0 + 0x40, -1);
+        TextScene_Destroy((u8 *)arg0 + 0x40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -302,7 +302,7 @@ void *fn_800222E8(void *arg0, s32 arg1) {
 }
 
 s32 UpdateTask_OnMessage(void *, void *);
-s32 fn_80022358(void *arg0, void *arg1) {
+s32 TextSceneTask_OnMessage(void *arg0, void *arg1) {
     return UpdateTask_OnMessage(arg0, arg1);
 }
 
@@ -356,8 +356,8 @@ extern "C" s32 UpdateTask_OnMessage(void *arg0, void *arg1) {
     switch (((Msg80022438 *)arg1)->unk4) {
     case 2:
         obj->vf14();
-        if ((M2C_FIELD(arg0, u8 *, 0x34) >> 7) & 1) return 2;
-        if ((M2C_FIELD(arg0, u8 *, 0x34) >> 6) & 1) return 3;
+        if (((Unk80022380 *)arg0)->unk34_7) return 2;
+        if (((Unk80022380 *)arg0)->unk34_6) return 3;
         break;
     case 3:
         obj->vf18();
@@ -367,23 +367,23 @@ extern "C" s32 UpdateTask_OnMessage(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma scheduling reset
-void fn_800224D4(Unk80022380 *arg0, s32 arg1) {
+void UpdateTask_SetFinished(Unk80022380 *arg0, s32 arg1) {
     arg0->unk34_7 = arg1;
 }
 
-void fn_800224E4(Unk80022380 *arg0, s32 arg1) {
+void UpdateTask_SetChildrenStopped(Unk80022380 *arg0, s32 arg1) {
     arg0->unk34_6 = arg1;
 }
 
-s32 fn_800224F4(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x34) >> 6U) & 1;
+s32 UpdateTask_AreChildrenStopped(void *arg0) {
+    return ((Unk80022380 *)arg0)->unk34_6;
 }
 void (*lbl_8014EB70[8])(void *) = {
     0, 0, (void (*)(void *))PaletteAnim_Destroy, (void (*)(void *))UpdateTask_TryCast, (void (*)(void *))UpdateTask_OnMessage,
     (void (*)(void *))PaletteAnim_Update, (void (*)(void *))PaletteAnim_End, 0
 };
 void * lbl_8014EB90[8] = {
-    0, 0, (void *)fn_800222E8, (void *)UpdateTask_TryCast, (void *)fn_80022358, (void *)fn_8002235C, (void *)UpdateTask_End, 0
+    0, 0, (void *)TextSceneTask_Destroy, (void *)UpdateTask_TryCast, (void *)TextSceneTask_OnMessage, (void *)fn_8002235C, (void *)UpdateTask_End, 0
 };
 void * lbl_8014EBB0[8] = {
     0, 0, (void *)UpdateTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)UpdateTask_Update, (void *)UpdateTask_End, 0

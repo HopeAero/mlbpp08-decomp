@@ -47,7 +47,7 @@ extern u32 strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern s32 gSuccessFreePitchers;
 extern s32 gSuccessFreeBatters;
-extern void fn_80010CB8(void *, s32);
+extern void Pad_SetRumblePaused(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
 extern u32 lbl_1_data_5F834[3];
 extern u32 lbl_1_data_5F81C[3];
@@ -841,13 +841,13 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
             break;
         }
         Sound_Post(0x1001);
-        fn_800224D4(p, 1);
+        UpdateTask_SetFinished(p, 1);
         return;
     }
     if (Input_IsCancelPressed(0) != 0) {
         gSuccessPhase = 3;
         Sound_Post(0x1002);
-        fn_800224D4(p, 1);
+        UpdateTask_SetFinished(p, 1);
         return;
     }
     p->xEBC++;
@@ -901,14 +901,14 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
             memcpy(lbl_1_bss_E7B0, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x10);
             memcpy(lbl_1_bss_BA58, *(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, 0x2D58);
             if (lbl_1_bss_E7B0[7] != 0) {
-                fn_80010CB8(PadManager_GetMergedPad(Engine_GetPad(), 0), 1);
+                Pad_SetRumblePaused(PadManager_GetMergedPad(Engine_GetPad(), 0), 1);
             } else {
                 ((V *)PadManager_GetMergedPad(Engine_GetPad(), 0))->v5C(0);
             }
             if (SuccessMate_IsUsed(lbl_1_bss_BA58) == 0) {
                 Memory_Clear(lbl_1_bss_BA58, 0x2D58);
                 gSuccessPhase = 9;
-                fn_800224D4(p, 1);
+                UpdateTask_SetFinished(p, 1);
             } else {
                 struct Unk12 s;
                 BlinkPicture_Hide(p->xCA0);
@@ -921,7 +921,7 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
         } else {
             Memory_Clear(lbl_1_bss_BA58, 0x2D58);
             gSuccessPhase = 9;
-            fn_800224D4(p, 1);
+            UpdateTask_SetFinished(p, 1);
         }
     }
 }
@@ -972,7 +972,7 @@ extern "C" void SuccessStart_StepAnswerResume(u8 *arg0) {
 /* Goes on with the saved story. */
 void SuccessStart_StepResume(void *arg0) {
     gSuccessPhase = 4;
-    fn_800224D4(arg0, 1);
+    UpdateTask_SetFinished(arg0, 1);
 }
 
 /* Erases the saved story to start a new one. */
@@ -998,7 +998,7 @@ void SuccessStart_StepWaitErase(u8 *arg0) {
         if (SavePort_GetResult(*(void **)(*(u8 **)(gMatch + 0x20000 - 0x5F54) + 0x9F8)) == 1) {
             Memory_Clear(lbl_1_bss_BA58, 0x2D58);
             gSuccessPhase = 9;
-            fn_800224D4(arg0, 1);
+            UpdateTask_SetFinished(arg0, 1);
         } else {
             BlinkPicture_Show((u8 *)(*(void **)(arg0 + 0xCA0)));
             params = (*(struct Unk12 *)lbl_1_data_5F870);

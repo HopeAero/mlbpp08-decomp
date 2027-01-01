@@ -7,6 +7,10 @@
 #include "engine/memory.h"
 #include "game/match/match_task.h"
 
+/* The start of a heap: where its memory is. */
+typedef struct HeapRange { u32 start; s32 size; } HeapRange;
+
+
 extern u32 OSGetArenaHi(void);
 extern u32 OSGetArenaLo(void);
 extern void OSSetArenaLo(u32); /* OSSetArenaLo */
@@ -561,7 +565,7 @@ void Heap_Free(void *heapArg, void *ptr) {
     b->size = (u8 *)b->next - (u8 *)b - 32;
 }
 
-s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
+s32 *GameHeap_Destroy(s32 *arg0, s32 arg1) {
     M2C_UNK OSFreeToHeap(s32, s32);
     extern s32 __OSCurrHeap;
     s32 var_r0;
@@ -571,7 +575,7 @@ s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
         OSFreeToHeap(__OSCurrHeap, *arg0);
         *arg0 = 0;
         if ((arg1 > 0) && (arg0 != NULL)) {
-            if (((u32) M2C_FIELD(&gMem1Heap, u32 *, 0) <= (u32) arg0) && ((u32) arg0 < (u32) (M2C_FIELD(&gMem1Heap, u32 *, 0) + M2C_FIELD(&gMem1Heap, s32 *, 4)))) {
+            if (((u32) ((HeapRange *)&gMem1Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem1Heap)->start + ((HeapRange *)&gMem1Heap)->size))) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
@@ -579,7 +583,7 @@ s32 *fn_8005AD68(s32 *arg0, s32 arg1) {
             if (var_r0 != 0) {
                 Heap_Free(&gMem1Heap, arg0);
             } else {
-                if (((u32) M2C_FIELD(&gMem2Heap, u32 *, 0) <= (u32) arg0) && ((u32) arg0 < (u32) (M2C_FIELD(&gMem2Heap, u32 *, 0) + M2C_FIELD(&gMem2Heap, s32 *, 4)))) {
+                if (((u32) ((HeapRange *)&gMem2Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem2Heap)->start + ((HeapRange *)&gMem2Heap)->size))) {
                     var_r0_2 = 1;
                 } else {
                     var_r0_2 = 0;
@@ -741,9 +745,9 @@ u8 lbl_8031AF04[4] = { 0 };
 #pragma pool_data on
 void Memory_InitStatics(void) {
     ((GameHeap *)gMem1Heap)->start = 0;
-    __register_global_object(gMem1Heap, fn_8005AD68, lbl_802B5798);
+    __register_global_object(gMem1Heap, GameHeap_Destroy, lbl_802B5798);
     ((GameHeap *)gMem2Heap)->start = 0;
-    __register_global_object(gMem2Heap, fn_8005AD68, lbl_802B57B8);
+    __register_global_object(gMem2Heap, GameHeap_Destroy, lbl_802B57B8);
     Memory_InitHeaps();
     __register_global_object(lbl_8031AF04, fn_8005A698, lbl_802B57D8);
 }

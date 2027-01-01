@@ -174,4 +174,20 @@ typedef struct Camera {
     /* 2B8 */ u8 wideAspect;
 } Camera;
 
+/* The start of everything that is counted (RefObject_Release). */
+typedef struct RefObject {
+    /* 00 */ void *vtbl;
+    /* 04 */ u8 counted;         /* it is deleted when nobody uses it */
+    /* 08 */ s32 refCount;
+} RefObject;
+
+/* Gives the textures and palettes of the model that is being drawn. */
+typedef struct TextureSource {
+    /* 00 */ RefObject ref;
+    /* 0C */ u8 unkC[4];
+    /* 10 */ u8 linearFilter : 1;
+    /* 14 */ f32 unk14;
+    /* 18 */ struct ShapeData *shape; /* only while it is drawn */
+} TextureSource;
+
 #endif

@@ -849,7 +849,7 @@ u8 fn_1_B8908(u8 *arg0) {
 void GameRoot_RunGame(u8 *arg0, s32 arg1) {
     fn_1_B8970(arg0, arg1);
     if (arg1 == 0) {
-        if (fn_800224F4(arg0) == 0) {
+        if (UpdateTask_AreChildrenStopped(arg0) == 0) {
             M2C_FIELD(arg0, s32 *, 0x204) = M2C_FIELD(arg0, s32 *, 0x204) + 1;
         }
         Input_UpdatePads();
@@ -858,7 +858,7 @@ void GameRoot_RunGame(u8 *arg0, s32 arg1) {
 
 void fn_1_B8970(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
-        if (fn_800224F4(arg0) == 0) {
+        if (UpdateTask_AreChildrenStopped(arg0) == 0) {
             M2C_FIELD(arg0, s32 *, 0x204) = M2C_FIELD(arg0, s32 *, 0x204) + 1;
         }
     }

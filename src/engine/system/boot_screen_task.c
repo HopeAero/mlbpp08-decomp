@@ -6,6 +6,14 @@
 #include "unk8003E330.h"
 #include "engine/system/task.h"
 
+/* Shows the opening screen and waits for its end. */
+typedef struct BootScreenTask {
+    /* 00 */ u8 unk0[0x38];
+    /* 38 */ s32 state;          /* 0 start, 1 waiting, 2 done */
+    /* 3C */ void *screen;
+} BootScreenTask;
+
+
 #pragma cplusplus on
 struct Vec4_42730 {
     f32 x, y, z, w;
@@ -295,7 +303,7 @@ void BootScreenTask_End(void) {
 }
 
 s32 BootScreenTask_IsDone(void *arg0) {
-    return (M2C_FIELD(arg0, s32 *, 0x38) - 2) == 0;
+    return (((BootScreenTask *)arg0)->state - 2) == 0;
 }
 
 void BootScreenTask_SetVisible(void *arg0, s32 arg1) {
@@ -306,21 +314,21 @@ void BootScreenTask_SetVisible(void *arg0, s32 arg1) {
 void *OpeningScreen_Create(void);
 void BootScreenTask_Update(void *arg0) {
     register void *object = arg0;
-    s32 state = M2C_FIELD(arg0, s32 *, 0x38);
+    s32 state = ((BootScreenTask *)arg0)->state;
     if (state == 0) goto state_zero;
     if (state == 1) goto state_one;
     return;
 state_zero:
-    if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
-        M2C_FIELD(object, void **, 0x3C) = OpeningScreen_Create();
+    if (((BootScreenTask *)arg0)->screen == 0) {
+        ((BootScreenTask *)object)->screen = OpeningScreen_Create();
     }
-    M2C_FIELD(object, s32 *, 0x38) = 1;
+    ((BootScreenTask *)object)->state = 1;
     return;
 state_one:
     {
-        void *child = M2C_FIELD(arg0, void **, 0x3C);
-        if (M2C_FIELD(child, s32 *, 0x400) == 3) {
-            M2C_FIELD(arg0, s32 *, 0x38) = 2;
+        void *child = ((BootScreenTask *)arg0)->screen;
+        if (*(s32 *)((u8 *)child + 0x400) == 3) {
+            ((BootScreenTask *)arg0)->state = 2;
         }
     }
 }

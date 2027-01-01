@@ -607,7 +607,7 @@ void DemoTask_RunSteps(u8 *arg0) {
     }
     DemoTask_RunLevel(arg0 + 0x3c, lbl_1_data_16A880, 4);
     if (DemoTask_IsInnerOver(arg0 + 0x3c, 4) != 0) {
-        fn_800224D4(arg0, 1);
+        UpdateTask_SetFinished(arg0, 1);
     }
 }
 #pragma use_lmw_stmw reset
