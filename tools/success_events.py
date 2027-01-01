@@ -30,7 +30,7 @@ ORDERS = {
     0xF104: ("BringSpeaker", "v"), 0xF105: ("BringSpeaker", "v"), 0xF106: ("TakeSpeaker", "v"), 0xF107: ("TakeSpeaker", "v"),
     0xF108: ("AddSpeaker", "v"), 0xF109: ("AddAllSpeakers", ""), 0xF10A: ("MoveSpeaker", "v"), 0xF10B: ("SpeakerSpeed", "v"),
     0xFFE0: ("ClearChoices", ""), 0xFFE2: ("Choose", "v"), 0xFFE3: ("Choose", "v"), 0xFFE4: ("ChooseForValue", "vk"),
-    0xFFE5: ("ChooseForValue", "vk"), 0xFFE6: ("Nothing", "nn"), 0xFFE7: ("GoToEvent", "n"), 0xFFE8: ("CallEvent", "n"),
+    0xFFE5: ("ChooseForValue", "vk"), 0xFFE6: ("IfChosen", "nn"), 0xFFE7: ("GoToEvent", "n"), 0xFFE8: ("CallEvent", "n"),
     0xFFE9: ("RunEvent", "n"), 0xFFEA: ("Stop", ""), 0xFFEB: ("Set", "kv"), 0xFFEC: ("AddOne", "k"), 0xFFF0: ("TakeOne", "k"),
     0xFFFF: ("End", ""),
 }
