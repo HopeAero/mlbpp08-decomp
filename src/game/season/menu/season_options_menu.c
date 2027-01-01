@@ -1366,11 +1366,11 @@ extern "C" void SeasonModeEntryMenu_Update(struct Ptmf655A20 *arg0);
 extern void *SeasonNoticeCodeList_Destroy(void *, int);
 extern void *SeasonNoticeCodeList_DestroyBlockChain(void *, s32);
 extern void *SeasonNoticeCodeList_DestroyStorage(void *, int);
-extern void SeasonOfficeReportMenu_Build(u8 *arg0);
-extern void* SeasonOfficeReportMenu_Destroy(void* arg0, int arg1);
-extern void *SeasonOfficeReportMenu_Release(void);
-extern void SeasonOfficeReportMenu_RequestFiles(void *arg0);
-extern void SeasonOfficeReportMenu_Update(void *arg0);
+extern void SeasonHelpMenu_Build(u8 *arg0);
+extern void* SeasonHelpMenu_Destroy(void* arg0, int arg1);
+extern void *SeasonHelpMenu_Release(void);
+extern void SeasonHelpMenu_RequestFiles(void *arg0);
+extern void SeasonHelpMenu_Update(void *arg0);
 extern void SeasonPlayerSearchMenu_Update(void *);
 extern void SeasonScreen_BuildSceneHelp(void *);
 extern void SeasonScreen_FinishPictureBuild(u8 *);
@@ -3839,24 +3839,24 @@ void *GrowthReviewMap_FindRemovalSuccessor(D8008_Node *node) {
 }
 
 #pragma dont_inline on
-/* Prepares the office report display. */
-void* SeasonOfficeReportMenu_Create(void* arg0) {
+/* Prepares the help screen. */
+void* SeasonHelpMenu_Create(void* arg0) {
     SeasonScreen_Create(arg0);
     *(u32*)arg0 = (u32)((u8 *)lbl_1_data_1588D8);
     return arg0;
 }
 #pragma dont_inline reset
 
-/* Cleans up the office report display. */
-void* SeasonOfficeReportMenu_Destroy(void* arg0, int arg1) {
+/* Cleans up the help screen. */
+void* SeasonHelpMenu_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { SeasonScreen_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-/* Opens the office report display. */
-void *SeasonOfficeReportMenu_New(void *arg0) {
+/* Opens the help screen. */
+void *SeasonHelpMenu_New(void *arg0) {
     void *p = Memory_New(0x2BA0);
     if (p != 0) {
-        p = SeasonOfficeReportMenu_Create(p);
+        p = SeasonHelpMenu_Create(p);
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -3864,14 +3864,14 @@ void *SeasonOfficeReportMenu_New(void *arg0) {
     return p;
 }
 #pragma dont_inline reset
-/* Clears the controls from the office report display. */
-void *SeasonOfficeReportMenu_Release(void) {
+/* Clears the controls from the help screen. */
+void *SeasonHelpMenu_Release(void) {
     return fn_1_E4D1C();
 }
 
 extern const s32 lbl_1_rodata_40008[];
-/* Loads the resources for the office report display. */
-void SeasonOfficeReportMenu_RequestFiles(void *arg0) {
+/* Loads the resources for the help screen. */
+void SeasonHelpMenu_RequestFiles(void *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_40008), 1);
 }
@@ -3890,8 +3890,8 @@ extern void SeasonHelpPanel_Clear(void *);
 extern s32 fn_1_5E6810(void *, s32);
 extern s32 fn_1_697CB4(s32);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
-/* Builds the office report display. */
-void SeasonOfficeReportMenu_Build(u8 *arg0) {
+/* Builds the help screen. */
+void SeasonHelpMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_help, lbl_1_data_1588C8);
     *(void **)(arg0 + 0x2B98) = SeasonHelpPanel_New(arg0, (void *)Screen_GetLayer(arg0, 4));
@@ -3904,8 +3904,8 @@ void SeasonOfficeReportMenu_Build(u8 *arg0) {
 }
 
 extern void SeasonMessage_MarkDisplayed(s32, s32);
-/* Updates the office report display. */
-void SeasonOfficeReportMenu_Update(void *arg0) {
+/* Updates the help screen. */
+void SeasonHelpMenu_Update(void *arg0) {
     s32 id;
     Screen_Update(arg0);
     if (Input_IsAcceptPressed(0) != 0) {
@@ -7917,13 +7917,13 @@ void *lbl_1_data_1588B8[4] = { 0, 0, (void *)GrowthReviewMap_Destroy, 0 };
 u32 lbl_1_data_1588C8 = 0x400019c0;
 void *lbl_1_data_1588CC[3] = { 0, 0, (void *)SeasonNoticeCodeList_DestroyStorage };
 MenuCallback lbl_1_data_1588D8[60] = {
-    0, 0, (MenuCallback)SeasonOfficeReportMenu_Destroy, (MenuCallback)UpdateTask_TryCast,
+    0, 0, (MenuCallback)SeasonHelpMenu_Destroy, (MenuCallback)UpdateTask_TryCast,
     (MenuCallback)Screen_ForgetChild, (MenuCallback)Screen_RunState,
-    (MenuCallback)SeasonOfficeReportMenu_Release, (MenuCallback)SeasonScreen_Init,
-    (MenuCallback)SeasonScreen_AreFilesReady, (MenuCallback)SeasonOfficeReportMenu_RequestFiles,
+    (MenuCallback)SeasonHelpMenu_Release, (MenuCallback)SeasonScreen_Init,
+    (MenuCallback)SeasonScreen_AreFilesReady, (MenuCallback)SeasonHelpMenu_RequestFiles,
     (MenuCallback)Screen_WaitFiles, (MenuCallback)Screen_StartBuild,
-    (MenuCallback)SeasonOfficeReportMenu_Build, (MenuCallback)Screen_UpdateEnter,
-    (MenuCallback)SeasonOfficeReportMenu_Update, (MenuCallback)SeasonScreen_UpdateLeave,
+    (MenuCallback)SeasonHelpMenu_Build, (MenuCallback)Screen_UpdateEnter,
+    (MenuCallback)SeasonHelpMenu_Update, (MenuCallback)SeasonScreen_UpdateLeave,
     (MenuCallback)ScreenBase_UpdateDone, (MenuCallback)ScreenBase_UpdateExtraState, (MenuCallback)Screen_UpdateSheet,
     (MenuCallback)Screen_EndSheet, (MenuCallback)SeasonScreen_UpdateHelpOverlay,
     (MenuCallback)Screen_UpdateHide, (MenuCallback)fn_1_230DD0, (MenuCallback)Screen_UpdateReturn,

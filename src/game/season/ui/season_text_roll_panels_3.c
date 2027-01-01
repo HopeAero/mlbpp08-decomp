@@ -55,7 +55,7 @@ extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern void *SeasonDivisionPanel_New(void *);
+extern void *SeasonEndingDivisionPanel_New(void *);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);
@@ -125,7 +125,7 @@ extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
 extern "C" void *PaletteWindow_New(void *);
 extern "C" void PaletteWindow_SetPalette(void *, s32, s32);
-extern "C" void SeasonTextRollPostseasonPanel_FillRound(void *, int);
+extern "C" void SeasonEndingPostseasonPanel_FillRound(void *, int);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 
@@ -1208,13 +1208,13 @@ static void tmp_b(void *arg0, int arg1) {
 
 #pragma use_lmw_stmw reset
 
-extern void *SeasonTextRollPostseasonPanel_Create(void *);
-extern void *SeasonDivisionPanel_Create(void *);
+extern void *SeasonEndingPostseasonPanel_Create(void *);
+extern void *SeasonEndingDivisionPanel_Create(void *);
 extern void *lbl_1_data_15D790[];
 extern u8 lbl_1_data_15D848[];
 extern void fn_1_67BF14(void *);
 
-void *SeasonTextRollPostseasonPanel_Create(void *arg0) {
+void *SeasonEndingPostseasonPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15D790);
     *(s32 *)((u8 *)arg0 + 0xDC) = 0;
@@ -1224,7 +1224,7 @@ void *SeasonTextRollPostseasonPanel_Create(void *arg0) {
     return arg0;
 }
 
-void *SeasonTextRollPostseasonPanel_Destroy(void *arg0, int arg1) {
+void *SeasonEndingPostseasonPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x114, TeamNameHolder_Destroy, 4, 8);
         __destroy_arr((u8 *)arg0 + 0xF4, PaletteWindowHolder_Destroy, 4, 8);
@@ -1246,7 +1246,7 @@ s32 rankPos_67B9F8[2] = { 0x400001B4, 0x400001B8 };
 s32 cardPos_67B9F8[2] = { 0x400001BC, 0x400001C0 };
 s32 rowRect_67B9F8[2] = { 0x400001C4, 0x400001C8 };
 s32 iconMsg_67B9F8[2] = { 0x400827E0, 0x40082A00 };
-extern "C" void SeasonTextRollPostseasonPanel_Build(void *self_) {
+extern "C" void SeasonEndingPostseasonPanel_Build(void *self_) {
     s32 i;
     s32 j;
     S67B884 *self = (S67B884 *)self_;
@@ -1277,7 +1277,7 @@ struct S67B9F8 { u8 pad0[0xDC]; s32 dc; u8 pad1[4]; void *e4[4]; void *f4[2][4];
 typedef V67B9F8 (*Pos67B9F8)(s32, s32);
 typedef V67B9F8 (*GetSize67B9F8)(s32, s32, s32);
 extern "C" void TeamName_ShowTeam(void *, s32);
-extern "C" void SeasonTextRollPostseasonPanel_FillRound(void *self_, int side) {
+extern "C" void SeasonEndingPostseasonPanel_FillRound(void *self_, int side) {
     S67B9F8 *self = (S67B9F8 *)self_;
     s32 a[3] = { 4, 2, 1 };
     s32 b[3] = { 0, 4, 6 };
@@ -1325,10 +1325,10 @@ extern "C" void SeasonTextRollPostseasonPanel_FillRound(void *self_, int side) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *SeasonDivisionPanel_New(void *arg0) {
+extern "C" void *SeasonEndingDivisionPanel_New(void *arg0) {
     void *p = Memory_New(0x1B0);
     if (p != 0) {
-        p = SeasonDivisionPanel_Create(p);
+        p = SeasonEndingDivisionPanel_Create(p);
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -1337,7 +1337,7 @@ extern "C" void *SeasonDivisionPanel_New(void *arg0) {
     return p;
 }
 
-void *SeasonDivisionPanel_Create(void *arg0) {
+void *SeasonEndingDivisionPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_15D848;
     *(s32 *)((u8 *)arg0 + 0xDC) = 0;
@@ -1359,7 +1359,7 @@ void fn_1_67BF14(void *arg0) {
 }
 
 #pragma dont_inline on
-void *SeasonDivisionPanel_Destroy(void *arg0, int arg1) {
+void *SeasonEndingDivisionPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x18C, WindowHolder_Destroy, 4, 7);
         __destroy_arr((u8 *)arg0 + 0x138, NumberTextHolder_Destroy, 4, 0x15);
@@ -1379,8 +1379,8 @@ extern "C" void TeamName_ShowTeam(void *, s32);
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15D790[34] = {
-    0, 0, (void *)SeasonTextRollPostseasonPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
+    0, 0, (void *)SeasonEndingPostseasonPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
-    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonTextRollPostseasonPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonEndingPostseasonPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };

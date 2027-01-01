@@ -87,7 +87,7 @@ extern void fn_1_697C54(void *, s32);
 struct VT64AA90 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual int vf1C(); virtual void vf20(); virtual void vf24(); virtual int vf28(); };
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
+extern "C" void SeasonEndingDivisionHolder_Replace(VObjDel649A74 **, VObjDel649A74 *);
 #pragma cplusplus reset
 s32 SeasonSceneQueue_PopScene(void *);
 extern s32 TalkScreen_StepNextMessage(void);
@@ -222,7 +222,7 @@ Unk8003E330 *SeasonIntro_Create(Unk8003E330 *);
 const s32 lbl_1_rodata_3FD10[7] = { FILE_common_pawa_code, FILE_season_month, FILE_season_event, FILE_season_main,
     FILE_season_main_bg, FILE_season_window_message, 0 };
 /* Releases the owned division display when the draft summary closes. */
-extern "C" void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1) {
+extern "C" void *SeasonEndingDivisionHolder_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         VObjDel649A74 *p = *(VObjDel649A74 **)arg0;
         if (p != 0) {
@@ -235,9 +235,9 @@ extern "C" void *SeasonTextRollDivisionHolder_Destroy(void *arg0, int arg1) {
 
 #pragma push
 #pragma optimization_level 0
-extern "C" void * SeasonTextRollDivisionHolder_Access(void *p);
-extern "C" void * SeasonTextRollDivisionHolder_Get(void *p) { return SeasonTextRollDivisionHolder_Access(p); }
-extern "C" void *SeasonTextRollDivisionHolder_Access(void *p) {
+extern "C" void * SeasonEndingDivisionHolder_Access(void *p);
+extern "C" void * SeasonEndingDivisionHolder_Get(void *p) { return SeasonEndingDivisionHolder_Access(p); }
+extern "C" void *SeasonEndingDivisionHolder_Access(void *p) {
     return *(void **)p;
 }
 #pragma pop
@@ -246,7 +246,7 @@ extern "C" void *SeasonTextRollDivisionHolder_Access(void *p) {
 
 #pragma cplusplus on
 /* Replaces the owned division display in the draft summary. */
-extern "C" void SeasonTextRollDivisionHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
+extern "C" void SeasonEndingDivisionHolder_Replace(VObjDel649A74 **arg0, VObjDel649A74 *arg1) {
     VObjDel649A74 *p = *arg0;
     if (p != 0 && p != arg1) {
         delete p;

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void *LifeMenu_New(void *);
-s32 LifeDayFlags_IsDebut(void *);
+s32 LifeDayFlags_IsRetirement(void *);
 void fn_1_434248(void *);
 s32 LifeMenu_GetBackdrop(void);
 void LifeChoiceListHolder_Init(s32 *, s32);

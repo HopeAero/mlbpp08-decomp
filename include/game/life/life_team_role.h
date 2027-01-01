@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-u8 *LifeDebutScene_Delete(u8 *, s32);
+u8 *LifeRetirementScene_Delete(u8 *, s32);
 void Life_SetPitcherRole(u8);
 void Life_UpdateTeamRole(void);
 s32 Life_CanStartToday(void);

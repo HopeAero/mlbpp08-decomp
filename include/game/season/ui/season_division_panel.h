@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void SeasonDivisionPanel_FillDivisionStandings(void *, s32, s32);
+void SeasonEndingDivisionPanel_FillDivisionStandings(void *, s32, s32);
 void *SeasonInserts_New(void *, s32, s32);
 void *SeasonSpeechWindow_New(void *);
 u8 *SeasonNotice_GetNoticeDefinitionTable(void);

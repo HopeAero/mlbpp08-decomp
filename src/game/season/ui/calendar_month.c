@@ -139,8 +139,8 @@ void CalendarMonth_FillPlainDay(void *, void *, void *, s32);
 void CalendarMonth_MarkPlayoffDay(void *, u32);
 s32 SeasonOptions_IsDraftOn(void);
 extern int Match_IsLifeMode(void);
-s32 Life_IsDebutPlanned(void);
-s32 Life_GetDebutDay(void);
+s32 Life_IsRetirementPlanned(void);
+s32 Life_GetRetirementDay(void);
 
 #pragma cplusplus on
  /* the season retire candidates */
@@ -2027,8 +2027,8 @@ void CalendarMonth_Build(void *screen, s32 month) {
         s32 c = CalendarDayGrid_GetDay((s32 *)CalendarMonth_GetDayGrid(screen), offset + dom - 1);
         CalendarDay_SetLabel((u8 *)c, 2, Team_GetLeague(Season_GetUserTeam()) == 0 ? 0x25 : 0x21, 1);
     }
-    if (Match_IsLifeMode() != 0 && Life_IsDebutPlanned() != 0) {
-        u16 id = Life_GetDebutDay();
+    if (Match_IsLifeMode() != 0 && Life_IsRetirementPlanned() != 0) {
+        u16 id = Life_GetRetirementDay();
         s32 m = Season_GetMonthAt(Season_GetCalendar(), id);
         s32 dom = Season_GetDayOfMonthAt(Season_GetCalendar(), id);
         if (m == month) {

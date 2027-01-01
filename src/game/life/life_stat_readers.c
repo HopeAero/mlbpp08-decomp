@@ -2950,7 +2950,7 @@ int LifeStats_CalcMinorsStrikeoutsPerNine(void) {
     }
 }
 
-extern s32 Life_IsDebutPlanned(void);
+extern s32 Life_IsRetirementPlanned(void);
 extern s32 Season_CalcEventDate(void *, int, int);
 int LifeStats_CalcMinorsHomeRunsPerNine(void) {
     if (((LifeStats_GetMinors()[0] >> 2) & 0x3FF) == 0) {
@@ -3905,7 +3905,7 @@ int Math_GetLargerInt_4B87CC(int a, int b);
 int LifeTrust_CanSendDown(void) {
     s32 limit;
     int result = 1;
-    if (Life_IsDebutPlanned() != 0) {
+    if (Life_IsRetirementPlanned() != 0) {
         result = 0;
     }
     limit = Season_CalcEventDate(Season_GetCalendar(), 1, -1) - 1;

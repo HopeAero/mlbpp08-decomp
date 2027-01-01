@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-void LifeTourPanel_Build(u8 *);
-void LifeTourPanel_RequestFiles(void *);
+void LifeTutorialPanel_Build(u8 *);
+void LifeTutorialPanel_RequestFiles(void *);
 void *LifeBlankPanel_New(void *, void *, void *);
 void *LifeClubOfferRow_New(void *);
 s32 LifeClubOfferRow_GetTeam(void *);

@@ -546,7 +546,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
     u32 state = Life_GetFanCount();
     Season_GetYearIndex();
     s32 active = Player_GetAbsence((void *)((u16)Life_GetPlayerId()));
-    if (LifeDayFlags_IsDebut(LifeDay_GetFlags())) {
+    if (LifeDayFlags_IsRetirement(LifeDay_GetFlags())) {
         void *player = Life_GetPlayerRecord();
         Season_GetCalendar();
         s32 year = Season_GetYear();
@@ -1814,8 +1814,8 @@ extern "C" int Season_GetLastSeasonYear();
 extern "C" u32 fn_1_46E34C(void *);
 extern "C" int fn_1_46E358(int *);
 extern "C" s32 LifeSeason_GetDayPart(void);
-extern "C" u16 Life_GetDebutDay(void);
-extern "C" void Life_SetDebutPlanned(s32);
+extern "C" u16 Life_GetRetirementDay(void);
+extern "C" void Life_SetRetirementPlanned(s32);
 extern "C" s32 Season_GetMonthAt(void *, s32);
 extern "C" s32 Season_GetDayOfMonthAt(void *, s32);
 extern "C" void Schedule_FindRival(u32, s32, s32 *, s32 *);
@@ -1930,9 +1930,9 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
             if ((u32)mode == 19 || Life_GetPlayerAge() == 60) {
                 s32 opponent;
                 s32 place;
-                Life_SetDebutPlanned(1);
-                Life_FindDebutDay();
-                u16 next = Life_GetDebutDay();
+                Life_SetRetirementPlanned(1);
+                Life_FindRetirementDay();
+                u16 next = Life_GetRetirementDay();
                 u16 month = Season_GetMonthAt(Season_GetCalendar(), next);
                 u16 date = Season_GetDayOfMonthAt(Season_GetCalendar(), next);
                 Schedule_FindRival(next, Life_GetPlayerTeam(), &opponent, &place);

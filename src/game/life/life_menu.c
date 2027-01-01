@@ -281,10 +281,10 @@ s32 Scene_LoadCursor(void *, s32, s32);
 void *LifeBackdrop_New(void *, void *);
 void LifeNoticeListHolder_Set(void *, void *);
 void *LifeNoticeListHolder_Get(void *);
-s32 Life_IsDebutPlanned(void);
-s32 LifeDayFlags_IsDebut(void *);
+s32 Life_IsRetirementPlanned(void);
+s32 LifeDayFlags_IsRetirement(void *);
 s32 Season_IsRegularSeason(void *);
-u16 Life_GetDebutDay(void);
+u16 Life_GetRetirementDay(void);
 s32 Team_IsMagicNumberLit(s32);
 s32 Team_GetMagicNumber(s32);
 void fn_1_434248(void *);
@@ -556,14 +556,14 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
 
     s32 state2[3];
     Entry433320 entry;
-    if (Life_IsDebutPlanned()) {
-        if (LifeDayFlags_IsDebut((u32 *)LifeDay_GetFlags())) {
+    if (Life_IsRetirementPlanned()) {
+        if (LifeDayFlags_IsRetirement((u32 *)LifeDay_GetFlags())) {
             entry.type = 2;
             LifeNoticeList_SetNotice(LifeNoticeListHolder_Get(arg0 + 0x2BC0), entry);
         } else {
             s32 added = 0;
             if (Season_IsRegularSeason(Season_GetCalendar())) {
-                s32 diff = Life_GetDebutDay() - Season_GetToday();
+                s32 diff = Life_GetRetirementDay() - Season_GetToday();
                 if (diff < 100) {
                     entry.type = 3;
                     entry.value = diff;
@@ -676,9 +676,9 @@ s32 Input_IsCancelPressed(s32);
 s32 Input_IsDeletePressed(s32);
 void LifeCommandBar_SetLevel(void *, s32);
 
-extern s32 LifeDayFlags_IsDebut(void*);
-/* Tells whether today is the day of the player's debut. */
-s32 LifeDayFlags_IsDebut(void *arg0) {
+extern s32 LifeDayFlags_IsRetirement(void*);
+/* Tells whether today is the day of the player's last match. */
+s32 LifeDayFlags_IsRetirement(void *arg0) {
     return (*(u32 *)arg0 >> 1) & 1;
 }
 

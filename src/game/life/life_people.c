@@ -1280,7 +1280,7 @@ s32 LifeReviewScene_ChooseTalks(struct Obj47F8B4 *arg0) {
         return 1;
     }
     LifeDay_GetFlags();
-    if (LifeDayFlags_IsDebut() == 0) {
+    if (LifeDayFlags_IsRetirement() == 0) {
         LifeTalk_ReviewMatch();
     } else {
         LifeSceneQueue_Get();
@@ -1387,7 +1387,7 @@ extern s32 Player_IsFitToPlay(u16);
 s32 fn_1_488A9C(void) {
     if (Life_IsPitcher() != 0) {
         LifeDay_GetFlags();
-        if (LifeDayFlags_IsDebut() != 0) {
+        if (LifeDayFlags_IsRetirement() != 0) {
             return 0;
         }
     }
@@ -1436,7 +1436,7 @@ s32 LifeRoster_MarkPlayable(S488AE0 *self, u8 *p, s32 n) {
                     }
                 }
                 LifeDay_GetFlags();
-                if (LifeDayFlags_IsDebut()) {
+                if (LifeDayFlags_IsRetirement()) {
                     fn_1_57CC58(ModeMatch_Get(), 0);
                     if (PlayerTable_IsPitcher((void *)id)) {
                         if (!self->e[i].w.f2) {

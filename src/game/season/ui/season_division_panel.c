@@ -1425,7 +1425,7 @@ s32 iconPos_67BFFC[4] = { 0x40000134, 0x40000138, 0x4000013C, 0x40000128 };
 typedef V67BFFC (*Pos67BFFC)(s32, s32);
 extern "C" void NumberTextHolder_Set(void *, void *);
 /* Creates the rows, emblems and figures in the division panel. */
-extern "C" void SeasonDivisionPanel_Build(S67BFFC *self) {
+extern "C" void SeasonEndingDivisionPanel_Build(S67BFFC *self) {
     WindowHolder_Set(&self->e0, ((void *(*)(void *))Window_New)(self));
     Window_SetImmediateDraw(WindowHolder_Access(&self->e0), 0);
     Pane_SetRoot(WindowHolder_Access(&self->e0), 0);
@@ -1481,7 +1481,7 @@ struct S67C390 { u8 pad0[0xDC]; s32 dc; void *e0; void *e4[7]; void *m100[7]; vo
 /* Shows the clubs and results for the chosen division. */
 #pragma pool_data off
 #pragma pool_data off
-void SeasonDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
+void SeasonEndingDivisionPanel_FillDivisionStandings(void * self_, s32 a, s32 b) {
     S67C390 * self = (S67C390 *)self_;
     s32 *ids = (s32 *)Standings_GetDivisionRow((void *)((u8)Season_GetLastSeasonIndex(Season_GetCalendar())), a, b);
     s32 n = Season_CountDivisionTeams((void *)a, b);
@@ -2058,9 +2058,9 @@ extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
 extern char lbl_1_data_15DBE8[32];
 void *lbl_1_data_15D848[34] = {
-    0, 0, (void *)SeasonDivisionPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
+    0, 0, (void *)SeasonEndingDivisionPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
-    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonDivisionPanel_Build, 0, 0, 0, 0, 0,
+    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonEndingDivisionPanel_Build, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 void *gSeasonInserts[180] = {

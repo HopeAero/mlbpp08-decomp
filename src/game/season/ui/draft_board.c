@@ -39,7 +39,7 @@ void *DraftHelpBox_New(void *);
 void DreamDraftTeam_AddPick(u8 *, u16);
 s32 DreamDraftTeam_CalcPayroll(u8 *);
 u16 DreamDraftTeam_GetPickPlayer(u8 *, u8);
-void *SeasonTextRollAwardsPanel_New(void *);
+void *SeasonEndingAwardsPanel_New(void *);
 #ifdef __cplusplus
 }
 #endif
@@ -1736,10 +1736,10 @@ u8 DreamDraftTeam_CountSecondaryPositionPlayers(void *arg0, int arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void *SeasonTextRollAwardsPanel_New(void *arg0) {
+extern "C" void *SeasonEndingAwardsPanel_New(void *arg0) {
     void *p = Memory_New(0x1B0);
     if (p != 0) {
-        p = SeasonTextRollAwardsPanel_Create(p);
+        p = SeasonEndingAwardsPanel_Create(p);
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);

@@ -924,8 +924,8 @@ void SeasonSceneAudio_PlaySceneMusic(const S565C48 *self) {
             }
         }
         if (Match_IsLifeMode()) {
-            u16 a = Life_GetDebutDay();
-            if (LifeDayFlags_IsDebut(LifeDay_GetFlags()) && a == v) id = 0x3c2b;
+            u16 a = Life_GetRetirementDay();
+            if (LifeDayFlags_IsRetirement(LifeDay_GetFlags()) && a == v) id = 0x3c2b;
             if (fn_1_4A39E4() && Season_IsEventDay(((s32 (*)())Season_GetCalendar)(), 0x35, v)) id = 0x3c2b;
             if ((Season_IsInPeriod(((s32 (*)())Season_GetCalendar)(), 0xc, v) || Season_IsInPeriod(((s32 (*)())Season_GetCalendar)(), 0xd, v)) && fn_1_4C797C()) id = 0x3c19;
         }

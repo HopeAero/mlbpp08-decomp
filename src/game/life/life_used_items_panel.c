@@ -35,7 +35,7 @@ extern void PanelHolder_Set(void *, void *);
 extern void *PanelHolder_Access(void *);
 extern void Panel_SetPalette(void *, s32);
 extern void *lbl_1_data_13AFB8[];
-void *LifeTourPanel_Create(void *, int, int);
+void *LifeTutorialPanel_Create(void *, int, int);
 extern void *TalkPanel_Destroy(void *, s32);
 extern s32 LifeItemList_Clear(void *);
 
@@ -324,7 +324,7 @@ void LifeColorPanel_RequestFiles(void *arg0) {
 }
 
 #pragma dont_inline on
-void *LifeTourPanel_Create(void *arg0, int arg1, int arg2) {
+void *LifeTutorialPanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AFB8);
     LifeDayPlanHolder_Init((s32 *)((char *)arg0 + 0x19C), 0);
@@ -333,7 +333,7 @@ void *LifeTourPanel_Create(void *arg0, int arg1, int arg2) {
     return arg0;
 }
 
-void *LifeTourPanel_Destroy(void *arg0, int arg1) {
+void *LifeTutorialPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Picture_Destroy((char *)arg0 + 0x1B0, -1);
         LifeCommandBarHolder_Destroy((char *)arg0 + 0x1A0, -1);
@@ -346,10 +346,10 @@ void *LifeTourPanel_Destroy(void *arg0, int arg1) {
 
 #pragma dont_inline reset
 
-void *LifeTourPanel_New(void *arg0, int arg1, int arg2) {
+void *LifeTutorialPanel_New(void *arg0, int arg1, int arg2) {
     void *p = Memory_New(0x2B0);
     if (p != 0) {
-        p = LifeTourPanel_Create(p, arg1, arg2);
+        p = LifeTutorialPanel_Create(p, arg1, arg2);
     }
     if (p != 0) {
         Task_Start(p, arg0, -1);
@@ -381,9 +381,9 @@ void *lbl_1_data_13AF58[24] = {
     (void *)TalkPanel_StepLeave, (void *)InsertPanel_LoadFiles
 };
 void *lbl_1_data_13AFB8[24] = {
-    0, 0, (void *)LifeTourPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
-    (void *)LifeTourPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,
-    (void *)TalkPanel_TurnPage, (void *)LifeTourPanel_RequestFiles, (void *)InsertPanel_FreeFiles, (void *)fn_1_5E2AC4,
+    0, 0, (void *)LifeTutorialPanel_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)InsertPanel_Update, (void *)UpdateTask_End_4B1C,
+    (void *)LifeTutorialPanel_Build, (void *)InsertPanel_IsStepDone, (void *)TalkPanel_HasMorePages, (void *)TalkPanel_StartEnter, (void *)TalkPanel_StartLeave,
+    (void *)TalkPanel_TurnPage, (void *)LifeTutorialPanel_RequestFiles, (void *)InsertPanel_FreeFiles, (void *)fn_1_5E2AC4,
     (void *)TalkPanel_NeedsAccept, (void *)fn_1_457928, (void *)InsertPanel_StepNone, (void *)TalkPanel_StepEnter, (void *)TalkPanel_UpdateOpen,
     (void *)InsertPanel_StepDone, (void *)TalkPanel_StepLeave, (void *)InsertPanel_LoadFiles
 };

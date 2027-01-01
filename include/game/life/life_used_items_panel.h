@@ -14,7 +14,7 @@ void LifeItemList_Add(void *);
 s32 *LifeItemList_GetSlot(void *, u32);
 s32 *LifeItemList_FindEntry(void *, u32);
 void *LifeColorPanel_New(void *, s32, s32);
-void *LifeTourPanel_New(void *, s32, s32);
+void *LifeTutorialPanel_New(void *, s32, s32);
 void Math_GetRectHeight(f32 *);
 
 #ifdef __cplusplus

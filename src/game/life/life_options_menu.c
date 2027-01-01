@@ -99,7 +99,7 @@ u32 LifeDayFlags_WasTraded(UnkBits_1_538 *arg0);
 /* Tells whether the days that go by must stop today because the player is needed. */
 s32 LifeDay_MustStopSkipping(void) {
     s32 id = Season_GetToday();
-    if (LifeDayFlags_WasTraded((void *)LifeDay_GetFlags()) || LifeDayFlags_IsBabyBorn((void *)LifeDay_GetFlags()) || id == Life_GetDebutDay()) {
+    if (LifeDayFlags_WasTraded((void *)LifeDay_GetFlags()) || LifeDayFlags_IsBabyBorn((void *)LifeDay_GetFlags()) || id == Life_GetRetirementDay()) {
         return 1;
     }
     return 0;

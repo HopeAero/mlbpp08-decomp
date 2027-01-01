@@ -53,7 +53,7 @@ public:
 extern s32 Life_GetBabyDueDay(void *);
 extern s32 Life_GetSpouse(void);
 extern s32 LifePerson_GetAge(s32);
-extern s32 Life_IsDebutPlanned(void);
+extern s32 Life_IsRetirementPlanned(void);
 extern void *LifeContactBook_GetAt(void *, s32);
 extern s32 Season_GetMonth(void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
@@ -87,7 +87,7 @@ s32 Life_TryBaby(void) {
     if (n >= 5) return 0;
     d = LifePerson_GetAge(v);
     if (d > 45) return 0;
-    if (Life_IsDebutPlanned() != 0) return 0;
+    if (Life_IsRetirementPlanned() != 0) return 0;
     if (n != 0) {
         cnt = LifeContactBook_GetCount(LifeContactBook_Get());
         for (i = 0; i < cnt; i++) {

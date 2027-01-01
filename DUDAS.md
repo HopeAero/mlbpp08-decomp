@@ -1018,3 +1018,9 @@ Lo que quedó sin nombre o con un nombre poco seguro. Los nombres de funciones s
 - MatchState +22: sale de la pausa (`pauseChoice` - 2) y dice de qué lado es algo del menú (1, 2; 3 en shift_panel).
 - MatchState +2B: 1 en el cambio de lado y 2 al acabar por lesión; falta el resto.
 - FieldFielder +112: ángulo que se resta a `throwWay` para girar el cuerpo al tirar.
+
+## Nombres que desmintieron los archivos del disco (2027-01-01)
+
+- `Life...Debut...` -> `...Retirement...`: `LifeTalk_ReviewSpringDay` fija ese día cuando la temporada es la 20 o el jugador tiene 60 años, y `LifeMatchState_RunRetirement` abre al acabar la escena de `FILE_demo_myliferetire`. No era el debut: es el último partido.
+- `SeasonTextRoll` -> `SeasonEnding` (solo usa `FILE_season_ending`), `SeasonOfficeReportMenu` -> `SeasonHelpMenu` (monta `SeasonHelpPanel`), `LifeTourPanel` -> `LifeTutorialPanel` (`FILE_mylife_event_tutorial`, enseña las partes de la pantalla), `SeasonItemCountsMenu` -> `SeasonCommemorationRoomMenu` (todo sale de `FILE_season_commemoration_room`).
+- Faltan los nombres de los archivos de código que no dicen lo que contienen (`season_intro.c` es el final, `life_debut_scene.c` la retirada, `player_pack.c` la ayuda de los mandos...).

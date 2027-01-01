@@ -13,7 +13,7 @@ void *DraftHelpBox_New(void *);
 void DreamDraftTeam_AddPick(u8 *, u16);
 u16 DreamDraftTeam_GetPickPlayer(u8 *, u8);
 s32 DreamDraftTeam_CalcPayroll(u8 *);
-void *SeasonTextRollAwardsPanel_New(void *);
+void *SeasonEndingAwardsPanel_New(void *);
 void *DraftBoard_New(void *, void *, void *, void *);
 void DraftBoard_ShowPick(void *, s32, void *);
 

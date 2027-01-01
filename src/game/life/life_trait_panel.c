@@ -636,8 +636,8 @@ void LifeRest_EndOwnEarly(void) {
 }
 
 extern s32 Season_GetToday(void);
-extern u16 Life_GetDebutDay(void);
-extern s32 Life_IsDebutPlanned(void);
+extern u16 Life_GetRetirementDay(void);
+extern s32 Life_IsRetirementPlanned(void);
 /* Ends the rest of the MLB Life pitcher before a match he has to play. */
 void LifeRest_EndEarly(u16 arg0, void *arg1) {
     s32 b;
@@ -645,9 +645,9 @@ void LifeRest_EndEarly(u16 arg0, void *arg1) {
     s32 a;
     if (arg0 == Life_GetPlayerId()) {
         a = Season_GetToday();
-        b = Life_GetDebutDay();
+        b = Life_GetRetirementDay();
         n = Condition_GetFatigue(arg1);
-        if (Life_IsDebutPlanned() != 0 && a == b) {
+        if (Life_IsRetirementPlanned() != 0 && a == b) {
             if (n > 0) Condition_LowerFatigue(arg1, n);
         } else if (Life_IsPlayerInMajors() != 0) {
             if (Life_GetDaysToStart(0) == 0) {

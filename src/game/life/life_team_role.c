@@ -206,8 +206,8 @@ extern u16 Life_GetPlayerId(void);
 
 #pragma dont_inline reset
 
-/* Frees what the scene of the debut made and deletes it. */
-u8 *LifeDebutScene_Delete(u8 *arg0, s32 arg1) {
+/* Frees what the retirement scene made and deletes it. */
+u8 *LifeRetirementScene_Delete(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
         Scene_Destroy(arg0 + 0x1AA0, -1);
         RecordedCamera_Destroy(arg0 + 0x1A10, -1);

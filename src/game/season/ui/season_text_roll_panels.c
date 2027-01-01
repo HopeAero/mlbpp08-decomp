@@ -81,8 +81,8 @@ extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
 extern "C" void Window_SetImmediateDraw(void *, int);
 extern "C" void Window_AddPictureAtXY(void *, s32, s32, s16, s16);
-extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *);
-extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *, int);
+extern "C" Obj661704Base *SeasonEndingLeadersPanel_New(void *);
+extern "C" void SeasonEndingAwardsPanel_Fill(u8 *, int);
 extern "C" s32 Rect_GetHeight(void *);
 extern "C" void Window_AddTextAtXY(void *, s32, s32, s16, s16);
 extern "C" void PlayerRowHolder_Set(void *, void *);
@@ -853,10 +853,10 @@ struct V679C74 { s32 a[4]; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 
 extern void PictureHolder_Init(void *, int);
-extern void *SeasonTextRollAwardsPanel_Create(void *);
+extern void *SeasonEndingAwardsPanel_Create(void *);
 extern void *lbl_1_data_15D5D8[];
 
-void *SeasonTextRollAwardsPanel_Create(void *arg0) {
+void *SeasonEndingAwardsPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15D5D8);
     *(u32 *)((u8 *)arg0 + 0xDC) = 0;
@@ -866,7 +866,7 @@ void *SeasonTextRollAwardsPanel_Create(void *arg0) {
     return arg0;
 }
 
-void *SeasonTextRollAwardsPanel_Destroy(void *arg0, int arg1) {
+void *SeasonEndingAwardsPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         PictureHolder_Destroy((u8 *)arg0 + 0x1A8, -1);
         __destroy_arr((u8 *)arg0 + 0x144, PlayerRowHolder_Destroy, 4, 0x19);
@@ -893,7 +893,7 @@ s32 rightPos_67A9A8[10] = { 0x4000018C, 0x40000190, 0x40000194, 0x40000198, 0x40
 s32 rowRect_67A9A8[2] = { 0x400001C4, 0x400001C8 };
 typedef V67A9A8 (*Pos67A9A8)(s32, s32);
 typedef V67A9A8 (*GetSize67A9A8)(s32, s32, s32);
-extern "C" void SeasonTextRollAwardsPanel_Build(void *self_) {
+extern "C" void SeasonEndingAwardsPanel_Build(void *self_) {
     int i;
     S67A9A8 *self = (S67A9A8 *)self_;
     Flags67A9A8 by = { 1, 1, 0 };
@@ -962,7 +962,7 @@ extern "C" void SeasonTextRollAwardsPanel_Build(void *self_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *arg0, int arg1) {
+extern "C" void SeasonEndingAwardsPanel_Fill(u8 *arg0, int arg1) {
     u8 *p;
     int i;
     if (arg1 == 1) {
@@ -978,12 +978,12 @@ extern "C" void SeasonTextRollAwardsPanel_Fill(u8 *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
-extern void *SeasonTextRollLeadersPanel_Create(void *);
+extern void *SeasonEndingLeadersPanel_Create(void *);
 #pragma cplusplus on
-extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *arg0) {
+extern "C" Obj661704Base *SeasonEndingLeadersPanel_New(void *arg0) {
     Obj661704Base *p = (Obj661704Base *)Memory_New(0x140);
     if (p != 0) {
-        p = (Obj661704Base *)SeasonTextRollLeadersPanel_Create(p);
+        p = (Obj661704Base *)SeasonEndingLeadersPanel_Create(p);
     }
     if (p != 0) {
         Screen_AttachNode(p, arg0);
@@ -994,7 +994,7 @@ extern "C" Obj661704Base *SeasonTextRollLeadersPanel_New(void *arg0) {
 #pragma cplusplus reset
 
 extern u8 lbl_1_data_15D6C0[];
-void *SeasonTextRollLeadersPanel_Create(void *arg0) {
+void *SeasonEndingLeadersPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_15D6C0;
     *(s32 *)((u8 *)arg0 + 0xDC) = 0;
@@ -1004,7 +1004,7 @@ void *SeasonTextRollLeadersPanel_Create(void *arg0) {
     return arg0;
 }
 
-void *SeasonTextRollLeadersPanel_Destroy(void *arg0, int arg1) {
+void *SeasonEndingLeadersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         __destroy_arr((u8 *)arg0 + 0x120, PlayerRowHolder_Destroy, 4, 8);
         __destroy_arr((u8 *)arg0 + 0x100, WindowHolder_Destroy, 4, 8);
@@ -1019,8 +1019,8 @@ void *SeasonTextRollLeadersPanel_Destroy(void *arg0, int arg1) {
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
 void *lbl_1_data_15D5D8[34] = {
-    0, 0, (void *)SeasonTextRollAwardsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
+    0, 0, (void *)SeasonEndingAwardsPanel_Destroy, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,
     (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
-    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonTextRollAwardsPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, (void *)SeasonEndingAwardsPanel_Build, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0
 };
