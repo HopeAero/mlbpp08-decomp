@@ -1053,6 +1053,8 @@ void SideChange_AskPitcher(void) {
         lbl_1_bss_12010 = 1;
     }
 }
+void fn_1_3242FC(void) {}
+
 #pragma dont_inline reset
 #pragma dont_inline off
 static inline void Init324300(void) {
@@ -1129,8 +1131,6 @@ void Match_ChangeSides(void) {
         Announcer_CallSideChange(Announcer_Get());
     }
 }
-
-void fn_1_3242FC(void) {}
 
 /* Notes which team won and which lost. */
 void Match_NoteWinner(void) {
@@ -2336,6 +2336,21 @@ typedef struct { u8 pad[0x1a1]; u8 x1a1; u8 x1a2; u8 x1a3; } E3276A0;
 #define GM3276A0 ((G3276A0 *)gMatch)
 #define EM3276A0 ((E3276A0 *)gMiniMatch)
 
+/* Gives the pitcher the user chose to play with in Season. */
+void Season_GetFollowedPitcher(void) { fn_1_327640(fn_1_32764C()); }
+
+u32 fn_1_327640(u32 *arg0) { return (*arg0 >> 5) & 0xFFFF; }
+
+void* fn_1_32764C(void) { return (char*)fn_1_B1990() + 0x14; }
+
+void* fn_1_32764C(void);
+extern u32 fn_1_327640(u32*);
+extern u32 fn_1_327694(u32*);
+/* Gives the batter the user chose to play with in Season. */
+void Season_GetFollowedBatter(void) { fn_1_327694(fn_1_32764C()); }
+
+u32 fn_1_327694(u32 *arg0) { return arg0[1] >> 16; }
+
 /* The same test for the moment after a play, before it is over. */
 s32 Match_CheckOwnPartNext(void) {
     void Season_GetFollowedBatter(void);
@@ -2434,21 +2449,6 @@ s32 Match_CheckOwnPartNext(void) {
 
 #undef G
 #undef E
-
-/* Gives the pitcher the user chose to play with in Season. */
-void Season_GetFollowedPitcher(void) { fn_1_327640(fn_1_32764C()); }
-
-u32 fn_1_327640(u32 *arg0) { return (*arg0 >> 5) & 0xFFFF; }
-
-void* fn_1_32764C(void) { return (char*)fn_1_B1990() + 0x14; }
-
-void* fn_1_32764C(void);
-extern u32 fn_1_327640(u32*);
-extern u32 fn_1_327694(u32*);
-/* Gives the batter the user chose to play with in Season. */
-void Season_GetFollowedBatter(void) { fn_1_327694(fn_1_32764C()); }
-
-u32 fn_1_327694(u32 *arg0) { return arg0[1] >> 16; }
 
 extern s32 fn_1_1CBA58(void);
 extern s32 fn_1_1CBA60(void);

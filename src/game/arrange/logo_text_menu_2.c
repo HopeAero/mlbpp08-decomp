@@ -123,10 +123,12 @@ void CursorFrame_SetSize(void *, f32, f32);
 void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
+extern const f32 kLogoPointZero;
+extern const f32 kLogoPointW;
 extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     f32 *v = (f32 *)arg;
-    v[0] = v[1] = v[2] = 0.0f;
-    v[3] = 1.0f;
+    v[0] = v[1] = v[2] = kLogoPointZero;
+    v[3] = kLogoPointW;
 }
 #pragma cplusplus reset
 
@@ -495,6 +497,10 @@ extern "C" void LogoColorMenu_Build(void *self_) {
         ListCursor_SetIndex(self + 0x293c, record[0x19]);
     }
 }
+#pragma force_active on
+const f32 kLogoPointZero = 0.0f;
+const f32 kLogoPointW = 1.0f;
+#pragma force_active reset
 #pragma fp_contract reset
 #pragma dont_inline reset
 #pragma cplusplus reset

@@ -58,65 +58,43 @@ void fn_1_5C21FC(u32);
 #ifdef __cplusplus
 }
 #endif
-/* the variables, the last one first: that is how the compiler lays them out */
-u32 gPlayerPostseasonStatsFirstId[2];
-u32 gPlayerPostseasonStatsSize;
-u32 gPlayerPostseasonStats;
-u16 gPlayerSeasonStatsFirstId;
-u32 gPlayerSeasonStatsSize;
-u32 gPlayerSeasonStats;
-u16 gPlayerSeasonDataFirstId;
-u32 gPlayerSeasonDataSize;
-u32 gPlayerSeasonData;
-u32 gLeagueTeamSize;
-u32 gLeagueTeams;
-u32 gTradeOffers;
-u32 gTeamNews;
-u32 gTeamHistory;
-u32 gTeamRecords;
-u32 gSavedConditionSize;
-u32 gSavedConditions;
-u32 gSavedTeamSize;
-u32 gSavedTeams;
-u32 gSeasonSettings;
-/* the variables, the last one first: that is how the compiler lays them out */
-u32 gPlayerPostseasonStatsFirstId[2];
-u32 gPlayerPostseasonStatsSize;
-u32 gPlayerPostseasonStats;
-u16 gPlayerSeasonStatsFirstId;
-u32 gPlayerSeasonStatsSize;
-u32 gPlayerSeasonStats;
-u16 gPlayerSeasonDataFirstId;
-u32 gPlayerSeasonDataSize;
-u32 gPlayerSeasonData;
-u32 gLeagueTeamSize;
-u32 gLeagueTeams;
-u32 gTradeOfferSize[1];
-u32 gTradeOffers;
-u32 gTeamNewsSize[1];
-u32 gTeamNews;
-u32 gTeamHistorySize[1];
-u32 gTeamHistory;
-u32 gTeamRecordSize[1];
-u32 gTeamRecords;
-u32 gSavedConditionSize;
-u32 gSavedConditions;
-u32 gSavedTeamSize;
-u32 gSavedTeams;
-void *gLifeStats[1];
-void *gLifePlayer[1];
-void *lbl_1_bss_204FC[1];
-void *lbl_1_bss_204F8[1];
-u32 gSeasonSettings;
-void *lbl_1_bss_204F0[1];
-void *gPostseason[1];
-void *gSeasonState[1];
-void *gRecordBook[1];
-void *gLeagueData[1];
-void *gSeasonUserInfo[1];
-void *gPlaceRecords[1];
-void *gModeFormations[1];
-void *gSeasonFeats[1];
+extern u32 gPlayerPostseasonStatsFirstId[2];
+extern u32 gPlayerPostseasonStatsSize;
+extern u32 gPlayerPostseasonStats;
+extern u16 gPlayerSeasonStatsFirstId;
+extern u32 gPlayerSeasonStatsSize;
+extern u32 gPlayerSeasonStats;
+extern u16 gPlayerSeasonDataFirstId;
+extern u32 gPlayerSeasonDataSize;
+extern u32 gPlayerSeasonData;
+extern u32 gLeagueTeamSize;
+extern u32 gLeagueTeams;
+extern u32 gTradeOfferSize[1];
+extern u32 gTradeOffers;
+extern u32 gTeamNewsSize[1];
+extern u32 gTeamNews;
+extern u32 gTeamHistorySize[1];
+extern u32 gTeamHistory;
+extern u32 gTeamRecordSize[1];
+extern u32 gTeamRecords;
+extern u32 gSavedConditionSize;
+extern u32 gSavedConditions;
+extern u32 gSavedTeamSize;
+extern u32 gSavedTeams;
+extern void *gLifeStats[1];
+extern void *gLifePlayer[1];
+extern void *lbl_1_bss_204FC[1];
+extern void *lbl_1_bss_204F8[1];
+extern u32 gSeasonSettings;
+extern void *lbl_1_bss_204F0[1];
+extern void *gPostseason[1];
+extern void *gSeasonState[1];
+extern void *gRecordBook[1];
+extern void *gLeagueData[1];
+extern void *gSeasonUserInfo[1];
+extern void *gPlaceRecords[1];
+extern void *gModeFormations[1];
+extern void *gSeasonFeats[1] __attribute__((aligned(8)));
 #include "unk8003E330.h"
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 
@@ -763,6 +741,7 @@ void *WeekdayPicture_GetPictureId(s32 arg0, s32 arg1) {
 }
 
 void* SeasonFeats_GetTable(void);
+#pragma force_active on
 extern void* gSeasonFeats[];
 void* SeasonFeats_GetTable(void) {
     return gSeasonFeats[0];
@@ -906,6 +885,7 @@ void* Contract_GetPlayerData(u32 arg0) {
 }
 #pragma pool_data on
 
+#pragma force_active reset
 u32 TeamScoreList_IsNotLess(u32 a, u32 b) {
     return a >= b;
 }
@@ -1147,3 +1127,42 @@ s32 (*lbl_1_data_14FE48[2])(s32, s32) = { (s32 (*)(s32, s32))TeamScoreList_IsNot
 Cmp5C23B8 lbl_1_data_14FE50[2] = { (Cmp5C23B8)TeamScoreList_IsNotGreater, (Cmp5C23B8)TeamScoreList_IsNotLess };
 s32 gSubstitutePositions[14] = { 0, 11, 9, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 0 };
 void *lbl_1_data_14FE90[4] = { 0, 0, (void *)DeclineBase_Destroy, (void *)DeclineBase_InitRanking };
+
+/* the variables, the last one first: that is how the compiler lays them out */
+__declspec(weak) u32 gPlayerPostseasonStatsFirstId[2];
+__declspec(weak) u32 gPlayerPostseasonStatsSize;
+__declspec(weak) u32 gPlayerPostseasonStats;
+__declspec(weak) u16 gPlayerSeasonStatsFirstId;
+__declspec(weak) u32 gPlayerSeasonStatsSize;
+__declspec(weak) u32 gPlayerSeasonStats;
+__declspec(weak) u16 gPlayerSeasonDataFirstId;
+__declspec(weak) u32 gPlayerSeasonDataSize;
+__declspec(weak) u32 gPlayerSeasonData;
+__declspec(weak) u32 gLeagueTeamSize;
+__declspec(weak) u32 gLeagueTeams;
+__declspec(weak) u32 gTradeOfferSize[1];
+__declspec(weak) u32 gTradeOffers;
+__declspec(weak) u32 gTeamNewsSize[1];
+__declspec(weak) u32 gTeamNews;
+__declspec(weak) u32 gTeamHistorySize[1];
+__declspec(weak) u32 gTeamHistory;
+__declspec(weak) u32 gTeamRecordSize[1];
+__declspec(weak) u32 gTeamRecords;
+__declspec(weak) u32 gSavedConditionSize;
+__declspec(weak) u32 gSavedConditions;
+__declspec(weak) u32 gSavedTeamSize;
+__declspec(weak) u32 gSavedTeams;
+__declspec(weak) void *gLifeStats[1];
+__declspec(weak) void *gLifePlayer[1];
+__declspec(weak) void *lbl_1_bss_204FC[1];
+__declspec(weak) void *lbl_1_bss_204F8[1];
+__declspec(weak) u32 gSeasonSettings;
+__declspec(weak) void *lbl_1_bss_204F0[1];
+__declspec(weak) void *gPostseason[1];
+__declspec(weak) void *gSeasonState[1];
+__declspec(weak) void *gRecordBook[1];
+__declspec(weak) void *gLeagueData[1];
+__declspec(weak) void *gSeasonUserInfo[1];
+__declspec(weak) void *gPlaceRecords[1];
+__declspec(weak) void *gModeFormations[1];
+__declspec(weak) void *gSeasonFeats[1] __attribute__((aligned(8)));

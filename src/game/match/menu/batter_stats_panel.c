@@ -30,6 +30,17 @@ typedef struct BatterStatsPanel {
 } BatterStatsPanel;
 
 
+/* Measures the pixel width of a game-encoded text string in font zero. */
+__declspec(noinline) s32 Text_MeasureWidth(u16 *arg0) {
+    u16 *p = arg0;
+    s32 n = 0;
+    while (*p != 0xFFFF) {
+        n += Font_GetLetterWidth(0, *p);
+        p++;
+    }
+    return n;
+}
+
 extern void *lbl_1_data_65398[18];
 #pragma cplusplus on
 extern "C" void *BatterStatsPanel_Create(void *);
@@ -239,17 +250,6 @@ typedef void (X25E8D4::*F25E8D4)(int);
 #pragma dont_inline reset
 
 #pragma cplusplus reset
-
-/* Measures the pixel width of a game-encoded text string in font zero. */
-s32 Text_MeasureWidth(u16 *arg0) {
-    u16 *p = arg0;
-    s32 n = 0;
-    while (*p != 0xFFFF) {
-        n += Font_GetLetterWidth(0, *p);
-        p++;
-    }
-    return n;
-}
 
 #pragma cplusplus on
 

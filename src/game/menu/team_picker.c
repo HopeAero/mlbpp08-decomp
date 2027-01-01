@@ -1389,6 +1389,26 @@ void TeamPicker_GetEndPlace(void *arg0, void *arg1) {
     TeamPicker_SetPlace(arg0, fn_1_240AE0(arg1), (s32)arg1);
 }
 
+typedef struct Unk240D58 { u8 pad[0x38]; s32 f38[2]; u8 pad2[0x658 - 0x40]; s32 f658[2]; u8 pad3[0x684 - 0x660]; s32 f684; } Unk240D58;
+#pragma cplusplus on
+/* Puts a given team in the middle of a bar. */
+extern "C" void TeamPicker_SetTeam(Unk240D58 *arg0, s32 arg1) {
+    s32 it[2];
+    s32 end[2];
+    s32 tmp[2];
+    for (TeamPicker_GetFirstPlace(it, arg0->f38); TeamPicker_GetEndPlace(end, arg0->f38), ((int (*)(void *, void *))TeamPicker_IsOtherPlace)(it, end); TeamPicker_GoNextPlace(it)) {
+        if (arg1 == *(s32 *)TeamPicker_GetEntry(it)) {
+            TeamPicker_CopyPlace(arg0->f658, it);
+            ((V24D870 *)arg0)->vf60();
+            TeamPicker_DrawStrips(arg0);
+            return;
+        }
+    }
+    TeamPicker_GetFirstPlace(tmp, arg0->f38);
+    TeamPicker_CopyPlace(arg0->f658, tmp);
+}
+#pragma cplusplus reset
+
 #pragma dont_inline on
 /* Gives the record of the team at a place of a bar. */
 void *TeamPicker_GetEntry(void *arg0) {
@@ -1398,7 +1418,6 @@ void *TeamPicker_GetEntry(void *arg0) {
     return PickerTeamList_FindEntry(field, value);
 }
 #pragma dont_inline reset
-typedef struct Unk240D58 { u8 pad[0x38]; s32 f38[2]; u8 pad2[0x658 - 0x40]; s32 f658[2]; u8 pad3[0x684 - 0x660]; s32 f684; } Unk240D58;
 /* Tells which team is in the middle of a bar. */
 s32 TeamPicker_GetTeam(void *arg0) {
     u8 *p = arg0;
@@ -1443,12 +1462,7 @@ void TeamPicker_StepForward(void *arg0, void *arg1, s32 arg2) {
     *(s32 *)arg1 += 1;
 }
 
-/* Goes back to the previous place of a bar and gives back the one it was at. */
-void TeamPicker_StepBack(void *arg0, void *arg1, s32 arg2) {
-    TeamPicker_InitPlace(arg0, arg1);
-    *(s32 *)arg1 -= 1;
-}
-
+void TeamPicker_StepBack(void *, void *, s32);
 #pragma dont_inline on
 /* Tells which team comes before the one in the middle of a bar. */
 s32 TeamPicker_GetPreviousTeam(Unk240D58 *arg0) {
@@ -1469,6 +1483,12 @@ s32 TeamPicker_GetPreviousTeam(Unk240D58 *arg0) {
     return *(s32 *)TeamPicker_GetEntry(local20);
 }
 #pragma dont_inline reset
+/* Goes back to the previous place of a bar and gives back the one it was at. */
+void TeamPicker_StepBack(void *arg0, void *arg1, s32 arg2) {
+    TeamPicker_InitPlace(arg0, arg1);
+    *(s32 *)arg1 -= 1;
+}
+
 extern s32 TeamPicker_CountToNextGroup(void *);
 /* Tells which team a jump to the next group of a bar would stop at. */
 s32 TeamPicker_GetNextGroupTeam(Unk240D58 *arg0) {
@@ -1716,22 +1736,6 @@ extern "C" void TeamPicker_GoBack(V24D870 *arg0) {
     TeamPicker_DrawStrips(arg0);
 }
 
-/* Puts a given team in the middle of a bar. */
-extern "C" void TeamPicker_SetTeam(Unk240D58 *arg0, s32 arg1) {
-    s32 it[2];
-    s32 end[2];
-    s32 tmp[2];
-    for (TeamPicker_GetFirstPlace(it, arg0->f38); TeamPicker_GetEndPlace(end, arg0->f38), ((int (*)(void *, void *))TeamPicker_IsOtherPlace)(it, end); TeamPicker_GoNextPlace(it)) {
-        if (arg1 == *(s32 *)TeamPicker_GetEntry(it)) {
-            TeamPicker_CopyPlace(arg0->f658, it);
-            ((V24D870 *)arg0)->vf60();
-            TeamPicker_DrawStrips(arg0);
-            return;
-        }
-    }
-    TeamPicker_GetFirstPlace(tmp, arg0->f38);
-    TeamPicker_CopyPlace(arg0->f658, tmp);
-}
 #pragma cplusplus reset
 #pragma cplusplus on
 struct V2417DC { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); };
@@ -1854,6 +1858,9 @@ extern "C" void TeamPicker_MovePlace(void *arg0, void *arg1, s32 arg2) {
         TeamPicker_GoPreviousPlace((s32 *)arg1);
     }
 }
+/* Goes back to the previous place of the list of a bar. */
+extern "C" void TeamPicker_GoPreviousPlace(s32 *arg0) { *arg0 = *arg0 - 1; }
+
 extern s32 lbl_1_data_64018[];
 typedef struct { s32 v[2]; } It241B34;
 typedef struct { u8 pad0[0x660]; s32 a; u8 pad[0x690 - 0x664]; s32 b; u8 pad2[0x69C - 0x694]; } Q241B34;
@@ -1933,9 +1940,6 @@ void TeamPicker_DrawStrips(void * s_) {
 }
 
 extern "C" void TeamPicker_DrawStrips(void *);
-/* Goes back to the previous place of the list of a bar. */
-extern "C" void TeamPicker_GoPreviousPlace(s32 *arg0) { *arg0 = *arg0 - 1; }
-
 /* Turns off the frame and the buttons of a bar of teams while something else is used, or on again. */
 extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
     u8 *p;

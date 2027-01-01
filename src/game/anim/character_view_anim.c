@@ -1103,53 +1103,7 @@ extern "C" void CharacterViewAnim_EndPose(void) {
 
 #pragma cplusplus reset
 
-/* Waits for the end of the way into the pose of random turns. */
-void CharacterViewAnim_WaitRandomPose(Counter40 *arg0) {
-    int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, arg0->poseRow->introSpeed)) {
-        arg0->count[arg0->index] += 1;
-        for (i = arg0->index + 1; i < 3; i += 1) {
-            arg0->count[i] = 0;
-        }
-    }
-}
-
-/* Waits for one turn of the motion and counts it. */
-void CharacterViewAnim_CountRandomTurn(Counter1169B8 *arg0) {
-    int i;
-    s32 n;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, arg0->poseRow->loopSpeed)) {
-        n = (s32)arg0->poseRow->loopPause;
-        arg0->turns--;
-        arg0->timer = n;
-        if (arg0->turns <= 0) {
-            arg0->count[arg0->index] += 1;
-            for (i = arg0->index + 1; i < 3; i += 1) {
-                arg0->count[i] = 0;
-            }
-        }
-        arg0->count[arg0->index] += 1;
-        for (i = arg0->index + 1; i < 3; i += 1) {
-            arg0->count[i] = 0;
-        }
-    }
-}
-
 #pragma cplusplus on
-/* Rests between two turns of the pose of random turns. */
-extern "C" void CharacterViewAnim_PauseRandomTurn(SeqHost115C60 *arg0) {
-    s32 i;
-    if (arg0->timer <= 0) {
-        Anim_SetFrame(arg0->anim, 0, 2, 0.0f);
-        arg0->sm.count[arg0->sm.index]--;
-        for (i = arg0->sm.index + 1; i < 3; i++) {
-            arg0->sm.count[i] = 0;
-        }
-        arg0->sm.call();
-    } else {
-        arg0->timer--;
-    }
-}
 #pragma cplusplus on
 extern "C" void CharacterViewAnim_StartRandomPose(struct Counter116558 *);
 extern "C" void CharacterViewAnim_WaitRandomPose(struct Counter40 *);
@@ -1224,6 +1178,70 @@ extern "C" void CharacterViewAnim_StartRandomPose(Counter116558 *arg0) {
     arg0->count[arg0->index] += 1;
     for (i = arg0->index + 1; i < 3; i += 1) {
         arg0->count[i] = 0;
+    }
+}
+
+#pragma cplusplus reset
+/* Waits for the end of the way into the pose of random turns. */
+void CharacterViewAnim_WaitRandomPose(Counter40 *arg0) {
+    int i;
+    if (Anim_Advance(arg0->anim, 0, 0, 2, arg0->poseRow->introSpeed)) {
+        arg0->count[arg0->index] += 1;
+        for (i = arg0->index + 1; i < 3; i += 1) {
+            arg0->count[i] = 0;
+        }
+    }
+}
+
+#pragma cplusplus on
+typedef struct Counter11683C { u8 pad0[4]; void *anim; u8 pad8[0xC]; struct { u8 pad0[0xC]; s32 loopMotion; } *poseRow; u8 pad18[0x18]; s32 turns; u8 pad34[0xC]; s32 count[3]; s32 index; } Counter11683C;
+
+/* Starts the motion that is repeated and picks how many times by chance. */
+extern "C" void CharacterViewAnim_StartRandomTurns(Counter11683C *arg0) {
+    s32 i;
+    Anim_StartMotion(arg0->anim, CharacterView_GetObjectsFile(), arg0->poseRow->loopMotion, 0, 2);
+    arg0->turns = Random_GetBelow(3) + 1;
+    arg0->count[arg0->index] += 1;
+    for (i = arg0->index + 1; i < 3; i += 1) {
+        arg0->count[i] = 0;
+    }
+}
+#pragma cplusplus reset
+
+/* Waits for one turn of the motion and counts it. */
+void CharacterViewAnim_CountRandomTurn(Counter1169B8 *arg0) {
+    int i;
+    s32 n;
+    if (Anim_Advance(arg0->anim, 0, 0, 2, arg0->poseRow->loopSpeed)) {
+        n = (s32)arg0->poseRow->loopPause;
+        arg0->turns--;
+        arg0->timer = n;
+        if (arg0->turns <= 0) {
+            arg0->count[arg0->index] += 1;
+            for (i = arg0->index + 1; i < 3; i += 1) {
+                arg0->count[i] = 0;
+            }
+        }
+        arg0->count[arg0->index] += 1;
+        for (i = arg0->index + 1; i < 3; i += 1) {
+            arg0->count[i] = 0;
+        }
+    }
+}
+
+#pragma cplusplus on
+/* Rests between two turns of the pose of random turns. */
+extern "C" void CharacterViewAnim_PauseRandomTurn(SeqHost115C60 *arg0) {
+    s32 i;
+    if (arg0->timer <= 0) {
+        Anim_SetFrame(arg0->anim, 0, 2, 0.0f);
+        arg0->sm.count[arg0->sm.index]--;
+        for (i = arg0->sm.index + 1; i < 3; i++) {
+            arg0->sm.count[i] = 0;
+        }
+        arg0->sm.call();
+    } else {
+        arg0->timer--;
     }
 }
 
@@ -1353,43 +1371,9 @@ extern "C" void CharacterViewAnim_PauseLongPose(SeqHost115C60 *arg0) {
     }
 }
 
-typedef struct Counter11683C { u8 pad0[4]; void *anim; u8 pad8[0xC]; struct { u8 pad0[0xC]; s32 loopMotion; } *poseRow; u8 pad18[0x18]; s32 turns; u8 pad34[0xC]; s32 count[3]; s32 index; } Counter11683C;
 typedef struct Counter118224 { u8 pad0[4]; void *anim; u8 pad8[0x10]; void *battingForm; u8 pad1C[0x24]; s32 count[3]; s32 index; } Counter118224;
-/* Starts the gestures of settling into the box of a batting form. */
-extern "C" void CharacterViewAnim_StartSettle(Counter118224 *arg0) {
-    s32 i;
-    s32 a = BattingForm_GetMotion(arg0->battingForm, 0);
-    Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->battingForm), a, 0, 2);
-    arg0->count[arg0->index] += 1;
-    for (i = arg0->index + 1; i < 3; i += 1) {
-        arg0->count[i] = 0;
-    }
-}
-
 #pragma cplusplus on
 #pragma cplusplus reset
-/* Starts the motion that is repeated and picks how many times by chance. */
-extern "C" void CharacterViewAnim_StartRandomTurns(Counter11683C *arg0) {
-    s32 i;
-    Anim_StartMotion(arg0->anim, CharacterView_GetObjectsFile(), arg0->poseRow->loopMotion, 0, 2);
-    arg0->turns = Random_GetBelow(3) + 1;
-    arg0->count[arg0->index] += 1;
-    for (i = arg0->index + 1; i < 3; i += 1) {
-        arg0->count[i] = 0;
-    }
-}
-
-/* Starts the way back from the swing to the stance. */
-extern "C" void CharacterViewAnim_StartSwingReturn(Counter118224 *arg0) {
-    s32 i;
-    s32 a = BattingForm_GetMotion(arg0->battingForm, 0xE);
-    Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->battingForm), a, 0, 2);
-    arg0->count[arg0->index] += 1;
-    for (i = arg0->index + 1; i < 3; i += 1) {
-        arg0->count[i] = 0;
-    }
-}
-
 typedef struct Counter117878 { void *unk0; void *anim; u8 pad8[0xC]; struct { u8 pad0[0x20]; s32 changeMotion; } *poseRow; u8 pad18[0x28]; s32 count[3]; s32 index; } Counter117878;
 /* Starts the motion that comes after the twenty turns. */
 extern "C" void CharacterViewAnim_StartLongPoseChange(Counter117878 *arg0) {
@@ -1566,6 +1550,17 @@ extern "C" void CharacterViewAnim_BeginBatting(SeqHost1180A4 *arg0) {
     arg0->sm.call();
 }
 
+/* Starts the gestures of settling into the box of a batting form. */
+extern "C" void CharacterViewAnim_StartSettle(Counter118224 *arg0) {
+    s32 i;
+    s32 a = BattingForm_GetMotion(arg0->battingForm, 0);
+    Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->battingForm), a, 0, 2);
+    arg0->count[arg0->index] += 1;
+    for (i = arg0->index + 1; i < 3; i += 1) {
+        arg0->count[i] = 0;
+    }
+}
+
 /* Waits for the batter to settle and, in the forms that have it, starts the long gesture before the stance. */
 extern "C" void CharacterViewAnim_WaitSettle(SeqHost1189B0 *arg0) {
     s32 i;
@@ -1728,6 +1723,19 @@ void CharacterViewAnim_PauseSwing(Unk11901C *arg0) {
         arg0->timer -= 1;
     }
 }
+
+#pragma cplusplus on
+/* Starts the way back from the swing to the stance. */
+extern "C" void CharacterViewAnim_StartSwingReturn(Counter118224 *arg0) {
+    s32 i;
+    s32 a = BattingForm_GetMotion(arg0->battingForm, 0xE);
+    Anim_StartMotion(arg0->anim, BattingForm_GetFile(arg0->battingForm), a, 0, 2);
+    arg0->count[arg0->index] += 1;
+    for (i = arg0->index + 1; i < 3; i += 1) {
+        arg0->count[i] = 0;
+    }
+}
+#pragma cplusplus reset
 
 /* Waits for the batter to be back in his stance. */
 void CharacterViewAnim_WaitSwingReturn(Unk11971C *arg0) {

@@ -553,6 +553,26 @@ void WinterFreeAgents_New(void) {
     }
     gWinterFreeAgents[0] = p;
 }
+void* WinterFreeAgents_Get(void) { return gWinterFreeAgents[0]; }
+
+#pragma cplusplus on
+#pragma inline_depth (smart)
+extern "C" void WinterFreeAgents_Free(void) {
+    VDel5ED *p = *(VDel5ED **)gWinterFreeAgents;
+    if (p != 0) {
+        if (p != 0) {
+            p->vf08(1);
+        }
+        gWinterFreeAgents[0] = 0;
+    }
+}
+#pragma cplusplus reset
+#pragma inline_depth (0)
+
+void* WinterFreeAgents_Get(void);
+extern void FreeAgentMarket_MakeOffers(void*);
+void fn_1_5F14D4(void) { FreeAgentMarket_MakeOffers(WinterFreeAgents_Get()); }
+
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -668,26 +688,6 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
 #pragma inline_depth(0)
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-void* WinterFreeAgents_Get(void) { return gWinterFreeAgents[0]; }
-
-#pragma cplusplus on
-#pragma inline_depth (smart)
-extern "C" void WinterFreeAgents_Free(void) {
-    VDel5ED *p = *(VDel5ED **)gWinterFreeAgents;
-    if (p != 0) {
-        if (p != 0) {
-            p->vf08(1);
-        }
-        gWinterFreeAgents[0] = 0;
-    }
-}
-#pragma cplusplus reset
-#pragma inline_depth (0)
-
-void* WinterFreeAgents_Get(void);
-extern void FreeAgentMarket_MakeOffers(void*);
-void fn_1_5F14D4(void) { FreeAgentMarket_MakeOffers(WinterFreeAgents_Get()); }
 
 int PlayerIdList_AreDifferent(void) {
     return !PlayerIdList_AreSame();
@@ -2429,4 +2429,4 @@ void *lbl_1_data_153E48[8] = {
     0, 0, (void *)SeasonSaveReader_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_5F3DFC, (void *)SeasonSaveReader_Release,
     (void *)SeasonSaveReader_Start
 };
-void * gSeasonSaveReader[2];
+__declspec(weak) void * gSeasonSaveReader[2];

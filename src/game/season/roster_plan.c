@@ -1327,20 +1327,6 @@ extern "C" void RosterPlan_DestroyShared(void) {
 }
 #pragma cplusplus reset
 
-#pragma dont_inline on
-void RoleEntry_Init(void *arg0) {
-    *(s16 *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    *((u8 *)arg0 + 0xC) = 0;
-}
-#pragma dont_inline reset
-
-void RosterPlan_AddPlayers(void *arg0, u16 *arg1) {
-    while (RosterPlan_AddPlayer(arg0, *arg1++) != 0) {
-    }
-}
-
 int RosterPlan_AddPlayer(void *p, u16 id) {
     u8 *arg0 = p;
     struct { u16 id; s32 b; s32 c; u8 d; } st;
@@ -1366,6 +1352,20 @@ int RosterPlan_AddPlayer(void *p, u16 id) {
     RosterPlan_AddMainPosition(arg0, (u8)t);
     RosterPlan_UpdateCanPlay(arg0, (void *)id, 1);
     return 1;
+}
+
+#pragma dont_inline on
+void RoleEntry_Init(void *arg0) {
+    *(s16 *)arg0 = 0;
+    *(s32 *)((char *)arg0 + 4) = 0;
+    *(s32 *)((char *)arg0 + 8) = 0;
+    *((u8 *)arg0 + 0xC) = 0;
+}
+#pragma dont_inline reset
+
+void RosterPlan_AddPlayers(void *arg0, u16 *arg1) {
+    while (RosterPlan_AddPlayer(arg0, *arg1++) != 0) {
+    }
 }
 
 void RosterPlan_LoadTeam(void *arg0, void *arg1, int arg2) {
@@ -2578,6 +2578,8 @@ s32 RosterPlan_GetRotationSize(void *arg0) {
 s32 fn_1_5B66B4(void *arg0) {
     return ((u8 *)arg0)[0x6C];
 }
+s32 RosterPlan_HasLeftReliever(void *arg0) { return ((u8 *)arg0)[0x74]; }
+
 #pragma cplusplus on
 extern "C" void *PlayerScoreList_Destroy(void *, s32);
 extern "C" s32 fn_1_5BEDF0(...);
@@ -2631,8 +2633,6 @@ extern "C" s32 RosterPlan_PickFromList(void *self, void *src, s32 sort, u32 n_, 
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-s32 RosterPlan_HasLeftReliever(void *arg0) { return ((u8 *)arg0)[0x74]; }
 
 void RosterPlan_ClearPositionCounts(void *arg0) {
     s32 i;
@@ -3166,6 +3166,70 @@ void RoleEntry_Copy(void *__restrict arg0, const void *__restrict arg1) {
     ((u8 *)arg0)[12] = ((const u8 *)arg1)[12];
 }
 
+void *Team_GetSavedBlock() { return ((void *(*)(void))SavedTeams_GetEntry)(); }
+
+u32 Condition_GetSavedEntry(void) { return ((u32 (*)(void))SavedConditions_GetEntry)(); }
+
+void Rotation_Clear(void *arg0) {
+    u32 i;
+    for (i = 0; i < 0x2c; i++) {
+        Rotation_SetPitcher(arg0, 0, i);
+    }
+}
+
+void Rotation_SetPitcher(void *arg0, u16 arg1, s32 arg2) {
+    *(u16 *)((u8 *)Team_GetSavedBlock() + arg2 * 2 + 0x50) = arg1;
+}
+
+s32 Rotation_FindPitcher(void *arg0, u32 arg1) {
+    s32 off = 0;
+    s32 i = 0;
+    while (i < ((s32 (*)(void *))Rotation_GetCount)(arg0)) {
+        if (arg1 == *(u16 *)((u8 *)((void *(*)(void *))Team_GetSavedBlock)(arg0) + off + 0x50)) {
+            return i + 1;
+        }
+        off += 2;
+        i++;
+    }
+    return 0;
+}
+
+void Rotation_SetCount(void *arg0, s32 arg1) {
+    ((u8 *)Team_GetSavedBlock())[0xA9] = (u8)arg1;
+}
+
+u8 Rotation_GetCount(void *arg0) {
+    return ((u8 *)Team_GetSavedBlock())[0xA9];
+}
+
+/* Tells which pitcher has a given turn in a team's rotation. */
+u16 Rotation_GetPitcher(void *arg0, s32 arg1) {
+    return *(u16 *)((u8 *)Team_GetSavedBlock() + arg1 * 2 + 0x50);
+}
+
+void Rotation_SetTurn(void *arg0, u8 arg1) {
+    ((u8 *)Team_GetSavedBlock())[0xA8] = arg1;
+}
+
+/* Tells whose turn it is in a team's rotation. */
+u8 Rotation_GetTurn(void *arg0) {
+    return ((u8 *)Team_GetSavedBlock())[0xA8];
+}
+
+/* Copies to a team its tactics, the orders the machine follows in its matches. */
+void Team_SetTactics(void *arg0, void *arg1) {
+    memcpy(Team_GetSavedBlock(), arg1, 8);
+}
+
+/* Gives a team's tactics, the orders the machine follows in its matches. */
+void *Team_GetTactics(s32 arg0) {
+    return Team_GetSavedBlock();
+}
+
+void Lineup_SetSavedRowWithoutDh(void *arg0, s32 arg1, void *arg2) {
+    LineupRow_Copy(Lineup_GetClubOrderRow((u8 *)Team_GetSavedBlock() + 8, 0, (u16)arg1), arg2);
+}
+
 void* Lineup_GetSavedWithoutDh(void);
 /* Gives the lineup a team keeps for matches without the designated hitter. */
 void *Lineup_GetSavedWithoutDh(void) { return (char *)Team_GetSavedBlock() + 8; }
@@ -3272,68 +3336,6 @@ s32 ConditionPool_TakeLast(void) {
 }
 
 int ConditionPool_GetCount(int *arg0) { return ConditionPool_GetSize(arg0); }
-
-u32 Condition_GetSavedEntry(void) { return ((u32 (*)(void))SavedConditions_GetEntry)(); }
-
-void Rotation_Clear(void *arg0) {
-    u32 i;
-    for (i = 0; i < 0x2c; i++) {
-        Rotation_SetPitcher(arg0, 0, i);
-    }
-}
-
-void Rotation_SetPitcher(void *arg0, u16 arg1, s32 arg2) {
-    *(u16 *)((u8 *)Team_GetSavedBlock() + arg2 * 2 + 0x50) = arg1;
-}
-
-s32 Rotation_FindPitcher(void *arg0, u32 arg1) {
-    s32 off = 0;
-    s32 i = 0;
-    while (i < ((s32 (*)(void *))Rotation_GetCount)(arg0)) {
-        if (arg1 == *(u16 *)((u8 *)Team_GetSavedBlock(arg0) + off + 0x50)) {
-            return i + 1;
-        }
-        off += 2;
-        i++;
-    }
-    return 0;
-}
-
-void Rotation_SetCount(void *arg0, s32 arg1) {
-    ((u8 *)Team_GetSavedBlock(arg0))[0xA9] = (u8)arg1;
-}
-
-u8 Rotation_GetCount(void *arg0) {
-    return ((u8 *)Team_GetSavedBlock(arg0))[0xA9];
-}
-
-/* Tells which pitcher has a given turn in a team's rotation. */
-u16 Rotation_GetPitcher(void *arg0, s32 arg1) {
-    return *(u16 *)((u8 *)Team_GetSavedBlock(arg0) + arg1 * 2 + 0x50);
-}
-
-void Rotation_SetTurn(void *arg0, u8 arg1) {
-    ((u8 *)Team_GetSavedBlock())[0xA8] = arg1;
-}
-
-/* Tells whose turn it is in a team's rotation. */
-u8 Rotation_GetTurn(void *arg0) {
-    return ((u8 *)Team_GetSavedBlock())[0xA8];
-}
-
-/* Copies to a team its tactics, the orders the machine follows in its matches. */
-void Team_SetTactics(void *arg0, void *arg1) {
-    memcpy(Team_GetSavedBlock(), arg1, 8);
-}
-
-/* Gives a team's tactics, the orders the machine follows in its matches. */
-void *Team_GetTactics(s32 arg0) {
-    return Team_GetSavedBlock();
-}
-
-void Lineup_SetSavedRowWithoutDh(void *arg0, s32 arg1, void *arg2) {
-    LineupRow_Copy(Lineup_GetClubOrderRow((u8 *)Team_GetSavedBlock() + 8, 0, (u16)arg1), arg2);
-}
 
 void *ConditionPool_GetAt(void *arg0, u32 idx) { return ConditionPool_Get(arg0, idx); }
 
@@ -3611,8 +3613,6 @@ D8008_Node *ConditionTree_GetPrevNode(D8008_Node *node)
     }
     return p;
 }
-void *Team_GetSavedBlock() { return ((void *(*)(void))SavedTeams_GetEntry)(); }
-
 const f32 lbl_1_rodata_3C7F8[2] = { 1.0f, 0.0f };
 const s32 gLineupFillOrder[8] = { 1, 3, 5, 7, 8, 4, 6, 2 };
 const s32 lbl_1_rodata_3C820[8] = { 1, 3, 5, 7, 8, 4, 6, 2 };

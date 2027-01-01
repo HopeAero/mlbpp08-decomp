@@ -113,7 +113,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 }
 extern s32 Anim_Advance(void *, s32, s32, s32, f32);
 typedef struct { char pad[0x30]; int arr[3]; int idx; } S139B4C;
-extern const f32 lbl_1_rodata_12BF0;
+extern const f32 kPitcherInitialScale;
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 outroMotion; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *anim; u8 pad8[0xC]; S115E10Sub *poseRow; u8 pad18[0x20]; u8 moving; u8 pad39[3]; void *owner; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -1183,7 +1183,7 @@ void PitcherAnim_HoldSet(Seq14252C *arg0) {
 void PitcherAnim_UpdateWindup(Seq14252C *arg0) {
     s32 i;
     s32 a;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         if (*((u8 *)arg0 + 0x28) != 0) {
             a = PitchingForm_GetMotion(arg0->form, 0x1C);
             Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
@@ -1274,7 +1274,7 @@ void PitcherAnim_HoldDeliveryEnd(void *arg) {
 /* Plays the end of the pitcher's motion after the release. */
 void PitcherAnim_UpdateFollowThrough(Counter3 *arg0) {
     int i;
-    if (!Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (!Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         return;
     }
     arg0->count[arg0->index] = 7;
@@ -1353,7 +1353,7 @@ void PitcherAnim_StartCloseBall(Seq14252C *arg0) {
 /* Waits for the end of the motion with which the pitcher regrets a ball that just missed the zone. */
 void PitcherAnim_WaitCloseBall(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1430,7 +1430,7 @@ void PitcherAnim_StartStrikeoutJoy(Seq14252C *arg0) {
 /* Waits for the end of the motion with which the pitcher celebrates the strikeout that ends the half inning. */
 void PitcherAnim_WaitStrikeoutJoy(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1508,7 +1508,7 @@ void PitcherAnim_StartBigStrikeoutJoy(Seq14252C *arg0) {
    moment. */
 void PitcherAnim_WaitBigStrikeoutJoy(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1636,7 +1636,7 @@ void PitcherAnim_StartStepOff(S13CAF4 *self) {
 /* Waits for the calm shake of the head of a pitcher who throws with a windup. */
 void PitcherAnim_WaitStepOffWindup(Counter3D *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1647,7 +1647,7 @@ void PitcherAnim_WaitStepOffWindup(Counter3D *arg0) {
 /* Waits for the calm shake of the head of a pitcher in the set position. */
 void PitcherAnim_WaitStepOffSet(Counter3D *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1658,7 +1658,7 @@ void PitcherAnim_WaitStepOffSet(Counter3D *arg0) {
 /* Waits for the hard shake of the head of a pitcher under pressure who throws with a windup. */
 void PitcherAnim_WaitStepOffPressedWindup(Counter3D *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1669,7 +1669,7 @@ void PitcherAnim_WaitStepOffPressedWindup(Counter3D *arg0) {
 /* Waits for the hard shake of the head of a pitcher under pressure in the set position. */
 void PitcherAnim_WaitStepOffPressedSet(Counter3D *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1680,7 +1680,7 @@ void PitcherAnim_WaitStepOffPressedSet(Counter3D *arg0) {
 /* Waits for the slow shake of the head of an exhausted pitcher. */
 void PitcherAnim_WaitStepOffExhausted(Counter3D *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] = 6;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1764,7 +1764,7 @@ void PitcherAnim_StartRosinBag(Seq14252C *arg0) {
 /* Waits for the end of the motion with which the pitcher bends down for the rosin bag. */
 void PitcherAnim_WaitRosinBag(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1849,7 +1849,7 @@ void PitcherAnim_StartRegret(Seq14252C *arg0) {
    reach base. */
 void PitcherAnim_WaitRegret(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -1933,7 +1933,7 @@ void PitcherAnim_StartFidget(Seq14252C *arg0) {
 /* Waits for the end of the motion with which the pitcher does a small gesture while he waits. */
 void PitcherAnim_WaitFidget(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -2011,7 +2011,7 @@ void PitcherAnim_StartAnger(Seq14252C *arg0) {
 /* Waits for the end of the motion with which the pitcher loses his temper. */
 void PitcherAnim_WaitAnger(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -2087,7 +2087,7 @@ void PitcherAnim_StartTired(Seq14252C *arg0) {
 
 /* Keeps the waiting pose of an exhausted pitcher going round. */
 void PitcherAnim_LoopTired(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, lbl_1_rodata_12BF0);
+    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Step after the last one of the tired steps: does nothing, the last clip stays as it ended. */
@@ -2239,7 +2239,7 @@ void PitcherAnim_StartWatchHit(struct Play_13F450 *arg0) {
    of its way. */
 void PitcherAnim_WaitWatchHit(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -2386,7 +2386,7 @@ altFinish:
                 a = PitchingForm_GetMotion(arg0->form, 0x39);
                 Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
                 PlateModel_NoteMotion(arg0->model, 1, 0x39, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - lbl_1_rodata_12BF0);
+                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
                 arg0->count[arg0->index] = 7;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
@@ -2410,7 +2410,7 @@ altReverse:
                 a = PitchingForm_GetMotion(arg0->form, 0x39);
                 Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
                 PlateModel_NoteMotion(arg0->model, 1, 0x39, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - lbl_1_rodata_12BF0);
+                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
                 arg0->motion = 0x17;
                 if (arg0->nextMotion == 0x17) {
                     arg0->nextMotion = -1;
@@ -2489,7 +2489,7 @@ baseFinish:
                 a = PitchingForm_GetMotion(arg0->form, 0x17);
                 Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
                 PlateModel_NoteMotion(arg0->model, 1, 0x17, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - lbl_1_rodata_12BF0);
+                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
                 arg0->count[arg0->index] = 5;
                 for (i = arg0->index + 1; i < 3; i++) {
                     arg0->count[i] = 0;
@@ -2513,7 +2513,7 @@ baseReverse:
                 a = PitchingForm_GetMotion(arg0->form, 0x17);
                 Anim_StartMotion(arg0->anim, PitchingForm_GetFile(arg0->form), a, 0, 2);
                 PlateModel_NoteMotion(arg0->model, 1, 0x17, 0, 2);
-                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - lbl_1_rodata_12BF0);
+                Anim_SetFrame(arg0->anim, 0, 2, (f32)(u32)Anim_GetLength(arg0->anim, 0, 2) - kPitcherInitialScale);
                 arg0->motion = 0x17;
                 if (arg0->nextMotion == 0x17) {
                     arg0->nextMotion = -1;
@@ -2542,7 +2542,7 @@ baseReverse:
 /* Waits for the gesture of a slightly nervous pitcher who throws with a windup. */
 void PitcherAnim_WaitNervesWindup(Counter3 *arg0) {
     int i;
-    if (!Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (!Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         return;
     }
     arg0->count[arg0->index] = 11;
@@ -2554,7 +2554,7 @@ void PitcherAnim_WaitNervesWindup(Counter3 *arg0) {
 /* Waits for the gesture of a slightly nervous pitcher in the set position. */
 void PitcherAnim_WaitNervesSet(Counter3 *arg0) {
     int i;
-    if (!Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (!Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         return;
     }
     arg0->count[arg0->index] = 11;
@@ -2565,12 +2565,12 @@ void PitcherAnim_WaitNervesSet(Counter3 *arg0) {
 
 /* Keeps going the pose of a troubled pitcher who throws with a windup. */
 void PitcherAnim_LoopTroubledWindup(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, lbl_1_rodata_12BF0);
+    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Keeps going the pose of a troubled pitcher in the set position. */
 void PitcherAnim_LoopTroubledSet(void *arg0) {
-    Anim_Advance(((void **)arg0)[1], 1, 0, 2, lbl_1_rodata_12BF0);
+    Anim_Advance(((void **)arg0)[1], 1, 0, 2, kPitcherInitialScale);
 }
 
 /* Bends the pitcher down into the worst of the three states. */
@@ -2705,7 +2705,7 @@ void PitcherAnim_LoopCollapseSet(Seq14252C *arg0) {
 /* Waits for the pitcher to stand up again before throwing with a windup. */
 void PitcherAnim_WaitComposureWindup(Counter3 *arg0) {
     int i;
-    if (!Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (!Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         return;
     }
     arg0->count[arg0->index] = 11;
@@ -2717,7 +2717,7 @@ void PitcherAnim_WaitComposureWindup(Counter3 *arg0) {
 /* Waits for the pitcher to stand up again before throwing from the set position. */
 void PitcherAnim_WaitComposureSet(Counter3 *arg0) {
     int i;
-    if (!Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (!Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         return;
     }
     arg0->count[arg0->index] = 11;
@@ -2818,7 +2818,7 @@ void PitcherAnim_StartRunnerLook(Unk142CC8 *arg0) {
 /* Turns the head until it is on the runner. */
 void PitcherAnim_WaitRunnerLook(Counter3F *arg0) {
     int i;
-    Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0);
+    Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale);
     if (Anim_IsOnFrame(arg0, (*(const f32 *)lbl_1_rodata_12C08))) {
         arg0->timer = 0x1e;
         arg0->count[arg0->index] += 1;
@@ -2844,7 +2844,7 @@ void PitcherAnim_HoldRunnerLook(Unk1430C0 *arg0) {
 /* Turns the head back to the plate. */
 void PitcherAnim_WaitRunnerLookBack(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -2938,7 +2938,7 @@ void PitcherAnim_StartPickoff(Unk142CC8 *arg0) {
 /* Waits for the end of the motion with which the pitcher turns and throws to a base. */
 void PitcherAnim_WaitPickoff(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -3017,7 +3017,7 @@ void PitcherAnim_StartWalkDismay(Unk143A18 *arg0) {
 /* Waits for the end of the motion with which the pitcher regrets having given a walk. */
 void PitcherAnim_WaitWalkDismay(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -3095,7 +3095,7 @@ void PitcherAnim_StartVictory(Seq14252C *arg0) {
    match. */
 void PitcherAnim_WaitVictory(Counter3 *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;
@@ -3175,7 +3175,7 @@ void PitcherAnim_StartWarmUp(Seq14252C *arg0) {
 /* Waits for the end of the warm-up motion. */
 void PitcherAnim_WaitWarmUp(Counter3F *arg0) {
     int i;
-    if (Anim_Advance(arg0->anim, 0, 0, 2, lbl_1_rodata_12BF0)) {
+    if (Anim_Advance(arg0->anim, 0, 0, 2, kPitcherInitialScale)) {
         arg0->count[arg0->index] += 1;
         for (i = arg0->index + 1; i < 3; i += 1) {
             arg0->count[i] = 0;

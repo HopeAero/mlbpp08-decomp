@@ -8,11 +8,6 @@
 extern u8 lbl_1_bss_BA58[];
 extern void *Button_Create(void *, void *);
 extern void Pane_SetPos(void *, void *);
-extern const f32 lbl_1_rodata_184A0;
-extern const f32 lbl_1_rodata_184A4;
-
-
-
 
 #pragma cplusplus on
 
@@ -24,15 +19,12 @@ extern const f32 lbl_1_rodata_184A4;
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma dont_inline on
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
-
 
 #pragma dont_inline off
 
@@ -50,14 +42,12 @@ extern const f32 lbl_1_rodata_184A4;
 #pragma cplusplus on
 #pragma dont_inline on
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -88,7 +78,6 @@ extern const f32 lbl_1_rodata_184A4;
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -97,7 +86,6 @@ extern const f32 lbl_1_rodata_184A4;
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma use_lmw_stmw on
 
@@ -109,13 +97,11 @@ extern const f32 lbl_1_rodata_184A4;
 
 #pragma inline_depth reset
 
-
 #pragma cplusplus on
 #pragma fp_contract off
 
 #pragma fp_contract reset
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
@@ -129,10 +115,8 @@ extern const f32 lbl_1_rodata_184A4;
 
 #pragma dont_inline reset
 
-
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -140,15 +124,12 @@ extern const f32 lbl_1_rodata_184A4;
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -159,6 +140,17 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma dont_inline on
 
@@ -172,38 +164,19 @@ extern u8 lbl_1_bss_BA58[];
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
@@ -219,9 +192,7 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 
 #pragma function_align reset
 
-
 #pragma dont_inline on
-
 
 #pragma opt_lifetimes off
 
@@ -232,7 +203,6 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -244,9 +214,7 @@ namespace q1E6D1C { extern "C" struct G1E6D1C lbl_1_bss_BA58; }
 
 #pragma use_lmw_stmw reset
 
-
 #pragma cplusplus on
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -263,7 +231,6 @@ extern "C" {
 
 #pragma function_align reset
 
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
@@ -271,7 +238,6 @@ extern "C" {
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
 
 #pragma opt_propagation on
 #pragma opt_common_subs on
@@ -287,13 +253,11 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma opt_propagation off
@@ -303,39 +267,30 @@ extern "C" {
 
 #pragma cplusplus reset
 
-
 #pragma cplusplus on
-
 
 #pragma cplusplus on
 #pragma fp_contract off
 #pragma fp_contract reset
 #pragma cplusplus reset
 
-
 #pragma cplusplus reset
-
 
 #pragma dont_inline on
 
 void fn_1_1F044C(s32 arg0, s32 arg1, struct { s32 id; f32 x; f32 y; } *arg2);
 
-
 #pragma optimize_for_size on
 #pragma optimize_for_size reset
-
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 /* Creates a button of a page, taking its place from the layout. */
 void *SuccessPage_CreateButton(void *arg0, void *file, void *arg2, void *arg3, void *arg4) {
@@ -359,6 +314,3 @@ void SuccessPage_AddPicture(void *arg0, s32 file, void *arg2, s32 arg3, s32 arg4
         SurfBuilder_AddGroup(arg2, file, arg3);
     }
 }
-
-const f32 lbl_1_rodata_184A0 = 0.0f;
-const f32 lbl_1_rodata_184A4 = 1.0f;

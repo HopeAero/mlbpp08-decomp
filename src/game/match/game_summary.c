@@ -1578,3 +1578,5 @@ void *lbl_1_data_40920[30] = {
 #pragma explicit_zero_data reset
 void *lbl_1_data_40998[3] = { 0, 0, (void *)MatchHomeRunList_DestroyBase };
 void *lbl_1_data_409A4[3] = { 0, 0, (void *)MatchHomeRunList_DestroyBlock };
+#pragma dont_inline off
+#pragma inline_depth(smart)

@@ -109,7 +109,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     return 1;
 }
 extern s32 Anim_Advance(void *, s32, s32, s32, f32);
-extern const f32 lbl_1_rodata_12BF0;
+extern const f32 kPitcherInitialScale;
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 outroMotion; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *anim; u8 pad8[0xC]; S115E10Sub *poseRow; u8 pad18[0x20]; u8 moving; u8 pad39[3]; void *owner; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -2492,7 +2492,7 @@ void *PitcherAnim_Create(void *arg0) {
     s32 one = 1;
     f32 f;
     Anim_CreateMover(arg0);
-    f = 1.0f;
+    f = kPitcherInitialScale;
     ((void **)arg0)[0] = lbl_1_data_1D220;
     ((s32 *)arg0)[3] = zero;
     ((s32 *)arg0)[4] = zero;
@@ -2534,7 +2534,7 @@ s32 PitcherAnim_Destroy(s32 arg0, int arg1) {
 #pragma scheduling reset
 #pragma scheduling reset
 
-const f32 lbl_1_rodata_12BF0 = 1.0f;
+const f32 kPitcherInitialScale = 1.0f;
 void *lbl_1_data_1C598[4] = { 0, 0, (void *)CatcherAnim_Destroy, 0 };
 s8 lbl_1_bss_834D;
 s8 lbl_1_bss_834C;

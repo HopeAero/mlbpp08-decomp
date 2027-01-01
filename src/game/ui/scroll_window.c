@@ -688,6 +688,7 @@ class Obj541B {
 public:
     virtual void vf08(int);
 };
+#pragma force_active on
 /* Frees all chunks in a window's draw-list container and resets it to empty. */
 extern "C" void WindowDrawList_Clear(s32 *arg0) {
     s32 *p;
@@ -742,6 +743,7 @@ extern "C" void WindowPanelList_Clear(s32 *arg0) {
     arg0[3] = 0;
 }
 
+#pragma force_active reset
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma cplusplus on

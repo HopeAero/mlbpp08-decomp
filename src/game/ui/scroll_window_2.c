@@ -699,10 +699,12 @@ static inline s32 *at543B74(D543B74 *list, u32 index) {
     for (k = 0; k < block; k++) p = p->next;
     return &p->v[slot];
 }
+#pragma force_active on
 /* Gets the draw list stored at a given index in a window. */
 extern "C" s32 *WindowDrawList_GetAt(void *arg0, u32 arg1) {
     return at543B74((D543B74 *)arg0, arg1);
 }
+#pragma force_active reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 /* Points a draw-list iterator to the last entry in the list. */

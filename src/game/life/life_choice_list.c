@@ -861,11 +861,15 @@ extern "C" void LifeChoiceEntryList_PopBack(void *arg0_) {
     arg0->count--;
 }
 #pragma cplusplus reset
+void LifeChoiceEntryListIter_Set(int *, int);
+#pragma dont_inline on
+void LifeChoiceEntryList_GetBegin(void *arg0, void *arg1) { LifeChoiceEntryListIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
+#pragma dont_inline reset
+
 void LifeChoiceEntryListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 #pragma dont_inline on
 void LifeChoiceEntryList_GetEnd(void *arg0, void *arg1) { LifeChoiceEntryListIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
-void LifeChoiceEntryList_GetBegin(void *arg0, void *arg1) { LifeChoiceEntryListIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
 #pragma dont_inline reset
 
 int LifeChoiceEntryListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }

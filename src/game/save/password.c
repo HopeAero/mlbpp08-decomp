@@ -1247,6 +1247,57 @@ void PasswordGrid_Init(void *arg0) {
 void fn_1_104E88(void) {
 }
 #pragma cplusplus on
+extern "C" void *Label_Add(void *, s32, s32);
+struct S104E8C {
+    u8 pad0[0xE0];
+    u8 cursor[0x730];
+    void *sprites;         /* the sprite set of the screen */
+    void *letters[235];    /* one sprite per letter of the password */
+};
+#pragma opt_common_subs off
+#pragma fp_contract off
+/* Loads the grid graphics and creates the 235 character cells for displaying a password. */
+extern "C" void PasswordGrid_Build(void *arg0) {
+    s32 i;
+    S104E8C *self = (S104E8C *)arg0;
+    self->sprites = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40013AA0);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x400142D8);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x4001476C);
+    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40014E14);
+    Screen_AttachNode(self->cursor, (void *)self);
+    ((void (*)(void *, s32))Pane_SetRoot)(self->cursor, 0);
+    Picture_SetData(self->cursor, (void *)SurfBuilder_Build(self->sprites, 1));
+    for (i = 0; i < 235; i++) {
+        s32 column;
+        self->letters[i] = Label_Add(self, 1, 1);
+        Label_SetFont(self->letters[i], 2);
+        ((void (*)(void *, s32))Pane_SetRoot)(self->letters[i], 0);
+        column = i % 18;
+        Pane_SetX(self->letters[i], 17.0f + 25.0f * column + 5.0f * (column / 3));
+        Pane_SetY(self->letters[i], 21.0f + 31.0f * (i / 18));
+    }
+}
+
+#pragma cplusplus reset
+#pragma fp_contract reset
+#pragma opt_common_subs reset
+
+#pragma scheduling on
+#pragma cplusplus on
+/* Clears all character cells in the password display grid. */
+extern "C" void PasswordGrid_Clear(u8 *arg0) {
+    u8 *p = arg0;
+    s32 i;
+    for (i = 0; i < 0xEB; i++, p += 4) {
+        (*(VObj1050A4 **)(p + 0x814))->vf3C(lbl_1_data_199D0, 1);
+    }
+}
+
+#pragma cplusplus reset
+#pragma scheduling reset
+
+#pragma cplusplus on
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -1364,55 +1415,10 @@ void StaminaBar_SetFatigue(u8 *arg0, s32 arg1) {
 }
 
 #pragma scheduling reset
-#pragma cplusplus on
-extern "C" void *Label_Add(void *, s32, s32);
-struct S104E8C {
-    u8 pad0[0xE0];
-    u8 cursor[0x730];
-    void *sprites;         /* the sprite set of the screen */
-    void *letters[235];    /* one sprite per letter of the password */
-};
-#pragma opt_common_subs off
-#pragma fp_contract off
-/* Loads the grid graphics and creates the 235 character cells for displaying a password. */
-extern "C" void PasswordGrid_Build(void *arg0) {
-    s32 i;
-    S104E8C *self = (S104E8C *)arg0;
-    self->sprites = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40013AA0);
-    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x400142D8);
-    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x4001476C);
-    SurfBuilder_AddGroup(self->sprites, FILE_env_password, 0x40014E14);
-    Screen_AttachNode(self->cursor, (void *)self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self->cursor, 0);
-    Picture_SetData(self->cursor, (void *)SurfBuilder_Build(self->sprites, 1));
-    for (i = 0; i < 235; i++) {
-        s32 column;
-        self->letters[i] = Label_Add(self, 1, 1);
-        Label_SetFont(self->letters[i], 2);
-        ((void (*)(void *, s32))Pane_SetRoot)(self->letters[i], 0);
-        column = i % 18;
-        Pane_SetX(self->letters[i], 17.0f + 25.0f * column + 5.0f * (column / 3));
-        Pane_SetY(self->letters[i], 21.0f + 31.0f * (i / 18));
-    }
-}
-
-#pragma cplusplus reset
-#pragma fp_contract reset
-#pragma opt_common_subs reset
 
 extern void *lbl_1_data_19A18[];
 #pragma scheduling on
 #pragma cplusplus on
-/* Clears all character cells in the password display grid. */
-extern "C" void PasswordGrid_Clear(u8 *arg0) {
-    u8 *p = arg0;
-    s32 i;
-    for (i = 0; i < 0xEB; i++, p += 4) {
-        (*(VObj1050A4 **)(p + 0x814))->vf3C(lbl_1_data_199D0, 1);
-    }
-}
-
 /* Allocates and builds a new stamina bar widget attached to a parent node. */
 extern "C" void *StaminaBar_New(void *arg0) {
     void *p = Memory_NewInHeap(0x250, 1);

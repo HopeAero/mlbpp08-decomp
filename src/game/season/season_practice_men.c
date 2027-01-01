@@ -1229,6 +1229,17 @@ void SeasonPractice_PickBattingForm(int a) {
 }
 
 #pragma cplusplus reset
+/* Picks by chance a pitching form of the kind that is being practised. */
+void SeasonPractice_PickPitchingForm(int a) { Random_GetRange(lbl_1_data_161830[a - 0x4f], lbl_1_data_161840[a - 0x4f] + 1); }
+
+/* Tells whether a batting form is one of those that belong to a certain player and can be taught. */
+int SeasonPractice_IsOwnBattingForm(int a) { return (u32)(a - 0x2a) <= 0x4a; }
+
+/* Tells whether a pitching form is one of those that belong to a certain player and can be taught. */
+int SeasonPractice_IsOwnPitchingForm(int a) { return (u32)(a - 0x2f) <= 0x4f; }
+
+void fn_1_6B51F0(void) { UpdateTask_End_4B1C(); }
+
 /* Fills the places and directions of the throw before the program starts. */
 #pragma cplusplus on
 extern "C" Vec6B472C Vec_Scale2(const Vec6B472C &, f32);
@@ -1245,18 +1256,6 @@ extern "C" void SeasonPractice_InitBallPlaces(void) {
 }
 __declspec(section ".ctors") static void (*const SeasonPractice_InitBallPlaces_ctor)(void) = SeasonPractice_InitBallPlaces;
 #pragma cplusplus reset
-
-/* Picks by chance a pitching form of the kind that is being practised. */
-void SeasonPractice_PickPitchingForm(int a) { Random_GetRange(lbl_1_data_161830[a - 0x4f], lbl_1_data_161840[a - 0x4f] + 1); }
-
-/* Tells whether a batting form is one of those that belong to a certain player and can be taught. */
-int SeasonPractice_IsOwnBattingForm(int a) { return (u32)(a - 0x2a) <= 0x4a; }
-
-/* Tells whether a pitching form is one of those that belong to a certain player and can be taught. */
-int SeasonPractice_IsOwnPitchingForm(int a) { return (u32)(a - 0x2f) <= 0x4f; }
-
-void fn_1_6B51F0(void) { UpdateTask_End_4B1C(); }
-
 
 u32 lbl_1_data_161810[4] = { 0, 14, 33, 39 };
 u32 lbl_1_data_161820[4] = { 13, 32, 38, 41 };

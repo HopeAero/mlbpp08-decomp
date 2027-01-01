@@ -777,11 +777,15 @@ extern "C" void OrderMenu_BuildParts(void *arg0) {
 #pragma cplusplus reset
 /* a point at the origin: the weak copy of the header's constructor */
 #pragma dont_inline on
+extern const f32 kOrderPointW;
 __declspec(weak) void Math_ClearVec4(void *point) {
     f32 *p = (f32 *)point;
     p[0] = p[1] = p[2] = 0.0f;
-    p[3] = 1.0f;
+    p[3] = kOrderPointW;
 }
+#pragma force_active on
+const f32 kOrderPointW = 1.0f;
+#pragma force_active reset
 #pragma cplusplus on
 #pragma opt_strength_reduction reset
 #pragma opt_common_subs reset

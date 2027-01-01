@@ -43,7 +43,7 @@ typedef struct Packed6D5630 {
     u32 val30_c : 1;
     u32 pad30 : 1;
 } Packed6D5630;
-extern u8 gUnlockedExtras[36];
+extern u8 gUnlockedExtras[0x17C];
 extern s32 gDefaultUnlockedItems[10];
 extern void UnlockedExtras_Clear(void *);
 extern u32 Save_IsUnlocked(void);
@@ -651,14 +651,16 @@ void ShopGroup_GetItemRange(s32 *a, s32 *b, s32 sel) {
     }
 }
 
+#pragma force_active on
 void fn_1_6D5410(void) {}
+#pragma force_active reset
 
 void Save_UnpackUnlockedExtras(void *arg0_) {
     int arg0 = (int)arg0_; UnlockedExtras_Unpack(Save_GetUnlockedExtras(), arg0); }
 
 extern void UnlockedExtras_Unpack(void *, int);
 u8 *Save_GetUnlockedExtras(void) {
-    extern u8 gUnlockedExtras[36];
+    extern u8 gUnlockedExtras[0x17C];
     return gUnlockedExtras;
 }
 
@@ -812,4 +814,4 @@ s32 fn_1_6D585C(s32 arg0) {
 Ent6D548C gShopItemTable[0x16F];
 u8 lbl_1_bss_232A0[8];
 u32 gShopItems;
-u8 gUnlockedExtras[36];
+u8 gUnlockedExtras[0x17C];

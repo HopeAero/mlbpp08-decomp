@@ -1413,53 +1413,6 @@ extern K3FE010 *Roster_GetTeamSlot(void *, s16);
 extern void Match_ClearTeamPlayers(s32);
 extern void Match_FillTeamPlayers(u8 *, u8 *, s32, s32, s32, u8 *);
 extern void Lineup_SetTeam(s32, u8 *, u8 *, s32);
-void fn_1_3FE010(idx, team, c) s32 idx; void *team; u8 *c; {
-    E3FE010 list[44];
-    E3FE010 *e;
-    u32 flag;
-    s32 i;
-    u16 id;
-    K3FE010 *slot;
-    u8 *p;
-    void *pl;
-    u16 k;
-    flag = ((G3FE010 *)gGameState)->b;
-    memset(list, 0, sizeof(list));
-    e = list;
-    for (i = 0; i < 40; i++, e++) {
-        id = Roster_GetTeamPlayerIdAt(team, i);
-        if (id != 0) {
-            slot = Roster_GetTeamSlot(team, i);
-            pl = PlayerTable_GetById(id);
-            for (k = 0; k < 9; k++) {
-                P3FE010 *r = (P3FE010 *)Lineup_GetSlot(team, k, c[0], 0);
-                if (r->id == id) {
-                    e->f.b2 = 1;
-                    e->f.f9 = k + 1;
-                    e->f.b13 = 1;
-                    e->f.f4 = r->v;
-                    e->f.b8 = 1;
-                    break;
-                }
-            }
-            if (flag != 0 || slot->b == 1) {
-                e->f.flag = 1;
-            }
-            e->slot = slot;
-            e->player = pl;
-        }
-    }
-    Match_ClearTeamPlayers(idx);
-    p = gMatch + idx * 0x2FC8 + 0x1918;
-    team = gMatch + idx * 0x2FC8 + 0x1810;
-    ((void (*)(u8 *, u8 *, s32, void *, s32, u8 *))Match_FillTeamPlayers)(team, p, 0x2C, list, 0x2C, c);
-    Lineup_RollConditions(team, p, 0x2C, c);
-    if (c[3] != 0) {
-        Lineup_BuildAuto(team, (s32)p, 0x2C, c);
-    }
-    Lineup_Sort(team, p, 0x2C, 0);
-    Lineup_SetTeam(idx, team, p, 0x2C);
-}
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma legacy_struct_alignment on
@@ -1515,6 +1468,53 @@ extern "C" void Match_FillTeamPlayers(u8 *a_, u8 *p_, s32 unused, s32 l_, s32 n,
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+void fn_1_3FE010(idx, team, c) s32 idx; void *team; u8 *c; {
+    E3FE010 list[44];
+    E3FE010 *e;
+    u32 flag;
+    s32 i;
+    u16 id;
+    K3FE010 *slot;
+    u8 *p;
+    void *pl;
+    u16 k;
+    flag = ((G3FE010 *)gGameState)->b;
+    memset(list, 0, sizeof(list));
+    e = list;
+    for (i = 0; i < 40; i++, e++) {
+        id = Roster_GetTeamPlayerIdAt(team, i);
+        if (id != 0) {
+            slot = Roster_GetTeamSlot(team, i);
+            pl = PlayerTable_GetById(id);
+            for (k = 0; k < 9; k++) {
+                P3FE010 *r = (P3FE010 *)Lineup_GetSlot(team, k, c[0], 0);
+                if (r->id == id) {
+                    e->f.b2 = 1;
+                    e->f.f9 = k + 1;
+                    e->f.b13 = 1;
+                    e->f.f4 = r->v;
+                    e->f.b8 = 1;
+                    break;
+                }
+            }
+            if (flag != 0 || slot->b == 1) {
+                e->f.flag = 1;
+            }
+            e->slot = slot;
+            e->player = pl;
+        }
+    }
+    Match_ClearTeamPlayers(idx);
+    p = gMatch + idx * 0x2FC8 + 0x1918;
+    team = gMatch + idx * 0x2FC8 + 0x1810;
+    ((void (*)(u8 *, u8 *, s32, void *, s32, u8 *))Match_FillTeamPlayers)(team, p, 0x2C, list, 0x2C, c);
+    Lineup_RollConditions(team, p, 0x2C, c);
+    if (c[3] != 0) {
+        Lineup_BuildAuto(team, (s32)p, 0x2C, c);
+    }
+    Lineup_Sort(team, p, 0x2C, 0);
+    Lineup_SetTeam(idx, team, p, 0x2C);
+}
 #pragma optimization_level 1
 typedef struct { u8 a, b, c, d; } O3FE1D4;
 /* Prepares one side of the match with a Major League club. */

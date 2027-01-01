@@ -779,6 +779,37 @@ void MatchState_ReleaseClubData(void) {
     }
 }
 
+/* Clears the at-bat and chooses from where it is seen: behind the batter or the pitcher. */
+void MatchState_ResetView(void) {
+    s32 AtBat_PickView();
+    s32 Match_IsExhibitionMode(void);
+    extern u8 *gAtBat;
+    ((MatchState *)gMatch)->unk21 = 1;
+    ((void (*)(void))Match_Start)();
+    if (Stadium_Get()) {
+        ((void (*)(void *, s32))Ballpark_UpdateScoreboard)(Stadium_Get(), 1);
+    }
+    gAtBat[0x375c7] = 0;
+    gAtBat[0x3756e] = 0;
+    gAtBat[0x375ce] = 0;
+    gAtBat[0x375d8] = 0;
+    if ((((s32 (*)(void))Match_IsExhibitionMode)() || Match_IsLeagueMode() || Match_IsSeasonMode()) && (u8)gGameState[0xe] == 2) {
+        if (((MatchState *)gMatch)->isDemo != 0) {
+            s32 v = 2;
+            if (((MatchState *)gMatch)->unk3D3 % 2 != 0) {
+                v = 0;
+            }
+            gAtBat[0x375d8] = v;
+            gAtBat[0x375d9] = 0;
+        } else {
+            gAtBat[0x375d8] = 2;
+            gAtBat[0x375d9] = 1;
+        }
+    } else {
+        gAtBat[0x375d8] = ((s32 (*)(void))AtBat_PickView)();
+    }
+}
+
 void MatchState_EnterIntro(arg0) u8 *arg0; {
     MatchState_SetLevelStep((s32 *)(arg0 + 0x3a70), 0, 2);
 }
@@ -848,37 +879,6 @@ int MatchState_IsInjuryOver(arg0)
     s32 MatchState_GetLevelStep(s32 *, s32);
     return MatchState_GetLevelStep((s32 *)(arg0 + 0x3a70), 0) == 0;
 }
-/* Clears the at-bat and chooses from where it is seen: behind the batter or the pitcher. */
-void MatchState_ResetView(void) {
-    s32 AtBat_PickView();
-    s32 Match_IsExhibitionMode(void);
-    extern u8 *gAtBat;
-    ((MatchState *)gMatch)->unk21 = 1;
-    ((void (*)(void))Match_Start)();
-    if (Stadium_Get()) {
-        ((void (*)(void *, s32))Ballpark_UpdateScoreboard)(Stadium_Get(), 1);
-    }
-    gAtBat[0x375c7] = 0;
-    gAtBat[0x3756e] = 0;
-    gAtBat[0x375ce] = 0;
-    gAtBat[0x375d8] = 0;
-    if ((((s32 (*)(void))Match_IsExhibitionMode)() || Match_IsLeagueMode() || Match_IsSeasonMode()) && (u8)gGameState[0xe] == 2) {
-        if (((MatchState *)gMatch)->isDemo != 0) {
-            s32 v = 2;
-            if (((MatchState *)gMatch)->unk3D3 % 2 != 0) {
-                v = 0;
-            }
-            gAtBat[0x375d8] = v;
-            gAtBat[0x375d9] = 0;
-        } else {
-            gAtBat[0x375d8] = 2;
-            gAtBat[0x375d9] = 1;
-        }
-    } else {
-        gAtBat[0x375d8] = ((s32 (*)(void))AtBat_PickView)();
-    }
-}
-
 /* Opens the pause menu, or goes straight to the change of an injured player. */
 void MatchState_EnterPause(void *p, s32 arg1) {
     u8 *arg0 = p;
@@ -970,6 +970,8 @@ void MatchState_FinishMatch(void *arg0) {
     ((MatchState *)gMatch)->step = 0xB;
     MatchState_SetPhase(arg0, 3);
 }
+s32 fn_1_2F1848(u8 *arg0) { return 0; }
+
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -1055,8 +1057,6 @@ void MatchState_RunRoot(void *self) {
     MatchState_RunLevel((s32 *)(arg0 + 0x3a70), (s32)lbl_1_data_11F698, 0x11);
 }
 #pragma pop
-
-s32 fn_1_2F1848(u8 *arg0) { return 0; }
 
 void fn_1_2F1AF0(void) {
 }
