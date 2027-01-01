@@ -2289,5 +2289,8 @@ libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c:
 	.text       start:0x80129780 end:0x80129DEC
 	.rodata     start:0x8012DD48 end:0x8012DD60
 
+libs/MetroTRK/__exception.s:
+	.init       start:0x80004338 end:0x8000626C
+
 libs/from/cf/Runtime/src/__mem.c:
 	.init       start:0x8000626C end:0x800065EC

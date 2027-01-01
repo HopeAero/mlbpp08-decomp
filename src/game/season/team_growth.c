@@ -97,7 +97,7 @@ extern void *lbl_1_data_15E760[];
 extern void *lbl_1_data_15E754[];
 extern void *lbl_1_data_15E740[5];
 void *GrowthResultList_Create(void *);
-extern void* gTeamGrowth[];
+__declspec(weak) void *gTeamGrowth[1];
 extern void TeamGrowthBase_Init(void);
 int GrowthDetailRowList_AddBlock(void *);
 void *TeamGrowthBase_Create(void *);
@@ -1201,8 +1201,6 @@ extern void GrowthReviewPage_Build(void *arg0);
 extern void GrowthReviewPage_Update(void *arg0);
 extern void GrowthReviewPage_Release(char *arg0);
 extern void *GrowthRowGroupList_DestroyBlock(void *, s32);
-void * gTeamGrowth[1];
-
 void GrowthResultTree_Rebalance(D8008_Tree *tree, D8008_Node *node)
 {
     typedef struct Link {

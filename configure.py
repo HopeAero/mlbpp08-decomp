@@ -1790,6 +1790,7 @@ config.libs = [
             Ext("libs/MetroTRK/custconn/CircleBuffer.c", "x24", "Wii/1.0a"),
             Sdk("libs/MetroTRK/gamedev/cust_connection/utils/gc/MWCriticalSection_gc.c", "trk", "GC/3.0a3"),
             Ext("libs/MetroTRK/custconn/cc_gdev.c", "x24", "Wii/1.0a"),
+            Object(NonMatching, "libs/MetroTRK/__exception.s"),
             Ext("libs/MetroTRK/dispatch.c", "x25", "Wii/1.0a"),
             Ext("libs/MetroTRK/dolphin_trk.c", "x25", "Wii/1.0a"),
             Ext("libs/MetroTRK/dolphin_trk_glue.c", "x26", "Wii/1.0a"),
@@ -1961,6 +1962,7 @@ config.progress_report_args = [
 
 # Files that are linked from our source, and not only compared: config/<version>/linked.txt
 LINKED = Path("config") / config.version / "linked.txt"
+config.reconfig_deps = [*(config.reconfig_deps or []), LINKED]  # a change in the list writes build.ninja again
 linked = {n for n in LINKED.read_text(encoding="utf-8").split("\n") if n and n[0] != "#"} if LINKED.exists() else set()
 for lib in config.libs:
     for obj in lib["objects"]:

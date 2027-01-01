@@ -23,6 +23,7 @@ engine/file/disc_queue_init.c
 engine/file/flip_sprite.c
 engine/file/flip_sprite_2.c
 engine/file/surf.c
+engine/gfx/camera.c
 engine/gfx/camera_init.c
 engine/gfx/file_loader.c
 engine/gfx/gfx.c
@@ -38,11 +39,14 @@ engine/gfx/random.c
 engine/gfx/render_state.c
 engine/gfx/texture_scroll.c
 engine/math/buttons.c
+engine/math/colors.c
 engine/math/math_2.c
 engine/math/mtx.c
+engine/math/mtx_2.c
 engine/math/mtx_init.c
 engine/math/skin.c
 engine/math/vec.c
+engine/math/vec_2.c
 engine/model/default_render.c
 engine/model/default_render_init.c
 engine/model/display.c
@@ -57,6 +61,7 @@ engine/model/shape.c
 engine/model/shape_3.c
 engine/model/skin_model.c
 engine/model/skin_model_init.c
+engine/model/texture_set.c
 engine/model/texture_set_init.c
 engine/model/texture_set_link.c
 engine/model/texture_source.c
@@ -77,6 +82,7 @@ engine/scene/node_init.c
 engine/sound/kss_stream.c
 engine/sound/phrase_stream.c
 engine/sound/sound_engine.c
+engine/sound/sound_heap_init.c
 engine/sound/sound_load.c
 engine/sound/sound_sequence.c
 engine/sound/sound_voice.c
@@ -181,6 +187,9 @@ game/life/life_batting_stats_menu.c
 game/life/life_batting_stats_menu_2.c
 game/life/life_batting_stats_menu_3.c
 game/life/life_birth_date_picker.c
+game/life/life_calendar_and_name_menus.c
+game/life/life_career.c
+game/life/life_career_2.c
 game/life/life_career_card.c
 game/life/life_career_roll.c
 game/life/life_career_sheet_menu.c
@@ -229,6 +238,7 @@ game/life/life_origin_box.c
 game/life/life_past_player_menu.c
 game/life/life_past_player_options.c
 game/life/life_past_player_options_init.c
+game/life/life_people.c
 game/life/life_phone_menu.c
 game/life/life_pitch_chart.c
 game/life/life_pitching_stats_menu.c
@@ -253,6 +263,7 @@ game/life/life_profile_sheet.c
 game/life/life_real_player_menu.c
 game/life/life_real_player_menu_2.c
 game/life/life_real_player_menu_init.c
+game/life/life_records_menu.c
 game/life/life_rumors_menu.c
 game/life/life_rumors_menu_init.c
 game/life/life_save_menu.c
@@ -325,10 +336,12 @@ game/match/cpu_sub_pinch_hitter.c
 game/match/cpu_sub_team.c
 game/match/decision.c
 game/match/demo_task.c
+game/match/effect.c
 game/match/field/ball.c
 game/match/field/cpu_run.c
 game/match/field/cpu_steal.c
 game/match/field/defense_formation.c
+game/match/field/fielder_catch.c
 game/match/field/fielder_chase.c
 game/match/field/fielder_chase_2.c
 game/match/field/fielder_motion.c
@@ -400,6 +413,7 @@ game/match/match_load.c
 game/match/match_plate_appearance.c
 game/match/match_queries.c
 game/match/match_result.c
+game/match/match_task.c
 game/match/menu/batter_stats_panel_2.c
 game/match/menu/match_lineup_menu.c
 game/match/menu/match_lineup_rows.c
@@ -461,6 +475,7 @@ game/menu/shop_item_rows.c
 game/menu/stadium_select_menu.c
 game/menu/team_grid.c
 game/menu/team_select_figure.c
+game/menu/team_select_menu.c
 game/menu/team_setup_scene.c
 game/mii/mii.c
 game/mii/mii_2.c
@@ -521,8 +536,10 @@ game/roster/pitch_list_3.c
 game/roster/player_card.c
 game/roster/player_code.c
 game/roster/player_list_sort.c
+game/roster/player_ranking.c
 game/roster/player_sheet.c
 game/roster/player_table.c
+game/save/data_menu.c
 game/save/file_save_block.c
 game/save/file_save_block_init.c
 game/save/life_save_layout.c
@@ -544,11 +561,13 @@ game/save/transfer_window.c
 game/season/all_star_data.c
 game/season/arrange_export_task.c
 game/season/condition_and_rotation.c
+game/season/condition_and_rotation_2.c
 game/season/condition_pool.c
 game/season/contract_2.c
 game/season/contract_offers.c
 game/season/day_simulator.c
 game/season/day_work.c
+game/season/decline.c
 game/season/draft_prospects.c
 game/season/draft_prospects_2.c
 game/season/draft_prospects_3.c
@@ -611,6 +630,7 @@ game/season/message_queue.c
 game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
+game/season/postseason_and_records.c
 game/season/roster_and_period_stats.c
 game/season/roster_work.c
 game/season/roster_work_2.c
@@ -635,6 +655,8 @@ game/season/season_practice_model.c
 game/season/season_practice_views.c
 game/season/season_scenes.c
 game/season/season_work_data.c
+game/season/team_growth.c
+game/season/team_growth_sources.c
 game/season/team_news.c
 game/season/team_score_list.c
 game/season/team_score_list_2.c
@@ -750,10 +772,12 @@ game/season/ui/trade_panel.c
 game/season/ui/trade_report_list.c
 game/season/ui/travel_map.c
 game/season/ui/unsigned_players_panel.c
+game/sound/commentary_facts.c
 game/sound/commentary_task.c
 game/sound/commentary_task_2.c
 game/sound/voice_letter_menu.c
 game/sound/voice_search_menu.c
+game/stadium/angel_stadium.c
 game/stadium/cellular_field.c
 game/stadium/citizens_bank_park.c
 game/stadium/collision_geometry.c
@@ -829,11 +853,13 @@ game/system/mode_checks_and_memory_2.c
 game/system/mode_loader.c
 game/system/popup.c
 game/system/popup_text.c
+game/system/quat.c
 game/system/step_stack.c
 game/ui/accept_prompt.c
 game/ui/batter_grade_row.c
 game/ui/batter_grade_row_2.c
 game/ui/big_text.c
+game/ui/blinker.c
 game/ui/blinker_2.c
 game/ui/card_text.c
 game/ui/confetti.c
@@ -915,6 +941,7 @@ libs/MSL/MSL_C/MSL_Common/Src/math_api.c
 libs/MSL/MSL_C/MSL_Common/Src/mem_funcs.c
 libs/MSL/MSL_C/MSL_Common/Src/printf.c
 libs/MSL/MSL_C/MSL_Common/Src/scanf.c
+libs/MSL/MSL_C/MSL_Common/Src/string.c
 libs/MSL/MSL_C/MSL_Common/Src/strtoul.c
 libs/MSL/MSL_C/MSL_Common/Src/wchar_io.c
 libs/MSL/MSL_C/MSL_Common/Src/wctype.c
@@ -941,11 +968,13 @@ libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_tan.c
+libs/MSL_C/MSL_Common_Embedded/ansi_fp.c
 libs/MSL_C/buffer_io.c
 libs/MSL_C/file_io.c
 libs/MSL_C/mbstring.c
 libs/MSL_C/mem.c
 libs/MSL_C/rand.c
+libs/MetroTRK/__exception.s
 libs/MetroTRK/custconn/CircleBuffer.c
 libs/MetroTRK/custconn/cc_gdev.c
 libs/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c
@@ -967,6 +996,7 @@ libs/MetroTRK/nubevent.c
 libs/MetroTRK/nubinit.c
 libs/MetroTRK/serpoll.c
 libs/MetroTRK/support.c
+libs/MetroTRK/targimpl.c
 libs/RVLFaceLib/RFL_Controller.c
 libs/RVLFaceLib/RFL_DataUtility.c
 libs/RVLFaceLib/RFL_Database.c
@@ -1066,6 +1096,7 @@ libs/RVL_SDK/dsp/dsp_debug.c
 libs/RVL_SDK/dvd/dvdDeviceError.c
 libs/RVL_SDK/dvd/dvd_broadway.c
 libs/RVL_SDK/dvd/dvderror.c
+libs/RVL_SDK/dvd/dvdfs.c
 libs/RVL_SDK/dvd/dvdidutils.c
 libs/RVL_SDK/dvd/dvdqueue.c
 libs/RVL_SDK/enc/encunicode.c
@@ -1127,7 +1158,9 @@ libs/RVL_SDK/os/OSStateFlags.c
 libs/RVL_SDK/os/OSSync.c
 libs/RVL_SDK/os/OSThread.c
 libs/RVL_SDK/os/OSTime.c
+libs/RVL_SDK/os/OSUtf.c
 libs/RVL_SDK/pad/Pad.c
+libs/RVL_SDK/pad/rvlPad.c
 libs/RVL_SDK/sc/scapi.c
 libs/RVL_SDK/sc/scapi_prdinfo.c
 libs/RVL_SDK/sc/scsystem.c
@@ -1156,6 +1189,8 @@ libs/THP/THPVideoDecode_2.c
 libs/THP/THPVideoDecode_3.c
 libs/THP/THPVideoDecode_4.c
 libs/from/brawl/RVL_SDK/os/OSLink.c
+libs/from/cf/MSL/src/ansi_fp.c
+libs/from/cf/PowerPC_EABI_Support/src/Runtime/__init_cpp_exceptions.cpp
 libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c
 libs/from/cf/RVL_SDK/ax/AXAlloc.c
 libs/from/cf/RVL_SDK/dsp/dsp_task.c
@@ -1247,6 +1282,7 @@ libs/unsorted/text_8011B814.c
 libs/unsorted/text_8011CE30.c
 libs/unsorted/text_8011E478.c
 libs/unsorted/text_8011EAEC.c
+libs/unsorted/text_8012023C.c
 libs/unsorted/text_801215B0.c
 libs/unsorted/text_801220F0.c
 libs/unsorted/text_80124714.c

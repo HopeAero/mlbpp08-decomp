@@ -315,7 +315,7 @@ struct V442940 {
 };
 #pragma cplusplus reset
 extern s8 gLifeRecordsCursors[];
-extern s8 gLifeRecordsTab[];
+extern s8 gLifeRecordsTab;
 
 #pragma cplusplus on
 struct V442A54 {
@@ -359,7 +359,7 @@ extern "C" void LifeRecordsMenu_BuildStep(u8 *arg0) {
     fn_1_82174(arg0 + 0x2C14, 1);
     ListCursor_DisableEntry(arg0 + 0x2C14, 5);
     ListCursor_SetIndex(arg0 + 0x2C14, gLifeRecordsCursors[1]);
-    (*(V442940 **)(arg0 + 0x2B98))->vf40(gLifeRecordsTab[0]);
+    (*(V442940 **)(arg0 + 0x2B98))->vf40(gLifeRecordsTab);
     LifeRecordsMenu_UpdateTab(arg0);
     LifeRecordsMenu_PlaceCursor(arg0);
     Screen_SetState(arg0, 5);
@@ -381,25 +381,25 @@ extern "C" void LifeRecordsMenu_OpenChosen(void *);
 extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveUp(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveDown(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveLeft(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)) {
+        if (ListCursor_MoveRight(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsCancelPressed(0)) {
         gLifeRecordsCursors[0] = 0;
         gLifeRecordsCursors[1] = 0;
-        gLifeRecordsTab[0] = 0;
+        gLifeRecordsTab = 0;
         ((V442A54 *)arg0)->vfC0(0x1A1, 0);
         Screen_SetState(arg0, 7);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -408,7 +408,7 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
         for (i = 0; i < 2; i++) {
             gLifeRecordsCursors[(u8)i] = ListCursor_GetIndex(arg0 + (u8)i * 0x6C + 0x2BA8);
         }
-        gLifeRecordsTab[0] = PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
+        gLifeRecordsTab = PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         LifeRecordsMenu_OpenChosen(arg0);
     } else {
@@ -424,8 +424,8 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
 
 void LifeRecordsMenu_PlaceCursor(void *p) {
     u8 *arg0 = p;
-    f32 x = *(f32 *)(arg0 + 0x2C84) + (f32)(*(u16 *)(arg0 + 0x2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8));
-    f32 y = *(f32 *)(arg0 + 0x2C80) + (f32)(*(u16 *)(arg0 + 0x2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8));
+    f32 x = *(f32 *)(arg0 + 0x2C84) + (f32)(*(u16 *)(arg0 + 0x2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
+    f32 y = *(f32 *)(arg0 + 0x2C80) + (f32)(*(u16 *)(arg0 + 0x2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
     Pane_SetPosXY(*(void **)(arg0 + 0x2BA4), y, x);
 }
 
@@ -435,14 +435,14 @@ extern "C" void LifeRecordsMenu_UpdateTab(void *arg) {
 
     if (Input_IsNextTabPressed(0) != 0) {
         (*(V442A54 **)(arg0 + 0x2B98))->vf48();
-        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
-        ListCursor_SetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8, 0);
+        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
+        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
         (*(V442A54 **)(arg0 + 0x2B98))->vf44();
-        gLifeRecordsTab[0] = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
-        ListCursor_SetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8, 0);
+        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
+        ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
     }
-    if (gLifeRecordsTab[0] == 0) {
+    if (gLifeRecordsTab == 0) {
         (*(VBase658 **)(arg0 + 0x2C94))->vf10(0);
         (*(VBase658 **)(arg0 + 0x2C98))->vf10(1);
     } else {
@@ -474,10 +474,10 @@ extern "C" void LifeRecordsMenu_OpenChosen(void *arg) {
     Table442F34 first = *(Table442F34 *)&firstIds442;
     Table442F34 second = *(Table442F34 *)&secondIds442;
 
-    if (gLifeRecordsTab[0] == 0) {
-        ((V442A54 *)arg0)->vfC0(first.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)], 0);
+    if (gLifeRecordsTab == 0) {
+        ((V442A54 *)arg0)->vfC0(first.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)], 0);
     } else {
-        ((V442A54 *)arg0)->vfC0(second.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab[0] * 0x6C + 0x2BA8)], 0);
+        ((V442A54 *)arg0)->vfC0(second.v[ListCursor_GetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8)], 0);
     }
     Screen_SetState(arg0, 7);
 }
@@ -616,5 +616,5 @@ void *lbl_1_data_137B80[60] = {
     (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748,
     (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode
 };
-s8 gLifeRecordsTab[6];
-s8 gLifeRecordsCursors[1];
+s8 gLifeRecordsTab;
+s8 gLifeRecordsCursors[2];

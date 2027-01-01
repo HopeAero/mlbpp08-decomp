@@ -4230,4 +4230,4 @@ void *lbl_1_data_1555D8[16] = {
 void *lbl_1_data_155618[6] = {
     0, 0, (void *)fn_1_61B1C0, (void *)fn_1_61B1B0, (void *)fn_1_61B1B8, (void *)Standings_CalcMostWins
 };
-u32 lbl_1_bss_20850[10];
+__declspec(weak) u32 lbl_1_bss_20850[10];

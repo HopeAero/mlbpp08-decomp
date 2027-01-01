@@ -284,7 +284,7 @@ void __two_exp(decimal* result, long exp) {
 }
 #pragma pop
 
-BOOL __equals_dec(const decimal* x, const decimal* y) {
+__declspec(weak) BOOL __equals_dec(const decimal* x, const decimal* y) {
     if (x->sig.text[0] == 0) {
         return y->sig.text[0] == 0;
     }
@@ -323,7 +323,7 @@ BOOL __equals_dec(const decimal* x, const decimal* y) {
 }
 
 
-BOOL __less_dec(const decimal* x, const decimal* y) {
+__declspec(weak) BOOL __less_dec(const decimal* x, const decimal* y) {
     if (x->sig.text[0] == 0) {
         u8 temp_r3 = y->sig.text[0];
         return ((u32) (-temp_r3 | temp_r3) >> 31);
@@ -362,7 +362,7 @@ BOOL __less_dec(const decimal* x, const decimal* y) {
     return x->exp < y->exp;
 }
 
-void __minus_dec(decimal *z, const decimal *x, const decimal *y)
+__declspec(weak) void __minus_dec(decimal *z, const decimal *x, const decimal *y)
 {
     int zlen, dexp;
     u8 *ib, *i, *ie;
@@ -493,8 +493,7 @@ void __num2dec_internal(decimal* d, double x) {
 
 void __num2dec(const decform* form, double x, decimal* d);
 
-#if 0 // not linked in this game
-double __dec2num(const decimal *d)
+__declspec(weak) double __dec2num(const decimal *d)
 {
     if (d->sig.length <= 0){
         return copysign(0.0, d->sign == 0 ? 1.0 : -1.0);
@@ -642,5 +641,4 @@ double __dec2num(const decimal *d)
         return first_guess;
     }
 }
-#endif
 

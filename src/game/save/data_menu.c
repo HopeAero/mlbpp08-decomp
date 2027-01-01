@@ -2436,4 +2436,4 @@ void *lbl_1_data_73464[7] = {
     0, 0, (void *)PlayerSaveList_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PlayerSaveList_Update,
     (void *)fn_1_2C9B7C
 };
-u8 lbl_1_bss_EBE0[16][0xC8];
+__declspec(weak) u8 lbl_1_bss_EBE0[16][0xC8];

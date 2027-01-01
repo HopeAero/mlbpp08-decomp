@@ -246,7 +246,7 @@ typedef struct Camera_80054810 {
     u8 wideAspect;
 } Camera_80054810;
 
-extern Method_80054810 lbl_801567F8[11];
+extern Method_80054810 lbl_801567F8;
 extern Method_80054810 __ptmf_null; /* no method */
 extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
 extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
@@ -327,7 +327,7 @@ void Camera_Init(Camera_80054810 *camera) {
     SetSize_80054810(camera);
     { f32 y = gColorBlack.y; f32 x = gColorBlack.x; camera->offsetX = x; camera->offsetY = y; }
     camera->mode = 2;
-    camera->update = lbl_801567F8[0];
+    camera->update = lbl_801567F8;
     camera->eye.z = camera->farPlane;
     SetScreenSize_80054810(camera);
     camera->mode = 2;
@@ -456,7 +456,8 @@ typedef struct Unk80055244 {
 } Unk80055244;
 
 /* the update methods in the order the original file uses them (0x801567F8) */
-static Method_80054810 updateMethod0 = {0, -1, Camera_UpdateFlat};
+#pragma force_active on
+Method_80054810 lbl_801567F8 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod1 = {0, -1, Camera_UpdateByRotation};
 static Method_80054810 updateMethod2 = {0, -1, Camera_UpdateByTarget};
 static Method_80054810 updateMethod3 = {0, -1, Camera_UpdateFlat};
@@ -467,6 +468,7 @@ static Method_80054810 updateMethod7 = {0, -1, Camera_UpdateByTarget};
 static Method_80054810 updateMethod8 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod9 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod10 = {0, -1, Camera_UpdateByTarget};
+#pragma force_active reset
 extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
 extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
 

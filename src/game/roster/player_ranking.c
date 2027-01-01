@@ -2202,13 +2202,10 @@ s32 PlayerScoreEntry_SortArray(void *arg0, void *a1, void *arg2) {
     return 0;
 }
 
-extern u32 lbl_1_bss_1EBB0;
-extern u32 lbl_1_bss_1EBB4;
-extern u32 lbl_1_bss_1EBB8;
-extern u32 lbl_1_bss_1EBBC;
 extern void PlayerScoreEntry_Copy(void *dst, void *src);
 #pragma use_lmw_stmw on
 void PlayerScoreEntry_MergeSortRange(s32 *a, s32 *b, s32 lo, s32 hi, s32 (*cmp)(s32 *, s32 *)) {
+    static u32 right, left, out, count;
     u32 mid;
     char *pa = (char *)a;
     char *pb = (char *)b;
@@ -2216,29 +2213,29 @@ void PlayerScoreEntry_MergeSortRange(s32 *a, s32 *b, s32 lo, s32 hi, s32 (*cmp)(
         mid = ((u32)lo + (u32)hi) >> 1;
         PlayerScoreEntry_MergeSortRange(a, b, lo, mid, cmp);
         PlayerScoreEntry_MergeSortRange(a, b, mid + 1, hi, cmp);
-        lbl_1_bss_1EBBC = 0;
-        for (lbl_1_bss_1EBB0 = lo; lbl_1_bss_1EBB0 <= mid; lbl_1_bss_1EBB0++) {
-            PlayerScoreEntry_Copy(pb + lbl_1_bss_1EBBC * 0x14, pa + lbl_1_bss_1EBB0 * 0x14);
-            lbl_1_bss_1EBBC++;
+        count = 0;
+        for (right = lo; right <= mid; right++) {
+            PlayerScoreEntry_Copy(pb + count * 0x14, pa + right * 0x14);
+            count++;
         }
-        lbl_1_bss_1EBB0 = mid + 1;
-        lbl_1_bss_1EBB4 = 0;
-        lbl_1_bss_1EBB8 = lo;
-        while (lbl_1_bss_1EBB0 <= (u32)hi && lbl_1_bss_1EBB4 < lbl_1_bss_1EBBC) {
-            if (cmp((s32 *)(pb + lbl_1_bss_1EBB4 * 0x14), (s32 *)(pa + lbl_1_bss_1EBB0 * 0x14)) <= 0) {
-                PlayerScoreEntry_Copy(pa + lbl_1_bss_1EBB8 * 0x14, pb + lbl_1_bss_1EBB4 * 0x14);
-                lbl_1_bss_1EBB8++;
-                lbl_1_bss_1EBB4++;
+        right = mid + 1;
+        left = 0;
+        out = lo;
+        while (right <= (u32)hi && left < count) {
+            if (cmp((s32 *)(pb + left * 0x14), (s32 *)(pa + right * 0x14)) <= 0) {
+                PlayerScoreEntry_Copy(pa + out * 0x14, pb + left * 0x14);
+                out++;
+                left++;
             } else {
-                PlayerScoreEntry_Copy(pa + lbl_1_bss_1EBB8 * 0x14, pa + lbl_1_bss_1EBB0 * 0x14);
-                lbl_1_bss_1EBB8++;
-                lbl_1_bss_1EBB0++;
+                PlayerScoreEntry_Copy(pa + out * 0x14, pa + right * 0x14);
+                out++;
+                right++;
             }
         }
-        while (lbl_1_bss_1EBB4 < lbl_1_bss_1EBBC) {
-            PlayerScoreEntry_Copy(pa + lbl_1_bss_1EBB8 * 0x14, pb + lbl_1_bss_1EBB4 * 0x14);
-            lbl_1_bss_1EBB8++;
-            lbl_1_bss_1EBB4++;
+        while (left < count) {
+            PlayerScoreEntry_Copy(pa + out * 0x14, pb + left * 0x14);
+            out++;
+            left++;
         }
     }
 }
@@ -2643,8 +2640,3 @@ void *lbl_1_data_14CA78[8] = {
     0, 0, (void *)PlayerSearch_ApplyFiltered, (void *)PlayerSearch_ClearFilters, (void *)PlayerRanking_Destroy, (void *)PlayerSearch_AddFilterConditions, (void *)PlayerSearch_CollectPlayers,
     (void *)PlayerSearch_Reset
 };
-
-u32 lbl_1_bss_1EBB0;
-u32 lbl_1_bss_1EBB4;
-u32 lbl_1_bss_1EBB8;
-u32 lbl_1_bss_1EBBC;

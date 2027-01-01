@@ -966,7 +966,7 @@ s32 MatchTask_HasStepChanged(void *arg0) {
 void __register_global_object(void *arg0_, void *arg1_, void *arg2) {
     s32 arg0 = (s32)arg0_;
     s32 arg1 = (s32)arg1_;
-    extern void *__global_destructor_chain;
+    extern void *__global_destructor_chain __attribute__((aligned(8)));
     ((void **)arg2)[0] = __global_destructor_chain;
     ((s32 *)arg2)[1] = arg1;
     ((s32 *)arg2)[2] = arg0;
@@ -977,7 +977,6 @@ void * lbl_1_data_16AE18[8] = {
     0, 0, (void *)MatchTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)MatchTask_Update, (void *)fn_1_774B4C,
     (void *)MatchTask_Init
 };
-void * __global_destructor_chain;
-u8 lbl_1_bss_25A4A[6];
+void *__global_destructor_chain __attribute__((aligned(8)));
 s8 lbl_1_bss_25A49;
 s8 lbl_1_bss_25A48;

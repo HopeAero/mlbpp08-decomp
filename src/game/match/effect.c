@@ -939,32 +939,32 @@ void Effect_ForgetMarkedFielder(void) {
     ((FieldPlay *)gField)->unk2FE4 = 0;
 }
 
-extern u8 lbl_1_bss_11FE8[];
+extern u8 lbl_1_bss_11FE8;
 void Effect_ForgetPitcherMark(void);
 /* When the mark beside the pitcher ends, lets it be shown again. */
 void Effect_ForgetPitcherMark(void) {
-    lbl_1_bss_11FE8[0] = 0;
+    lbl_1_bss_11FE8 = 0;
 }
 
-extern u8 lbl_1_bss_11FEA[];
+extern u8 lbl_1_bss_11FEA;
 void Effect_ForgetHeavyPressure(void);
 /* When the strongest mark of pressure ends, lets it be shown again. */
 void Effect_ForgetHeavyPressure(void) {
-    lbl_1_bss_11FEA[0] = 0;
+    lbl_1_bss_11FEA = 0;
 }
 
-extern u8 lbl_1_bss_11FE9[];
+extern u8 lbl_1_bss_11FE9;
 void Effect_ForgetPressure(void);
 /* When a mark of pressure ends, lets it be shown again. */
 void Effect_ForgetPressure(void) {
-    lbl_1_bss_11FE9[0] = 0;
+    lbl_1_bss_11FE9 = 0;
 }
 
-extern u8 lbl_1_bss_11FEB[];
+extern u8 lbl_1_bss_11FEB;
 void Effect_ForgetPitcherPuffs(void);
 /* When the two puffs beside the pitcher's head end, lets them be shown again. */
 void Effect_ForgetPitcherPuffs(void) {
-    lbl_1_bss_11FEB[0] = 0;
+    lbl_1_bss_11FEB = 0;
 }
 
 /* Makes the dust of a foot grow, drift with the wind and fade. */
@@ -2104,7 +2104,7 @@ void Effect_ShowPressureMedium(void *arg0, f32 x, f32 y) {
     extern void Node3D_SetUniformScale(void *, f32);
     void *p;
     f32 *b;
-    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FE9[0] != 1) {
+    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FE9 != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
             FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001DB00, 0, 0);
@@ -2118,7 +2118,7 @@ void Effect_ShowPressureMedium(void *arg0, f32 x, f32 y) {
                 Node3D_SetUniformScale(b, 1.2f);
             }
         }
-        lbl_1_bss_11FE9[0] = 1;
+        lbl_1_bss_11FE9 = 1;
     }
 }
 
@@ -2150,7 +2150,7 @@ void Effect_ShowPressureHeavy(void *arg0, f32 x, f32 y) {
     extern void Node3D_SetUniformScale(void *, f32);
     void *p;
     f32 *b;
-    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEA[0] != 1) {
+    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEA != 1) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
             FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001B3C0, 0, 0);
@@ -2164,7 +2164,7 @@ void Effect_ShowPressureHeavy(void *arg0, f32 x, f32 y) {
                 Node3D_SetUniformScale(b, 1.2f);
             }
         }
-        lbl_1_bss_11FEA[0] = 1;
+        lbl_1_bss_11FEA = 1;
     }
 }
 
@@ -2215,7 +2215,7 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
     extern void FlipSprite_SetDelay(void *, s32);
     extern void FlipSprite_SetSpeed(void *, f32);
     void *emitter;
-    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEB[0] != 1) {
+    if (Effect_AreEnabled() != 0 && lbl_1_bss_11FEB != 1) {
         emitter = FlipSprite_Create(arg0);
         if (emitter) {
             FlipSprite_Load(emitter, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001C9A0,
@@ -2258,7 +2258,7 @@ extern "C" void Effect_ShowPitcherPuffs(void *arg0, f32 x, f32 y) {
                 Node3D_SetUniformScale(model, 0.8f);
             }
         }
-        lbl_1_bss_11FEB[0] = 1;
+        lbl_1_bss_11FEB = 1;
     }
 }
 
@@ -2299,7 +2299,7 @@ extern "C" void Effect_ShowOverPitcher(void *arg0, f32 arg1, f32 arg2, f32 arg3,
     void *p;
     f32 *b;
     Vt31D254 *obj;
-    if (lbl_1_bss_11FE8[0] != 1 && Effect_AreEnabled() != 0) {
+    if (lbl_1_bss_11FE8 != 1 && Effect_AreEnabled() != 0) {
         p = FlipSprite_Create(arg0);
         if (p != NULL) {
             FlipSprite_Load(p, ((Effect *)arg0)->archive, FILE_game_effect, 0x4001AA40, 0, 0);
@@ -2318,7 +2318,7 @@ extern "C" void Effect_ShowOverPitcher(void *arg0, f32 arg1, f32 arg2, f32 arg3,
                 Effect_SetPlace((s32)arg0, b + 0x10, arg1, arg2, arg3);
                 Node3D_SetUniformScale(b, arg4);
             }
-            lbl_1_bss_11FE8[0] = 1;
+            lbl_1_bss_11FE8 = 1;
         }
     }
 }
@@ -2365,10 +2365,6 @@ f32 lbl_1_data_125698[5] = { 0.0f, 0.2f, 0.3f, 0.5f, 0.7f };
 void * lbl_1_data_1256AC[7] = {
     0, 0, (void *)Effect_DestroySet, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_32EB0, (void *)UpdateTask_End_4B1C
 };
-extern u8 lbl_1_bss_11FE8[1];
-extern u8 lbl_1_bss_11FE9[1];
-extern u8 lbl_1_bss_11FEA[1];
-extern u8 lbl_1_bss_11FEB[1];
 extern u16 lbl_1_bss_11FEC[2];
 extern void * gMatchEndScene[2];
 extern void * lbl_1_bss_12008[2];
@@ -2381,7 +2377,7 @@ u8 lbl_1_bss_11FF8[8];
 s32 lbl_1_bss_11FF4;
 s32 lbl_1_bss_11FF0;
 u16 lbl_1_bss_11FEC[2];
-u8 lbl_1_bss_11FEB[1];
-u8 lbl_1_bss_11FEA[1];
-u8 lbl_1_bss_11FE9[1];
-u8 lbl_1_bss_11FE8[1];
+u8 lbl_1_bss_11FEB;
+u8 lbl_1_bss_11FEA;
+u8 lbl_1_bss_11FE9;
+u8 lbl_1_bss_11FE8;
