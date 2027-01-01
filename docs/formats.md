@@ -156,6 +156,51 @@ angle in radians = pi * angle / 1020
 
 `MotionData`; `Motion_CalcPose` in [`motion.c`](../src/engine/anim/motion.c). The engine's own, for the models that are not people. All the bones have a key at the same time (`keyTimes`). Places and scales are `s16` divided by their unit, and a turn is 32 bits: 2 for the size of the angle and 10 for each of x, y and z (`Motion_UnpackQuat`).
 
+## Stadiums
+
+Each stadium has two files: `stadium_nyy.pack`, with the textures and the models, and `stadium_nyytbl.pack`, which says where each thing goes. `gStadiumFiles` has the numbers of both and the reference of `StadiumData` in the second one. [`stadium.c`](../src/game/stadium/stadium.c) builds them (`Stadium_BuildPieces`), and a few have a file of their own for what only they have, such as the fountains.
+
+The 40 stadiums have 2,925 pieces. The names of the models say how each one is drawn, and the flags say the same:
+
+| Flag | In the name | Meaning |
+| --- | --- | --- |
+| `0x1` | | drawn on top of something at the same depth |
+| `0x2` | | does not write its depth |
+| `0x4` | `ALP` | transparent |
+| `0x8` | `ADD` | adds its light to what is behind |
+| `0x10` | `BCL` | only its front is drawn |
+| `0x20` | `LOF` | without lights |
+| `0x40` | `ANT` | soft edges |
+| `0x400` | | goes before all the others: ground, grass, lines |
+| `0x800` | `MIP` | its texture is sharper than its distance asks: grass, lines |
+| `0x2000` | `EVC` | takes the colour of the sky: the outside |
+| `0x4000` | `_F` | in front of the camera in some views, and hidden in them |
+| `0x8000` | `NOUPCAM` | not for the camera from above |
+
+| Kind | What it is | | Kind | What it is |
+| --- | --- | --- | --- | --- |
+| 0 | the rest | | 10 | glow around the lights |
+| 1 | scoreboard | | 17 | fence |
+| 2 | video board | | 18 | net behind home |
+| 3 | mark on the ground | | 19, 20 | seats |
+| 4 | mound | | 21, 22, 23 | crowd |
+| 5 | flag | | 24 | fountain |
+| 6 | shadow | | 25 | grass |
+| 8 | light on the ground | | 26 | lines |
+| 9 | lights that are on | | | |
+
+The ball and the players do not touch the models, but a mesh of triangles (`StadiumFaces`, 1,700 in each stadium more or less), which [`stadium_mesh.c`](../src/game/stadium/stadium_mesh.c) uses. Home is at the origin, the field goes towards -z, and a metre of the game is 10.267 units. Each triangle has a surface, a number that says what it does:
+
+| Surfaces | What they do |
+| --- | --- |
+| 0, 1, 2 | tall walls that are not seen: over the foul stands, over the fence (home run), and out of the stadium |
+| 4 to 8, 12, 18 | the ground: the ball rolls and bounces on it (`groundMask`, which has 0 to 3 too) |
+| 3, 9 to 11, 13 to 17 | the ball bounces off them (`ballSolidMask`) |
+| 9, 10, 15 to 17 | they stop a player (`playerStopMask`) |
+| 3, 9, 17 | they count for the height of the wall; 17 is the top of the fence |
+| 14 | the foul poles |
+| 22 | something that only the stadium of Texas has |
+
 ## Texts
 
 The game does not use ASCII. Each letter is a `u16`: its place in the Japanese table JIS X 0208, `(row - 1) * 94 + (column - 1)`. For the latin letters that is ASCII + 0x9B.
@@ -220,4 +265,4 @@ A sequence is a list of notes and commands, as in an old music player: `SoundSeq
 
 ## What is not here yet
 
-The stadiums (`stadium_*`: where each part goes) and the scripts of the events and of the Success mode. The [saved games](saves.md) have their own page.
+The paths of the cameras and the scripts of the events and of the Success mode. The [saved games](saves.md) have their own page.

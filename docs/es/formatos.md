@@ -156,6 +156,51 @@ los signos van a ax y az; el eje se normaliza
 
 `MotionData`; `Motion_CalcPose` en [`motion.c`](../../src/engine/anim/motion.c). La del propio motor, para los modelos que no son personas. Todos los huesos tienen clave a la vez (`keyTimes`). Posiciones y escalas son `s16` divididos por su unidad, y un giro son 32 bits: 2 para el tamaño del ángulo y 10 para cada uno de x, y, z (`Motion_UnpackQuat`).
 
+## Estadios
+
+Cada estadio tiene dos archivos: `stadium_nyy.pack`, con las texturas y los modelos, y `stadium_nyytbl.pack`, que dice dónde va cada cosa. `gStadiumFiles` tiene los números de los dos y la referencia de `StadiumData` en el segundo. Los monta [`stadium.c`](../../src/game/stadium/stadium.c) (`Stadium_BuildPieces`), y unos pocos tienen archivo propio para lo que solo tienen ellos, como las fuentes.
+
+Los 40 estadios tienen 2.925 piezas. Los nombres de los modelos dicen cómo se dibuja cada una, y las opciones dicen lo mismo:
+
+| Opción | En el nombre | Significado |
+| --- | --- | --- |
+| `0x1` | | se dibuja encima de algo que está a la misma profundidad |
+| `0x2` | | no escribe su profundidad |
+| `0x4` | `ALP` | transparente |
+| `0x8` | `ADD` | suma su luz a lo que hay detrás |
+| `0x10` | `BCL` | solo se dibuja por delante |
+| `0x20` | `LOF` | sin luces |
+| `0x40` | `ANT` | bordes suaves |
+| `0x400` | | va antes que todas las demás: suelo, césped, líneas |
+| `0x800` | `MIP` | su textura se ve más nítida de lo que pide la distancia: césped, líneas |
+| `0x2000` | `EVC` | toma el color del cielo: el exterior |
+| `0x4000` | `_F` | en algunas vistas queda delante de la cámara, y en esas se esconde |
+| `0x8000` | `NOUPCAM` | no sale en la cámara de arriba |
+
+| Tipo | Qué es | | Tipo | Qué es |
+| --- | --- | --- | --- | --- |
+| 0 | el resto | | 10 | resplandor alrededor de las luces |
+| 1 | marcador | | 17 | valla |
+| 2 | pantalla de vídeo | | 18 | red de detrás del plato |
+| 3 | marca en el suelo | | 19, 20 | asientos |
+| 4 | montículo | | 21, 22, 23 | público |
+| 5 | bandera | | 24 | fuente |
+| 6 | sombra | | 25 | césped |
+| 8 | luz en el suelo | | 26 | líneas |
+| 9 | luces encendidas | | | |
+
+La pelota y los jugadores no tocan los modelos, sino una malla de triángulos (`StadiumFaces`, unos 1.700 en cada estadio), que usa [`stadium_mesh.c`](../../src/game/stadium/stadium_mesh.c). El plato está en el origen, el campo va hacia -z y un metro del juego son 10,267 unidades. Cada triángulo tiene una superficie, un número que dice qué hace:
+
+| Superficies | Qué hacen |
+| --- | --- |
+| 0, 1, 2 | muros altos que no se ven: sobre las gradas de foul, sobre la valla (jonrón) y fuera del estadio |
+| de 4 a 8, 12, 18 | el suelo: la pelota rueda y bota en él (`groundMask`, que tiene también de 0 a 3) |
+| 3, de 9 a 11, de 13 a 17 | la pelota rebota en ellas (`ballSolidMask`) |
+| 9, 10, de 15 a 17 | paran a un jugador (`playerStopMask`) |
+| 3, 9, 17 | cuentan para la altura del muro; la 17 es lo alto de la valla |
+| 14 | los postes de foul |
+| 22 | algo que solo tiene el estadio de Texas |
+
 ## Textos
 
 El juego no usa ASCII. Cada letra es un `u16`: su sitio en la tabla japonesa JIS X 0208, `(fila - 1) * 94 + (columna - 1)`. Para las letras latinas eso es ASCII + 0x9B.
@@ -220,4 +265,4 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 
 ## Lo que todavía no está
 
-Los estadios (`stadium_*`: dónde va cada parte) y los guiones de los eventos y del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.
+Los recorridos de las cámaras y los guiones de los eventos y del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.
