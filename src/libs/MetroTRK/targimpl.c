@@ -1192,4 +1192,4 @@ static void GetThreadInfo(int* r3, int* r4){
     *r3 = i;
 }
 
-u32 __stdio_exit;
+void (*__stdio_exit)(void) __attribute__((aligned(8)));

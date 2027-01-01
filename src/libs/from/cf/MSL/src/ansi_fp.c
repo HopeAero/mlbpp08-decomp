@@ -261,6 +261,8 @@ done:
 
 void __num2dec_internal(decimal* d, double x);
 
+#pragma push
+#pragma exceptions off
 void __num2dec(const decform* form, double x, decimal* d) {
     short digits = form->digits;
     int i;
@@ -286,6 +288,8 @@ void __num2dec(const decform* form, double x, decimal* d) {
         d->sig.text[i] += '0';
     }
 }
+
+#pragma pop
 
 double __dec2num(const decimal* d) {
     if (d->sig.length <= 0) {

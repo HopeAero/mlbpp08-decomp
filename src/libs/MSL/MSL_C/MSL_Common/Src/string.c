@@ -3,17 +3,6 @@
 #define K1 0x80808080
 #define K2 0xFEFEFEFF
 
-size_t strlen(const char* str) {
-    size_t len = -1;
-    unsigned char* p = (unsigned char*)str - 1;
-
-    do {
-        len++;
-    } while (*++p);
-
-    return len;
-}
-
 char* strcpy(char* dst, const char* src) {
     register unsigned char *destb, *fromb;
     register unsigned long w, t, align;

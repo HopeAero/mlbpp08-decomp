@@ -62,6 +62,7 @@ u32 PADUnk803869ac;
 u32 PADUnk803869a8;
 u32 PADUnk803869a4;
 u32 __PADSpec;
+static int isCalibrated = false; // PAL: 0x80386998
 static void (*PAD_SamplingCallback)(void) = NULL;
 // From rvl/si/siBios.c
 extern u32 __PADFixBits;
@@ -641,8 +642,6 @@ inline int PADSync(void) {
 static PADSamplingCallback PADSetSamplingCallback(PADSamplingCallback);
 
 int PAD_OnReset(int final) {
-  // PAL: 0x80386998
-  static int isCalibrated = false;
   int sync;
   if (PAD_SamplingCallback)
     PADSetSamplingCallback(NULL);
