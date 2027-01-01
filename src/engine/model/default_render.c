@@ -7,7 +7,7 @@
 #include "engine/memory.h"
 
 extern void **gCurrentModelRender;
-extern void *lbl_8031AFC4;
+extern void *gModelRenderPassArgs;
 extern void *ModelRender_Init(void *);
 extern void *lbl_80168A08[];
 extern u8 gDefaultRenderTypeTag[4];
@@ -45,7 +45,7 @@ int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
 #pragma cplusplus on
 extern "C" void DefaultRender_DrawPass(VObj80060B68 *arg0, void *arg1) {
     s32 value;
-    lbl_8031AFC4 = arg1;
+    gModelRenderPassArgs = arg1;
     value = M2C_FIELD(arg1, s32 *, 4);
     gCurrentModelRender = (void **)arg0;
     arg0->vf24(value);
@@ -81,11 +81,11 @@ extern void ModelRender_BeginPass(s32, s32);
 extern void ModelRender_EndPass(void *);
 extern void ModelRender_SetTexture(void);
 void *lbl_80168A08[16] = {
-    0, 0, (void *)RefObject_Release, (void *)DefaultRender_QueryType, (void *)DefaultRender_Destroy, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
+    0, 0, (void *)RefObject_Release, (void *)DefaultRender_QueryType, (void *)DefaultRender_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)DefaultRender_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
     (void *)ModelRender_SetSurface, (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };
-void * lbl_8031AFC4;
+void * gModelRenderPassArgs;
 u32 gModelRenderPass;
 void ** gCurrentModelRender;
 u32 gModelRenderTypeTag;

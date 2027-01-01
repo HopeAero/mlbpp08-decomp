@@ -114,17 +114,6 @@ extern UnkListNode lbl_80236750[32];
 extern void (*lbl_802366D0[32])(void *);
 extern s32 lbl_8031ABE8;
 extern UnkListNode *lbl_8031ABDC;
-static inline void clear80022518(void) {
-    s32 n;
-    UnkListNode *p;
-
-    memset(gDrawListBuckets, 0, gDrawListBucketCount * sizeof(UnkListNode));
-    for (n = lbl_8031ABE8, p = lbl_8031ABDC; n != 0; n--, p++) {
-        p->unk4 = NULL;
-        p->next = p + 1;
-    }
-    p[-1].next = NULL;
-}
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
@@ -142,41 +131,6 @@ extern void (*lbl_802366D0[32])(void *);
 extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
 extern UnkListNode lbl_80236750[32];
-static inline void insert800228B0(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline void call800228B0(s32 i, void *obj) {
-    lbl_802366D0[i](obj);
-}
-static inline UnkListNode *entry800228B0(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
-static inline UnkListNode *next800228B0(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
 #pragma push
 #pragma inline_depth(4)
 
@@ -189,79 +143,10 @@ extern void (*lbl_802366D0[32])(void *);
 extern s32 gDrawListBucketCount;
 extern s32 lbl_8031ABEC;
 extern UnkListNode lbl_80236750[32];
-static inline void insert_80022B98(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline void call_80022B98(s32 i, void *obj) {
-    lbl_802366D0[i](obj);
-}
-static inline UnkListNode *entry_80022B98(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
-static inline UnkListNode *next_80022B98(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
-
 #pragma pop
 #pragma push
 #pragma inline_depth(4)
 #pragma fp_contract off
-static inline void insert_80022D64(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline UnkListNode *entry_80022D64(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
-static inline UnkListNode *next_80022D64(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
-
 #pragma pop
 
 #pragma function_align 4
@@ -283,13 +168,6 @@ static inline UnkListNode *next_80022D64(s32 i) {
 #pragma opt_unroll_loops off
 #pragma opt_common_subs off
 #pragma function_align 4
-static inline void Set800234C0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = w;
-}
-
 #pragma opt_unroll_loops reset
 #pragma opt_common_subs reset
 #pragma function_align reset
@@ -304,20 +182,6 @@ static inline void Set800234C0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 extern "C" {
 }
 extern const f32 lbl_8031BC74;
-static inline f32 *setVec8002370C(f32 *v, const f32 &x, const f32 &y, const f32 &z, const f32 &w) {
-    v[0] = x; v[1] = y; v[2] = z; v[3] = w;
-    return v;
-}
-static inline void setPos8002370C(f32 *v, const f32 &x, const f32 &y, const f32 &z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-static inline void setUv8002370C(f32 *v, f32 s, f32 t) {
-    v[12] = s;
-    v[13] = t;
-}
-
 #pragma cplusplus reset
 #pragma pop
 
@@ -327,52 +191,10 @@ extern const f32 lbl_8031BC74;
 
 /* A textured quad: one vertex per corner. */
 
-static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = lbl_8031BC74;
-    return v;
-}
-
 #pragma push
 #pragma opt_propagation off
 extern u8 lbl_8014EC80[];
 int printf(const char *, ...);
-static inline s32 getRate80024414(s32 kind) {
-    u8 *data = lbl_8014EC80;
-    u32 level = 0;
-    switch (kind) {
-    case 0:
-        level = ((u32 *)gSoundLevels)[1];
-        break;
-    case 1:
-        level = ((u32 *)gSoundLevels)[0];
-        break;
-    case 2:
-        level = ((u32 *)gSoundLevels)[2];
-        break;
-    case 4:
-        level = ((u32 *)gSoundLevels)[4];
-        break;
-    case 3:
-        level = ((u32 *)gSoundLevels)[3];
-        break;
-    }
-    if ((u32)kind > 5) {
-        printf((const char *)data + 0x4AA8, kind);
-        return -1;
-    }
-    if (level > 4) {
-        printf((const char *)data + 0x4ADC, level);
-        return -1;
-    }
-    {
-        s32 row = kind * 8;
-        u8 *t = data + 0x4A18;
-        return *(u16 *)(t + row + level * 2);
-    }
-}
 #pragma auto_inline off
 
 #pragma pop
@@ -387,14 +209,6 @@ static inline s32 getRate80024414(s32 kind) {
 #pragma dont_inline reset
 #pragma push
 #pragma inline_depth(4)
-static inline s32 allowed80024618(void) {
-    s32 state = PhraseStream_FindCurrentPhrase();
-    if ((u32)(state - 0x3C3B) <= 3 || state == 0x3C14 || state == 0x3C03 || state == 0x3C06 || state == 0x3C2C) {
-        return 0;
-    }
-    return 1;
-}
-
 #pragma pop
 
 static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
@@ -1811,13 +1625,6 @@ extern const u8 lbl_801548C4[128];
 extern s32 lbl_8031AC90;
 extern u16 lbl_8031A1AE;
 u16 SoundSeq_QueueGroupSound(void *, s16, void *, u32);
-static inline s32 random80029868(void) {
-    s32 seed = lbl_8031AC90;
-    s32 i = seed & 0x7F;
-    s32 r;
-    lbl_8031AC90 = ++seed;
-    return ((u32)getFrameCounter() >> 1) + ((lbl_801548C4[i] << 8) + lbl_801548C4[(i + 1) & 0x7F] + (seed >> 7));
-}
 u16 SoundSeq_PlayFromGroup(void *obj, s32 sound, s32 chance) {
 //D{
     u32 count;
@@ -2841,57 +2648,14 @@ void fn_8002B16C(s32 arg0, s32 arg1) {
 }
 
 
-static inline s32 WorkAlloc(s32 size) {
-    extern u32 gSoundWorkUsed;
-    extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
-    u32 ptr;
-    u32 end;
-
-    if (size == 0) {
-        return 0;
-    }
-    ptr = gSoundWorkUsed;
-    end = ptr + ((size + 0x3F) & ~0x3F);
-    if (end > gSoundWorkSize) {
-        return 0;
-    }
-    gSoundWorkUsed = end;
-    return gSoundWorkBase + ptr;
-}
-
 #pragma push
 #pragma inline_depth(4)
-static inline s32 take8002B18C(s32 size) {
-    extern u32 gSoundWorkUsed;
-    extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
-    u32 start;
-    u32 end;
-
-    if (size == 0) {
-        return 0;
-    }
-    start = gSoundWorkUsed;
-    end = start + ((size + 0x3F) & ~0x3F);
-    if (end > gSoundWorkSize) {
-        return 0;
-    }
-    gSoundWorkUsed = end;
-    return gSoundWorkBase + start;
-}
 #pragma push
 #pragma inline_depth(4)
 /* Takes the two work areas of the sound out of the big heap and begins to share out the first one. */
 
 #pragma pop
 #pragma pop
-
-static inline u32 WorkRest(void) {
-    extern u32 gSoundWorkUsed;
-    extern u32 gSoundWorkSize;
-    return gSoundWorkSize - gSoundWorkUsed;
-}
 
 #pragma global_optimizer off
 

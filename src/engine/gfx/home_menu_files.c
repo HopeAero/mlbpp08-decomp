@@ -390,13 +390,6 @@ void *lbl_80155F70[8] = {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
 #pragma cplusplus reset
 
 #pragma scheduling on

@@ -367,15 +367,6 @@ static inline void insert_80022B98(void *obj, UnkListNode *pos) {
         pos->next = node;
     }
 }
-static inline void call_80022B98(s32 i, void *obj) {
-    lbl_802366D0[i](obj);
-}
-static inline UnkListNode *entry_80022B98(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
 static inline UnkListNode *next_80022B98(s32 i) {
     if ((u16)i >= 32) {
         return NULL;
@@ -687,12 +678,6 @@ extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32
 extern "C" void *ModelNode_Init(void *);
 extern "C" void TexQuad_Build(void *);
 extern void *(*lbl_8014EC70[4])(void *, s32);
-static inline void Set800234C0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = w;
-}
 extern "C" void *TexQuad_Create(void *self, s32 arg1, s32 tex, s32 arg3, s32 flags, const Vec4A8002 &a, const Vec4A8002 &b, const Vec4A8002 &c, const Vec4A8002 &d) {
     f32 *color;
     ((TexQuad *)self)->vtable = lbl_8014EC70;
@@ -3634,29 +3619,6 @@ void SoundLoad_LoadModeSet(s32 mode, s32 file) {
 #pragma pop
 
 #pragma use_lmw_stmw on
-static inline s32 findChannel80027A54(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
-    s32 queueCount;
-    queueCount = lbl_8031AC98;
-    if (queueCount < 16) {
-        lbl_8031AC98 = queueCount + 1;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk0 = id & 0xFFFFFF;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk4 = a;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk6 = b;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unk8 = c;
-        ((Unk802407E8 *)lbl_802407E8)[queueCount].unkC = id & 0xFF000000;
-    }
-}
 #pragma push
 #pragma inline_depth(4)
 #pragma auto_inline off
@@ -3676,36 +3638,6 @@ static inline void push80027A54(s32 id, s32 a, s32 b, s32 c) {
 #pragma use_lmw_stmw on
 #pragma auto_inline off
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-static inline s32 findChannel8002873C(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
-static inline s32 stream8002873C(Req8002873C *req, u32 flags) {
-//D{
-    u32 kind;
-    s32 found;
-    s32 playing;
-//D}
-    found = findChannel8002873C();
-    playing = PhraseStream_IsAnyPlaying();
-    if ((found == 0 && playing == 0) || (flags & 3) == 0) {
-        return 1;
-    }
-    if (((s32 (*)(Req8002873C *, s32))fn_80026238)(req, found) == 0) {
-        return 1;
-    }
-    memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
-    ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
-    return 0;
-}
-
 #pragma pop
 
 #pragma push
@@ -3725,14 +3657,6 @@ M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c);
 #pragma use_lmw_stmw on
 extern const u8 lbl_801548C4[128];
 extern s32 lbl_8031AC90;
-static inline s32 random80029868(void) {
-    s32 seed = lbl_8031AC90;
-    s32 i = seed & 0x7F;
-    s32 r;
-    lbl_8031AC90 = ++seed;
-    return ((u32)getFrameCounter() >> 1) + ((lbl_801548C4[i] << 8) + lbl_801548C4[(i + 1) & 0x7F] + (seed >> 7));
-}
-
 #pragma pop
 
 #pragma optimize_for_size on
@@ -3741,18 +3665,6 @@ static inline s32 random80029868(void) {
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size reset
-
-static inline s32 findActiveChannelId(void) {
-    s32 i;
-
-    for (i = 0; i < 55; i++) {
-        Unk80236930 *p = &lbl_80236930[i];
-        if (Sound_GetChannelOwner(p) == 0 && p->unk8 != 0 && (p->unk2C & 4)) {
-            return p->unk8;
-        }
-    }
-    return 0;
-}
 
 #pragma push
 #pragma inline_depth(4)
@@ -3787,35 +3699,10 @@ static inline s32 findActiveChannelId(void) {
 
 #pragma dont_inline reset
 
-static inline s32 WorkAlloc(s32 size) {
-    extern u32 gSoundWorkUsed;
-    extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
-    u32 ptr;
-    u32 end;
-
-    if (size == 0) {
-        return 0;
-    }
-    ptr = gSoundWorkUsed;
-    end = ptr + ((size + 0x3F) & ~0x3F);
-    if (end > gSoundWorkSize) {
-        return 0;
-    }
-    gSoundWorkUsed = end;
-    return gSoundWorkBase + ptr;
-}
-
 #pragma push
 #pragma inline_depth(4)
 
 #pragma pop
-
-static inline u32 WorkRest(void) {
-    extern u32 gSoundWorkUsed;
-    extern u32 gSoundWorkSize;
-    return gSoundWorkSize - gSoundWorkUsed;
-}
 
 #pragma global_optimizer off
 

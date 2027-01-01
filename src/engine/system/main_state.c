@@ -119,8 +119,8 @@ extern "C" void main(void) {
     scale.y = 1.0f;
     size.x = 1.0f;
     size.y = 0.933f;
-    fn_80044A20(Engine_GetGraphics(), &scale.x);
-    fn_80044A34(Engine_GetGraphics(), &size.x);
+    Gfx_SetOrthoScale(Engine_GetGraphics(), &scale.x);
+    Gfx_SetPixelAspect(Engine_GetGraphics(), &size.x);
     Gfx_Init(Engine_GetGraphics(), 0);
     PadManager_Init(((void *(*)(void))Engine_GetPad)());
     FileLoader_Init(((void *(*)(void))Engine_GetFiles)(), 0);

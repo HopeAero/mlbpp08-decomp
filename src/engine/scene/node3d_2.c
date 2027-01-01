@@ -465,7 +465,6 @@ static inline void upd800144B0(struct F800144B0 *p) {
     }
 }
 static inline void set800144B0(struct F800144B0 *p, f32 v) { p->x = v; upd800144B0(p); }
-static inline void sety800144B0(struct F800144B0 *p, f32 v) { p->y = v; upd800144B0(p); }
 void Node3D_AddRotationX(void *arg0, f32 farg0) {
     struct F800144B0 *p = (struct F800144B0 *)arg0;
     f32 r; p->x = p->x + farg0; r = Angle_Wrap(p->x); set800144B0(p, r); upd800144B0(p);
@@ -485,7 +484,6 @@ static inline void upd80014614(struct F80014614 *p) {
         p->d = 0;
     }
 }
-static inline void set80014614(struct F80014614 *p, f32 v) { p->x = v; upd80014614(p); }
 static inline void sety80014614(struct F80014614 *p, f32 v) { p->y = v; upd80014614(p); }
 void Node3D_AddRotationY(Unk800144B0 *arg0, f32 farg0) {
     struct F80014614 *p = (struct F80014614 *)arg0;
@@ -1018,7 +1016,7 @@ extern "C" void Node3D_TurnToCamera(void *arg0) {
 #pragma cplusplus reset
 
 void Node3D_LoadMatrix(void *arg0) {
-    fn_80046030((void *)gGraphics, (u8 *)arg0 + 0xC0);
+    Gfx_SetModelMatrix((void *)gGraphics, (u8 *)arg0 + 0xC0);
 }
 
 extern void Node_SetVisible(void *, s32);

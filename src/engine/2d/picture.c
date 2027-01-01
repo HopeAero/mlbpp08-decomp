@@ -90,14 +90,6 @@ static inline void EAE0_CalcUV3(void *self, EAE0_Entry *e, f32 *uv, u16 tw, u16 
     }
 }
 
-static inline void DE2C_SetRect(s32 *rect, s32 x, s32 y, s32 w, s32 h)
-{
-    rect[0] = x;
-    rect[1] = y;
-    rect[2] = w;
-    rect[3] = h;
-}
-
 static inline int DFB8_IsComp(void *data)
 {
     if (*(u32 *)data != 0x434F4D50) return 0;
@@ -360,18 +352,6 @@ s32 Picture_IsUseOffset(void *arg0) {
 }
 
 #pragma cplusplus on
-static inline bool DFB8_IsCompB(void *data)
-{
-    return *(u32 *)data == 0x434F4D50;
-}
-
-static inline void DFB8_Decomp(s32 heap, void *&data)
-{
-    if (!DFB8_IsCompB(data)) {
-        data = FileData_LoadTexture(heap, (s32)data);
-    }
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 1
@@ -599,10 +579,6 @@ struct Sprite_8001E6BC {
     bool FlipX() const { return flags.flipX; }
     bool FlipY() const { return flags.flipY; }
 };
-static inline Image_8001E6BC *GetImage(const Sprite_8001E6BC *s) { return s->image; }
-static inline void Flip(f32 &p, f32 &q) { f32 t = p * -1.0f; p = q * -1.0f; q = t; }
-static inline void Flip2(f32 *p, f32 *q) { f32 t = *p * -1.0f; *p = *q * -1.0f; *q = t; }
-static inline f32 Neg(f32 v) { return v * -1.0f; }
 extern "C" Rect_8001E6BC Picture_GetLocalRect(const Sprite_8001E6BC *self) {
     Image_8001E6BC *image = self->image;
     Rect_8001E6BC out(0.0f, 0.0f, 0.0f, 0.0f);
@@ -838,7 +814,7 @@ void Picture_Draw(void *self)
                         }
                         TexSet_Reset((void *)Gfx_GetTextures((s32)gGraphics));
                         changed = 1;
-                        TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures((s32)gGraphics), &lbl_802366C0);
+                        TexSet_InvalidatePalette((void *)Gfx_GetTextures((s32)gGraphics), &lbl_802366C0);
                         TexSet_LoadPalette((void *)Gfx_GetTextures((s32)gGraphics), &lbl_802366C0, 0);
                         lastHi = hi;
                         lastLo = lo;
@@ -946,8 +922,8 @@ void Picture_Draw(void *self)
         }
         Gfx_SetLinearFilter(gGraphics, savedMode);
         Gfx_SetProjection(gGraphics, proj);
-        fn_80045DF8(gGraphics, &mtx138);
-        fn_80046030(gGraphics, &mtx108);
+        Gfx_SetViewMatrix(gGraphics, &mtx138);
+        Gfx_SetModelMatrix(gGraphics, &mtx108);
         Gfx_SetViewport(gGraphics, &view);
     }
 }

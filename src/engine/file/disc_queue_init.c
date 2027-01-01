@@ -8,20 +8,20 @@ typedef struct {
     f32 unkC;
     u8 unk10[0x10];
 } UnkBss80236600;
-extern UnkBss80236600 lbl_80236600;
+extern UnkBss80236600 gReflectionColor;
 extern s32 lbl_8031AA78;
 extern const f32 lbl_8031B9AC;
 
 #pragma opt_common_subs off
 void fn_8000DC78(void) {
-    UnkBss80236600 *p = &lbl_80236600;
+    UnkBss80236600 *p = &gReflectionColor;
     f32 v;
     lbl_8031AA78 = 0x23D;
     v = lbl_8031B9AC;
     p->unkC = v;
     p->unk8 = v;
     p->unk4 = v;
-    lbl_80236600.unk0 = v;
+    gReflectionColor.unk0 = v;
 }
 #pragma opt_common_subs reset
 

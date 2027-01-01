@@ -387,7 +387,7 @@ extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
     Gfx_SetViewportOffset(gGraphics, camera->offsetX * scale,
                 camera->offsetY * ((f32)w / (f32)Layout_GetHeight()));
     Gfx_SetViewport(gGraphics, camera->viewport);
-    fn_80045DF8(gGraphics, camera->view);
+    Gfx_SetViewMatrix(gGraphics, camera->view);
     Gfx_ClearBuffers(gGraphics, camera->clearsColor, camera->clearsColor, camera->clearColor, camera->clearsDepth, 1.0f - camera->unk200);
     camera->vf38();
 }

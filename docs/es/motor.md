@@ -63,6 +63,7 @@ Modelos, pieles, sombras, texturas y clases de dibujo
 | --- | --- | --- |
 | `projected_shadow_shader.c` | `8000DCA0` | `ProjectedShadowShader` |
 | `projected_shadow_shader_init.c` | `8000E18C` | inicializador estático |
+| `toon_shader.c` | `8000E198` | `ToonShader` |
 | `shadow.c` | `8000EA88` | `Shadow` |
 | `loading_sign.c` | `8000F70C` | `LoadingSign`, `Node` |
 | `skin_model.c` | `80010DEC` | `Engine`, `SkinModel`, `DeferredFree`, `Clock`, `Motion` |
@@ -191,7 +192,6 @@ Todavía sin entender bien
 
 | Archivo | Dirección | Funciones que tiene |
 | --- | --- | --- |
-| `text_8000E198.c` | `8000E198` | - |
 | `text_8000EA7C.c` | `8000EA7C` | - |
 | `text_80010C5C.c` | `80010C5C` | - |
 | `text_8001A730.c` | `8001A730` | - |

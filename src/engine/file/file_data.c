@@ -42,7 +42,7 @@ public:
 
 extern s32 gModelRenderPass;
 void DefaultRender_DrawPass(void *, void *);
-void AdditiveShader_DrawPass(void *, void *);
+void AdditiveShader_DrawReflection(void *, void *);
 void ModelRender_SetTexture(void *);
 
 /* sprite: a queue of offsets, a queue of images and two tables of ids */
@@ -66,7 +66,7 @@ extern "C" {
 #pragma fp_contract off
 #pragma cplusplus on
 extern "C" {
-void fn_800451D8(void *);
+void Gfx_ClearTevMode(void *);
 s32 Gfx_GetTevColor(s32);
 u8 Gfx_GetZUpdate(void *);
 void Gfx_SetZCompLoc(void *, u8);
@@ -96,13 +96,13 @@ extern "C" void *TextureSetHook_Destroy(void *arg0, s32 arg1);
 extern "C" void TextureSwap_ApplyLists(u8 *arg0, u32 *arg1, u32 *arg2);
 extern "C" void TextureSetHook_EditLists(void);
 extern "C" void *TextureHook_Remove(void *arg0, s32 arg1);
-extern "C" void fn_8000C964(void);
-extern "C" void fn_8000C968(void *arg0, void *arg1);
+extern "C" void AdditiveShader_QueryType(void);
+extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1);
 extern "C" void *AdditiveShader_Destroy(void *arg0, s32 arg1);
-extern "C" void fn_8000CC08(void *arg0, u8 *arg1);
-extern "C" void fn_8000D0A0(void *arg0);
-extern "C" void fn_8000D0B4(void);
-extern "C" s32 fn_8000DC70(void);
+extern "C" void AdditiveShader_SetSurface(void *arg0, u8 *arg1);
+extern "C" void AdditiveShader_SetModelTexture(void *arg0);
+extern "C" void AdditiveShader_LoadMatrixList(void);
+extern "C" s32 AdditiveShader_GetPassCount(void);
 extern "C" void ModelRender_BeginModel(void);
 extern "C" void ModelRender_SetVertexFormat(void *, u32);
 extern "C" void ModelRender_EndModel(void);
@@ -590,16 +590,16 @@ void* AdditiveShader_Create(void) {
     return result;
 }
 
-void fn_8000C964(void) {
+void AdditiveShader_QueryType(void) {
     M2C_UNK DefaultRender_QueryType();
     DefaultRender_QueryType();
 }
 
-void fn_8000C968(void *arg0, void *arg1) {
+void AdditiveShader_DrawPass(void *arg0, void *arg1) {
     if (gModelRenderPass == 0) {
         DefaultRender_DrawPass(arg0, arg1);
     } else if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        AdditiveShader_DrawPass(arg0, arg1);
+        AdditiveShader_DrawReflection(arg0, arg1);
     }
 }
 
@@ -616,7 +616,7 @@ void AdditiveShader_SetPalette(void *arg0, void *arg1_) {
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" s32 fn_8000D2AC(void *, void *);
+extern "C" s32 AdditiveShader_CopyShape(void *, void *);
 extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
     u32 i;
     s32 off;
@@ -642,7 +642,7 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
         *(VObj8000CB18 **)((u8 *)arg0 + 0x18) = 0;
     }
     *(void **)((u8 *)arg0 + 0x24) = arg1;
-    if (arg1 != 0 && fn_8000D2AC(arg0, *(void **)(*(u8 **)((u8 *)arg1 + 0xC) + 4)) == 0) {
+    if (arg1 != 0 && AdditiveShader_CopyShape(arg0, *(void **)(*(u8 **)((u8 *)arg1 + 0xC) + 4)) == 0) {
         if (*(u8 **)((u8 *)arg0 + 0x20) != 0) {
             for (j = 0, off2 = 0; j < *(u32 *)((u8 *)arg0 + 0x1C); off2 += 4, j++) {
                 if (*(void **)(*(u8 **)((u8 *)arg0 + 0x20) + off2) != 0) {
@@ -672,7 +672,7 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
 extern void *DefaultRender_Destroy(void *, s32);
 extern u8 gModelRenderSurfaceLighting;
 extern s32 gGraphics;
-extern f32 lbl_80236600[4];
+extern f32 gReflectionColor[4];
 extern f32 lbl_802B5940[4];
 extern void ModelRender_SetSurface(void *, void *);
 extern void Gfx_SetTevColor(void *, f32 *);
@@ -710,7 +710,7 @@ extern "C" void *AdditiveShader_Destroy(void *arg0, s32 arg1) {
 }
 
 extern u8 gModelRenderSurfaceLighting;
-extern "C" void fn_8000CC08(void *arg0, u8 *arg1) {
+extern "C" void AdditiveShader_SetSurface(void *arg0, u8 *arg1) {
     f32 color[4] __attribute__((aligned(16)));
     f32 result[4] __attribute__((aligned(16)));
 
@@ -726,7 +726,7 @@ extern "C" void fn_8000CC08(void *arg0, u8 *arg1) {
             color[1] = g;
             color[0] = r;
             Math_MultiplyVec4InPlace(color, lbl_802B5940);
-            Math_MultiplyVec4(result, lbl_80236600, color);
+            Math_MultiplyVec4(result, gReflectionColor, color);
             Gfx_SetTevColor((void *)gGraphics, result);
         }
     }
@@ -781,11 +781,11 @@ public:
     Shape_8000CD0C *shape;
 };
 extern "C" {
-void fn_8000D770(ReflectModel_8000D770 *);
-void fn_8000D0B8(void *);
-extern s32 lbl_8031AA80;
+void AdditiveShader_UpdateReflection(ReflectModel_8000D770 *);
+void AdditiveShader_SetupTev(void *);
+extern s32 gReflectionTexCoord;
 extern Model_8000CD0C *gModelRenderModel;
-extern f32 lbl_80236600[4];
+extern f32 gReflectionColor[4];
 void Gfx_SetLighting(s32, bool);
 bool Gfx_IsLightingOn(s32);
 void Gfx_SetTextured(void *, s32);
@@ -800,7 +800,7 @@ void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
 }
-extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1) {
+extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Handler_8000CD0C *self = (Handler_8000CD0C *)arg0;
     Model_8000CD0C *model;
     bool lighting;
@@ -817,18 +817,18 @@ extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1) {
     Material_8000CD0C *lastMaterial;
     Texture_8000CD0C *lastTexture;
 
-    fn_8000D770((ReflectModel_8000D770 *)arg0);
-    fn_8000D0B8(self);
+    AdditiveShader_UpdateReflection((ReflectModel_8000D770 *)arg0);
+    AdditiveShader_SetupTev(self);
     model = (Model_8000CD0C *)(self->shape->models + self->shape->current * self->shape->modelSize);
     gModelRenderModel = model;
     lighting = Gfx_IsLightingOn(gGraphics);
     Gfx_SetLighting(gGraphics, 0);
     {
         Color_8000CD0C *color = (Color_8000CD0C *)Gfx_GetTevColor(gGraphics);
-        lbl_80236600[0] = color->r;
-        lbl_80236600[1] = color->g;
-        lbl_80236600[2] = color->b;
-        lbl_80236600[3] = color->a;
+        gReflectionColor[0] = color->r;
+        gReflectionColor[1] = color->g;
+        gReflectionColor[2] = color->b;
+        gReflectionColor[3] = color->a;
     }
     zUpdate = Gfx_GetZUpdate((void *)gGraphics);
     Gfx_SetZUpdate((void *)gGraphics, 0);
@@ -884,25 +884,25 @@ extern "C" void AdditiveShader_DrawPass(void *arg0, void *arg1) {
     }
     self->vf38();
 
-    Gfx_SetTevColor((void *)gGraphics, lbl_80236600);
+    Gfx_SetTevColor((void *)gGraphics, gReflectionColor);
     Gfx_SetLighting(gGraphics, lighting);
     Gfx_SetZUpdate((void *)gGraphics, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, alphaComp0, alphaRef0, alphaOp, alphaComp1, alphaRef1);
     Gfx_SetBlendMode((void *)gGraphics, blendMode, blendSrc, blendDst, blendLogic);
     Gfx_SetLinearFilter((void *)gGraphics, flag205B);
     Gfx_SetTextureWrap((void *)gGraphics, wrapS, wrapT);
-    GXSetTexCoordScaleManually(lbl_8031AA80, 0, 0, 0);
-    GXSetTexCoordBias(lbl_8031AA80, 0, 0);
+    GXSetTexCoordScaleManually(gReflectionTexCoord, 0, 0, 0);
+    GXSetTexCoordBias(gReflectionTexCoord, 0, 0);
 }
 #pragma cplusplus reset
 
-void fn_8000D0A0(void *arg0) {
+void AdditiveShader_SetModelTexture(void *arg0) {
     if (gModelRenderPass == 0) {
         ModelRender_SetTexture(arg0);
     }
 }
 
-void fn_8000D0B4(void) {
+void AdditiveShader_LoadMatrixList(void) {
     M2C_UNK ModelRender_LoadMatrixList();
     ModelRender_LoadMatrixList();
 }
@@ -915,7 +915,7 @@ typedef struct Handler_8000D0B8 {
 } Handler_8000D0B8;
 #pragma cplusplus on
 extern "C" {
-extern s32 lbl_8031AA7C;
+extern s32 gReflectionTevStage;
 s32 Gfx_GetTextures(s32);
 void Gfx_ResetTevStages(void *);
 s32 Gfx_AddTevStage(void *);
@@ -924,7 +924,7 @@ s32 Gfx_GetLastTexCoord(void *);
 void TexSet_LoadImage(void *, void *, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 }
-extern "C" void fn_8000D0B8(void *arg0) {
+extern "C" void AdditiveShader_SetupTev(void *arg0) {
     Handler_8000D0B8 *self = (Handler_8000D0B8 *)arg0;
     s32 stage;
     s32 texCoord;
@@ -932,7 +932,7 @@ extern "C" void fn_8000D0B8(void *arg0) {
     ColorF_8000D0B8 color __attribute__((aligned(16)));
     Color_8000B5D8 tev;
 
-    fn_800451D8((void *)gGraphics);
+    Gfx_ClearTevMode((void *)gGraphics);
     Gfx_ResetTevStages((void *)gGraphics);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     if (self->palette != 0 && Texture_IsBadPalette(self->palette) == 0) {
@@ -940,9 +940,9 @@ extern "C" void fn_8000D0B8(void *arg0) {
     }
     TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), self->texture, 0);
     stage = Gfx_AddTevStage((void *)gGraphics);
-    lbl_8031AA7C = stage;
+    gReflectionTevStage = stage;
     texCoord = Gfx_GetLastTexCoord((void *)gGraphics);
-    lbl_8031AA80 = texCoord;
+    gReflectionTexCoord = texCoord;
     GXSetTevOrder(stage, texCoord, Gfx_GetLastTexMap((void *)gGraphics), 0xFF);
     source = (ColorF_8000D0B8 *)Gfx_GetTevColor(gGraphics);
     color.r = source->r;
@@ -973,8 +973,8 @@ typedef struct DisplayList_8000D57C {
 } DisplayList_8000D57C;
 extern "C" void *Shape_Create(void *, s32);
 extern "C" void **Shape_GetMesh(void *, u32);
-extern "C" void fn_8000D57C(void *, u8 **, const DisplayList_8000D57C *, void *);
-extern "C" s32 fn_8000D2AC(void *arg0, void *arg1) {
+extern "C" void AdditiveShader_ReadBoneIndices(void *, u8 **, const DisplayList_8000D57C *, void *);
+extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
     u32 i;
     s32 off;
     u32 j;
@@ -1009,7 +1009,7 @@ extern "C" s32 fn_8000D2AC(void *arg0, void *arg1) {
         return 0;
     }
     for (j = 0, off2 = 0; j < *(u32 *)((u8 *)arg0 + 0x1C); off2 += 4, j++) {
-        fn_8000D57C(arg0, (u8 **)(*(u8 **)((u8 *)arg0 + 0x20) + off2),
+        AdditiveShader_ReadBoneIndices(arg0, (u8 **)(*(u8 **)((u8 *)arg0 + 0x20) + off2),
                     (DisplayList_8000D57C *)*Shape_GetMesh(*(void **)((u8 *)arg0 + 0x18), j), *(void **)((u8 *)arg1 + 0x20));
     }
     return 1;
@@ -1038,7 +1038,7 @@ struct ReflectModel_8000D770 {
 #pragma push
 #pragma optimize_for_size off
 #pragma opt_optimizecontrolflow off
-s32 fn_8000D40C(void *arg0, u32 flags) {
+s32 AdditiveShader_GetVertexSize(void *arg0, u32 flags) {
     s32 n;
     s32 size;
 
@@ -1072,17 +1072,17 @@ s32 fn_8000D40C(void *arg0, u32 flags) {
 /* reads the display list of a mesh and notes, for every vertex number, which bone matrix it uses */
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_8000D40C(void *, u32);
+extern "C" s32 AdditiveShader_GetVertexSize(void *, u32);
 #pragma optimize_for_size off
 #pragma function_align 4
 #pragma use_lmw_stmw on
-extern "C" void fn_8000D57C(void *self, u8 **out, const DisplayList_8000D57C *list, void *vertexFormat) {
+extern "C" void AdditiveShader_ReadBoneIndices(void *self, u8 **out, const DisplayList_8000D57C *list, void *vertexFormat) {
     u16 highest = 0;
     u8 *p = list->data;
     u8 *end = p + list->size;
     u8 *bones;
     s32 count;
-    s32 stride = fn_8000D40C(self, (u32)vertexFormat);
+    s32 stride = AdditiveShader_GetVertexSize(self, (u32)vertexFormat);
 
     if (stride == 0) {
         return;
@@ -1124,7 +1124,7 @@ extern "C" void fn_8000D57C(void *self, u8 **out, const DisplayList_8000D57C *li
 #pragma fp_contract off
 #pragma use_lmw_stmw on
 
-void fn_8000D770(struct ReflectModel_8000D770 *self) {
+void AdditiveShader_UpdateReflection(struct ReflectModel_8000D770 *self) {
     extern s32 gGraphics;
     extern s32 Gfx_GetBoneMatrices(void *, void *, s32 *);
     extern void Shape_SelectNextBuffer(void *);
@@ -1250,7 +1250,7 @@ void fn_8000D770(struct ReflectModel_8000D770 *self) {
 }
 #pragma pop
 
-s32 fn_8000DC70(void) {
+s32 AdditiveShader_GetPassCount(void) {
     return 2;
 }
 
@@ -1258,15 +1258,15 @@ void *lbl_80145FD8[6] = { 0, 0, (void *)TextureSwap_Destroy_8000C71C, (void *)Te
 void *lbl_80145FF0[6] = { 0, 0, (void *)TextureSetHook_Destroy, (void *)TextureSetHook_EditLists, (void *)TextureSetHook_AfterLoad, (void *)TextureSetHook_AfterDraw };
 void *lbl_80146008[4] = { 0, 0, (void *)TextureHook_Remove, 0 };
 void *lbl_80146018[16] = {
-    0, 0, (void *)RefObject_Release, (void *)fn_8000C964, (void *)AdditiveShader_Destroy, (void *)fn_8000DC70, (void *)ModelRender_BeginPass,
-    (void *)ModelRender_EndPass, (void *)fn_8000C968, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
-    (void *)fn_8000CC08, (void *)fn_8000D0A0, (void *)ModelRender_EndModel, (void *)fn_8000D0B4
+    0, 0, (void *)RefObject_Release, (void *)AdditiveShader_QueryType, (void *)AdditiveShader_Destroy, (void *)AdditiveShader_GetPassCount, (void *)ModelRender_BeginPass,
+    (void *)ModelRender_EndPass, (void *)AdditiveShader_DrawPass, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
+    (void *)AdditiveShader_SetSurface, (void *)AdditiveShader_SetModelTexture, (void *)ModelRender_EndModel, (void *)AdditiveShader_LoadMatrixList
 };
 const u8 lbl_80129EE0[112] = { 0x84, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x82, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x01, 0x82, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x02, 0x81, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x03, 0x84, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x82, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x01, 0x84, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x08, 0x82, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x09, 0x81, 0x00, 0x50, 0x00, 0x00, 0x00, 0x00, 0x0A, 0x81, 0x00, 0x30, 0x00, 0x00, 0x00, 0x00, 0x04, 0x81, 0x00, 0x60, 0x00, 0x00, 0x00, 0x00, 0x05, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x83, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x0E, 0xFF, 0xFF, 0xFF, 0xFF, 0x80, 0x00, 0x00, 0x00 };
-f32 lbl_80236600[4];
-u32 lbl_8031AA90[2];
-u32 lbl_8031AA88[2];
+f32 gReflectionColor[4];
+u32 gToonShaderTypeTag[2];
+u32 gProjectedShadowShaderTypeTag[2];
 
-s32 lbl_8031AA80;
-s32 lbl_8031AA7C;
+s32 gReflectionTexCoord;
+s32 gReflectionTevStage;
 u32 lbl_8031AA78;

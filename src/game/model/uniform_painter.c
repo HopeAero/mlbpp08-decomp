@@ -104,7 +104,7 @@ extern f32 lbl_1_bss_83C8[4];
 extern f32 lbl_1_bss_83D8[4];
 s32 Gfx_GetTextures(s32);
 void TexSet_LoadImage(void *, void *, s32);
-void TexSet_InvalidateAll_80053914(void *, void *);
+void TexSet_InvalidateImage(void *, void *);
 u8 Gfx_GetAlphaUpdate(void *);
 void Gfx_SetAlphaUpdate(void *, u8);
 void Gfx_SetBlendType(void *, s32);
@@ -256,8 +256,8 @@ void GXSetTexCopyDst(s32, s32, s32, s32);
 void GXCopyTex(void *, s32);
 void GXPixModeSync(void);
 void Gfx_SetProjection(void *, void *);
-void fn_80046030(void *, void *);
-void fn_80045DF8(void *, void *);
+void Gfx_SetModelMatrix(void *, void *);
+void Gfx_SetViewMatrix(void *, void *);
 void Gfx_SetViewport(void *, void *);
 void UniformCanvas_PaintShirtBase(void *);
 void UniformPainter_PaintNumber(void *);
@@ -504,13 +504,13 @@ extern "C" void UniformPainter_PaintShirt(Painter156C98 *p, Entry157A5C *picture
     {
         Target156C98 *made = &sShirtPicture;
         GXCopyTex(made->memory, 0);
-        TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), made);
+        TexSet_InvalidateImage((void *)Gfx_GetTextures(gGraphics), made);
         GXPixModeSync();
     }
     ((void (*)(void *))UniformCanvas_RestoreScreen)(p);
     Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80046030((void *)gGraphics, &view);
-    fn_80045DF8((void *)gGraphics, &model);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &model);
     Gfx_SetViewport((void *)gGraphics, &port);
     Gfx_SetZCompare((void *)gGraphics, depthTest);
     Gfx_SetZUpdate((void *)gGraphics, depthWrite);
@@ -636,13 +636,13 @@ extern "C" void UniformPainter_PaintCap(Painter156C98 *p, Entry157A5C *pictures,
         {
             made = &sCapPicture;
             GXCopyTex(made->memory, 1);
-            TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), made);
+            TexSet_InvalidateImage((void *)Gfx_GetTextures(gGraphics), made);
             GXPixModeSync();
         }
         ((void (*)(void *))UniformCanvas_RestoreScreen)(p);
         Gfx_SetProjection((void *)gGraphics, &projection);
-        fn_80046030((void *)gGraphics, &view);
-        fn_80045DF8((void *)gGraphics, &model);
+        Gfx_SetModelMatrix((void *)gGraphics, &view);
+        Gfx_SetViewMatrix((void *)gGraphics, &model);
         Gfx_SetViewport((void *)gGraphics, &port);
         Gfx_SetZCompare((void *)gGraphics, depthTest);
         Gfx_SetZUpdate((void *)gGraphics, depthWrite);
@@ -847,7 +847,7 @@ void UniformCanvas_RestoreScreen(void)
     desc.height = 0x80;
     desc.format = 6;
     *(s32 *)desc.pad8 = lbl_1_bss_8A2C;
-    TexSet_InvalidateAll_80053914((void *)Gfx_GetTextures(gGraphics), &desc);
+    TexSet_InvalidateImage((void *)Gfx_GetTextures(gGraphics), &desc);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), &desc, 0);
     InitRect158284(rect, 128, 128);

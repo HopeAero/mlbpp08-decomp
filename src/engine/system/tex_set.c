@@ -88,25 +88,6 @@ extern void* memset(void*, int, u32);
 #pragma schedule twice
 #pragma scheduling reset
 
-GfxMtx34 Mtx_Concat3(GfxCamera *, GfxCamera *);
-void GXLoadPosMtxImm(GfxMtx34 *, s32);
-void GXLoadNrmMtxImm3x3(f32 (*)[3], s32);
-
-static inline void GfxUpdateView(GfxState *__restrict p) {
-    f32 nrm[3][3];
-    p->view = Mtx_Concat3(&p->camA, &p->camB);
-    nrm[0][0] = p->view.m[0][0];
-    nrm[0][1] = p->view.m[0][1];
-    nrm[0][2] = p->view.m[0][2];
-    nrm[1][0] = p->view.m[1][0];
-    nrm[1][1] = p->view.m[1][1];
-    nrm[1][2] = p->view.m[1][2];
-    nrm[2][0] = p->view.m[2][0];
-    nrm[2][1] = p->view.m[2][1];
-    nrm[2][2] = p->view.m[2][2];
-    GXLoadPosMtxImm(&p->view, 0);
-    GXLoadNrmMtxImm3x3(nrm, 0);
-}
 
 /* Loads the bone matrices of a model (or only the view when there are none) and their rotation part. */
 
@@ -284,14 +265,6 @@ extern "C" void (PtmfHolder::*lbl_8015608C)(s32);
 #pragma cplusplus on
 extern "C" void (PtmfHolder::*lbl_80156098)(s32);
 extern "C" void (PtmfHolder::*lbl_801560A4)(s32);
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
-
 #pragma cplusplus reset
 
 #pragma scheduling on
@@ -732,12 +705,12 @@ void TexSet_InvalidateAll(void) {
     GXInvalidateTexAll();
 }
 
-void TexSet_InvalidateAll_80053914(void *arg0, void *arg1) {
+void TexSet_InvalidateImage(void *arg0, void *arg1) {
     void GXInvalidateTexAll(void);
     GXInvalidateTexAll();
 }
 
-void TexSet_InvalidateAll_80053918(void *arg0, void *arg1) {
+void TexSet_InvalidatePalette(void *arg0, void *arg1) {
     void GXInvalidateTexAll(void);
     GXInvalidateTexAll();
 }

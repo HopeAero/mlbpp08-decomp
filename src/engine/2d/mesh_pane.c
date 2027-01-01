@@ -180,7 +180,7 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
     memcpy(&projection, Projection_8001CBD4((Renderer8001CBD4 *)gGraphics), 0x40);
     view = ((Renderer8001CBD4 *)gGraphics)->view;
     Gfx_SetVirtualScreenCamera((void *)gGraphics);
-    fn_80046030((void *)gGraphics, self->matrix);
+    Gfx_SetModelMatrix((void *)gGraphics, self->matrix);
     handle = 0;
     if (self->texture != 0 && self->texture->image != 0) {
         handle = Model_GetMatrixCount(self->texture->image);
@@ -197,8 +197,8 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
         self->mesh->draw();
     }
     self->material->end();
-    fn_80046030((void *)gGraphics, &view);
-    fn_80045DF8((void *)gGraphics, &modelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
     Gfx_SetProjection((void *)gGraphics, &projection);
 }
 #pragma pop

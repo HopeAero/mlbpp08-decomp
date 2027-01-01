@@ -467,7 +467,7 @@ extern void ModelRender_SetTexture(void);
 }
 void *lbl_80146878[6] = { 0, 0, (void *)TextureScroll_Destroy, (void *)TextureScroll_EditLists, (void *)TextureScroll_Apply, (void *)TextureSetHook_AfterDraw };
 void *lbl_80146890[16] = {
-    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)PieceMesh_Destroy, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
+    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)PieceMesh_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)PieceMesh_Draw, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };

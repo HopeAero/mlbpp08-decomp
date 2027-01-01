@@ -173,13 +173,6 @@ void *UpdateTask_Create(void *);
 void *UpdateTask_Destroy(void *, s32);
 void UpdateTask_OnMessage(void *);
 
-static inline void Vec4f_Set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = w;
-}
-
 void FadeScreen_StartCover(void *arg0) {
     ((FadeScreen *)arg0)->unk170 = 1.0f;
     ((FadeScreen *)arg0)->unk180 = 1;

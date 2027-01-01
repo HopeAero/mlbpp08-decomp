@@ -186,7 +186,7 @@ s32 PaletteCopy_Load(Unk80015FD4Obj *obj, const Unk80015FD4Desc *desc)
   obj->unk4 = &obj->unk8;
   obj->unk8 = &obj->desc;
   DCFlushRange(obj->buf, obj->size);
-  TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures(gGraphics), &obj->desc);
+  TexSet_InvalidatePalette((void *)Gfx_GetTextures(gGraphics), &obj->desc);
   return 1;
 }
 
@@ -276,7 +276,7 @@ Color_80016264 PaletteCopy_GetColor(const Palette_80016264 *self, s32 index) {
 
 void PaletteCopy_Upload(void *arg0) {
     DCFlushRange(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, u32 *, 0x24));
-    TexSet_InvalidateAll_80053918((void *)Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
+    TexSet_InvalidatePalette((void *)Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
 }
 
 s32 PaletteCopy_GetPalette(s32 arg0) {

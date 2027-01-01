@@ -12,7 +12,7 @@
 extern void *DefaultRender_Destroy(void *, s32);
 void *DefaultRender_Init(void *);
 extern void *lbl_80146058[];
-extern u8 lbl_8031AA88[8];
+extern u8 gProjectedShadowShaderTypeTag[8];
 int DefaultRender_QueryType(int, void*, int*);
 void *ProjectedShadowShader_Create(void) {
     void *p = Memory_New(0x10);
@@ -27,8 +27,8 @@ void *ProjectedShadowShader_Create(void) {
     return p;
 }
 
-int fn_8000DD08(int arg0, void *arg1, int *arg2) {
-    if (arg1 == lbl_8031AA88) {
+int ProjectedShadowShader_QueryType(int arg0, void *arg1, int *arg2) {
+    if (arg1 == gProjectedShadowShaderTypeTag) {
         *arg2 = arg0;
         return 1;
     }
@@ -46,13 +46,13 @@ extern "C" M2C_UNK GXSetTevColorIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevAlphaIn(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevColorOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK GXSetTevAlphaOp(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-extern "C" M2C_UNK lbl_80236620[8];
+extern "C" M2C_UNK gShadowDepthTexObj[8];
 extern "C" M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-extern "C" M2C_UNK lbl_80236640[8];
+extern "C" M2C_UNK gShadowDepthPixels[8];
 extern "C" s32 gGraphics;
 extern "C" void **gCurrentModelRender;
-extern "C" void *lbl_8031AFC4;
-extern "C" void fn_8000DD28(VObj80060B68 *arg0, void *arg1) {
+extern "C" void *gModelRenderPassArgs;
+extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     s32 texMap;
     s32 zTextureOp;
     s32 zTextureFormat;
@@ -68,20 +68,20 @@ extern "C" void fn_8000DD28(VObj80060B68 *arg0, void *arg1) {
     s32 stage;
 
     gCurrentModelRender = (void **)arg0;
-    lbl_8031AFC4 = arg1;
-    fn_800451D8((void *)gGraphics);
+    gModelRenderPassArgs = arg1;
+    Gfx_ClearTevMode((void *)gGraphics);
     Gfx_ResetTexMaps((void *)gGraphics);
     Gfx_ResetTexCoords((void *)gGraphics);
     Gfx_ResetTevStages((void *)gGraphics);
-    GXInitTexObj(lbl_80236620, lbl_80236640, 4, 4, 0x13, 0, 0, 0);
-    GXInitTexObjLOD(lbl_80236620, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+    GXInitTexObj(gShadowDepthTexObj, gShadowDepthPixels, 4, 4, 0x13, 0, 0, 0);
+    GXInitTexObjLOD(gShadowDepthTexObj, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f);
     texMap = Gfx_AddTexMap((void *)gGraphics);
-    Texture_SetCacheRegion(texMap, lbl_80236620);
-    GXLoadTexObj(lbl_80236620, texMap);
+    Texture_SetCacheRegion(texMap, gShadowDepthTexObj);
+    GXLoadTexObj(gShadowDepthTexObj, texMap);
     zTextureOp = Gfx_GetZTextureOp((void *)gGraphics);
     zTextureFormat = Gfx_GetZTextureFormat((void *)gGraphics);
     zTextureBias = Gfx_GetZTextureBias((void *)gGraphics);
-    Gfx_SetZTexture(gGraphics, 2, GXGetTexObjFmt(lbl_80236620), 0xFFFE00);
+    Gfx_SetZTexture(gGraphics, 2, GXGetTexObjFmt(gShadowDepthTexObj), 0xFFFE00);
     zEnable = Gfx_GetZCompare((void *)gGraphics);
     zFunc = Gfx_GetZFunc((void *)gGraphics);
     zUpdate = Gfx_GetZUpdate((void *)gGraphics);
@@ -138,7 +138,7 @@ struct Model8000DFCC {
 };
 extern "C" Model8000DFCC *gModelRenderModel;
 #pragma use_lmw_stmw on
-extern "C" void fn_8000DFCC(VObj80060B68 *arg0, const Model8000DFCC *model) {
+extern "C" void ProjectedShadowShader_DrawModel(VObj80060B68 *arg0, const Model8000DFCC *model) {
     void *state = model->state;
     Group8000DFCC *group;
     s32 groups;
@@ -178,24 +178,24 @@ extern "C" void fn_8000DFCC(VObj80060B68 *arg0, const Model8000DFCC *model) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-void fn_8000E124(void) {}
+void ProjectedShadowShader_SetSurface(void) {}
 
-void fn_8000E128(void) {}
+void ProjectedShadowShader_SetTexture(void) {}
 
-void* fn_8000E12C(void* arg0, int arg1) {
+void* ProjectedShadowShader_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { DefaultRender_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-int fn_8000E184(void) { return 1; }
+int ModelRender_GetPassCount(void) { return 1; }
 
 
 void *lbl_80146058[18] = {
-    0, 0, (void *)RefObject_Release, (void *)fn_8000DD08, (void *)fn_8000E12C, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
-    (void *)ModelRender_EndPass, (void *)fn_8000DD28, (void *)fn_8000DFCC, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
-    (void *)fn_8000E124, (void *)fn_8000E128, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList, 0, 0
+    0, 0, (void *)RefObject_Release, (void *)ProjectedShadowShader_QueryType, (void *)ProjectedShadowShader_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
+    (void *)ModelRender_EndPass, (void *)ProjectedShadowShader_DrawPass, (void *)ProjectedShadowShader_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat,
+    (void *)ProjectedShadowShader_SetSurface, (void *)ProjectedShadowShader_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList, 0, 0
 };
-u8 lbl_801460A0[512] = {
-#include "assets/lbl_801460A0.inc"
+u8 gToonRampPixels[512] = {
+#include "assets/gToonRampPixels.inc"
 };
-M2C_UNK lbl_80236640[8];
-M2C_UNK lbl_80236620[8];
+M2C_UNK gShadowDepthPixels[8];
+M2C_UNK gShadowDepthTexObj[8];

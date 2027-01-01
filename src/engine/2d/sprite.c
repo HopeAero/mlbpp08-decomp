@@ -319,8 +319,8 @@ void Sprite_Draw(void *arg0) {
     }
     Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&corners, (f32 *)&uv, self->tint, 1, z);
     Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80045DF8((void *)gGraphics, &modelView);
-    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
     Gfx_SetViewport((void *)gGraphics, &viewport);
 }
 #pragma pop

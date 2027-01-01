@@ -409,7 +409,7 @@ extern "C" void Celebration_Start(Celebration *self) {
     u8 *p;
     u8 *game;
     (*(VDelObj75CB **)((u8 *)self + 0x54))->vf10(1);
-    fn_80044A08(Engine_GetGraphics(), 1);
+    Gfx_SetFrameMode(Engine_GetGraphics(), 1);
     if (self->unk1B0C != 0) {
         Pennant_FreeParts(self->unk1B0C);
         p = self->unk1B0C;
@@ -580,7 +580,7 @@ extern "C" void Celebration_Release(u8 *arg0) {
     CelebrationCast_Free(arg0 + 0x1ab0);
     lbl_1_bss_259B8 = 0;
     gMatch->unk5F = 1;
-    fn_80044A08(Engine_GetGraphics(), 0);
+    Gfx_SetFrameMode(Engine_GetGraphics(), 0);
 }
 #pragma cplusplus reset
 
@@ -747,7 +747,7 @@ void Celebration_UpdatePennantShot(Celebration *self) {
     s32 b = CelebrationCast_Update((u8 *)self + 0x1ab0);
     s32 ok = a && b;
     if (ok) {
-        fn_80044A08(Engine_GetGraphics(), 0);
+        Gfx_SetFrameMode(Engine_GetGraphics(), 0);
         *(Rod774120 *)((u8 *)self + 0x1b38) = ((Rod774120 *)lbl_1_data_168518)[10];
         self->unk1A10 = 10;
     }

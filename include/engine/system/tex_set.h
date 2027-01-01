@@ -16,7 +16,7 @@ void TexSet_Reload(void *, s32);
 void TexSet_InvalidateAll(void);
 s32 TexSet_AddImages(void *, void *, void *);
 void TexSet_LoadPalette(void *, void *, s32);
-void TexSet_InvalidateAll_80053918(void *, void *);
+void TexSet_InvalidatePalette(void *, void *);
 
 #ifdef __cplusplus
 }

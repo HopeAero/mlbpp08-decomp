@@ -23,9 +23,6 @@ typedef struct Flags80054B20 {
 } Flags80054B20;
 
 #pragma cplusplus on
-static inline int IsActive80054B20(u8 *obj) {
-    return ((Flags80054B20 *)(obj + 0x24))->b1;
-}
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -48,7 +45,7 @@ typedef struct Unk80054350 {
 
 extern u8 lbl_801567A8[64];
 void *PolygonList_Create(Unk80054350 *arg0) {
-    fn_80053ADC(arg0);
+    PolygonRender_Init(arg0);
     arg0->vtbl = lbl_801567A8;
     arg0->unk14 = 0;
     arg0->unk18 = 0;
@@ -299,14 +296,6 @@ static inline void SetFov_80054810(Camera_80054810 *camera, f32 fov) {
     }
 }
 
-static inline void SetOffset_80054810(Camera_80054810 *camera, f32 x, f32 y) {
-    camera->offsetX = x;
-    camera->offsetY = y;
-}
-static inline void SetOffset2_80054810(Camera_80054810 *camera, Vec4_80054810 *v) {
-    SetOffset_80054810(camera, v->x, v->y);
-}
-
 void Camera_Init(Camera_80054810 *camera) {
     camera->classId = 0x20020000;
     Node_SetDrawPass(camera, 3);
@@ -472,12 +461,6 @@ typedef struct Unk80055244 {
     u8 unk80_7 : 1;
 } Unk80055244;
 
-static inline void UnkVec4f_Set(UnkVec4f *v, f32 x, f32 y, f32 z, f32 w) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-    v->w = w;
-}
 /* the update methods in the order the original file uses them (0x801567F8) */
 static Method_80054810 updateMethod0 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod1 = {0, -1, Camera_UpdateByRotation};

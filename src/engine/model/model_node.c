@@ -86,11 +86,11 @@ s32 ModelNode_GetModel(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void ModelNode_SetShaderMode(Owner800156E0 *arg0, s32 arg1) {
-    void **fn_8000E198();
+    void **ToonShader_Create();
     Unk800157E0Ref *value;
     arg0->mode = arg1;
     if (arg1 == 2) {
-        value = (Unk800157E0Ref *)fn_8000E198();
+        value = (Unk800157E0Ref *)ToonShader_Create();
         if (value != 0) {
             value->refs += 1;
         }

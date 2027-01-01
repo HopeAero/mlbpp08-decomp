@@ -877,12 +877,12 @@ void HomeMenu_Draw(void *arg0) {
         HomeMenu_DrawBlockedIcon(self, self->iconAlpha);
         Gfx_ApplyViewport((void *)Engine_GetGraphics());
         Gfx_ApplyScissor((void *)Engine_GetGraphics());
-        proj = &((GfxState *)Engine_GetGraphics())->proj;
+        proj = &((GfxState *)Engine_GetGraphics())->projection;
         Gfx_SetProjection((GfxState *)Engine_GetGraphics(), proj);
         Gfx_DisableColorChannels((void *)Engine_GetGraphics());
-        Gfx_ResetTevStages((Unk80044BCC *)Engine_GetGraphics());
+        Gfx_ResetTevStages((GfxState *)Engine_GetGraphics());
         Gfx_ResetTexMaps((void *)Engine_GetGraphics());
-        Gfx_ResetTexCoords((Unk80044BCC *)Engine_GetGraphics());
+        Gfx_ResetTexCoords((GfxState *)Engine_GetGraphics());
         Gfx_SetLighting((void *)Engine_GetGraphics(), self->savedZCompLoc);
     }
 }
@@ -1309,13 +1309,6 @@ extern "C" void HomeMenu_Draw(void *arg0);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
 #pragma cplusplus reset
 
 #pragma scheduling on

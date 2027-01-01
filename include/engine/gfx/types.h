@@ -29,14 +29,6 @@ typedef struct Unk80019E60Flags {
     u8 unk10 : 6;
 } Unk80019E60Flags;
 
-typedef struct Unk80044BCC {
-    u8 unk0[0x2188];
-    s32 tevStages;
-    s32 texMaps;
-    s32 texCoords;
-    s32 unk2194;
-} Unk80044BCC;
-
 typedef struct Unk8004E52CObject {
     u8 unk0[0x38];
     s32 state;

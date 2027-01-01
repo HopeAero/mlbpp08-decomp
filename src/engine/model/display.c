@@ -167,13 +167,13 @@ typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
 extern void Gfx_GetTextures(void);
-extern int fn_80044A10(void);
+extern int Gfx_GetFrameMode(void);
 extern void Gfx_CheckFrameLate(void);
 extern void Gfx_ClearFrameLate(void);
 extern void fn_80046854(void);
 extern int Gfx_IsFrameLate(void);
 extern void Gfx_EndFrame(void);
-extern void fn_800472B4(void);
+extern void Gfx_FinishDrawing(void);
 extern void Gfx_WaitRetrace(void);
 extern void Gfx_UpdateRetraceCount(void);
 extern void Gfx_ResetState(void);
@@ -191,7 +191,7 @@ s32 Display_DrawFrame(char *arg0) {
     Engine_GetGraphics();
     r31 = Gfx_IsFrameLate();
     Engine_GetGraphics();
-    if (fn_80044A10() == 1) {
+    if (Gfx_GetFrameMode() == 1) {
         if (lbl_8031AEF8 >= 1) {
             lbl_8031AEF8 = 0;
             Engine_GetGraphics();
@@ -225,7 +225,7 @@ s32 Display_DrawFrame(char *arg0) {
     Engine_GetGraphics();
     Gfx_CheckFrameLate();
     Engine_GetGraphics();
-    fn_800472B4();
+    Gfx_FinishDrawing();
     Engine_GetGraphics();
     Gfx_EndFrame();
     return 1;

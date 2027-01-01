@@ -125,61 +125,6 @@ static inline s32 Abs8002FFF8(s32 value) {
 }
 
 extern void* gPhraseStreams[4];
-static inline s32 fn_800352B4_value(u32 index) {
-    void* object;
-    void** slots = gPhraseStreams;
-    s32 value;
-    if (index > 3) return 0;
-    object = slots[index];
-    if (object == NULL) return 0;
-    value = M2C_FIELD(object, s32*, 0x878);
-    if (value != 0) return value;
-    if (M2C_FIELD(object, s32*, 0x808) == 0) return 0;
-    return M2C_FIELD(object, s32*, 0x810);
-}
-static inline void fn_80034DFC_set(u32 index, s32 value) {
-    void* object;
-    if (index > 3) return;
-    object = gPhraseStreams[index];
-    if (object == NULL) return;
-    M2C_FIELD(object, s32*, 0x86C) = value;
-}
-/* Buffered amount of commentator stream `index`, 0 when it isn't valid (same body as KssStream_GetQueuedCount). */
-static inline s32 CommentStream_Buffered(s32 index) {
-    extern s32 Ring_GetDistance(void *, void *, s32);
-    extern void* gKssStreams[4];
-    struct S {
-        u8 pad0[0x824];
-        u32 f824;
-        u8 pad1[0x1130 - 0x828];
-        s32 f1130;
-        s32 f1134;
-        u8 pad2[0x1960 - 0x1138];
-        u32 f1960;
-    };
-    s32 valid;
-    struct S* object;
-    if ((u32)index > 3) return 0;
-    object = (struct S*)gKssStreams[index];
-    if (object == NULL) valid = 0;
-    else if (object->f824 != 0x5A5A5A5AU) valid = 0;
-    else valid = object->f1960 == 0x8A8A8A8AU;
-    if (!valid) return 0;
-    if (object->f1130 == object->f1134) return 0;
-    return Ring_GetDistance(&object->f1130, &object->f1134, 0x20);
-}
-
-static inline s32 fn_800352B4_busy(s32 id) {
-    u32 i;
-    void* object;
-    void** slots = gPhraseStreams;
-    for (i = 0; i < 4; i++, slots++) {
-        object = *slots;
-        if (object != NULL && M2C_FIELD(object, s32*, 0x808) != 0 && id == M2C_FIELD(object, s32*, 0x810) && M2C_FIELD(object, s32*, 0x8A4) != 0 && M2C_FIELD(object, s32*, 0x8A8) < 0) return 1;
-    }
-    return 0;
-}
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -187,13 +132,6 @@ static inline s32 fn_800352B4_busy(s32 id) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-static inline s32 fn_8002C7CC_get(s32 i) {
-    if (i < 0x37) {
-        return ((u8 *)gSoundEnvelopes)[i << 5];
-    }
-    return -1;
-}
 
 #pragma dont_inline on
 
@@ -212,57 +150,9 @@ static inline s32 fn_8002C7CC_get(s32 i) {
 
 #pragma dont_inline reset
 #pragma optimization_level reset
-static inline u32 getVoiceAddr(s32 idx) {
-    u8 *rec;
-    u16 v;
-    u32 val;
-
-    if (idx >= 0x37) {
-        return 0;
-    }
-    rec = ((u8 *)lbl_80236930) + idx * 0x254;
-    v = *(u16 *)(rec + 0x10);
-    val = v;
-    if ((s32)v >= 0x80) {
-        val = v - 0x80;
-    }
-    if (v >= 0x80U) {
-        val += *(u16 *)(rec + 0x20) << 16;
-    }
-    return val;
-}
-
 /* Order for the voices of the console: what to change, on which channel and the value. */
 #define channels8002C860 ((SndChannel8002C860 *)lbl_80236930)
 #define orders8002C860 ((VoiceOrder8002C860 *)gSoundVoiceOrders)
-static inline u32 wave8002C860(s32 index) {
-    u32 wave = channels8002C860[index].wave;
-    if ((s32)channels8002C860[index].wave >= 0x80) {
-        wave = channels8002C860[index].wave - 0x80;
-    }
-    if (channels8002C860[index].wave >= 0x80) {
-        wave += channels8002C860[index].bank << 16;
-    }
-    return wave;
-}
-static inline void order8002C860(s32 kind, s32 index, u32 value) {
-    s32 n = gSoundVoiceOrderCount;
-    if (n < 0x200) {
-        gSoundVoiceOrderCount = n + 1;
-        orders8002C860[n].kind = kind;
-        orders8002C860[n].channel = index;
-        orders8002C860[n].value = value;
-        orders8002C860[n].time = lbl_8031BCB8;
-    }
-}
-static inline void start8002C860(s32 index) {
-    if (index < 0x37) {
-        order8002C860(4, index, wave8002C860(index));
-    }
-}
-static inline s32 valid8002C860(s32 index) {
-    return index < 0x37;
-}
 #pragma push
 /* Leaves the order that gives a channel its wave, and marks the channel as busy. */
 
@@ -2640,20 +2530,6 @@ extern struct VoiceSlot {
     s32 count;
 } lbl_8029BF80[4];
 
-static inline void VoicePath(char *buf, char *name, s32 alt) {
-    s32 len;
-    if (name == NULL) {
-        return;
-    }
-    if (alt == 0) {
-        strcpy(buf, gSoundDir);
-    } else {
-        strcpy(buf, gSoundDirAlt);
-    }
-    len = strlen(buf);
-    strcpy(buf + len, name);
-}
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
@@ -2668,23 +2544,7 @@ static inline void VoicePath(char *buf, char *name, s32 alt) {
 
 #pragma auto_inline reset
 
-static inline s32 VoiceBankOffset(VoiceBankDesc *table, s32 i) {
-    return table != NULL ? table[i].offset : 0;
-}
-
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
-
-static inline void VoiceWorkPath(VoiceWork *w, char *buf, char *name, s32 alt) {
-    if (name == NULL) {
-        return;
-    }
-    if (alt == 0) {
-        strcpy(buf, w->dir0);
-    } else {
-        strcpy(buf, w->dir1);
-    }
-    strcpy(buf + strlen(buf), name);
-}
 
 #pragma auto_inline off
 
@@ -2753,54 +2613,6 @@ typedef struct PhraseStream {
     void *dst[4];
 } PhraseStream;
 
-static inline s32 PhraseCategory(s32 id) {
-    if (id == 0) return 0;
-    if ((u32)(id - 0x3c00) <= 0x1d5U) return 0;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) return 1;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) return 2;
-    return 0;
-}
-
-static inline s32 PhraseLocal(s32 id) {
-    s32 base = id;
-    if ((u32)(id - 0x3c00) <= 0x1d5U) base = 0x3c00;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) base = 0x3c00;
-    if ((u32)(id - 0x3c00) <= 0x3ffU) base = 0x3c00;
-    return id - base;
-}
-
-static inline s32 PhrasePos(s32 id) {
-    u16 *ptr;
-    s32 loc;
-    s32 c2;
-    s32 *tbl;
-    s32 i;
-    c2 = PhraseCategory(id);
-    loc = PhraseLocal(id);
-    ptr = lbl_8029BF80[c2].ptr;
-    if (ptr == NULL) {
-        return 0;
-    } else {
-        tbl = lbl_8029BFA0[c2];
-        for (i = 0; i < 0x20; i++) {
-            if ((tbl[i + 1] & 0xFFFFFF) > loc) {
-                break;
-            }
-        }
-        return ptr[loc] + (i << 16);
-    }
-}
-
-static inline void PhraseSplit(s32 id, s32 *cat, s32 *local) {
-    *cat = PhraseCategory(id);
-    *local = PhraseLocal(id);
-}
-
-static inline void PhraseSplitR(s32 id, s32 *local, s32 *cat) {
-    *local = PhraseLocal(id);
-    *cat = PhraseCategory(id);
-}
-
 extern s32 gSoundPaused;
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
@@ -2858,16 +2670,6 @@ typedef struct KssStream {
 /* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */
 typedef struct KssIndexEntry { s32 a; s32 b; } KssIndexEntry;
-static inline s32 KssStream_IndexReadBusy(KssStream *s) {
-    void KssStream_LoadIndexHeader(KssStream *, KssIndexEntry *);
-    if (DiscQueue_GetRequestState(DiscQueue_Get(), s->indexRead) != 0) return 1;
-    DiscQueue_CancelHandle(DiscQueue_Get(), &s->indexRead);
-    s->f8cc = 0;
-    *(s32 *)(s->f8e8 + s->f8e0 * 8) = s->f8d8;
-    KssStream_LoadIndexHeader(s, (KssIndexEntry *)(s->f8e4 + (s->f8e0 << 11)) + s->f8d4);
-    return 0;
-}
-
 #pragma auto_inline off
 
 #pragma dont_inline on

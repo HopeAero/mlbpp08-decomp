@@ -118,7 +118,7 @@ extern "C" void DepthClear_Draw(void *arg0) {
     f32 top = -1.0f + 2.0f * self->top;
     f32 right = -1.0f + 2.0f * self->right;
     f32 bottom = -1.0f + 2.0f * self->bottom;
-    f32 depth = -(fn_80044A50(gGraphics) - 10.0f);
+    f32 depth = -(Gfx_GetMaxDepth(gGraphics) - 10.0f);
     Mtx44_8000B5D8 savedProjection;
     Mtx34_8000B5D8 savedModelView;
     Mtx34_8000B5D8 savedView;
@@ -147,8 +147,8 @@ extern "C" void DepthClear_Draw(void *arg0) {
 
     C_MTXOrtho(&ortho, -1.0f, 1.0f, -1.0f, 1.0f, 0.0f, 16777215.0f);
     Gfx_SetProjection((void *)gGraphics, &ortho);
-    fn_80045DF8((void *)gGraphics, &gMtxIdentity);
-    fn_80046030((void *)gGraphics, &gMtxIdentity);
+    Gfx_SetViewMatrix((void *)gGraphics, &gMtxIdentity);
+    Gfx_SetModelMatrix((void *)gGraphics, &gMtxIdentity);
     Gfx_SetColorUpdate((void *)gGraphics, 0);
     Gfx_SetAlphaUpdate((void *)gGraphics, 0);
     Gfx_SetZCompLoc((void *)gGraphics, 0);
@@ -164,7 +164,7 @@ extern "C" void DepthClear_Draw(void *arg0) {
     black.b = 0;
     black.a = 255;
     SetTevColor_8000B5D8(1, black);
-    fn_800451D8((void *)gGraphics);
+    Gfx_ClearTevMode((void *)gGraphics);
     Gfx_SetColorChannels((void *)gGraphics, 1);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
@@ -183,8 +183,8 @@ extern "C" void DepthClear_Draw(void *arg0) {
     Vertex_8000B5D8(left, top, depth);
 
     Gfx_SetProjection((void *)gGraphics, &savedProjection);
-    fn_80045DF8((void *)gGraphics, &savedModelView);
-    fn_80046030((void *)gGraphics, &savedView);
+    Gfx_SetViewMatrix((void *)gGraphics, &savedModelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &savedView);
     Gfx_SetColorUpdate((void *)gGraphics, colorUpdate);
     Gfx_SetAlphaUpdate((void *)gGraphics, alphaUpdate);
     Gfx_SetClipMode((void *)gGraphics, clipMode);

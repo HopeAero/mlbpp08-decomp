@@ -16,41 +16,15 @@ struct VRef8001C894 {
     int pad;
     int ref;
 };
-static inline void CallVf08_8001C224(void *o) { ((VObj8001C360 *)o)->vf08(); }
 #pragma cplusplus reset
 
 typedef struct { u8 r, g, b, a; } Color8001C414;
-
-static inline Color8001C414 Color8001C414_FromU32(u32 v) {
-    Color8001C414 c;
-    c.r = v >> 24;
-    c.g = v >> 16;
-    c.b = v >> 8;
-    c.a = v;
-    return c;
-}
 
 u32 Color_GetBytes(void *c);
 void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 
 extern u8 gQuadTypeId[8];
 extern void *lbl_80146990[];
-static inline void SetColor8001C224(u8 *arg0, int arg1, void *arg2) {
-    Color8001C414 c;
-    Color8001C414 *s;
-    u32 v = Color_GetBytes(arg2);
-    u8 *p;
-    s = &c;
-    p = arg0 + arg1 * 4;
-    c.r = v >> 24;
-    c.g = v >> 16;
-    p[0xEC] = s->r;
-    p[0xED] = s->g;
-    c.b = v >> 8;
-    c.a = v;
-    p[0xEE] = c.b;
-    p[0xEF] = c.a;
-}
 int Quad_TryCast(int arg0, void *arg1, int *arg2) {
     if (arg1 == gQuadTypeId) {
         *arg2 = arg0;
@@ -152,7 +126,6 @@ void Quad_SetRect(f32 *__restrict arg0, f32 *__restrict arg1) {
 }
 
 struct Quad8001C414 { u8 pad[0xEC]; Color8001C414 color[4]; };
-static inline void Put_8001C414(Color8001C414 *d, const Color8001C414 *s) { d->r = s->r; d->g = s->g; d->b = s->b; d->a = s->a; }
 #pragma push
 #pragma ppc_iro_level 0
 void Quad_SetCornerColor(u8 *arg0, int arg1, void *arg2) {
@@ -288,8 +261,8 @@ void Quad_Draw(void *arg0) {
     Vertex_8001C4BC(corners.z, corners.w, z);
     Color_8001C4BC(self->color[3].r, self->color[3].g, self->color[3].b, self->color[3].a);
     Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80045DF8((void *)gGraphics, &modelView);
-    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
     Gfx_SetViewport((void *)gGraphics, &viewport);
     Gfx_SetVertexColor((void *)gGraphics, 0);
 }

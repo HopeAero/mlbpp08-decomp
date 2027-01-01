@@ -199,7 +199,7 @@ void BuiltinText_Draw(void *arg0) {
     Gfx_ResetTevStages((void *)gGraphics);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_800451D8((void *)gGraphics);
+    Gfx_ClearTevMode((void *)gGraphics);
     stage = Gfx_AddTevStage((void *)gGraphics);
     GXSetTevOrder(stage, texCoord, texMap, 4);
     GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
@@ -246,8 +246,8 @@ void BuiltinText_Draw(void *arg0) {
         }
     }
     Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80045DF8((void *)gGraphics, &modelView);
-    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
     Gfx_SetViewport((void *)gGraphics, &viewport);
     RenderState_Use(0);
 }

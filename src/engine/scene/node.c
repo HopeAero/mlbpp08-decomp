@@ -127,13 +127,13 @@ void FrameEffect_Apply(void *arg0) {
     extern void Gfx_ResetTexMaps(void *);
     extern s32 Gfx_AddTexMap(void *);
     extern void Gfx_ResetTexCoords(void *);
-    extern void fn_80044BCC(s32);
+    extern void Gfx_SetMovieTev(s32);
     extern void Gfx_SetLighting(void *, s32);
     extern void Gfx_SetViewport(void *, void *);
     extern s32 Gfx_GetViewport(s32);
-    extern void fn_80045DF8(void *, void *);
+    extern void Gfx_SetViewMatrix(void *, void *);
     extern void Gfx_SetProjection(void *, void *);
-    extern void fn_80046030(void *, void *);
+    extern void Gfx_SetModelMatrix(void *, void *);
     extern void Gfx_SetScreenCamera(void *);
     extern void Gfx_DrawTexturedRect(s32, Rect_80011F00 *, Rect_80011F00 *, f32 *, f32, s32);
     extern void Gfx_SetZMode(void *, u8, s32, u8);
@@ -181,7 +181,7 @@ void FrameEffect_Apply(void *arg0) {
     Gfx_ResetTexCoords((void *)gGraphics);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     Gfx_SetLighting((void *)gGraphics, 0);
-    fn_80044BCC(gGraphics);
+    Gfx_SetMovieTev(gGraphics);
     Gfx_AddTevColorStage((void *)gGraphics);
     colorMap = Gfx_AddTexMap((void *)gGraphics);
     lumaMap = Gfx_AddTexMap((void *)gGraphics);
@@ -211,8 +211,8 @@ void FrameEffect_Apply(void *arg0) {
     Gfx_SetScreenCamera((void *)gGraphics);
     Gfx_DrawTexturedRect(gGraphics, &screen, &uv, self->color, zero, 0);
     Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80045DF8((void *)gGraphics, &modelView);
-    fn_80046030((void *)gGraphics, &view);
+    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
+    Gfx_SetModelMatrix((void *)gGraphics, &view);
     Gfx_SetViewport((void *)gGraphics, &viewport);
     Gfx_SetZCompare((void *)gGraphics, (s32)zEnable);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
