@@ -10,7 +10,7 @@ extern "C" {
 
 void *FileData_GetAddress(s32, s32);
 s32 FileData_GetOffset(s32, s32);
-void *FileData_LoadMaterials(s32, s32);
+void *FileData_LoadShape(s32, s32);
 void *FileData_LoadTexture(s32, s32);
 void *FileData_LoadPalette(s32, s32);
 void TextureSwap_Init(void *);

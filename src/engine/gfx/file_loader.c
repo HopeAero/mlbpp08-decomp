@@ -1,5 +1,6 @@
 /* Functions from 0x80042730 to 0x8004403C. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/types.h"
 #include "engine/2d/pane.h"
 #include "unk8003E330.h"
@@ -485,7 +486,7 @@ void FileLoader_FreeCancelled(void *arg0) {
 /* Releases every file and reloads the table of the disc archive. */
 s32 FileLoader_Start(void *arg0) {
     extern void FileLoader_Release(s32, s32);
-    extern s32 Project_Load(s32, void *);
+    extern s32 Project_Load(s32, char *);
     extern u8 lbl_80155DD0[];
     u8 *p = arg0;
     if (p[0x19] != 0) {
@@ -497,7 +498,7 @@ s32 FileLoader_Start(void *arg0) {
         }
         p[0x19] = 0;
     }
-    if (Project_Load(1, lbl_80155DD0) == 0) {
+    if (Project_Load(1, (char *)lbl_80155DD0) == 0) {
         return 0;
     }
     p[0x19] = 1;
@@ -520,11 +521,10 @@ s32 FileLoader_Request(void *arg0_, s32 arg1) {
 #pragma function_align 4
 /* One file request: read from the disc archive into a buffer, shared by id. */
 typedef struct Flags_800432A4 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_800432A4;
-typedef struct Entry_800432A4 { u8 pad0[4]; char *path; u8 pad8[0x18 - 8]; u32 size; } Entry_800432A4;
 typedef struct Request_800432A4 {
     struct Request_800432A4 *prev;
     struct Request_800432A4 *next;
-    Entry_800432A4 *entry;
+    ProjectEntry *entry;
     u8 file[0x48 - 0xC];
     s16 state;
     Flags_800432A4 flags;
@@ -608,14 +608,14 @@ static inline void Release_800432A4(Loader_800432A4 *p, Request_800432A4 *n) {
 /* Asks for a file by id; the buffer comes from one of the two heaps and is freed with the request. */
 s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     extern u8 gMem1Heap[];
-    s32 Project_GetEntry(u32);
+    ProjectEntry *Project_GetEntry(u32);
     s32 Project_IsPacked(void);
-    s32 Project_GetPath(void);
+    char *Project_GetPath(void);
     s32 Project_FindSector(u32, s32);
     void DCFlushRange(void *, u32);
     Loader_800432A4 *p = (Loader_800432A4 *)arg0;
     Request_800432A4 *n;
-    Entry_800432A4 *entry;
+    ProjectEntry *entry;
     u32 size;
 
     if (p->running == 0) return 0;
@@ -624,7 +624,7 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
         n->refs++;
         return 1;
     }
-    entry = (Entry_800432A4 *)Project_GetEntry(id);
+    entry = Project_GetEntry(id);
     if (entry == 0) return 0;
     Project_IsPacked();
     n = Take_800432A4(p);
@@ -633,7 +633,7 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
     n->entry = entry;
     n->id = id;
     if (Project_IsPacked() != 0) {
-        n->path = (char *)Project_GetPath();
+        n->path = Project_GetPath();
     } else {
         n->path = entry->path;
     }
@@ -670,11 +670,10 @@ s32 FileLoader_RequestOnHeap(s32 arg0, s32 id, s32 heap) {
 #pragma function_align 4
 /* One file request: read from the disc archive into a buffer, shared by id. */
 typedef struct Flags_80043718 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_80043718;
-typedef struct Entry_80043718 { u8 pad0[4]; char *path; u8 pad8[0x18 - 8]; u32 size; } Entry_80043718;
 typedef struct Request_80043718 {
     struct Request_80043718 *prev;
     struct Request_80043718 *next;
-    Entry_80043718 *entry;
+    ProjectEntry *entry;
     u8 file[0x48 - 0xC];
     s16 state;
     Flags_80043718 flags;
@@ -748,14 +747,14 @@ static inline void Queue_80043718(Loader_80043718 *p, Request_80043718 *n) {
 /* Asks for a file by id, to be read into the caller's buffer. */
 s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     u32 size = (u32)size_;
-    s32 Project_GetEntry(u32);
+    ProjectEntry *Project_GetEntry(u32);
     s32 Project_IsPacked(void);
-    s32 Project_GetPath(void);
+    char *Project_GetPath(void);
     s32 Project_FindSector(u32, s32);
     void DCFlushRange(void *, u32);
     Loader_80043718 *p = (Loader_80043718 *)arg0;
     Request_80043718 *n;
-    Entry_80043718 *entry;
+    ProjectEntry *entry;
 
     if (p->running == 0) return 0;
     if (buffer == 0 || size == 0) return 0;
@@ -765,7 +764,7 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
         n->refs++;
         return 1;
     }
-    entry = (Entry_80043718 *)Project_GetEntry(id);
+    entry = Project_GetEntry(id);
     if (entry == 0) return 0;
     Project_IsPacked();
     if (size < entry->size) return 0;
@@ -774,7 +773,7 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
     n->entry = entry;
     n->id = id;
     if (Project_IsPacked() != 0) {
-        n->path = (char *)Project_GetPath();
+        n->path = Project_GetPath();
     } else {
         n->path = entry->path;
     }
@@ -799,11 +798,11 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
 #pragma function_align 4
 /* One file request: read from the disc archive into a buffer, shared by id. */
 typedef struct Flags_80043AA4 { u8 ownsBuffer : 1; u8 rest : 7; } Flags_80043AA4;
-typedef struct Entry_80043AA4 { u8 pad0[4]; char *path; u8 pad8[0x18 - 8]; u32 size; } Entry_80043AA4;
+
 typedef struct Request_80043AA4 {
     struct Request_80043AA4 *prev;
     struct Request_80043AA4 *next;
-    Entry_80043AA4 *entry;
+    ProjectEntry *entry;
     u8 file[0x48 - 0xC];
     s16 state;
     Flags_80043AA4 flags;
@@ -998,8 +997,8 @@ s32 FileLoader_GetBuffer(void *arg0, u32 arg1) {
 
 /* Size rounded up to whole disc sectors of 2048 bytes. */
 s32 FileLoader_GetFileSize(void *arg0, s32 arg1) {
-    s32 fn_80059B50(s32);
-    return fn_80059B50(arg1) << 11;
+    s32 Project_GetSectorCount(s32);
+    return Project_GetSectorCount(arg1) << 11;
 }
 
 void FileLoader_OnReadDone(s32 arg0) {

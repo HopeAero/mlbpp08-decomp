@@ -3,6 +3,7 @@
 #define ENGINE_GFX_TEXTURE_SCROLL_H
 
 #include "common.h"
+#include "engine/file/file_format.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,7 +22,7 @@ void *fn_80018960(void *, s32);
 void Node_InsertAt_80018A04(void *, void *, s32);
 void PackFile_Init(void *);
 void *PackFile_Destroy(void *, s32);
-s32 PackFile_Open(void *, void *, s32);
+s32 PackFile_Open(void *, PackHeader *, s32);
 
 #ifdef __cplusplus
 }

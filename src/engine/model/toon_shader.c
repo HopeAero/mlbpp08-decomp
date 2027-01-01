@@ -1,5 +1,6 @@
 /* Functions from 0x8000E198 to 0x8000EA7C, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/memory.h"
 #include "VObj80060B68.h"
 #include "engine/math/mtx.h"
@@ -23,22 +24,7 @@ typedef struct {
     u8 unkC[28];
 } Unk8000E2B4Texture;
 extern Unk8000E2B4Texture gToonRampTexture[1];
-typedef struct {
-    s16 unk0;
-    u8 pad2[0x1A];
-    s16 unk1C;
-    s16 unk1E;
-    u8 pad20[0x2C];
-} Unk8000E3E8Entry;
-typedef struct {
-    u8 pad0[0x14];
-    Unk8000E3E8Entry* unk14;
-} Unk8031AFC8;
-typedef struct {
-    u16 unk0;
-    s16 unk2;
-} Unk8000E3E8Item;
-extern Unk8031AFC8* gModelRenderModel;
+extern GeometryData* gModelRenderModel;
 extern s32 lbl_8031A064;
 
 extern void *DefaultRender_Destroy(void *, s32);
@@ -123,18 +109,18 @@ extern void GXSetTevColorIn(s32, s32, s32, s32, s32);
 extern void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 extern void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 #pragma cplusplus on
-extern "C" void ToonShader_SetSurface(void* self, const Unk8000E3E8Item* item) {
-    if (item->unk2 >= 0) {
-        Unk8000E3E8Entry* entry = &gModelRenderModel->unk14[item->unk2];
+extern "C" void ToonShader_SetSurface(void* self, const MaterialData *material) {
+    if (material->textureUse >= 0) {
+        TextureUse *use = &gModelRenderModel->textureUses[material->textureUse];
         s32 first = 0;
         s32 second = 0;
-        s32 id = entry->unk0;
+        s32 id = use->texture;
         s32 stage;
 
-        if (entry->unk1C > 1) {
+        if (use->wrapS > 1) {
             first = 1;
         }
-        if (entry->unk1E > 1) {
+        if (use->wrapT > 1) {
             second = 1;
         }
         Gfx_SetTextureWrap(gGraphics, first, second);

@@ -1,5 +1,6 @@
 /* Functions from 0x8000BBFC to 0x8000DC78. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/gfx/gfx.h"
 #include "engine/file/types.h"
 #include "engine/system/engine.h"
@@ -180,61 +181,35 @@ u8 lbl_80145FA0[56] = {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma always_inline on
-typedef struct TextureHead_8000BE08 {
-    s32 size;
-    s32 format;
-    s32 pixels;
-    s32 unkC;
-} TextureHead_8000BE08;
-typedef struct Texture_8000BE08 {
-    s32 size;
-    s32 format;
-    s32 pixels;
-    s32 wrapS;
-    s32 wrapT;
-    s32 minFilter;
-    s32 magFilter;
-} Texture_8000BE08;
-typedef struct TextureSlot_8000BE08 {
-    Texture_8000BE08 *texture;
-    s32 unk4;
-} TextureSlot_8000BE08;
-typedef struct Block_8000BE08 {
-    s32 unk0;
-    s32 unk4;
-    TextureSlot_8000BE08 *textures;
-    TextureSlot_8000BE08 *palettes;
-    s32 unk10[6];
-} Block_8000BE08;
 /* tables of {code in the file, GX constant}: palette formats, wrap modes, filters */
-static inline void FixTexture_8000BE08(s32 file, Texture_8000BE08 *t) {
+static inline void FixTexture_8000BE08(s32 file, TextureData *t) {
     s32 KeyTable_Find(void *, s32);
     extern const u8 lbl_80129EE0[112];
-    t->pixels = (s32)FileData_GetAddress(file, t->pixels);
+    t->pixels = FileData_GetAddress(file, (s32)t->pixels);
     t->format = KeyTable_Find((void *)lbl_80129EE0, t->format);
     t->wrapS = KeyTable_Find(lbl_80145F80, t->wrapS);
     t->wrapT = KeyTable_Find(lbl_80145F80, t->wrapT);
     t->minFilter = KeyTable_Find(lbl_80145FA0, t->minFilter);
     t->magFilter = KeyTable_Find(lbl_80145FA0, t->magFilter);
 }
-static inline Texture_8000BE08 *LoadTexture_8000BE08(s32 file, s32 offset) {
-    Texture_8000BE08 *t = FileData_GetAddress(file, offset);
+static inline TextureData *LoadTexture_8000BE08(s32 file, s32 offset) {
+    TextureData *t = FileData_GetAddress(file, offset);
     if (t != 0) {
         FixTexture_8000BE08(file, t);
     }
     return t;
 }
-static inline Texture_8000BE08 *LoadPalette_8000BE08(s32 file, s32 offset) {
+static inline TextureData *LoadPalette_8000BE08(s32 file, s32 offset) {
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
     s32 Texture_IsImageFormat(void *);
-    Texture_8000BE08 *t = FileData_GetAddress(file, offset);
+    TextureData *t = FileData_GetAddress(file, offset);
     if (t != 0) {
-        TextureHead_8000BE08 head = *(TextureHead_8000BE08 *)t;
-        head.pixels = (s32)FileData_GetAddress(file, t->pixels);
+        PaletteData head = *(PaletteData *)t;
+        head.colors = FileData_GetAddress(file, (s32)t->pixels);
         head.format = KeyTable_Find(lbl_80145F60, t->format);
         if (Texture_IsPaletteFormat(&head) != 0) {
-            t->pixels = (s32)FileData_GetAddress(file, t->pixels);
+            t->pixels = FileData_GetAddress(file, (s32)t->pixels);
             t->format = KeyTable_Find(lbl_80145F60, t->format);
         } else if (Texture_IsImageFormat(&head) != 0) {
             t = LoadTexture_8000BE08(file, (s32)t);
@@ -242,9 +217,9 @@ static inline Texture_8000BE08 *LoadPalette_8000BE08(s32 file, s32 offset) {
     }
     return t;
 }
-static inline TextureSlot_8000BE08 *LoadTextures_8000BE08(s32 file, s32 offset) {
-    TextureSlot_8000BE08 *slots = FileData_GetAddress(file, offset);
-    TextureSlot_8000BE08 *slot;
+static inline TextureRef *LoadTextures_8000BE08(s32 file, s32 offset) {
+    TextureRef *slots = FileData_GetAddress(file, offset);
+    TextureRef *slot;
     if (slots == 0) {
         return 0;
     }
@@ -253,94 +228,90 @@ static inline TextureSlot_8000BE08 *LoadTextures_8000BE08(s32 file, s32 offset) 
     }
     return slots;
 }
-void *FileData_LoadMaterials(s32 file, s32 offset) {
-    void *fn_8000C18C(void *, void *);
+void *FileData_LoadShape(s32 file, s32 offset) {
+    void *FileData_LoadGeometry(void *, void *);
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
     s32 Texture_IsImageFormat(void *);
-    Texture_8000BE08 *t;
-    TextureSlot_8000BE08 *slot;
-    TextureSlot_8000BE08 *slots;
-    Block_8000BE08 *block;
+    TextureData *t;
+    PaletteRef *slot;
+    PaletteRef *slots;
+    ShapeData *block;
     block = FileData_GetAddress(file, offset);
     if (block != 0) {
-        block->unk4 = (s32)fn_8000C18C((void *)file, (void *)block->unk4);
+        block->geometry = FileData_LoadGeometry((void *)file, block->geometry);
         block->textures = LoadTextures_8000BE08(file, (s32)block->textures);
         slots = FileData_GetAddress(file, (s32)block->palettes);
         if (slots == 0) {
             slots = 0;
         } else {
-            for (slot = slots; slot->texture != 0; slot++) {
-                t = LoadPalette_8000BE08(file, (s32)slot->texture);
-                slot->texture = t;
+            for (slot = slots; slot->palette != 0; slot++) {
+                t = LoadPalette_8000BE08(file, (s32)slot->palette);
+                slot->palette = (PaletteData *)t;
             }
         }
         block->palettes = slots;
-        block->unk10[2] = (s32)FileData_GetAddress(file, block->unk10[2]);
-        block->unk10[3] = (s32)FileData_GetAddress(file, block->unk10[3]);
-        block->unk10[4] = (s32)FileData_GetAddress(file, block->unk10[4]);
-        block->unk10[5] = (s32)FileData_GetAddress(file, block->unk10[5]);
-        block->unk10[0] = (s32)FileData_GetAddress(file, block->unk10[0]);
-        block->unk10[1] = (s32)FileData_GetAddress(file, block->unk10[1]);
+        block->boneLinks = FileData_GetAddress(file, (s32)block->boneLinks);
+        block->restMatrices = FileData_GetAddress(file, (s32)block->restMatrices);
+        block->influences = FileData_GetAddress(file, (s32)block->influences);
+        block->unk24 = FileData_GetAddress(file, (s32)block->unk24);
+        block->restPlaces = FileData_GetAddress(file, (s32)block->restPlaces);
+        block->restScales = FileData_GetAddress(file, (s32)block->restScales);
     }
     return block;
 }
 #pragma pop
 
 void *FileData_LoadMotion(s32 arg0, u32 arg1) {
-    void *p = FileData_GetAddress(arg0, arg1);
+    MotionData *p = FileData_GetAddress(arg0, arg1);
     if (p != 0) {
-        M2C_FIELD(p, s32 *, 0x10) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x10));
-        M2C_FIELD(p, s32 *, 0x18) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x18));
-        M2C_FIELD(p, s32 *, 0x1c) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x1c));
-        M2C_FIELD(p, s32 *, 0x24) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x24));
-        M2C_FIELD(p, s32 *, 0x2c) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x2c));
-        M2C_FIELD(p, s32 *, 0x34) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x34));
-        M2C_FIELD(p, s32 *, 0x3c) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x3c));
-        M2C_FIELD(p, s32 *, 0x40) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 0x40));
+        p->keyTimes = FileData_GetAddress(arg0, (s32)p->keyTimes);
+        p->bones = FileData_GetAddress(arg0, (s32)p->bones);
+        p->rotationKeys = FileData_GetAddress(arg0, (s32)p->rotationKeys);
+        p->placeBones = FileData_GetAddress(arg0, (s32)p->placeBones);
+        p->placeKeys = FileData_GetAddress(arg0, (s32)p->placeKeys);
+        p->scaleBones = FileData_GetAddress(arg0, (s32)p->scaleBones);
+        p->scaleKeys = FileData_GetAddress(arg0, (s32)p->scaleKeys);
+        p->boneLinks = FileData_GetAddress(arg0, (s32)p->boneLinks);
     }
     return p;
 }
-typedef struct { u8 pad0[8]; void *p8; void *pC; void *p10; void *p14; void *p18; } CC18C;
-typedef struct { s16 pad0; s16 num; CC18C *items; } BC18C;
-typedef struct { s16 num; s16 pad2; BC18C *items; u8 pad8[4]; } AC18C;
-typedef struct { u32 numA; AC18C *a; u32 numB; void **b; u32 pad10; void *c; u32 pad18; void *d; } DC18C;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
-void *fn_8000C18C(void *base, void *data) {
-    DC18C *p = (DC18C *)FileData_GetAddress((s32)base, (s32)data);
+void *FileData_LoadGeometry(void *base, void *data) {
+    GeometryData *p = (GeometryData *)FileData_GetAddress((s32)base, (s32)data);
     u32 n;
     u32 i;
-    AC18C *a;
+    MeshGroup *group;
     s32 j;
-    BC18C *b;
+    MeshData *mesh;
     s32 k;
-    CC18C *c;
+    MeshPart *part;
 
     if (p == NULL) {
         return NULL;
     }
-    p->a = (AC18C *)FileData_GetAddress((s32)base, (s32)p->a);
-    p->b = (void **)FileData_GetAddress((s32)base, (s32)p->b);
-    p->c = FileData_GetAddress((s32)base, (s32)p->c);
-    p->d = FileData_GetAddress((s32)base, (s32)p->d);
-    for (n = 0; n < p->numB; n++) {
-        p->b[n] = FileData_GetAddress((s32)base, (s32)p->b[n]);
+    p->groups = (MeshGroup *)FileData_GetAddress((s32)base, (s32)p->groups);
+    p->matrixLists = (void **)FileData_GetAddress((s32)base, (s32)p->matrixLists);
+    p->textureUses = FileData_GetAddress((s32)base, (s32)p->textureUses);
+    p->materials = FileData_GetAddress((s32)base, (s32)p->materials);
+    for (n = 0; n < p->matrixListCount; n++) {
+        p->matrixLists[n] = FileData_GetAddress((s32)base, (s32)p->matrixLists[n]);
     }
-    for (i = 0; i < p->numA; i++) {
-        a = &p->a[i];
-        a->items = (BC18C *)FileData_GetAddress((s32)base, (s32)a->items);
-        for (j = 0; j < a->num; j++) {
-            b = &a->items[j];
-            b->items = (CC18C *)FileData_GetAddress((s32)base, (s32)b->items);
-            for (k = 0; k < b->num; k++) {
-                c = &b->items[k];
-                c->p8 = FileData_GetAddress((s32)base, (s32)c->p8);
-                c->pC = FileData_GetAddress((s32)base, (s32)c->pC);
-                c->p10 = FileData_GetAddress((s32)base, (s32)c->p10);
-                c->p14 = FileData_GetAddress((s32)base, (s32)c->p14);
-                c->p18 = FileData_GetAddress((s32)base, (s32)c->p18);
+    for (i = 0; i < p->groupCount; i++) {
+        group = &p->groups[i];
+        group->meshes = (MeshData *)FileData_GetAddress((s32)base, (s32)group->meshes);
+        for (j = 0; j < group->count; j++) {
+            mesh = &group->meshes[j];
+            mesh->parts = (MeshPart *)FileData_GetAddress((s32)base, (s32)mesh->parts);
+            for (k = 0; k < mesh->partCount; k++) {
+                part = &mesh->parts[k];
+                part->list = FileData_GetAddress((s32)base, (s32)part->list);
+                part->positions = FileData_GetAddress((s32)base, (s32)part->positions);
+                part->normals = FileData_GetAddress((s32)base, (s32)part->normals);
+                part->colors = FileData_GetAddress((s32)base, (s32)part->colors);
+                part->texCoords = FileData_GetAddress((s32)base, (s32)part->texCoords);
             }
         }
     }
@@ -353,14 +324,14 @@ void *FileData_LoadTexture(s32 arg0, s32 arg1) {
     extern const u8 lbl_80129EE0[112];
     extern u8 lbl_80145F80[32];
     extern u8 lbl_80145FA0[56];
-    void *p = FileData_GetAddress(arg0, arg1);
+    TextureData *p = FileData_GetAddress(arg0, arg1);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 4) = KeyTable_Find((void *)lbl_80129EE0, M2C_FIELD(p, s32 *, 4));
-        M2C_FIELD(p, s32 *, 0xC) = KeyTable_Find(lbl_80145F80, M2C_FIELD(p, s32 *, 0xC));
-        M2C_FIELD(p, s32 *, 0x10) = KeyTable_Find(lbl_80145F80, M2C_FIELD(p, s32 *, 0x10));
-        M2C_FIELD(p, s32 *, 0x14) = KeyTable_Find(lbl_80145FA0, M2C_FIELD(p, s32 *, 0x14));
-        M2C_FIELD(p, s32 *, 0x18) = KeyTable_Find(lbl_80145FA0, M2C_FIELD(p, s32 *, 0x18));
+        p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+        p->format = KeyTable_Find((void *)lbl_80129EE0, p->format);
+        p->wrapS = KeyTable_Find(lbl_80145F80, p->wrapS);
+        p->wrapT = KeyTable_Find(lbl_80145F80, p->wrapT);
+        p->minFilter = KeyTable_Find(lbl_80145FA0, p->minFilter);
+        p->magFilter = KeyTable_Find(lbl_80145FA0, p->magFilter);
     }
     return p;
 }
@@ -373,23 +344,23 @@ void *FileData_LoadPalette(s32 arg0, s32 arg1) {
     s32 Texture_IsImageFormat(void *);
     extern const u8 lbl_80129EE0[112];
     typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Head;
-    void *p = FileData_GetAddress(arg0, arg1);
+    TextureData *p = FileData_GetAddress(arg0, arg1);
     if (p != NULL) {
         Head head = *(Head *)p;
-        head.unk8 = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-        head.unk4 = KeyTable_Find(lbl_80145F60, M2C_FIELD(p, s32 *, 4));
+        head.unk8 = (s32)FileData_GetAddress(arg0, (s32)p->pixels);
+        head.unk4 = KeyTable_Find(lbl_80145F60, p->format);
         if (Texture_IsPaletteFormat(&head) != 0) {
-            M2C_FIELD(p, s32 *, 8) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-            M2C_FIELD(p, s32 *, 4) = KeyTable_Find(lbl_80145F60, M2C_FIELD(p, s32 *, 4));
+            p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+            p->format = KeyTable_Find(lbl_80145F60, p->format);
         } else if (Texture_IsImageFormat(&head) != 0) {
             p = FileData_GetAddress(arg0, (s32)p);
             if (p != NULL) {
-                M2C_FIELD(p, s32 *, 8) = (s32)FileData_GetAddress(arg0, M2C_FIELD(p, s32 *, 8));
-                M2C_FIELD(p, s32 *, 4) = KeyTable_Find((void *)lbl_80129EE0, M2C_FIELD(p, s32 *, 4));
-                M2C_FIELD(p, s32 *, 0xC) = KeyTable_Find(lbl_80145F80, M2C_FIELD(p, s32 *, 0xC));
-                M2C_FIELD(p, s32 *, 0x10) = KeyTable_Find(lbl_80145F80, M2C_FIELD(p, s32 *, 0x10));
-                M2C_FIELD(p, s32 *, 0x14) = KeyTable_Find(lbl_80145FA0, M2C_FIELD(p, s32 *, 0x14));
-                M2C_FIELD(p, s32 *, 0x18) = KeyTable_Find(lbl_80145FA0, M2C_FIELD(p, s32 *, 0x18));
+                p->pixels = FileData_GetAddress(arg0, (s32)p->pixels);
+                p->format = KeyTable_Find((void *)lbl_80129EE0, p->format);
+                p->wrapS = KeyTable_Find(lbl_80145F80, p->wrapS);
+                p->wrapT = KeyTable_Find(lbl_80145F80, p->wrapT);
+                p->minFilter = KeyTable_Find(lbl_80145FA0, p->minFilter);
+                p->magFilter = KeyTable_Find(lbl_80145FA0, p->magFilter);
             }
         }
     }
@@ -718,33 +689,6 @@ extern "C" void AdditiveShader_SetSurface(void *arg0, u8 *arg1) {
 #pragma pop
 #pragma cplusplus reset
 typedef struct Color_8000CD0C { f32 r, g, b, a; } Color_8000CD0C;
-typedef struct Mesh_8000CD0C {
-    s16 material;
-    s16 partCount;
-    void *parts;
-} Mesh_8000CD0C;
-typedef struct MeshGroup_8000CD0C {
-    s16 count;
-    Mesh_8000CD0C *meshes;
-    s32 unk8;
-} MeshGroup_8000CD0C;
-typedef struct Texture_8000CD0C { u8 pad0[0x4C]; } Texture_8000CD0C;
-typedef struct Material_8000CD0C {
-    s16 unk0;
-    s16 texture;
-    u8 pad4[0x14];
-    void *state;
-    u8 pad1C[0x18];
-} Material_8000CD0C;
-typedef struct Model_8000CD0C {
-    s32 groupCount;
-    MeshGroup_8000CD0C *groups;
-    u8 pad8[0xC];
-    Texture_8000CD0C *textures;
-    s32 unk18;
-    Material_8000CD0C *materials;
-    void *state;
-} Model_8000CD0C;
 typedef struct Shape_8000CD0C {
     u8 pad0[0x10];
     u8 *models;
@@ -758,7 +702,7 @@ public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(void *); virtual void vf2C(void *);
-    virtual void vf30(Material_8000CD0C *); virtual void vf34(Texture_8000CD0C *);
+    virtual void vf30(MaterialData *); virtual void vf34(TextureUse *);
     virtual void vf38();
     u8 pad4[0x14];
     Shape_8000CD0C *shape;
@@ -767,7 +711,7 @@ extern "C" {
 void AdditiveShader_UpdateReflection(ReflectModel_8000D770 *);
 void AdditiveShader_SetupTev(void *);
 extern s32 gReflectionTexCoord;
-extern Model_8000CD0C *gModelRenderModel;
+extern GeometryData *gModelRenderModel;
 extern f32 gReflectionColor[4];
 void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
@@ -776,7 +720,7 @@ void GXSetTexCoordBias(s32, s32, s32);
 /* Second pass: the model again with the reflection texture, added to what is there (no light, no depth write). */
 extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Handler_8000CD0C *self = (Handler_8000CD0C *)arg0;
-    Model_8000CD0C *model;
+    GeometryData *model;
     bool lighting;
     u8 zUpdate;
     s32 alphaComp0;
@@ -785,15 +729,15 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     u8 alphaRef1;
     s32 blendMode, blendSrc, blendDst, blendLogic;
     s32 flag205B, wrapS, wrapT;
-    void *state;
-    MeshGroup_8000CD0C *group;
+    u32 format;
+    MeshGroup *group;
     s32 groups;
-    Material_8000CD0C *lastMaterial;
-    Texture_8000CD0C *lastTexture;
+    MaterialData *lastMaterial;
+    TextureUse *lastTexture;
 
     AdditiveShader_UpdateReflection((ReflectModel_8000D770 *)arg0);
     AdditiveShader_SetupTev(self);
-    model = (Model_8000CD0C *)(self->shape->models + self->shape->current * self->shape->modelSize);
+    model = (GeometryData *)(self->shape->models + self->shape->current * self->shape->modelSize);
     gModelRenderModel = model;
     lighting = ((bool (*)(GfxState *))Gfx_IsLightingOn)(gGraphics); /* the original returned a bool */
     Gfx_SetLighting(gGraphics, 0);
@@ -824,25 +768,25 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Gfx_SetLinearFilter(gGraphics, 1);
     Gfx_SetTextureWrap(gGraphics, 0, 0);
 
-    state = model->state;
-    self->vf28(state);
-    self->vf2C(state);
+    format = model->vertexFormat;
+    self->vf28((void *)format);
+    self->vf2C((void *)format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
     for (groups = model->groupCount; groups > 0; groups--, group++) {
-        Mesh_8000CD0C *mesh = group->meshes;
+        MeshData *mesh = group->meshes;
         s32 meshes;
         for (meshes = group->count; meshes > 0; meshes--, mesh++) {
-            Material_8000CD0C *material = &model->materials[mesh->material];
+            MaterialData *material = &model->materials[mesh->material];
             if (lastMaterial != material) {
                 self->vf30(material);
-                if (state != material->state) {
-                    self->vf2C(state);
-                    state = material->state;
+                if (format != material->vertexFormat) {
+                    self->vf2C((void *)format);
+                    format = material->vertexFormat;
                 }
-                if (material->texture >= 0) {
-                    Texture_8000CD0C *texture = &model->textures[material->texture];
+                if (material->textureUse >= 0) {
+                    TextureUse *texture = &model->textureUses[material->textureUse];
                     if (lastTexture != texture) {
                         self->vf34(texture);
                         Gfx_SetTextured(gGraphics, 1);

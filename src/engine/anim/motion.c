@@ -1,5 +1,6 @@
 /* Functions from 0x8005B294 to 0x8005DD00, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/memory.h"
 #include "engine/anim/motion.h"
 #include "engine/math/vec.h"
@@ -360,27 +361,11 @@ typedef struct Skeleton_8005BFEC {
     s32 boneCount;
 } Skeleton_8005BFEC;
 
-typedef struct Motion_8005BFEC {
-    u32 flags;
-    s32 length;
-    s32 unk8;
-    s32 keyCount;
-    s16 *keyTimes;
-    s32 boneCount;
-    u8 *bones;
-    u32 *rotationKeys;
-    s32 translationCount;
-    u8 *translationBones;
-    f32 translationUnit;
-    s16 *translationKeys;
-    s32 scaleCount;
-} Motion_8005BFEC;
-
 /* a decoded key frame kept for the next call */
 typedef struct KeyCache_8005BFEC {
     s32 lastUse;
     u8 locked;
-    const Motion_8005BFEC *motion;
+    const MotionData *motion;
     s32 key;
     u8 unk10;
     u8 unk11;
@@ -428,14 +413,14 @@ static inline s32 NextUse_8005BFEC(void) {
     return gMotionCacheUse;
 }
 
-static inline s32 IsKey_8005BFEC(const KeyCache_8005BFEC *cache, const Motion_8005BFEC *motion, s32 key, const u16 *remap, s32 a, s32 b) {
+static inline s32 IsKey_8005BFEC(const KeyCache_8005BFEC *cache, const MotionData *motion, s32 key, const u16 *remap, s32 a, s32 b) {
     if (cache->lastUse != 0 && cache->motion == motion && cache->key == key && cache->remap == remap && cache->unk10 == a && cache->unk11 == b) {
         return 1;
     }
     return 0;
 }
 
-static inline KeyCache_8005BFEC *FindKey_8005BFEC(const Motion_8005BFEC *motion, s32 key, const u16 *remap, s32 a, s32 b) {
+static inline KeyCache_8005BFEC *FindKey_8005BFEC(const MotionData *motion, s32 key, const u16 *remap, s32 a, s32 b) {
     extern void *gMotionCaches;
     s32 i;
     GetCache_8005BFEC();
@@ -448,7 +433,7 @@ static inline KeyCache_8005BFEC *FindKey_8005BFEC(const Motion_8005BFEC *motion,
     return NULL;
 }
 
-static inline void SetKey_8005BFEC(KeyCache_8005BFEC *cache, const Motion_8005BFEC *motion, s32 key, const u16 *remap, s32 a, s32 b) {
+static inline void SetKey_8005BFEC(KeyCache_8005BFEC *cache, const MotionData *motion, s32 key, const u16 *remap, s32 a, s32 b) {
     cache->lastUse = NextUse_8005BFEC();
     cache->motion = motion;
     cache->key = key;
@@ -481,7 +466,7 @@ static inline u16 KeyAt_8005BFEC(const u16 *times, u16 count, f32 t) {
 }
 
 /* pose of a group of bones at time t: decodes the keys before and after it (or takes them from the cache) and blends them */
-void Motion_CalcPose(const Skeleton_8005BFEC *skeleton, const Motion_8005BFEC *motion, Pose_8005BFEC *pose, u16 *remap, f32 t) {
+void Motion_CalcPose(const Skeleton_8005BFEC *skeleton, const MotionData *motion, Pose_8005BFEC *pose, u16 *remap, f32 t) {
     u16 key0;
     u16 key1;
     f32 time0;
@@ -900,26 +885,6 @@ typedef struct Skeleton_8005D4C0 {
     s32 boneCount;
 } Skeleton_8005D4C0;
 
-/* key frames of a group of consecutive bones */
-typedef struct Motion_8005D4C0 {
-    u32 flags;
-    s32 length;
-    s32 unk8;
-    s32 keyCount;
-    s16 *keyTimes;
-    s32 boneCount;
-    u8 *bones;
-    u32 *rotationKeys;
-    s32 translationCount;
-    u8 *translationBones;
-    f32 translationUnit;
-    s16 *translationKeys;
-    s32 scaleCount;
-    u8 *scaleBones;
-    f32 scaleUnit;
-    s16 *scaleKeys;
-} Motion_8005D4C0;
-
 #pragma push
 #pragma fp_contract off
 #pragma function_align 4
@@ -988,7 +953,7 @@ void Motion_SlerpQuats(u8 *outBytes, u8 *q1Bytes, u8 *q2Bytes, s32 count, f32 t)
 #pragma pop
 
 /* Decodes key frame key of a motion into a pose: packed rotations, translations and scales (rest values for bones without keys). */
-void Motion_DecodeKey(const Skeleton_8005D4C0 *skeleton, const Motion_8005D4C0 *motion, Pose_8005D4C0 *pose, u16 *remap, s32 key) {
+void Motion_DecodeKey(const Skeleton_8005D4C0 *skeleton, const MotionData *motion, Pose_8005D4C0 *pose, u16 *remap, s32 key) {
     f32 unit;
     u8 *moved;
     s16 *data;
@@ -999,11 +964,11 @@ void Motion_DecodeKey(const Skeleton_8005D4C0 *skeleton, const Motion_8005D4C0 *
     Vec4_8005D4C0 *translation;
     u32 *packed;
 
-    if (motion->translationKeys != NULL) {
-        unit = 1.0f / motion->translationUnit;
-        moved = motion->translationBones;
+    if (motion->placeKeys != NULL) {
+        unit = 1.0f / motion->placeUnit;
+        moved = motion->placeBones;
         next = *moved++;
-        { s32 k = key * 3; data = motion->translationKeys + k * motion->translationCount; }
+        { s32 k = key * 3; data = motion->placeKeys + k * motion->placeCount; }
     } else {
         next = -1;
     }
