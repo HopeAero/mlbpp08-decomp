@@ -1056,10 +1056,6 @@ void MatchDisplayCounter_SetNumberText(void *arg0, void *arg1_) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern s32 PlayerPlate_ShowPackedPlayer(u8 *);
 extern s32 PlayerPlate_ShowPlayer(u8 *);
 extern void TimedValue_StartTimer(void *, f32);

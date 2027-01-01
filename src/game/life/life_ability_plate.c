@@ -19,8 +19,8 @@
 #include "game/season/ui/season_change_gauge.h"
 #include "engine/file/file_data.h"
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -85,7 +85,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -255,8 +255,8 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) V4CD708;
 static inline s32 b_4CD708(u8 v) { if (!v) return 0; return 1; }
 
 #pragma cplusplus on
-static inline void call58_4CD708(void *o, void *h) { ((C4CD708V *)o)->v58(h); }
-static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
+static inline void call58_4CD708(C4CD708V *self, void *h) { self->v58(h); }
+static inline void call10_4CD708(C4CD708V *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 
 #pragma opt_common_subs reset

@@ -39,7 +39,7 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern u8 lbl_1_bss_BA58[];
 /* Constants of the event sequence in SuccessGameOver_PlayPictures */
@@ -1178,7 +1178,7 @@ void SuccessFaces_Show(void *arg0, s32 id, s32 a, s32 b, s32 c, s32 d) {
         break;
     }
     if (e->no == 1 || e->no == 0x36) {
-        if ((u32)Success_LoadHeroFaces((void *)((MatchState *)gMatch)->unk1A0AC) == 1) {
+        if ((u32)Success_LoadHeroFaces((void *)gMatch->unk1A0AC) == 1) {
             ((S *)arg0)->fl |= 2;
         }
     }
@@ -1814,7 +1814,7 @@ void *SuccessStage_GetPlayerName(void *p) {
 /* Plays an event of the story. */
 void SuccessStage_PlayEvent(void *arg0, void *arg1) {
     lbl_1_bss_93EC = Player_GetMainPosition(lbl_1_bss_BA58);
-    M2C_FIELD(arg0, void **, 0x3C) = SuccessTalk_Open((void *)((MatchState *)gMatch)->unk1A0AC, arg1);
+    M2C_FIELD(arg0, void **, 0x3C) = SuccessTalk_Open((void *)gMatch->unk1A0AC, arg1);
 }
 
 /* Creates the model of the player seen while he is being made and at the end menu. */

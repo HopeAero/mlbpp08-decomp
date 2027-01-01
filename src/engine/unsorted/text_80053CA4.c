@@ -2,9 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-extern s32 lbl_8031AE70;
+extern s32 gPolygonRenderTypeTag;
 void fn_80053CA4(void) {
-    lbl_8031AE70 = 0x23D;
+    gPolygonRenderTypeTag = 0x23D;
 }
 
 __declspec(section ".ctors") static void (*const fn_80053CA4_ctor)(void) = fn_80053CA4;

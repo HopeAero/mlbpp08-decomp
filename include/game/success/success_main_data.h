@@ -22,7 +22,7 @@ typedef struct SuccessMain {
     u8 padE0[0x4C];
     /* 12C */ void *unk12C;
     u8 pad130[0x24];
-    /* 154 */ void *unk154;
+    /* 154 */ void *successWindow;
     u8 pad158[0x8];
     /* 160 */ void *unk160;
     u8 pad164[0x4];

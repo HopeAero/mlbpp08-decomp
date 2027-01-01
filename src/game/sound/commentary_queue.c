@@ -2014,7 +2014,7 @@ void Commentary_UpdateFormationNotes(u8 *arg0) {
     }
 }
 
-s32 Commentary_IsInfieldNormal(void) { return ((MatchState *)gMatch)->unk55 == 0; }
+s32 Commentary_IsInfieldNormal(void) { return ((MatchState *)gMatch)->infieldFormation == 0; }
 
 s32 Commentary_HasInfieldMoved(void) {
     s32 ret = 0;
@@ -2033,9 +2033,9 @@ s32 Commentary_HasInfieldMoved(void) {
     return ret;
 }
 
-s32 Commentary_IsOutfieldIn(void) { return ((MatchState *)gMatch)->unk56 == 1; }
+s32 Commentary_IsOutfieldIn(void) { return ((MatchState *)gMatch)->outfieldFormation == 1; }
 
-s32 Commentary_IsOutfieldDeep(void) { return ((MatchState *)gMatch)->unk56 == 2; }
+s32 Commentary_IsOutfieldDeep(void) { return ((MatchState *)gMatch)->outfieldFormation == 2; }
 
 s32 Commentary_HasOutfieldMoved(void) {
     s32 ret = 0;
@@ -2555,13 +2555,13 @@ s32 Commentary_KeepNames(void *self, u32 sel) {
 extern s32 Commentary_HasPitchingHero(void);
 #pragma dont_inline on
 void *Commentary_GetWinningTeam(void) {
-    return ((MatchState *)gMatch)->unk78;
+    return ((MatchState *)gMatch)->winner;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 void *Commentary_GetLosingTeam(void) {
-    return ((MatchState *)gMatch)->unk7C;
+    return ((MatchState *)gMatch)->loser;
 }
 #pragma dont_inline reset
 

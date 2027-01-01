@@ -45,7 +45,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern f32 Fade_GetOpacity(void);
@@ -168,17 +168,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -303,7 +303,7 @@ extern s8 *gGameState;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -849,7 +849,7 @@ static inline s32 InBullpen314F98(void) {
     team = plan + *(u16 *)(plan + 6) * 0x17;
     i = team[0x105];
     end = i + (team[0x111] + team[0x113]);
-    player = (&(((MatchState *)gMatch)->teams[1])[plan[0x28B] * 6])[8];
+    player = (&(gMatch->teams[1])[plan[0x28B] * 6])[8];
     found = 0;
     for (; i < end; i++) {
         if (player == plan[i * 6 + 0x2BD]) {
@@ -868,7 +868,7 @@ static inline s32 ChangePitcher314F98(void) {
     u8 *p;
     u8 m;
 
-    q = ((MatchState *)gMatch)->teams[0];
+    q = gMatch->teams[0];
     m = ((MatchTeam *)q)->current;
     e = q + m * 6;
     v = e[8];
@@ -891,7 +891,7 @@ static inline s32 ChangePitcher314F98(void) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline u8 *Lineup3151D4(void) { return ((MatchState *)gMatch)->teams[1]; }
+static inline u8 *Lineup3151D4(void) { return gMatch->teams[1]; }
 /* the fielders whose player or position changed in the plan */
 
 #pragma inline_depth(smart)
@@ -906,13 +906,13 @@ static inline u8 SlotOf3152F8(s32 off) {
     u8 found;
     s32 i;
     s32 n;
-    u8 v = gMatch[off];
+    u8 v = ((u8 *)gMatch)[off];
 
     found = 0xFF;
-    n = ((MatchState *)gMatch)->unk29;
+    n = gMatch->hasDesignatedHitter;
     n += 9;
     for (i = 0; i < n; i++) {
-        if (v == (((MatchState *)gMatch)->teams[0])[i * 6 + 8]) {
+        if (v == (gMatch->teams[0])[i * 6 + 8]) {
             found = i;
             break;
         }
@@ -924,9 +924,9 @@ static inline void MoveRunner3152F8(s32 off, s32 cur) {
     u8 *t;
     u8 *p;
 
-    v = gMatch[off];
+    v = ((u8 *)gMatch)[off];
     if (v != H3152F8[cur]) {
-        t = ((MatchState *)gMatch)->teams[0];
+        t = gMatch->teams[0];
         p = t + v * 0x2C;
         p[0xFD] = *(u8 *)(*(u8 **)(p + 0x104) + 0x70) == 1;
         (*(u8 **)(p + 0x10C))[0x36] = 0xC;
@@ -1081,26 +1081,27 @@ void *FieldScene_Create(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void FieldScene_RunState(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x38)) {
+    Vt317E60 *self = (Vt317E60 *)arg0;
+    switch (*(s32 *)((u8 *)self + 0x38)) {
     case 1:
-        ((Vt317E60 *)arg0)->v2C();
+        self->v2C();
         break;
     case 2:
-        ((Vt317E60 *)arg0)->v30();
+        self->v30();
         break;
     case 3:
-        ((Vt317E60 *)arg0)->v28();
+        self->v28();
         break;
     case 4:
         if (Fade_IsRunning() == 0) {
-            *(s32 *)((u8 *)arg0 + 0x38) = 5;
+            *(s32 *)((u8 *)self + 0x38) = 5;
         }
         break;
     case 6:
-        ((Vt317E60 *)arg0)->v38();
+        self->v38();
         break;
     case 5:
-        ((Vt317E60 *)arg0)->v34();
+        self->v34();
         break;
     }
 }
@@ -1150,26 +1151,26 @@ extern "C" void FieldScene_Release(void *arg0) {
 
 #pragma cplusplus on
 extern "C" s32 MatchLoad_GetLayer(s32, s32);
-extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
+extern "C" s32 FieldScene_CreateNodes(V316768 *self, s32 arg1) {
     void *p;
     s32 i;
-    if (*(s32 *)(arg0 + 0x3C) == 0) {
+    if (*(s32 *)((u8 *)self + 0x3C) == 0) {
         if (arg1 != 0) {
-            *(s32 *)(arg0 + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 3);
+            *(s32 *)((u8 *)self + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 3);
         } else {
-            *(s32 *)(arg0 + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 2);
+            *(s32 *)((u8 *)self + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 2);
         }
     }
     p = Memory_New(0x100);
     if (p != 0) {
         p = Scene_Init(p);
     }
-    *(void **)(arg0 + 0x54) = p;
-    ((void (*)(void *, s32))Screen_AttachNode)(p, *(s32 *)(arg0 + 0x3C));
-    if (((V316768 *)arg0)->vf20(*(void **)(arg0 + 0x54)) == 0) {
+    *(void **)((u8 *)self + 0x54) = p;
+    ((void (*)(void *, s32))Screen_AttachNode)(p, *(s32 *)((u8 *)self + 0x3C));
+    if (self->vf20(*(void **)((u8 *)self + 0x54)) == 0) {
         return 0;
     }
-    if (((V316768 *)arg0)->vf24(*(void **)(arg0 + 0x54)) == 0) {
+    if (self->vf24(*(void **)((u8 *)self + 0x54)) == 0) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
@@ -1177,21 +1178,21 @@ extern "C" s32 FieldScene_CreateNodes(u8 *arg0, s32 arg1) {
         if (p != 0) {
             p = Node_Init(p);
         }
-        if ((*(void **)(arg0 + i * 4 + 0x40) = p) == 0) {
+        if ((*(void **)((u8 *)self + i * 4 + 0x40) = p) == 0) {
             return 0;
         }
-        ((void (*)(void *, void *))Screen_AttachNode)(p, *(void **)(arg0 + 0x54));
+        ((void (*)(void *, void *))Screen_AttachNode)(p, *(void **)((u8 *)self + 0x54));
     }
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    if ((*(void **)(arg0 + 0x50) = p) == 0) {
+    if ((*(void **)((u8 *)self + 0x50) = p) == 0) {
         return 0;
     }
     {
         void *q = GameRoot_GetScreenLayer();
-        ((void (*)(void *, void *))Screen_AttachNode)(*(void **)(arg0 + 0x50), q);
+        ((void (*)(void *, void *))Screen_AttachNode)(*(void **)((u8 *)self + 0x50), q);
     }
     return 1;
 }

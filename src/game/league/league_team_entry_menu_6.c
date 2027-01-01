@@ -725,7 +725,7 @@ extern void LeagueStartWindow_StepChoose(void *arg0);
 extern void LeagueStartWindow_StepReady(void *self);
 extern void LeagueStartWindow_StepFadeOut(void *arg0);
 extern void* LeagueSave_Destroy(void* arg0, int arg1);
-extern void LeagueSave_Update(u8 *arg0);
+extern void LeagueSave_Update(LeagueSave *);
 extern void LeagueSave_End(void *arg0);
 
 #pragma cplusplus off
@@ -1029,21 +1029,22 @@ extern "C" void Quad_SetCornerColor(void *, s32, void *);
 #pragma optimize_for_size off
 #pragma dont_inline off
 extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
+    LeagueStartWindow *self = (LeagueStartWindow *)arg0;
     s32 i;
 
-    ((LeagueStartWindow *)arg0)->child = Node_AddChild(arg1);
-    (*(Obj3A1048 **)(arg0 + 0x60))->vf10(0);
-    Screen_AttachNode(arg0 + 0x70, ((LeagueStartWindow *)arg0)->child);
-    Pane_SetRoot(arg0 + 0x70, 0);
+    self->child = Node_AddChild(arg1);
+    (*(Obj3A1048 **)((u8 *)self + 0x60))->vf10(0);
+    Screen_AttachNode((u8 *)self + 0x70, self->child);
+    Pane_SetRoot((u8 *)self + 0x70, 0);
     f32 rect[4] __attribute__((aligned(16)));
-    Quad_SetRect(arg0 + 0x70, setQuad(rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
+    Quad_SetRect((u8 *)self + 0x70, setQuad(rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
     for (i = 0; i < 4; i++) {
         f32 color[4] __attribute__((aligned(16)));
-        Quad_SetCornerColor(arg0 + 0x70, i, setQuad(color, 0.0f, 0.0f, 0.0f, 0.75f));
+        Quad_SetCornerColor((u8 *)self + 0x70, i, setQuad(color, 0.0f, 0.0f, 0.0f, 0.75f));
     }
     for (i = 0; i < 2; i++) {
-        void *p = ControllerPrompt_New(((LeagueStartWindow *)arg0)->child);
-        ((void **)(arg0 + 0x170))[i] = p;
+        void *p = ControllerPrompt_New(self->child);
+        ((void **)((u8 *)self + 0x170))[i] = p;
         Pane_SetRoot(p, 0);
     }
 }
@@ -1363,27 +1364,27 @@ void* LeagueSave_Destroy(void* arg0, int arg1) {
 void* LeagueSave_Get(void);
 void* LeagueSave_Get(void) { return gLeagueSave[0]; }
 
-void LeagueSave_Update(u8 *arg0) {
-    switch (((LeagueSave *)arg0)->unk38) {
+void LeagueSave_Update(LeagueSave *self) {
+    switch (self->unk38) {
     case 1:
-        LeagueSave_StepOpenToSave(arg0);
+        LeagueSave_StepOpenToSave((u8 *)self);
         break;
     case 2:
-        LeagueSave_StepWrite(arg0);
+        LeagueSave_StepWrite((u8 *)self);
         break;
     case 3:
-        LeagueSave_StepWaitWrite(arg0);
+        LeagueSave_StepWaitWrite((u8 *)self);
         break;
     case 4:
-        LeagueSave_StepOpenToLoad(arg0);
+        LeagueSave_StepOpenToLoad((u8 *)self);
         break;
     case 5:
-        LeagueSave_StepRead(arg0);
+        LeagueSave_StepRead((u8 *)self);
         break;
     default:
         break;
     case 6:
-        LeagueSave_StepWaitRead(arg0);
+        LeagueSave_StepWaitRead((u8 *)self);
         break;
     }
 }
@@ -1398,63 +1399,69 @@ void LeagueSave_StepWaitRead(u8 *arg0);
 s32 LeagueSave_OpenPort(u8 *arg0);
 void LeagueSave_ClosePort(const u8 *arg0);
 void LeagueSave_StepOpenToSave(u8 *arg0) {
-    if (LeagueSave_OpenPort(arg0) != 0) {
-        ((LeagueSave *)arg0)->unk38 = 2;
+    LeagueSave *self = (LeagueSave *)arg0;
+    if (LeagueSave_OpenPort((u8 *)self) != 0) {
+        self->unk38 = 2;
     } else {
-        ((LeagueSave *)arg0)->unk21868 = 2;
-        ((LeagueSave *)arg0)->unk38 = 0;
+        self->result = 2;
+        self->unk38 = 0;
     }
 }
 
 void LeagueSave_StepWrite(u8 *arg0) {
-    if (SavePort_IsBusy(((LeagueSave *)arg0)->unk21864) == 0) {
-        MainSavePort_StartWrite(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
-        ((LeagueSave *)arg0)->unk38 = 3;
+    LeagueSave *self = (LeagueSave *)arg0;
+    if (SavePort_IsBusy(self->savePort) == 0) {
+        MainSavePort_StartWrite(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
+        self->unk38 = 3;
     }
 }
 
 void LeagueSave_StepWaitWrite(u8 *arg0) {
-    switch (SavePort_GetResult(((LeagueSave *)arg0)->unk21864)) {
+    LeagueSave *self = (LeagueSave *)arg0;
+    switch (SavePort_GetResult(self->savePort)) {
     case 1:
-        ((LeagueSave *)arg0)->unk21868 = 1;
-        ((LeagueSave *)arg0)->unk38 = 0;
-        LeagueSave_ClosePort(arg0);
+        self->result = 1;
+        self->unk38 = 0;
+        LeagueSave_ClosePort((u8 *)self);
         break;
     case 2:
-        ((LeagueSave *)arg0)->unk21868 = 2;
-        ((LeagueSave *)arg0)->unk38 = 0;
-        LeagueSave_ClosePort(arg0);
+        self->result = 2;
+        self->unk38 = 0;
+        LeagueSave_ClosePort((u8 *)self);
         break;
     }
 }
 
 void LeagueSave_StepOpenToLoad(u8 *arg0) {
-    if (LeagueSave_OpenPort(arg0) != 0) {
-        ((LeagueSave *)arg0)->unk38 = 5;
+    LeagueSave *self = (LeagueSave *)arg0;
+    if (LeagueSave_OpenPort((u8 *)self) != 0) {
+        self->unk38 = 5;
     } else {
-        ((LeagueSave *)arg0)->unk21868 = 2;
-        ((LeagueSave *)arg0)->unk38 = 0;
+        self->result = 2;
+        self->unk38 = 0;
     }
 }
 
 void LeagueSave_StepRead(u8 *arg0) {
-    if (SavePort_IsBusy(((LeagueSave *)arg0)->unk21864) == 0) {
-        MainSavePort_StartQuietRead(*(void **)(arg0 + 0x21864), 0, arg0 + 0x3C, 0x21828);
-        ((LeagueSave *)arg0)->unk38 = 6;
+    LeagueSave *self = (LeagueSave *)arg0;
+    if (SavePort_IsBusy(self->savePort) == 0) {
+        MainSavePort_StartQuietRead(*(void **)((u8 *)self + 0x21864), 0, (u8 *)self + 0x3C, 0x21828);
+        self->unk38 = 6;
     }
 }
 
 void LeagueSave_StepWaitRead(u8 *arg0) {
-    switch (SavePort_GetResult(((LeagueSave *)arg0)->unk21864)) {
+    LeagueSave *self = (LeagueSave *)arg0;
+    switch (SavePort_GetResult(self->savePort)) {
     case 1:
-        ((LeagueSave *)arg0)->unk21868 = 1;
-        ((LeagueSave *)arg0)->unk38 = 0;
-        LeagueSave_ClosePort(arg0);
+        self->result = 1;
+        self->unk38 = 0;
+        LeagueSave_ClosePort((u8 *)self);
         break;
     case 2:
-        ((LeagueSave *)arg0)->unk21868 = 2;
-        ((LeagueSave *)arg0)->unk38 = 0;
-        LeagueSave_ClosePort(arg0);
+        self->result = 2;
+        self->unk38 = 0;
+        LeagueSave_ClosePort((u8 *)self);
         break;
     }
 }
@@ -1590,7 +1597,7 @@ void LeagueSave_ClosePort(const u8 *arg0) {
     if (*(void * const *)(arg0 + 0x21864) != 0) {
         Task_Kill(*(void * const *)(arg0 + 0x21864));
     }
-    ((LeagueSave *)arg0)->unk21864 = 0;
+    ((LeagueSave *)arg0)->savePort = 0;
 }
 extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;

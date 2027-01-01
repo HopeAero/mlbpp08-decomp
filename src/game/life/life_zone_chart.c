@@ -770,13 +770,13 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void LifeZoneChart_Update(u8 *arg0) {
-    if (((LifeZoneChart *)arg0)->unk3C != 1 && ((*(u32 *)(((LifeZoneChart *)arg0)->unk38 + 0x68) >> 16) & 3) == 2) {
-        if (((LifeZoneChart *)arg0)->unk40 >= 0x78) {
-            ((LifeZoneChart *)arg0)->unk40 = 0;
+void LifeZoneChart_Update(LifeZoneChart *self) {
+    if (self->unk3C != 1 && ((*(u32 *)(self->unk38 + 0x68) >> 16) & 3) == 2) {
+        if (self->unk40 >= 0x78) {
+            self->unk40 = 0;
         }
-        LifeZoneChart_ShowSide(arg0, ((LifeZoneChart *)arg0)->unk40 / 60);
-        ((LifeZoneChart *)arg0)->unk40 += 1;
+        LifeZoneChart_ShowSide((u8 *)self, self->unk40 / 60);
+        self->unk40 += 1;
     }
 }
 
@@ -785,7 +785,7 @@ typedef struct { s32 n; void *p; } Frames400ED8;
 #pragma auto_inline on
 #pragma cplusplus on
 struct Picture400ED8 { virtual void v08(); virtual void v0C(); virtual void setMode(int); };
-static inline void setPictureMode400ED8(void *picture, int mode) { ((Picture400ED8 *)picture)->setMode(mode); }
+static inline void setPictureMode400ED8(Picture400ED8 *self, int mode) { self->setMode(mode); }
 #pragma cplusplus reset
 struct Panel400ED8 {
     u8 pad0[0x50];
@@ -841,14 +841,14 @@ void LifeZoneChart_Build(Panel400ED8 *self, void *arg1, void *arg2) {
 #pragma dont_inline reset
 
 extern void LifeZoneChart_ShowSide(void *, s32);
-void LifeZoneChart_SetPlayer(u8 *arg0, u8 *arg1) {
+void LifeZoneChart_SetPlayer(LifeZoneChart *self, u8 *arg1) {
     s32 v;
-    ((LifeZoneChart *)arg0)->unk38 = arg1;
+    self->unk38 = arg1;
     v = (*(u32 *)(arg1 + 0x68) >> 16) & 3;
     if (v == 2) {
         v = 0;
     }
-    LifeZoneChart_ShowSide(arg0, v);
+    LifeZoneChart_ShowSide((u8 *)self, v);
 }
 #pragma cplusplus on
 struct V4010C0 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };

@@ -1084,9 +1084,6 @@ extern "C" void *SeasonPracticeEntryList_MovePrev(void *arg0) {
 
 #pragma cplusplus reset
 void SeasonPracticeEntryList_GetFirst(void *arg0, void *arg1) { SeasonPracticeEntryList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 *SeasonPracticeEntryList_GetEntry(void *arg0) {
@@ -1520,7 +1517,7 @@ void SeasonPracticeEntryList_SetPlace(s32 *, s32 *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
+static inline void V10_6A71B0(V6A71B0 *self, s32 n) { self->v10(n); }
 #pragma cplusplus reset
 #define I(o) (*(s32 *)(((u8 *)self_) + (o)))
 #define LST (((u8 *)self_) + *(s32 *)(((u8 *)self_) + 0x1944) * 0x18 + 0x9E4)

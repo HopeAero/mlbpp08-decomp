@@ -1977,14 +1977,9 @@ const u8 gLifeShopStock[3376] = {
     0, 0, 59, 0, 0, 0, 8, 0, 0, 19, 136, 1, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 9, 0, 0, 1, 244, 1, 0, 0, 0, 0, 0, 0, 61,
     0, 0, 0, 9
 };
-extern void * lbl_1_bss_1D938[12];
 extern void * lbl_1_bss_1D968[12];
-extern u16 lbl_1_bss_1D998[0x40];
 extern void * lbl_1_bss_1DA18[2];
 
 /* The compiler places these in the opposite order. */
 void * lbl_1_bss_1DA18[2];
-
-
-
 

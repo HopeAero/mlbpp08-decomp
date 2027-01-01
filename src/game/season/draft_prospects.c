@@ -24,7 +24,7 @@ typedef struct LevelTask {
     u8 pad4[0xE8];
     /* EC */ s32 unkEC;
     /* F0 */ s32 unkF0;
-    /* F4 */ u8 unkF4;
+    /* F4 */ u8 isBusy;
     u8 padF5[0x3];
 } LevelTask;
 
@@ -55,7 +55,7 @@ extern void *lbl_1_data_151EF8[];
 extern s32 lbl_1_data_151F4C[];
 extern void *lbl_1_data_151F98[];
 extern s32 lbl_1_data_151F40[];
-void *LevelTask_Init(void *);
+void *LevelTask_Init(LevelTask *);
 void IdListIter_InitNull(void *);
 void InsertListNodeBase_Init(void *);
 void InsertEntry_Init(void *);
@@ -1156,16 +1156,16 @@ int Draft_PickWeightedFloat(void *mgr, void *wv, int n) {
     return 0;
 }
 
-void *LevelTask_Init(void *arg0) {
-    UpdateTask_Create(arg0);
-    ((LevelTask *)arg0)->vtable = ((u8 *)lbl_1_data_151F20);
-    *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151EF8);
-    IdList_Create((u8 *)arg0 + 0x44);
-    IdListIter_InitNull((u8 *)arg0 + 0xE4);
-    ((LevelTask *)arg0)->unkEC = 0;
-    ((LevelTask *)arg0)->unkF0 = 0;
-    ((LevelTask *)arg0)->unkF4 = 0;
-    return arg0;
+void *LevelTask_Init(LevelTask *self) {
+    UpdateTask_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_151F20);
+    *(fn_1_1B812C_vec *)((u8 *)self + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151EF8);
+    IdList_Create((u8 *)self + 0x44);
+    IdListIter_InitNull((u8 *)self + 0xE4);
+    self->unkEC = 0;
+    self->unkF0 = 0;
+    self->isBusy = 0;
+    return self;
 }
 
 void IdListIter_InitNull(void *arg0) {
@@ -1277,7 +1277,7 @@ void LevelTask_StepSum(u8 *arg0) {
     for (; ((LevelTask *)arg0)->unkF0 < 0x2C; ((LevelTask *)arg0)->unkF0 += 1) {
         IdList_End(tmp, arg0 + 0x44);
         if (IdListIter_Equal(arg0 + 0xE4, tmp)) {
-            ((LevelTask *)arg0)->unkF4 = 0;
+            ((LevelTask *)arg0)->isBusy = 0;
             *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151F14);
             LevelTask_CalcAverage(arg0);
             fn_1_5FF624();
@@ -1288,8 +1288,8 @@ void LevelTask_StepSum(u8 *arg0) {
     }
 }
 #pragma scheduling off
-s32 LevelTask_IsBusy(u8 *arg0) {
-    return ((LevelTask *)arg0)->unkF4;
+s32 LevelTask_IsBusy(LevelTask *self) {
+    return self->isBusy;
 }
 
 #pragma scheduling on

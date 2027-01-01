@@ -24,7 +24,7 @@
 typedef struct LogoScene {
     u8 pad0[0x48];
     /* 48 */ void *unk48;
-    /* 4C */ void *unk4C;
+    /* 4C */ void *camera;
     /* 50 */ void *unk50;
     u8 pad54[0xC];
     /* 60 */ s32 unk60;
@@ -41,18 +41,18 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 extern const s32 lbl_1_rodata_46488[];
 extern void *LogoScene_Create(void *);
@@ -145,6 +145,7 @@ const s32 lbl_1_rodata_46488[2] = { 47, 0 };
 const s32 lbl_1_rodata_46490[1] = { 257 };
 
 void LogoScene_Build(u8 *arg0) {
+    LogoScene *self = (LogoScene *)arg0;
     f32 v[4] __attribute__((aligned(16)));
     void *p;
 
@@ -152,24 +153,24 @@ void LogoScene_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Scene_Init)(p);
     }
-    ((LogoScene *)arg0)->unk48 = p;
-    Screen_AttachNode(((LogoScene *)arg0)->unk48, Engine_GetRootNode());
+    self->unk48 = p;
+    Screen_AttachNode(self->unk48, Engine_GetRootNode());
     p = Memory_New(0x2C0);
     if (p != 0) {
         p = ((void *(*)(void *))Camera_Create)(p);
     }
-    ((LogoScene *)arg0)->unk4C = p;
-    Screen_AttachNode(((LogoScene *)arg0)->unk4C, ((LogoScene *)arg0)->unk48);
-    Camera_SetClearsColor(((LogoScene *)arg0)->unk4C, 1);
+    self->camera = p;
+    Screen_AttachNode(self->camera, self->unk48);
+    Camera_SetClearsColor(self->camera, 1);
     Math_SetFourOnes(v);
     Color_SetFromInts(v, 0xF8, 0xF8, 0xF8, 0x80);
-    Camera_SetClearColor(((LogoScene *)arg0)->unk4C, v);
-    LogoScene_BuildPicture(arg0);
+    Camera_SetClearColor(self->camera, v);
+    LogoScene_BuildPicture((u8 *)self);
     Fade_SetColor(0, 0, 0);
     Fade_StartTo(1.0f);
     ModelFiles_Get();
     ModelFiles_RequestBasics();
-    Screen_SetState(arg0, 5);
+    Screen_SetState((u8 *)self, 5);
 }
 
 extern s32 fn_1_8B374(void *);
@@ -227,12 +228,13 @@ extern s32 Input_IsFinishPressed(s32);
 extern void Fade_CoverWith(s32, s32, s32, s32);
 extern void *lbl_1_data_1679D0[];
 void LogoScene_BuildPicture(u8 *arg0) {
+    LogoScene *self = (LogoScene *)arg0;
     void *p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create();
     }
-    ((LogoScene *)arg0)->unk50 = p;
-    Screen_AttachNode(p, ((LogoScene *)arg0)->unk48);
+    self->unk50 = p;
+    Screen_AttachNode(p, self->unk48);
 }
 
 s32 LogoScene_ShowLogo(u8 *arg0, s32 arg1) {
@@ -246,12 +248,13 @@ int LogoScene_IsFadeInDone(u8 *arg0) {
 }
 
 s32 LogoScene_WaitLogo(u8 *arg0, u32 arg1) {
-    ((LogoScene *)arg0)->unk64 += 1;
+    LogoScene *self = (LogoScene *)arg0;
+    self->unk64 += 1;
     if (Input_IsFinishPressed(0) != 0 && arg1 == 1) {
-        ((LogoScene *)arg0)->unk64 = 0x78;
+        self->unk64 = 0x78;
     }
-    if (((LogoScene *)arg0)->unk64 >= 0x78) {
-        ((LogoScene *)arg0)->unk64 = 0;
+    if (self->unk64 >= 0x78) {
+        self->unk64 = 0;
         Fade_CoverWith(0x40, 0, 0, 0);
         return 1;
     }

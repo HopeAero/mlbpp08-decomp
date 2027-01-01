@@ -45,7 +45,7 @@
 /* League Day Result Menu: 0x2C20 bytes. */
 typedef struct LeagueDayResultMenu {
     u8 pad0[0x2BE8];
-    /* 2BE8 */ void *unk2BE8;
+    /* 2BE8 */ void *leagueMatchList;
     u8 pad2BEC[0xC];
     /* 2BF8 */ void *unk2BF8;
     u8 pad2BFC[0x24];
@@ -172,7 +172,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 #pragma cplusplus on
 extern "C" {
 
@@ -233,32 +233,32 @@ static inline u8 conv_28DD8(u32 x) {
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 extern void SeasonScreen_Init(void *);
 #pragma cplusplus on
@@ -950,7 +950,7 @@ void *TeamFigureStore_Create(void *);
 
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
-extern void LeagueTeamFiguresMenu_FillFigures(void *);
+extern void LeagueTeamFiguresMenu_FillFigures(LeagueTeamFiguresMenu *);
 extern void LeagueTeamFiguresMenu_BuildTabButtons(void *);
 extern void LeagueTeamFiguresMenu_BuildTable(void *);
 extern void LeagueTeamFiguresMenu_ShowPage(void *, s32);
@@ -994,56 +994,56 @@ void *LeagueTeamFiguresMenu_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
-void LeagueTeamFiguresMenu_Init(void *arg0) {
-    SeasonScreen_Init(arg0);
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C50 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BA8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BC0 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BC4 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BC8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BCC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BD0 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BD4 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BAC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BD8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BDC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BE0 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BE4 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BE8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BEC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BB0 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BF0 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BF4 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BF8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BFC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C00 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C04 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BB4 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C08 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C0C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C10 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C14 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C18 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C1C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BB8 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C20 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C24 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C28 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C2C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C30 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C34 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2BBC = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C38 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C3C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C40 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C44 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C48 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C4C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C5C = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C64 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C60 = 0;
-    ((LeagueTeamFiguresMenu *)arg0)->unk2C68 = 0;
+void LeagueTeamFiguresMenu_Init(LeagueTeamFiguresMenu *self) {
+    SeasonScreen_Init(self);
+    self->unk2C50 = 0;
+    M2C_FIELD(self, s32 *, 0x2BA4) = 0;
+    self->unk2BA8 = 0;
+    self->unk2BC0 = 0;
+    self->unk2BC4 = 0;
+    self->unk2BC8 = 0;
+    self->unk2BCC = 0;
+    self->unk2BD0 = 0;
+    self->unk2BD4 = 0;
+    self->unk2BAC = 0;
+    self->unk2BD8 = 0;
+    self->unk2BDC = 0;
+    self->unk2BE0 = 0;
+    self->unk2BE4 = 0;
+    self->unk2BE8 = 0;
+    self->unk2BEC = 0;
+    self->unk2BB0 = 0;
+    self->unk2BF0 = 0;
+    self->unk2BF4 = 0;
+    self->unk2BF8 = 0;
+    self->unk2BFC = 0;
+    self->unk2C00 = 0;
+    self->unk2C04 = 0;
+    self->unk2BB4 = 0;
+    self->unk2C08 = 0;
+    self->unk2C0C = 0;
+    self->unk2C10 = 0;
+    self->unk2C14 = 0;
+    self->unk2C18 = 0;
+    self->unk2C1C = 0;
+    self->unk2BB8 = 0;
+    self->unk2C20 = 0;
+    self->unk2C24 = 0;
+    self->unk2C28 = 0;
+    self->unk2C2C = 0;
+    self->unk2C30 = 0;
+    self->unk2C34 = 0;
+    self->unk2BBC = 0;
+    self->unk2C38 = 0;
+    self->unk2C3C = 0;
+    self->unk2C40 = 0;
+    self->unk2C44 = 0;
+    self->unk2C48 = 0;
+    self->unk2C4C = 0;
+    self->unk2C5C = 0;
+    self->unk2C64 = 0;
+    self->unk2C60 = 0;
+    self->unk2C68 = 0;
 }
 
 #pragma cplusplus on
@@ -1097,40 +1097,40 @@ void *LeagueTeamFiguresMenu_New(void *arg0) {
     return p;
 }
 
-void LeagueTeamFiguresMenu_Build(void *arg0) {
-    LeagueTableMenu_Build(arg0);
-    LeagueTeamFiguresMenu_FillFigures(arg0);
-    LeagueTeamFiguresMenu_BuildTabButtons(arg0);
-    LeagueTeamFiguresMenu_BuildTable(arg0);
-    LeagueTeamFiguresMenu_ShowPage(arg0, ((LeagueTeamFiguresMenu *)arg0)->unk2C58);
+void LeagueTeamFiguresMenu_Build(LeagueTeamFiguresMenu *self) {
+    LeagueTableMenu_Build(self);
+    LeagueTeamFiguresMenu_FillFigures(self);
+    LeagueTeamFiguresMenu_BuildTabButtons(self);
+    LeagueTeamFiguresMenu_BuildTable(self);
+    LeagueTeamFiguresMenu_ShowPage(self, self->unk2C58);
 }
 
 #pragma dont_inline on
 void LeagueTeamFiguresMenu_Update(void *arg0) {
-    void LeagueTeamFiguresMenu_UpdateTabInput(void *);
+    void LeagueTeamFiguresMenu_UpdateTabInput(LeagueTeamFiguresMenu *);
     LeagueTableMenu_Update(arg0);
     LeagueTeamFiguresMenu_UpdateTabInput(arg0);
 }
 
-void LeagueTeamFiguresMenu_UpdateTabInput(void *arg0) {
+void LeagueTeamFiguresMenu_UpdateTabInput(LeagueTeamFiguresMenu *self) {
     if (Input_IsNextTabPressed(0) != 0 || Input_IsPreviousTabPressed(0) != 0) {
-        if (((LeagueTeamFiguresMenu *)arg0)->unk2C58 == 0) {
-            ((LeagueTeamFiguresMenu *)arg0)->unk2C58 = 1;
+        if (self->unk2C58 == 0) {
+            self->unk2C58 = 1;
         } else {
-            ((LeagueTeamFiguresMenu *)arg0)->unk2C58 = 0;
+            self->unk2C58 = 0;
         }
-        LeagueTeamFiguresMenu_ShowPage(arg0, ((LeagueTeamFiguresMenu *)arg0)->unk2C58);
+        LeagueTeamFiguresMenu_ShowPage(self, self->unk2C58);
         Sound_PlayEffect(Engine_GetSound(), 0x100A);
     }
 }
 
 extern void TeamFigureList_Fill(u8 *, s32, void *, s32);
 __declspec(section ".rodata") static T3A5DA8 teamOrder3A5DA8 = { 1, 0 };
-void LeagueTeamFiguresMenu_FillFigures(void *arg0) {
+void LeagueTeamFiguresMenu_FillFigures(LeagueTeamFiguresMenu *self) {
     T3A5DA8 tmp;
     s32 n;
     s32 *p = (s32 *)&tmp;
-    u8 *q = (u8 *)arg0 + 0x2C6C;
+    u8 *q = (u8 *)self + 0x2C6C;
     s32 i;
     tmp = teamOrder3A5DA8;
     for (i = 0; i < 2; i++) {
@@ -1140,7 +1140,7 @@ void LeagueTeamFiguresMenu_FillFigures(void *arg0) {
         q += 0xC20;
     }
     if (Input_GetControllerType(0) == 1) {
-        ((LeagueTeamFiguresMenu *)arg0)->unk2C54 = 1;
+        self->unk2C54 = 1;
     }
 }
 
@@ -1519,8 +1519,8 @@ void LeagueMatchEnd_Update(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 LeagueMatchEnd_SelectOption(void *arg0) {
-    ((Unk38A10C *)arg0)->vfC0(0xB4, 0);
+extern "C" s32 LeagueMatchEnd_SelectOption(Unk38A10C *self) {
+    self->vfC0(0xB4, 0);
     return 1;
 }
 #pragma cplusplus reset
@@ -1623,8 +1623,8 @@ void LeagueMatchResult_Update(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 LeagueMatchResult_SelectOption(void *arg0) {
-    ((Unk38A10C *)arg0)->vfC0(0x8C, 0);
+extern "C" s32 LeagueMatchResult_SelectOption(Unk38A10C *self) {
+    self->vfC0(0x8C, 0);
     return 1;
 }
 
@@ -1687,34 +1687,34 @@ void *LeagueDayResultMenu_New(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 LeagueDayResultMenu_SelectOption(void *arg0) {
-    ((Unk38A10C *)arg0)->vfC0(0x8D, 0);
+extern "C" s32 LeagueDayResultMenu_SelectOption(Unk38A10C *self) {
+    self->vfC0(0x8D, 0);
     return 1;
 }
 
-extern "C" s32 LeagueDayResultMenu_GoBack(void *arg0) {
-    ((Unk38A10C *)arg0)->vfC0(0x8D, 0);
+extern "C" s32 LeagueDayResultMenu_GoBack(Unk38A10C *self) {
+    self->vfC0(0x8D, 0);
     return 1;
 }
 
 #pragma cplusplus off
 extern s32 lbl_1_data_12C1B8;
 extern s32 lbl_1_data_12C1BC;
-void LeagueDayResultMenu_Build(u8 *arg0) {
+void LeagueDayResultMenu_Build(LeagueDayResultMenu *self) {
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
-    fn_1_CD8D4(arg0);
-    LeagueMainMenu_BuildMatchList(arg0);
-    LeagueMainMenu_BuildMatchCards(arg0);
-    LeagueMainMenu_BuildRanking(arg0);
+    fn_1_CD8D4((u8 *)self);
+    LeagueMainMenu_BuildMatchList((u8 *)self);
+    LeagueMainMenu_BuildMatchCards((u8 *)self);
+    LeagueMainMenu_BuildRanking((u8 *)self);
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12C1B8);
-    Pane_SetPos(((LeagueDayResultMenu *)arg0)->unk2BE8, v);
+    Pane_SetPos(self->leagueMatchList, v);
     SeasonLayout_GetPicturePosition(w, 0x93E, lbl_1_data_12C1BC);
-    Pane_SetPos(((LeagueDayResultMenu *)arg0)->unk2BF8, w);
-    LeagueMatchList_SetKind(((LeagueDayResultMenu *)arg0)->unk2BE8, 1);
+    Pane_SetPos(self->unk2BF8, w);
+    LeagueMatchList_SetKind(self->leagueMatchList, 1);
     if (League_IsSkipping() != 0) {
-        LeagueAutoPress_Start(arg0 + 0x2BA4);
-        LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)(arg0 + 0x2BA4)), 0x1E);
+        LeagueAutoPress_Start((u8 *)self + 0x2BA4);
+        LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)((u8 *)self + 0x2BA4)), 0x1E);
     }
 }
 

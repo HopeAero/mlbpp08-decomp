@@ -24,7 +24,7 @@ typedef struct LineupIntro {
     /* 03C */ s32 unk3C;
     /* 040 */ s32 unk40;
     u8 pad44[0x2E0];
-    /* 324 */ void *unk324;
+    /* 324 */ void *seasonTeamCell;
     u8 pad328[0xA80];
     /* DA8 */ f32 unkDA8;
     /* DAC */ u8 *unkDAC;
@@ -480,18 +480,19 @@ extern s32 Match_IsLeagueMode(void);
 #pragma cplusplus on
 /* Shows the team's emblem and name on the starting lineup panel. */
 extern "C" void LineupIntro_DrawTeam(char *arg0) {
-    u8 *p = ((LineupIntro *)arg0)->unkDAC;
+    LineupIntro *self = (LineupIntro *)arg0;
+    u8 *p = self->unkDAC;
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        SeasonTeamCell_SetMatchTeam(((LineupIntro *)arg0)->unk324, p);
+        SeasonTeamCell_SetMatchTeam(self->seasonTeamCell, p);
         return;
     }
     id = *p;
     if (((s32 (*)(u8))Team_IsArrange)(id) != 0) {
-        (*(VCallObjC4DAC **)(arg0 + 0x324))->vf44(id);
-        (*(VCallObjC4DAC **)(arg0 + 0x324))->vf40(Arrange_BuildMatchTeam(p));
+        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf44(id);
+        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf40(Arrange_BuildMatchTeam(p));
     } else {
-        (*(VCallObjC4DAC **)(arg0 + 0x324))->vf44(id);
+        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf44(id);
     }
 }
 #pragma cplusplus reset

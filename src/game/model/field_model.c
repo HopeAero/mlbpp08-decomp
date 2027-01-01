@@ -15,7 +15,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern void DressedFieldModel_SetMotion();
@@ -134,17 +134,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -267,7 +267,7 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -845,21 +845,21 @@ extern "C" void Model_SetLoadsOwnFiles(void *, s32);
 extern "C" void Model_SetShadowMode(void *, s32);
 
 /* Readies a character of the scenes with a round shadow and dresses him as a player. */
-extern "C" int DressedFieldModel_Init(void *arg0, int arg1, int arg2) {
-    Model_Init(arg0);
-    Model_SetLoadsOwnFiles(arg0, 0);
-    Model_SetDetail(arg0, arg2);
-    Model_SetShadowMode(arg0, 1);
-    ((V32029C *)arg0)->v44(0.0f);
-    Model_DressPlayer((u8 *)arg0);
+extern "C" int DressedFieldModel_Init(V32029C *self, int arg1, int arg2) {
+    Model_Init(self);
+    Model_SetLoadsOwnFiles(self, 0);
+    Model_SetDetail(self, arg2);
+    Model_SetShadowMode(self, 1);
+    self->v44(0.0f);
+    Model_DressPlayer((u8 *)self);
     return 1;
 }
 
 /* Dresses again a player of the field after a change of role. */
-extern "C" void FieldModel_Refresh(void *arg0) {
-    ((V3303DC *)arg0)->v64();
-    Model_DressPlayer((u8 *)arg0);
-    Model_SetShadowMode(arg0, 1);
+extern "C" void FieldModel_Refresh(V3303DC *self) {
+    self->v64();
+    Model_DressPlayer((u8 *)self);
+    Model_SetShadowMode(self, 1);
 }
 #pragma cplusplus reset
 #pragma dont_inline off

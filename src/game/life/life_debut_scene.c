@@ -44,13 +44,13 @@ typedef struct LifeDebutScene {
     u8 pad3C[0xC];
     /* 0048 */ s32 unk48;
     u8 pad4C[0x8];
-    /* 0054 */ void *unk54;
+    /* 0054 */ void *scene;
     u8 pad58[0x19AC];
-    /* 1A04 */ void *unk1A04;
+    /* 1A04 */ void *fileList;
     u8 pad1A08[0x44];
     /* 1A4C */ u8 unk1A4C;
     u8 pad1A4D[0x43];
-    /* 1A90 */ void *unk1A90;
+    /* 1A90 */ void *sceneMan;
     /* 1A94 */ s32 unk1A94;
     u8 pad1A98[0x4];
     /* 1A9C */ s32 unk1A9C;
@@ -80,8 +80,8 @@ extern void *LifeStatsTitle_Create(void *);
 extern void LifeStatsTitle_SetKind(void *, int);
 extern u8 *Life_GetNewPlayer(void);
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -145,7 +145,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -761,7 +761,7 @@ void LifeItemList_GetEnd(void *arg0, void *arg1) {
     LifeItemListIter_Set(arg0, fn_1_469FD0(arg1), (s32)arg1);
 }
 
-int LifeItemList_DropBlock(void *);
+int LifeItemList_DropBlock(LifeItemList *);
 int LifeItemList_RemoveLast(void *arg0) {
     s32 *p = (s32 *)arg0;
     p[1]--;
@@ -784,9 +784,9 @@ s32 *LifeItemList_FindEntry_4C3EC8(void *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" int LifeItemList_DropBlock(void *arg0) {
-    DCF0Obj *node = M2C_FIELD(arg0, DCF0Obj **, 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+extern "C" int LifeItemList_DropBlock(LifeItemList *self) {
+    DCF0Obj *node = M2C_FIELD(self, DCF0Obj **, 0x18);
+    if ((void *)node == (char *)self + 0x10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -796,8 +796,8 @@ extern "C" int LifeItemList_DropBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    ((LifeItemList *)arg0)->unkC = 0x3f;
-    ((LifeItemList *)arg0)->unk8 -= 1;
+    self->unkC = 0x3f;
+    self->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -841,11 +841,11 @@ void *LifeDebutScene_Create(void *a, void *b) {
 
 extern void FileList_AddFile(void *, s32);
 /* Deletes the scene of the first match in the Majors. */
-void LifeDebutScene_Destroy(u8 *arg0) {
-    FieldScene_Release(arg0);
-    if (((LifeDebutScene *)arg0)->unk1A90 != 0) {
-        SceneMan_Destroy(((LifeDebutScene *)arg0)->unk1A90, 1);
-        *(s32 *)(arg0 + 0x1A90) = 0;
+void LifeDebutScene_Destroy(LifeDebutScene *self) {
+    FieldScene_Release((u8 *)self);
+    if (self->sceneMan != 0) {
+        SceneMan_Destroy(self->sceneMan, 1);
+        *(s32 *)((u8 *)self + 0x1A90) = 0;
     }
     gLifeDebutScene[0] = 0;
 }
@@ -865,14 +865,14 @@ extern s32 MatchLooks_IsSceneDone(void *);
 extern void MatchLooks_StartForScene();
 extern int Match_IsLifeMode(void);
 /* Waits for the files and the look of the player in the scene of the debut. */
-void LifeDebutScene_WaitFiles(u8 *arg0) {
+void LifeDebutScene_WaitFiles(LifeDebutScene *self) {
     Tbl4C4188 *s;
     Ent4C *e;
     int id;
     int i;
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0 && MatchLooks_IsSceneDone(MatchLooks_Get()) != 0) {
-        if (((LifeDebutScene *)arg0)->unk1A94 == 0) {
+        if (self->unk1A94 == 0) {
             e = 0;
             s = (Tbl4C4188 *)(gMatch + 0x6D8);
             if (Match_IsLifeMode() != 0) {
@@ -883,14 +883,14 @@ void LifeDebutScene_WaitFiles(u8 *arg0) {
                         break;
                     }
                 }
-                ((LifeDebutScene *)arg0)->unk1A94 = e->val;
+                self->unk1A94 = e->val;
             } else {
-                ((LifeDebutScene *)arg0)->unk1A94 = *(s32 *)(gMatch + 0x20000 - 0x6078);
+                self->unk1A94 = *(s32 *)(gMatch + 0x20000 - 0x6078);
             }
-            MatchLooks_StartForScene(MatchLooks_Get(), arg0 + 0x1A94, (u8 *)s, 0, 0);
+            MatchLooks_StartForScene(MatchLooks_Get(), (u8 *)self + 0x1A94, (u8 *)s, 0, 0);
         }
-        if (FileList_IsLoading(((LifeDebutScene *)arg0)->unk1A04) == 0) {
-            ((LifeDebutScene *)arg0)->unk38 = 3;
+        if (FileList_IsLoading(self->fileList) == 0) {
+            self->unk38 = 3;
         }
     }
 }
@@ -944,19 +944,19 @@ void LifeDebutScene_Start(u8 *self) {
     ModelSet_Init(self + 0x70, ((LifeDebutScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
-    ((LifeDebutScene *)self)->unk1A90 = p;
-    SceneMan_CreateModel(((LifeDebutScene *)self)->unk1A90, self + 0x70, 1);
-    SceneMan_SetVisible(((LifeDebutScene *)self)->unk1A90, 1);
-    SceneMan_Dress(((LifeDebutScene *)self)->unk1A90, 5, team, ((LifeDebutScene *)self)->unk1A94);
-    Model_SetGloveShape(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), 0);
-    *(u8 *)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x60) = 0;
-    SceneMan_StartClip(((LifeDebutScene *)self)->unk1A90, 0xFD6, 0x40000024, 0);
+    ((LifeDebutScene *)self)->sceneMan = p;
+    SceneMan_CreateModel(((LifeDebutScene *)self)->sceneMan, self + 0x70, 1);
+    SceneMan_SetVisible(((LifeDebutScene *)self)->sceneMan, 1);
+    SceneMan_Dress(((LifeDebutScene *)self)->sceneMan, 5, team, ((LifeDebutScene *)self)->unk1A94);
+    Model_SetGloveShape(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), 0);
+    *(u8 *)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x60) = 0;
+    SceneMan_StartClip(((LifeDebutScene *)self)->sceneMan, 0xFD6, 0x40000024, 0);
     ((LifeDebutScene *)self)->unk1BA4 = 0;
     r = Ballpark_GetDugoutSpot(gStadium, 0);
     if (r.v < 0.0f) {
         ((LifeDebutScene *)self)->unk1BB0 = 1;
         ((LifeDebutScene *)self)->unk1A4C = 1;
-        fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), 1);
+        fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), 1);
     }
         Fade_UncoverFrom(0x1E, 0, 0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x3C2D);
@@ -999,14 +999,14 @@ void LifeDebutScene_Update(u8 *self)
         } else {
             RecordedCamera_Start(self + 0x1A10, ++((LifeDebutScene *)self)->unk1BA0);
             setSequenceTex4C4438(self, ++((LifeDebutScene *)self)->unk1BA4);
-            fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->unk1A90 + 0x18), ((LifeDebutScene *)self)->unk1BB0);
+            fn_1_319FE8(*(void **)((u8 *)((LifeDebutScene *)self)->sceneMan + 0x18), ((LifeDebutScene *)self)->unk1BB0);
         }
     }
-    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeDebutScene *)self)->unk54, 0));
-    SceneMan_Update(((LifeDebutScene *)self)->unk1A90);
+    RecordedCamera_Apply(self + 0x1A10, Scene_GetCamera(((LifeDebutScene *)self)->scene, 0));
+    SceneMan_Update(((LifeDebutScene *)self)->sceneMan);
     player = gStadium;
     if (player != 0) {
-        CameraDirector_UseCamera(player, Scene_GetCamera(((LifeDebutScene *)self)->unk54, 0));
+        CameraDirector_UseCamera(player, Scene_GetCamera(((LifeDebutScene *)self)->scene, 0));
     }
     if (done) {
         Fade_CoverWith(0xA, 0, 0, 0);

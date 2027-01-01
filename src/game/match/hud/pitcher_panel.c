@@ -22,11 +22,11 @@
 /* Pitcher Panel: 0x790 bytes. */
 typedef struct PitcherPanel {
     u8 pad0[0x3F4];
-    /* 3F4 */ void *unk3F4;
-    /* 3F8 */ void *unk3F8;
+    /* 3F4 */ void *playerPlate;
+    /* 3F8 */ void *formIcon;
     u8 pad3FC[0x104];
-    /* 500 */ void *unk500;
-    /* 504 */ void *unk504;
+    /* 500 */ void *numberText500;
+    /* 504 */ void *numberText504;
     /* 508 */ u8 unk508;
     /* 509 */ u8 unk509;
     /* 50A */ u16 unk50A;
@@ -51,7 +51,7 @@ typedef struct PitcherPanel {
     /* 578 */ s32 unk578;
     /* 57C */ u32 unk57C;
     u8 pad580[0x1FC];
-    /* 77C */ void *unk77C;
+    /* 77C */ void *numberText77C;
     /* 780 */ u8 unk780;
     u8 pad781[0xF];
 } PitcherPanel;
@@ -112,7 +112,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -271,7 +271,7 @@ extern "C" {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
-static inline void Call981D8(u8 *p, s32 a, s32 b) { ((V981D8 *)p)->v0C0(a, b); }
+static inline void Call981D8(V981D8 *self, s32 a, s32 b) { self->v0C0(a, b); }
 #pragma cplusplus reset
 
 #pragma always_inline reset
@@ -293,14 +293,14 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B338(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B338(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B73C(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
@@ -318,8 +318,8 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
-static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
+static inline void V10_9BBF0(V9BBF0 *self, int a) { self->v10(a); }
+static inline void V44_9BBF0(V9BBF0 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 
 #pragma opt_optimizecontrolflow reset
@@ -332,8 +332,8 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
-static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
+static inline void V10_9BFB4(V9BFB4 *self, int a) { self->v10(a); }
+static inline void V44_9BFB4(V9BFB4 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 #pragma cplusplus off
 
@@ -367,8 +367,8 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 
 #pragma cplusplus on
 extern "C" void *PlayerPlate_New(void *, s32);
-static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
-static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
+static inline void vis9DE48(V9DE48 *self, int v) { self->vf10(v); }
+static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus reset
 
 #pragma inline_depth(8)
@@ -396,7 +396,7 @@ void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -421,10 +421,10 @@ extern u8 *gMatch;
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gAtBat;
 #pragma cplusplus on
-static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
+static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 #pragma push
 #pragma inline_depth(8)
@@ -469,7 +469,7 @@ extern "C" {
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma  cplusplus on
-static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
+static inline void V10_A4974(VA4974 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 
 #pragma pop
@@ -603,8 +603,8 @@ void *PitcherPanel_Create(void *self_, void *a, void *b) {
     for (i = 0; i < 10; i++) {
         self->x510[i] = 0xFFFF;
     }
-    if (((MatchState *)gMatch)->unk30 == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0 &&
-        ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
+    if (gMatch->unk30 == 0 && gMatch->inning == 1 && gMatch->strikes == 0 &&
+        gMatch->balls == 0 && gMatch->outs == 0) {
         lbl_1_bss_78E0 = 0;
     }
     return self;
@@ -645,7 +645,7 @@ extern "C" {
 void PitcherPanel_Update(u8 *self) {
     s32 v = Input_GetControllerType(0);
     if (((PitcherPanel *)self)->unk780 != 0 && v != 0) {
-        u8 flag = ((MatchState *)gMatch)->leftBatter == 0;
+        u8 flag = gMatch->leftBatter == 0;
         s16 *p;
         ((V9183CObj *)(self + 0x580))->vf10(1);
         if (*(s32 *)(gAtBat + 0x37720) <= 1) {
@@ -661,7 +661,7 @@ void PitcherPanel_Update(u8 *self) {
             p = Layout_GetPlace(0x78, 0x40006680);
         }
         Pane_SetPosXY(self + 0x660, p[0], p[1]);
-        NumberText_SetValue(((PitcherPanel *)self)->unk77C, *(s32 *)(gAtBat + 0x37720), 1, 0);
+        NumberText_SetValue(((PitcherPanel *)self)->numberText77C, *(s32 *)(gAtBat + 0x37720), 1, 0);
         if (gAtBat[0x375D8] == 1) {
             p = Layout_GetPlace(0x78, 0x40006694);
         } else if (flag == 0) {
@@ -669,7 +669,7 @@ void PitcherPanel_Update(u8 *self) {
         } else {
             p = Layout_GetPlace(0x78, 0x40006684);
         }
-        Pane_SetPosXY(((PitcherPanel *)self)->unk77C, p[0], p[1]);
+        Pane_SetPosXY(((PitcherPanel *)self)->numberText77C, p[0], p[1]);
     } else {
         ((V9183CObj *)(self + 0x580))->vf10(0);
     }
@@ -686,7 +686,7 @@ void PitcherPanel_Update(u8 *self) {
     case 4: PitcherPanel_UpdatePaused(self); break;
     case 5:
         ((V9183CObj *)(self + 0x40))->vf10(0);
-        if (((MatchState *)gMatch)->unk25 != 0) return;
+        if (gMatch->unk25 != 0) return;
         ((V9183CObj *)(self + 0x40))->vf10(1);
         StepState_Set(self + 0x54C, 2);
         break;
@@ -699,24 +699,25 @@ extern u32 lbl_1_bss_78E0;
 #pragma cplusplus on
 /* Keeps the pitcher's panel hidden until the pitcher changes or the game is paused. */
 extern "C" void PitcherPanel_UpdateHidden(void *arg0) {
+    PitcherPanel *self = (PitcherPanel *)arg0;
     struct Flags { u32 a : 24; u32 b : 1; u32 c : 7; };
     Flags *flags = (Flags *)Match_GetRules();
     if (flags->b) {
         s32 changed = 0;
-        ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-        ((PitcherPanel *)arg0)->unk57C = *(u32 *)(gMatch + 0x19FA0);
-        if (lbl_1_bss_78E0 != ((PitcherPanel *)arg0)->unk57C) {
+        ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(0);
+        self->unk57C = *(u32 *)(((u8 *)gMatch) + 0x19FA0);
+        if (lbl_1_bss_78E0 != self->unk57C) {
             changed = 1;
         }
         if (changed) {
-            ((PitcherPanel *)arg0)->unk558 = 0.0f;
-            lbl_1_bss_78E0 = ((PitcherPanel *)arg0)->unk57C;
-            StepState_Set((char *)arg0 + 0x54C, 2);
+            self->unk558 = 0.0f;
+            lbl_1_bss_78E0 = self->unk57C;
+            StepState_Set((char *)self + 0x54C, 2);
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
-        SlideGroup_Reset((char *)arg0 + 0x55C);
-        StepState_Set((char *)arg0 + 0x54C, 1);
+    if (gMatch->unk22 != 0 && gMatch->unk25 == 0) {
+        SlideGroup_Reset((char *)self + 0x55C);
+        StepState_Set((char *)self + 0x54C, 1);
     }
 }
 #pragma cplusplus reset
@@ -768,7 +769,7 @@ extern "C" void PitcherPanel_UpdateShown(void *arg0) {
             StepState_Set(self->x54C, 3);
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0) {
+    if (gMatch->unk22 != 0) {
         SlideGroup_Reset(self->x55C);
         StepState_Set(self->x54C, 4);
     }
@@ -809,7 +810,7 @@ extern "C" void PitcherPanel_UpdatePaused(void *arg0) {
     u8 started;
     u8 *pad;
     ((VCallObjA3C48 *)self->x40)->vf10(1);
-    pad = gMatch;
+    pad = ((u8 *)gMatch);
     started = pad[0x22];
     changed = pad[3] ^ pad[2];
     if (started != 0 && pad[0x25] != 0 && changed != 0) {
@@ -850,26 +851,26 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
     PitcherPanel_SetVisible(self, 1);
     o = *(VA6578 **)(self + 0x3F4);
     if (o != 0) {
-        if (arr == 0 && ((PitcherPanel *)self)->unk528 != *(u32 *)(gMatch + 0x19FA0)) {
-            u32 v = *(u32 *)(gMatch + 0x19FA0);
+        if (arr == 0 && ((PitcherPanel *)self)->unk528 != *(u32 *)(((u8 *)gMatch) + 0x19FA0)) {
+            u32 v = *(u32 *)(((u8 *)gMatch) + 0x19FA0);
             ((PitcherPanel *)self)->unk528 = v;
             o->v44(v);
         } else if (arr != 0) {
             o->v4C(self + 0x510, ((PitcherPanel *)self)->unk509, 6);
-        PlayerPlate_SetForm(((PitcherPanel *)self)->unk3F4, ((PitcherPanel *)self)->unk50F);
+        PlayerPlate_SetForm(((PitcherPanel *)self)->playerPlate, ((PitcherPanel *)self)->unk50F);
         }
-        if (((PitcherPanel *)self)->unk3F8 != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
-            FormIcon_SetPicture(((PitcherPanel *)self)->unk3F8, ((PitcherPanel *)self)->unk508);
+        if (((PitcherPanel *)self)->formIcon != 0 && (s32)MatchLoad_IsOnField((s32 *)MatchLoad_Get()) != 0) {
+            FormIcon_SetPicture(((PitcherPanel *)self)->formIcon, ((PitcherPanel *)self)->unk508);
         }
     }
     if (((PitcherPanel *)self)->unk50A == 0xFFFF) {
-        ((PitcherPanel *)self)->unk50A = Match_GetPlayerEra((void *)((MatchState *)gMatch)->teams[1], ((MatchState *)gMatch)->fielder[0].player);
+        ((PitcherPanel *)self)->unk50A = Match_GetPlayerEra((void *)gMatch->teams[1], gMatch->fielder[0].player);
     }
-    NumberText_SetEra(((PitcherPanel *)self)->unk500, ((PitcherPanel *)self)->unk50A, 0);
+    NumberText_SetEra(((PitcherPanel *)self)->numberText500, ((PitcherPanel *)self)->unk50A, 0);
     if (((PitcherPanel *)self)->unk50C == 0xFFFF) {
-        ((PitcherPanel *)self)->unk50C = (((MatchState *)gMatch)->fielder[0].record)[0x10];
+        ((PitcherPanel *)self)->unk50C = (gMatch->fielder[0].record)[0x10];
     }
-    NumberText_SetValue(((PitcherPanel *)self)->unk504, ((PitcherPanel *)self)->unk50C, 1, 0);
+    NumberText_SetValue(((PitcherPanel *)self)->numberText504, ((PitcherPanel *)self)->unk50C, 1, 0);
     if (((s32 (*)(u32))MatchLoad_IsInQuickPlay)(MatchLoad_Get()) != 0) {
         Pane_SetPosXY(self + 0x200, ((PitcherPanel *)self)->unk52C, ((PitcherPanel *)self)->unk530);
         Pane_SetPosXY(self + 0x120, ((PitcherPanel *)self)->unk534, ((PitcherPanel *)self)->unk538);

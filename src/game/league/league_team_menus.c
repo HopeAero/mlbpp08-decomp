@@ -94,7 +94,7 @@ typedef struct LeagueSaveScreen {
 typedef struct LeagueTeamMenu {
     u8 pad0[0x3308];
     /* 3308 */ s32 unk3308;
-    /* 330C */ s32 unk330C;
+    /* 330C */ s32 step;
     u8 pad3310[0x4];
     /* 3314 */ void *seasonTeamCell;
     /* 3318 */ void *seasonTeamWordmark;
@@ -102,8 +102,8 @@ typedef struct LeagueTeamMenu {
     /* 3320 */ void *unk3320;
     /* 3324 */ void *unk3324;
     /* 3328 */ void *leagueStartersPanel;
-    /* 332C */ void *unk332C;
-    /* 3330 */ void *unk3330;
+    /* 332C */ void *cursorFrame;
+    /* 3330 */ void *option;
     u8 pad3334[0x8C];
 } LeagueTeamMenu;
 
@@ -188,7 +188,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
 #pragma cplusplus on
@@ -226,7 +226,7 @@ extern void CursorFrame_SetSizeKind(void *, s32);
 extern void *TeamListsMenu_Create(void *);
 extern ScreenCallback lbl_1_data_128B50[];
 int CursorFrameHolder_Get_38AA84(int *arg0);
-void *LeaguePlayerEditSelectMenu_Create(void *arg0);
+void *LeaguePlayerEditSelectMenu_Create(LeaguePlayerEditSelectMenu *);
 #pragma cplusplus on
 class V38AD88 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void vf28(); };
 #pragma cplusplus reset
@@ -254,15 +254,15 @@ static inline u8 conv_28DD8(u32 x) {
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -316,10 +316,10 @@ public:
 };
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 class Base38BC5C { public: u8 pad0[0x3328]; void *f3328; u8 pad1[0x14]; };
 class Derived38BC5C : public Base38BC5C, public Obj38BB {};
 extern "C" void LeagueTeamMenu_StartPanelIn(Derived38BC5C *arg0);
@@ -328,10 +328,10 @@ static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((cha
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 extern void fn_1_E4D14(void *, s32);
 extern void fn_1_16070(void *, s32);
@@ -448,7 +448,7 @@ loop:
 #pragma pop
 
 void Fielder_RunStepDust(u8 *arg0, u8 arg1) {
-    u8 *p = gField + arg1 * 0x150;
+    u8 *p = ((u8 *)gField) + arg1 * 0x150;
     s32 one = 1;
     u8 *e = arg0;
     for (;;) {
@@ -518,12 +518,12 @@ void *LeagueSaveScreen_New(void *arg0) {
     return p;
 }
 
-void LeagueSaveScreen_Build(void *arg0) {
+void LeagueSaveScreen_Build(LeagueSaveScreen *self) {
     extern s32 Screen_GetLayer(void *, s32);
     extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
-    fn_1_CD8D4(arg0);
-    ((LeagueSaveScreen *)arg0)->yesNoWindow = YesNoWindow_Add((void *)Screen_GetLayer((void *)arg0, 0xD), 1, 5, 0, 0);
-    LeagueSaveScreen_Start(arg0);
+    fn_1_CD8D4(self);
+    self->yesNoWindow = YesNoWindow_Add((void *)Screen_GetLayer((void *)self, 0xD), 1, 5, 0, 0);
+    LeagueSaveScreen_Start(self);
 }
 
 #pragma cplusplus on
@@ -565,14 +565,14 @@ void LeagueSaveScreen_Start(void *arg0) {
 }
 
 void LeagueSaveScreen_WaitSaving(void* arg0) {
-    s32 LeagueMode_IsBusy(void*);
+    s32 LeagueMode_IsBusy(LeagueMode *);
     if (LeagueMode_IsBusy(LeagueMode_Get()) == 0) {
         LeagueSaveScreen_SetStep(arg0, 0);
     }
 }
 
-s32 LeagueMode_IsBusy(void *arg0) {
-    return ((LeagueMode *)arg0)->unk38 != 0;
+s32 LeagueMode_IsBusy(LeagueMode *self) {
+    return self->isBusy != 0;
 }
 
 void *LeagueFielderRoleMenu_Create(char *arg0) {
@@ -614,8 +614,8 @@ extern "C" s32 LeagueFielderRoleMenu_SelectOption(V388690 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 LeagueFielderRoleMenu_GoBack(void *arg0) {
-    ((V388690 *)arg0)->vC0(0x95, 0);
+extern "C" s32 LeagueFielderRoleMenu_GoBack(V388690 *self) {
+    self->vC0(0x95, 0);
     return 1;
 }
 #pragma cplusplus reset
@@ -1561,11 +1561,11 @@ extern "C" int LeagueTeamMenu_GoBack(void *arg0);
 extern "C" void LeagueTeamMenu_LoadFiles(u8 *arg0);
 extern "C" void LeagueTeamMenu_Build(void *arg0);
 extern "C" void LeagueTeamMenu_Update(u8 *arg0);
-extern "C" void LeagueTeamMenu_StartEnter(u8 *arg0);
-extern "C" void LeagueTeamMenu_Refresh(u8 *arg0);
-extern "C" void LeagueTeamMenu_StartLeave(u8 *arg0);
-extern "C" void LeagueTeamMenu_BuildLogo(void *arg0);
-extern "C" void LeagueTeamMenu_FillLists(u8 *arg0, void *arg1, void *arg2);
+extern "C" void LeagueTeamMenu_StartEnter(LeagueTeamMenu *);
+extern "C" void LeagueTeamMenu_Refresh(LeagueTeamMenu *);
+extern "C" void LeagueTeamMenu_StartLeave(LeagueTeamMenu *);
+extern "C" void LeagueTeamMenu_BuildLogo(LeagueTeamMenu *);
+extern "C" void LeagueTeamMenu_FillLists(LeagueTeamMenu *, void *arg1, void *arg2);
 extern "C" s32 LeaguePlayerNameMenu_Destroy(s32 arg0, int arg1);
 extern "C" s32 LeaguePlayerNameMenu_OpenVoiceEditor(V388690 *arg0);
 extern "C" s32 LeaguePlayerVoiceMenu_Destroy(s32 arg0, int arg1);
@@ -1578,8 +1578,8 @@ extern "C" s32 LeagueTeamSelectMenu_GoBack(Fn388900Obj *arg0);
 extern "C" void LeagueTeamSelectMenu_LoadFiles(void *arg0);
 extern "C" void LeagueTeamSelectMenu_Build(void *arg0);
 extern "C" void LeagueTeamSelectMenu_Update(void *arg0);
-extern "C" void LeagueTeamSelectMenu_Refresh(void *arg0);
-extern "C" void LeagueTeamSelectMenu_StartLeave(void *arg0);
+extern "C" void LeagueTeamSelectMenu_Refresh(LeagueTeamSelectMenu *);
+extern "C" void LeagueTeamSelectMenu_StartLeave(LeagueTeamSelectMenu *);
 extern "C" s32 LeagueUniformNumberMenu_Destroy(s32 arg0, int arg1);
 extern "C" void LeagueUniformNumberMenu_LoadFiles(void *arg0);
 __declspec(section ".rodata") Unk389F7C lbl_1_rodata_27C20 = { 1141, 0, 0, 0 };
@@ -1721,7 +1721,7 @@ extern void RosterPlan_LoadTeam(void *, void *, s32);
 extern void *MajorsPicker_Create(void *);
 void *RosterPlan_GetShared(void);
 void *MajorsPicker_Destroy(void *arg0, s32 arg1);
-void LevelsMenu_SetExporting(void *arg0, s32 arg1);
+void LevelsMenu_SetExporting(LevelsMenu *, s32 arg1);
 u32 *LeagueLevelsMenu_Create(u32 *arg0);
 
 void League_PickCpuRosters(void) {
@@ -1786,8 +1786,8 @@ void *LeagueLevelsMenu_New(void *arg0) {
     return r;
 }
 
-void LevelsMenu_SetExporting(void *arg0, s32 arg1) {
-    ((LevelsMenu *)arg0)->unk2D48 = arg1;
+void LevelsMenu_SetExporting(LevelsMenu *self, s32 arg1) {
+    self->exporting = arg1;
 }
 
 u32* LeagueLevelsMenu_Create(u32* arg0) {
@@ -1884,11 +1884,11 @@ void LeaguePlayerEditSelectMenu_New(void *arg0) {
     }
 }
 
-void *LeaguePlayerEditSelectMenu_Create(register void *arg0) {
-    SeasonPlayerEditSelectMenu_Create(arg0);
-    ((LeaguePlayerEditSelectMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_128A00);
+void *LeaguePlayerEditSelectMenu_Create(LeaguePlayerEditSelectMenu *self) {
+    SeasonPlayerEditSelectMenu_Create(((register void *)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_128A00);
     Match_SetGameMode(2);
-    return arg0;
+    return ((register void *)self);
 }
 
 s32 LeaguePlayerEditSelectMenu_Destroy(s32 arg0, int arg1) {
@@ -2049,10 +2049,10 @@ void LeagueTeamMenu_LoadFiles(u8 *arg0) {
 void LeagueTeamMenu_Build(void *arg0) {
     extern void TeamListsMenu_Build(void *);
     extern void Screen_AddHelpButton(void *, s32, s32);
-    extern void LeagueTeamMenu_BuildOptions(void *);
-    extern void LeagueTeamMenu_BuildStartersPanel(void *);
-    extern void LeagueTeamMenu_BuildCursor(void *);
-    extern void LeagueTeamMenu_PlaceCursor(void *);
+    extern void LeagueTeamMenu_BuildOptions(LeagueTeamMenu *);
+    extern void LeagueTeamMenu_BuildStartersPanel(LeagueTeamMenu *);
+    extern void LeagueTeamMenu_BuildCursor(LeagueTeamMenu *);
+    extern void LeagueTeamMenu_PlaceCursor(LeagueTeamMenu *);
     TeamListsMenu_Build(arg0);
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
@@ -2083,18 +2083,18 @@ void LeagueTeamMenu_Update(u8 *arg0) {
 
 #pragma dont_inline on
 s32 LeagueTeamMenu_GetStep(u8 *arg0) {
-    return ((LeagueTeamMenu *)arg0)->unk330C;
+    return ((LeagueTeamMenu *)arg0)->step;
 }
 #pragma dont_inline reset
 
-void LeagueTeamMenu_StartEnter(u8 *arg0) {
-    fn_1_14348(arg0);
-    CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->unk332C, 1);
+void LeagueTeamMenu_StartEnter(LeagueTeamMenu *self) {
+    fn_1_14348((u8 *)self);
+    CursorFrame_SetStill(self->cursorFrame, 1);
 }
 
-void LeagueTeamMenu_Refresh(u8 *arg0) {
-    TeamListsMenu_Refresh(arg0);
-    CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->unk332C, 0);
+void LeagueTeamMenu_Refresh(LeagueTeamMenu *self) {
+    TeamListsMenu_Refresh((u8 *)self);
+    CursorFrame_SetStill(self->cursorFrame, 0);
 }
 
 extern s32 Scene_LoadCursor(void *, s32, s32);
@@ -2103,9 +2103,9 @@ extern s32 LeagueTeamMenu_GetFirstOption(void *);
 extern s32 LeagueTeamMenu_GetLastOption(void *);
 extern void LeagueTeamMenu_SetOption(void *, s32);
 
-void LeagueTeamMenu_StartLeave(u8 *arg0) {
-    fn_1_17308(arg0);
-    CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->unk332C, 1);
+void LeagueTeamMenu_StartLeave(LeagueTeamMenu *self) {
+    fn_1_17308((u8 *)self);
+    CursorFrame_SetStill(self->cursorFrame, 1);
 }
 
 extern s32 Scene_HasCursor(void *, s32);
@@ -2125,7 +2125,7 @@ void LeagueTeamMenu_LoadCursor(void *arg0) {
 
 #pragma dont_inline on
 void LeagueTeamMenu_SetStep(void *arg0, s32 arg1) {
-    ((LeagueTeamMenu *)arg0)->unk330C = arg1;
+    ((LeagueTeamMenu *)arg0)->step = arg1;
 }
 #pragma dont_inline reset
 
@@ -2133,7 +2133,7 @@ extern s32 TeamListsMenu_UpdateTabs(void *);
 extern void LeagueTeamMenu_MoveRight(void *);
 extern void LeagueTeamMenu_Accept(void *);
 extern void LeagueTeamMenu_Cancel(void *);
-extern void LeagueTeamMenu_PlaceCursor(void *);
+extern void LeagueTeamMenu_PlaceCursor(LeagueTeamMenu *);
 extern s32 Input_IsAcceptPressed(s32);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 LeagueTeamMenu_GetLastOption(void *);
@@ -2174,7 +2174,7 @@ void LeagueTeamMenu_MoveLeft(void *arg0) {
 
 extern s32 LeagueTeamMenu_GetLastOption(void *);
 void *LeagueTeamMenu_GetOption(void *arg0) {
-    return ((LeagueTeamMenu *)arg0)->unk3330;
+    return ((LeagueTeamMenu *)arg0)->option;
 }
 
 void LeagueTeamMenu_MoveRight(void *arg0) {
@@ -2197,7 +2197,7 @@ extern "C" void LeagueTeamMenu_Accept(void *arg0) {
         if (((s32 (*)(void *))LeagueTeamMenu_AreStartersOn)(arg0) != 0) {
             LeagueTeamMenu_StartPanelIn((Derived38BC5C *)arg0);
             LeagueTeamMenu_SetStep(arg0, 1);
-            CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->unk332C, 1);
+            CursorFrame_SetStill(((LeagueTeamMenu *)arg0)->cursorFrame, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -2225,19 +2225,19 @@ const s32 lbl_1_rodata_27C38[8] = { 3167, 41, 2124, 1673, 671, 1983, 2783, 0 };
 const s32 lbl_1_rodata_27C58[6] = { 41, 1667, 1671, 3037, 537, 0 };
 const Tbl38B0C0 lbl_1_rodata_27C70 = { { 2373, 2366, 3028, 31, 1671, 3037, 537, 2713, 538, 132, 2699, 0, 0 } };
 
-void LeagueTeamMenu_BuildCursor(void *arg0) {
-    void *p = CursorFrame_New((void *)Screen_GetLayer((void *)arg0, 0xC), 0);
-    ((LeagueTeamMenu *)arg0)->unk332C = p;
+void LeagueTeamMenu_BuildCursor(LeagueTeamMenu *self) {
+    void *p = CursorFrame_New((void *)Screen_GetLayer((void *)self, 0xC), 0);
+    self->cursorFrame = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_SetSize(((LeagueTeamMenu *)arg0)->unk332C, 65.0f, 54.0f);
-    CursorFrame_SetKind(((LeagueTeamMenu *)arg0)->unk332C, 0);
+    CursorFrame_SetSize(self->cursorFrame, 65.0f, 54.0f);
+    CursorFrame_SetKind(self->cursorFrame, 0);
 }
 
-void LeagueTeamMenu_PlaceCursor(void *arg0) {
+void LeagueTeamMenu_PlaceCursor(LeagueTeamMenu *self) {
     u8 buf[0x10] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
-    LeagueTeamMenu_GetOptionPosition(arg0, (u32)LeagueTeamMenu_GetOption(arg0), buf);
-    Pane_SetPos(((LeagueTeamMenu *)arg0)->unk332C, buf);
+    LeagueTeamMenu_GetOptionPosition(self, (u32)LeagueTeamMenu_GetOption(self), buf);
+    Pane_SetPos(self->cursorFrame, buf);
 }
 
 void LeagueTeamMenu_GetOptionPosition(void *arg0, u32 arg1, void *arg2) {
@@ -2251,22 +2251,22 @@ void LeagueTeamMenu_GetOptionPosition(void *arg0, u32 arg1, void *arg2) {
 #pragma cplusplus on
 extern "C" const f32 lbl_1_rodata_27CAC[1] = { 0.0f };
 
-extern "C" void LeagueTeamMenu_BuildOptions(void *arg0) {
+extern "C" void LeagueTeamMenu_BuildOptions(LeagueTeamMenu *self) {
     f32 v[4] __attribute__((aligned(16)));
     u32 *d = lbl_1_data_128AF8;
-    void *p = (void *)Screen_GetLayer((void *)arg0, 0xC);
+    void *p = (void *)Screen_GetLayer((void *)self, 0xC);
     Obj3A09 *o = (Obj3A09 *)Screen_CreatePanel(p, 0);
-    *(Obj3A09 **)((u8 *)arg0 + 0x331C) = o;
+    *(Obj3A09 **)((u8 *)self + 0x331C) = o;
     Pane_SetRoot(o, 0);
     SeasonLayout_GetPicturePosition(v, 0xBD4, d[8]);
-    Pane_SetPos(((LeagueTeamMenu *)arg0)->unk331C, v);
-    (*(Obj3A09 **)((u8 *)arg0 + 0x331C))->v3C(504.0f, 78.0f);
+    Pane_SetPos(self->unk331C, v);
+    (*(Obj3A09 **)((u8 *)self + 0x331C))->v3C(504.0f, 78.0f);
     void *h = Picture_AddFromFile(p, 0xBD4, d[6], 0);
-    ((LeagueTeamMenu *)arg0)->unk3320 = h;
+    self->unk3320 = h;
     Pane_SetRoot(h, 0);
-    if (((s32 (*)(void *))LeagueTeamMenu_AreStartersOn)(arg0) == 0) {
+    if (((s32 (*)(void *))LeagueTeamMenu_AreStartersOn)(self) == 0) {
         h = Picture_AddFromFile(p, 0xBD4, d[7], 0);
-        ((LeagueTeamMenu *)arg0)->unk3324 = h;
+        self->unk3324 = h;
         Pane_SetRoot(h, 0);
     }
 }
@@ -2275,34 +2275,34 @@ extern "C" void LeagueTeamMenu_BuildOptions(void *arg0) {
 extern void *SeasonTeamWordmark_New(void *, s32, s32);
 extern s32 lbl_1_data_128B1C;
 extern s32 lbl_1_data_128B20;
-void LeagueTeamMenu_BuildLogo(void *arg0) {
-    void *h = (void *)Screen_GetLayer((void *)arg0, 0xB);
+void LeagueTeamMenu_BuildLogo(LeagueTeamMenu *self) {
+    void *h = (void *)Screen_GetLayer((void *)self, 0xB);
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
-    ((LeagueTeamMenu *)arg0)->seasonTeamCell = SeasonTeamCell_New(h, 2, 0);
-    Pane_SetRoot(((LeagueTeamMenu *)arg0)->seasonTeamCell, 0);
-    SeasonTeamCell_SetTeam(((LeagueTeamMenu *)arg0)->seasonTeamCell, ((LeagueTeamMenu *)arg0)->unk3308, 2, 0);
+    self->seasonTeamCell = SeasonTeamCell_New(h, 2, 0);
+    Pane_SetRoot(self->seasonTeamCell, 0);
+    SeasonTeamCell_SetTeam(self->seasonTeamCell, self->unk3308, 2, 0);
     SeasonLayout_GetPicturePosition(v, 0xA99, lbl_1_data_128B1C);
-    Pane_SetPos(((LeagueTeamMenu *)arg0)->seasonTeamCell, v);
-    ((LeagueTeamMenu *)arg0)->seasonTeamWordmark = SeasonTeamWordmark_New(h, 4, 0);
-    Pane_SetRoot(((LeagueTeamMenu *)arg0)->seasonTeamWordmark, 0);
-    SeasonTeamWordmark_SetTeam(((LeagueTeamMenu *)arg0)->seasonTeamWordmark, ((LeagueTeamMenu *)arg0)->unk3308, 0);
+    Pane_SetPos(self->seasonTeamCell, v);
+    self->seasonTeamWordmark = SeasonTeamWordmark_New(h, 4, 0);
+    Pane_SetRoot(self->seasonTeamWordmark, 0);
+    SeasonTeamWordmark_SetTeam(self->seasonTeamWordmark, self->unk3308, 0);
     SeasonLayout_GetPicturePosition(w, 0xA99, lbl_1_data_128B20);
-    Pane_SetPos(((LeagueTeamMenu *)arg0)->seasonTeamWordmark, w);
+    Pane_SetPos(self->seasonTeamWordmark, w);
 }
 
 extern u8 fn_1_16EA4(void *);
 extern int fn_1_16EAC(void *, void *);
 
 #pragma use_lmw_stmw on
-void LeagueTeamMenu_FillLists(u8 *arg0, void *arg1, void *arg2) {
+void LeagueTeamMenu_FillLists(LeagueTeamMenu *self, void *arg1, void *arg2) {
     u8 buf[0x27B4];
     u8 *p;
     s32 n;
     s32 i;
 
     LeagueTeamRoster_Create(buf);
-    LeagueTeamRoster_Fill(buf, (void *)(((LeagueTeamMenu *)arg0)->unk3308));
+    LeagueTeamRoster_Fill(buf, (void *)(self->unk3308));
     p = LeagueTeamRoster_GetPlayers(buf);
     n = LeagueTeamRoster_GetCount(buf);
     for (i = 0; i < n; i++) {
@@ -2320,7 +2320,7 @@ void LeagueTeamMenu_FillLists(u8 *arg0, void *arg1, void *arg2) {
     PlayerList_SortByOrder(arg2, 1);
     LeagueTeamRoster_Destroy(buf, -1);
 }
-void LeagueTeamMenu_BuildStartersPanel(void *arg0) {
+void LeagueTeamMenu_BuildStartersPanel(LeagueTeamMenu *self) {
     extern const f32 lbl_1_rodata_27CB8[];
 
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -2332,10 +2332,10 @@ void LeagueTeamMenu_BuildStartersPanel(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(v, 0xBD4, (*(s32 *)lbl_1_data_128B24));
     v[0] = v[0] + lbl_1_rodata_27CB8[0];
-    ((LeagueTeamMenu *)arg0)->leagueStartersPanel = LeagueStartersPanel_New(fn_1_CC724(arg0), arg0, ((LeagueTeamMenu *)arg0)->unk3308);
-    Pane_SetRoot(((LeagueTeamMenu *)arg0)->leagueStartersPanel, 0);
-    fn_38BA_v10(((LeagueTeamMenu *)arg0)->leagueStartersPanel, 1);
-    Pane_SetPos(((LeagueTeamMenu *)arg0)->leagueStartersPanel, v);
+    self->leagueStartersPanel = LeagueStartersPanel_New(fn_1_CC724(self), self, self->unk3308);
+    Pane_SetRoot(self->leagueStartersPanel, 0);
+    fn_38BA_v10(self->leagueStartersPanel, 1);
+    Pane_SetPos(self->leagueStartersPanel, v);
 }
 
 const f32 lbl_1_rodata_27CB8[1] = { 337.0f };
@@ -2392,7 +2392,7 @@ extern "C" void LeagueTeamMenu_StartPanelOut(Derived38BC5C *arg0) {
 
 #pragma cplusplus reset
 void *LeaguePlayerNameMenu_New(void *arg0) {
-    void *LeaguePlayerNameMenu_Create(void *);
+    void *LeaguePlayerNameMenu_Create(LeaguePlayerNameMenu *);
     void *p = Memory_New(0x2F00);
     if (p != 0) {
         p = LeaguePlayerNameMenu_Create(p);
@@ -2404,11 +2404,11 @@ void *LeaguePlayerNameMenu_New(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_128C48[];
-void *LeaguePlayerNameMenu_Create(register void *arg0) {
-    SeasonPlayerNameMenu_Create(arg0);
-    ((LeaguePlayerNameMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_128C48);
+void *LeaguePlayerNameMenu_Create(LeaguePlayerNameMenu *self) {
+    SeasonPlayerNameMenu_Create(((register void *)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_128C48);
     Match_SetGameMode(2);
-    return arg0;
+    return ((register void *)self);
 }
 
 s32 LeaguePlayerNameMenu_Destroy(s32 arg0, int arg1) {
@@ -2429,8 +2429,8 @@ extern "C" s32 LeaguePlayerNameMenu_OpenVoiceEditor(V388690 *arg0) {
 }
 #pragma cplusplus reset
 
-void *LeaguePlayerVoiceMenu_Create(void *);
-void *LeaguePlayerNameMenu_Create(void *);
+void *LeaguePlayerVoiceMenu_Create(LeaguePlayerVoiceMenu *);
+void *LeaguePlayerNameMenu_Create(LeaguePlayerNameMenu *);
 void *LeaguePlayerVoiceMenu_New(void *arg0) {
     void *p = Memory_New(0x2BB0);
     if (p != 0) {
@@ -2443,11 +2443,11 @@ void *LeaguePlayerVoiceMenu_New(void *arg0) {
 }
 
 extern ScreenCallback lbl_1_data_128D40[];
-void *LeaguePlayerVoiceMenu_Create(register void *arg0) {
-    SeasonPlayerVoiceMenu_Create(arg0);
-    ((LeaguePlayerVoiceMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_128D40);
+void *LeaguePlayerVoiceMenu_Create(LeaguePlayerVoiceMenu *self) {
+    SeasonPlayerVoiceMenu_Create(((register void *)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_128D40);
     Match_SetGameMode(2);
-    return arg0;
+    return ((register void *)self);
 }
 
 s32 LeaguePlayerVoiceMenu_Destroy(s32 arg0, int arg1) {
@@ -2553,7 +2553,7 @@ void LeagueTeamSelectMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void LeagueTeamSelectMenu_BuildTeamList(void *);
+void LeagueTeamSelectMenu_BuildTeamList(LeagueTeamSelectMenu *);
 void LeagueTeamSelectMenu_FillTeams(void *);
 void LeagueTeamSelectMenu_Build(void *arg0) {
     fn_1_CD8D4(arg0);
@@ -2568,13 +2568,13 @@ void LeagueTeamSelectMenu_Update(void *arg0) {
     LeagueTeamSelectMenu_UpdateInput(arg0);
 }
 
-void LeagueTeamSelectMenu_Refresh(void *arg0) {
+void LeagueTeamSelectMenu_Refresh(LeagueTeamSelectMenu *self) {
     extern void LeagueTeamCards_ShowCursor(void *, s32);
-    LeagueTeamCards_ShowCursor(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards, 1);
+    LeagueTeamCards_ShowCursor(self->leagueTeamCards, 1);
 }
 
-void LeagueTeamSelectMenu_StartLeave(void *arg0) {
-    LeagueTeamCards_SetCursorStill((u8 *)((LeagueTeamSelectMenu *)arg0)->leagueTeamCards, 1);
+void LeagueTeamSelectMenu_StartLeave(LeagueTeamSelectMenu *self) {
+    LeagueTeamCards_SetCursorStill((u8 *)self->leagueTeamCards, 1);
 }
 
 void LeagueTeamSelectMenu_FillTeams(void *arg0) {
@@ -2605,8 +2605,8 @@ void LeagueTeamSelectMenu_FillTeams(void *arg0) {
 
 void LeagueTeamSelectMenu_UpdateInput(void *arg0) {
     extern s32 Input_IsPressed(void *, s32);
-    extern void LeagueTeamSelectMenu_MoveNext(void *);
-    extern void LeagueTeamSelectMenu_MovePrevious(void *);
+    extern void LeagueTeamSelectMenu_MoveNext(LeagueTeamSelectMenu *);
+    extern void LeagueTeamSelectMenu_MovePrevious(LeagueTeamSelectMenu *);
     extern void LeagueTeamSelectMenu_Accept(void *);
     extern void LeagueTeamSelectMenu_Cancel(void *);
     if (Input_IsRepeating(0, 2) != 0) {
@@ -2620,16 +2620,16 @@ void LeagueTeamSelectMenu_UpdateInput(void *arg0) {
     }
 }
 
-void LeagueTeamSelectMenu_MovePrevious(void *arg0) {
-    if (LeagueTeamCards_MoveLeft(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards) != 0) {
-        LeagueTeamSelectMenu_PlayMoveSound(arg0);
+void LeagueTeamSelectMenu_MovePrevious(LeagueTeamSelectMenu *self) {
+    if (LeagueTeamCards_MoveLeft(self->leagueTeamCards) != 0) {
+        LeagueTeamSelectMenu_PlayMoveSound(self);
     }
 }
 
 s32 LeagueTeamCards_MoveRight(void *arg0);
-void LeagueTeamSelectMenu_MoveNext(void *arg0) {
-    if (LeagueTeamCards_MoveRight(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards) != 0) {
-        LeagueTeamSelectMenu_PlayMoveSound(arg0);
+void LeagueTeamSelectMenu_MoveNext(LeagueTeamSelectMenu *self) {
+    if (LeagueTeamCards_MoveRight(self->leagueTeamCards) != 0) {
+        LeagueTeamSelectMenu_PlayMoveSound(self);
     }
 }
 
@@ -2659,7 +2659,7 @@ void LeagueTeamSelectMenu_PlayMoveSound(void) {
 }
 
 void *LeagueUniformNumberMenu_Create(void *);
-void LeagueTeamSelectMenu_BuildTeamList(void *arg0) {
+void LeagueTeamSelectMenu_BuildTeamList(LeagueTeamSelectMenu *self) {
     extern s32 Screen_GetLayer(void *, s32);
     extern void *LeagueTeamCards_New(void *, s32);
     extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -2669,14 +2669,14 @@ void LeagueTeamSelectMenu_BuildTeamList(void *arg0) {
     extern s32 lbl_1_data_128E34;
     f32 v[4] __attribute__((aligned(16)));
     void *b;
-    Screen_GetLayer((void *)arg0, 0xC);
-    b = (void *)Screen_GetLayer((void *)arg0, 0xB);
-    Screen_AddTitle(arg0, 0xBD4, lbl_1_data_128E30);
-    ((LeagueTeamSelectMenu *)arg0)->leagueTeamCards = LeagueTeamCards_New(b, 0);
-    Pane_SetRoot(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards, 0);
+    Screen_GetLayer((void *)self, 0xC);
+    b = (void *)Screen_GetLayer((void *)self, 0xB);
+    Screen_AddTitle(self, 0xBD4, lbl_1_data_128E30);
+    self->leagueTeamCards = LeagueTeamCards_New(b, 0);
+    Pane_SetRoot(self->leagueTeamCards, 0);
     SeasonLayout_GetPicturePosition(v, 0xBD4, lbl_1_data_128E34);
-    Pane_SetPos(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards, v);
-    LeagueTeamCards_ShowCursor(((LeagueTeamSelectMenu *)arg0)->leagueTeamCards, 0);
+    Pane_SetPos(self->leagueTeamCards, v);
+    LeagueTeamCards_ShowCursor(self->leagueTeamCards, 0);
 }
 
 void LeagueUniformNumberMenu_New(void *arg0) {

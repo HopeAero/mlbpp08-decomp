@@ -316,12 +316,12 @@ void TalkPanel_UpdateOpen(void *arg0) {
 
 #pragma cplusplus on
 struct C5EF5A0 { char pad[0x170]; void (C5EF5A0::*pm)(); };
-extern "C" void TalkPanel_StepLeave(u8 *arg0) {
-    (((C5EF5A0 *)arg0)->*((C5EF5A0 *)arg0)->pm)();
-    if (arg0[0x198] != 0) {
-        InsertPanel_SetStepDone(arg0, 1);
+extern "C" void TalkPanel_StepLeave(C5EF5A0 *self) {
+    (self->*self->pm)();
+    if (((u8 *)self)[0x198] != 0) {
+        InsertPanel_SetStepDone((u8 *)self, 1);
     }
-    InsertPanel_StepLeave(arg0);
+    InsertPanel_StepLeave((u8 *)self);
 }
 #pragma cplusplus reset
 

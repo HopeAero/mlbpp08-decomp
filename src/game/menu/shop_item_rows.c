@@ -28,7 +28,7 @@
 /* Shop Card List: 0x5070 bytes. */
 typedef struct ShopCardList {
     u8 pad0[0xDC];
-    /* 00DC */ u8 unkDC;
+    /* 00DC */ u8 isScrolling;
     u8 padDD[0x4BE3];
     /* 4CC0 */ s32 unk4CC0;
     u8 pad4CC4[0x1CC];
@@ -42,13 +42,13 @@ extern "C" {
 #endif
 void ShopCardList_AddCard(s32, s32, s32);
 void ShopCardList_Clear(s32);
-s32 ShopCardList_IsScrolling(void *);
-s32 ShopCardList_IsTeamMoving(void *);
+s32 ShopCardList_IsScrolling(ShopCardList *);
+s32 ShopCardList_IsTeamMoving(ShopCardList *);
 void *ShopCardList_New(s32);
 void ShopCardList_ScrollDown(void *);
 void ShopCardList_ScrollUp(void *);
-s32 ShopCardList_ShowNextTeam(void *);
-s32 ShopCardList_ShowPreviousTeam(void *);
+s32 ShopCardList_ShowNextTeam(ShopCardList *);
+s32 ShopCardList_ShowPreviousTeam(ShopCardList *);
 void *ShopItemRow_Create(void *);
 void *ShopItemRow_New(s32);
 s32 ShopItem_FindByBattingForm(s32);
@@ -469,24 +469,24 @@ void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void ShopCardList_Draw(u8 *p) {
-    if (((ShopCardList *)p)->unkDC != 0) {
-        if (((D9134Obj *)(p + 0x4FF0))->vf1C() != 0) {
-            ((ShopCardList *)p)->unkDC = 0;
+extern "C" void ShopCardList_Draw(ShopCardList *self) {
+    if (self->isScrolling != 0) {
+        if (((D9134Obj *)((u8 *)self + 0x4FF0))->vf1C() != 0) {
+            self->isScrolling = 0;
         } else {
-            u8 *q = p;
+            u8 *q = ((u8 *)self);
             s32 i = 0;
-            for (; i < ((ShopCardList *)p)->unk4E98; i++) {
+            for (; i < self->unk4E98; i++) {
                 Pane_ShowIfOnScreen(*(void **)(q + 0x4EA0), lbl_1_rodata_44CE0[0]);
                 q += 4;
             }
         }
-    } else if (TeamPicker_IsMoving((void *)(((ShopCardList *)p)->unk4E90)) == 0) {
-        if (((ShopCardList *)p)->unk4CC0 != TeamPicker_GetTeam((void *)(((ShopCardList *)p)->unk4E90))) {
-            ShopCardList_ShowTeam((struct S6D8E18 *)p);
+    } else if (TeamPicker_IsMoving((void *)(self->unk4E90)) == 0) {
+        if (self->unk4CC0 != TeamPicker_GetTeam((void *)(self->unk4E90))) {
+            ShopCardList_ShowTeam((struct S6D8E18 *)((u8 *)self));
         }
     }
-    ((void (*)(void *))Pane_Draw)(p);
+    ((void (*)(void *))Pane_Draw)((u8 *)self);
 }
 #pragma cplusplus reset
 void ShopCardList_ScrollDown(void *arg0) {
@@ -551,21 +551,21 @@ extern "C" void ShopCardList_StartScroll(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 ShopCardList_IsScrolling(void *arg0) {
-    return ((ShopCardList *)arg0)->unkDC;
+s32 ShopCardList_IsScrolling(ShopCardList *self) {
+    return self->isScrolling;
 }
 
-s32 ShopCardList_ShowNextTeam(void *arg0) {
-    return TeamPicker_StartForward(((ShopCardList *)arg0)->unk4E90);
+s32 ShopCardList_ShowNextTeam(ShopCardList *self) {
+    return TeamPicker_StartForward(self->unk4E90);
 }
 
 s32 TeamPicker_StartBack(s32);
-s32 ShopCardList_ShowPreviousTeam(void *arg0) {
-    return TeamPicker_StartBack(((ShopCardList *)arg0)->unk4E90);
+s32 ShopCardList_ShowPreviousTeam(ShopCardList *self) {
+    return TeamPicker_StartBack(self->unk4E90);
 }
 
-s32 ShopCardList_IsTeamMoving(void *arg0) {
-    return TeamPicker_IsMoving((void *)((ShopCardList *)arg0)->unk4E90);
+s32 ShopCardList_IsTeamMoving(ShopCardList *self) {
+    return TeamPicker_IsMoving((void *)self->unk4E90);
 }
 
 #pragma function_align 4
@@ -633,11 +633,11 @@ extern "C" void *ShopItemRow_New(s32 arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void Show6D9854(void *o, s32 x) { ((V6D9854 *)o)->v10(x); }
+static inline void Show6D9854(V6D9854 *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus on
-static inline void A6D9AD8(void *p, s32 a) { ((V6D9AD8 *)p)->v10(a); }
+static inline void A6D9AD8(V6D9AD8 *self, s32 a) { self->v10(a); }
 #pragma cplusplus reset
 
 #pragma function_align 4

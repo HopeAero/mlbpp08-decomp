@@ -18,7 +18,7 @@
 /* Life Notice List: 0x310 bytes. */
 typedef struct LifeNoticeList {
     u8 pad0[0x300];
-    /* 300 */ s32 unk300;
+    /* 300 */ s32 place;
     u8 pad304[0xC];
 } LifeNoticeList;
 
@@ -204,8 +204,8 @@ extern "C" void LifeNoticeList_Build(u8 *self) {
     Screen_AttachNode(self + 0x100, self + 0x1e0);
     Pane_SetRoot(self + 0x100, 0);
     ComposedPictureHolder_Set(self + 0x2fc, SurfBuilder_Create(0x40));
-    ((LifeNoticeList *)self)->unk300 = Layout_GetPlace(0x1092, 0x4000004c)[1];
-    ((LifeNoticeList *)self)->unk300 -= Layout_GetPlace(0x1092, 0x40000048)[1];
+    ((LifeNoticeList *)self)->place = Layout_GetPlace(0x1092, 0x4000004c)[1];
+    ((LifeNoticeList *)self)->place -= Layout_GetPlace(0x1092, 0x40000048)[1];
 }
 
 /* Adds a notice to the home screen, or changes it if it was there. */

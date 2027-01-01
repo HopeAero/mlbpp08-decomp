@@ -48,7 +48,7 @@ typedef struct ArrangeExport {
     /* 0042 */ u8 unk42;
     u8 pad43[0x54];
     /* 0097 */ u8 unk97;
-    /* 0098 */ u8 unk98;
+    /* 0098 */ u8 city;
     u8 pad99[0x3];
     /* 009C */ u8 unk9C;
     u8 pad9D[0x23E7];
@@ -646,21 +646,21 @@ int ArrangeExportTask_Init(int *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void ArrangeExportTask_Update(u8 *arg0) {
-    switch (((ArrangeExportTask *)arg0)->unk38) {
+extern "C" void ArrangeExportTask_Update(ArrangeExportTask *self) {
+    switch (self->unk38) {
     case 1:
         if (((VObj6CD290 *)ArrangeSave_Get())->vf38() != 0) {
             if (((VObj6CD290 *)ArrangeSave_Get())->vf3C() == 1) {
-                ((ArrangeExportTask *)arg0)->unk4AC8 = 1;
+                self->unk4AC8 = 1;
             } else {
-                ((ArrangeExportTask *)arg0)->unk4AC8 = 0;
+                self->unk4AC8 = 0;
             }
             ArrangeSave_Stop();
-            ((ArrangeExportTask *)arg0)->unk38 = 0;
+            self->unk38 = 0;
         }
         break;
     case 2:
-        ((ArrangeExportTask *)arg0)->unk35 = 1;
+        self->unk35 = 1;
         break;
     }
 }
@@ -1077,7 +1077,7 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
         else memset(self + 0x82, 0, 0x38);
     } else {
         v = ((ArrangeExport *)self)->unk42;
-        ((ArrangeExport *)self)->unk98 = Team_GetCity(v);
+        ((ArrangeExport *)self)->city = Team_GetCity(v);
         ((ArrangeExport *)self)->unk9C = v;
         ((ArrangeExport *)self)->unk97 = 0;
         for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(self + 0x9E + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));
@@ -1153,8 +1153,8 @@ int ExpansionPreset_PickStadium(int arg0) {
     return ret;
 }
 
-s32 ArrangeExportTask_WasSaved(void *arg0) {
-    return ((ArrangeExportTask *)arg0)->unk4AC8;
+s32 ArrangeExportTask_WasSaved(ArrangeExportTask *self) {
+    return self->unk4AC8;
 }
 
 extern void *lbl_1_data_162C54[];
@@ -1276,8 +1276,9 @@ int ArrangeExportTree_GetCount(int* arg0) { return arg0[1]; }
 void ExportKeptMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 void ExportKeptTree_Init(void *arg0) {
-    ((ExportKeptTree *)arg0)->unk0 = 0;
-    ((ExportKeptTree *)arg0)->unk4 = 0;
+    ExportKeptTree *self = (ExportKeptTree *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 extern void ExportKeptTree_Clear(void *);
@@ -1692,9 +1693,10 @@ D8008_Node *ArrangeExportTree_InitNode(D8008_Node *arg0, u16 *arg1, s32 *arg2, s
 }
 
 void *ExportKeptTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((ExportKeptTree *)arg0)->unk0 = *arg1;
-    ((ExportKeptTree *)arg0)->unk4 = *arg2;
-    return arg0;
+    ExportKeptTree *self = (ExportKeptTree *)arg0;
+    self->unk0 = *arg1;
+    self->unk4 = *arg2;
+    return self;
 }
 
 #pragma use_lmw_stmw reset
@@ -1702,9 +1704,10 @@ void *ExportKeptTree_SetPair(void *arg0, s32 *__restrict arg1, s32 *__restrict a
 void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2);
 void *ArrangeExportTree_SetPair(void *arg0, const u16 *arg1, const s32 *arg2)
 {
-    ((ArrangeExportTree *)arg0)->unk0 = arg1[0];
-    ((ArrangeExportTree *)arg0)->unk4 = arg2[0];
-    return arg0;
+    ArrangeExportTree *self = (ArrangeExportTree *)arg0;
+    self->unk0 = arg1[0];
+    self->unk4 = arg2[0];
+    return self;
 }
 
 #pragma cplusplus on

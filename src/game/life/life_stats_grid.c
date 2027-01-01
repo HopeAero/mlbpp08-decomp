@@ -97,8 +97,8 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
 extern void LifeStatsKeeper_ReviewDay(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4);
 s32 Life_IsPitcher(void);
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 extern void *lbl_1_data_13F1F4[];
 extern void *lbl_1_data_13F1E8[];
@@ -245,7 +245,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -2388,10 +2388,6 @@ void LifeStatsKeeper_StoreSpring(void *arg0, char *arg1) {
         }
     }
 }
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 extern void LifeStats_SetAllStar(s32, void *);
 void LifeStatLine_Load(void *arg0, void *arg1);

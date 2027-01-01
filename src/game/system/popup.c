@@ -44,7 +44,7 @@ extern void FileLoader_ReleaseList(void *, void *);
 extern void ScreenBase_Release(void *);
 extern void *Picture_ResolveData(s32, u32);
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 
@@ -92,9 +92,9 @@ extern "C" void *Label_Add(void *, void *, void *);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -1264,6 +1264,7 @@ void *PopupLine_Destroy(register void *arg0, register int arg1) {
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
+    Popup *self = (Popup *)arg0;
     extern void GlyphText_AppendGlyph(void *, s32);
     extern void *GlyphText_GetString(void *);
     extern u32 gFrameCount;
@@ -1273,7 +1274,7 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
     s32 i;
     u16 first;
     u32 v;
-    if (((Popup *)arg0)->unk78C != 0) {
+    if (self->unk78C != 0) {
         v = gFrameCount;
         if (arg1 == 0 && (v & 0xF) != 0) {
             return;
@@ -1287,15 +1288,15 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
         b = b | 0x8000;
         GlyphText_Create(buf);
         for (i = 0; i < 10; i++) {
-            if (i < 10 - ((Popup *)arg0)->unk788) {
+            if (i < 10 - self->unk788) {
                 GlyphText_AppendGlyph(buf, 0);
-            } else if (i == 10 - ((Popup *)arg0)->unk788) {
+            } else if (i == 10 - self->unk788) {
                 GlyphText_AppendGlyph(buf, a);
             } else {
                 GlyphText_AppendGlyph(buf, b);
             }
         }
-        (*(VObj270154b **)(arg0 + 0x784))->vf40(GlyphText_GetString(buf));
+        (*(VObj270154b **)((u8 *)self + 0x784))->vf40(GlyphText_GetString(buf));
         GlyphText_Destroy(buf, -1);
     }
 }

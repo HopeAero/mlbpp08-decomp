@@ -160,7 +160,6 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -1026,17 +1025,10 @@ void *lbl_1_data_16ACF0[8] = {
     (void *)SuccessMatchTask_Init
 };
 extern void * gSuccessMatchTask[1];
-extern s8 lbl_1_bss_25A3C;
 extern s8 lbl_1_bss_25A3D;
 extern s8 lbl_1_bss_25A3E;
-extern s8 lbl_1_bss_25A3F;
 extern s8 lbl_1_bss_25A40;
 u8 lbl_1_bss_25A41[7];
 
 /* The compiler places these in the opposite order. */
-
-
-
-
-
 

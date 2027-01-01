@@ -8,7 +8,7 @@
 #pragma cplusplus on
 typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
-static inline void SeqStep159_call(void *owner, SeqStep159 *step) { (((SeqOwner159 *)owner)->*(step->fn))(); }
+static inline void SeqStep159_call(SeqOwner159 *self, SeqStep159 *step) { (self->*(step->fn))(); }
 #pragma cplusplus reset
 extern void *lbl_1_data_25910[];
 extern void *lbl_1_data_258F8[];

@@ -154,31 +154,31 @@ void LifeAbilityExp_Copy(u16 * dst_, u16 * src_) {
 #pragma pop
 
 /* Plays the growth of the day step by step: first the basic abilities, then the rest. */
-void LifeGrowthPanel_UpdateOpen(u8 *arg0) {
-    TalkPanel_UpdateOpen(arg0);
-    InsertPanel_SetStepDone(arg0, 0);
-    switch (((LifeGrowthPanel *)arg0)->unk23C) {
+void LifeGrowthPanel_UpdateOpen(LifeGrowthPanel *self) {
+    TalkPanel_UpdateOpen((u8 *)self);
+    InsertPanel_SetStepDone((u8 *)self, 0);
+    switch (self->unk23C) {
     case 0:
-        LifeGrowthChart_StartBasics(((LifeGrowthPanel *)arg0)->lifeGrowthChart);
-        ((LifeGrowthPanel *)arg0)->unk23C = 1;
+        LifeGrowthChart_StartBasics(self->lifeGrowthChart);
+        self->unk23C = 1;
         break;
     case 1:
-        if (LifeGrowthChart_AreBasicsDone((u8 *)((LifeGrowthPanel *)arg0)->lifeGrowthChart) != 0) {
-            ((LifeGrowthPanel *)arg0)->unk23C = 2;
+        if (LifeGrowthChart_AreBasicsDone((u8 *)self->lifeGrowthChart) != 0) {
+            self->unk23C = 2;
         }
         break;
     case 2:
-        LifeGrowthChart_StartList(((LifeGrowthPanel *)arg0)->lifeGrowthChart);
-        ((LifeGrowthPanel *)arg0)->unk23C = 3;
+        LifeGrowthChart_StartList(self->lifeGrowthChart);
+        self->unk23C = 3;
         break;
     case 3:
-        if (LifeGrowthChart_IsDone((u8 *)((LifeGrowthPanel *)arg0)->lifeGrowthChart) != 0) {
-            ((LifeGrowthPanel *)arg0)->unk23C = 4;
+        if (LifeGrowthChart_IsDone((u8 *)self->lifeGrowthChart) != 0) {
+            self->unk23C = 4;
         }
         break;
     case 4:
-        InsertPanel_SetNeedsAccept(arg0, 1);
-        InsertPanel_SetStepDone(arg0, 1);
+        InsertPanel_SetNeedsAccept((u8 *)self, 1);
+        InsertPanel_SetStepDone((u8 *)self, 1);
         break;
     }
 }
@@ -448,14 +448,14 @@ void *LifeChoicePanel_New(void *arg0, int arg1, int arg2) {
 }
 #pragma dont_inline reset
 /* Puts the list of options of a talk in its place. */
-void LifeChoicePanel_Build(void *arg0) {
+void LifeChoicePanel_Build(LifeChoicePanel *self) {
     s16 *p;
     void *q;
-    TalkPanel_Build(arg0);
-    q = TalkPanel_GetKind(arg0);
-    LifeChoiceListHolder_Set((u8 *)arg0 + 0x19C, LifeChoiceList_New(TalkPanel_GetContent(arg0), arg0, q));
+    TalkPanel_Build(self);
+    q = TalkPanel_GetKind(self);
+    LifeChoiceListHolder_Set((u8 *)self + 0x19C, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
     p = Layout_GetPlace(0x10AD, 0x4000004C);
-    Pane_SetPosXY(LifeChoiceListHolder_Get(&((LifeChoicePanel *)arg0)->sub), (f32)p[0], (f32)p[1]);
+    Pane_SetPosXY(LifeChoiceListHolder_Get(&self->sub), (f32)p[0], (f32)p[1]);
 }
 
 extern s32 LifeChoiceList_UpdateScroll(void *);

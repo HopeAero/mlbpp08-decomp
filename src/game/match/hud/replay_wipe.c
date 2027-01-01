@@ -82,7 +82,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -480,7 +480,7 @@ extern "C" void Node3D_SetChanged(void *, s32);
 #pragma opt_propagation off
 
 #pragma opt_propagation reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 /* Creates the curtain with the emblems of both teams that covers the start and the end of a replay. */
 extern "C" void *ReplayWipe_New(void *arg0, void *arg1) {
@@ -1119,15 +1119,15 @@ extern "C" void ReplayWipe_Build(void *arg0, void *parent) {
         u8 emblem;
         Screen_AttachNode(&self->emblem[i], (void *)&self->plate[i]);
         Node3D_SetIgnoreParent(&self->emblem[i], 0);
-        u8 *team = ((MatchState *)gMatch)->teamData[i].arrangeTeam;
+        u8 *team = gMatch->teamData[i].arrangeTeam;
         if (team != 0) {
             if (Match_IsSeasonMode() != 0) {
-                emblem = gMatch[i * 0x89C + 0x6D8];
+                emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D8];
             } else {
-                emblem = gMatch[i * 0x89C + 0x6D9];
+                emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D9];
             }
         } else {
-            emblem = gMatch[i * 0x89C + 0x6D8];
+            emblem = ((u8 *)gMatch)[i * 0x89C + 0x6D8];
         }
         { Color_B61B8 scale; Node3D_SetScale(&self->emblem[i], Math_SetVec4(&scale, 1.0f, 0.8571f, 1.0f)); }
         if (Team_IsMii(emblem) != 0) {

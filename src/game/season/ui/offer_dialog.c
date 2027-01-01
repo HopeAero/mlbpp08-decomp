@@ -263,21 +263,22 @@ void OfferDialog_HandleChoiceInput(u8 *arg0) {
 
 /* Starts writing the salary or the years of the offer to a player, with their limits. */
 void OfferDialog_StartField(u8 *arg0, u8 arg1) {
-    ((OfferDialog *)arg0)->unkB5 = arg1;
+    OfferDialog *self = (OfferDialog *)arg0;
+    self->unkB5 = arg1;
     if (arg1 != 0) {
-        SeasonNumberSpinner_SetValueRange(*(void **)(arg0 + arg1 * 4 + 0x140), 5, 1);
+        SeasonNumberSpinner_SetValueRange(*(void **)((u8 *)self + arg1 * 4 + 0x140), 5, 1);
     } else {
-        SeasonNumberSpinner_SetValueRange(*(void **)(arg0 + arg1 * 4 + 0x140), 0x7530, 0x186);
+        SeasonNumberSpinner_SetValueRange(*(void **)((u8 *)self + arg1 * 4 + 0x140), 0x7530, 0x186);
     }
-    SeasonNumberSpinner_RefreshDigitCursor(*(void **)(arg0 + ((OfferDialog *)arg0)->unkB5 * 4 + 0x140));
-    ((void (*)(void *, s32))CursorFrame_SetStill)(((OfferDialog *)arg0)->unk130, 1);
-    OfferDialog_SetStep(arg0, 2);
+    SeasonNumberSpinner_RefreshDigitCursor(*(void **)((u8 *)self + self->unkB5 * 4 + 0x140));
+    ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk130, 1);
+    OfferDialog_SetStep((u8 *)self, 2);
 }
 
-void OfferDialog_UpdateFieldEdit(u8 *arg0) {
-    if (SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + ((OfferDialog *)arg0)->unkB5 * 4 + 0x140)) != 0) {
-        ((void (*)(void *, s32))CursorFrame_SetStill)(((OfferDialog *)arg0)->unk130, 0);
-        OfferDialog_SetStep(arg0, 1);
+void OfferDialog_UpdateFieldEdit(OfferDialog *self) {
+    if (SeasonNumberSpinner_GetEditResult(*(void **)((u8 *)self + self->unkB5 * 4 + 0x140)) != 0) {
+        ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk130, 0);
+        OfferDialog_SetStep((u8 *)self, 1);
     }
 }
 
@@ -291,9 +292,9 @@ extern "C" void OfferDialog_PlaceCursor(void *self) {
 }
 #pragma cplusplus reset
 
-void OfferDialog_StartInput(u8 *arg0) {
-    OfferDialog_SetStep(arg0, 1);
-    ((OfferDialog *)arg0)->unkB8 = 0;
+void OfferDialog_StartInput(OfferDialog *self) {
+    OfferDialog_SetStep((u8 *)self, 1);
+    self->unkB8 = 0;
 }
 
 void OfferDialog_GetSalary(u8 *arg0) {

@@ -78,12 +78,12 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern s32 Match_IsLifeMode(void);
 extern s32 Match_IsExhibitionMode(void);
@@ -98,7 +98,7 @@ extern void HitForecast_RollError(s32);
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
@@ -686,7 +686,7 @@ static inline void SetSlotStep(s32 step) {
 #undef P
 
 #pragma cplusplus on
-inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
+inline void Call738174(V738174 *self) { self->vf10(0); }
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma opt_common_subs off
@@ -752,7 +752,7 @@ extern s32 Match_IsRealMatch(void);
 
 #pragma inline_depth(smart)
 
-extern void *gField;
+extern FieldPlay *gField;
 
 #pragma opt_lifetimes reset
 
@@ -809,7 +809,7 @@ u8 Match_IsOutTheLast(void) {
     if (*((u8 *)gAtBat[0] + 0x37857) == 0 && ((MatchState *)gMatch)->outs == 2) {
         if (Match_GetBattingDeficit() == 0 && Match_IsLastPossibleInning() != 0 && ((MatchState *)gMatch)->bottom == 1) {
             ret = 0;
-        } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+        } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             ret = 1;
         }
     }
@@ -832,7 +832,7 @@ extern u8 fn_1_741368(void);
 /* Hands what happened at the plate over to the play on the field, with a word of the announcer when an easy ball
    goes up. */
 void Play_StartFromAtBat(void) {
-    ((MatchState *)gMatch)->unk2C = 1;
+    ((MatchState *)gMatch)->isStepDone = 1;
     switch (((MatchState *)gMatch)->play) {
     case 1:
         if (Match_CountsForStats() != 0) {
@@ -1502,7 +1502,7 @@ void Match_RecordPlateAppearance(s32 arg0, s32 arg1) {
     }
     Bat_CountResultByContact(cat);
     MiniMatch_ShowHitCall(arg0);
-    ((FieldPlay *)gField)->unk272 = 0;
+    gField->unk272 = 0;
 }
 #pragma use_lmw_stmw reset
 
@@ -1525,7 +1525,7 @@ typedef struct { u8 pad[0x34FE0]; PitchLog log[2]; } PlayView743014;
 
 /* Writes in the list of pitches how the last one ended. */
 void PitchLog_SetResult(Arg743014 arg0) {
-    if (((MatchState *)gMatch)->unk3D4 == 0) {
+    if (((MatchState *)gMatch)->isReplay == 0) {
         u8 side = fn_1_18A72C();
         PlayView743014 *play = *(PlayView743014 **)gAtBat;
         u8 n = play->log[side].count;
@@ -1931,7 +1931,7 @@ void Match_AddRuns(s32 arg0) {
             Decision_SetLeadChange();
         }
     }
-    if (((FieldPlay *)gField)->overFence == 0) {
+    if (gField->overFence == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x808);
     }
 }
@@ -1941,7 +1941,7 @@ extern u8 Match_AreRunsAdded(void);
 extern void Stats_AddOne(void *);
 /* Ends the match when the home team goes ahead in its last inning. */
 void Match_CheckWalkOff(void) {
-    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1 && ((MatchState *)gMatch)->bottom != 0 && Match_GetBattingDeficit() < 0) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings && ((MatchState *)gMatch)->bottom != 0 && Match_GetBattingDeficit() < 0) {
         ((MatchState *)gMatch)->unk59 = 1;
         ((MatchState *)gMatch)->unk5E = 1;
     }
@@ -1972,9 +1972,9 @@ s32 Match_IsWinningHit(s32 arg0) {
         y = b[0x803];
         x = a[0x803] + arg0;
     }
-    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1 && ((MatchState *)gMatch)->bottom != 0 && x < y && x >= y - arg0) {
+    if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings && ((MatchState *)gMatch)->bottom != 0 && x < y && x >= y - arg0) {
         ret = 1;
-    } else if (((MatchState *)gMatch)->inning < ((MatchState *)gMatch)->unk1 && ((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->unk27 != 0) {
+    } else if (((MatchState *)gMatch)->inning < ((MatchState *)gMatch)->innings && ((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->unk27 != 0) {
         if (y - x >= ((MatchState *)gMatch)->unk27 && y - arg0 - x < ((MatchState *)gMatch)->unk27) {
             ret = 1;
         }
@@ -2060,10 +2060,10 @@ extern void SuccessMatch_CountOwnRun(s32);
 void Bases_ScoreRunner(s32 i) {
     PlaySlot *e = &((PlaySlotState *)gAtBat[0])->slot[(u8)i];
     if (e->x0 != 0) {
-        if (((MatchState *)gMatch)->unk3D4 != 0) {
+        if (((MatchState *)gMatch)->isReplay != 0) {
             Stats_AddOne(((MatchState *)gMatch)->teams[0] + 0x803);
-        } else if (((MatchState *)gMatch)->unk3C8 != 0xD || ((PlaySlotState *)gAtBat[0])->x375C7 != 0) {
-            if (e->x5 == 0 && ((MatchState *)gMatch)->unk5C < 3 && ((MatchState *)gMatch)->play != 6 && ((MatchState *)gMatch)->play != 7) {
+        } else if (((MatchState *)gMatch)->phase != 0xD || ((PlaySlotState *)gAtBat[0])->x375C7 != 0) {
+            if (e->x5 == 0 && ((MatchState *)gMatch)->outsSoFar < 3 && ((MatchState *)gMatch)->play != 6 && ((MatchState *)gMatch)->play != 7) {
                 Stats_AddOne(e->x0 + 0xA);
                 *(u16 *)(e->x0 + 0x26) = 0;
                 SuccessMatch_CountEarnedRunAllowed();
@@ -2565,7 +2565,7 @@ void SuccessMatch_CountOwnStrikeoutThrown(void) {
 
 void fn_1_74535C(void) {
     if (SuccessMatch_IsOwnPlayerActing(0)) {
-        if (!(((FieldPlay *)gField)->hitSpeed < 0.9f)) {
+        if (!(gField->hitSpeed < 0.9f)) {
             u8 *p = gMatch + 0x1A113;
             if (*p < 0xFF) {
                 *p = *p + 1;
@@ -2676,7 +2676,7 @@ u8 Match_IsOver(void) {
             n = g[0x27];
             if (Match_GetBattingDeficit() >= n && n != 0) {
                 r = 1;
-            } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+            } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
                 r = 1;
             }
         }
@@ -2684,18 +2684,18 @@ u8 Match_IsOver(void) {
         n = g[0x27];
         if (Match_GetBattingDeficit() >= n && n != 0) {
             r = 1;
-        } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+        } else if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             r = 1;
         } else if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk28) {
             r = 1;
-        } else if (Match_GetBattingDeficit() < 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+        } else if (Match_GetBattingDeficit() < 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             r = 1;
         }
     } else {
         n = g[0x27];
         if (n + Match_GetBattingDeficit() <= 0 && n != 0) {
             r = 1;
-        } else if (Match_GetBattingDeficit() < 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+        } else if (Match_GetBattingDeficit() < 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->innings) {
             r = 1;
         }
     }

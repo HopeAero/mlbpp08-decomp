@@ -632,9 +632,9 @@ s32 NumberList_GetCount(void *arg0) {
 }
 
 /* Draws the pitcher role screen again with its scroll bar. */
-void PitcherRoleMenu_Refresh(void *arg0) {
-    MenuScreen_Refresh(arg0);
-    MessageWindow_Open(((PitcherRoleMenu *)arg0)->unk2AC0, 1, 1);
+void PitcherRoleMenu_Refresh(PitcherRoleMenu *self) {
+    MenuScreen_Refresh(self);
+    MessageWindow_Open(self->unk2AC0, 1, 1);
 }
 typedef struct { u8 p[0x18]; } L23420;
 typedef struct { u8 p[0x14]; } Str23420;
@@ -939,8 +939,8 @@ extern "C" s32 *NumberList_MovePrev(s32 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Goes on to the fielder role screen. */
-extern "C" s32 PitcherRoleMenu_SelectOption(void *arg0) {
-    ((VObj210D4 *)arg0)->vC0(100, 0);
+extern "C" s32 PitcherRoleMenu_SelectOption(VObj210D4 *self) {
+    self->vC0(100, 0);
     return 1;
 }
 #pragma cplusplus reset
@@ -1183,51 +1183,51 @@ void Math_CopyVec4(f32* arg0, f32* arg1) {
 
 #pragma dont_inline on
 /* Moves the cursor to the pitcher before, going to the group above when needed. */
-void PitcherRoleMenu_MoveUp(void *arg0) {
-    if (--((PitcherRoleMenu *)arg0)->unk41C4 < 0) {
-        if (((PitcherRoleMenu *)arg0)->unk41BC == 0) {
-            ((PitcherRoleMenu *)arg0)->unk41BC = 7;
-            ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
+void PitcherRoleMenu_MoveUp(PitcherRoleMenu *self) {
+    if (--self->unk41C4 < 0) {
+        if (self->unk41BC == 0) {
+            self->unk41BC = 7;
+            self->unk41C4 = 0;
         } else {
-            ((PitcherRoleMenu *)arg0)->unk41BC--;
-            if (NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8) != 0) {
-                ((PitcherRoleMenu *)arg0)->unk41C4 = NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8) - 1;
+            self->unk41BC--;
+            if (NumberList_GetCount((char *)self + self->unk41BC * 0x18 + 0x40F8) != 0) {
+                self->unk41C4 = NumberList_GetCount((char *)self + self->unk41BC * 0x18 + 0x40F8) - 1;
             } else {
-                ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
+                self->unk41C4 = 0;
             }
         }
     }
 }
 #pragma dont_inline on
 /* Moves the cursor to the next pitcher, going to the group below when needed. */
-void PitcherRoleMenu_MoveDown(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x41C4)++;
-    if ((u32)((PitcherRoleMenu *)arg0)->unk41C4 >= NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8)) {
-        ((PitcherRoleMenu *)arg0)->unk41C4 = 0;
-        ((PitcherRoleMenu *)arg0)->unk41BC = (((PitcherRoleMenu *)arg0)->unk41BC + 1) % 8;
+void PitcherRoleMenu_MoveDown(PitcherRoleMenu *self) {
+    M2C_FIELD(self, u32 *, 0x41C4)++;
+    if ((u32)self->unk41C4 >= NumberList_GetCount((char *)self + self->unk41BC * 0x18 + 0x40F8)) {
+        self->unk41C4 = 0;
+        self->unk41BC = (self->unk41BC + 1) % 8;
     }
 }
 #pragma dont_inline reset
 /* Moves up the place where the picked pitcher will be put. */
-void PitcherRoleMenu_MoveDropUp(void *arg0) {
-    if (--((PitcherRoleMenu *)arg0)->unk41C8 < 0) {
-        if (((PitcherRoleMenu *)arg0)->unk41BC == 0) {
-            ((PitcherRoleMenu *)arg0)->unk41BC = 7;
-            ((PitcherRoleMenu *)arg0)->unk41C8 = 0;
+void PitcherRoleMenu_MoveDropUp(PitcherRoleMenu *self) {
+    if (--self->unk41C8 < 0) {
+        if (self->unk41BC == 0) {
+            self->unk41BC = 7;
+            self->unk41C8 = 0;
         } else {
-            ((PitcherRoleMenu *)arg0)->unk41BC--;
-            ((PitcherRoleMenu *)arg0)->unk41C8 = NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8);
+            self->unk41BC--;
+            self->unk41C8 = NumberList_GetCount((char *)self + self->unk41BC * 0x18 + 0x40F8);
         }
     }
 }
 
 #pragma dont_inline on
 /* Moves down the place where the picked pitcher will be put. */
-void PitcherRoleMenu_MoveDropDown(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x41C8)++;
-    if ((u32)((PitcherRoleMenu *)arg0)->unk41C8 > NumberList_GetCount((char *)arg0 + ((PitcherRoleMenu *)arg0)->unk41BC * 0x18 + 0x40F8)) {
-        ((PitcherRoleMenu *)arg0)->unk41C8 = 0;
-        ((PitcherRoleMenu *)arg0)->unk41BC = (((PitcherRoleMenu *)arg0)->unk41BC + 1) % 8;
+void PitcherRoleMenu_MoveDropDown(PitcherRoleMenu *self) {
+    M2C_FIELD(self, u32 *, 0x41C8)++;
+    if ((u32)self->unk41C8 > NumberList_GetCount((char *)self + self->unk41BC * 0x18 + 0x40F8)) {
+        self->unk41C8 = 0;
+        self->unk41BC = (self->unk41BC + 1) % 8;
     }
 }
 #pragma dont_inline reset
@@ -1376,10 +1376,10 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
 }
 
 /* Changes the help line of the pitcher role screen. */
-void PitcherRoleMenu_SetHelp(void *arg0, s32 arg1) {
-    Picture_Load((char *)arg0 + 0x2CE0, 0x9D4, sortPictures2110C[arg1]);
+void PitcherRoleMenu_SetHelp(PitcherRoleMenu *self, s32 arg1) {
+    Picture_Load((char *)self + 0x2CE0, 0x9D4, sortPictures2110C[arg1]);
     if ((u32)(arg1 - 0xB) <= 1) {
-        ((PitcherRoleMenu *)arg0)->unk2DE0 = 1;
+        self->unk2DE0 = 1;
     }
 }
 
@@ -1762,28 +1762,28 @@ static inline s32 change231DC(u8 *player, BOOL keep) {
     return 1;
 }
 /* Writes the roles and the rotation in the team, leaving only one closer. */
-extern "C" void PitcherRoleMenu_KeepRoles(u8 *me) {
+extern "C" void PitcherRoleMenu_KeepRoles(S231DC *self) {
     s32 j;
     u8 *p;
-    T231DC *tag = ((S231DC *)me)->tags;
+    T231DC *tag = self->tags;
     s32 n;
     s32 m;
     BOOL k = 0;
     u8 *q;
     s32 count;
-    V231DC *o = (V231DC *)me;
+    V231DC *o = (V231DC *)((u8 *)self);
     T231DC t;
-    for (; k < ((S231DC *)me)->n; ++tag, ++k) {
+    for (; k < self->n; ++tag, ++k) {
         Traits_Copy(&t, tag);
-        Player_SetTraits(((S231DC *)me)->names[k], &t);
+        Player_SetTraits(self->names[k], &t);
         Traits_Destroy(&t, -1);
     }
     u8 *a = o->vf100();
     u8 *b = o->vf104();
-    for (j = 0; j < me[0x3BF4]; ++j) {
-        a[j] = ((S231DC *)me)->a[j];
+    for (j = 0; j < ((u8 *)self)[0x3BF4]; ++j) {
+        a[j] = self->a[j];
     }
-    b[0] = me[0x3BF4];
+    b[0] = ((u8 *)self)[0x3BF4];
     q = o->vfE8();
     n = o->vfEC();
     count = 0;
@@ -2067,7 +2067,7 @@ void *PlayerNumberList_Init(void *arg0) {
     return arg0;
 }
 
-int PlayerNumberList_Clear(void *);
+int PlayerNumberList_Clear(PlayerNumberList *);
 void *PlayerNumberList_DestroyBlock(void *, s32);
 /* Empties a list of player numbers and frees it. */
 void *PlayerNumberList_DestroyBase(void *arg0, int arg1) {
@@ -2092,19 +2092,19 @@ int PlayerNumberList_ReadCount(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
 /* Empties a list of player numbers. */
-extern "C" int PlayerNumberList_Clear(void *arg0) {
+extern "C" int PlayerNumberList_Clear(PlayerNumberList *self) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VObj08 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((PlayerNumberList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((PlayerNumberList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((PlayerNumberList *)arg0)->unk4 = 0;
-    ((PlayerNumberList *)arg0)->unk8 = 1;
-    ((PlayerNumberList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2134,9 +2134,10 @@ void *NumberList_DestroyLink(void *arg0, int arg1) {
 
 /* Prepares a block of a list of player numbers. */
 void PlayerNumberList_InitBlock(void *arg0) {
-    ((PlayerNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_2A0C);
-    ((PlayerNumberList *)arg0)->unk8 = (s32)arg0;
-    ((PlayerNumberList *)arg0)->unk4 = (s32)arg0;
+    PlayerNumberList *self = (PlayerNumberList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_2A0C);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
 }
 
 #pragma cplusplus on

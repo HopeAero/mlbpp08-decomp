@@ -31,7 +31,7 @@
 typedef struct LifePastPlayerMenu {
     u8 pad0[0x2C90];
     /* 2C90 */ void *unk2C90;
-    /* 2C94 */ void *unk2C94;
+    /* 2C94 */ void *lifeTextFrame;
     /* 2C98 */ void *unk2C98;
     u8 pad2C9C[0x14];
 } LifePastPlayerMenu;
@@ -330,11 +330,11 @@ void LifePastPlayerMenu_CalcPlaces(void *arg0) {
 
 void LifePastPlayerMenu_InitCursor(u8 *);
 extern void LifePastPlayerMenu_CalcPlaces(void *);
-extern void LifePastPlayerMenu_BuildTitle(void *);
+extern void LifePastPlayerMenu_BuildTitle(LifePastPlayerMenu *);
 extern void LifePastPlayerMenu_BuildCard(void *);
 extern void LifePastPlayerMenu_BuildOptions(void *);
 extern void LifePastPlayerMenu_BuildCursor(void *);
-extern void LifePastPlayerMenu_BuildHelpText(void *);
+extern void LifePastPlayerMenu_BuildHelpText(LifePastPlayerMenu *);
 /* Builds the parts of the menu of a finished career. */
 void LifePastPlayerMenu_BuildParts(void *arg0) {
     LifePastPlayerMenu_InitCursor(arg0);
@@ -364,11 +364,11 @@ extern "C" void *LifeData_GetPastPlayer(void *, u8);
 extern "C" void LifeCareerCardHolder_Set(void *, void *);
 extern "C" VObj417998 *LifeCareerCardHolder_Get(void *);
 /* Adds the title of the menu of a finished career. */
-extern "C" void LifePastPlayerMenu_BuildTitle(void *arg0) {
-    void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    ((LifePastPlayerMenu *)arg0)->unk2C98 = obj;
+extern "C" void LifePastPlayerMenu_BuildTitle(LifePastPlayerMenu *self) {
+    void *obj = Picture_AddEmpty((void *)Screen_GetLayer(self, 0xC));
+    self->unk2C98 = obj;
     Picture_Load(obj, lbl_1_data_134750[0], lbl_1_data_13479C);
-    (*(VObj417998 **)((u8 *)arg0 + 0x2C98))->vf10(1);
+    (*(VObj417998 **)((u8 *)self + 0x2C98))->vf10(1);
 }
 
 #pragma dont_inline on
@@ -422,7 +422,7 @@ extern u32 lbl_1_data_1347B0[2];
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
 extern "C" void *LifeText_Get(s32, s32);
 /* Adds the box that explains the option under the cursor. */
-extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
+extern "C" void LifePastPlayerMenu_BuildHelpText(LifePastPlayerMenu *self) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *obj;
@@ -430,14 +430,14 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, lbl_1_data_134750[0], lbl_1_data_1347B0[0]);
     Layout_LoadPoint(b, lbl_1_data_134750[0], lbl_1_data_1347B0[1]);
-    obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
-    ((LifePastPlayerMenu *)arg0)->unk2C94 = obj;
+    obj = LifeTextFrame_New((void *)Screen_GetLayer(self, 0xB), 0, 0x100, 0x40);
+    self->lifeTextFrame = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(((LifePastPlayerMenu *)arg0)->unk2C94, a);
-    LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 1), 0);
-    LifeTextFrame_SetLineCount(((LifePastPlayerMenu *)arg0)->unk2C94, 2);
-    M2C_FIELD(arg0, VObj418458 **, 0x2C94)->vf10(1);
+    M2C_FIELD(self, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(self->lifeTextFrame, a);
+    LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
+    LifeTextFrame_SetLineCount(self->lifeTextFrame, 2);
+    M2C_FIELD(self, VObj418458 **, 0x2C94)->vf10(1);
 }
 
 /* Adds the cursor of the eight options. */
@@ -470,30 +470,31 @@ void LifePastPlayerMenu_InitCursor(u8 *arg0) {
 #pragma cplusplus on
 /* Writes the explanation of the option under the cursor. */
 extern "C" void LifePastPlayerMenu_ShowHelp(u8 *arg0) {
-    switch (ListCursor_GetIndex(arg0 + 0x2B9C)) {
+    LifePastPlayerMenu *self = (LifePastPlayerMenu *)arg0;
+    switch (ListCursor_GetIndex((u8 *)self + 0x2B9C)) {
     case 0:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 1), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
         break;
     case 1:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 3), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 3), 0);
         break;
     case 2:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 5), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 5), 0);
         break;
     case 3:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 0), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 0), 0);
         break;
     case 4:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 2), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 2), 0);
         break;
     case 5:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 7), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 7), 0);
         break;
     case 6:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 6), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 6), 0);
         break;
     case 7:
-        LifeTextFrame_SetLine(((LifePastPlayerMenu *)arg0)->unk2C94, LifeText_Get(0x22, 4), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 4), 0);
         break;
     }
 }

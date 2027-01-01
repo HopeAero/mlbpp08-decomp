@@ -483,9 +483,5 @@ void *lbl_1_data_15FDB4[33] = {
 extern u8 lbl_1_bss_22B30[16];
 extern u8 lbl_1_bss_22B40[16];
 
-extern u8 lbl_1_bss_22B30[16];
-extern u8 lbl_1_bss_22B40[16];
-
 /* The compiler places these in the opposite order. */
-
 

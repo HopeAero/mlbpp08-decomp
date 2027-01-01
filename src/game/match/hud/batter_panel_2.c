@@ -51,11 +51,11 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *Button_Create(void *, void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
-void *SkillStrip_Create(void *);
+void *SkillStrip_Create(SkillStrip *);
 void SkillStrip_Build(void *, void *);
 
 #pragma cplusplus on
@@ -150,14 +150,14 @@ extern "C" void *MatchLoad_IsOnField(s32 *);
 #pragma legacy_struct_alignment reset
 
 /* Prepares the empty strip of abilities. */
-void *SkillStrip_Create(void *arg0) {
-    ((SkillStrip *)arg0)->vtable = ((u8 *)lbl_1_data_9538);
-    Pane_Create((u8 *)arg0 + 0x10);
-    Picture_Create((u8 *)arg0 + 0x100);
-    ((SkillStrip *)arg0)->unk204 = 0;
-    ((SkillStrip *)arg0)->unk200 = 0;
-    ((SkillStrip *)arg0)->unkF0 = 0;
-    return arg0;
+void *SkillStrip_Create(SkillStrip *self) {
+    self->vtable = ((u8 *)lbl_1_data_9538);
+    Pane_Create((u8 *)self + 0x10);
+    Picture_Create((u8 *)self + 0x100);
+    self->unk204 = 0;
+    self->unk200 = 0;
+    self->unkF0 = 0;
+    return self;
 }
 
 #pragma cplusplus on
@@ -206,7 +206,7 @@ struct Strip_8CBC8 {
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
-#define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
+#define INMATCH_8CBC8 (*(Player_8CBC8 **)(((u8 *)gMatch) + 0x19F18))
 extern "C" void *HitSign_Destroy(void *arg0, s32 arg1);
 
 /* writes the names of the last skills that fit in the strip */
@@ -340,7 +340,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
                 s16 *pos;
                 if (gAtBat[0x375D8] == 2) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F810);
-                } else if (((MatchState *)gMatch)->leftBatter != 0) {
+                } else if (gMatch->leftBatter != 0) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F808);
                 } else {
                     pos = Layout_GetPlace(0x7EE, 0x4000F804);
@@ -362,7 +362,7 @@ int QuickPlay_GetSpeed(void) {
     return gQuickPlaySpeed[0];
 }
 
-void *SkillStrip_Create(void *);
+void *SkillStrip_Create(SkillStrip *);
 void SkillStrip_Build(void *, void *);
 #pragma cplusplus on
 /* Shows or hides the strip of abilities. */

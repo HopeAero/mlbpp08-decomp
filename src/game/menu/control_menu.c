@@ -93,9 +93,9 @@ extern void Fade_CoverWith(s32, s32, s32, s32);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -537,7 +537,7 @@ inline DeviceScreen::DeviceScreen(s32 startMode, s32 &i, s32 &j, s8 **team)
         twoPlayers = 0;
     }
     if (Match_IsExhibitionMode() != 0 || Match_IsLeagueMode() != 0) {
-        swapped = gMatch[0x22] - 1;
+        swapped = ((u8 *)gMatch)[0x22] - 1;
     }
     Fade_SetFrames(0x1E);
     Fade_StartTo(0.0f);
@@ -1128,7 +1128,7 @@ extern "C" void ControlMenu_BuildPanels(void *arg0) {
     Pane_SetRoot(self->window.item[1], 0);
     mirrored = 0;
     if (self->twoPlayers != 0) {
-        mirrored = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+        mirrored = gMatch->unk3 ^ gMatch->bottom;
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 3; j++) {

@@ -1192,7 +1192,7 @@ extern "C" void MatchIntro_Build(void *arg0) {
     s32 kind;
     u32 special;
 
-    ((MatchState *)gMatch)->unk3C8 = 0;
+    ((MatchState *)gMatch)->phase = 0;
     ((Field_320978 *)Ballpark_GetStadium())->reset(0);
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
@@ -2026,7 +2026,7 @@ void MatchIntro_CopyShot(S322D3C *__restrict arg0, S322D3C *__restrict arg1) {
 extern "C" void MatchIntro_WaitFadeOut(VObj322D68 *arg0) {
     arg0->vf34();
     if (Fade_IsRunning() == 0) {
-        fn_80044A08(Engine_GetGraphics(), 0);
+        Gfx_SetFrameMode(Engine_GetGraphics(), 0);
         arg0->f38 = 7;
     }
 }

@@ -90,7 +90,7 @@ void NameKeyboard_DrawCursor(void *);
 void NameKeyboard_ShowSidePreview(void *);
 void fn_1_22FB2C(void *);
 void NameKeyboard_SetFocus(void *, s32);
-void NameKeyboard_ShowText(void *);
+void NameKeyboard_ShowText(NameKeyboard *);
 void *TextField_GetChars(s32);
 
 extern s32 Node_IsVisible(void *);
@@ -775,8 +775,8 @@ extern "C" s32 NameKeyboard_UpdateNameList(void *arg0) {
 
 #pragma cplusplus on
 /* Leaves the screen of the names for the one before. */
-extern "C" int NameKeyboard_GoBack(void *arg0) {
-    ((VObjC0_22 *)arg0)->vfC0((void *)0x1A1, 0);
+extern "C" int NameKeyboard_GoBack(VObjC0_22 *self) {
+    self->vfC0((void *)0x1A1, 0);
     return 1;
 }
 #pragma cplusplus reset
@@ -811,7 +811,7 @@ void NameKeyboard_LeaveLetters(void *arg0) {
 
 extern void TextField_EraseAt(void *, s32);
 extern void TextField_CursorLeft(void *);
-extern void NameKeyboard_ShowText(void *);
+extern void NameKeyboard_ShowText(NameKeyboard *);
 /* Erases the letter under the cursor and steps back. */
 void NameKeyboard_DeleteLetter(void *arg0) {
     u16 v = *(u16 *)TextField_GetChars(NameKeyboard_GetTextField(arg0));
@@ -1139,22 +1139,22 @@ extern "C" void NameKeyboard_DrawCursor(void *self) {
 
 #pragma use_lmw_stmw reset
 /* Shows on the panel the name as it is being written. */
-extern "C" void NameKeyboard_ShowText(void *arg0) {
+extern "C" void NameKeyboard_ShowText(NameKeyboard *self) {
     void *data;
     s32 mode;
 
-    data = TextField_GetChars(NameKeyboard_GetTextField(arg0));
-    if (((NameKeyboard *)arg0)->unk2C38 == 2) {
-        NameKeyboard_SetListName((u8 *)arg0, 0);
+    data = TextField_GetChars(NameKeyboard_GetTextField(self));
+    if (self->unk2C38 == 2) {
+        NameKeyboard_SetListName((u8 *)self, 0);
     }
 
-    mode = ((NameKeyboard *)arg0)->unk2C38;
+    mode = self->unk2C38;
     if (mode == 0) {
-        M2C_FIELD(arg0, VObj22F034 **, 0x2C9C)->vf40(data);
+        M2C_FIELD(self, VObj22F034 **, 0x2C9C)->vf40(data);
     } else if (mode == 1) {
-        M2C_FIELD(arg0, VObj22F034 **, 0x2CA0)->vf40(data);
+        M2C_FIELD(self, VObj22F034 **, 0x2CA0)->vf40(data);
     } else if (mode == 2) {
-        M2C_FIELD(arg0, VObj22F034 **, 0x2CA8)->vf4C(data, 0, 6);
+        M2C_FIELD(self, VObj22F034 **, 0x2CA8)->vf4C(data, 0, 6);
     }
 }
 

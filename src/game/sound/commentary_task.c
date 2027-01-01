@@ -15,7 +15,7 @@
 
 extern u8 *gAtBat;
 extern u8 *gGameState;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 
@@ -110,9 +110,9 @@ void Pitcher_CalcPitchAbilities(void) {
     Condition266FA8 *condition;
     f32 speed, control, loss;
     s32 today, i, j, k, m, n, p;
-    player = (void *)((MatchState *)gMatch)->fielder[0].who;
-    entry = *(u8 **)(gMatch + 0x19F9C);
-    condition = *(Condition266FA8 **)(gMatch + 0x19FA4);
+    player = (void *)gMatch->fielder[0].who;
+    entry = *(u8 **)(((u8 *)gMatch) + 0x19F9C);
+    condition = *(Condition266FA8 **)(((u8 *)gMatch) + 0x19FA4);
     speed = (u8)Player_GetPitchSpeed(player);
     control = Player_GetControl(player);
 
@@ -124,7 +124,7 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    loss = ((MatchState *)gMatch)->fielder[0].unk3 < 5 ? ((MatchState *)gMatch)->fielder[0].unk3 : 5;
+    loss = gMatch->fielder[0].unk3 < 5 ? gMatch->fielder[0].unk3 : 5;
     if (Player_GetPitcherConsistencyTrait(player) > 0) {
         loss *= 0.8f;
     } else if (Player_GetPitcherConsistencyTrait(player) < 0) {

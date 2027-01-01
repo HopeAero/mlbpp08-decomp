@@ -56,9 +56,9 @@ typedef struct SeasonTurnMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ s32 unk2BA4;
     u8 pad2BA8[0x6C];
-    /* 2C14 */ s32 unk2C14;
+    /* 2C14 */ s32 helpTextId;
     u8 pad2C18[0x18];
-    /* 2C30 */ void *unk2C30;
+    /* 2C30 */ void *seasonOwnPartPanel;
     u8 pad2C34[0xC];
 } SeasonTurnMenu;
 
@@ -116,7 +116,7 @@ extern void SeasonScreen_Build(void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Screen_AddTitleAt(void *, f32, f32, int, int);
 
-extern void SeasonTabbedReportMenu_Refresh(void *);
+extern void SeasonTabbedReportMenu_Refresh(SeasonTabbedReportMenu *);
 void fn_1_DA864(void *, void *);
 #pragma cplusplus on
 typedef void (Obj6813::*Obj6813Fn)();
@@ -684,7 +684,7 @@ extern "C" void SeasonTurnMenu_Update(Obj65D844 *arg0) {
 
 extern "C" void SeasonTurnMenu_InstallStepMethod(void *arg0, Unk435214 arg1);
 extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0);
-extern "C" void SeasonTurnMenu_UpdateOptions(u8 *arg0);
+extern "C" void SeasonTurnMenu_UpdateOptions(SeasonTurnMenu *);
 __declspec(section ".rodata") static Unk435214Tbl lbl_1_rodata_40310 = {
     { { 0, -1, (s32)SeasonTurnMenu_UpdateButtons }, { 0, -1, (s32)SeasonTurnMenu_UpdateOptions } }
 };
@@ -708,11 +708,11 @@ extern "C" void SeasonTurnMenu_InstallStepMethod(void *__restrict arg0, Unk43521
 /* Lets the player browse the move list and navigate its action buttons. */
 extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->unk2C30, 1);
+        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel, 1);
         SeasonTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->unk2C30, 0);
+        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel, 0);
         SeasonTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
@@ -728,13 +728,13 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0) != 0) {
         s32 r = ListCursor_GetIndex(arg0 + 0x2BA8);
         if (r == 0) {
-            SeasonOwnPartPanel_SaveOptions(((SeasonTurnMenu *)arg0)->unk2C30);
+            SeasonOwnPartPanel_SaveOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
             SeasonScreen_FinishWithSound(arg0, 1, 1);
         } else if (r == 1) {
             if (Menu_IsButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
-                SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->unk2C30);
+                SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
                 Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), 1);
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
             }
@@ -753,22 +753,22 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
 }
 
 /* Updates the roster move buttons and handles a player card request. */
-extern "C" void SeasonTurnMenu_UpdateOptions(u8 *arg0) {
+extern "C" void SeasonTurnMenu_UpdateOptions(SeasonTurnMenu *self) {
     s32 v;
-    if (SeasonOwnPartPanel_IsReleased(((SeasonTurnMenu *)arg0)->unk2C30) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 0);
-        SeasonTurnMenu_SetButtonFocus(arg0, 1);
+    if (SeasonOwnPartPanel_IsReleased(self->seasonOwnPartPanel) != 0) {
+        ListCursor_SetIndex((u8 *)self + 0x2BA8, 0);
+        SeasonTurnMenu_SetButtonFocus((u8 *)self, 1);
         return;
     }
-    if (SeasonOwnPartPanel_HasMoved(((SeasonTurnMenu *)arg0)->unk2C30) != 0) {
-        v = SeasonOwnPartPanel_IsUnchanged(((SeasonTurnMenu *)arg0)->unk2C30);
-        Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), v);
-        ((SeasonTurnMenu *)arg0)->unk2C14 = SeasonOwnPartPanel_GetHelpTextId(((SeasonTurnMenu *)arg0)->unk2C30);
+    if (SeasonOwnPartPanel_HasMoved(self->seasonOwnPartPanel) != 0) {
+        v = SeasonOwnPartPanel_IsUnchanged(self->seasonOwnPartPanel);
+        Menu_SetButtonDisabled(MenuButtonHolder_Access((u8 *)self + 0x2C24), v);
+        self->helpTextId = SeasonOwnPartPanel_GetHelpTextId(self->seasonOwnPartPanel);
     }
     if (Input_IsDataPressed(0) != 0) {
-        PlayerCard_ShowById(arg0, SeasonOwnPartPanel_GetPlayerUnderCursor(((SeasonTurnMenu *)arg0)->unk2C30));
+        PlayerCard_ShowById((u8 *)self, SeasonOwnPartPanel_GetPlayerUnderCursor(self->seasonOwnPartPanel));
     } else if (Input_IsHelpPressed() != 0) {
-        SeasonScreen_OpenHelpOverlay(arg0);
+        SeasonScreen_OpenHelpOverlay((u8 *)self);
     }
 }
 
@@ -975,14 +975,14 @@ void SeasonBracketEntryMenu_RequestFiles(void *arg0) {
 }
 
 /* Builds the bracket display and initializes it for the user's team. */
-void SeasonBracketEntryMenu_Build(u8 *arg0) {
+void SeasonBracketEntryMenu_Build(SeasonBracketEntryMenu *self) {
     void *p;
-    PlayoffDayMenu_Build(arg0);
-    p = SeasonPicture_New(arg0, (void *)((int)Screen_GetLayer(arg0, 0xD)));
-    ((SeasonBracketEntryMenu *)arg0)->unk2E28 = p;
-    SeasonPicture_SetKind(((SeasonBracketEntryMenu *)arg0)->unk2E28, 0x11, Season_GetUserTeam());
-    fn_1_5EDA00(((SeasonBracketEntryMenu *)arg0)->unk2E28);
-    SeasonPicture_SetVisible(((SeasonBracketEntryMenu *)arg0)->unk2E28, 0);
+    PlayoffDayMenu_Build((u8 *)self);
+    p = SeasonPicture_New((u8 *)self, (void *)((int)Screen_GetLayer((u8 *)self, 0xD)));
+    self->unk2E28 = p;
+    SeasonPicture_SetKind(self->unk2E28, 0x11, Season_GetUserTeam());
+    fn_1_5EDA00(self->unk2E28);
+    SeasonPicture_SetVisible(self->unk2E28, 0);
 }
 
 void PlayoffDayMenu_Update(void);
@@ -996,25 +996,25 @@ void SeasonBracketEntryMenu_WaitLeave(void) {}
 
 #pragma dont_inline on
 /* Starts displaying the pre-game bracket. */
-void SeasonBracketEntryMenu_StartBracketIntro(void *arg0) {
-    SeasonPicture_StartEnter(((SeasonBracketEntryMenu *)arg0)->unk2E28);
-    SeasonPicture_SetVisible(((SeasonBracketEntryMenu *)arg0)->unk2E28, 1);
-    *(struct Rod12 *)((char *)arg0 + 0x2E1C) = (*(struct Rod12 *)lbl_1_data_15A034);
+void SeasonBracketEntryMenu_StartBracketIntro(SeasonBracketEntryMenu *self) {
+    SeasonPicture_StartEnter(self->unk2E28);
+    SeasonPicture_SetVisible(self->unk2E28, 1);
+    *(struct Rod12 *)((char *)self + 0x2E1C) = (*(struct Rod12 *)lbl_1_data_15A034);
 }
 
 #pragma cplusplus on
 /* Shows the next bracket matchup and opens the game when ready. */
-extern "C" void SeasonBracketEntryMenu_FinishBracketIntro(VObj652B *arg0) {
+extern "C" void SeasonBracketEntryMenu_FinishBracketIntro(SeasonBracketEntryMenu *self) {
     char buf[0x1E04];
-    if (SeasonPicture_IsMoving(((SeasonBracketEntryMenu *)arg0)->unk2E28) == 0) {
-        SeasonPicture_StartLeave(((SeasonBracketEntryMenu *)arg0)->unk2E28);
-    BracketMenu_GetBracket(arg0);
+    if (SeasonPicture_IsMoving(self->unk2E28) == 0) {
+        SeasonPicture_StartLeave(self->unk2E28);
+    BracketMenu_GetBracket(((VObj652B *)self));
     BracketScreen_ShowNextBox();
     BackupMatchRoster_Create(buf);
     BackupMatchRoster_SetupAndRestore(buf);
-    arg0->vfC0(0x19B, 0);
-    Screen_SetState(arg0, 7);
-    *(struct Rod12 *)((char *)arg0 + 0x2E1C) = (*(struct Rod12 *)lbl_1_data_15A040);
+    ((VObj652B *)self)->vfC0(0x19B, 0);
+    Screen_SetState(((VObj652B *)self), 7);
+    *(struct Rod12 *)((char *)((VObj652B *)self) + 0x2E1C) = (*(struct Rod12 *)lbl_1_data_15A040);
     BackupMatchRoster_Destroy(buf, -1);
     }
 }
@@ -1152,9 +1152,9 @@ void SeasonTabbedReportMenu_BuildReportTitle(void *arg0) {
 }
 
 /* Refreshes the tabbed Season report. */
-void SeasonTabbedReportMenu_Refresh(void *arg0) {
-    SeasonScreen_Refresh(arg0);
-    TabbedScrollList_SetHeaderActive(((SeasonTabbedReportMenu *)arg0)->matchBonusList, 1);
+void SeasonTabbedReportMenu_Refresh(SeasonTabbedReportMenu *self) {
+    SeasonScreen_Refresh(self);
+    TabbedScrollList_SetHeaderActive(self->matchBonusList, 1);
 }
 
 /* Adds the report list to the entrance transition. */
@@ -1190,22 +1190,22 @@ void SeasonTabbedReportMenu_BuildReportList(u8 *arg0) {
 }
 
 /* Runs the report’s confirm and back actions when the header is active. */
-void SeasonTabbedReportMenu_HandleHeaderButtons(u8 *arg0) {
-    if (TabbedScrollList_IsHeaderActive(((SeasonTabbedReportMenu *)arg0)->matchBonusList) != 0) {
+void SeasonTabbedReportMenu_HandleHeaderButtons(SeasonTabbedReportMenu *self) {
+    if (TabbedScrollList_IsHeaderActive(self->matchBonusList) != 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            SeasonScreen_FinishWithSound(arg0, 1, 1);
+            SeasonScreen_FinishWithSound((u8 *)self, 1, 1);
         } else if (Input_IsCancelPressed(0) != 0) {
-            SeasonScreen_FinishWithSound(arg0, 0, 1);
+            SeasonScreen_FinishWithSound((u8 *)self, 0, 1);
         }
     }
 }
 
 /* Finds the display layer for the current report page. */
-void *SeasonTabbedReportMenu_GetNextRowLayer(u8 *arg0) {
-    if (MatchBonusList_GetRowCount(((SeasonTabbedReportMenu *)arg0)->matchBonusList) % 2 == 0) {
-        return ScrollListBase_GetLayerNode(((SeasonTabbedReportMenu *)arg0)->matchBonusList, 4);
+void *SeasonTabbedReportMenu_GetNextRowLayer(SeasonTabbedReportMenu *self) {
+    if (MatchBonusList_GetRowCount(self->matchBonusList) % 2 == 0) {
+        return ScrollListBase_GetLayerNode(self->matchBonusList, 4);
     } else {
-        return ScrollListBase_GetLayerNode(((SeasonTabbedReportMenu *)arg0)->matchBonusList, 5);
+        return ScrollListBase_GetLayerNode(self->matchBonusList, 5);
     }
 }
 #pragma opt_lifetimes off
@@ -1224,7 +1224,7 @@ extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
 extern void SeasonScreen_UpdateHelpOverlay(void *);
-extern void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0);
+extern void SeasonTabbedReportMenu_FillMatchBonusRows(SeasonTabbedReportMenu *);
 extern void *fn_1_10CA0(void *);
 extern void fn_1_1431C(void);
 extern s32 fn_1_14320(void *);
@@ -1237,7 +1237,7 @@ const s32 lbl_1_rodata_40328[4] = { 2942, 2945, 2944, 0 };
 const s32 lbl_1_rodata_40338[4] = { 2783, 3166, 1700, 0 };
 
 /* Fills the report with match bonus categories, progress and amounts. */
-void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
+void SeasonTabbedReportMenu_FillMatchBonusRows(SeasonTabbedReportMenu *self) {
     extern void MatchBonusRow_SetLevel(void *, int);
     extern void SeasonMatchBonusManager_CopyLevelBonusText(void *, int, int, void *, int);
     extern void SeasonMatchBonusManager_CopyEventBonusText(void *, int, void *, int);
@@ -1246,7 +1246,7 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
     int n;
     int i;
     for (i = 0; i < 0x11; i++) {
-        void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)(arg0);
+        void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)((u8 *)self);
         e = (u8 *)Finance_GetLevelBonusState((void *)i);
         if (e != 0) {
             u16 buf[100];
@@ -1263,12 +1263,12 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
             MatchBonusRow_SetText(obj, buf);
             MatchBonusRow_SetBar(obj, (f32)(u32)e[1] / 99.0f, -1.0f);
             MatchBonusRow_SetAmount(obj, Finance_CalcLevelBonusAmount(Finance_GetBonusLevelRule(i), n, 0));
-            MatchBonusList_AddRow(((SeasonTabbedReportMenu *)arg0)->matchBonusList, obj);
+            MatchBonusList_AddRow(self->matchBonusList, obj);
         }
     }
     for (i = 0; i < 0x24; i++) {
         u16 buf[100];
-        void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)(arg0);
+        void *base = ((void *(*)(void *))SeasonTabbedReportMenu_GetNextRowLayer)((u8 *)self);
         void *obj;
         if (Finance_IsEventBonusEarned((void *)i) != 0) {
             obj = MatchBonusRow_New(base, 2);
@@ -1279,7 +1279,7 @@ void SeasonTabbedReportMenu_FillMatchBonusRows(u8 *arg0) {
         SeasonMatchBonusManager_CopyEventBonusText((void *)SeasonMatchBonusManager_Get(), i, buf, 100);
         MatchBonusRow_SetText(obj, buf);
         MatchBonusRow_SetAmount(obj, Finance_CalcEventBonusAmount((void *)((s32)Finance_GetEventBonusRule((void *)i)), 0));
-        MatchBonusList_AddRow(((SeasonTabbedReportMenu *)arg0)->matchBonusList, obj);
+        MatchBonusList_AddRow(self->matchBonusList, obj);
     }
 }
 #pragma inline_depth(smart)

@@ -37,8 +37,8 @@ typedef struct LifeLooksEditor {
 /* Life Pitching Stats Menu: 0x3120 bytes. */
 typedef struct LifePitchingStatsMenu {
     u8 pad0[0x3080];
-    /* 3080 */ void *unk3080;
-    /* 3084 */ void *unk3084;
+    /* 3080 */ void *lifeStatsGrid;
+    /* 3084 */ void *cursorFrame;
     u8 pad3088[0x8];
     /* 3090 */ f32 unk3090;
     /* 3094 */ f32 unk3094;
@@ -186,7 +186,7 @@ extern "C" void LifeLooksEditor_BuildStep(void *arg0);
 extern "C" void* LifeLooksEditor_Destroy(void* arg0, int arg1);
 extern "C" void LifeLooksEditor_RequestFiles(void *arg0);
 extern "C" void LifeLooksEditor_Update(Obj43B55C *arg0);
-extern "C" void LifePitchingStatsMenu_BuildStep(u8 *arg0);
+extern "C" void LifePitchingStatsMenu_BuildStep(LifePitchingStatsMenu *);
 extern "C" void *LifePitchingStatsMenu_Destroy(void *arg0, s32 arg1);
 extern "C" void LifePitchingStatsMenu_EndEnter(u8 *arg0);
 extern "C" void LifePitchingStatsMenu_OnLeave(u8 *arg0);
@@ -276,17 +276,17 @@ void LifePitchingStatsMenu_RequestFiles(void *arg0) {
 extern void* lbl_1_bss_1D5B8[];
 extern void LifePitchingStatsMenu_Build(void *);
 /* Builds the screen of pitching statistics when its files are in. */
-void LifePitchingStatsMenu_BuildStep(u8 *arg0) {
+void LifePitchingStatsMenu_BuildStep(LifePitchingStatsMenu *self) {
     s32 mode;
-    SeasonScreen_Build(arg0);
+    SeasonScreen_Build((u8 *)self);
     mode = Scene_GetPrevious(Scene_GetManager());
     if (mode != 0x15E && mode != 0x15D && mode != 0x160) {
         *(s32 *)lbl_1_bss_1D5B8 = mode;
-        ((LifePitchingStatsMenu *)arg0)->unk30B0 = 1;
+        self->unk30B0 = 1;
     }
-    Screen_AddTitle(arg0, 0xF67, 0x40021D0C);
-    LifePitchingStatsMenu_Build(arg0);
-    Screen_SetState(arg0, 5);
+    Screen_AddTitle((u8 *)self, 0xF67, 0x40021D0C);
+    LifePitchingStatsMenu_Build((u8 *)self);
+    Screen_SetState((u8 *)self, 5);
 }
 #pragma dont_inline on
 void LifePitchingStatsMenu_PlaceCursor(u8 *arg0);
@@ -361,7 +361,7 @@ virtual void vf2c(s32);
 /* Handles the pitching statistics: change page or move along the table by years. */
 extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
     Screen_Update(self);
-    if (LifeStatsGrid_IsMoving(((LifePitchingStatsMenu *)self)->unk3080)) {
+    if (LifeStatsGrid_IsMoving(((LifePitchingStatsMenu *)self)->lifeStatsGrid)) {
         return;
     }
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
@@ -376,7 +376,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
                 Screen_SetState(self, 7);
             } else {
                 F43DB54 = false;
-                CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
+                CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->cursorFrame, !F43DB54);
                 (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
                 ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
             }
@@ -389,7 +389,7 @@ extern "C" void LifePitchingStatsMenu_Update(u8 *self) {
             Screen_SetState(self, 7);
         } else {
             F43DB54 = true;
-            CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->unk3084, !F43DB54);
+            CursorFrame_SetStill(((LifePitchingStatsMenu *)self)->cursorFrame, !F43DB54);
             (*(B43DB54 **)(self + 0x3080))->vf2c(F43DB54);
             ((A43DB54 *)(self + 0x2F80))->vf10(!F43DB54);
         }
@@ -515,8 +515,9 @@ void LifePitchingStatsMenu_Build(void * self_) {
 
 /* Puts the cursor of the screen of pitching statistics on the chosen option. */
 void LifePitchingStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = ((LifePitchingStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(((LifePitchingStatsMenu *)arg0)->unk3084, ((LifePitchingStatsMenu *)arg0)->unk3090 + ofs, ((LifePitchingStatsMenu *)arg0)->unk3094);
+    LifePitchingStatsMenu *self = (LifePitchingStatsMenu *)arg0;
+    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex((u8 *)self + 0x30B4);
+    Pane_SetPosXY(self->cursorFrame, self->unk3090 + ofs, self->unk3094);
 }
 
 /* Tells which screen the pitching statistics were opened from. */

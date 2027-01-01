@@ -54,14 +54,14 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
@@ -70,7 +70,7 @@ extern void *gAtBat[];
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -277,7 +277,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -422,7 +422,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -561,7 +561,7 @@ extern u8 Player_GetPitchType(void *, u8);
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
+    if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -663,7 +663,7 @@ typedef struct Game733D90 {
     void *catcher;          /* 0x19FB8 */
 } Game733D90;
 #define AT_BAT (*(AtBat733D90 **)gAtBat)
-#define GAME ((Game733D90 *)gMatch)
+#define GAME ((Game733D90 *)((u8 *)gMatch))
 #pragma cplusplus on
 #pragma ppc_iro_level 0
 /* whether the pitch crosses the plate inside the strike zone */
@@ -680,7 +680,7 @@ extern "C" s8 Pitch_IsTakenStrike(void) {
 
 /* Calls a strike and adds it to the count. */
 void AtBat_AddStrike(void) {
-    ((MatchState *)gMatch)->strikes++;
+    gMatch->strikes++;
     if (SuccessMatch_IsChallenge() == 0) {
         Voice_CallStrike();
     }
@@ -697,11 +697,11 @@ void AtBat_AddBall(void)
 {
   extern void CommentaryTask_CallBall(s32);
   unsigned short new_var;
-  ((MatchState *)gMatch)->balls++;
-  (*((u16 *) ((*((u8 **) (gMatch + 0x19FAC))) + 6)))++;
+  gMatch->balls++;
+  (*((u16 *) ((*((u8 **) (((u8 *)gMatch) + 0x19FAC))) + 6)))++;
   if (SuccessMatch_IsChallenge() == 0)
   {
-    u8 n = ((MatchState *)gMatch)->balls;
+    u8 n = gMatch->balls;
     new_var = n;
     if ((n >= 1) && (new_var <= 3))
     {
@@ -709,9 +709,9 @@ void AtBat_AddBall(void)
     }
     if (Match_CountsForStats() != 0)
     {
-      if (((MatchState *)gMatch)->balls == 4)
+      if (gMatch->balls == 4)
       {
-        if (((MatchState *)gMatch)->bottom == 0)
+        if (gMatch->bottom == 0)
         {
           Sound_PlayEffect(Engine_GetSound(), 0x2095);
         }
@@ -721,9 +721,9 @@ void AtBat_AddBall(void)
         }
       }
       else
-        if (((MatchState *)gMatch)->balls == 3)
+        if (gMatch->balls == 3)
       {
-        if (((MatchState *)gMatch)->bottom == 0)
+        if (gMatch->bottom == 0)
         {
           Sound_PlayEffect(Engine_GetSound(), 0x209B);
         }
@@ -737,7 +737,7 @@ void AtBat_AddBall(void)
     {
       CommentaryTask_CallBall((s32)CommentaryTask_Get());
     }
-    if (((Announcer_Get() != 0) && (Bases_CountOccupied() == 3)) && (((MatchState *)gMatch)->balls == 4))
+    if (((Announcer_Get() != 0) && (Bases_CountOccupied() == 3)) && (gMatch->balls == 4))
     {
       Announcer_CallForcedRun(Announcer_Get());
     }
@@ -1112,7 +1112,7 @@ static const f32 s_zoneHeight[2][2] = { { 16.21739f, 4.3173904f }, { 16.21739f, 
 
 /* Keeps in the at-bat's list whether each pitch was a strike or a ball. */
 void AtBat_LogPitch(u8 arg0) {
-    if (((MatchState *)gMatch)->unk3D4 != 0) {
+    if (gMatch->isReplay != 0) {
         return;
     }
     (*(Hist735098 **)gAtBat)->last = arg0;
@@ -1126,7 +1126,7 @@ void AtBat_LogPitch(u8 arg0) {
 /* Tells whether the pitch is the player's own one made from a straight ball. */
 u8 Pitch_IsCreatedFastball(void) {
     u8 result = 0;
-    if (((u8 *)gAtBat[0])[0x37711] == 0x1C && Player_GetOwnPitchType((void *)((MatchState *)gMatch)->fielder[0].who) == 1) {
+    if (((u8 *)gAtBat[0])[0x37711] == 0x1C && Player_GetOwnPitchType((void *)gMatch->fielder[0].who) == 1) {
         result = 1;
     }
     return result;
@@ -1134,12 +1134,12 @@ u8 Pitch_IsCreatedFastball(void) {
 
 /* Tells whether the man on the mound is not really a pitcher. */
 u8 Pitcher_IsFielderPitching(void) {
-    return Player_GetMainPosition((void *)((MatchState *)gMatch)->fielder[0].who) != 1;
+    return Player_GetMainPosition((void *)gMatch->fielder[0].who) != 1;
 }
 
 /* Counts how many pitches the pitcher has besides the straight ball. */
 s32 Pitch_CountBreakingPitches(void) {
-    void *ptr = (void *)((MatchState *)gMatch)->fielder[0].who;
+    void *ptr = (void *)gMatch->fielder[0].who;
     s32 count = 0;
     s32 i;
     for (i = 2; i <= 12; i++) {
@@ -1156,7 +1156,7 @@ s32 Pitch_FindBestBreakingSlot(void) {
     s32 best = -1;
     s32 max = 0;
     s32 i;
-    obj = (void *)((MatchState *)gMatch)->fielder[0].who;
+    obj = (void *)gMatch->fielder[0].who;
     for (i = 2; i <= 12; i++) {
         s32 v = Player_GetPitchLevel(obj, i);
         if (v > max) {
@@ -1171,7 +1171,7 @@ s32 Pitch_FindBestBreakingSlot(void) {
 
 /* Puts the batter to the right or left of the plate by the side he bats from. */
 void Batter_SetStandingSide(void) {
-    if (((MatchState *)gMatch)->leftBatter == 0) {
+    if (gMatch->leftBatter == 0) {
         *(f32 *)((u8 *)gAtBat[0] + 0x37674) = -22.742752f;
     } else {
         *(f32 *)((u8 *)gAtBat[0] + 0x37674) = 22.742752f;

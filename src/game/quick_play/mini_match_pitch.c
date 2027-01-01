@@ -43,7 +43,7 @@ typedef struct YesNoWindow {
     u8 padE0[0x388];
     /* 468 */ s32 unk468;
     u8 pad46C[0xE4];
-    /* 550 */ void *unk550;
+    /* 550 */ void *buttonIcon;
     /* 554 */ void *unk554;
     /* 558 */ void *unk558;
     /* 55C */ void *unk55C;
@@ -149,9 +149,9 @@ extern s32 (*gAbilityGradesById[17])(void *);
 void Match_LogResult(int, int);
 void PitchLog_SetResult(int);
 void Bases_AdvanceForced(void);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -185,9 +185,9 @@ void (TextWindow_StepStart)();
 
 #pragma cplusplus on
 #pragma dont_inline off
-static inline s32 F28_280318(void *o, s32 *a) { return ((V280318 *)o)->f28(a); }
-static inline s32 F2C_280318(void *o, s32 *a, u16 b) { return ((V280318 *)o)->f2C(a, b); }
-static inline void F30_280318(void *o) { ((V280318 *)o)->f30(); }
+static inline s32 F28_280318(V280318 *self, s32 *a) { return self->f28(a); }
+static inline s32 F2C_280318(V280318 *self, s32 *a, u16 b) { return self->f2C(a, b); }
+static inline void F30_280318(V280318 *self) { self->f30(); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -365,31 +365,31 @@ extern "C" void *YesNoWindow_Add(void *arg0, void *arg1, void *arg2, void *arg3,
 #pragma opt_optimizecontrolflow off
 typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 /* One frame of the window: keeps the pointer beside yes or no. */
-void YesNoWindow_Update(u8 *p) {
+void YesNoWindow_Update(YesNoWindow *self) {
     extern void MessageWindow_Update(u8 *);
     extern void ButtonIcon_GetSize(void *, V28295C *);
     extern void Pane_SetPos(void *, void *);
     V28295C o;
     V28295C v;
     f32 *src;
-    MessageWindow_Update(p);
+    MessageWindow_Update((u8 *)self);
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
     o.x = o.y = o.z = 0.0f;
     o.w = 1.0f;
-    ButtonIcon_GetSize(((YesNoWindow *)p)->unk550, &o);
-    switch (((YesNoWindow *)p)->unkDC) {
+    ButtonIcon_GetSize(self->buttonIcon, &o);
+    switch (self->unkDC) {
     case 0:
-        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk554);
-        else src = Pane_GetPos(((YesNoWindow *)p)->unk558);
+        if (self->unk582 != 0) src = Pane_GetPos(self->unk554);
+        else src = Pane_GetPos(self->unk558);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
         v.w = src[3];
         break;
     case 1:
-        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk55C);
-        else src = Pane_GetPos(((YesNoWindow *)p)->unk560);
+        if (self->unk582 != 0) src = Pane_GetPos(self->unk55C);
+        else src = Pane_GetPos(self->unk560);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
@@ -398,10 +398,10 @@ void YesNoWindow_Update(u8 *p) {
     default:
         return;
     }
-    v.x += -o.x + ((YesNoWindow *)p)->unk570;
-    v.y += ((YesNoWindow *)p)->unk574;
-    Vec_AddSelf(&v, Pane_GetPos(p + 0x470));
-    Pane_SetPos(((YesNoWindow *)p)->unk550, &v);
+    v.x += -o.x + self->unk570;
+    v.y += self->unk574;
+    Vec_AddSelf(&v, Pane_GetPos((u8 *)self + 0x470));
+    Pane_SetPos(self->buttonIcon, &v);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -434,23 +434,24 @@ void YesNoWindow_SetText(void *arg0, void *arg1_, s32 arg2, s32 arg3, s32 arg4) 
 void MessageWindow_Open(void *);
 /* Opens the window with its first answer pointed at. */
 void YesNoWindow_Open(void *arg0, s32 arg1, s32 arg2) {
+    YesNoWindow *self = (YesNoWindow *)arg0;
     void *p;
-    MessageWindow_Open(arg0);
-    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_Open(self);
+    self->unk582 = self->unk583;
+    p = self->buttonIcon;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    ((YesNoWindow *)arg0)->unk580 = 0;
+    self->unk580 = 0;
 }
 
 void MessageWindow_OpenQuietly(void *);
 /* Opens the window without the sounds of accepting or going back when it closes. */
-void YesNoWindow_OpenQuietly(void *arg0) {
+void YesNoWindow_OpenQuietly(YesNoWindow *self) {
     void *p;
-    MessageWindow_OpenQuietly(arg0);
-    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_OpenQuietly(self);
+    self->unk582 = self->unk583;
+    p = self->buttonIcon;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    ((YesNoWindow *)arg0)->unk580 = 0;
+    self->unk580 = 0;
 }
 #pragma ppc_iro_level 0
 #define ABS282C0C(x) ((x) >= 0 ? (x) : -(x))
@@ -550,30 +551,30 @@ extern "C" void YesNoWindow_ReadButtons(Unk282E18 *self) {
 #pragma cplusplus reset
 
 /* Keeps the answer pointed at and closes the window. */
-void YesNoWindow_Accept(void *arg0) {
+void YesNoWindow_Accept(YesNoWindow *self) {
     void MessageWindow_Accept(void *);
     void *p;
-    MessageWindow_Accept(arg0);
-    *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_Accept(self);
+    *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+    p = self->buttonIcon;
     *((u8 *)p + 0x1EC) = 0;
     ButtonIcon_SetFrame(p, 0);
 }
 
 /* Goes to no first, and the second time closes the window with it. */
-void YesNoWindow_Cancel(void *arg0) {
+void YesNoWindow_Cancel(YesNoWindow *self) {
     void MessageWindow_Cancel(void *);
     void *p;
-    if (*((u8 *)arg0 + 0x582) != 0 && ((YesNoWindow *)arg0)->unk468 == 0) {
-        *((s8 *)arg0 + 0x582) = !*((const u8 *)arg0 + 0x582);
+    if (*((u8 *)self + 0x582) != 0 && self->unk468 == 0) {
+        *((s8 *)self + 0x582) = !*((const u8 *)self + 0x582);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else {
-        MessageWindow_Cancel(arg0);
-        *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-        p = ((YesNoWindow *)arg0)->unk550;
+        MessageWindow_Cancel(self);
+        *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+        p = self->buttonIcon;
         *((u8 *)p + 0x1EC) = 0;
         ButtonIcon_SetFrame(p, 0);
-        *((u8 *)arg0 + 0x580) = 1;
+        *((u8 *)self + 0x580) = 1;
     }
 }
 #pragma cplusplus on
@@ -2921,7 +2922,7 @@ void MiniMatch_Start(u8 mode) {
     gMiniMatch[0x1BB] = 0;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0] = 4;
-    ((MatchState *)gMatch)->unk3C8 = 4;
+    gMatch->phase = 4;
 }
 
 void fn_1_2869E4(void) {
@@ -2965,10 +2966,10 @@ void MiniMatch_StartHalfInning(void) {
     void MiniMatch_GoToInjuries(void);
     void MiniMatch_PlaceFielders(void);
     void MiniMatch_ResetOrders(void);
-    ((MatchState *)gMatch)->unk88 = 1;
-    ((MatchState *)gMatch)->unk21 = 1;
-    ((MatchState *)gMatch)->unk1E = 0;
-    ((MatchState *)gMatch)->unk1F = 0;
+    gMatch->unk88 = 1;
+    gMatch->unk21 = 1;
+    gMatch->unk1E = 0;
+    gMatch->unk1F = 0;
     gMiniMatch[3] = 1;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0x59] = 0;
@@ -3013,7 +3014,7 @@ void MiniMatch_PrepareBatter(void) {
 void MiniMatch_PreparePitch(void) {
     extern u8 *gMiniMatch;
     extern u8 *gAtBat;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     extern void MiniMatch_GoToInjuries(void);
     extern void QuickPlay_PreparePitch(void);
     extern void Match_RefreshBatter(void);
@@ -3053,7 +3054,7 @@ void MiniMatch_PreparePitch(void) {
     gMiniMatch[3] = 1;
     gMiniMatch[0x1aa] = 0;
     gMiniMatch[0x1a9] = 0;
-    ((MatchState *)gMatch)->unk60 = 0;
+    gMatch->unk60 = 0;
     if ((u8)MiniMatch_CheckSteal()) {
         gMiniMatch[0x1a9] = 1;
     }
@@ -3103,40 +3104,40 @@ void QuickPlay_UpdatePitchArrival(void) {
             PitchLog_SetResult(0x89);
         }
     } else {
-        if (((MatchState *)gMatch)->unk3D4 == 0) {
-            ((MatchState *)gMatch)->unk3DA = 1;
+        if (gMatch->isReplay == 0) {
+            gMatch->unk3DA = 1;
         }
         PitchLog_SetResult(0x8a);
     }
-    switch (((MatchState *)gMatch)->play) {
+    switch (gMatch->play) {
     case 5:
     case 7:
-        ((MatchState *)gMatch)->balls = 0;
-        ((MatchState *)gMatch)->strikes = 0;
+        gMatch->balls = 0;
+        gMatch->strikes = 0;
         break;
     case 3:
     case 6:
-        if (((MatchState *)gMatch)->balls >= 4) {
-            ((MatchState *)gMatch)->balls = 0;
-            ((MatchState *)gMatch)->strikes = 0;
-            ((MatchState *)gMatch)->unk3D = 1;
+        if (gMatch->balls >= 4) {
+            gMatch->balls = 0;
+            gMatch->strikes = 0;
+            gMatch->unk3D = 1;
             gAtBat[0x37cd0] = gAtBat[0x375c6];
             ((void (*)(u8 *, s32))SuccessMatch_MarkOwnCharge)(gAtBat + 0x37ccc, 1);
             *(u32 *)(gAtBat + 0x37ccc) = *(u32 *)(gAtBat + 0x375e4);
-            gAtBat[0x375c6] = ((MatchState *)gMatch)->fielder[0].player;
-            *(u32 *)(gAtBat + 0x375e4) = *(u32 *)(gMatch + 0x19fac);
+            gAtBat[0x375c6] = gMatch->fielder[0].player;
+            *(u32 *)(gAtBat + 0x375e4) = *(u32 *)(((u8 *)gMatch) + 0x19fac);
             if (Bases_CountOccupied() == 3) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2006);
                 Match_LogResult(0x1f, 1);
                 gAtBat[0x37650] = 4;
-                ((MatchState *)gMatch)->balls = 4;
+                gMatch->balls = 4;
             } else {
                 Match_LogResult(0x1f, 0);
                 AtBat_StartRunnersMoving();
             }
-        } else if (((MatchState *)gMatch)->strikes > 2) {
-            if (((MatchState *)gMatch)->outs == 2) {
-                ((MatchState *)gMatch)->play = 0;
+        } else if (gMatch->strikes > 2) {
+            if (gMatch->outs == 2) {
+                gMatch->play = 0;
                 gAtBat[0x37650] = 4;
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x2028);
@@ -3152,7 +3153,7 @@ void QuickPlay_UpdatePitchArrival(void) {
     }
     MiniMatch_KeepCount();
     Match_CheckWalkOff();
-    if (((MatchState *)gMatch)->unk59 != 0) {
+    if (gMatch->unk59 != 0) {
         MiniMatch_GoToEnd();
     } else {
         gMiniMatch[0xc] = 0x1e;
@@ -3163,12 +3164,12 @@ void QuickPlay_UpdatePitchArrival(void) {
 /* Small field: shows the call when the pitch ends the turn, strikeout or walk. */
 void MiniMatch_CallCountEnd(void) {
     extern u8 *gMiniMatch;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     if (gMiniMatch[0xc]-- == 0) {
         gMiniMatch[0xc] = 0x1e;
-        if (((MatchState *)gMatch)->strikes >= 3) {
+        if (gMatch->strikes >= 3) {
             MiniMatch_ShowCall(0x10, 0x3c);
-        } else if (((MatchState *)gMatch)->balls >= 4) {
+        } else if (gMatch->balls >= 4) {
             MiniMatch_ShowCall(5, 0x3c);
         } else {
             gMiniMatch[0xc] = 0;
@@ -3178,7 +3179,7 @@ void MiniMatch_CallCountEnd(void) {
 }
 void SuccessMatch_ChangeOwnOutCount(s32, s32);
 u8 Match_IsOver(void);
-#define G gMatch
+#define G ((u8 *)gMatch)
 #define E_ gMiniMatch
 #define S gAtBat
 /* Small field: carries out what the pitch brought: strikeout, walk, a steal or simply the next pitch. */
@@ -3345,7 +3346,7 @@ void MiniMatch_AwardHitByPitch(void) {
     } else {
         Match_LogResult(0x20, 0);
     }
-    p = ((MatchState *)gMatch)->fielder[0].record;
+    p = gMatch->fielder[0].record;
     *(u16 *)(p + 6) += 1;
     PitchLog_SetResult(0x20);
     Bases_AdvanceForced();
@@ -3363,8 +3364,8 @@ void MiniMatch_UpdateHitByPitch(void) {
 /* Small field: the pitcher's throw to a base becomes a play. */
 void MiniMatch_StartPickoff(void) {
     extern u8 *gMiniMatch;
-    extern u8 *gMatch;
-    ((MatchState *)gMatch)->play = 2;
+    extern MatchState *gMatch;
+    gMatch->play = 2;
     gMiniMatch[1] = 7;
 }
 #pragma use_lmw_stmw on
@@ -3375,17 +3376,17 @@ void MiniMatch_StartPlay(void) {
     int i;
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
-    ((MatchState *)gMatch)->unk2C = 0;
-    ((MatchState *)gMatch)->unk2B = 2;
+    gMatch->isStepDone = 0;
+    gMatch->unk2B = 2;
     MiniMatch_CopyFielderPlaces();
     Play_Reset();
     *(u16 *)(gMiniMatch + 6) = 0;
     *(s32 *)(gMiniMatch + 8) = 0;
     gMiniMatch[0xD] = 1;
-    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && ((MatchState *)gMatch)->play == 2) {
-        ((MatchState *)gMatch)->unk60 = 1;
+    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && gMatch->play == 2) {
+        gMatch->unk60 = 1;
     }
-    if (((MatchState *)gMatch)->play != 2) {
+    if (gMatch->play != 2) {
         gMiniMatch[0x59] = 1;
     }
     for (i = 0; i < 9; i++) {

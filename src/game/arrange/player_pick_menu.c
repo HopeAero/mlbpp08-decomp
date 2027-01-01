@@ -885,7 +885,7 @@ public:
     virtual void f160();
 };
 static inline void *g14_4E460(void *p, s32 a) { return ((V4E460b *)p)->v14(a); }
-static inline void g10_4E460(void *p, s32 a) { ((V4E460b *)p)->v10(a); }
+static inline void g10_4E460(V4E460b *self, s32 a) { self->v10(a); }
 static inline void gF4_4E460(void *p) { ((V4E460 *)p)->fF4(); }
 static inline s32 g154_4E460(void *p) { return ((V4E460 *)p)->f154(); }
 static inline s32 g15C_4E460(void *p) { return ((V4E460 *)p)->f15C(); }
@@ -1272,7 +1272,7 @@ public:
     virtual void fF4();
     virtual void fF8();
 };
-static inline void g10_4F07C(void *p, s32 a) { ((V4F07C *)p)->v10(a); }
+static inline void g10_4F07C(V4F07C *self, s32 a) { self->v10(a); }
 static inline void *g14_4F07C(void *p, s32 a) { return ((V4F07C *)p)->v14(a); }
 static inline void gF8_4F07C(void *p) { ((W4F07C *)p)->fF8(); }
 #pragma cplusplus reset
@@ -1644,12 +1644,12 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
 #pragma cplusplus reset
 
 /* Shows the next team in the lower list. */
-extern "C" void PlayerPickMenu_ShowNextTeam(u8 *arg0) {
-    void *r = PickSide_GetOtherPage(arg0 + 0x6BA0);
+extern "C" void PlayerPickMenu_ShowNextTeam(VBig *self) {
+    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
     PickPage_PlaceRight();
-    PlayerPickMenu_ShowTeam(arg0, 1, TeamPicker_GetNextTeam(*(void **)(arg0 + 0x2D4C)));
-    ((VBig *)arg0)->v164(1, r, TeamPicker_GetNextTeam(*(void **)(arg0 + 0x2D4C)));
-    PlayerPickMenu_SlideTeamLeft(arg0);
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextTeam(*(void **)((u8 *)self + 0x2D4C)));
+    self->v164(1, r, TeamPicker_GetNextTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_SlideTeamLeft((u8 *)self);
 }
 #pragma cplusplus reset
 
@@ -1659,28 +1659,28 @@ extern void PlayerPickMenu_SlideTeamRight(void *);
 extern void PickPage_PlaceLeft();
 #pragma cplusplus on
 /* Shows the team before in the lower list. */
-extern "C" void PlayerPickMenu_ShowPrevTeam(u8 *arg0) {
-    void *r = PickSide_GetOtherPage(arg0 + 0x6BA0);
+extern "C" void PlayerPickMenu_ShowPrevTeam(VBig *self) {
+    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
     PickPage_PlaceLeft();
-    PlayerPickMenu_ShowTeam(arg0, 1, TeamPicker_GetPreviousTeam(*(void **)(arg0 + 0x2D4C)));
-    ((VBig *)arg0)->v164(1, r, TeamPicker_GetPreviousTeam(*(void **)(arg0 + 0x2D4C)));
-    PlayerPickMenu_SlideTeamRight(arg0);
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousTeam(*(void **)((u8 *)self + 0x2D4C)));
+    self->v164(1, r, TeamPicker_GetPreviousTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_SlideTeamRight((u8 *)self);
 }
 /* Jumps forward several teams in the lower list, to the next group. */
-extern "C" void PlayerPickMenu_ShowNextGroup(u8 *arg0) {
-    void *r = PickSide_GetOtherPage(arg0 + 0x6BA0);
+extern "C" void PlayerPickMenu_ShowNextGroup(VBig *self) {
+    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
     PickPage_PlaceRight();
-    PlayerPickMenu_ShowTeam(arg0, 1, TeamPicker_GetNextGroupTeam(*(void **)(arg0 + 0x2D4C)));
-    ((VBig *)arg0)->v164(1, r, TeamPicker_GetNextGroupTeam(*(void **)(arg0 + 0x2D4C)));
-    PlayerPickMenu_SlideTeamLeft(arg0);
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    self->v164(1, r, TeamPicker_GetNextGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_SlideTeamLeft((u8 *)self);
 }
 /* Jumps back several teams in the lower list, to the group before. */
-extern "C" void PlayerPickMenu_ShowPrevGroup(u8 *arg0) {
-    void *r = PickSide_GetOtherPage(arg0 + 0x6BA0);
+extern "C" void PlayerPickMenu_ShowPrevGroup(VBig *self) {
+    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
     PickPage_PlaceLeft();
-    PlayerPickMenu_ShowTeam(arg0, 1, TeamPicker_GetPreviousGroupTeam(*(void **)(arg0 + 0x2D4C)));
-    ((VBig *)arg0)->v164(1, r, TeamPicker_GetPreviousGroupTeam(*(void **)(arg0 + 0x2D4C)));
-    PlayerPickMenu_SlideTeamRight(arg0);
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    self->v164(1, r, TeamPicker_GetPreviousGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_SlideTeamRight((u8 *)self);
 }
 #pragma cplusplus reset
 u16 Player_GetSavedNameLetter(void *, int);
@@ -1691,9 +1691,9 @@ int PlayerTable_GetById();
 int PackedPlayer_GetMainPosition();
 #pragma cplusplus on
 struct V500E8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(s32); virtual void v44(s32); };
-static inline void g10_500E8(void *p, s32 a) { ((V500E8 *)p)->v10(a); }
-static inline void g40_500E8(void *p, s32 a) { ((V500E8 *)p)->v40(a); }
-static inline void g44_500E8(void *p, s32 a) { ((V500E8 *)p)->v44(a); }
+static inline void g10_500E8(V500E8 *self, s32 a) { self->v10(a); }
+static inline void g40_500E8(V500E8 *self, s32 a) { self->v40(a); }
+static inline void g44_500E8(V500E8 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -2069,8 +2069,8 @@ void *PickSide_GetOtherPage(void *arg0) {
 
 void *PlayerList_GetAt(void *arg0, u32 arg1);
 void *PlayerList_FindPlayer(void *arg0, u32 arg1);
-u16 Player_GetId(void *arg0);
-void Player_SetId(void *arg0, void *arg1);
+u16 Player_GetId(Player *);
+void Player_SetId(Player *, void *arg1);
 void fn_1_16EAC(void *arg0, void *arg1);
 /* Changes which of the two tables of a side is in use. */
 void PickSide_SwapPages(void *arg0) {
@@ -2095,8 +2095,8 @@ void PickSide_AddPlayer(void *arg0, void *arg1, s32 arg2_) {
 }
 
 /* Sets a player's identity number. */
-void Player_SetId(void *arg0, void *arg1) {
-    ((Player *)arg0)->id = (u16)(u32)arg1;
+void Player_SetId(Player *self, void *arg1) {
+    self->id = (u16)(u32)arg1;
 }
 
 #pragma dont_inline on
@@ -2107,8 +2107,8 @@ u16 PickSide_GetPlayerNumber(void *arg0, u32 arg1) {
 #pragma dont_inline reset
 
 /* Tells a player's identity number. */
-u16 Player_GetId(void *arg0) {
-    return ((Player *)arg0)->id;
+u16 Player_GetId(Player *self) {
+    return self->id;
 }
 
 void fn_1_50EAC(void) {

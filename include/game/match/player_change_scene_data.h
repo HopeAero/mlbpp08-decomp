@@ -9,7 +9,7 @@ typedef struct PlayerChangeScene {
     u8 pad0[0x48];
     /* 0048 */ void *unk48;
     u8 pad4C[0x8];
-    /* 0054 */ void *unk54;
+    /* 0054 */ void *scene;
     u8 pad58[0x19B4];
     /* 1A0C */ s32 unk1A0C;
     u8 pad1A10[0x1C0];

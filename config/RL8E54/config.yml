@@ -85,8 +85,8 @@ add_relocations:
   type: l
   target: lbl_8012B5B8
 extract:
-- symbol: lbl_801460A0
-  header: assets/lbl_801460A0.inc
+- symbol: gToonRampPixels
+  header: assets/gToonRampPixels.inc
   header_type: raw
 - symbol: lbl_80168AE0
   header: assets/lbl_80168AE0.inc

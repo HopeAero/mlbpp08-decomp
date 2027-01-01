@@ -38,7 +38,7 @@ void Pane_SetPosXY(void *, f32, f32);
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-static inline void vc51A944(void *p) { ((Obj51A944 *)p)->fC0(0x1A1, 0); }
+static inline void vc51A944(Obj51A944 *self) { self->fC0(0x1A1, 0); }
 #pragma cplusplus reset
 
 void *ProfileBattingMenu_New(void *arg0) {

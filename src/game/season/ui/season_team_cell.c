@@ -130,24 +130,24 @@ static Size5B9710 lbl_1_bss_20470(26.0f, 26.0f);
 extern "C" void SeasonTeamCell_SetPanelVisible(void *, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void SeasonTeamCell_Build(void *arg0) {
-    ((SeasonTeamCell *)arg0)->panel = Screen_CreatePanel(arg0, 4);
-    Pane_SetRoot(((SeasonTeamCell *)arg0)->panel, 0);
-    M2C_FIELD(arg0, Obj5B928C **, 0xF8)->vf3C(lbl_1_bss_20430.v[0], lbl_1_bss_20430.v[1]);
-    M2C_FIELD(arg0, Obj5B928C **, 0xF8)->vf10(0);
-    Pane_SetPosXY(((SeasonTeamCell *)arg0)->panel, -lbl_1_bss_20440.v[0], -lbl_1_bss_20440.v[1]);
-    SeasonTeamCell_SetPanelVisible(arg0, ((SeasonTeamCell *)arg0)->unk104);
-    TeamCell_Build(arg0);
-    ((SeasonTeamCell *)arg0)->numberText = NumberText_Create(arg0, 1, 0x10);
-    Pane_SetRoot(((SeasonTeamCell *)arg0)->numberText, 0);
-    M2C_FIELD(arg0, Obj5B928C **, 0xFC)->vf10(0);
-    NumberText_SetAlign(((SeasonTeamCell *)arg0)->numberText, 1);
-    if (((SeasonTeamCell *)arg0)->unk100 == 2) {
-        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20450);
-    } else if (((SeasonTeamCell *)arg0)->unk100 == 1) {
-        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20460);
-    } else if (((SeasonTeamCell *)arg0)->unk100 == 0) {
-        Pane_SetPos(((SeasonTeamCell *)arg0)->numberText, &lbl_1_bss_20470);
+extern "C" void SeasonTeamCell_Build(SeasonTeamCell *self) {
+    self->panel = Screen_CreatePanel(self, 4);
+    Pane_SetRoot(self->panel, 0);
+    M2C_FIELD(self, Obj5B928C **, 0xF8)->vf3C(lbl_1_bss_20430.v[0], lbl_1_bss_20430.v[1]);
+    M2C_FIELD(self, Obj5B928C **, 0xF8)->vf10(0);
+    Pane_SetPosXY(self->panel, -lbl_1_bss_20440.v[0], -lbl_1_bss_20440.v[1]);
+    SeasonTeamCell_SetPanelVisible(self, self->unk104);
+    TeamCell_Build(self);
+    self->numberText = NumberText_Create(self, 1, 0x10);
+    Pane_SetRoot(self->numberText, 0);
+    M2C_FIELD(self, Obj5B928C **, 0xFC)->vf10(0);
+    NumberText_SetAlign(self->numberText, 1);
+    if (self->unk100 == 2) {
+        Pane_SetPos(self->numberText, &lbl_1_bss_20450);
+    } else if (self->unk100 == 1) {
+        Pane_SetPos(self->numberText, &lbl_1_bss_20460);
+    } else if (self->unk100 == 0) {
+        Pane_SetPos(self->numberText, &lbl_1_bss_20470);
     }
 }
 

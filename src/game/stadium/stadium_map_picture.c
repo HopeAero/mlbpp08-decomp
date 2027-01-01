@@ -513,7 +513,7 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define G50 ((G50A760 *)gMiniMatch)
 
@@ -530,7 +530,7 @@ static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define GB ((u8 *)gMiniMatch)
 

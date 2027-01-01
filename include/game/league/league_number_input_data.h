@@ -8,12 +8,12 @@
 typedef struct LeagueNumberInput {
     u8 pad0[0x44];
     /* 44 */ s32 unk44;
-    /* 48 */ s32 unk48;
+    /* 48 */ s32 answer;
     u8 pad4C[0x14];
-    /* 60 */ void *unk60;
-    /* 64 */ void *unk64;
-    /* 68 */ void *unk68;
-    /* 6C */ void *unk6C;
+    /* 60 */ void *pane;
+    /* 64 */ void *numberText;
+    /* 68 */ void *buttonIcon68;
+    /* 6C */ void *buttonIcon6C;
 } LeagueNumberInput;
 
 #endif

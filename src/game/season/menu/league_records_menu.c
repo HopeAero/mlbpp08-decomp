@@ -33,7 +33,7 @@
 /* League Records Menu: 0x3EE0 bytes. */
 typedef struct LeagueRecordsMenu {
     u8 pad0[0x2BC0];
-    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC0 */ s32 userLeague;
     /* 2BC4 */ s32 unk2BC4;
     /* 2BC8 */ s32 unk2BC8;
     /* 2BCC */ s32 unk2BCC;
@@ -41,8 +41,8 @@ typedef struct LeagueRecordsMenu {
     /* 2BD4 */ s32 unk2BD4;
     /* 2BD8 */ u8 unk2BD8;
     u8 pad2BD9[0x17];
-    /* 2BF0 */ void *unk2BF0;
-    /* 2BF4 */ void *unk2BF4;
+    /* 2BF0 */ void *scrollListBase2BF0;
+    /* 2BF4 */ void *scrollListBase2BF4;
     u8 pad2BF8[0x12E8];
 } LeagueRecordsMenu;
 #pragma cplusplus on
@@ -631,18 +631,19 @@ void LeagueRecordsMenu_RequestFiles(void *arg0) {
 
 /* Opens the league records and starts on the user's league in Season. */
 void LeagueRecordsMenu_Build(u8 *arg0) {
-    SeasonScreen_Build(arg0);
+    LeagueRecordsMenu *self = (LeagueRecordsMenu *)arg0;
+    SeasonScreen_Build((u8 *)self);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        if ((((LeagueRecordsMenu *)arg0)->unk2BC0 = Season_GetUserLeague()) == 0) {
-            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 0;
+        if ((self->userLeague = Season_GetUserLeague()) == 0) {
+            self->unk2BC8 = 0;
         } else {
-            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 2;
+            self->unk2BC8 = 2;
         }
     } else if (Match_IsLeagueMode() != 0) {
-        ((LeagueRecordsMenu *)arg0)->unk2BC0 = 2;
+        self->userLeague = 2;
     }
-    LeagueRecordsMenu_BuildRecordLists((Screen558 *)arg0);
-    LeagueRecordsMenu_SetPageStep(arg0, 0);
+    LeagueRecordsMenu_BuildRecordLists((Screen558 *)((u8 *)self));
+    LeagueRecordsMenu_SetPageStep((u8 *)self, 0);
 }
 
 #pragma cplusplus on
@@ -674,14 +675,11 @@ void LeagueRecordsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict
 }
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" s32 Node_IsVisible(void *);
 class V558D64 { public: virtual int m0(); virtual int m1(); virtual int m2(); virtual int m3(); virtual int m4(); virtual int m5(); virtual int m6(); virtual int m7(); virtual int m8(); virtual int m9(); virtual int m10(); virtual int m11(); virtual int m12(); virtual int m13(); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline int Q558D64(void *p) { return ((V558D64 *)p)->m13(); }
+static inline int Q558D64(V558D64 *self) { return self->m13(); }
 #pragma cplusplus reset
 typedef struct { void *a; void *b; } Pair558D64;
 typedef struct {
@@ -761,12 +759,12 @@ extern "C" void LeagueRecordsMenu_UpdateRecordPageSlide(u8 *self) {
     x = ((LeagueRecordsMenu *)self)->unk2BD0;
     if (x < 0x280) {
         v.x += (f32)(((LeagueRecordsMenu *)self)->unk2BD4 * x);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF0, 6))->v2(0);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF4, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->scrollListBase2BF0, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->scrollListBase2BF4, 6))->v2(0);
     } else if (x >= 0x280 && x < 0x500) {
         v.x += (f32)(((LeagueRecordsMenu *)self)->unk2BD4 * (x - 0x500));
-        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF0, 6))->v2(0);
-        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->unk2BF4, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->scrollListBase2BF0, 6))->v2(0);
+        ((C558FE8 *)ScrollListBase_GetLayerNode(((LeagueRecordsMenu *)self)->scrollListBase2BF4, 6))->v2(0);
         if (!((LeagueRecordsMenu *)self)->unk2BD8) {
             ((LeagueRecordsMenu *)self)->unk2BD8 = 1;
             LeagueRecordsMenu_FillRecordPage((Screen558 *)self);

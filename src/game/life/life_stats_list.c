@@ -44,8 +44,8 @@ typedef struct LifeStatsSectionList {
     u8 pad1C[0xF0];
 } LifeStatsSectionList;
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Pos4CD480 { f32 v[4]; };
@@ -112,7 +112,7 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -289,8 +289,8 @@ static inline s32 b_4CD708(u8 v) { if (!v) return 0; return 1; }
 extern s32 Layout_GetWidth(void);
 
 #pragma cplusplus on
-static inline void call58_4CD708(void *o, void *h) { ((C4CD708V *)o)->v58(h); }
-static inline void call10_4CD708(void *o, int a) { ((C4CD708V *)o)->v10(a); }
+static inline void call58_4CD708(C4CD708V *self, void *h) { self->v58(h); }
+static inline void call10_4CD708(C4CD708V *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 
 #pragma opt_common_subs reset
@@ -349,19 +349,20 @@ extern "C" void *LifeStatsList_New(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 /* Gives the long list with all the tables of statistics its starting values. */
 void *LifeStatsList_Create(void *arg0) {
+    LifeStatsList *self = (LifeStatsList *)arg0;
     extern void *lbl_1_data_13F030[];
     extern void *Pane_Create(void *);
     extern void *LifeStatsSectionList_Create(void *);
-    UpdateTask_Create(arg0);
-    ((LifeStatsList *)arg0)->vtable = ((u8 *)lbl_1_data_13F030);
-    Pane_Create((u8 *)arg0 + 0x40);
-    LifeStatsSectionList_Create((u8 *)arg0 + 0x120);
-    ((LifeStatsList *)arg0)->unk248 = 0;
-    ((LifeStatsList *)arg0)->unk24C = 0;
-    Vec2_InitZero((u8 *)arg0 + 0x250);
-    ((LifeStatsList *)arg0)->unk240 = 0;
-    ((LifeStatsList *)arg0)->unk244 = 0;
-    return arg0;
+    UpdateTask_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_13F030);
+    Pane_Create((u8 *)self + 0x40);
+    LifeStatsSectionList_Create((u8 *)self + 0x120);
+    self->unk248 = 0;
+    self->unk24C = 0;
+    Vec2_InitZero((u8 *)self + 0x250);
+    self->unk240 = 0;
+    self->unk244 = 0;
+    return self;
 }
 
 /* Prepares the list of tables that are shown, still empty. */
@@ -723,7 +724,7 @@ void *LifeStatsSectionList_Init(void *arg0) {
     return arg0;
 }
 
-int LifeStatsSectionList_Clear(void *);
+int LifeStatsSectionList_Clear(LifeStatsSectionList *);
 void *LifeStatsSectionList_DestroyBlock(void *, s32);
 /* Empties the list of tables that are shown and deletes it. */
 void *LifeStatsSectionList_DestroyBase(void *arg0, int arg1) {
@@ -771,25 +772,25 @@ int LifeStatsSectionList_ReadCount(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
 /* Empties the list of tables that are shown. */
-extern "C" int LifeStatsSectionList_Clear(void *arg0) {
+extern "C" int LifeStatsSectionList_Clear(LifeStatsSectionList *self) {
     Unk4C36EC *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C36EC **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(Unk4C36EC **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeStatsSectionList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeStatsSectionList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((LifeStatsSectionList *)arg0)->unk4 = 0;
-    ((LifeStatsSectionList *)arg0)->unk8 = 1;
-    ((LifeStatsSectionList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
 /* Makes room for more entries in the list of tables that are shown. */
-int LifeStatsSectionList_AddBlock(void *arg0) {
+int LifeStatsSectionList_AddBlock(LifeStatsSectionList *self) {
     void *node = Memory_NewInHeap(0x10C, 1);
     if (node != 0) {
         node = LifeStatsSectionList_InitBlock(node);
@@ -797,22 +798,23 @@ int LifeStatsSectionList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeStatsSectionList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((LifeStatsSectionList *)arg0)->unk18 + 4) = node;
-    ((LifeStatsSectionList *)arg0)->unk18 = node;
-    ((LifeStatsSectionList *)arg0)->unk8 += 1;
-    ((LifeStatsSectionList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13F07C[];
 /* Prepares a new part of the list of tables that are shown. */
 void *LifeStatsSectionList_InitBlock(void *arg0) {
-    ((LifeStatsSectionList *)arg0)->vtable = ((u32 *)lbl_1_data_13F07C);
-    ((LifeStatsSectionList *)arg0)->unk8 = (s32)arg0;
-    ((LifeStatsSectionList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    LifeStatsSectionList *self = (LifeStatsSectionList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_13F07C);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

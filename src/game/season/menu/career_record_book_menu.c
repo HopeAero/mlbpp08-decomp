@@ -42,7 +42,7 @@ typedef struct CareerRecordBookMenu {
     u8 pad2BB8[0x4];
     /* 2BBC */ s32 unk2BBC;
     u8 pad2BC0[0x1F4];
-    /* 2DB4 */ void *unk2DB4;
+    /* 2DB4 */ void *scrollList;
     u8 pad2DB8[0x268];
 } CareerRecordBookMenu;
 #pragma cplusplus on
@@ -425,13 +425,13 @@ extern "C" void CareerRecordBookMenu_UpdateHide(void *arg0) {
 
 #pragma cplusplus on
 /* Switches between career categories and details while the screen is hidden. */
-extern "C" void CareerRecordBookMenu_ShowHiddenPage(void *arg0) {
-    fn_1_230DD0(arg0);
-    (*(VObj562D68 **)((u8 *)arg0 + 0x2C80))->vf10(0);
-    if (((CareerRecordBookMenu *)arg0)->unk2BBC == 2) {
-        CareerRecordBookMenu_FillRecordCategory((Screen_563880 *)arg0);
-    } else if (((CareerRecordBookMenu *)arg0)->unk2BBC == 0) {
-        CareerRecordBookMenu_ShowCategoryList(arg0);
+extern "C" void CareerRecordBookMenu_ShowHiddenPage(CareerRecordBookMenu *self) {
+    fn_1_230DD0(self);
+    (*(VObj562D68 **)((u8 *)self + 0x2C80))->vf10(0);
+    if (self->unk2BBC == 2) {
+        CareerRecordBookMenu_FillRecordCategory((Screen_563880 *)self);
+    } else if (self->unk2BBC == 0) {
+        CareerRecordBookMenu_ShowCategoryList(self);
     }
 }
 /* Brings back the career record book after changing its view. */
@@ -446,7 +446,7 @@ void CareerRecordBookMenu_InstallStepMethod(void *, Unk55CDA8 *);
 struct S_563328;
 extern "C" void CareerRecordBookMenu_UpdateCategorySlide(S_563328 *);
 extern "C" void CareerRecordBookMenu_HandleRecordDetails(void *);
-extern "C" void CareerRecordBookMenu_HandleCategories(void *);
+extern "C" void CareerRecordBookMenu_HandleCategories(CareerRecordBookMenu *);
 #pragma cplusplus reset
 __declspec(section ".rodata") static Unk5609EC lbl_1_rodata_37E8C = { { { 0, -1, (s32)CareerRecordBookMenu_HandleCategories }, { 0, -1, (s32)CareerRecordBookMenu_UpdateCategorySlide }, { 0, -1, (s32)CareerRecordBookMenu_HandleRecordDetails } } };
 #pragma dont_inline on
@@ -470,42 +470,42 @@ void CareerRecordBookMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 *__
 
 #pragma cplusplus on
 /* Changes record groups or opens the selected career records or feats. */
-extern "C" void CareerRecordBookMenu_HandleCategories(void *arg0) {
+extern "C" void CareerRecordBookMenu_HandleCategories(CareerRecordBookMenu *self) {
     extern void CareerRecordBookMenu_SetStep(void *, s32);
     extern void Screen_SetState(void *, s32);
-    (*(VObj562D68 **)((u8 *)arg0 + 0x2C80))->vf10(1);
-    if ((*(VObj5630BC **)((u8 *)arg0 + 0x2DB4))->vf3C() != 0) {
+    (*(VObj562D68 **)((u8 *)self + 0x2C80))->vf10(1);
+    if ((*(VObj5630BC **)((u8 *)self + 0x2DB4))->vf3C() != 0) {
         return;
     }
     if (Input_IsPreviousTabPressed(0) != 0) {
         s32 sel;
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        sel = ((CareerRecordBookMenu *)arg0)->unk2BA8;
+        sel = self->unk2BA8;
         sel = sel != 1;
-        ((CareerRecordBookMenu *)arg0)->unk2BB0 = 0;
-        ((CareerRecordBookMenu *)arg0)->unk2BB4 = 1;
-        ((CareerRecordBookMenu *)arg0)->unk2BA8 = sel;
-        *((u8 *)arg0 + 0x2BB8) = 0;
-        ScrollList_ResetToTop(((CareerRecordBookMenu *)arg0)->unk2DB4, 0);
-        CareerRecordBookMenu_SetStep(arg0, 1);
+        self->unk2BB0 = 0;
+        self->unk2BB4 = 1;
+        self->unk2BA8 = sel;
+        *((u8 *)self + 0x2BB8) = 0;
+        ScrollList_ResetToTop(self->scrollList, 0);
+        CareerRecordBookMenu_SetStep(self, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         s32 sel;
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        sel = ((CareerRecordBookMenu *)arg0)->unk2BA8;
-        ((CareerRecordBookMenu *)arg0)->unk2BB0 = 0;
+        sel = self->unk2BA8;
+        self->unk2BB0 = 0;
         sel = sel != 1;
-        ((CareerRecordBookMenu *)arg0)->unk2BB4 = -1;
-        ((CareerRecordBookMenu *)arg0)->unk2BA8 = sel;
-        *((u8 *)arg0 + 0x2BB8) = 0;
-        ScrollList_ResetToTop(((CareerRecordBookMenu *)arg0)->unk2DB4, 0);
-        CareerRecordBookMenu_SetStep(arg0, 1);
+        self->unk2BB4 = -1;
+        self->unk2BA8 = sel;
+        *((u8 *)self + 0x2BB8) = 0;
+        ScrollList_ResetToTop(self->scrollList, 0);
+        CareerRecordBookMenu_SetStep(self, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        ((CareerRecordBookMenu *)arg0)->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(((CareerRecordBookMenu *)arg0)->unk2DB4);
-        CareerRecordBookMenu_SetStep(arg0, 2);
-        Screen_SetState(arg0, 0xC);
+        self->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(self->scrollList);
+        CareerRecordBookMenu_SetStep(self, 2);
+        Screen_SetState(self, 0xC);
     } else if (Input_IsCancelPressed(0) != 0) {
-        SeasonScreen_FinishWithSound(arg0, 0, 1);
+        SeasonScreen_FinishWithSound(self, 0, 1);
     }
 }
 #pragma cplusplus reset

@@ -42,10 +42,10 @@ typedef struct PlayerRankingsMenu {
     /* 46FE */ u8 unk46FE;
     /* 46FF */ u8 unk46FF;
     u8 pad4700[0x4];
-    /* 4704 */ s32 unk4704;
+    /* 4704 */ s32 rankingMode;
     u8 pad4708[0x1C];
     /* 4724 */ void *unk4724;
-    /* 4728 */ void *unk4728;
+    /* 4728 */ void *seasonMessagePanel;
     /* 472C */ void *unk472C;
     u8 pad4730[0x20];
 } PlayerRankingsMenu;
@@ -144,7 +144,7 @@ typedef struct { s32 w[6]; } Unk24_557D30;
 typedef struct { s32 w[4]; } Unk16_5582B8;
 extern void PlayerRankingsMenu_RefreshTabStatistics(void *, s32);
 extern void *PresetPlayerRankingsMenu_Create(void *);
-void PlayerRankingsMenu_SetRankingMode(void *arg0, s32 arg1);
+void PlayerRankingsMenu_SetRankingMode(PlayerRankingsMenu *, s32 arg1);
 
 extern void SeasonScreen_Init(void *);
 
@@ -321,12 +321,12 @@ void *PlayerRankingsMenu_Destroy(void *arg0, int arg1) {
 
 #pragma cplusplus on
 /* Clears the controls from the player rankings display. */
-extern "C" void PlayerRankingsMenu_Release(u8 *arg0) {
+extern "C" void PlayerRankingsMenu_Release(PlayerRankingsMenu *self) {
     u8 *q;
     s32 i;
     VDel5557D4 *p;
-    fn_1_E4D1C(arg0);
-    q = arg0;
+    fn_1_E4D1C((u8 *)self);
+    q = ((u8 *)self);
     for (i = 0; i < 3; i++) {
         p = *(VDel5557D4 **)(q + 0x470C);
         if (p != 0) {
@@ -345,47 +345,47 @@ extern "C" void PlayerRankingsMenu_Release(u8 *arg0) {
         }
         q += 4;
     }
-    p = *(VDel5557D4 **)(arg0 + 0x4728);
+    p = *(VDel5557D4 **)((u8 *)self + 0x4728);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((PlayerRankingsMenu *)arg0)->unk4728 = 0;
+        self->seasonMessagePanel = 0;
     }
-    p = *(VDel5557D4 **)(arg0 + 0x472C);
+    p = *(VDel5557D4 **)((u8 *)self + 0x472C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((PlayerRankingsMenu *)arg0)->unk472C = 0;
+        self->unk472C = 0;
     }
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* Starts the entrance to the player rankings display. */
-extern "C" void PlayerRankingsMenu_StartEnter(void *arg0) {
-    fn_1_14348(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(0);
+extern "C" void PlayerRankingsMenu_StartEnter(PlayerRankingsMenu *self) {
+    fn_1_14348(self);
+    ((VObj55AE30 **)((u8 *)self + 0x473C))[self->unk46F8]->vf10(0);
 }
 
 /* Refreshes the player rankings display. */
-extern "C" void PlayerRankingsMenu_Refresh(void *arg0) {
-    SeasonScreen_Refresh(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(1);
+extern "C" void PlayerRankingsMenu_Refresh(PlayerRankingsMenu *self) {
+    SeasonScreen_Refresh(self);
+    ((VObj55AE30 **)((u8 *)self + 0x473C))[self->unk46F8]->vf10(1);
 }
 
 /* Starts leaving the player rankings display. */
-extern "C" void PlayerRankingsMenu_StartLeave(void *arg0) {
-    fn_1_17308(arg0);
-    ((VObj55AE30 **)((u8 *)arg0 + 0x473C))[((PlayerRankingsMenu *)arg0)->unk46F8]->vf10(0);
+extern "C" void PlayerRankingsMenu_StartLeave(PlayerRankingsMenu *self) {
+    fn_1_17308(self);
+    ((VObj55AE30 **)((u8 *)self + 0x473C))[self->unk46F8]->vf10(0);
 }
 
 #pragma cplusplus reset
 
 extern const s32 lbl_1_rodata_378A0[];
 /* Loads the resources for the player rankings screen. */
-void PlayerRankingsMenu_RequestFiles(void *arg0) {
-    fn_1_230268(arg0);
+void PlayerRankingsMenu_RequestFiles(PlayerRankingsMenu *self) {
+    fn_1_230268(self);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_378A0), 1);
-    if (((PlayerRankingsMenu *)arg0)->unk2BAC == 0) {
-        SeasonScreen_RequestExtraFile(arg0, 3);
+    if (self->unk2BAC == 0) {
+        SeasonScreen_RequestExtraFile(self, 3);
     }
 }
 
@@ -409,12 +409,13 @@ extern void *const lbl_1_rodata_378C0[];
 void PlayerRankingsMenu_InstallStepMethod(void *, void *);
 /* Selects the active step for the player rankings display. */
 void PlayerRankingsMenu_SetStep(void *arg0, s32 arg1) {
+    PlayerRankingsMenu *self = (PlayerRankingsMenu *)arg0;
     Unk556F1C_Table tbl;
     Unk556F1C_Entry sel;
-    ((PlayerRankingsMenu *)arg0)->unk2BA4 = arg1;
+    self->unk2BA4 = arg1;
     tbl = (*(Unk556F1C_Table *)lbl_1_rodata_378C0);
-    sel = tbl.e[((PlayerRankingsMenu *)arg0)->unk2BA4];
-    PlayerRankingsMenu_InstallStepMethod(arg0, &sel);
+    sel = tbl.e[self->unk2BA4];
+    PlayerRankingsMenu_InstallStepMethod(self, &sel);
 }
 
 /* Installs the behavior for the active step of the player rankings display. */
@@ -500,40 +501,40 @@ extern "C" void PlayerRankingsMenu_HandleRankingInput(u8 *self) {
 
 #pragma use_lmw_stmw on
 /* Starts the transition between ranking categories. */
-void PlayerRankingsMenu_StartRankingSlide(void *arg0) {
+void PlayerRankingsMenu_StartRankingSlide(PlayerRankingsMenu *self) {
     void *v;
     s32 mode = 1;
     u8 *p;
     s32 i;
-    if (((PlayerRankingsMenu *)arg0)->unk46FC != 0) {
+    if (self->unk46FC != 0) {
         mode = 2;
     }
-    SlideGroup_Reset(Screen_GetTransitions(arg0));
-    p = (u8 *)arg0;
+    SlideGroup_Reset(Screen_GetTransitions(self));
+    p = (u8 *)self;
     for (i = 0; i < 3; i++) {
         v = GridScrollList_GetNode(*(void **)(p + 0x4730));
-        SlideGroup_Add(Screen_GetTransitions(arg0), v);
+        SlideGroup_Add(Screen_GetTransitions(self), v);
         p += 4;
     }
-    SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 0, 5);
-    PlayerRankingsMenu_SetStep(arg0, 3);
+    SlideGroup_StartAll(Screen_GetTransitions(self), mode, 1, 0, 5);
+    PlayerRankingsMenu_SetStep(self, 3);
 }
 #pragma use_lmw_stmw reset
 
 /* Finishes the transition and refreshes the player rankings. */
-void PlayerRankingsMenu_UpdateRankingSlide(void *arg0) {
-    SlideGroup_Update(Screen_GetTransitions(arg0));
-    if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
-        if (((PlayerRankingsMenu *)arg0)->unk46FC != 0) {
-            PlayerRankingsMenu_SetStep(arg0, 2);
-            ((PlayerRankingsMenu *)arg0)->unk46FC = 0;
-            PlayerRankingsMenu_SwitchRankingCategory(arg0, ((PlayerRankingsMenu *)arg0)->unk46F8);
-            ((PlayerRankingsMenu *)arg0)->unk46FF = 0;
-            PlayerRankingsMenu_FillRankedPlayers(arg0);
+void PlayerRankingsMenu_UpdateRankingSlide(PlayerRankingsMenu *self) {
+    SlideGroup_Update(Screen_GetTransitions(self));
+    if (SlideGroup_IsOver(Screen_GetTransitions(self))) {
+        if (self->unk46FC != 0) {
+            PlayerRankingsMenu_SetStep(self, 2);
+            self->unk46FC = 0;
+            PlayerRankingsMenu_SwitchRankingCategory(self, self->unk46F8);
+            self->unk46FF = 0;
+            PlayerRankingsMenu_FillRankedPlayers(self);
         } else {
-            PlayerRankingsMenu_SetStep(arg0, 0);
-            ((PlayerRankingsMenu *)arg0)->unk46FC = 1;
-            PlayerRankingsMenu_SetRankingFocus(arg0, 0);
+            PlayerRankingsMenu_SetStep(self, 0);
+            self->unk46FC = 1;
+            PlayerRankingsMenu_SetRankingFocus(self, 0);
         }
     }
 }
@@ -543,9 +544,9 @@ void PlayerRankingsMenu_SetStep(void *, s32);
 /* Opens or hides the ranking help panel. */
 extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
     if (((PlayerRankingsMenu *)self)->unk46FD != 0) {
-        SeasonMessagePanel_StartClose(((PlayerRankingsMenu *)self)->unk4728);
+        SeasonMessagePanel_StartClose(((PlayerRankingsMenu *)self)->seasonMessagePanel);
     } else {
-        SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->unk4728);
+        SeasonMessagePanel_StartOpen(((PlayerRankingsMenu *)self)->seasonMessagePanel);
     }
     (*(VObj55AE30 **)(self + 0x4728))->vf10(1);
     *(bool *)(self + 0x46FD) = !*(bool *)(self + 0x46FD);
@@ -554,28 +555,28 @@ extern "C" void PlayerRankingsMenu_ToggleRankingHelp(u8 *self) {
 #pragma cplusplus reset
 
 /* Restores control after the ranking help stops moving. */
-void PlayerRankingsMenu_FinishHelpTransition(u8 *arg0) {
-    if (SeasonMessagePanel_IsMoving(((PlayerRankingsMenu *)arg0)->unk4728) == 0) {
-        PlayerRankingsMenu_SetRankingFocus(arg0, 0);
-        PlayerRankingsMenu_SetStep(arg0, 0);
+void PlayerRankingsMenu_FinishHelpTransition(PlayerRankingsMenu *self) {
+    if (SeasonMessagePanel_IsMoving(self->seasonMessagePanel) == 0) {
+        PlayerRankingsMenu_SetRankingFocus((u8 *)self, 0);
+        PlayerRankingsMenu_SetStep((u8 *)self, 0);
     }
 }
 
 #pragma cplusplus on
 /* Refreshes the rankings once a new team has been selected. */
-extern "C" void PlayerRankingsMenu_FinishTeamChange(u8 *arg0) {
+extern "C" void PlayerRankingsMenu_FinishTeamChange(PlayerRankingsMenu *self) {
     s32 n;
-    if (TeamPicker_IsMoving(((PlayerRankingsMenu *)arg0)->unk4724) == 0) {
-        s32 mode = ((PlayerRankingsMenu *)arg0)->unk2BA8;
+    if (TeamPicker_IsMoving(self->unk4724) == 0) {
+        s32 mode = self->unk2BA8;
         if (mode == 0) {
-            n = SeasonTeamPicker_GetTeam(((PlayerRankingsMenu *)arg0)->unk4724);
+            n = SeasonTeamPicker_GetTeam(self->unk4724);
         } else if (mode == 1) {
-            n = (*(VObj557588 **)(arg0 + 0x4724))->v64();
+            n = (*(VObj557588 **)((u8 *)self + 0x4724))->v64();
         }
-        PlayerRankingsMenu_SetRankingFocus(arg0, 0);
-        PlayerRankingsMenu_ApplyTeamSelection(arg0, n);
-        PlayerRankingsMenu_FillRankedPlayers(arg0);
-        PlayerRankingsMenu_SetStep(arg0, 0);
+        PlayerRankingsMenu_SetRankingFocus((u8 *)self, 0);
+        PlayerRankingsMenu_ApplyTeamSelection((u8 *)self, n);
+        PlayerRankingsMenu_FillRankedPlayers((u8 *)self);
+        PlayerRankingsMenu_SetStep((u8 *)self, 0);
     }
 }
 
@@ -849,8 +850,8 @@ int PlayerRankingsMenu_BuildRankingTabs(void *arg0) {
     return 3;
 }
 
-void PlayerRankingsMenu_SetRankingMode(void *arg0, s32 arg1) {
-    ((PlayerRankingsMenu *)arg0)->unk4704 = arg1;
+void PlayerRankingsMenu_SetRankingMode(PlayerRankingsMenu *self, s32 arg1) {
+    self->rankingMode = arg1;
 }
 
 #pragma cplusplus on

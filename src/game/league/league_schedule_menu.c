@@ -32,11 +32,11 @@
 /* League Schedule Row: 0x130 bytes. */
 typedef struct LeagueScheduleRow {
     u8 pad0[0xDC];
-    /* 0DC */ s32 unkDC;
+    /* 0DC */ s32 matchesPerDay;
     /* 0E0 */ void *unkE0;
     u8 padE4[0x4];
     /* 0E8 */ void *unkE8;
-    /* 0EC */ void *unkEC;
+    /* 0EC */ void *numberText;
     u8 padF0[0x40];
 } LeagueScheduleRow;
 extern u32 lbl_1_data_12A150[];
@@ -106,7 +106,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
@@ -149,15 +149,15 @@ static inline u8 conv_28DD8(u32 x) {
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -168,22 +168,22 @@ void LeagueScheduleMenu_SetFocus(u8 *arg0, s32 arg1);
 extern void fn_1_14348(void *);
 extern void CursorFrame_SetStill(void *, s32);
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_12C638[12];
 void *LeagueScheduleRowList_Destroy(void *, s32);
-void *LeagueScheduleMenu_Create(void *);
+void *LeagueScheduleMenu_Create(LeagueScheduleMenu *);
 extern u8 lbl_1_data_12C548[240];
 #pragma cplusplus on
 extern "C" void Screen_SetState(void *, s32);
@@ -1027,15 +1027,16 @@ extern "C" void *LeagueScheduleRow_New(s32 arg0) {
 
 #pragma cplusplus reset
 
-void LeagueScheduleRow_Build(u8 *arg0) {
-    ((LeagueScheduleRow *)arg0)->unkDC = League_GetMatchesPerDay();
-    LeagueScheduleRow_LoadPalettes(arg0);
-    LeagueScheduleRow_BuildPlate(arg0);
-    LeagueScheduleRow_BuildMatches(arg0);
-    LeagueScheduleRow_SetToday(arg0, 0);
+void LeagueScheduleRow_Build(LeagueScheduleRow *self) {
+    self->matchesPerDay = League_GetMatchesPerDay();
+    LeagueScheduleRow_LoadPalettes((u8 *)self);
+    LeagueScheduleRow_BuildPlate((u8 *)self);
+    LeagueScheduleRow_BuildMatches((u8 *)self);
+    LeagueScheduleRow_SetToday((u8 *)self, 0);
 }
 
 void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
+    LeagueScheduleRow *self = (LeagueScheduleRow *)arg0;
     s32 idx;
     s32 mode;
     if (arg1 == 0) {
@@ -1045,9 +1046,9 @@ void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
         idx = 1;
         mode = 2;
     }
-    Picture_SetPalettes(((LeagueScheduleRow *)arg0)->unkE0, arg0 + 0xFC + idx * 8);
-    Picture_SetPalettes(((LeagueScheduleRow *)arg0)->unkE8, arg0 + 0x114 + idx * 8);
-    NumberText_SetColor(((LeagueScheduleRow *)arg0)->unkEC, mode);
+    Picture_SetPalettes(self->unkE0, (u8 *)self + 0xFC + idx * 8);
+    Picture_SetPalettes(self->unkE8, (u8 *)self + 0x114 + idx * 8);
+    NumberText_SetColor(self->numberText, mode);
 }
 
 void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
@@ -1055,11 +1056,11 @@ void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LeagueScheduleRow_SetMatch(u8 *arg0, s32 arg1, const Unk3ABC14 &score) {
-    if (arg1 < 0 || arg1 >= ((LeagueScheduleRow *)arg0)->unkDC) {
+extern "C" void LeagueScheduleRow_SetMatch(LeagueScheduleRow *self, s32 arg1, const Unk3ABC14 &score) {
+    if (arg1 < 0 || arg1 >= self->matchesPerDay) {
         return;
     }
-    ((VCls396C50P *)((void **)(arg0 + 0xF0))[arg1])->vf3C((Unk3ABC14 *)&score);
+    ((VCls396C50P *)((void **)((u8 *)self + 0xF0))[arg1])->vf3C((Unk3ABC14 *)&score);
 }
 
 s32 icons_3A81[2] = { 0x4002D954, 0x4002D63C };
@@ -1106,7 +1107,7 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
     u8 *p = arg0;
     s32 *a = lbl_1_data_12C374;
     s32 i;
-    for (i = 0; i < ((LeagueScheduleRow *)arg0)->unkDC; i++) {
+    for (i = 0; i < ((LeagueScheduleRow *)arg0)->matchesPerDay; i++) {
         void *h = LeagueScheduleMatchCard_New((struct VCls39890C *)arg0);
         *(void **)(p + 0xF0) = h;
         Pane_SetRoot(h, 0);
@@ -1132,62 +1133,62 @@ void LeagueScheduleRow_LoadPalettes(u8 *arg0) {
 
 void *LeagueScheduleRowList_Create(void *arg0);
 int LeagueScheduleRowList_Clear(void *arg0);
-void *LeagueScheduleMenu_Create(void *arg0) {
-    fn_1_CD830(arg0, 1);
-    ((LeagueScheduleMenu *)arg0)->vtable = lbl_1_data_12C548;
-    ((LeagueScheduleMenu *)arg0)->unk2BA4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BB0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BC0 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BC4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C10 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C14 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C18 = 0;
-    LeagueScheduleRowList_Create((u8 *)arg0 + 0x2C1C);
-    ((LeagueScheduleMenu *)arg0)->unk2D3C = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2D40 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2D44 = 0;
-    Slide_Create((u8 *)arg0 + 0x2D50);
-    Math_ClearVec4((u8 *)arg0 + 0x2DD0);
-    M2C_FIELD(arg0, s32 *, 0x2DE4) = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BE8 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BEC = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BF0 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BF4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BF8 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BFC = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C00 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C04 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C08 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2C0C = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BC8 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BCC = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BD0 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BD4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BD8 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BDC = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BE0 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BE4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BB4 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BB8 = 0;
-    LeagueScheduleRowList_Clear((void *)((u32)arg0 + 0x2C1C));
-    Slide_SetForgetsAtEnd((void *)((u32)arg0 + 0x2D50), 1);
-    ((LeagueScheduleMenu *)arg0)->unk2BA8 = 0;
-    ((LeagueScheduleMenu *)arg0)->unk2BAC = 0;
+void *LeagueScheduleMenu_Create(LeagueScheduleMenu *self) {
+    fn_1_CD830(self, 1);
+    self->vtable = lbl_1_data_12C548;
+    self->unk2BA4 = 0;
+    self->unk2BB0 = 0;
+    M2C_FIELD(self, s32 *, 0x2BBC) = 0;
+    self->unk2BC0 = 0;
+    self->unk2BC4 = 0;
+    self->unk2C10 = 0;
+    self->unk2C14 = 0;
+    self->unk2C18 = 0;
+    LeagueScheduleRowList_Create((u8 *)self + 0x2C1C);
+    self->unk2D3C = 0;
+    self->unk2D40 = 0;
+    self->unk2D44 = 0;
+    Slide_Create((u8 *)self + 0x2D50);
+    Math_ClearVec4((u8 *)self + 0x2DD0);
+    M2C_FIELD(self, s32 *, 0x2DE4) = 0;
+    self->unk2BE8 = 0;
+    self->unk2BEC = 0;
+    self->unk2BF0 = 0;
+    self->unk2BF4 = 0;
+    self->unk2BF8 = 0;
+    self->unk2BFC = 0;
+    self->unk2C00 = 0;
+    self->unk2C04 = 0;
+    self->unk2C08 = 0;
+    self->unk2C0C = 0;
+    self->unk2BC8 = 0;
+    self->unk2BCC = 0;
+    self->unk2BD0 = 0;
+    self->unk2BD4 = 0;
+    self->unk2BD8 = 0;
+    self->unk2BDC = 0;
+    self->unk2BE0 = 0;
+    self->unk2BE4 = 0;
+    self->unk2BB4 = 0;
+    self->unk2BB8 = 0;
+    LeagueScheduleRowList_Clear((void *)((u32)self + 0x2C1C));
+    Slide_SetForgetsAtEnd((void *)((u32)self + 0x2D50), 1);
+    self->unk2BA8 = 0;
+    self->unk2BAC = 0;
     switch (Input_GetControllerType(0)) {
     case 0:
     case 1:
-        ((LeagueScheduleMenu *)arg0)->unk2BAC = 1;
+        self->unk2BAC = 1;
         break;
     case 2:
-        ((LeagueScheduleMenu *)arg0)->unk2BAC = 2;
+        self->unk2BAC = 2;
         break;
     case 3:
-        ((LeagueScheduleMenu *)arg0)->unk2BA8 = 1;
-        ((LeagueScheduleMenu *)arg0)->unk2BAC = 3;
+        self->unk2BA8 = 1;
+        self->unk2BAC = 3;
         break;
     }
-    return arg0;
+    return self;
 }
 
 void *LeagueScheduleRowList_Create(void *arg0) {
@@ -1380,20 +1381,20 @@ void LeagueScheduleMenu_Update(void *arg0) {
 
 s32 LeagueScheduleMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
 
-void LeagueScheduleMenu_StartEnter(void *arg0) {
-    fn_1_14348(arg0);
-    CursorFrame_SetStill(((LeagueScheduleMenu *)arg0)->unk2BBC, 1);
+void LeagueScheduleMenu_StartEnter(LeagueScheduleMenu *self) {
+    fn_1_14348(self);
+    CursorFrame_SetStill(self->unk2BBC, 1);
 }
 
-void LeagueScheduleMenu_Refresh(u8 *arg0) {
-    SeasonScreen_Refresh(arg0);
-    LeagueScheduleMenu_PlaceCursor(arg0);
-    CursorFrame_SetStill(((LeagueScheduleMenu *)arg0)->unk2BBC, 0);
+void LeagueScheduleMenu_Refresh(LeagueScheduleMenu *self) {
+    SeasonScreen_Refresh((u8 *)self);
+    LeagueScheduleMenu_PlaceCursor((u8 *)self);
+    CursorFrame_SetStill(self->unk2BBC, 0);
 }
 
-void LeagueScheduleMenu_StartLeave(void *arg0) {
-    fn_1_17308(arg0);
-    CursorFrame_SetStill(((LeagueScheduleMenu *)arg0)->unk2BBC, 1);
+void LeagueScheduleMenu_StartLeave(LeagueScheduleMenu *self) {
+    fn_1_17308(self);
+    CursorFrame_SetStill(self->unk2BBC, 1);
 }
 
 #pragma dont_inline off

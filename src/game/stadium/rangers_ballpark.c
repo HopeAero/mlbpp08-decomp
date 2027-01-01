@@ -20,7 +20,7 @@
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_167368[3];
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
@@ -316,40 +316,40 @@ void RangersBallpark_Build(void *arg0) {
 
 /* Changes the wind of Rangers Ballpark (Texas): it always blows the same way and only its strength changes. */
 void RangersBallpark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 3;
-        ((MatchState *)gMatch)->unk13 = 3;
+        gMatch->windFrom = 3;
+        gMatch->unk13 = 3;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 #pragma cplusplus on
 /* Starts, moves and ends the show of Rangers Ballpark (Texas) for a home run: fireworks. */
-extern "C" void RangersBallpark_RunHomeRunShow(void *arg0, s32 arg1) {
+extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
     if (arg1 != 1) {
         if (arg1 == 0) {
-            if (((VC702330 *)arg0)->v6C() == 7) {
+            if (self->v6C() == 7) {
                 f32 a[4] __attribute__((aligned(16)));
                 f32 b[4] __attribute__((aligned(16)));
-                M2C_FIELD(arg0, u8 *, 0x840) = 1;
-                *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167368;
-                M2C_FIELD(arg0, s32 *, 0x83C) = Fireworks_Open((s32)arg0, M2C_FIELD(arg0, s32 *, 0x5DC), (s32)Scene_GetCamera(M2C_FIELD(arg0, void **, 0x2DC), 0));
+                M2C_FIELD(self, u8 *, 0x840) = 1;
+                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167368;
+                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, M2C_FIELD(self, s32 *, 0x5DC), (s32)Scene_GetCamera(M2C_FIELD(self, void **, 0x2DC), 0));
                 a[0] = 0.0f;
                 a[1] = 550.0f;
                 a[2] = -1900.0f;
@@ -358,21 +358,21 @@ extern "C" void RangersBallpark_RunHomeRunShow(void *arg0, s32 arg1) {
                 b[1] = 100.0f;
                 b[2] = 0.0f;
                 b[3] = 1.0f;
-                Fireworks_SetArea(M2C_FIELD(arg0, void **, 0x83C), a, b);
-                Fireworks_SetSize(M2C_FIELD(arg0, void **, 0x83C), 1.0f, 0.2f);
-                Fireworks_SetPace(M2C_FIELD(arg0, void **, 0x83C), 10, 30);
-                Fireworks_SetOn(M2C_FIELD(arg0, u8 **, 0x83C), 1);
+                Fireworks_SetArea(M2C_FIELD(self, void **, 0x83C), a, b);
+                Fireworks_SetSize(M2C_FIELD(self, void **, 0x83C), 1.0f, 0.2f);
+                Fireworks_SetPace(M2C_FIELD(self, void **, 0x83C), 10, 30);
+                Fireworks_SetOn(M2C_FIELD(self, u8 **, 0x83C), 1);
             }
         } else if (arg1 == 2) {
-            if (M2C_FIELD(arg0, u8 *, 0x840) != 0) {
-                *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
-                M2C_FIELD(arg0, u8 *, 0x840) = 0;
-                if (M2C_FIELD(arg0, void **, 0x83C) != 0) {
-                    Task_Kill(M2C_FIELD(arg0, void **, 0x83C));
-                    M2C_FIELD(arg0, void **, 0x83C) = 0;
+            if (M2C_FIELD(self, u8 *, 0x840) != 0) {
+                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
+                M2C_FIELD(self, u8 *, 0x840) = 0;
+                if (M2C_FIELD(self, void **, 0x83C) != 0) {
+                    Task_Kill(M2C_FIELD(self, void **, 0x83C));
+                    M2C_FIELD(self, void **, 0x83C) = 0;
                 }
             }
-            StadiumMesh_ClearSpecialHit((u8 *)arg0 + 0x6D0);
+            StadiumMesh_ClearSpecialHit((u8 *)self + 0x6D0);
         }
     }
 }
@@ -384,7 +384,7 @@ s32 RangersBallpark_GetHomeRunShow(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x77C) != 0) {
         return 2;
     }
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0xE) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0xE) {
         p = M2C_FIELD(arg0, void **, 0x6AC);
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;
@@ -404,9 +404,9 @@ void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
         v[2] = -1900.0f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0xFA;
-        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167374;
@@ -429,9 +429,9 @@ void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 500.0f;
             v[2] = -1900.0f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
             ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {

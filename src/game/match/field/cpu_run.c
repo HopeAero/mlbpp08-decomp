@@ -99,8 +99,8 @@ static inline u8 conv_28DD8(u32 x) {
     return ((s32)((lbl_1_rodata_28DD8[0] + (f32)x) / lbl_1_rodata_28DDC[0])) & 7;
 }
 extern u8 *gField;
-extern u8 *gMatch;
-extern u8 *gCurrentRunner;
+extern MatchState *gMatch;
+extern FieldRunner *gCurrentRunner;
 extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
@@ -120,18 +120,18 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();
@@ -939,7 +939,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {
@@ -993,9 +993,9 @@ static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
 
 static inline void fn_1_3D248C_Add2(float add) {
     float lim = gArmThrowPace[16];
-    *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) += add;
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) >= lim) {
-        *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) = lim;
+    *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) += add;
+    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) >= lim) {
+        *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) = lim;
     }
 }
 
@@ -1189,17 +1189,17 @@ extern s32 PlayScene_IsRunnerMotionDone(void *, s32);
 
 /* same test as Runner_IsNextBaseTaken */
 static inline s32 isNextBaseTaken(void) {
-    extern u8 *gCurrentRunner;
-    extern u8 *gMatch;
+    extern FieldRunner *gCurrentRunner;
+    extern MatchState *gMatch;
     extern f32 lbl_1_rodata_28B68;
-    if ((s32)(u8)((FieldRunner *)gCurrentRunner)->from == 8) return 1;
+    if ((s32)(u8)gCurrentRunner->from == 8) return 1;
     if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
-        if (((FieldPlay *)gField)->nowRunner != 0 || gMatch[0x20000 - 0x60B0] == 0xFF || (s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 || !(((FieldPlay *)gField)->runner[1].distFromBase < lbl_1_rodata_28B68)) {
-            ((FieldRunner *)gCurrentRunner)->unk86 = 1;
+        if (((FieldPlay *)gField)->nowRunner != 0 || ((u8 *)gMatch)[0x20000 - 0x60B0] == 0xFF || (s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 || !(((FieldPlay *)gField)->runner[1].distFromBase < lbl_1_rodata_28B68)) {
+            gCurrentRunner->unk86 = 1;
             return 0;
         }
     }
-    return *(s32 *)(gField + 0x118 + ((s8)(u8)((FieldRunner *)gCurrentRunner)->from + 1) * 4) != 0;
+    return *(s32 *)(gField + 0x118 + ((s8)(u8)gCurrentRunner->from + 1) * 4) != 0;
 }
 
 #pragma dont_inline off
@@ -1234,7 +1234,7 @@ extern void (*gCpuRunFuncs[])(void);
 /* Makes the computer's runners press the button to run faster, more often at the higher levels. */
 void CpuRun_PressHurry(u8 unused0) {
 
-    switch (((MatchState *)gMatch)->runLevel) {
+    switch (gMatch->runLevel) {
     case 0:
         if (((FieldPlay *)gField)->time % 11 == 0) *(u32 *)(gField + 0x28C) |= 0x200;
         break;
@@ -1261,16 +1261,16 @@ void CpuRun_Update(void) {
         *(f32 *)(p + 0x227C) *= 1.1f;
     }
     if (((FieldPlay *)gField)->state != 0) {
-        gCpuRunFuncs[*gCurrentRunner]();
+        gCpuRunFuncs[*((u8 *)gCurrentRunner)]();
     }
     CpuRun_PressHurry(((FieldPlay *)gField)->nowRunner);
 }
 
 /* The computer thinks for the batter who runs to first, by the step he is in. */
 void CpuRun_UpdateBatterRun(void) {
-    extern u8 *gCurrentRunner;
+    extern FieldRunner *gCurrentRunner;
     extern void (*gCpuBatterRunFuncs[])(void);
-    gCpuBatterRunFuncs[((FieldRunner *)gCurrentRunner)->step]();
+    gCpuBatterRunFuncs[gCurrentRunner->step]();
 }
 
 /* Decides whether the batter, on his way to first, goes on to second. */
@@ -1294,11 +1294,11 @@ void CpuRun_TryDouble(void)
         return;
     }
     if ((s8)p[0x3205] == 1) {
-        if (((FieldRunner *)gCurrentRunner)->cpuRatioFar > 3.5f) {
+        if (gCurrentRunner->cpuRatioFar > 3.5f) {
             *(s32 *)(p + 0x28C) = 0x1020;
         }
     } else {
-        if (((FieldRunner *)gCurrentRunner)->cpuRatioFar > 2.3f) {
+        if (gCurrentRunner->cpuRatioFar > 2.3f) {
             *(s32 *)(p + 0x28C) = 0x1020;
         }
     }
@@ -1393,12 +1393,12 @@ typedef struct Rules3EF434 {
     u8 pad56[0x3A0 - 0x56];
     u16 unk3A0;
 } Rules3EF434;
-#define runner3EF434 (*(Runner3EF434 **)&gCurrentRunner)
+#define runner3EF434 (*(Runner3EF434 **)&((u8 *)gCurrentRunner))
 #define play3EF434 (*(Play3EF434 **)&gField)
-#define rules3EF434 (*(Rules3EF434 **)&gMatch)
+#define rules3EF434 (*(Rules3EF434 **)&((u8 *)gMatch))
 /* the same two, as the code about the ball reads them */
 #define ballPlay3EF434 (*(const Play3EF434 *const *)&gField)
-#define ballRunner3EF434 ((Runner3EF434 *)gCurrentRunner)
+#define ballRunner3EF434 ((Runner3EF434 *)((u8 *)gCurrentRunner))
 #pragma dont_inline off
 #pragma inline_depth(8)
 /* every other frame: the buttons that send the runner on */
@@ -1687,7 +1687,7 @@ void fn_1_3F12DC(void) {}
 /* Goes on to the greeting of the coach when the batter's home run motion has ended. */
 void CpuRun_UpdateHomeRunScene(void) {
     if (((FieldPlay *)gField)->nowRunner == 0 && Play_GetScene() != 0) {
-        if (((FieldRunner *)gCurrentRunner)->step == 2) {
+        if (gCurrentRunner->step == 2) {
             if ((u8)PlayScene_IsRunnerMotionDone(Play_GetScene(), 0)) {
                 Runner_StartCoachGreeting();
             }

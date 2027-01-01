@@ -31,7 +31,7 @@
 /* Pre Match Menu: 0x3180 bytes. */
 typedef struct PreMatchMenu {
     /* 0000 */ u8 unk0;
-    /* 0001 */ u8 unk1;
+    /* 0001 */ u8 presetIconVisible;
     /* 0002 */ u8 unk2;
     u8 pad3[0x2E3D];
     /* 2E40 */ void *teamCell;
@@ -75,7 +75,7 @@ virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); 
 extern "C" u8 *Match_GetSide(s32);
 #pragma cplusplus reset
 typedef struct UnkF3980Slot {
-    void *unk0;
+    void *stretchFrame;
     u8 unk4[0x178];
     s32 unk17C;
     u8 pad180[0x10];
@@ -132,9 +132,10 @@ void *PreMatchMenu_Create(void *arg0) {
 
 /* Enables the options button and control/preset badges by default on the pre-match screen. */
 void PreMatchMenu_InitFlags(u8 *arg0) {
-    ((PreMatchMenu *)arg0)->unk0 = 1;
-    ((PreMatchMenu *)arg0)->unk1 = 1;
-    ((PreMatchMenu *)arg0)->unk2 = 1;
+    PreMatchMenu *self = (PreMatchMenu *)arg0;
+    self->unk0 = 1;
+    self->presetIconVisible = 1;
+    self->unk2 = 1;
 }
 
 /* Initializes one team's cursor and display slot on the pre-match screen. */
@@ -237,7 +238,7 @@ void *PreMatchMenu_GetFlags(void *arg0) {
 }
 
 /* Sets whether the difficulty preset icon is shown on the pre-match screen. */
-void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->unk1 = arg1; }
+void PreMatchMenu_SetPresetIconVisible(void *arg0, s32 arg1) { ((PreMatchMenu *)arg0)->presetIconVisible = arg1; }
 
 /* Sets whether the control style icon is shown on the pre-match screen. */
 void PreMatchMenu_SetControlIconVisible(u8* arg0, u8 arg1) {
@@ -347,41 +348,41 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 extern "C" void PreMatchMenu_CancelSide(u8 *, s32);
 /* Reads controller input for both players on the pre-match confirmation screen. */
-extern "C" void PreMatchMenu_Update(UnkF353C *arg0) {
+extern "C" void PreMatchMenu_Update(PreMatchMenu *self) {
     u8 *slot;
     s32 i;
-    LineupMenu_Update(arg0);
-    slot = (u8 *)arg0 + 0x2E50;
+    LineupMenu_Update(((UnkF353C *)self));
+    slot = (u8 *)((UnkF353C *)self) + 0x2E50;
     for (i = 0; i < 2; i++, slot += 0x190) {
         s32 pad = Input_GetSidePort(i);
         if (slot[0x180] != 0) {
             if (*(s32 *)(slot + 0x184) == 1) {
                 if (Input_IsCancelPressed(pad)) {
-                    PreMatchMenu_CancelSide((u8 *)arg0, i);
-                    arg0->vfF4();
+                    PreMatchMenu_CancelSide((u8 *)((UnkF353C *)self), i);
+                    ((UnkF353C *)self)->vfF4();
                 }
             } else if (Input_IsLeftPressed(pad)) {
                 if (ListCursor_MoveLeft(slot + 0xC)) {
-                    PreMatchMenu_RefreshCursor((u8 *)arg0, i);
+                    PreMatchMenu_RefreshCursor((u8 *)((UnkF353C *)self), i);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             } else if (Input_IsRightPressed(pad)) {
                 if (ListCursor_MoveRight(slot + 0xC)) {
-                    PreMatchMenu_RefreshCursor((u8 *)arg0, i);
+                    PreMatchMenu_RefreshCursor((u8 *)((UnkF353C *)self), i);
                     Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 }
             } else if (Input_IsAcceptPressed(pad)) {
-                ((PreMatchMenu *)arg0)->unk3174 = pad;
-                PreMatchMenu_ConfirmSide((UnkF3980 *)arg0, i);
+                self->unk3174 = pad;
+                PreMatchMenu_ConfirmSide((UnkF3980 *)((UnkF353C *)self), i);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else if (Input_IsCancelPressed(pad)) {
-                PreMatchMenu_CancelSide((u8 *)arg0, i);
-                arg0->vfF4();
+                PreMatchMenu_CancelSide((u8 *)((UnkF353C *)self), i);
+                ((UnkF353C *)self)->vfF4();
             }
         }
     }
-    if (PreMatchMenu_CheckAction((UnkF3860 *)arg0)) {
-        Screen_SetState(arg0, 7);
+    if (PreMatchMenu_CheckAction((UnkF3860 *)((UnkF353C *)self))) {
+        Screen_SetState(((UnkF353C *)self), 7);
     }
 }
 #pragma cplusplus reset
@@ -449,7 +450,7 @@ extern "C" s32 PreMatchMenu_CheckAction(UnkF3860 *arg0) {
 void PreMatchMenu_ConfirmSide(UnkF3980 *arg0, s32 arg1) {
     UnkF3980Slot *slot = &arg0->unk2E58[arg1];
     if (ListCursor_GetIndex(slot->unk4) == 0) {
-        StretchFrame_SetStill(slot->unk0, 1);
+        StretchFrame_SetStill(slot->stretchFrame, 1);
     }
     slot->unk17C = 1;
 }
@@ -467,20 +468,21 @@ void PreMatchMenu_CancelSide(u8 *arg0, s32 arg1) {
 
 /* Positions one player's cursor frame on the selected button and splits overlapping frames. */
 void PreMatchMenu_RefreshCursor(u8 *arg0, s32 arg1) {
+    PreMatchMenu *self = (PreMatchMenu *)arg0;
     f32 pos[4] __attribute__((aligned(16)));
-    u8 *p = arg0 + arg1 * 0x190;
+    u8 *p = (u8 *)self + arg1 * 0x190;
 
-    Pane_GetWorldPos(pos, arg0 + (ListCursor_GetIndex(p + 0x2E5C) << 8) + 0x2B40);
+    Pane_GetWorldPos(pos, (u8 *)self + (ListCursor_GetIndex(p + 0x2E5C) << 8) + 0x2B40);
     StretchFrame_SetPos(M2C_FIELD(p, void **, 0x2E58), pos[0], pos[1]);
 
-    if (ListCursor_GetIndex(p + 0x2E5C) == ListCursor_GetIndex(arg0 + ((arg1 + 1) % 2) * 0x190 + 0x2E5C)) {
+    if (ListCursor_GetIndex(p + 0x2E5C) == ListCursor_GetIndex((u8 *)self + ((arg1 + 1) % 2) * 0x190 + 0x2E5C)) {
         if (!PreMatchMenu_IsCpuWatch()) {
-            fn_1_733B4(((PreMatchMenu *)arg0)->unk2E58, 1);
-            fn_1_733B4(((PreMatchMenu *)arg0)->unk2FE8, 2);
+            fn_1_733B4(self->unk2E58, 1);
+            fn_1_733B4(self->unk2FE8, 2);
         }
     } else {
-        fn_1_733B4(((PreMatchMenu *)arg0)->unk2E58, 0);
-        fn_1_733B4(((PreMatchMenu *)arg0)->unk2FE8, 0);
+        fn_1_733B4(self->unk2E58, 0);
+        fn_1_733B4(self->unk2FE8, 0);
     }
 }
 
@@ -595,11 +597,11 @@ public:
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void setSize(f32, f32);
 };
-static inline void setPanelSizeF3E40(void *panel, f32 width, f32 height) { ((PanelF3E40 *)panel)->setSize(width, height); }
+static inline void setPanelSizeF3E40(PanelF3E40 *self, f32 width, f32 height) { self->setSize(width, height); }
 #pragma cplusplus reset
 typedef struct PosF3E40 { f32 x, y, z, w; } __attribute__((aligned(16))) PosF3E40;
 u8 PreMatchMenu_IsControlIconVisible(u8 *arg0);
-u8 PreMatchMenu_IsPresetIconVisible(u8 *arg0);
+u8 PreMatchMenu_IsPresetIconVisible(PreMatchMenu *);
 typedef struct PlacesF3E40 { s32 m0, m1, m2, m3, m4, m5, m6; } PlacesF3E40;
 typedef struct PlaceTableF3E40 { PlacesF3E40 a[2]; } PlaceTableF3E40;
 typedef struct PairF3E40 { s32 a[2]; } PairF3E40;
@@ -694,8 +696,8 @@ u8 PreMatchMenu_IsControlIconVisible(u8* arg0) {
 }
 
 /* Checks whether the difficulty-preset badge is enabled on the pre-match screen. */
-u8 PreMatchMenu_IsPresetIconVisible(u8 *arg0) {
-    return ((PreMatchMenu *)arg0)->unk1;
+u8 PreMatchMenu_IsPresetIconVisible(PreMatchMenu *self) {
+    return self->presetIconVisible;
 }
 
 /* Creates the day or night preview card for the selected stadium. */

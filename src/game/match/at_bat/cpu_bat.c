@@ -49,14 +49,14 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
@@ -65,7 +65,7 @@ extern u8 Math_ClampInt(s32, s32, s32);
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -273,7 +273,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -417,7 +417,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -506,11 +506,11 @@ extern void (*gCpuBatterStates[])(void);
 
 /* Runs one frame of the computer batter; if the infield moves before the pitch, he thinks again. */
 void CpuBat_Update(void) {
-    if (lbl_1_bss_25988 != ((MatchState *)gMatch)->unk55 && *((u8 *)gAtBat[0] + 0x37650) == 0) {
+    if (lbl_1_bss_25988 != gMatch->infieldFormation && *((u8 *)gAtBat[0] + 0x37650) == 0) {
         *(s32 *)((u8 *)gAtBat[0] + 0x37900) = 0;
     }
     gCpuBatterStates[*(s32 *)((u8 *)gAtBat[0] + 0x37900)]();
-    lbl_1_bss_25988 = ((MatchState *)gMatch)->unk55;
+    lbl_1_bss_25988 = gMatch->infieldFormation;
 }
 /* play state as the computer batter sees it */
 typedef struct CpuBat728B94 {
@@ -635,7 +635,7 @@ typedef struct Match728B94 {
     u8 pad19FD4[0x1A000 - 0x19FD4];
     void *thirdBaseman; /* 0x1A000 */
 } Match728B94;
-#define match (*(Match728B94 **)&gMatch)
+#define match (*(Match728B94 **)&((u8 *)gMatch))
 
 extern s32 Player_HasGoodEyeTrait(u8 *);
 extern u8 Player_GetMainPosition(void *);
@@ -880,7 +880,7 @@ void CpuBat_UpdateSwingStart(void) {
         CpuBat_SteerCursor(0.0f, 10.26739f);
         return;
     }
-    a = ((MatchState *)gMatch)->unk6D0;
+    a = gMatch->unk6D0;
     b = (u8)CpuBat_JudgesBall() != 0;
     if (a < 2 && b != 0 && (u8)CpuBat_RollChase() != 0) {
         *(u32 *)(P + 0x77dc) |= 0x10;
@@ -1106,13 +1106,13 @@ s32 CpuBat_RollHeightShift(void) {
 
 /* Contact and opposite-field hitters of the machine change their swing to their own style. */
 void CpuBat_ApplyHitterStyle(void) {
-    if (Player_HasHitForAvgTrait((void *)((MatchState *)gMatch)->batter.who) != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x3767C) == 0 && Rand_Range(2) != 0) {
+    if (Player_HasHitForAvgTrait((void *)gMatch->batter.who) != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x3767C) == 0 && Rand_Range(2) != 0) {
         *(s8 *)(((s32 *)gAtBat)[0] + 0x37954) = -1;
         *(s8 *)(((s32 *)gAtBat)[0] + 0x37955) = -1;
     } else {
         s32 value = Match_GetBattingDeficit();
         s32 limit = Bases_CountAtPitch();
-        if (Player_HasOppositeFieldTrait((void *)((MatchState *)gMatch)->batter.who) != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x3767C) == 0
+        if (Player_HasOppositeFieldTrait((void *)gMatch->batter.who) != 0 && *(u8 *)(((s32 *)gAtBat)[0] + 0x3767C) == 0
             && ((*(s8 *)(((s32 *)gAtBat)[0] + 0x37954) != 1 && *(s8 *)(((s32 *)gAtBat)[0] + 0x37953) >= 2)
                 || (value >= 0 && limit != 0 && value <= limit))) {
             *(s8 *)(((s32 *)gAtBat)[0] + 0x37954) = -1;
@@ -1259,10 +1259,10 @@ u8 CpuBat_RollReaction(void) {
     static const u8 byDelay[19] = { 5, 5, 5, 5, 5, 4, 4, 3, 3, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0 };
     static const s8 byLevel[5] = { 4, 0, -2, -4, -6 };
     s32 v = byDelay[*((s8 *)gAtBat[0] + 0x37953) + 9];
-    if (((MatchState *)gMatch)->unk6C8 != 0) {
+    if (gMatch->unk6C8 != 0) {
         v += 3;
     }
-    v += byLevel[((MatchState *)gMatch)->unk6D0];
+    v += byLevel[gMatch->unk6D0];
     v += Rand_Range(5);
     return Math_ClampInt(0, v, 0xF);
 }
@@ -1327,7 +1327,7 @@ s32 CpuBat_RollCorrectionDelay(void) {
         return 0;
     }
     if (*((u8 *)gAtBat[0] + 0x3767C) != 0) {
-        switch (((MatchState *)gMatch)->unk6D0) {
+        switch (gMatch->unk6D0) {
         case 4:
             return Rand_Range(0xC);
         case 3:
@@ -1337,7 +1337,7 @@ s32 CpuBat_RollCorrectionDelay(void) {
         }
         return 0;
     }
-    switch (((MatchState *)gMatch)->unk6D0) {
+    switch (gMatch->unk6D0) {
     case 4:
         return 0x1E;
     case 3:
@@ -1527,14 +1527,14 @@ s32 CpuBat_TrySqueeze(void) {
     extern void *gAtBat[];
     extern u8 Player_GetPower(void *);
     extern u8 Player_GetRunSpeed(void *);
-    void *p = (void *)((MatchState *)gMatch)->batter.who;
+    void *p = (void *)gMatch->batter.who;
     s32 d = Match_GetBattingDeficit();
     s32 n = 0x37;
-    if (((MatchState *)gMatch)->inning >= 7 && d >= 2) {
+    if (gMatch->inning >= 7 && d >= 2) {
         return 0;
     }
-    if (((u8 *)gAtBat[0])[0x37772] != 0 && ((MatchState *)gMatch)->outs < 2 && d > -5 && d < 4) {
-        if (Player_GetRunSpeed((void *)((MatchState *)gMatch)->runner[3].who) < 5) {
+    if (((u8 *)gAtBat[0])[0x37772] != 0 && gMatch->outs < 2 && d > -5 && d < 4) {
+        if (Player_GetRunSpeed((void *)gMatch->runner[3].who) < 5) {
             n = 0x55;
         }
         if (Player_GetBuntTrait(p) == 2) {
@@ -1542,9 +1542,9 @@ s32 CpuBat_TrySqueeze(void) {
         } else {
             n = Player_GetBuntTrait(p) == 1 ? n - 5 : n + 0x1E;
         }
-        if ((((MatchState *)gMatch)->teams[0])[0x88E] == 1) {
+        if ((gMatch->teams[0])[0x88E] == 1) {
             n -= 0xF;
-        } else if ((((MatchState *)gMatch)->teams[0])[0x88E] == 2) {
+        } else if ((gMatch->teams[0])[0x88E] == 2) {
             n += 0xF;
         }
         if (Player_GetBuntTacticTrait(p) > 0) {
@@ -1576,7 +1576,7 @@ extern s32 Bat_IsPointInReach(f32, f32, f32);
 /* At the last moment, with the infield charging for the bunt, the computer batter may push it hard past them. */
 s32 CpuBat_RollPushBunt(void) {
     u8 *p = gAtBat[0];
-    if (*(s32 *)(p + 0x37644) == 6 && ((MatchState *)gMatch)->unk55 == 2 && *(u8 *)(p + 0x37686) == 1 && Rand_Range(0x14) == 0) {
+    if (*(s32 *)(p + 0x37644) == 6 && gMatch->infieldFormation == 2 && *(u8 *)(p + 0x37686) == 1 && Rand_Range(0x14) == 0) {
         return 1;
     }
     return 0;
@@ -1593,19 +1593,19 @@ s32 CpuBat_ChooseBluffBunt(void) {
     if (g[0x37857] != 0 || (g[0x37711] == 1 && (*(f32 *)(g + 0x37750) > 9.224999f || *(f32 *)(g + 0x37750) < -9.224999f))) {
         return 0;
     }
-    if (((MatchState *)gMatch)->unk6D0 == 0 || ((MatchState *)gMatch)->unk55 == 3) {
+    if (gMatch->unk6D0 == 0 || gMatch->infieldFormation == 3) {
         return 0;
     }
-    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls > 1) {
+    if (gMatch->strikes == 0 && gMatch->balls > 1) {
         return 0;
     }
-    if ((u8)(((MatchTeam *)((MatchState *)gMatch)->teams[0])->unk1 + 0xE1) <= 1) {
+    if ((u8)(((MatchTeam *)gMatch->teams[0])->unk1 + 0xE1) <= 1) {
         return 0;
     }
-    if (((MatchState *)gMatch)->strikes == 2 && Player_GetPower((void *)((MatchState *)gMatch)->batter.who) > 0x3C) {
+    if (gMatch->strikes == 2 && Player_GetPower((void *)gMatch->batter.who) > 0x3C) {
         return 0;
     }
-    if (Player_HasPowerHitterTrait((void *)((MatchState *)gMatch)->batter.who) != 0 || Player_HasSprayHitterTrait((void *)((MatchState *)gMatch)->batter.who) != 0 || Player_GetSwingTrait((void *)((MatchState *)gMatch)->batter.who) < 0) {
+    if (Player_HasPowerHitterTrait((void *)gMatch->batter.who) != 0 || Player_HasSprayHitterTrait((void *)gMatch->batter.who) != 0 || Player_GetSwingTrait((void *)gMatch->batter.who) < 0) {
         return 0;
     }
     if (*(u16 *)((u8 *)gAtBat[0] + 0x3768C) >= 0x8C) {
@@ -1628,17 +1628,17 @@ u8 CpuBat_RollBluffBunt(void) {
     s32 odds;
     u16 count;
 
-    if (((MatchState *)gMatch)->inning >= 7 && Match_GetBattingDeficit() >= 3) {
+    if (gMatch->inning >= 7 && Match_GetBattingDeficit() >= 3) {
         return 0;
     }
-    odds = 25 - Player_GetContact((void *)((MatchState *)gMatch)->batter.who) / 2;
-    if (((MatchState *)gMatch)->unk55 == 2) {
+    odds = 25 - Player_GetContact((void *)gMatch->batter.who) / 2;
+    if (gMatch->infieldFormation == 2) {
         odds -= 5;
-    } else if (((MatchState *)gMatch)->unk55 == 1) {
+    } else if (gMatch->infieldFormation == 1) {
         odds -= 2;
     }
-    if (Player_GetMainPosition((void *)((MatchState *)gMatch)->batter.who) == 1
-        && Player_GetContact((void *)((MatchState *)gMatch)->batter.who) < 8) {
+    if (Player_GetMainPosition((void *)gMatch->batter.who) == 1
+        && Player_GetContact((void *)gMatch->batter.who) < 8) {
         odds += 25;
     }
     count = *(u16 *)((u8 *)gAtBat[0] + 0x3768C);
@@ -1841,7 +1841,7 @@ s32 CpuBat_JudgesBall(void) {
         return 0;
     }
     if (CpuBat_IsPitchOffZone() != 0) {
-        n = ((u8 *)gAtBat[0])[0x37956] + 9 - ((MatchState *)gMatch)->unk6D0;
+        n = ((u8 *)gAtBat[0])[0x37956] + 9 - gMatch->unk6D0;
         if (((u8)CpuBat_IsPitchBreakingIn() == 0 && Rand_Range(n) < 9) || (((u8 *)gAtBat[0])[0x37715] & 2)) {
             return 1;
         }
@@ -1855,23 +1855,23 @@ s32 CpuBat_RollChase(void) {
     static const u8 oddsNormal[4] = { 35, 20, 10, 0 };
     static const u8 oddsPower[4] = { 40, 25, 12, 0 };
     s32 result = 0;
-    if (((MatchState *)gMatch)->strikes == 0) {
+    if (gMatch->strikes == 0) {
         if (*((u8 *)gAtBat[0] + 0x3767C) != 0) {
-            if (Rand_Percent(oddsPower[((MatchState *)gMatch)->balls]) != 0) {
+            if (Rand_Percent(oddsPower[gMatch->balls]) != 0) {
                 result = 1;
             }
         } else {
-            if (Rand_Percent(oddsNormal[((MatchState *)gMatch)->balls]) != 0) {
+            if (Rand_Percent(oddsNormal[gMatch->balls]) != 0) {
                 result = 1;
             }
         }
-    } else if (((MatchState *)gMatch)->strikes == 2) {
-        if (Player_HasTwoStrikeWeaknessTrait((void *)((MatchState *)gMatch)->batter.who) != 0) {
-            if (Rand_Percent(oddsPower[((MatchState *)gMatch)->balls]) != 0) {
+    } else if (gMatch->strikes == 2) {
+        if (Player_HasTwoStrikeWeaknessTrait((void *)gMatch->batter.who) != 0) {
+            if (Rand_Percent(oddsPower[gMatch->balls]) != 0) {
                 result = 1;
             }
         } else {
-            if (Rand_Percent(oddsNormal[((MatchState *)gMatch)->balls]) != 0) {
+            if (Rand_Percent(oddsNormal[gMatch->balls]) != 0) {
                 result = 1;
             }
         }
@@ -2026,7 +2026,7 @@ s32 CpuBat_RollSpotSlowPitch(void);
 /* Tells whether the batter is one who looks for the long ball. */
 s32 Bat_IsPowerBatter(void) {
     u16 v;
-    if (Player_HasPowerHitterTrait((void *)((MatchState *)gMatch)->batter.who)) {
+    if (Player_HasPowerHitterTrait((void *)gMatch->batter.who)) {
         return 1;
     }
     v = *(u16 *)((u8 *)gAtBat[0] + 0x3768C);
@@ -2036,7 +2036,7 @@ s32 Bat_IsPowerBatter(void) {
     if (v < 0x6E) {
         return 0;
     }
-    if (Player_HasHitForAvgTrait((void *)((MatchState *)gMatch)->batter.who) || Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) == 2) {
+    if (Player_HasHitForAvgTrait((void *)gMatch->batter.who) || Player_GetBuntTrait((void *)gMatch->batter.who) == 2) {
         return 0;
     }
     return 1;
@@ -2116,8 +2116,8 @@ u8 CpuBat_RollNoticeBreak(void) {
     if ((u8)CpuBat_RollSpotSlowPitch()) {
         return 1;
     }
-    v = byLevel[((MatchState *)gMatch)->unk6D0];
-    if (Player_HasTwoStrikeWeaknessTrait((void *)((MatchState *)gMatch)->batter.who) && ((MatchState *)gMatch)->balls < 3 && ((MatchState *)gMatch)->strikes == 2) {
+    v = byLevel[gMatch->unk6D0];
+    if (Player_HasTwoStrikeWeaknessTrait((void *)gMatch->batter.who) && gMatch->balls < 3 && gMatch->strikes == 2) {
         v += 2;
     }
     return Rand_Range(v) == 0;
@@ -2392,7 +2392,7 @@ void CpuBat_BuntToThird(void) {
     if (*(s32 *)(base + 0x37644) > 6) {
         *(s8 *)((u8 *)gAtBat[0] + 0x37957) = -0x20;
     } else if (*(s32 *)(base + 0x37644) == 6) {
-        f32 f = Rand_AroundZero((f32)(6 - ((MatchState *)gMatch)->unk6D0));
+        f32 f = Rand_AroundZero((f32)(6 - gMatch->unk6D0));
         *(u8 *)((u8 *)gAtBat[0] + 0x37957) = (s32)(-30.0f + f);
     }
     CpuBat_HoldBunt();
@@ -2405,7 +2405,7 @@ void CpuBat_BuntToFirst(void) {
     if (*(s32 *)(base + 0x37644) > 6) {
         *(u8 *)((u8 *)gAtBat[0] + 0x37957) = 0x20;
     } else if (*(s32 *)(base + 0x37644) == 6) {
-        f32 f = Rand_AroundZero((f32)(6 - ((MatchState *)gMatch)->unk6D0));
+        f32 f = Rand_AroundZero((f32)(6 - gMatch->unk6D0));
         *(u8 *)((u8 *)gAtBat[0] + 0x37957) = (s32)(30.0f + f);
     }
     CpuBat_HoldBunt();
@@ -2414,7 +2414,7 @@ void CpuBat_BuntToFirst(void) {
 /* Tells whether the pitch is in its first frames, a few more on the hard levels. */
 u8 CpuBat_IsPitchJustReleased(void) {
     u8 *p = (u8 *)gAtBat[0];
-    s32 n = ((MatchState *)gMatch)->unk6D0 * 2;
+    s32 n = gMatch->unk6D0 * 2;
     return *(s32 *)(p + 0x37644) + n + 3 > *(s32 *)(p + 0x37648);
 }
 
@@ -2423,7 +2423,7 @@ u8 CpuBat_CountSlowPitches(void) {
     u32 count = 0;
     s32 i;
     for (i = 1; i <= 12; i++) {
-        u8 r = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, i);
+        u8 r = Player_GetPitchType((void *)gMatch->fielder[0].who, i);
         if ((u32)(r - 13) <= 2 || (u32)(r - 7) <= 1) {
             count++;
         }
@@ -2438,7 +2438,7 @@ extern u8 CpuBat_CountSlowPitches(void);
 s32 CpuBat_RollSpotSlowPitch(void) {
     static const u8 byLevel[5] = { 100, 27, 9, 3, 0 };
     if ((((u8 *)gAtBat[0])[0x37715] & 0x20) != 0
-        && Rand_Range(byLevel[((MatchState *)gMatch)->unk6D0]) == 0) {
+        && Rand_Range(byLevel[gMatch->unk6D0]) == 0) {
         return 1;
     }
     Pitch_CalcSpeed(1);
@@ -2466,11 +2466,11 @@ u8 CpuPitch_IsWalkWorthIt(void) {
         return 0;
     }
     v = *(u16 *)((u8 *)gAtBat[0] + 0x3768C);
-    if (v >= 0xA0 || (v >= 0x8C && Player_HasPowerHitterTrait((void *)((MatchState *)gMatch)->batter.who))
-        || Player_HasHitForAvgTrait((void *)((MatchState *)gMatch)->batter.who)) {
-        if (Player_GetPower(((MatchState *)gMatch)->unk19F28) < 0x50
-            && !Player_HasHitForAvgTrait(((MatchState *)gMatch)->unk19F28)
-            && !Player_HasPowerHitterTrait(((MatchState *)gMatch)->unk19F28)) {
+    if (v >= 0xA0 || (v >= 0x8C && Player_HasPowerHitterTrait((void *)gMatch->batter.who))
+        || Player_HasHitForAvgTrait((void *)gMatch->batter.who)) {
+        if (Player_GetPower(gMatch->unk19F28) < 0x50
+            && !Player_HasHitForAvgTrait(gMatch->unk19F28)
+            && !Player_HasPowerHitterTrait(gMatch->unk19F28)) {
             return 1;
         }
     }
@@ -2505,7 +2505,7 @@ s32 Bases_HasScoringRunner(void) {
 #pragma dont_inline on
 /* Tells whether this is the last inning that can be played, after which the match is a draw. */
 u8 Match_IsLastPossibleInning(void) {
-    return ((MatchState *)gMatch)->inning == ((MatchState *)gMatch)->unk28;
+    return gMatch->inning == gMatch->unk28;
 }
 #pragma dont_inline reset
 /* the computer places its fielders for the batter */

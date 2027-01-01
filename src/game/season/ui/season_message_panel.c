@@ -758,9 +758,6 @@ extern "C" void *SeasonMatchNumberGrid_Destroy(void *arg0, s32 arg1) {
 #pragma opt_strength_reduction reset
 #pragma scheduling reset
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 extern void *lbl_1_data_14B238[];
 extern s32 lbl_1_data_14B218[2][4];
 #pragma cplusplus on

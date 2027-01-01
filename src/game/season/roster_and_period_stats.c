@@ -274,7 +274,7 @@ s32 Scene_IsFileLoaded(void *, s32);
 void TodayParkPicture_ListToday(void *);
 void TodayParkIter_Init(void *, s32, s32);
 void *TodayParkIter_Get(void *);
-void TodayParkPicture_Show(void *, s32, s32);
+void TodayParkPicture_Show(TodayParkPicture *, s32, s32);
 void TodayParkList_Begin(void *, u32);
 s32 Schedule_GetGameTeam(void *, s32);
 void *TitleRankList_Init(void *);
@@ -1016,10 +1016,11 @@ int FreeNumberList_AddBlock(void *arg0) {
 
 extern void *lbl_1_data_154EF8[];
 void *FreeNumberChunk_Create(void *arg0) {
-    ((FreeNumberChunk *)arg0)->vtable = ((u32 *)lbl_1_data_154EF8);
-    ((FreeNumberChunk *)arg0)->unk8 = (s32)arg0;
-    ((FreeNumberChunk *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    FreeNumberChunk *self = (FreeNumberChunk *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_154EF8);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -2814,9 +2815,9 @@ s32 SeasonMode_GetYearsWithTeam(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 /* Gives the place of a player in the list of his team. */
-extern "C" void SeasonMode_GetRosterSlot(void *arg0, void *arg1) {
+extern "C" void SeasonMode_GetRosterSlot(Unk610F98Cls *self, void *arg1) {
     s32 temp = Roster_FindPlayerSlotIndex(arg1);
-    Roster_GetSlot(((Unk610F98Cls *)arg0)->vf8(arg1), temp);
+    Roster_GetSlot(self->vf8(arg1), temp);
 }
 #pragma cplusplus reset
 
@@ -2906,19 +2907,19 @@ void PlayerTables_CopyAllRosters(void *arg0) {
 extern void PackedPlayer_SetId(void *, u16);
 #pragma cplusplus on
 /* Copies the records of the players of the game into the season. */
-extern "C" void PlayerTables_CopyPlayers(void *arg0) {
+extern "C" void PlayerTables_CopyPlayers(VObj624D54 *self) {
     s32 off = 0;
     s32 i = 0;
     for (; i < 0x514; i++) {
         u16 id = i + 1;
         PlayerTable_GetById(id);
         if (PackedPlayer_IsUsed()) {
-            memcpy(*(u8 **)((u8 *)arg0 + 4) + off, PlayerTable_GetById(id), 0xB0);
-            PackedPlayer_SetId((u16 *)(*(u8 **)((u8 *)arg0 + 4) + off), i + *(u16 *)((u8 *)arg0 + 0x1C));
+            memcpy(*(u8 **)((u8 *)self + 4) + off, PlayerTable_GetById(id), 0xB0);
+            PackedPlayer_SetId((u16 *)(*(u8 **)((u8 *)self + 4) + off), i + *(u16 *)((u8 *)self + 0x1C));
         }
         off += 0xB0;
     }
-    ((VObj624D54 *)arg0)->vf14();
+    self->vf14();
 }
 #pragma cplusplus reset
 extern void Condition_BuildTable(s32);
@@ -3062,18 +3063,18 @@ extern "C" void *TodayParkPicture_New(void *arg0) {
 #pragma cplusplus reset
 
 /* Builds the picture of a stadium and shows the first of the day. */
-void TodayParkPicture_Build(void *arg0) {
+void TodayParkPicture_Build(TodayParkPicture *self) {
     u8 buf[0x220];
     s32 pair[2];
     s32 *a;
     s32 *b;
     TodayParkList_Create(buf);
     TodayParkPicture_ListToday(buf);
-    ((TodayParkPicture *)arg0)->empty = Picture_AddEmpty(arg0);
+    self->empty = Picture_AddEmpty(self);
     TodayParkList_Begin(pair, (u32)buf);
     a = TodayParkIter_Get(pair);
     b = TodayParkIter_Get(pair);
-    TodayParkPicture_Show(arg0, *b, a[1]);
+    TodayParkPicture_Show(self, *b, a[1]);
     TodayParkList_Destroy(buf, -1);
 }
 
@@ -3099,12 +3100,12 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 }
 
 /* Shows a stadium by day or by night, if its file is loaded. */
-void TodayParkPicture_Show(void *arg0, s32 arg1, s32 arg2) {
+void TodayParkPicture_Show(TodayParkPicture *self, s32 arg1, s32 arg2) {
     void *p = Scene_GetManager();
     if (Scene_IsFileLoaded(p, gParkPictureLayouts[arg1])) {
-        ((TodayParkPicture *)arg0)->unkE0 = arg1;
-        ((TodayParkPicture *)arg0)->unkE4 = arg2;
-        SetAnim_6118D8(((TodayParkPicture *)arg0)->empty, ((TodayParkPicture *)arg0)->unkE0, ((TodayParkPicture *)arg0)->unkE4);
+        self->unkE0 = arg1;
+        self->unkE4 = arg2;
+        SetAnim_6118D8(self->empty, self->unkE0, self->unkE4);
     }
 }
 
@@ -3764,7 +3765,7 @@ extern "C" void *BracketPiece_New(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-inline void L612AA0_Call(void *o) { ((L612AA0_Obj *)o)->v2(0); }
+inline void L612AA0_Call(L612AA0_Obj *self) { self->v2(0); }
 #pragma cplusplus reset
 #pragma scheduling reset
 void BracketPiece_Build(void *arg0) {

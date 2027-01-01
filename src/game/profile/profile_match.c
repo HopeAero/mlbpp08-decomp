@@ -60,7 +60,7 @@ extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
@@ -165,7 +165,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -184,7 +184,7 @@ struct SeqVecRef {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -680,7 +680,7 @@ static inline void Count111F2C(u16 *p, u32 a, u32 b)
 
 static inline s32 Flag111F2C(void)
 {
-    if (((MatchState *)gMatch)->unk27 && ((MatchState *)gMatch)->unk5A) {
+    if (gMatch->unk27 && gMatch->unk5A) {
         return 1;
     }
     return 0;
@@ -708,7 +708,7 @@ static inline void count111B40(u16 *p, u32 a, u32 b) {
     if ((s32)p[2] > 9999) p[2] = 9999;
 }
 static inline s32 flag111B40(void) {
-    if (((MatchState *)gMatch)->unk27 && ((MatchState *)gMatch)->unk5A) return 1;
+    if (gMatch->unk27 && gMatch->unk5A) return 1;
     return 0;
 }
 static inline void result111B40(void) {
@@ -969,7 +969,7 @@ static inline void Count112DA4(Rec112DA4 *p, u32 a, u32 b)
 
 static inline s32 Flag112DA4(void)
 {
-    if (((MatchState *)gMatch)->unk27 && ((MatchState *)gMatch)->unk5A) {
+    if (gMatch->unk27 && gMatch->unk5A) {
         return 1;
     }
     return 0;
@@ -980,13 +980,13 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
     s32 ok = 0;
     switch (kind) {
     case 0:
-        if (((MatchState *)gMatch)->unk1A122 <= 1 && Match_GetSide(((MatchState *)gMatch)->unk1A122) == (u8 *)((MatchState *)gMatch)->unk78) ok = 1;
+        if (gMatch->unk1A122 <= 1 && Match_GetSide(gMatch->unk1A122) == (u8 *)gMatch->winner) ok = 1;
         break;
     case 1:
-        if (((MatchState *)gMatch)->unk1A123 <= 1) ok = 1;
+        if (gMatch->unk1A123 <= 1) ok = 1;
         break;
     case 2:
-        if (((MatchState *)gMatch)->unk59) ok = 1;
+        if (gMatch->unk59) ok = 1;
         break;
     case 3:
         if (ours == 0 || theirs == 0) ok = 1;
@@ -995,7 +995,7 @@ static inline s32 counts112DA4(s32 kind, u8 ours, u8 theirs, s32 diff) {
         if (abs(diff) == 1) ok = 1;
         break;
     case 5:
-        if (((MatchState *)gMatch)->unk1 < ((MatchState *)gMatch)->inning) ok = 1;
+        if (gMatch->innings < gMatch->inning) ok = 1;
         break;
     }
     return ok;
@@ -1082,7 +1082,7 @@ static inline void players112DA4(Stat112DA4 *w, s32 team) {
    and best marks. */
 void ProfileMatch_AddFeats(s32 self, Stat112DA4 *w, s32 team) {
     s32 i;
-    if (((MatchState *)gMatch)->unk1 >= 9 && !Flag112DA4()) {
+    if (gMatch->innings >= 9 && !Flag112DA4()) {
         records112DA4(w, team);
         players112DA4(w, team);
         for (i = 0; i < 10; i++) {

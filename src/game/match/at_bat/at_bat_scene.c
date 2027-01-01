@@ -104,14 +104,14 @@ extern void CameraDirector_UseCamera(void *, void *);
 extern s32 fn_1_9D474(void);
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
 static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
 extern "C" void ModelNode_SetModel(void *, void *);
 static inline void Load7535E4(void *obj, s32 a, s32 b) { ModelNode_SetModel(obj, FileData_LoadModel(a, b)); }
 static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern s32 MatchLoad_Get();
 extern s32 AtBatScene_SetLights(void *);
@@ -168,10 +168,10 @@ extern s32 Match_IsExhibitionMode(void);
 extern void *CallText_Create(void *, void *);
 extern void AtBatScene_HideByMode(void *);
 extern void *SkillStrip_Refresh(void *, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 typedef struct RunnerSlot { u8 id; u8 pad1[7]; void *player; u8 padC[0xC]; } RunnerSlot;
 static inline RunnerSlot *getRunnerSlot(s32 i) {
-    return &((RunnerSlot *)(gMatch + 0x19F50))[i];
+    return &((RunnerSlot *)(((u8 *)gMatch) + 0x19F50))[i];
 }
 extern u8 *gGameState;
 extern u8 **lbl_1_bss_12068;
@@ -194,7 +194,7 @@ extern void *gAtBatScene[];
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 extern s32 Rand_Range(s32);
 extern s32 Match_IsSuccessMode(void);
@@ -313,7 +313,7 @@ void AtBatScene_RefreshBatterPanel(void*);
 
 #pragma inline_depth(smart)
 
-extern void *gField;
+extern FieldPlay *gField;
 extern void *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Model_SetRotation(void *, void *);
 
@@ -803,7 +803,7 @@ void AtBatScene_Build(u8 *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x68) = 0.8f;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x64) = 0.8f;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x60) = 0.8f;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x40) = ((MatchState *)gMatch)->leftPitcher ? 8.78f : -8.78f;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x40) = gMatch->leftPitcher ? 8.78f : -8.78f;
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x44) = 2.88f - (0.25f - ((f32 (*)(void *))Field_GetMoundHeight)(arg0));
     M2C_FIELD(M2C_FIELD(arg0, void **, 0xE8), f32 *, 0x48) = -187.17f;
     Node3D_SetChanged(M2C_FIELD(arg0, void **, 0xE8), 1);
@@ -868,7 +868,7 @@ void AtBatScene_Build(u8 *arg0) {
                 M2C_FIELD(arg0, void **, 0x11C) = Scoreboard_New(arg0, M2C_FIELD(arg0, void **, 0x44), 0);
             } else {
                 M2C_FIELD(arg0, void **, 0x13C) = WindPanel_New(M2C_FIELD(arg0, void **, 0x44), arg0);
-                WindPanel_SetWind(M2C_FIELD(arg0, void **, 0x13C), ((MatchState *)gMatch)->windSpeed, ((MatchState *)gMatch)->windFrom);
+                WindPanel_SetWind(M2C_FIELD(arg0, void **, 0x13C), gMatch->windSpeed, gMatch->windFrom);
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x13C), 470.0f, 190.0f);
                 Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x13C), 0);
             }
@@ -891,7 +891,7 @@ void AtBatScene_Build(u8 *arg0) {
             }
         } else if (Practice_IsFielding()) {
             M2C_FIELD(arg0, void **, 0x14C) = FieldingPracticePanel_New(arg0, M2C_FIELD(arg0, void **, 0x44), arg0 + 0x23DA0);
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 x = 96.0f;
                 y = 92.0f;
             } else {
@@ -902,7 +902,7 @@ void AtBatScene_Build(u8 *arg0) {
             PlayerPlate_SetBackVisible(M2C_FIELD(arg0, void **, 0x144), 0);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x144), x, y);
             if (((u8 *)gAtBat[0])[0x37BB8] && ((u8 *)gAtBat[0])[0x375D8] != 1) {
-                CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)((MatchState *)gMatch)->runner[2].who);
+                CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)gMatch->runner[2].who);
             } else {
                 Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x144), 0);
             }
@@ -910,7 +910,7 @@ void AtBatScene_Build(u8 *arg0) {
             M2C_FIELD(arg0, void **, 0x158) = RunnerBoxes_New(arg0, arg0 + 0x23EA0, arg0 + 0x23E60, table, arg0 + 0x9430);
             M2C_FIELD(arg0, void **, 0x128) = ShiftPanel_New(arg0, M2C_FIELD(arg0, void **, 0x44));
             M2C_FIELD(arg0, void **, 0x13C) = WindPanel_New(M2C_FIELD(arg0, void **, 0x44), arg0);
-            WindPanel_SetWind(M2C_FIELD(arg0, void **, 0x13C), ((MatchState *)gMatch)->windSpeed, ((MatchState *)gMatch)->windFrom);
+            WindPanel_SetWind(M2C_FIELD(arg0, void **, 0x13C), gMatch->windSpeed, gMatch->windFrom);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x13C), 380.0f, 160.0f);
             Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x13C), 0);
         } else if (*(u16 *)(gGameState + 0x138) == 1 && (Match_IsPracticeMode() || SuccessMatch_IsPractice())) {
@@ -938,7 +938,7 @@ void AtBatScene_Build(u8 *arg0) {
             M2C_FIELD(arg0, void **, 0x110) = PitchCount_New(arg0, M2C_FIELD(arg0, void **, 0x44));
             PitchCount_Show(M2C_FIELD(arg0, void **, 0x110), 0);
             M2C_FIELD(arg0, void **, 0x158) = RunnerBoxes_New(arg0, arg0 + 0x23EA0, arg0 + 0x23E60, table, arg0 + 0x9430);
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 x = 160.0f;
                 y = 100.0f;
             } else {
@@ -949,7 +949,7 @@ void AtBatScene_Build(u8 *arg0) {
             PlayerPlate_SetBackVisible(M2C_FIELD(arg0, void **, 0x144), 0);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x144), x, y);
             if (((u8 *)gAtBat[0])[0x37BB8] && ((u8 *)gAtBat[0])[0x375D8] != 1) {
-                CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)((MatchState *)gMatch)->runner[2].who);
+                CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)gMatch->runner[2].who);
             } else {
                 Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x144), 0);
             }
@@ -970,7 +970,7 @@ void AtBatScene_Build(u8 *arg0) {
         M2C_FIELD(arg0, void **, 0x10C) = PitchSpeed_New(M2C_FIELD(arg0, void **, 0x44));
         AtBatScene_HidePitchSpeed(arg0);
         M2C_FIELD(arg0, void **, 0x158) = RunnerBoxes_New(arg0, arg0 + 0x23EA0, arg0 + 0x23E60, table, arg0 + 0x9430);
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             x = 160.0f;
             y = 100.0f;
         } else {
@@ -981,7 +981,7 @@ void AtBatScene_Build(u8 *arg0) {
         PlayerPlate_SetBackVisible(M2C_FIELD(arg0, void **, 0x144), 0);
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x144), x, y);
         if (((u8 *)gAtBat[0])[0x37BB8] && ((u8 *)gAtBat[0])[0x375D8] != 1) {
-            CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)((MatchState *)gMatch)->runner[2].who);
+            CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)gMatch->runner[2].who);
         } else {
             Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x144), 0);
         }
@@ -1050,7 +1050,7 @@ void AtBatScene_WaitStadium(u8 *arg0) {
     V3_7715 s;
     Stadium_Get();
     if (fn_1_9D474() == 5) {
-        arg0[0x77] = ((MatchState *)gMatch)->leftBatter;
+        arg0[0x77] = gMatch->leftBatter;
         s = (*(V3_7715 *)lbl_1_data_1684E4);
         AtBatScene_SetStep(arg0, &s);
     }
@@ -1150,7 +1150,7 @@ void AtBatScene_Update(u8 *arg0) {
         if (CallPad74B81C_v18(pad, 7)) buttons |= 0x80;
     }
     if (!arg0[0x5E]) {
-        if (((MatchState *)gMatch)->unk3B3) {
+        if (gMatch->unk3B3) {
             Replay_Get();
             Replay_CloseSign();
             arg0[0x5E] = 1;
@@ -1173,7 +1173,7 @@ void AtBatScene_Update(u8 *arg0) {
         MilestonePanel_Refresh(*(void **)(arg0 + 0x130));
     }
 
-    if (((MatchState *)gMatch)->unk22) {
+    if (gMatch->unk22) {
         if (!*(s32 *)(arg0 + 0x138) && !*(s32 *)(arg0 + 0x23EEC) &&
             gGameState[0xE] != 2 && gGameState[0x2B8] && gGameState[0x2B9] &&
             !Practice_IsBaserunning() && !Practice_IsPitching() && !Practice_IsFielding() &&
@@ -1181,7 +1181,7 @@ void AtBatScene_Update(u8 *arg0) {
             *(s32 *)(arg0 + 0x138) = PitchHistory_New(arg0, *(void **)(arg0 + 0x44));
         }
         f = *(f32 *)((u8 *)gAtBat[0] + 0x37674);
-        state = gMatch;
+        state = ((u8 *)gMatch);
         facing = state[0x18];
         if ((facing && f < 0.0f) || (!facing && f > 0.0f)) {
             f *= -1.0f;
@@ -1201,11 +1201,11 @@ void AtBatScene_Update(u8 *arg0) {
         PlateGroup_PickPitcherFace(arg0 + 0x1B10);
         PlateGroup_PickCatcherFace(arg0 + 0x1B10);
         PlateGroup_PickUmpireFace(arg0 + 0x1B10);
-        if (arg0[0x77] != ((MatchState *)gMatch)->leftBatter) {
+        if (arg0[0x77] != gMatch->leftBatter) {
             BatModel_MakeWhole(PlateBatterModel_GetBat(PlateGroup_GetBatter(arg0 + 0x1B10)));
             BatterAnim_Start((void *)PlateGroup_GetBatterAnim(arg0 + 0x1B10), 0x37);
             BatterAnim_Update((void *)PlateGroup_GetBatterAnim(arg0 + 0x1B10));
-            arg0[0x77] = ((MatchState *)gMatch)->leftBatter;
+            arg0[0x77] = gMatch->leftBatter;
         }
         Bat_PlaceCursor(arg0);
         AtBatScene_PlaceBatter(arg0);
@@ -1265,7 +1265,7 @@ updateModels:
             *(s32 *)(arg0 + 0x138) = 0;
         }
     }
-    state = gMatch;
+    state = ((u8 *)gMatch);
     if ((u8)(state[0x24] + 0xFD) <= 1) return;
 
     arg0[0x77] = state[0x18];
@@ -1275,7 +1275,7 @@ updateModels:
     if (mode == 3) goto checkSpecial;
     goto updateScene;
 checkButtons:
-    if (settings[0xE] == 2 && !((MatchState *)gMatch)->unk3D2 && !((u8 *)gAtBat[0])[0x37650]) {
+    if (settings[0xE] == 2 && !gMatch->isDemo && !((u8 *)gAtBat[0])[0x37650]) {
         if (buttons & 0x100) AtBatScene_SetView(arg0, 2);
         else if (buttons & 0x80) AtBatScene_SetView(arg0, 0);
         AtBatScene_RefreshScoreboard(arg0);
@@ -1285,7 +1285,7 @@ checkButtons:
     }
     goto updateScene;
 checkSpecial:
-    if (*(u16 *)(settings + 0x138) == 1 && !((MatchState *)gMatch)->unk3D2 && !((u8 *)gAtBat[0])[0x37650]) {
+    if (*(u16 *)(settings + 0x138) == 1 && !gMatch->isDemo && !((u8 *)gAtBat[0])[0x37650]) {
         AtBatScene_RefreshScoreboard(arg0);
         AtBatScene_RefreshPitcherPanel(arg0);
         AtBatScene_RefreshBatterPanel(arg0);
@@ -1365,7 +1365,7 @@ finish:
     for (i = 0; i < 4; i++) AtBatScene_UpdateUmpire(arg0, i);
     AtBatScene_PlaceRosinBag(arg0);
     AtBatScene_UpdateBallTrail(arg0);
-    if (((MatchState *)gMatch)->unk3D4 && gGameState[0xA] == 2) {
+    if (gMatch->isReplay && gGameState[0xA] == 2) {
         Call17B4B0_v10(*(void **)(arg0 + 0x144), 0);
     }
     AtBatScene_UpdateScoreboardView(arg0);
@@ -1388,7 +1388,7 @@ finish:
         AtBatScene_HideBatterPanel(arg0);
         AtBatScene_HidePitcherPanel(arg0);
     }
-    match = gMatch;
+    match = ((u8 *)gMatch);
     pads = gGameState;
     pads += 0x2B8;
     side = match[2] ^ match[3];
@@ -1582,7 +1582,7 @@ void AtBatScene_HideByMode(void *arg0) {
                             Call17B4B0_v10((void *)PlateGroup_GetUmpire(self->m1B10), 0);
                         }
                         Call17B4B0_v10(self->m48, 1);
-                        if (((MatchState *)gMatch)->unk22 == 0) {
+                        if (gMatch->unk22 == 0) {
                             if (self->m158 != 0) {
                                 fn_1_BA4C4(self->m158, 1);
                             }
@@ -1592,7 +1592,7 @@ void AtBatScene_HideByMode(void *arg0) {
             }
             break;
         case 4:
-            if (((MatchState *)gMatch)->unk1A0B0 == 0) {
+            if (gMatch->unk1A0B0 == 0) {
                 if (*(u16 *)(set + 0x138) == 0) {
                     if (((u8 *)gAtBat[0])[0x375D8] == 1) {
                         if (PlateGroup_GetCatcher(self->m1B10) != 0) {
@@ -1789,7 +1789,7 @@ void AtBatScene_PlaceBall(void *arg0) {
     f32 x, y, z, w;
     ball = *(u8 **)(self + 0xC0);
     Math_ClearVec4(pos);
-    if (((MatchState *)gMatch)->play == 3 || ((MatchState *)gMatch)->play == 6 || ((MatchState *)gMatch)->play == 7) {
+    if (gMatch->play == 3 || gMatch->play == 6 || gMatch->play == 7) {
         V10_74D478(ball, 0);
         V10_74D478(*(void **)(self + 0xC4), 0);
         return;
@@ -1850,13 +1850,13 @@ void AtBatScene_PlaceBall(void *arg0) {
     if (!(GAME_74D478[0x3767A] & 2) && GAME_74D478[0x37650] >= 1 && GAME_74D478[0x37650] <= 3) {
         kind = GAME_74D478[0x37711];
         if (kind == 0x1C) {
-            kind = Player_GetOwnPitchType((void *)((MatchState *)gMatch)->fielder[0].who);
+            kind = Player_GetOwnPitchType((void *)gMatch->fielder[0].who);
         }
         x = gPitchSpins[kind][4];
         y = gPitchSpins[kind][5];
         z = gPitchSpins[kind][6];
         w = gPitchSpins[kind][7];
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             x *= -1.0f;
             w *= -1.0f;
         }
@@ -1895,7 +1895,7 @@ extern "C" void AtBatScene_HideBall(u8 *arg0) {
 
 /* Shows the mark of the bat for a bunt. */
 extern "C" void AtBatScene_ShowBuntMark(u8 *arg0) {
-    if (*((u8 *)gAtBat[0] + 0x375D8) == 2 || (((MatchState *)gMatch)->unk3D4 != 0 && gGameState[0xA] == 2)) {
+    if (*((u8 *)gAtBat[0] + 0x375D8) == 2 || (gMatch->isReplay != 0 && gGameState[0xA] == 2)) {
         (*(VDelObj75CB **)(arg0 + 0xEC))->vf10(0);
     } else {
         (*(VDelObj75CB **)(arg0 + 0xEC))->vf10(1);
@@ -1935,7 +1935,7 @@ void AtBatScene_PlaceBatter(void *arg0) {
     f32 b[3] __attribute__((aligned(16)));
     f32 a[3] __attribute__((aligned(16)));
     f32 f = *(f32 *)((u8 *)gAtBat[0] + 0x37674);
-    u8 flag = ((MatchState *)gMatch)->leftBatter;
+    u8 flag = gMatch->leftBatter;
     if ((flag != 0 && f < 0.0f) || (flag == 0 && f > 0.0f)) {
         f *= -1.0f;
     }
@@ -1987,11 +1987,11 @@ void AtBatScene_DressFielders(void *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++, obj += 0x1C30) {
-        void **row = ((struct G74DE74 *)gMatch)->e[i];
+        void **row = ((struct G74DE74 *)((u8 *)gMatch))->e[i];
         item = row[6];
         if (item == NULL)
             break;
-        Look_DressForMatch(obj, item, *(s32 *)(gMatch + 0x19EF4));
+        Look_DressForMatch(obj, item, *(s32 *)(((u8 *)gMatch) + 0x19EF4));
         Model_SetGloveColor(obj, (s32)Look_GetGloveModel(item));
         if (Player_GetThrowingHand(item) == 0) {
             Model_SetSide(obj, 0);
@@ -2053,12 +2053,12 @@ void AtBatScene_RefreshSecondRunner(void *self) {
         if (((u8 *)gAtBat[0])[0x375D8] != 2 && ((u8 *)gAtBat[0])[0x375D8] != 1 && !Practice_IsFielding() &&
             ((u8 *)gAtBat[0])[0x37BB8] && M2C_FIELD(arg0, void **, 0x144)) {
             Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x144), 1);
-            if (((MatchState *)gMatch)->leftBatter) {
+            if (gMatch->leftBatter) {
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x144), 158.0f, 128.0f);
             } else {
                 ((void (*)(void *, f32, f32))Pane_SetPosXY)(M2C_FIELD(arg0, void **, 0x144), 172.0f, 126.0f);
             }
-            CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)((MatchState *)gMatch)->runner[2].who);
+            CallWidget_v44(M2C_FIELD(arg0, void **, 0x144), (void *)gMatch->runner[2].who);
         } else {
             Call17B4B0_v10(M2C_FIELD(arg0, void **, 0x144), 0);
         }
@@ -2120,7 +2120,7 @@ s32 AtBatScene_SlideCamera(void *self)
   obj = *((u8 **) (arg0 + 0x170));
   x = entry[0];
   z = entry[3];
-  if (((MatchState *)gMatch)->leftBatter)
+  if (gMatch->leftBatter)
   {
     x = -x;
     z = -z;
@@ -2462,7 +2462,7 @@ void AtBatScene_UpdateRunnerMotion(void *arg0, u8 index) {
         case 0x296:
         case 0x297:
             if (Anim_IsAtEnd(fn_1_B9BD0(model), 0, 2) == 0) {
-                if (((MatchState *)gMatch)->unk22 == 0) {
+                if (gMatch->unk22 == 0) {
                     if ((u32)motion == 0x296) {
                         Anim_Advance(fn_1_B9BD0(model), 0, 0, 2, 0.5f);
                     } else {
@@ -2543,8 +2543,8 @@ void AtBatScene_StartRunnerLead(u8 *arg0, s32 arg1) {
     if (anim == 0x292 || anim == 0x28F) {
         return;
     }
-    if (Player_GetRunSpeed(*(void **)(gMatch + 0x20000 + (arg1 + 1) * 0x18 - 0x60C0)) >= 12 ||
-        Player_GetStealTacticTrait(*(void **)(gMatch + 0x20000 + (arg1 + 1) * 0x18 - 0x60C0)) == 1) {
+    if (Player_GetRunSpeed(*(void **)(((u8 *)gMatch) + 0x20000 + (arg1 + 1) * 0x18 - 0x60C0)) >= 12 ||
+        Player_GetStealTacticTrait(*(void **)(((u8 *)gMatch) + 0x20000 + (arg1 + 1) * 0x18 - 0x60C0)) == 1) {
         FieldModel_StartMotion(p, 0x292, 0, 2);
     } else {
         FieldModel_StartMotion(p, 0x28F, 0, 2);
@@ -2696,7 +2696,7 @@ void AtBatScene_UpdateUmpire(void *arg0, u8 index) {
     extern s32 FieldModel_GetMotion(void *, s32, s32);
     extern void Anim_SetFrame(f32, void *, s32, s32);
     extern s32 Anim_Advance(void *, s32, s32, s32, f32);
-    extern void *gField;
+    extern FieldPlay *gField;
     f32 pos[4] __attribute__((aligned(16)));
     f32 rot[4] __attribute__((aligned(16)));
     u8 *slot;
@@ -2710,7 +2710,7 @@ void AtBatScene_UpdateUmpire(void *arg0, u8 index) {
     slot = game + 0x30000 + offset;
     angle = Math_Atan2(10.26739f * (-1.0f * *(f32 *)(slot + 0x7B10)), 10.26739f * *(f32 *)(slot + 0x7B0C)) - 1.5707964f;
     if (game[0x375D8] == 8) {
-        angle = Math_Atan2(10.26739f * (((FieldPlay *)gField)->ballX - *(f32 *)(slot + 0x7B0C)), 10.26739f * (((FieldPlay *)gField)->ballZ - *(f32 *)(slot + 0x7B10)));
+        angle = Math_Atan2(10.26739f * (gField->ballX - *(f32 *)(slot + 0x7B0C)), 10.26739f * (gField->ballZ - *(f32 *)(slot + 0x7B10)));
     }
     Model_SetRotation(model, Math_SetVec4(rot, 0.0f, angle, 0.0f));
     motion = FieldModel_GetMotion(model, 0, 2);
@@ -2757,13 +2757,13 @@ void AtBatScene_RefreshScoreboard(void *arg0) {
     extern s32 Scoreboard_SetState(s32, u8 *, u8 *, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8);
     if (*(s32 *)((u8 *)arg0 + 0x11C) != 0) {
         Scoreboard_SetState(*(s32 *)((u8 *)arg0 + 0x11C),
-                   ((MatchState *)gMatch)->away,
-                   ((MatchState *)gMatch)->home,
-                   ((MatchState *)gMatch)->inning, ((MatchState *)gMatch)->bottom, ((MatchState *)gMatch)->unk4,
-                   ((MatchState *)gMatch)->windSpeed, ((MatchState *)gMatch)->windFrom,
-                   ((MatchState *)gMatch)->strikes, ((MatchState *)gMatch)->balls, ((MatchState *)gMatch)->outs,
-                   ((MatchTeam *)((MatchState *)gMatch)->away)->runs,
-                   ((MatchTeam *)((MatchState *)gMatch)->home)->runs,
+                   gMatch->away,
+                   gMatch->home,
+                   gMatch->inning, gMatch->bottom, gMatch->unk4,
+                   gMatch->windSpeed, gMatch->windFrom,
+                   gMatch->strikes, gMatch->balls, gMatch->outs,
+                   ((MatchTeam *)gMatch->away)->runs,
+                   ((MatchTeam *)gMatch->home)->runs,
                    ((u8 *)gAtBat[0])[0x37B90], ((u8 *)gAtBat[0])[0x37BB8],
                    ((u8 *)gAtBat[0])[0x37BE0], ((u8 *)gAtBat[0])[0x375D8]);
     }
@@ -2904,7 +2904,7 @@ extern "C" void AtBatScene_RefreshPitcherPanel(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x124);
     if (!p)
         return;
-    return PitcherPanel_SetData(p, ((MatchState *)gMatch)->fielder[0].unk3, 0, 0, -1, -1,
+    return PitcherPanel_SetData(p, gMatch->fielder[0].unk3, 0, 0, -1, -1,
                    *((u8 *)gAtBat[0] + 0x375D8), 6);
 }
 #pragma cplusplus reset
@@ -2920,8 +2920,8 @@ void AtBatScene_HidePitcherPanel(void *arg0) {
 void AtBatScene_RefreshBatterPanel(void *arg0) {
     void *p = M2C_FIELD(arg0, void **, 0x120);
     if (p != NULL) {
-        BatterPanel_SetData(p, ((MatchState *)gMatch)->leftBatter, (*lbl_1_bss_12068)[5], -1, -1, -1,
-                   ((MatchState *)gMatch)->batter.unk3, 0xFF, 0, 0, *((u8 *)gAtBat[0] + 0x375D8), 6);
+        BatterPanel_SetData(p, gMatch->leftBatter, (*lbl_1_bss_12068)[5], -1, -1, -1,
+                   gMatch->batter.unk3, 0xFF, 0, 0, *((u8 *)gAtBat[0] + 0x375D8), 6);
     }
 }
 
@@ -3053,7 +3053,7 @@ void AtBatScene_SetView(void *arg0, s32 arg1) {
             break;
         }
     }
-    Ballpark_SetAtBatView(Stadium_Get(), ((MatchState *)gMatch)->unk8);
+    Ballpark_SetAtBatView(Stadium_Get(), gMatch->atBatView);
     if (keep == 0) {
         fn_1_2AD784((u8 *)Ballpark_GetStadium(), 0);
     }
@@ -3066,7 +3066,7 @@ void Camera_SetBatterView(void *arg0) {
     extern void Stadium_AimVideoBoard(void *, s32);
     f32 side = 1.0f;
     const f32 *row;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         side *= -1.0f;
     }
     row = lbl_1_data_168460_t[((s8 *)gGameState)[0x155]];
@@ -3153,7 +3153,7 @@ void Camera_SetBatterCloseView(void *arg0) {
     V2_750A44 at;
     Math_CopyPoint(pos, Model_GetPosition(PlateGroup_GetBatter((u8 *)arg0 + 0x1B10)));
     at = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         if (at.x > 0.0f) {
             V2_750A44 other = Ballpark_GetDugoutSpot(Stadium_Get(), 1);
             SideChangeScene_CopyPoint(&at, &other);
@@ -3192,23 +3192,23 @@ void Camera_SetMoundView(u8 *arg0) {
 }
 
 void fn_1_750C94(void *arg0) {
-    ((MatchState *)gMatch)->unk8 = 0;
+    gMatch->atBatView = 0;
     if (gGameState[0x12] != 0) {
-        ((MatchState *)gMatch)->unk8 = 1;
+        gMatch->atBatView = 1;
     }
 }
 
 void fn_1_750CC8(void *arg0) {
-    ((MatchState *)gMatch)->unk8 = 4;
+    gMatch->atBatView = 4;
     if (gGameState[0x12] != 0) {
-        ((MatchState *)gMatch)->unk8 = 5;
+        gMatch->atBatView = 5;
     }
 }
 
 void fn_1_750CFC(void *arg0) {
-    ((MatchState *)gMatch)->unk8 = 8;
+    gMatch->atBatView = 8;
     if (gGameState[0x12] != 0) {
-        ((MatchState *)gMatch)->unk8 = 9;
+        gMatch->atBatView = 9;
     }
 }
 
@@ -3340,15 +3340,15 @@ void AtBatScene_DressRunner(void *arg0, int arg1)
   u8 *obj;
   if (((u32) arg1) <= 2)
   {
-    slot = &((struct Slot7510B8 *) (gMatch + 0x19F50))[arg1];
+    slot = &((struct Slot7510B8 *) (((u8 *)gMatch) + 0x19F50))[arg1];
     if ((slot->id == 0xFF) || (slot->player == NULL))
     {
       return;
     }
     obj = (((u8 *) arg0) + 0x96D0) + (arg1 * 0x1C30);
-    Look_DressForMatch((((u8 *) arg0) + 0x96D0) + (arg1 * 0x1C30), slot->player, *((s32 *) (gMatch + 0x19EF0)));
-    Model_SetGloveColor(obj, (s32)((void *)Look_GetGloveModel(((struct Slot7510B8 *) (gMatch + 0x19F50))[arg1].player)));
-    if (((struct Table7510B8 *) (*lbl_1_bss_12068))->entry[((struct Slot7510B8 *) (gMatch + 0x19F50))[arg1].id].flag == 0)
+    Look_DressForMatch((((u8 *) arg0) + 0x96D0) + (arg1 * 0x1C30), slot->player, *((s32 *) (((u8 *)gMatch) + 0x19EF0)));
+    Model_SetGloveColor(obj, (s32)((void *)Look_GetGloveModel(((struct Slot7510B8 *) (((u8 *)gMatch) + 0x19F50))[arg1].player)));
+    if (((struct Table7510B8 *) (*lbl_1_bss_12068))->entry[((struct Slot7510B8 *) (((u8 *)gMatch) + 0x19F50))[arg1].id].flag == 0)
     {
       RunnerModel_SetSide((((u8 *) arg0) + 0x96D0) + (arg1 * 0x1C30), 0);
     }
@@ -3745,7 +3745,7 @@ void Batter_ShowInjuryMark(void) {
     void AtBatScene_ShowBatterInjury(void *, f32, f32, f32);
     f32 v;
     if (*((u8 *)gAtBat[0] + 0x375D8) == 0 && AtBatScene_Get() != 0) {
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             v = 11.6875f;
         } else {
             v = -11.6875f;
@@ -3760,7 +3760,7 @@ extern void *fn_1_301D38(void);
 void Bat_ShowBreakMark(void) {
     f32 v;
     if (*((u8 *)gAtBat[0] + 0x375D8) == 0 && AtBatScene_Get() != 0) {
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             v = 11.6875f;
         } else {
             v = -11.6875f;
@@ -3790,7 +3790,7 @@ void AtBatScene_PlaceRosinBag(void *arg0) {
         Math_CopyVec4_F118((void *)(*(s32 *)((u8 *)arg0 + 0xE8) + 0x40), v);
         Node3D_SetChanged(*(void **)((u8 *)arg0 + 0xE8), 1);
     } else {
-        *(f32 *)(*(u8 **)((u8 *)arg0 + 0xE8) + 0x40) = ((MatchState *)gMatch)->leftPitcher ? 8.8f : -8.8f;
+        *(f32 *)(*(u8 **)((u8 *)arg0 + 0xE8) + 0x40) = gMatch->leftPitcher ? 8.8f : -8.8f;
         y = ((f32 (*)(void *))Field_GetMoundHeight)(arg0);
         t = 10.26739f * (0.25f - y);
         *(f32 *)(*(u8 **)((u8 *)arg0 + 0xE8) + 0x44) = 2.88f - t;
@@ -3875,7 +3875,7 @@ void AtBatScene_ShowSwingTiming(void *arg0) {
     void *p;
     if (Input_GetControllerType(0) == 0) {
         p = *(void **)((u8 *)arg0 + 0x168);
-        if (p != 0 && (((MatchState *)gMatch)->teams[0])[4] == 0) {
+        if (p != 0 && (gMatch->teams[0])[4] == 0) {
             RemotePanel_ShowSwingTiming(p);
         }
     }
@@ -3904,11 +3904,11 @@ void AtBatScene_StartWarmUpHelp(u8 *arg0) {
     void fn_1_75240C(u8 *, u8);
     void fn_1_752414(u8 *, u8);
     if (Input_GetControllerType(0) == 0 && *(u8 **)(arg0 + 0x168) != NULL) {
-        if ((((MatchState *)gMatch)->teams[1])[4] == 0) {
+        if ((gMatch->teams[1])[4] == 0) {
             fn_1_75240C(*(u8 **)(arg0 + 0x168), 1);
         }
     } else if (*(u8 **)(arg0 + 0x124) != NULL) {
-        if ((((MatchState *)gMatch)->teams[1])[4] == 0) {
+        if ((gMatch->teams[1])[4] == 0) {
             fn_1_752414(*(u8 **)(arg0 + 0x124), 1);
         }
     }
@@ -3928,11 +3928,11 @@ void AtBatScene_EndWarmUpHelp(u8 *arg0) {
     void fn_1_75240C(u8 *, u8);
     void fn_1_752414(u8 *, u8);
     if (Input_GetControllerType(0) == 0 && *(u8 **)(arg0 + 0x168) != NULL) {
-        if ((((MatchState *)gMatch)->teams[1])[4] == 0) {
+        if ((gMatch->teams[1])[4] == 0) {
             fn_1_75240C(*(u8 **)(arg0 + 0x168), 0);
         }
     } else if (*(u8 **)(arg0 + 0x124) != NULL) {
-        if ((((MatchState *)gMatch)->teams[1])[4] == 0) {
+        if ((gMatch->teams[1])[4] == 0) {
             fn_1_752414(*(u8 **)(arg0 + 0x124), 0);
         }
     }
@@ -3949,7 +3949,7 @@ void AtBatScene_SwitchBatterSide(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     u8 *self = (u8 *)arg0;
     f32 x = *(f32 *)((u8 *)gAtBat[0] + 0x37674);
-    u8 facing = ((MatchState *)gMatch)->leftBatter;
+    u8 facing = gMatch->leftBatter;
     if ((facing && x < 0.0f) || (!facing && x > 0.0f)) {
         x *= -1.0f;
     }
@@ -3964,11 +3964,11 @@ void AtBatScene_SwitchBatterSide(void *arg0) {
         PlateBatterModel_SetSide(PlateGroup_GetBatter(self + 0x1B10), 1);
         Anim_SetMoverMirrored((void *)PlateGroup_GetBatterAnim(self + 0x1B10), 1);
     }
-    if (self[0x77] != ((MatchState *)gMatch)->leftBatter) {
+    if (self[0x77] != gMatch->leftBatter) {
         BatModel_MakeWhole(PlateBatterModel_GetBat(PlateGroup_GetBatter(self + 0x1B10)));
         BatterAnim_Start((void *)PlateGroup_GetBatterAnim(self + 0x1B10), 0x37);
         BatterAnim_Update((void *)PlateGroup_GetBatterAnim(self + 0x1B10));
-        self[0x77] = ((MatchState *)gMatch)->leftBatter;
+        self[0x77] = gMatch->leftBatter;
     }
 }
 #pragma dont_inline off
@@ -3977,7 +3977,7 @@ void AtBatScene_SwitchBatterSide(void *arg0) {
 struct Cam_75267C {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18();
 };
-static inline void Draw_75267C(void *p) { ((Cam_75267C *)p)->vf18(); }
+static inline void Draw_75267C(Cam_75267C *self) { self->vf18(); }
 #pragma cplusplus reset
 /* never called: only its constants are left in the file */
 static void Unused_75267C(f32 *v) {
@@ -4015,7 +4015,7 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
     if (open != 0) {
         noData = 0;
         kind = 0;
-        if (((MatchState *)gMatch)->strikes || ((MatchState *)gMatch)->balls || ((MatchState *)gMatch)->unk99) {
+        if (gMatch->strikes || gMatch->balls || gMatch->unk99) {
             return;
         }
         if (((u8 *)gAtBat[0])[0x37BB8] || ((u8 *)gAtBat[0])[0x37BE0]) {
@@ -4025,16 +4025,16 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
                 kind = 3;
             }
         }
-        if ((((MatchState *)gMatch)->batter.unk10)[6] == 0) {
+        if ((gMatch->batter.unk10)[6] == 0) {
             noData = 1;
         }
-        if (Player_GetOrigin((void *)((MatchState *)gMatch)->batter.who) == 8 && (((MatchState *)gMatch)->batter.unk10)[6] == 0) {
+        if (Player_GetOrigin((void *)gMatch->batter.who) == 8 && (gMatch->batter.unk10)[6] == 0) {
             noData = 1;
         }
         if (noData && kind == 0) {
             kind = 1;
         }
-        if (Match_IsSuccessMode() && ((MatchState *)gMatch)->unk6C4 == 1) {
+        if (Match_IsSuccessMode() && gMatch->unk6C4 == 1) {
             kind = 0;
         }
         if (kind == 0) {
@@ -4065,7 +4065,7 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
             p = BenchPlayers_Create(p);
         }
         *(void **)(self + 0x23EEC) = p;
-        BenchPlayers_Build(p, (void *)((MatchState *)gMatch)->away, self + 0x180, 3, 5);
+        BenchPlayers_Build(p, (void *)gMatch->away, self + 0x180, 3, 5);
         BenchPlayers_SetVisible(*(void **)(self + 0x23EEC), 0);
         if (self[0x77] != 0) {
             *(f32 *)(*(u8 **)(self + 0x170) + 0x40) = -*(f32 *)(*(u8 **)(self + 0x170) + 0x40);
@@ -4078,7 +4078,7 @@ void AtBatScene_StartIntroCamera(void *arg0, s32 open) {
         Camera_SetChanged(*(void **)(self + 0x170), 1);
         Draw_75267C(*(void **)(self + 0x170));
         AtBatScene_UseCamera(self);
-        ((MatchState *)gMatch)->unk99 = 1;
+        gMatch->unk99 = 1;
         if (kind == 2) {
             fn_1_2AD784((u8 *)Ballpark_GetStadium(), 0);
             Model_SetShadowMode(PlateGroup_GetBatter(self + 0x1B10), 2);

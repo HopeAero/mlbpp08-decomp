@@ -27,9 +27,9 @@
 /* Page Counter: 0xF0 bytes. */
 typedef struct PageCounter {
     u8 pad0[0xDC];
-    /* DC */ void *unkDC;
-    /* E0 */ void *unkE0;
-    /* E4 */ void *unkE4;
+    /* DC */ void *numberTextDC;
+    /* E0 */ void *numberTextE0;
+    /* E4 */ void *numberTextE4;
     u8 padE8[0x8];
 } PageCounter;
 
@@ -61,7 +61,7 @@ typedef struct PitchNameTask {
     u8 pad0[0x38];
     /* 38 */ s32 unk38;
     u8 pad3C[0xC];
-    /* 48 */ void *unk48;
+    /* 48 */ void *pitchNameKeyboard;
 } PitchNameTask;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -74,7 +74,7 @@ void Color_Copy(f32 *, f32 *);
 void Color_SetAlpha(void *, f32);
 void *LineupMenu_GetButtonPicture(s32);
 void *PageCounter_New(void *, s32);
-void PageCounter_SetPage(u8 *, s32);
+void PageCounter_SetPage(PageCounter *, s32);
 void *PauseLineup_GetButtonPicture(s32);
 void fn_1_FFA40(void);
 void fn_1_FFA44(void);
@@ -132,7 +132,7 @@ extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
@@ -232,7 +232,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -351,28 +351,28 @@ extern "C" void *PitchNameKeyboard_Create(void * arg0, void *__restrict arg1, s3
 #pragma dont_inline reset
 
 /* Clears cursor references when a blinking cursor child of the pitch-name keyboard closes. */
-void PitchNameKeyboard_OnChildEvent(void *arg0, void *arg1) {
+void PitchNameKeyboard_OnChildEvent(PitchNameKeyboard *self, void *arg1) {
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == ((PitchNameKeyboard *)arg0)->unk454) {
-            ((PitchNameKeyboard *)arg0)->unk454 = 0;
+        if (p == self->unk454) {
+            self->unk454 = 0;
         }
-        if (p == ((PitchNameKeyboard *)arg0)->unk458) {
-            ((PitchNameKeyboard *)arg0)->unk458 = 0;
+        if (p == self->unk458) {
+            self->unk458 = 0;
         }
-        if (p == ((PitchNameKeyboard *)arg0)->unk45C) {
-            ((PitchNameKeyboard *)arg0)->unk45C = 0;
+        if (p == self->unk45C) {
+            self->unk45C = 0;
         }
-        if (p == ((PitchNameKeyboard *)arg0)->unk460) {
-            ((PitchNameKeyboard *)arg0)->unk460 = 0;
+        if (p == self->unk460) {
+            self->unk460 = 0;
         }
-        if (p == ((PitchNameKeyboard *)arg0)->unk464) {
-            ((PitchNameKeyboard *)arg0)->unk464 = 0;
+        if (p == self->unk464) {
+            self->unk464 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 /* Destroys the pitch-name popup keyboard and frees its UI parts. */
@@ -586,8 +586,8 @@ void *BlinkPicture_New(void *arg0, void *arg1, void *arg2, void *arg3, void *arg
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 /* Enables user input on the pitch-name keyboard once it finishes appearing. */
-void PitchNameKeyboard_StartInput(void *arg0) {
-    ((PitchNameKeyboard *)arg0)->unk46C = 5;
+void PitchNameKeyboard_StartInput(PitchNameKeyboard *self) {
+    self->unk46C = 5;
 }
 #pragma push
 #pragma cplusplus  on
@@ -751,27 +751,28 @@ extern "C" void PitchNameKeyboard_HandleKeys(ObjFEE08 *self) {
 #pragma scheduling on
 /* Handles Left, Right, Accept, and Cancel on the pitch-name confirmation choice. */
 void PitchNameKeyboard_HandleConfirm(u8 *arg0) {
+    PitchNameKeyboard *self = (PitchNameKeyboard *)arg0;
     extern s32 Input_IsLeftPressed(s32);
     extern s32 Input_IsRightPressed(s32);
     extern s32 Input_IsAcceptPressed(s32);
     extern s32 Input_IsCancelPressed(s32);
     if (Input_IsLeftPressed(0) != 0) {
-        if (((PitchNameKeyboard *)arg0)->unk58C != 0) {
+        if (self->unk58C != 0) {
             Sound_Post(0x1000);
         }
-        ((PitchNameKeyboard *)arg0)->unk58C = 0;
+        self->unk58C = 0;
     } else if (Input_IsRightPressed(0) != 0) {
-        if (((PitchNameKeyboard *)arg0)->unk58C != 1) {
+        if (self->unk58C != 1) {
             Sound_Post(0x1000);
         }
-        ((PitchNameKeyboard *)arg0)->unk58C = 1;
+        self->unk58C = 1;
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_Post(0x1001);
-        ((PitchNameKeyboard *)arg0)->unk46C = 6;
-        SlideGroup_Start(arg0 + 0x560, arg0 + 0x480, 2, 0, 0, 5);
+        self->unk46C = 6;
+        SlideGroup_Start((u8 *)self + 0x560, (u8 *)self + 0x480, 2, 0, 0, 5);
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_Post(0x1002);
-        ((PitchNameKeyboard *)arg0)->unk5A4 = 0;
+        self->unk5A4 = 0;
     }
 }
 #pragma push
@@ -979,8 +980,8 @@ typedef struct BssFF8E0 {
     u8 pad[0x2A36];
     u16 name[10];
 } BssFF8E0;
-s32 PitchNameKeyboard_IsReady(void *p);
-s32 PitchNameKeyboard_IsDone(void *p);
+s32 PitchNameKeyboard_IsReady(PitchNameKeyboard *);
+s32 PitchNameKeyboard_IsDone(PitchNameKeyboard *);
 char *PitchNameKeyboard_GetText(char *p);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -994,8 +995,8 @@ void PitchNameTask_Update(void *arg0) {
         ((PitchNameTask *)arg0)->unk38 = 3;
         break;
     case 3:
-        if (PitchNameKeyboard_IsReady(((PitchNameTask *)arg0)->unk48)) {
-            PitchNameKeyboard_StartInput(((PitchNameTask *)arg0)->unk48);
+        if (PitchNameKeyboard_IsReady(((PitchNameTask *)arg0)->pitchNameKeyboard)) {
+            PitchNameKeyboard_StartInput(((PitchNameTask *)arg0)->pitchNameKeyboard);
             ((PitchNameTask *)arg0)->unk38 = 5;
         }
         break;
@@ -1003,7 +1004,7 @@ void PitchNameTask_Update(void *arg0) {
         ((PitchNameTask *)arg0)->unk38 = 6;
         break;
     case 6:
-        if (PitchNameKeyboard_IsDone(((PitchNameTask *)arg0)->unk48)) {
+        if (PitchNameKeyboard_IsDone(((PitchNameTask *)arg0)->pitchNameKeyboard)) {
             for (len = 0; ((u16 *)PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48)))[len] != 0xFFFF; len++) {
                 PitchNameKeyboard_GetText(*(char **)((u8 *)arg0 + 0x48));
             }
@@ -1024,10 +1025,10 @@ void PitchNameTask_Update(void *arg0) {
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 /* Checks whether the pitch-name keyboard has finished opening and is ready for input. */
-s32 PitchNameKeyboard_IsReady(void *p) { return ((PitchNameKeyboard *)p)->unk46C == 4; }
+s32 PitchNameKeyboard_IsReady(PitchNameKeyboard *self) { return self->unk46C == 4; }
 
 /* Checks whether the pitch-name keyboard has finished closing. */
-s32 PitchNameKeyboard_IsDone(void *p) { return ((PitchNameKeyboard *)p)->unk46C == 7; }
+s32 PitchNameKeyboard_IsDone(PitchNameKeyboard *self) { return self->unk46C == 7; }
 
 /* Returns the text buffer holding the entered pitch name. */
 char *PitchNameKeyboard_GetText(char *p) {
@@ -1108,20 +1109,20 @@ extern "C" void *PageCounter_Destroy(void *arg0, s32 arg1) {
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetSymbol(void *, s32);
 /* Creates the current page, slash divider, and total page displays for a page counter. */
-extern "C" void PageCounter_Build(u8 *arg0, s32 arg1) {
+extern "C" void PageCounter_Build(PageCounter *self, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     u8 *p;
     s32 i;
     Math_ClearVec4(v);
-    p = arg0;
+    p = ((u8 *)self);
     for (i = 0; i < 3; i++, p += 4) {
-        *(void **)(p + 0xDC) = NumberText_Create(arg0, arg1, 0x10);
+        *(void **)(p + 0xDC) = NumberText_Create((u8 *)self, arg1, 0x10);
         NumberText_SetAlign(*(void **)(p + 0xDC), 1);
         ((s32 (*)(void *, int))Pane_SetRoot)(*(void **)(p + 0xDC), 0);
     }
-    NumberText_SetValue(((PageCounter *)arg0)->unkDC, 0, 1, 0);
-    NumberText_SetValue(((PageCounter *)arg0)->unkE4, 0, 1, 0);
-    NumberText_SetSymbol(((PageCounter *)arg0)->unkE0, 0xD);
+    NumberText_SetValue(self->numberTextDC, 0, 1, 0);
+    NumberText_SetValue(self->numberTextE4, 0, 1, 0);
+    NumberText_SetSymbol(self->numberTextE0, 0xD);
 }
 
 #pragma cplusplus reset
@@ -1136,13 +1137,13 @@ void PageCounter_SetPartPos(u8 *arg0, s32 arg1, f32 arg2, f32 arg3) {
 }
 
 /* Updates the current page number shown by a page counter. */
-void PageCounter_SetPage(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(((PageCounter *)arg0)->unkDC, arg1, 1, 0);
+void PageCounter_SetPage(PageCounter *self, s32 arg1) {
+    NumberText_SetValue(self->numberTextDC, arg1, 1, 0);
 }
 
 /* Updates the total page count shown by a page counter. */
-void PageCounter_SetTotal(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(((PageCounter *)arg0)->unkE4, arg1, 1, 0);
+void PageCounter_SetTotal(PageCounter *self, s32 arg1) {
+    NumberText_SetValue(self->numberTextE4, arg1, 1, 0);
 }
 
 #pragma scheduling on

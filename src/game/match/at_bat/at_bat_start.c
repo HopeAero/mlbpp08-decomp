@@ -827,14 +827,14 @@ void AtBat_StartHalfInning(void) {
 void AtBat_StartInningBatter(void) {
     extern s32 Match_HasInnings(void);
     extern void AtBat_ResetForBatter(void);
-    if (((MatchState *)gMatch)->unk3D2 == 0 && ((MatchState *)gMatch)->unk3D4 == 0 && ((MatchState *)gMatch)->unk51 == 0 && ((MatchState *)gMatch)->unk6CA != 0) {
-        if (Match_HasInnings() != 0 && ((MatchState *)gMatch)->unk4E == 0) {
+    if (((MatchState *)gMatch)->isDemo == 0 && ((MatchState *)gMatch)->isReplay == 0 && ((MatchState *)gMatch)->unk51 == 0 && ((MatchState *)gMatch)->unk6CA != 0) {
+        if (Match_HasInnings() != 0 && ((MatchState *)gMatch)->cpuSubKind == 0) {
             CpuSub_UpdatePitcher();
         }
     }
-    if (((MatchState *)gMatch)->unk4E == 0 || ((MatchState *)gMatch)->unk3D2 != 0) {
+    if (((MatchState *)gMatch)->cpuSubKind == 0 || ((MatchState *)gMatch)->isDemo != 0) {
         CpuSub_SetStep(0);
-        ((MatchState *)gMatch)->unk4E = 0;
+        ((MatchState *)gMatch)->cpuSubKind = 0;
         AtBat_ClearPlans();
         AtBat_ResetForBatter();
         if (AtBatScene_Get()) {

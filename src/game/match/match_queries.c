@@ -981,7 +981,7 @@ void Ball_KeepStart(void) {
 /* Before the match, empties who would win, lose or save it and who has pitched. */
 void Decision_Reset(void) {
     extern u8 *lbl_1_bss_259A8_p;
-    if (((MatchState *)gMatch)->unk3D4 != 0) return;
+    if (((MatchState *)gMatch)->isReplay != 0) return;
     ((u8 *)((s32 *)gAtBat)[0])[0x375A0] = 0xFF;
     ((u8 *)((s32 *)gAtBat)[0])[0x3759C] = 0xFF;
     ((u8 *)((s32 *)gAtBat)[0])[0x3759D] = 0xFF;
@@ -999,7 +999,7 @@ void Decision_Reset(void) {
 #define T(k) (lbl_1_bss_12068[k])
 #pragma opt_unroll_loops off
 #pragma function_align 4
-static inline s32 Count_74843C(void) { return (((MatchState *)gMatch)->unk29 != 0) + 9; }
+static inline s32 Count_74843C(void) { return (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9; }
 static inline s32 Attack_74843C(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom; }
 static inline s32 Other_74843C(s32 side) { return side ^ 1; }
 /* At the start of a match, notes the first pitcher and the starting line-ups for the box score. */

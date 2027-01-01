@@ -37,9 +37,9 @@ typedef struct TeamPlayerStatsMenu {
     u8 pad2C1D[0x1ADF];
     /* 46FC */ u8 unk46FC;
     u8 pad46FD[0x3];
-    /* 4700 */ s32 unk4700;
+    /* 4700 */ s32 tabMode;
     u8 pad4704[0x1408];
-    /* 5B0C */ void *unk5B0C;
+    /* 5B0C */ void *teamPicker;
     u8 pad5B10[0x30];
 } TeamPlayerStatsMenu;
 #pragma cplusplus on
@@ -225,9 +225,9 @@ void TeamPlayerStatsMenu_BuildCategoryPanel(Screen555 *, s32);
 struct S555B58;
 extern "C" void TeamPlayerStatsMenu_HandleStatisticsInput(S555B58 *);
 #pragma cplusplus reset
-void TeamPlayerStatsMenu_FinishTeamChange(void *);
-void TeamPlayerStatsMenu_StartCategorySlide(void *);
-void TeamPlayerStatsMenu_UpdateCategorySlide(void *);
+void TeamPlayerStatsMenu_FinishTeamChange(TeamPlayerStatsMenu *);
+void TeamPlayerStatsMenu_StartCategorySlide(TeamPlayerStatsMenu *);
+void TeamPlayerStatsMenu_UpdateCategorySlide(TeamPlayerStatsMenu *);
 #pragma cplusplus on
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(void *arg) {
@@ -307,20 +307,20 @@ extern "C" void TeamPlayerStatsMenu_Release(u8 *arg0) {
 
 #pragma cplusplus on
 /* Starts the entrance to the team player statistics display. */
-extern "C" void TeamPlayerStatsMenu_StartEnter(void *arg0) {
-    fn_1_14348(arg0);
-    M2C_FIELD((u8 *)arg0 + ((TeamPlayerStatsMenu *)arg0)->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(0);
+extern "C" void TeamPlayerStatsMenu_StartEnter(TeamPlayerStatsMenu *self) {
+    fn_1_14348(self);
+    M2C_FIELD((u8 *)self + self->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(0);
 }
 /* Refreshes the team player statistics display. */
-extern "C" void TeamPlayerStatsMenu_Refresh(void *arg0) {
-    SeasonScreen_Refresh(arg0);
-    M2C_FIELD((u8 *)arg0 + ((TeamPlayerStatsMenu *)arg0)->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(1);
+extern "C" void TeamPlayerStatsMenu_Refresh(TeamPlayerStatsMenu *self) {
+    SeasonScreen_Refresh(self);
+    M2C_FIELD((u8 *)self + self->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(1);
 }
 
 /* Starts leaving the team player statistics display. */
-extern "C" void TeamPlayerStatsMenu_StartLeave(void *arg0) {
-    fn_1_17308(arg0);
-    M2C_FIELD((u8 *)arg0 + ((TeamPlayerStatsMenu *)arg0)->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(0);
+extern "C" void TeamPlayerStatsMenu_StartLeave(TeamPlayerStatsMenu *self) {
+    fn_1_17308(self);
+    M2C_FIELD((u8 *)self + self->unk2C18 * 4, VObj55AE30 **, 0x5B28)->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -434,52 +434,52 @@ extern "C" void TeamPlayerStatsMenu_HandleStatisticsInput(S555B58 *self) {
 #pragma cplusplus reset
 
 /* Starts sliding between statistics categories. */
-void TeamPlayerStatsMenu_StartCategorySlide(void *arg0) {
+void TeamPlayerStatsMenu_StartCategorySlide(TeamPlayerStatsMenu *self) {
     void *v;
     s32 mode = 1;
     u8 *p;
     s32 i;
-    if (((TeamPlayerStatsMenu *)arg0)->unk2C1C != 0) {
+    if (self->unk2C1C != 0) {
         mode = 2;
     }
-    SlideGroup_Reset(Screen_GetTransitions(arg0));
-    p = (u8 *)arg0;
+    SlideGroup_Reset(Screen_GetTransitions(self));
+    p = (u8 *)self;
     for (i = 0; i < 3; i++) {
         v = GridScrollList_GetNode(*(void **)(p + 0x5B1C));
-        SlideGroup_Add(Screen_GetTransitions(arg0), v);
+        SlideGroup_Add(Screen_GetTransitions(self), v);
         p += 4;
     }
-    SlideGroup_StartAll(Screen_GetTransitions(arg0), mode, 1, 0, 5);
-    TeamPlayerStatsMenu_SetStep(arg0, 3);
+    SlideGroup_StartAll(Screen_GetTransitions(self), mode, 1, 0, 5);
+    TeamPlayerStatsMenu_SetStep(self, 3);
 }
 
 #pragma cplusplus on
 extern "C" void TeamPlayerStatsMenu_SwitchActiveCategory(void *);
 #pragma cplusplus reset
 /* Finishes changing categories and fills the new player list. */
-void TeamPlayerStatsMenu_UpdateCategorySlide(void *arg0) {
-    SlideGroup_Update(Screen_GetTransitions(arg0));
-    if (SlideGroup_IsOver(Screen_GetTransitions(arg0))) {
-        if (((TeamPlayerStatsMenu *)arg0)->unk2C1C != 0) {
-            TeamPlayerStatsMenu_SetStep(arg0, 2);
-            ((TeamPlayerStatsMenu *)arg0)->unk2C1C = 0;
-            TeamPlayerStatsMenu_SwitchActiveCategory(arg0);
-            ((TeamPlayerStatsMenu *)arg0)->unk46FC = 0;
-            TeamPlayerStatsMenu_SortAndFillPlayerRows(arg0);
+void TeamPlayerStatsMenu_UpdateCategorySlide(TeamPlayerStatsMenu *self) {
+    SlideGroup_Update(Screen_GetTransitions(self));
+    if (SlideGroup_IsOver(Screen_GetTransitions(self))) {
+        if (self->unk2C1C != 0) {
+            TeamPlayerStatsMenu_SetStep(self, 2);
+            self->unk2C1C = 0;
+            TeamPlayerStatsMenu_SwitchActiveCategory(self);
+            self->unk46FC = 0;
+            TeamPlayerStatsMenu_SortAndFillPlayerRows(self);
         } else {
-            TeamPlayerStatsMenu_SetStep(arg0, 0);
-            ((TeamPlayerStatsMenu *)arg0)->unk2C1C = 1;
-            TeamPlayerStatsMenu_SetActiveListFocus(arg0, 0);
+            TeamPlayerStatsMenu_SetStep(self, 0);
+            self->unk2C1C = 1;
+            TeamPlayerStatsMenu_SetActiveListFocus(self, 0);
         }
     }
 }
 
 /* Waits for the new team selection before refreshing its statistics. */
-void TeamPlayerStatsMenu_FinishTeamChange(void *arg0) {
-    if (TeamPicker_IsMoving(((TeamPlayerStatsMenu *)arg0)->unk5B0C) == 0) {
-        TeamPlayerStatsMenu_SetActiveListFocus(arg0, 0);
-        TeamPlayerStatsMenu_SortAndFillPlayerRows(arg0);
-        TeamPlayerStatsMenu_SetStep(arg0, 0);
+void TeamPlayerStatsMenu_FinishTeamChange(TeamPlayerStatsMenu *self) {
+    if (TeamPicker_IsMoving(self->teamPicker) == 0) {
+        TeamPlayerStatsMenu_SetActiveListFocus(self, 0);
+        TeamPlayerStatsMenu_SortAndFillPlayerRows(self);
+        TeamPlayerStatsMenu_SetStep(self, 0);
     }
 }
 
@@ -509,7 +509,7 @@ void TeamPlayerStatsMenu_SetActiveListFocus(void *arg0, s32 arg1) {
         CursorFrame_SetStill(*(void **)(p + 0x5B28), arg1);
         p += 4;
     }
-    TeamPicker_SetInactive(((TeamPlayerStatsMenu *)arg0)->unk5B0C, arg1);
+    TeamPicker_SetInactive(((TeamPlayerStatsMenu *)arg0)->teamPicker, arg1);
 }
 #pragma cplusplus on
 extern "C" s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(void);
@@ -521,8 +521,8 @@ class V55612C { public:
 class W55612C { public: virtual void n0(); virtual void n1(); virtual int n2(void *p); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void Up55612C(void *p) { ((V55612C *)p)->m29(); }
-static inline int Look55612C(void *p, void *s) { return ((W55612C *)p)->n2(s); }
+static inline void Up55612C(V55612C *self) { self->m29(); }
+static inline int Look55612C(W55612C *self, void *s) { return self->n2(s); }
 #pragma cplusplus reset
 
 typedef struct { s8 flag; u16 id; s32 a; void *s; s32 c; s32 d; s32 e; s32 f; s32 g; s32 h; u8 i; } E0_55612C;
@@ -670,18 +670,18 @@ extern "C" void TeamPlayerStatsMenu_BuildCategoryPanel(Screen555 *self, s32 kind
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void TeamPlayerStatsMenu_SetTabMode(void *, int);
+extern void TeamPlayerStatsMenu_SetTabMode(TeamPlayerStatsMenu *, int);
 void TeamPlayerStatsMenu_InitTabMode(void *arg0) {
     TeamPlayerStatsMenu_SetTabMode(arg0, 1);
 }
 
-void TeamPlayerStatsMenu_SetTabMode(void *arg0, int arg1) {
-    ((TeamPlayerStatsMenu *)arg0)->unk4700 = arg1;
+void TeamPlayerStatsMenu_SetTabMode(TeamPlayerStatsMenu *self, int arg1) {
+    self->tabMode = arg1;
 }
 
 int TeamPlayerStatsMenu_GetTabCategory(void *arg0, int arg1) {
     int ret;
-    if (((TeamPlayerStatsMenu *)arg0)->unk4700 == 1) {
+    if (((TeamPlayerStatsMenu *)arg0)->tabMode == 1) {
         return arg1;
     }
     if (arg1 == 0) {

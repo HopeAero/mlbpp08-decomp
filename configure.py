@@ -407,7 +407,7 @@ config.libs = [
             Object(NonMatching, "engine/file/file_data.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
             Object(NonMatching, "engine/model/projected_shadow_shader.c", mw_version="Wii/0x4201_127"),
             Object(NonMatching, "engine/model/projected_shadow_shader_init.c"),
-            Object(NonMatching, "engine/unsorted/text_8000E198.c", mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/model/toon_shader.c", mw_version="Wii/1.1p1"),
             Object(NonMatching, "engine/unsorted/text_8000EA7C.c"),
             Object(NonMatching, "engine/model/shadow.c", mw_version="Wii/1.1p1"),
             Object(NonMatching, "engine/model/loading_sign.c", mw_version="Wii/1.1p1"),

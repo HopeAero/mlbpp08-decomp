@@ -50,7 +50,7 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 u16 VoiceLetterMenu_GetKeyAt(void *arg0, int arg1, int arg2);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern void *VoiceLetterMenu_Create(void *, s32, s32);
 #pragma cplusplus on
@@ -97,9 +97,9 @@ extern "C" void *Label_Add(void *, void *, void *);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -267,9 +267,9 @@ s32 Input_IsLeftPressed(s32 pad);
 s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 #pragma cplusplus  on
-static inline s32 a26FA7C(void *o) { return ((V26FA7C *)o)->v13(); }
-static inline s32 b26FA7C(void *o, s32 x) { return ((V26FA7C *)o)->v44(x); }
-static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
+static inline s32 a26FA7C(V26FA7C *self) { return self->v13(); }
+static inline s32 b26FA7C(V26FA7C *self, s32 x) { return self->v44(x); }
+static inline s32 c26FA7C(V26FA7C *self) { return self->v45(); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -478,21 +478,21 @@ void VoiceLetterMenu_LoadFiles(void *arg0) {
 
 extern void VoiceLetterMenu_BuildParts(void *);
 extern void VoiceLetterMenu_DrawCurrentName(void *);
-void VoiceLetterMenu_Build(void *arg0) {
+void VoiceLetterMenu_Build(VoiceLetterMenu *self) {
     void *p;
-    MenuScreen_Build(arg0);
-    p = ((VoiceLetterMenu *)arg0)->unk2938;
+    MenuScreen_Build(self);
+    p = self->unk2938;
     if (p != 0) {
-        Screen_AttachNode(fn_1_CC724(arg0), p);
+        Screen_AttachNode(fn_1_CC724(self), p);
     }
-    Screen_AddHelpItem(arg0, 0);
-    Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpItem(arg0, 4);
-    Screen_AddHelpButtonPicture(arg0, 4, 0);
-    Screen_AddHelpLabel(arg0, 5, 0xBD1, helpTex2722);
-    VoiceLetterMenu_BuildParts(arg0);
-    VoiceLetterMenu_DrawCurrentName(arg0);
-    Screen_SetState(arg0, 5);
+    Screen_AddHelpItem(self, 0);
+    Screen_AddHelpItem(self, 1);
+    Screen_AddHelpItem(self, 4);
+    Screen_AddHelpButtonPicture(self, 4, 0);
+    Screen_AddHelpLabel(self, 5, 0xBD1, helpTex2722);
+    VoiceLetterMenu_BuildParts(self);
+    VoiceLetterMenu_DrawCurrentName(self);
+    Screen_SetState(self, 5);
 }
 
 void VoiceLetterMenu_RefreshStep(void *);
@@ -513,21 +513,21 @@ s32 VoiceLetterMenu_HasNames(void *);
 void VoiceLetterMenu_PlayVoice(u8 *);
 void VoiceLetterMenu_OpenLetter(u8 *);
 void VoiceLetterMenu_MoveLetterCursor(u8 *, s32, s32);
-void VoiceLetterMenu_Update(u8 *arg0) {
+void VoiceLetterMenu_Update(VoiceLetterMenu *self) {
     extern void Screen_Update(void *);
     extern void VoiceLetterMenu_UpdateLetters(void *);
     extern void VoiceLetterMenu_UpdateList(void *);
     extern void VoiceLetterMenu_Confirm(void *);
-    Screen_Update(arg0);
-    switch (((VoiceLetterMenu *)arg0)->unk2944) {
+    Screen_Update((u8 *)self);
+    switch (self->unk2944) {
     case 0:
-        VoiceLetterMenu_UpdateLetters(arg0);
+        VoiceLetterMenu_UpdateLetters((u8 *)self);
         break;
     case 1:
-        VoiceLetterMenu_UpdateList(arg0);
+        VoiceLetterMenu_UpdateList((u8 *)self);
         break;
     case 2:
-        VoiceLetterMenu_Confirm(arg0);
+        VoiceLetterMenu_Confirm((u8 *)self);
         break;
     }
 }
@@ -668,7 +668,7 @@ extern "C" void VoiceLetterMenu_Confirm(u8 *arg0) {
         } else {
             Pair272E88 tmp;
             ((VoiceLetterMenu *)arg0)->unk2944 = 1;
-            StretchFrame_SetStill(((VoiceLetterMenu *)arg0)->unk2948, 0);
+            StretchFrame_SetStill(((VoiceLetterMenu *)arg0)->stretchFrame, 0);
             VoiceLetterMenu_RefreshStep(arg0);
             u16 *src = (u16 *)noText2722;
             tmp.a[0] = *src++;
@@ -681,31 +681,33 @@ extern "C" void VoiceLetterMenu_Confirm(u8 *arg0) {
 
 /* Opens the list of recorded players' names at the chosen letter. */
 void VoiceLetterMenu_OpenLetter(u8 *arg0) {
-    s16 v = Voice_GetLetterStart(VoiceLetterMenu_GetCursorLetter(arg0));
+    VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
+    s16 v = Voice_GetLetterStart(VoiceLetterMenu_GetCursorLetter((u8 *)self));
     if (v + 5 < Voice_CountPlayerNames()) {
-        ((VoiceLetterMenu *)arg0)->unk2EC8 = v;
-        ((VoiceLetterMenu *)arg0)->unk2EC4 = 1;
+        self->unk2EC8 = v;
+        self->unk2EC4 = 1;
     } else {
-        ((VoiceLetterMenu *)arg0)->unk2EC8 = Voice_CountPlayerNames() - 5;
-        ((VoiceLetterMenu *)arg0)->unk2EC4 = 5 - (Voice_CountPlayerNames() - v);
+        self->unk2EC8 = Voice_CountPlayerNames() - 5;
+        self->unk2EC4 = 5 - (Voice_CountPlayerNames() - v);
     }
-    VoiceLetterMenu_RefreshStep(arg0);
+    VoiceLetterMenu_RefreshStep((u8 *)self);
 }
 
 #pragma cplusplus on
 /* Takes the name under the cursor and opens the question to keep it. */
 extern "C" void VoiceLetterMenu_ChooseName(u8 *arg0) {
-    (*(VObj2777 **)(arg0 + 0x2FE0))->vf10(0);
-    YesNoWindow_Open(((VoiceLetterMenu *)arg0)->yesNoWindow, 0, 0);
-    ((VoiceLetterMenu *)arg0)->unk2944 = 2;
-    VoiceLetterMenu_RefreshStep(arg0);
-    StretchFrame_SetStill(((VoiceLetterMenu *)arg0)->unk2948, 1);
-    (*(VObj27386C **)(arg0 + 0x2AD8))->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex(arg0)));
+    VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
+    (*(VObj2777 **)((u8 *)self + 0x2FE0))->vf10(0);
+    YesNoWindow_Open(self->yesNoWindow, 0, 0);
+    self->unk2944 = 2;
+    VoiceLetterMenu_RefreshStep((u8 *)self);
+    StretchFrame_SetStill(self->stretchFrame, 1);
+    (*(VObj27386C **)((u8 *)self + 0x2AD8))->vf40(Voice_GetPlayerNameText((s32)VoiceLetterMenu_GetCursorIndex((u8 *)self)));
 }
 #pragma cplusplus reset
 
-s32 VoiceLetterMenu_SelectOption(void *arg0) {
-    ((VoiceLetterMenu *)arg0)->unk293C = 1;
+s32 VoiceLetterMenu_SelectOption(VoiceLetterMenu *self) {
+    self->unk293C = 1;
     return 1;
 }
 #pragma cplusplus on
@@ -982,17 +984,18 @@ extern "C" void VoiceLetterMenu_BuildList(u8 *self) {
 extern void Math_ClearVec4(void *);
 extern void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void VoiceLetterMenu_BuildQuestion(u8 *arg0) {
+    VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    Screen_AttachNode(arg0 + 0x2F00, Screen_GetLayer(arg0, 9));
-    Pane_SetRoot(arg0 + 0x2F00, 0);
+    Screen_AttachNode((u8 *)self + 0x2F00, Screen_GetLayer((u8 *)self, 9));
+    Pane_SetRoot((u8 *)self + 0x2F00, 0);
     Layout_LoadPoint(pos, 0xBD1, 0x40005AE4);
-    ((VoiceLetterMenu *)arg0)->yesNoWindow = YesNoWindow_Add(arg0 + 0x2F00, 0, 1, 0, 0);
-    fn_1_4C488(((VoiceLetterMenu *)arg0)->yesNoWindow, 0);
-    YesNoWindow_SetPictureFromFile(((VoiceLetterMenu *)arg0)->yesNoWindow, 0xBD1, iconTex2722, 1, 0x19);
-    YesNoWindow_SetBoxSize(((VoiceLetterMenu *)arg0)->yesNoWindow, 0x145, 0x9E);
-    Screen_SetNodePos(((VoiceLetterMenu *)arg0)->yesNoWindow, 162.5f + pos[0], 79.0f + pos[1]);
-    YesNoWindow_SetKeepsOpen(((VoiceLetterMenu *)arg0)->yesNoWindow, 1);
+    self->yesNoWindow = YesNoWindow_Add((u8 *)self + 0x2F00, 0, 1, 0, 0);
+    fn_1_4C488(self->yesNoWindow, 0);
+    YesNoWindow_SetPictureFromFile(self->yesNoWindow, 0xBD1, iconTex2722, 1, 0x19);
+    YesNoWindow_SetBoxSize(self->yesNoWindow, 0x145, 0x9E);
+    Screen_SetNodePos(self->yesNoWindow, 162.5f + pos[0], 79.0f + pos[1]);
+    YesNoWindow_SetKeepsOpen(self->yesNoWindow, 1);
 }
 
 void VoiceLetterMenu_MoveLetterCursor(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1021,9 +1024,10 @@ u16 VoiceLetterMenu_GetKeyAt(void *arg0, int arg1, int arg2) {
 }
 
 s8 VoiceLetterMenu_GetCursorLetter(void *p) {
-    s32 n = ((VoiceLetterMenu *)p)->unk2CD4;
+    VoiceLetterMenu *self = (VoiceLetterMenu *)p;
+    s32 n = self->unk2CD4;
     u8 *e = (u8 *)keyIndex2722 + n * 9;
-    s8 r = *(u8 *)((s32)e + ((VoiceLetterMenu *)p)->unk2CD0);
+    s8 r = *(u8 *)((s32)e + self->unk2CD0);
     return r;
 }
 
@@ -1045,7 +1049,8 @@ u32 VoiceLetterMenu_CanScrollDown(u8 *arg0) {
 }
 
 void *VoiceLetterMenu_GetCursorIndex(u8 *arg0) {
-    return (void *)(((VoiceLetterMenu *)arg0)->unk2EC4 + ((VoiceLetterMenu *)arg0)->unk2EC8);
+    VoiceLetterMenu *self = (VoiceLetterMenu *)arg0;
+    return (void *)(self->unk2EC4 + self->unk2EC8);
 }
 
 u32 VoiceLetterMenu_CountNames(void) {

@@ -235,7 +235,6 @@ s32 Shadow_FillDefaults(void *arg0) {
     }
     return 1;
 }
-typedef struct Mtx34_8000EEF4 { f32 m[3][4]; } Mtx34_8000EEF4;
 typedef struct Vec4_8000EEF4 { f32 x, y, z, w; } Vec4_8000EEF4;
 typedef struct Skeleton_8000EEF4 {
     u8 pad0[0x2C];
@@ -255,10 +254,10 @@ typedef struct ShadowNode_8000EEF4 {
     u8 changed : 1;
     u8 pad70 : 6;
     u8 pad71[0x1F];
-    Mtx34_8000EEF4 local;
-    Mtx34_8000EEF4 world;
+    GfxMtx34 local;
+    GfxMtx34 world;
     u8 padF0[0x1C];
-    Mtx34_8000EEF4 *bones;
+    GfxMtx34 *bones;
     u8 pad110[0x38];
     u8 projected : 1;
     u8 flatten : 1;        /* press the model flat along the light instead of placing it */
@@ -266,12 +265,12 @@ typedef struct ShadowNode_8000EEF4 {
     f32 groundHeight;
     Vec4_8000EEF4 lightDir;
     struct ShadowNode_8000EEF4 *model;
-    Mtx34_8000EEF4 placement;
-    Mtx34_8000EEF4 flattening;
+    GfxMtx34 placement;
+    GfxMtx34 flattening;
 } ShadowNode_8000EEF4;
 static inline void CopyBones_8000EEF4(ShadowNode_8000EEF4 *self) {
     if (self->model != 0) {
-        Mtx34_8000EEF4 *source;
+        GfxMtx34 *source;
         s32 count;
         s32 i;
         Shape_8000EEF4 *shape = (Shape_8000EEF4 *)ModelNode_GetModel(self->model);
@@ -286,9 +285,9 @@ static inline void CopyBones_8000EEF4(ShadowNode_8000EEF4 *self) {
 #pragma ppc_iro_level 1
 void Shadow_CalcMatrix(void *arg0) {
     void Node3D_CalcInverseScale(void *);
-    void Mtx_Concat3(Mtx34_8000EEF4 *, Mtx34_8000EEF4 *, Mtx34_8000EEF4 *);
-    void Mtx_TranslateXYZ(Mtx34_8000EEF4 *, f32, f32, f32);
-    void Mtx_ScaleRowsXYZ(Mtx34_8000EEF4 *, f32, f32, f32);
+    void Mtx_Concat3(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
+    void Mtx_TranslateXYZ(GfxMtx34 *, f32, f32, f32);
+    void Mtx_ScaleRowsXYZ(GfxMtx34 *, f32, f32, f32);
     ShadowNode_8000EEF4 *self = arg0;
     if (self->changed) {
         self->world = self->placement;
@@ -297,8 +296,8 @@ void Shadow_CalcMatrix(void *arg0) {
         Node3D_CalcInverseScale(self);
         CopyBones_8000EEF4(self);
     } else if (self->flatten) {
-        Mtx34_8000EEF4 flat;
-        Mtx34_8000EEF4 local;
+        GfxMtx34 flat;
+        GfxMtx34 local;
         local = self->local;
         local.m[1][3] -= self->groundHeight;
         Mtx_Concat3(&flat, &self->flattening, &local);
@@ -316,7 +315,6 @@ void Shadow_ClearChanged(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 Node_GetColor(void *);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" s32 gGraphics;
 extern "C" void Shadow_DrawSelf(void *arg0) {
     s32 arg;
     void *info;
@@ -333,7 +331,7 @@ extern "C" void Shadow_DrawSelf(void *arg0) {
         arg = M2C_FIELD(info, s32 *, 0xC);
     }
     ((VObj_8000F6C0 *)arg0)->vf38();
-    Gfx_SetTevColor((void *)gGraphics, (f32 *)Node_GetColor(arg0));
+    Gfx_SetTevColor(gGraphics, (f32 *)Node_GetColor(arg0));
     RenderState_Use((void * *)M2C_FIELD(arg0, s32 *, 0xF4));
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
@@ -359,8 +357,6 @@ void Shadow_LoadMatrix(void *arg0) {
     s32 Model_GetMatrixCount(s32);
     M2C_UNK SkinModel_LoadBones(void *);
     M2C_UNK Node3D_LoadMatrix();
-    M2C_UNK Gfx_SetMatrixArray(s32, M2C_UNK, s32);
-    extern s32 gGraphics;
     Node3D_LoadMatrix();
     if ((s32) M2C_FIELD(arg0, s32 *, 0x160) != 0) {
         SkinModel_LoadBones(arg0);

@@ -704,8 +704,8 @@ u8 *LifeMatchState_GetHudFiles(void) {
 /* Tells whether the team of your player has just won a title. */
 s32 LifeMatchState_HasWonTitle(u8 *arg0) {
     ((LifeMatchState *)arg0)->unk3AE4 = 0;
-    if ((u8 *)((MatchState *)gMatch)->unk78 == gMatch + 0x6d8) {
-        ((LifeMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->unk78)[0x884];
+    if ((u8 *)((MatchState *)gMatch)->winner == gMatch + 0x6d8) {
+        ((LifeMatchState *)arg0)->unk3AE4 = ((u8 *)((MatchState *)gMatch)->winner)[0x884];
     }
     if (((LifeMatchState *)arg0)->unk3AE4 == 0) {
         return 0;
@@ -1968,7 +1968,7 @@ done:
         p = gMatch + 0x6D8;
     }
     v = Ballpark_GetDugoutSpot(Stadium_Get(), 0);
-    if ((u8 *)((MatchState *)gMatch)->unk78 == p) {
+    if ((u8 *)((MatchState *)gMatch)->winner == p) {
         fn_1_306200(Celebration_Get(), 1);
         if (v.x > (*(const f32 *)lbl_1_rodata_25F78)) {
             fn_1_306208(Celebration_Get(), 1);
@@ -1989,7 +1989,7 @@ done:
         }
     }
     Celebration_SetTitle(Celebration_Get(), kind);
-    Celebration_SetTeam(Celebration_Get(), (u8 *)((MatchState *)gMatch)->unk78);
+    Celebration_SetTeam(Celebration_Get(), (u8 *)((MatchState *)gMatch)->winner);
     n = Season_GetYearIndex();
     fn_1_306210(Celebration_Get(), n + 0x7D8);
     Celebration_Start(Celebration_Get());

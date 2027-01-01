@@ -616,15 +616,15 @@ void PackedPlayer_SetBirthMonth(u8 *, u16);
 void PackedPlayer_SetBirthDay(u8 *, u16);
 #pragma dont_inline on
 /* Gives the new player the birth date written in the panel. */
-void LifeBirthDatePicker_SetDate(void *arg0) {
+void LifeBirthDatePicker_SetDate(LifeBirthDatePicker *self) {
     s32 c;
     s32 b;
     s32 a;
     u8 *obj;
-    LifeInputPanel_KeepChoice(arg0);
-    a = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk34C) + 0x76C;
-    b = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk348);
-    c = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk344);
+    LifeInputPanel_KeepChoice(self);
+    a = NumberSpinner_GetValue(self->unk34C) + 0x76C;
+    b = NumberSpinner_GetValue(self->unk348);
+    c = NumberSpinner_GetValue(self->unk344);
     obj = Life_GetNewPlayer();
     PackedPlayer_SetBirthYear(obj, a);
     PackedPlayer_SetBirthMonth(obj, b);
@@ -674,23 +674,24 @@ s32 Season_GetDaysInMonth(void *, s32, s32);
 #pragma dont_inline on
 /* Gives the buttons to the number of the chosen digit and keeps the day within the month. */
 void LifeBirthDatePicker_UpdateDigit(void *arg0) {
+    LifeBirthDatePicker *self = (LifeBirthDatePicker *)arg0;
     u8 m;
     s32 a;
     s32 b;
-    m = ListCursor_GetIndex((u8 *)arg0 + 0x350);
+    m = ListCursor_GetIndex((u8 *)self + 0x350);
     if (m <= 1) {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk348);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk348, m == 1);
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk348);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk348, m == 1);
     } else if (m <= 3) {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk344);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk344, m == 3);
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk344);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk344, m == 3);
     } else {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeBirthDatePicker *)arg0)->unk34C);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeBirthDatePicker *)arg0)->unk34C, m == 5);
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk34C);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk34C, m == 5);
     }
-    a = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk34C) - 100;
-    b = NumberSpinner_GetValue(((LifeBirthDatePicker *)arg0)->unk348);
-    SeasonNumberSpinner_SetValueRange(((LifeBirthDatePicker *)arg0)->unk344, Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
+    a = NumberSpinner_GetValue(self->unk34C) - 100;
+    b = NumberSpinner_GetValue(self->unk348);
+    SeasonNumberSpinner_SetValueRange(self->unk344, Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
 }
 #pragma dont_inline reset
 

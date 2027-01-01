@@ -16,14 +16,14 @@ typedef struct SuccessPlaceMenu {
     /* 041 */ u8 unk41;
     /* 042 */ u8 unk42;
     u8 pad43[0x19];
-    /* 05C */ void *unk5C;
+    /* 05C */ void *successMap;
     /* 060 */ void *unk60;
     u8 pad64[0x40];
     /* 0A4 */ s32 unkA4;
     u8 padA8[0x28];
     /* 0D0 */ void *unkD0;
     u8 padD4[0x18];
-    /* 0EC */ void *unkEC;
+    /* 0EC */ void *successWindow;
     /* 0F0 */ s32 surfBuilderF0;
     /* 0F4 */ s32 unkF4;
     u8 padF8[0x64];

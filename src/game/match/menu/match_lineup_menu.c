@@ -49,7 +49,7 @@ extern void *MatchLineupSide_Destroy(void *, s32);
 typedef struct Unk25CC3CEntry {
     u8 pad0[0x1C0];
     u8 unk1C0[0xE4];
-    void *unk2A4;
+    void *scrollBar;
     s32 unk2A8;
     u8 pad2AC[0x24];
     u8 unk2D0[0x50][2];
@@ -140,9 +140,9 @@ s32 fn_1_1CBA58(void);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
-static inline void A25B288(void *o, s32 n) { ((O25B288 *)o)->f10(n); }
-static inline s32 B25B288(void *o) { return ((O25B288 *)o)->f38(); }
-static inline void C25B288(void *o, f32 n) { ((O25B288 *)o)->f44(n); }
+static inline void A25B288(O25B288 *self, s32 n) { self->f10(n); }
+static inline s32 B25B288(O25B288 *self) { return self->f38(); }
+static inline void C25B288(O25B288 *self, f32 n) { self->f44(n); }
 #pragma cplusplus off
 typedef struct V25B288 { f32 x, y, z, w; } V25B288 __attribute__((aligned(16)));
 typedef struct M25B288 { f32 m[12]; } M25B288 __attribute__((aligned(16)));
@@ -718,7 +718,7 @@ extern "C" void MatchLineupMenu_MoveDown(Unk25C8AC *arg0) {
             arg0->unk35E0.vf10(8, 0.0f, v);
             arg0->unk35E0.vf18(entry->unk1C0);
             entry->unk2A8 = 0;
-            ScrollBar_SetPosition(entry->unk2A4, 9, 0);
+            ScrollBar_SetPosition(entry->scrollBar, 9, 0);
             arg0->unk35AC = 2;
         }
     }
@@ -1417,7 +1417,7 @@ extern "C" void MatchLineupMenu_ScrollUp(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = --entry->unk2A8;
-    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->scrollBar, n + 9, 0);
     arg0->unk35AC = 2;
 }
 
@@ -1430,7 +1430,7 @@ extern "C" void MatchLineupMenu_ScrollDown(Unk25C8AC *arg0) {
     arg0->unk35E0.vf10(8, 0.0f, v);
     arg0->unk35E0.vf18((u8 *)entry + 0x1C0);
     n = ++entry->unk2A8;
-    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->unk2A4, n + 9, 0);
+    ScrollBar_SetPosition(((Unk25CC3CEntry *)entry)->scrollBar, n + 9, 0);
     arg0->unk35AC = 2;
 }
 

@@ -406,16 +406,16 @@ extern "C" void *GrowthReviewTeamPanelHolder_Destroy(VObjDel44E4D4 **arg0, int a
 
 #pragma cplusplus reset
 
-void *SeasonPictureFigure_Create(void *arg0) {
-    SeasonPictureBack_Create(arg0);
-    ((SeasonPictureFigure *)arg0)->vtable = ((u8 *)lbl_1_data_153930);
-    NodeHolder_Init((u8 *)arg0 + 0x104, 0);
-    __construct_array((u8 *)arg0 + 0x108, PaletteWindowHolder_InitNull, PaletteWindowHolder_Destroy, 4, 10);
-    TimedValueHolder_Init((int *)((u8 *)arg0 + 0x130), 0);
-    ((SeasonPictureFigure *)arg0)->unk134 = 0x12;
-    Math_ClearVec4((u8 *)arg0 + 0x140);
-    ((SeasonPictureFigure *)arg0)->unk150 = 0;
-    return arg0;
+void *SeasonPictureFigure_Create(SeasonPictureFigure *self) {
+    SeasonPictureBack_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_153930);
+    NodeHolder_Init((u8 *)self + 0x104, 0);
+    __construct_array((u8 *)self + 0x108, PaletteWindowHolder_InitNull, PaletteWindowHolder_Destroy, 4, 10);
+    TimedValueHolder_Init((int *)((u8 *)self + 0x130), 0);
+    self->unk134 = 0x12;
+    Math_ClearVec4((u8 *)self + 0x140);
+    self->unk150 = 0;
+    return self;
 }
 
 void PaletteWindowHolder_InitNull(void *arg0) {
@@ -558,7 +558,7 @@ void SeasonPictureFigure_DrawArrangeUniform(void *arg0, void *__restrict arg1) {
 #pragma scheduling reset
 extern void SeasonPictureBack_SetLeaving(void *, u8);
 extern s32 Layout_GetWidth(void);
-extern void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1);
+extern void SeasonPictureFigure_SetLeaving(SeasonPictureFigure *, s32 arg1);
 extern void Node_SetVisible(void *, s32);
 extern void Node_DrawEntry(void *);
 extern void Node_DrawChildren(void *);
@@ -571,20 +571,20 @@ extern void Pane_ClearChanged(void *);
 extern void Pane_StartClip(void *);
 extern void Pane_EndClip(void *);
 
-void SeasonPictureFigure_SetLeaving(u8 *arg0, s32 arg1) {
+void SeasonPictureFigure_SetLeaving(SeasonPictureFigure *self, s32 arg1) {
     f32 v;
-    ((SeasonPictureFigure *)arg0)->unk150 = arg1;
-    SeasonPictureBack_SetLeaving(arg0, arg1);
-    if (((SeasonPictureFigure *)arg0)->unk150 != 0) {
-        ((SeasonPictureFigure *)arg0)->unk140 = 0.0f;
-        ((SeasonPictureFigure *)arg0)->unk144 = -Layout_GetWidth();
+    self->unk150 = arg1;
+    SeasonPictureBack_SetLeaving((u8 *)self, arg1);
+    if (self->unk150 != 0) {
+        self->unk140 = 0.0f;
+        self->unk144 = -Layout_GetWidth();
     } else {
         v = Layout_GetWidth();
-        ((SeasonPictureFigure *)arg0)->unk144 = 0.0f;
-        ((SeasonPictureFigure *)arg0)->unk140 = v;
+        self->unk144 = 0.0f;
+        self->unk140 = v;
     }
-    NodeHolder_Access(arg0 + 0x104);
-    Pane_SetX(*(f32 *)(arg0 + 0x140));
+    NodeHolder_Access((u8 *)self + 0x104);
+    Pane_SetX(*(f32 *)((u8 *)self + 0x140));
 }
 
 #pragma cplusplus on

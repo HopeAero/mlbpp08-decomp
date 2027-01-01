@@ -35,7 +35,7 @@ extern "C" void ScrollList_Update(void *);
 void SeasonLayout_GetPicturePosition(void *, void *, s32);
 void ScrollList_Build(void *);
 extern void CursorFrame_SetStill(void *, s32);
-extern void TabbedScrollList_UpdateHeaderPos(void *);
+extern void TabbedScrollList_UpdateHeaderPos(TabbedScrollList *);
 int TabbedScrollList_GetHeaderIndex(void *arg0);
 extern void Pane_SetPos(void *, void *);
 extern void Vec_Scale2(void *, void *, f32);
@@ -80,8 +80,8 @@ extern "C" void ScrollList_SetCursorActive(void *arg0, s32 arg1, s32 arg2);
 extern "C" void ScrollList_SetInputActive(void *, void *);
 extern "C" void ScrollList_SetPageCurrent(void *arg0, u8 *arg1);
 extern "C" void ScrollList_SetPageTotal(s32 arg0, s32 arg1);
-extern "C" s32 TabbedScrollList_GetEvent(void *arg0);
-extern "C" s32 TabbedScrollList_IsBusy(void *arg0);
+extern "C" s32 TabbedScrollList_GetEvent(TabbedScrollList *);
+extern "C" s32 TabbedScrollList_IsBusy(TabbedScrollList *);
 extern "C" void TabbedScrollList_SetEnabled(void *arg0, s32 arg1);
 extern "C" void fn_1_5451E8(void *arg0);
 extern "C" void fn_1_54566C(void *);
@@ -172,17 +172,17 @@ extern "C" s32 ScrollList_ResetToTop(void *, s32);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 TabbedScrollList_IsHeaderActive(void *arg0);
+extern "C" s32 TabbedScrollList_IsHeaderActive(TabbedScrollList *);
 #pragma cplusplus reset
 
 #pragma dont_inline on
 /* Moves the tab bar cursor graphic to match the currently selected tab. */
-void TabbedScrollList_UpdateHeaderPos(void *arg0) {
+void TabbedScrollList_UpdateHeaderPos(TabbedScrollList *self) {
     u8 b[0x10] __attribute__((aligned(16)));
     u8 a[0x10] __attribute__((aligned(16)));
-    Vec_Scale2(a, (u8 *)arg0 + 0x8C0, (f32)TabbedScrollList_GetHeaderIndex(arg0));
-    Vec_Add(b, (u8 *)arg0 + 0x8D0, a);
-    Pane_SetPos(((TabbedScrollList *)arg0)->unk94C, b);
+    Vec_Scale2(a, (u8 *)self + 0x8C0, (f32)TabbedScrollList_GetHeaderIndex(self));
+    Vec_Add(b, (u8 *)self + 0x8D0, a);
+    Pane_SetPos(self->unk94C, b);
 }
 #pragma dont_inline reset
 
@@ -201,9 +201,9 @@ int TabbedScrollList_GetHeaderIndex(void *arg0) {
 
 #pragma cplusplus on
 /* Shows or hides the tab bar cursor and toggles its blinking. */
-extern "C" void TabbedScrollList_SetHeaderActive(void *arg0, s32 arg1) {
-    (*(Unk546C10 **)((u8 *)arg0 + 0x94C))->vf10();
-    ((void (*)(void *, s32))CursorFrame_SetStill)(((TabbedScrollList *)arg0)->unk94C, arg1 == 0);
+extern "C" void TabbedScrollList_SetHeaderActive(TabbedScrollList *self, s32 arg1) {
+    (*(Unk546C10 **)((u8 *)self + 0x94C))->vf10();
+    ((void (*)(void *, s32))CursorFrame_SetStill)(self->unk94C, arg1 == 0);
 }
 #pragma cplusplus reset
 
@@ -216,11 +216,11 @@ void TabbedScrollList_SetEnabled(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 /* Checks whether the tab bar cursor is currently visible and blinking. */
-s32 TabbedScrollList_IsHeaderActive(void *arg0) {
-    if (TabbedScrollList_HasHeader(arg0) == 0) {
+s32 TabbedScrollList_IsHeaderActive(TabbedScrollList *self) {
+    if (TabbedScrollList_HasHeader(self) == 0) {
         return 0;
     }
-    if (Node_IsVisible(((TabbedScrollList *)arg0)->unk94C) == 0 || CursorFrame_IsBlinking(((TabbedScrollList *)arg0)->unk94C) == 0) {
+    if (Node_IsVisible(self->unk94C) == 0 || CursorFrame_IsBlinking(self->unk94C) == 0) {
         return 0;
     }
     return 1;
@@ -228,9 +228,9 @@ s32 TabbedScrollList_IsHeaderActive(void *arg0) {
 
 extern s32 TabbedScrollList_HasHeader(void *arg0);
 extern void fn_1_546FE4(void *arg0);
-extern s32 TabbedScrollList_IsEnteringHeader(void *arg0);
-extern s32 TabbedScrollList_IsEnteringList(void *arg0);
-extern s32 TabbedScrollList_DidHeaderMove(void *arg0);
+extern s32 TabbedScrollList_IsEnteringHeader(TabbedScrollList *);
+extern s32 TabbedScrollList_IsEnteringList(TabbedScrollList *);
+extern s32 TabbedScrollList_DidHeaderMove(TabbedScrollList *);
 extern int ScrollList_GetMovedFlag(void *arg0);
 void fn_1_5451E8(void *arg0) {
     fn_1_546FE4(arg0);
@@ -242,52 +242,52 @@ s32 TabbedScrollList_HasHeader(void *arg0) {
 }
 
 /* Reports what just happened in the tabbed list, such as moving tabs or changing focus. */
-s32 TabbedScrollList_GetEvent(void *arg0) {
-    if (TabbedScrollList_IsEnteringHeader(arg0) != 0) {
+s32 TabbedScrollList_GetEvent(TabbedScrollList *self) {
+    if (TabbedScrollList_IsEnteringHeader(self) != 0) {
         return 3;
     }
-    if (TabbedScrollList_IsEnteringList(arg0) != 0) {
+    if (TabbedScrollList_IsEnteringList(self) != 0) {
         return 1;
     }
-    if (((TabbedScrollList *)arg0)->unk8B0 == 4) {
+    if (self->unk8B0 == 4) {
         return 0;
     }
-    if (((TabbedScrollList *)arg0)->unk8B4 == 4 && ((TabbedScrollList *)arg0)->unk8B0 == 2) {
+    if (self->unk8B4 == 4 && self->unk8B0 == 2) {
         return 4;
     }
-    if (TabbedScrollList_DidHeaderMove(arg0) != 0) {
+    if (TabbedScrollList_DidHeaderMove(self) != 0) {
         return 2;
     }
-    return ScrollList_GetMovedFlag(arg0);
+    return ScrollList_GetMovedFlag(self);
 }
 
 int TabbedScrollList_GetHeaderIndex(void *arg0);
 /* Checks whether the tab bar selection moved on this frame. */
-s32 TabbedScrollList_DidHeaderMove(void *arg0) {
-    return ((TabbedScrollList *)arg0)->unk950;
+s32 TabbedScrollList_DidHeaderMove(TabbedScrollList *self) {
+    return self->unk950;
 }
 
 /* Checks whether focus is starting to move from the list to the tab bar. */
-s32 TabbedScrollList_IsEnteringHeader(void *arg0) {
-    return ((TabbedScrollList *)arg0)->unk8B0 == 1;
+s32 TabbedScrollList_IsEnteringHeader(TabbedScrollList *self) {
+    return self->unk8B0 == 1;
 }
 
 /* Checks whether focus is moving from the tab bar into the list. */
-s32 TabbedScrollList_IsEnteringList(void *arg0) {
-    return ((TabbedScrollList *)arg0)->unk8B0 == 3;
+s32 TabbedScrollList_IsEnteringList(TabbedScrollList *self) {
+    return self->unk8B0 == 3;
 }
 
 /* Checks whether focus is currently inside the scrolling list. */
-s32 TabbedScrollList_IsInList(void *arg0) {
-    return ((TabbedScrollList *)arg0)->unk8B0 == 0;
+s32 TabbedScrollList_IsInList(TabbedScrollList *self) {
+    return self->unk8B0 == 0;
 }
 
 /* Checks whether the tabbed list is currently sliding or switching focus. */
-s32 TabbedScrollList_IsBusy(void *arg0) {
-    if (((TabbedScrollList *)arg0)->unk8B4 == 0 && ((TabbedScrollList *)arg0)->unk8B0 == 1) {
+s32 TabbedScrollList_IsBusy(TabbedScrollList *self) {
+    if (self->unk8B4 == 0 && self->unk8B0 == 1) {
         return 1;
     }
-    return ScrollList_IsBusy(arg0);
+    return ScrollList_IsBusy(self);
 }
 
 #pragma cplusplus on

@@ -1066,10 +1066,6 @@ extern "C" s32 ScriptCmd_WaitInsert(u8 *arg0) {
 
 s32 fn_1_5E47A4(void) { return 0; }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 s32 fn_1_5E47AC(void) { return 0; }
 
 s32 fn_1_5E47B4(void) { return 0; }
@@ -1669,9 +1665,6 @@ void SpeechWindow_SetScreen(u8 *arg0, s32 arg1) { *(s32 *)(arg0 + 0x64) = arg1; 
 
 void ScriptChoiceList_At(void *arg0) { CardEntryList_FindEntry(arg0); }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 const Tbl5E57A0 lbl_1_rodata_3D8B8 = { { 264, 304 } };
 ScriptCommand gScriptCommands[45] = {
     { { 0, -1, (void *)ScriptCmd_ShowSpeaker }, { 0, -1, (void *)ScriptCmd_NoCheck }, 2, 1, 0 },
@@ -1736,7 +1729,6 @@ void *lbl_1_data_1527F0[18] = {
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern u8 lbl_1_bss_206C0[];
 void fn_1_5E5DE0(void) {
     Math_SetFourFloats(lbl_1_bss_206C0, 1.0f, 1.0f, 1.0f, 1.0f);
     Math_SetFourFloats(lbl_1_bss_206C0 + 0x10, 0.0f, 0.0f, 0.0f, 1.0f);

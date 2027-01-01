@@ -17,9 +17,9 @@ typedef struct SuccessDataMenu {
     /* 04C */ s16 unk4C;
     u8 pad4E[0x9E];
     /* 0EC */ void *unkEC;
-    /* 0F0 */ void *unkF0;
-    /* 0F4 */ void *unkF4;
-    /* 0F8 */ void *unkF8;
+    /* 0F0 */ void *successAbilityList;
+    /* 0F4 */ void *successAssessmentPage;
+    /* 0F8 */ void *successLovePage;
     /* 0FC */ void *unkFC;
     /* 100 */ void *surfBuilder100;
     /* 104 */ void *unk104;
@@ -27,7 +27,7 @@ typedef struct SuccessDataMenu {
     /* 10C */ void *unk10C;
     /* 110 */ void *surfBuilder110;
     /* 114 */ void *unk114;
-    /* 118 */ void *unk118;
+    /* 118 */ void *cursorFrame;
     /* 11C */ u8 unk11C;
     /* 11D */ u8 unk11D;
     /* 11E */ u8 unk11E;

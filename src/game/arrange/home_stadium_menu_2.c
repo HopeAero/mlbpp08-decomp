@@ -593,8 +593,8 @@ s32 ListCursor_DidWrap(u8* arg0) {
 
 #pragma cplusplus on
 /* Leaves the Home Stadium screen. */
-extern "C" int HomeStadiumMenu_SelectOption(void *arg0) {
-    ((VObjC0_50 *)arg0)->vfC0((void *)0x1A1, 0);
+extern "C" int HomeStadiumMenu_SelectOption(VObjC0_50 *self) {
+    self->vfC0((void *)0x1A1, 0);
     return 1;
 }
 #pragma cplusplus reset

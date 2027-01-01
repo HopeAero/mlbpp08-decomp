@@ -24,7 +24,7 @@ typedef struct LifeAdvantagePanel {
     u8 pad0[0x7A0];
     /* 7A0 */ u8 unk7A0;
     u8 pad7A1[0x3];
-    /* 7A4 */ void *unk7A4;
+    /* 7A4 */ void *scrollBar;
     /* 7A8 */ u8 unk7A8;
     u8 pad7A9[0x3];
     /* 7AC */ void *unk7AC;
@@ -446,7 +446,7 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
         LifeAdvantagePanel_PlaceCursor(self);
-        ScrollBar_SetPosition(((LifeAdvantagePanel *)self)->unk7A4, ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
+        ScrollBar_SetPosition(((LifeAdvantagePanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
     }
 }
 
@@ -903,10 +903,11 @@ int PanelPictureList_AddChunk(void *arg0) {
 extern u32 lbl_1_data_15A9C[3];
 /* Starts a block of 64 places of a list of pictures. */
 void *PanelPictureChunk_Create(void *arg0) {
-    ((PanelPictureChunk *)arg0)->vtable = lbl_1_data_15A9C;
-    ((PanelPictureChunk *)arg0)->unk8 = (s32)arg0;
-    ((PanelPictureChunk *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    PanelPictureChunk *self = (PanelPictureChunk *)arg0;
+    self->vtable = lbl_1_data_15A9C;
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -954,18 +955,18 @@ void *LifeHandPanel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void LifeInputPanel_Release(void *);
 /* Frees the frame and the cursor of the panel of hands. */
-extern "C" void LifeHandPanel_Release(void *arg0) {
-    fn_1_40315C_cls *p = *(fn_1_40315C_cls **)((u8 *)arg0 + 0x134);
+extern "C" void LifeHandPanel_Release(LifeHandPanel *self) {
+    fn_1_40315C_cls *p = *(fn_1_40315C_cls **)((u8 *)self + 0x134);
     if (p != 0) {
         delete p;
-        ((LifeHandPanel *)arg0)->unk134 = 0;
+        self->unk134 = 0;
     }
-    p = *(fn_1_40315C_cls **)((u8 *)arg0 + 0x840);
+    p = *(fn_1_40315C_cls **)((u8 *)self + 0x840);
     if (p != 0) {
         delete p;
-        ((LifeHandPanel *)arg0)->unk840 = 0;
+        self->unk840 = 0;
     }
-    LifeInputPanel_Release(arg0);
+    LifeInputPanel_Release(self);
 }
 #pragma cplusplus reset
 

@@ -67,7 +67,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj319ADCCls {
@@ -224,17 +224,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -357,7 +357,7 @@ static inline s32 Digits2E15DC(s32 x) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -920,22 +920,22 @@ extern "C" void *Vec_NormalizeSelf(void *);
 #pragma cplusplus reset
 
 /* Prepares a man of the scenes between plays. */
-void SceneMan_Create(u8 *arg0) {
-    ((SceneMan *)arg0)->unk0 = 0;
-    ((SceneMan *)arg0)->unkC = 0;
-    ((SceneMan *)arg0)->unk10 = 1;
-    ((SceneMan *)arg0)->unk14 = 0;
-    ((SceneMan *)arg0)->unk28 = 0.0f;
-    ((SceneMan *)arg0)->unk24 = 0.0f;
-    ((SceneMan *)arg0)->unk20 = 0.0f;
-    ((SceneMan *)arg0)->unk2C = 1.0f;
-    ((SceneMan *)arg0)->unk38 = 0.0f;
-    ((SceneMan *)arg0)->unk34 = 0.0f;
-    ((SceneMan *)arg0)->unk30 = 0.0f;
-    ((SceneMan *)arg0)->unk3C = 1.0f;
-    ((SceneMan *)arg0)->unk54 = 1;
-    ((SceneMan *)arg0)->unk58 = 1;
-    ((SceneMan *)arg0)->unk60 = 1;
+void SceneMan_Create(SceneMan *self) {
+    self->unk0 = 0;
+    self->unkC = 0;
+    self->unk10 = 1;
+    self->unk14 = 0;
+    self->unk28 = 0.0f;
+    self->unk24 = 0.0f;
+    self->unk20 = 0.0f;
+    self->unk2C = 1.0f;
+    self->unk38 = 0.0f;
+    self->unk34 = 0.0f;
+    self->unk30 = 0.0f;
+    self->unk3C = 1.0f;
+    self->unk54 = 1;
+    self->unk58 = 1;
+    self->unk60 = 1;
 }
 
 #pragma cplusplus on
@@ -958,10 +958,10 @@ extern "C" void *SceneMan_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Gives the man of a scene his model, with more or less detail. */
-s32 SceneMan_CreateModel(u8 *arg0, void *arg1, s32 arg2) {
+s32 SceneMan_CreateModel(SceneMan *self, void *arg1, s32 arg2) {
     f32 v[4] __attribute__((aligned(16)));
     void *r = DressedFieldModel_New(arg1, arg2);
-    ((SceneMan *)arg0)->unk18 = r;
+    self->unk18 = r;
     if (r == 0) {
         return 0;
     }
@@ -976,12 +976,12 @@ s32 SceneMan_CreateModel(u8 *arg0, void *arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" void SceneMan_Dress(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void SceneMan_Dress(SceneMan *, s32 arg1, s32 arg2, s32 arg3);
 /* Dresses the man of a scene as a player of a team in a part: pitcher, catcher, runner, coach, umpire. */
-extern "C" void SceneMan_Dress(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((SceneMan *)arg0)->unk8 = arg1;
-    ((SceneMan *)arg0)->unkC = arg3;
-    Vt317E60 *p = *(Vt317E60 **)(arg0 + 0x18);
+extern "C" void SceneMan_Dress(SceneMan *self, s32 arg1, s32 arg2, s32 arg3) {
+    self->unk8 = arg1;
+    self->unkC = arg3;
+    Vt317E60 *p = *(Vt317E60 **)((u8 *)self + 0x18);
     if (p != 0) {
         p->vf58();
     }
@@ -1057,7 +1057,7 @@ void *MatchCrew_GetFirstUmpire(void *);
 void *MatchCrew_GetSecondUmpire(void *);
 void *MatchCrew_GetThirdUmpire(void *);
 f32 *FieldScene_GetSpot(s32);
-extern u8 *gField;
+extern FieldPlay *gField;
 }
 /* Starts a motion of the common set from its first frame. */
 inline void startMotion_317E8C(Man_317E8C *self, s32 motion) {
@@ -1074,18 +1074,18 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
     s32 team = 0;
     u8 i;
     if (0 <= index && index <= 8) {
-        team = *(s32 *)(gMatch + 0x19EF4);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF4);
         for (i = 0; i < 40; i++) {
-            if (index == (*(Lineup_317E8C **)(gMatch + 0x19EF4))->e[i].num - 1) {
-                player = (*(Lineup_317E8C **)(gMatch + 0x19EF4))->men[(*(Lineup_317E8C **)(gMatch + 0x19EF4))->e[i].id].player;
+            if (index == (*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->e[i].num - 1) {
+                player = (*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->men[(*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->e[i].id].player;
                 break;
             }
         }
     } else if (15 <= index && index <= 18) {
         s32 base = index - 15;
-        if (((FieldPlay *)gField)->runner[base].from == 0) return 0;
-        team = *(s32 *)(gMatch + 0x19EF0);
-        player = *(void **)(gMatch + 0x19F40 + base * 0x18);
+        if (gField->runner[base].from == 0) return 0;
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
+        player = *(void **)(((u8 *)gMatch) + 0x19F40 + base * 0x18);
     }
     s32 kind;
     switch (index) {
@@ -1104,12 +1104,12 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
     case 9:
         kind = 8;
         player = MatchCrew_GetFirstCoach(mgr);
-        team = *(s32 *)(gMatch + 0x19EF0);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
         break;
     case 10:
         kind = 8;
         player = MatchCrew_GetThirdCoach(mgr);
-        team = *(s32 *)(gMatch + 0x19EF0);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
         break;
     case 11:
         kind = 6;
@@ -1135,12 +1135,12 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
         Vec_317E8C pos;
         if (index <= 8) {
             SceneMan_IsWayToDugoutClear(self, index);
-            pos = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.0f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
+            pos = Vec_317E8C(10.26739f * gField->fielder[index].x, 0.0f, 10.26739f * gField->fielder[index].z, 1.0f);
         } else if (index <= 14) {
             Spot_317E8C spot = *(Spot_317E8C *)FieldScene_GetSpot(index);
             pos = Vec_317E8C(*(f32 *)&spot.a, 0.0f, *(f32 *)&spot.b, 1.0f);
         } else if (index <= 18) {
-            pos = Vec_317E8C(10.26739f * *(f32 *)(gField + (index - 15) * 0xAC + 0x2234), 0.0f, 10.26739f * *(f32 *)(gField + (index - 15) * 0xAC + 0x2238), 1.0f);
+            pos = Vec_317E8C(10.26739f * *(f32 *)(((u8 *)gField) + (index - 15) * 0xAC + 0x2234), 0.0f, 10.26739f * *(f32 *)(((u8 *)gField) + (index - 15) * 0xAC + 0x2238), 1.0f);
         }
         Model_SetPosition(self->model, &pos);
     }
@@ -1194,7 +1194,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
         Vec_317E8C from(target.x, 0.5f, 0.0f, 1.0f);
         Vec_317E8C to;
         if (index >= 0) {
-            to = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.5f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
+            to = Vec_317E8C(10.26739f * gField->fielder[index].x, 0.5f, 10.26739f * gField->fielder[index].z, 1.0f);
         } else {
             to = Vec_317E8C(*(Vec_317E8C *)Model_GetPosition(self->model));
             to.y += 0.5f;
@@ -1207,7 +1207,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
             Plane_MakeFromPoints(&left, &Vec_317E8C(0.0f, 0.0f, 0.0f, 1.0f), &Vec_317E8C(0.0f, 10.0f, 0.0f, 1.0f), &Vec_317E8C(-199.13625f, 0.0f, -199.13625f, 1.0f));
             if (Plane_GetDistance(&to, &right) < 0.0f && Plane_GetDistance(&to, &left) < 0.0f) inside = 1;
             if (!inside && index >= 0) {
-                f32 *at = (f32 *)(gField + index * 0x150 + 0x2C8);
+                f32 *at = (f32 *)(((u8 *)gField) + index * 0x150 + 0x2C8);
                 if (at[0] < 0.0f) {
                     at[0] = at[1];
                 } else {
@@ -1225,9 +1225,9 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
 
 #pragma cplusplus on
 /* Shows or hides the man of a scene. */
-extern "C" void SceneMan_SetVisible(u8 *arg0, s32 arg1) {
-    ((SceneMan *)arg0)->unk10 = arg1;
-    (*(V3186A8 **)(arg0 + 0x18))->vf10(arg1 & 0xFF);
+extern "C" void SceneMan_SetVisible(SceneMan *self, s32 arg1) {
+    self->unk10 = arg1;
+    (*(V3186A8 **)((u8 *)self + 0x18))->vf10(arg1 & 0xFF);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1278,10 +1278,10 @@ extern "C" void SceneMan_Update(Man_317E8C *self) {
 #pragma cplusplus reset
 
 /* Hides the man of a scene when he is out of the picture. */
-void SceneMan_UpdateClipping(u8 *arg0) {
-    if (((SceneMan *)arg0)->unk10 != 0) {
-        if (((SceneMan *)arg0)->unk60 != 0) {
-            SceneMan_ClipModel(arg0, ((SceneMan *)arg0)->unk18);
+void SceneMan_UpdateClipping(SceneMan *self) {
+    if (self->unk10 != 0) {
+        if (self->unk60 != 0) {
+            SceneMan_ClipModel((u8 *)self, self->unk18);
             return;
         }
     }
@@ -1394,15 +1394,15 @@ extern "C" void SceneMan_UpdateWalk(void *arg0) {
 
 #pragma cplusplus on
 /* Gives the man of a scene one of the numbered motions. */
-extern "C" void SceneMan_StartMotion(u8 *arg0, s32 arg1, s32 arg2, f32 arg3) {
-    DressedFieldModel_SetMotion(((SceneMan *)arg0)->unk18);
-    Anim_SetFrame((u8 *)((SceneMan *)arg0)->unk18 + 0x250, 0, 2, 0.0f);
-    (*(V318EC0 **)(arg0 + 0x18))->v5C(1);
-    ((SceneMan *)arg0)->unk50 = arg3;
+extern "C" void SceneMan_StartMotion(SceneMan *self, s32 arg1, s32 arg2, f32 arg3) {
+    DressedFieldModel_SetMotion(self->unk18);
+    Anim_SetFrame((u8 *)self->unk18 + 0x250, 0, 2, 0.0f);
+    (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+    self->unk50 = arg3;
     if (arg2 != 0) {
-        ((SceneMan *)arg0)->unk58 = 1;
+        self->unk58 = 1;
     } else {
-        ((SceneMan *)arg0)->unk58 = 0;
+        self->unk58 = 0;
     }
 }
 
@@ -1422,15 +1422,15 @@ extern "C" void SceneMan_StartClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Puts the man of a scene in a place of the scene, standing if asked. */
-extern "C" void SceneMan_SetPosition(u8 *arg0, void *arg1, s32 arg2) {
-    ((void (*)(void *))Model_SetPosition)(((SceneMan *)arg0)->unk18);
+extern "C" void SceneMan_SetPosition(SceneMan *self, void *arg1, s32 arg2) {
+    ((void (*)(void *))Model_SetPosition)(self->unk18);
     if (arg2 != 0) {
-        ((void (*)(void *, s32))DressedFieldModel_SetMotion)(((SceneMan *)arg0)->unk18, 0x13);
-        Anim_SetFrame((u8 *)((SceneMan *)arg0)->unk18 + 0x250, 0, 2, 0.0f);
-        (*(V318EC0 **)(arg0 + 0x18))->v5C(1);
-        ((SceneMan *)arg0)->unk50 = 1.0f;
-        ((SceneMan *)arg0)->unk58 = 0;
-        (*(V318EC0 **)(arg0 + 0x18))->v5C(1);
+        ((void (*)(void *, s32))DressedFieldModel_SetMotion)(self->unk18, 0x13);
+        Anim_SetFrame((u8 *)self->unk18 + 0x250, 0, 2, 0.0f);
+        (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+        self->unk50 = 1.0f;
+        self->unk58 = 0;
+        (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
     }
 }
 
@@ -1457,10 +1457,10 @@ extern "C" void SceneMan_GetPosition(f32 *arg0, u8 *arg1) {
 }
 
 /* Turns the man of a scene at once towards a place. */
-extern "C" void SceneMan_FacePlace(u8 *arg0, void *arg1) {
+extern "C" void SceneMan_FacePlace(SceneMan *self, void *arg1) {
     f32 v[4] __attribute__((aligned(16)));
     f32 o[4] __attribute__((aligned(16)));
-    f32 *p = Model_GetPosition(((SceneMan *)arg0)->unk18);
+    f32 *p = Model_GetPosition(self->unk18);
     Vec_Subtract(v, arg1, p);
     f32 a = v[2];
     f32 b = v[0];
@@ -1469,8 +1469,8 @@ extern "C" void SceneMan_FacePlace(u8 *arg0, void *arg1) {
     o[1] = r;
     o[2] = 0.0f;
     o[3] = 1.0f;
-    Model_SetRotation(((SceneMan *)arg0)->unk18, o);
-    (*(V318EC0 **)(arg0 + 0x18))->v5C(1);
+    Model_SetRotation(self->unk18, o);
+    (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
 }
 #pragma cplusplus reset
 
@@ -1548,8 +1548,8 @@ extern s32 DressedFieldModel_GetMotionLength(u8 *arg0);
 extern s32 DressedFieldModel_AdvanceMotion(u8 *arg0, f32 arg2, int arg1);
 extern int Random_GetBelow_8005F600(int);
 /* Moves the motion of the man of a scene on by chance, so that not all move alike. */
-void SceneMan_SkipRandomFrames(u8 *arg0) {
-    DressedFieldModel_AdvanceMotion((u8 *)((SceneMan *)arg0)->unk18, (f32)(u32)Random_GetBelow_8005F600(DressedFieldModel_GetMotionLength((u8 *)((SceneMan *)arg0)->unk18)), 1);
+void SceneMan_SkipRandomFrames(SceneMan *self) {
+    DressedFieldModel_AdvanceMotion((u8 *)self->unk18, (f32)(u32)Random_GetBelow_8005F600(DressedFieldModel_GetMotionLength((u8 *)self->unk18)), 1);
 }
 /* Turns him on the spot until he faces a place. */
 #pragma cplusplus on
@@ -1591,8 +1591,8 @@ extern "C" void SceneMan_TurnTo(void *arg0, const Vec_317E8C *__restrict goal) {
 /* Shows a model only if it falls inside the picture, with a margin. */
 extern "C" void SceneMan_ClipModel(void *arg0, void *arg1) {
     Model_317E8C *model = (Model_317E8C *)arg1;
-    f32 width = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ECC);
-    f32 height = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ED0);
+    f32 width = Engine_GetGraphics()->width;
+    f32 height = Engine_GetGraphics()->height;
     Vec_317E8C pos;
     Vec_317E8C screen;
     pos = *(Vec_317E8C *)Model_GetPosition(model);

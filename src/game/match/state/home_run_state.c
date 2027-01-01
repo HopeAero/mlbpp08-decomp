@@ -1156,7 +1156,7 @@ void HomeRunState_RunRound(u8 *arg0) {
 void HomeRunState_StartRound(u8 *arg0) {
     extern u8 *gMatch;
     void HomeRunState_NextStep(void *);
-    ((MatchState *)gMatch)->unk2C = 0;
+    ((MatchState *)gMatch)->isStepDone = 0;
     ((MatchState *)gMatch)->unk2B = 1;
     ((MatchState *)gMatch)->unk3C = 0;
     Sound_PlayEffect(Engine_GetSound(), 0x3C03);
@@ -1183,8 +1183,8 @@ void HomeRunState_SetLevelStep(s32 *arg0, s32 arg1, s32 arg2);
 void HomeRunState_UpdateAtBat(u8 *self) {
     if (((MatchState *)gMatch)->unk22 == 0) {
         AtBat_Update();
-        if (((MatchState *)gMatch)->unk2C != 0) {
-            ((MatchState *)gMatch)->unk2C = 0;
+        if (((MatchState *)gMatch)->isStepDone != 0) {
+            ((MatchState *)gMatch)->isStepDone = 0;
             ((MatchState *)gMatch)->unk2B = 2;
             Match_RefreshPlace();
             lbl_1_bss_1E138[0] = 2;
@@ -1233,7 +1233,7 @@ void HomeRunState_EndTurn(u8 *arg0) {
         } else {
             *(s32 *)(arg0 + 0x44) = 0x28;
         }
-        ((MatchState *)gMatch)->unk24 = 0;
+        ((MatchState *)gMatch)->pauseChoice = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x40F);
         HomeRunState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 1, 3);
     } else {
@@ -1275,8 +1275,8 @@ void HomeRunState_StartFieldPlay(u8 *arg0)
 {
     void PlayTask_LaunchPlay(void);
     void HomeRunState_NextStep(void *);
-    ((MatchState *)gMatch)->unk3C8 = 4;
-    ((MatchState *)gMatch)->unk3CA = 0;
+    ((MatchState *)gMatch)->phase = 4;
+    ((MatchState *)gMatch)->step = 0;
     PlayTask_LaunchPlay();
     HomeRunState_NextStep(arg0 + 0x3AA8);
 }
@@ -1298,8 +1298,8 @@ u32 __cvt_fp2unsigned(f32);
 void HomeRunState_CountHomeRun(u8 *self) {
     u32 t;
 
-    if (((MatchState *)gMatch)->unk2C != 0) {
-        ((MatchState *)gMatch)->unk2C = 0;
+    if (((MatchState *)gMatch)->isStepDone != 0) {
+        ((MatchState *)gMatch)->isStepDone = 0;
         if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
             if (++*(u16 *)(gAtBat + 0x37C0E) > *(u16 *)(gAtBat + 0x37C0A)) {
                 *(u16 *)(gAtBat + 0x37C0A) = *(u16 *)(gAtBat + 0x37C0E);
@@ -1491,7 +1491,7 @@ void HomeRunState_WaitEndFade(u8 *arg0)
 {
     void HomeRunState_NextStep(void *);
     if (Fade_IsRunning() == 0) {
-        ((MatchState *)gMatch)->unk3CA = 0;
+        ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         HomeRunState_NextStep(arg0 + 0x3aa8);
@@ -1638,7 +1638,7 @@ extern "C" void HomeRunState_SwitchBatterSide(u8 *self) {
         Match_ResumeFromPause();
         *(s32 *)(self + 0x44) = 0xA;
         HomeRunState_SetStep((s32 *)(self + 0x3AA8), 2);
-    } else if (((MatchState *)gMatch)->unk24 != 0) {
+    } else if (((MatchState *)gMatch)->pauseChoice != 0) {
         HomeRunState_SetStep((s32 *)(self + 0x3AA8), 3);
     }
     if ((u8)Player_GetBattingSide((void *)((MatchState *)gMatch)->batter.who) != 2) return;
@@ -1698,8 +1698,8 @@ void HomeRunState_FadeOutPause(u8 *arg0)
 /* Waits until the picture is covered (home runs). */
 void HomeRunState_WaitPauseFade(u8 *arg0) {
     if (Fade_IsRunning() == 0) {
-        ((MatchState *)gMatch)->unk3C8 = 9;
-        ((MatchState *)gMatch)->unk3CA = 0;
+        ((MatchState *)gMatch)->phase = 9;
+        ((MatchState *)gMatch)->step = 0;
         lbl_1_bss_1E138[0] = 1;
         *(s32 *)(arg0 + 0x44) = 1;
         HomeRunState_NextStep(arg0 + 0x3AA8);
@@ -1723,7 +1723,7 @@ void HomeRunState_ClosePauseViews(u8 *arg0) {
 #pragma dont_inline on
 /* Leaves if the player quit; otherwise goes to the chosen screen (home runs). */
 void HomeRunState_ChoosePauseExit(u8 *arg0) {
-    if (((MatchState *)gMatch)->unk24 == 2) {
+    if (((MatchState *)gMatch)->pauseChoice == 2) {
         PauseMenu_Close(*(void **)(arg0 + 0x54));
         HomeRunState_SetStep((s32 *)(arg0 + 0x3AA8), 0x10);
     } else {

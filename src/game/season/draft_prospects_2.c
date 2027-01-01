@@ -754,7 +754,7 @@ void *AllStarVotesPanel_New(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline off
 #pragma cplusplus on
 class V5E38B4 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
-static inline void p5E38B4(void *o, s32 a, s32 b) { ((V5E38B4 *)o)->v3C(a, b); }
+static inline void p5E38B4(V5E38B4 *self, s32 a, s32 b) { self->v3C(a, b); }
 #pragma cplusplus reset
 typedef struct { u32 a, b, c; } T5E38B4;
 typedef struct { s16 x, y; } P5E38B4;
@@ -875,8 +875,8 @@ const f32 lbl_1_rodata_3D828[2] = { 0.0f, 0.0f };
 #pragma dont_inline off
 #pragma cplusplus on
 class V5E3D94 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
-static inline void s5E3D94(void *o, s32 a) { ((V5E3D94 *)o)->v10(a); }
-static inline void p5E3D94(void *o, s32 a, s32 b) { ((V5E3D94 *)o)->v3C(a, b); }
+static inline void s5E3D94(V5E3D94 *self, s32 a) { self->v10(a); }
+static inline void p5E3D94(V5E3D94 *self, s32 a, s32 b) { self->v3C(a, b); }
 #pragma cplusplus reset
 extern s32 lbl_1_data_152098[][8];
 extern const f32 lbl_1_rodata_3D828[2];

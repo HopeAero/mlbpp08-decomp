@@ -51,13 +51,13 @@ typedef struct SideChangeScene {
     /* 0048 */ s32 unk48;
     u8 pad4C[0x4];
     /* 0050 */ s32 unk50;
-    /* 0054 */ void *unk54;
+    /* 0054 */ void *scene;
     u8 pad58[0x19B0];
     /* 1A08 */ u8 unk1A08;
     u8 pad1A09[0x3];
     /* 1A0C */ u32 unk1A0C;
     /* 1A10 */ u32 unk1A10;
-    /* 1A14 */ void *unk1A14;
+    /* 1A14 */ void *sceneMan;
     u8 pad1A18[0x48];
     /* 1A60 */ s32 unk1A60;
     u8 pad1A64[0x8C];
@@ -114,9 +114,9 @@ extern void FileList_AddFile(void *, s32);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -454,7 +454,7 @@ void SideChangeScene_CopyPoint(f32 *__restrict, f32 *__restrict);
 int fn_1_2AA624(int *);
 void SideChangeScene_StartVoices(void);
 void SideChangeScene_CreateMen(u8 *);
-extern u8 *gField;
+extern FieldPlay *gField;
 typedef struct { f32 x, y, z, w; } Vec_2AA25C;
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) VecS_2AA25C;
 typedef Vec_2AA25C VecT_2AA25C __attribute__((aligned(16)));
@@ -505,22 +505,22 @@ void SideChangeScene_Build(Scene_2AA25C *self) {
     Math_CopyVec4_F118(&self->lookAtB, Math_SetVec4(&pos.x, 10.26739f * at.x, 0.0f, 10.26739f * at.y));
     SideChangeScene_CopyPoint(&at.x, Ballpark_GetBattingDugout(Stadium_Get()));
     Math_CopyVec4_F118(&self->lookAtA, Math_SetVec4(&pos2.x, 10.26739f * at.x, 0.0f, 10.26739f * at.y));
-    if (((MatchState *)gMatch)->unk3B3 != 0) {
+    if (gMatch->unk3B3 != 0) {
         Replay_CloseSign(Replay_Get());
-        ((MatchState *)gMatch)->unk3B3 = 0;
+        gMatch->unk3B3 = 0;
     }
-    if (Match_IsSuccessMode() == 0 && ((((MatchState *)gMatch)->inning == 7 && ((MatchState *)gMatch)->bottom == 0) || (((MatchState *)gMatch)->inning == 0xE && ((MatchState *)gMatch)->bottom == 0))) {
+    if (Match_IsSuccessMode() == 0 && ((gMatch->inning == 7 && gMatch->bottom == 0) || (gMatch->inning == 0xE && gMatch->bottom == 0))) {
         SideChangeCamera_StartHomeStands(self->camera);
         self->length = 0x99C;
         if (Stadium_Get() != 0) Ballpark_SetCrowdMood(Stadium_Get(), 10);
-    } else if (((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->bottom == 0) {
+    } else if (gMatch->inning == 1 && gMatch->bottom == 0) {
         SideChangeCamera_SetShot(self->camera, 9);
         self->length = 0x348;
         self->mode = 1;
     } else {
         self->length = 0x168;
         cameraSet = 0;
-        if (((FieldPlay *)gField)->unk10 == 0 && Rand_Range(3) == 0) {
+        if (gField->unk10 == 0 && Rand_Range(3) == 0) {
             if (Rand_Range(1) == 0) {
                 SideChangeCamera_StartRecorded(self->camera);
                 self->mode = 4;
@@ -532,16 +532,16 @@ void SideChangeScene_Build(Scene_2AA25C *self) {
                 SideChangeCamera_StartMound(self->camera, &target.x);
             }
             cameraSet = 1;
-        } else if (((FieldPlay *)gField)->unk22 != 0 && Rand_Range(3) == 0) {
+        } else if (gField->unk22 != 0 && Rand_Range(3) == 0) {
             Point_2AA25C from;
-            man = ((FieldPlay *)gField)->firstHolder - 1;
+            man = gField->firstHolder - 1;
             if (man < 0) man = 0;
             from = *(Point_2AA25C *)Ballpark_GetFieldingDugout(Stadium_Get());
-            if (SideChangeCamera_StartFollow(self->camera, man, &self->lookAtB.x, SideChangeScene_GetDistance(((FieldPlay *)gField)->fielder[man].x, ((FieldPlay *)gField)->fielder[man].z, from.x, from.y)) != 0) {
+            if (SideChangeCamera_StartFollow(self->camera, man, &self->lookAtB.x, SideChangeScene_GetDistance(gField->fielder[man].x, gField->fielder[man].z, from.x, from.y)) != 0) {
                 self->mode = 3;
                 cameraSet = 1;
             }
-        } else if (((MatchState *)gMatch)->bottom != 0 && ((MatchState *)gMatch)->inning % 3 == 0 && Rand_Range(3) != 0) {
+        } else if (gMatch->bottom != 0 && gMatch->inning % 3 == 0 && Rand_Range(3) != 0) {
             SideChangeCamera_SetRandomShot(self->camera);
             cameraSet = 1;
         }
@@ -549,7 +549,7 @@ void SideChangeScene_Build(Scene_2AA25C *self) {
     }
     self->shadows = ModelDetail_Create(self);
     ModelDetail_SetCamera(self->shadows, self->unk58);
-    ((MatchState *)gMatch)->unk5F = 0;
+    gMatch->unk5F = 0;
     SideChangeScene_OpenBoard((u8 *)self);
     ((void (*)(void *))SideChangeScene_StartVoices)(self);
     SideChangeScene_CreateMen((u8 *)self);
@@ -570,7 +570,7 @@ void SideChangeScene_CreateMen(u8 *self) {
     void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1);
     void SideChangeScene_PlaceFielders(u8 *arg0);
     void SceneMan_SetVisible(void *, s32);
-    extern u8 *gField;
+    extern FieldPlay *gField;
     void ModelDetail_AddModel(void *, void *);
     s32 SceneMan_CreateModel(void *, void *, s32);
     void SceneMan_Create(void *);
@@ -604,7 +604,7 @@ void SideChangeScene_CreateMen(u8 *self) {
         ((s32 (*)())SceneMan_SetVisible)(((void **)(self + 0x1A14))[i], 0);
         ((void (*)(void *, s32))ModelDetail_AddModel)(((SideChangeScene *)self)->unk1B08, fn_1_2AA894(((void **)(self + 0x1A14))[i]));
     }
-    if (((MatchState *)gMatch)->unk2B == 1) {
+    if (gMatch->unk2B == 1) {
         for (j = 0; j < 9; j++) {
             V2AA640 v __attribute__((aligned(16))) = *((V2AA640 *(*)(s32))FieldScene_GetSpot)(j);
             if (v.x != 0.0f) {
@@ -613,8 +613,8 @@ void SideChangeScene_CreateMen(u8 *self) {
             if (v.y != 0.0f) {
                 v.y /= 10.26739f;
             }
-            ((FieldPlay *)gField)->fielder[j].x = v.x;
-            ((FieldPlay *)gField)->fielder[j].z = v.y;
+            gField->fielder[j].x = v.x;
+            gField->fielder[j].z = v.y;
         }
         ((void (*)(void))Bases_PlaceRunners)();
     }
@@ -647,11 +647,11 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
     for (i = 0, off = 0; i <= 8; i++, off += 0x150, p += 4) {
         SceneMan_SetupMember(*(void **)(p + 0x1A14), i, 0, 1);
         if (SideChangeScene_CanWalkToDugout(arg0, i) != 0) {
-            e = gField + off;
+            e = ((u8 *)gField) + off;
             SceneMan_SetPosition(*(void **)(p + 0x1A14), Math_SetVec4(a, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
             SceneMan_WalkTo(*(void **)(p + 0x1A14), arg0 + 0x1AF0, 1, 0);
         } else {
-            e = gField + off;
+            e = ((u8 *)gField) + off;
             SceneMan_SetPosition(*(void **)(p + 0x1A14), Math_SetVec4(b, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
             SceneMan_WalkTo(*(void **)(p + 0x1A14), Math_SetVec4(c, 0.0f, 0.0f, 0.0f), 1, 0);
         }
@@ -659,7 +659,7 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
         fn_1_2AAA20(*(int **)(p + 0x1A14));
         SceneMan_SetVisible(*(void **)(p + 0x1A14), 1);
     }
-    SceneMan_WalkTo(((SideChangeScene *)arg0)->unk1A14, arg0 + 0x1AF0, 0, 0);
+    SceneMan_WalkTo(((SideChangeScene *)arg0)->sceneMan, arg0 + 0x1AF0, 0, 0);
 }
 
 extern void *MatchCrew_GetFirstCoach(void *);
@@ -682,8 +682,8 @@ void BatModel_SetType(void *, u8);
 /* who bats and runs: four entries in the game's data */
 typedef struct Runner_2AAA2C { u8 team; u8 pad1[7]; void *who; u8 padC[0xC]; } Runner_2AAA2C;
 typedef struct Place_2AAA2C { f32 x, z; u8 pad8[0xA4]; } Place_2AAA2C;
-#define RUNNER_2AAA2C(n) ((Runner_2AAA2C *)(gMatch + 0x19F38))[n]
-#define PLACE_2AAA2C(n) ((Place_2AAA2C *)(gField + 0x2234))[n]
+#define RUNNER_2AAA2C(n) ((Runner_2AAA2C *)(((u8 *)gMatch) + 0x19F38))[n]
+#define PLACE_2AAA2C(n) ((Place_2AAA2C *)(((u8 *)gField) + 0x2234))[n]
 /* kind of man for each fielding position (pitcher, catcher, the rest), as SceneMan_Dress takes it; nothing reads it in the game */
 #pragma force_active on
 const s32 lbl_1_rodata_23AEC[9] = { 2, 3, 5, 5, 5, 5, 5, 5, 5 };
@@ -698,7 +698,7 @@ extern "C" void FieldScene_PlaceBatterAndRunners(Scene_2AA25C *self) {
     s32 i;
     s32 j;
     for (i = 9, j = 0; i <= 12; i++, j++) {
-        SceneMan_Dress(self->man[i], 4, (void *)((MatchState *)gMatch)->teams[0], (s32)RUNNER_2AAA2C(j).who);
+        SceneMan_Dress(self->man[i], 4, (void *)gMatch->teams[0], (s32)RUNNER_2AAA2C(j).who);
         if (RUNNER_2AAA2C(j).team != 0xFF) {
             if (self->mode == 4 && i == 9) {
                 SceneMan_StartClip(self->man[9], 0xBE0, 0x40000024, 0);
@@ -785,7 +785,7 @@ void SideChangeScene_PlaceCoaches(u8 *arg0, void *arg1) {
     look[1] = (s32)MatchCrew_GetThirdCoach(arg1);
     for (i = 13, j = 0; i <= 14; i++, j++) {
         SceneMan_SetPosition(self->man[i], Math_SetVec4(&pos.x, 10.26739f * place[j][0], 0.0f, 10.26739f * place[j][1]), 1);
-        SceneMan_Dress(self->man[i], 8, (void *)((MatchState *)gMatch)->teams[0], look[j]);
+        SceneMan_Dress(self->man[i], 8, (void *)gMatch->teams[0], look[j]);
         SceneMan_WalkTo(self->man[i], &self->lookAtA, 1, 0);
         SceneMan_SkipRandomFrames(self->man[i]);
         SceneMan_SetVisible(self->man[i], 1);
@@ -810,7 +810,7 @@ s32 SideChangeScene_CanWalkToDugout(u8 *arg0, u8 arg1) {
     u8 *man;
     if (StadiumMesh_Get() != 0) {
         Math_SetVec4(&from.x, self->lookAtB.x, 0.5f, self->lookAtB.z);
-        man = gField + arg1 * 0x150;
+        man = ((u8 *)gField) + arg1 * 0x150;
         Math_SetVec4(&to.x, 10.26739f * *(f32 *)(man + 0x2C8), 0.5f, 10.26739f * *(f32 *)(man + 0x2CC));
         if (StadiumMesh_IsBlocked(StadiumMesh_Get(), &from, &to) != 0) {
             fair = 0;
@@ -820,7 +820,7 @@ s32 SideChangeScene_CanWalkToDugout(u8 *arg0, u8 arg1) {
             Plane_MakeFromPoints(&left, Math_SetVec4(&d.x, 0.0f, 0.0f, 0.0f), Math_SetVec4(&e.x, 0.0f, 10.0f, 0.0f), Math_SetVec4(&f.x, -199.13625f, 0.0f, -199.13625f));
             if (Plane_GetDistance(&to, &right) < 0.0f && Plane_GetDistance(&to, &left) < 0.0f) fair = 1;
             if (fair == 0) {
-                u8 *him = gField + arg1 * 0x150;
+                u8 *him = ((u8 *)gField) + arg1 * 0x150;
                 if (*(f32 *)(him + 0x2C8) < 0.0f) *(f32 *)(him + 0x2C8) = *(f32 *)(him + 0x2CC);
                 else *(f32 *)(him + 0x2C8) = -*(f32 *)(him + 0x2CC);
             }
@@ -920,7 +920,7 @@ void SideChangeScene_PlaceForPlay(Scene_2AA25C *self) {
     s32 j;
     s32 k;
     for (i = 0; i <= 8; i++) {
-        SceneMan_Dress(self->man[i], 5, (void *)((MatchState *)gMatch)->teams[0], (s32)FieldScene_FindFielder(self, (void *)((MatchState *)gMatch)->teams[0], i));
+        SceneMan_Dress(self->man[i], 5, (void *)gMatch->teams[0], (s32)FieldScene_FindFielder(self, (void *)gMatch->teams[0], i));
         at = *(Vec_2AA25C *)FieldScene_GetSpot(i);
         SceneMan_SetVisible(self->man[i], 1);
         fn_1_2AAE50((int *)self->man[i], 0);
@@ -1077,18 +1077,19 @@ void SideChangeScene_UpdatePitcherView(Scene_2AA25C *self) {
 
 /* Ends the scene of the change of sides by time or by a button, but waits for the commentators. */
 void SideChangeScene_CheckEnd(u8 *arg0) {
-    if (((SideChangeScene *)arg0)->unk38 == 5) {
-        if (((SideChangeScene *)arg0)->unk1A10 >= ((SideChangeScene *)arg0)->unk1A0C) {
-            s32 v = ((SideChangeScene *)arg0)->unk1A60;
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    if (self->unk38 == 5) {
+        if (self->unk1A10 >= self->unk1A0C) {
+            s32 v = self->unk1A60;
             if (v != 2 && v != 4 && CommentaryTask_Get() != 0 && CommentaryTask_GetFramesLeft(CommentaryTask_Get()) != 0) {
-                *(s32 *)(arg0 + 0x1A10) = (s32)((SideChangeScene *)arg0)->unk1A0C;
+                *(s32 *)((u8 *)self + 0x1A10) = (s32)self->unk1A0C;
                 return;
             }
             Fade_CoverWith(10, 0, 0, 0);
-            ((SideChangeScene *)arg0)->unk38 = 6;
+            self->unk38 = 6;
         }
-        if (((SideChangeScene *)arg0)->unk1A08 != 0 || ((SideChangeScene *)arg0)->unk38 == 6) {
-            SideChangeScene_StopSounds(arg0);
+        if (self->unk1A08 != 0 || self->unk38 == 6) {
+            SideChangeScene_StopSounds((u8 *)self);
         }
     }
 }
@@ -1098,8 +1099,9 @@ extern void Announcer_OpenSideChange(void *);
 
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
-    SideChangeCamera_Apply(arg0 + 0x1A70, Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
-    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    SideChangeCamera_Apply((u8 *)self + 0x1A70, Scene_GetCamera(self->scene, 0));
+    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->scene, 0));
 }
 
 /* Starts the commentary and the music of the change of sides. */
@@ -1127,7 +1129,7 @@ void SideChangeScene_StopSounds(void *arg0) {
     }
     Sound_PlayEffect(Engine_GetSound(), 0x410);
     if (((u8 *)arg0)[0x1A08] != 0) {
-        u8 *p = gMatch;
+        u8 *p = ((u8 *)gMatch);
         if (p[0] == 7 || p[0] == 0xE) {
             if (p[2] == 0 && Match_IsRealMatch() != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x408);
@@ -1142,15 +1144,16 @@ extern void *FieldScene_Destroy(void *, s32);
 extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
     arg0->vf34();
     if (Fade_IsRunning() == 0) {
-        fn_80044A08(Engine_GetGraphics(), 0);
+        Gfx_SetFrameMode(Engine_GetGraphics(), 0);
         arg0->f38 = 7;
     }
 }
 #pragma cplusplus reset
 /* Opens the board shown over the change of sides. */
 void SideChangeScene_OpenBoard(u8 *arg0) {
-    if (((SideChangeScene *)arg0)->inningBreakBoard == 0) {
-        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, (void *)(((SideChangeScene *)arg0)->unk50));
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    if (self->inningBreakBoard == 0) {
+        *(void **)((u8 *)self + 0x1B10) = InningBreakBoard_New((u8 *)self, (void *)(self->unk50));
     }
 }
 

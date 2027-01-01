@@ -412,23 +412,23 @@ void SeasonPictureFrame_SetLeaving(void *arg0, s32 arg1) {
 
 extern void SeasonPictureBand_StartMove(s32, s32);
 
-void SeasonPictureFrame_StartSides(void *arg0, s32 arg1) {
-    SeasonPictureBand_StartMove(((SeasonPictureFrame *)arg0)->unk38, arg1);
-    SeasonPictureBand_StartMove(((SeasonPictureFrame *)arg0)->unk3C, arg1);
+void SeasonPictureFrame_StartSides(SeasonPictureFrame *self, s32 arg1) {
+    SeasonPictureBand_StartMove(self->unk38, arg1);
+    SeasonPictureBand_StartMove(self->unk3C, arg1);
 }
 
-s32 SeasonPictureFrame_UpdateSides(u8 *arg0) {
-    s32 a = SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk38);
-    s32 b = SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk3C);
+s32 SeasonPictureFrame_UpdateSides(SeasonPictureFrame *self) {
+    s32 a = SeasonPictureBand_UpdateMove(self->unk38);
+    s32 b = SeasonPictureBand_UpdateMove(self->unk3C);
     return a != 0 || b != 0;
 }
 
-void SeasonPictureFrame_StartLine(void *arg0, s32 arg1) {
-    ((void (*)(s32))SeasonPictureBand_StartMove)(((SeasonPictureFrame *)arg0)->unk40);
+void SeasonPictureFrame_StartLine(SeasonPictureFrame *self, s32 arg1) {
+    ((void (*)(s32))SeasonPictureBand_StartMove)(self->unk40);
 }
 
-void SeasonPictureFrame_UpdateLine(void *arg0) {
-    SeasonPictureBand_UpdateMove(((SeasonPictureFrame *)arg0)->unk40);
+void SeasonPictureFrame_UpdateLine(SeasonPictureFrame *self) {
+    SeasonPictureBand_UpdateMove(self->unk40);
 }
 
 void fn_1_5EBB88(s32 *arg0) {

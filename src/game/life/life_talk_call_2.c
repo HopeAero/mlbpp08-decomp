@@ -741,7 +741,7 @@ void *LifeItemList_Init(void *arg0) {
     return arg0;
 }
 
-int LifeItemList_Clear(void *);
+int LifeItemList_Clear(LifeItemList *);
 void *LifeItemList_DestroyBlock(void *, s32);
 /* Empties the list of articles that help to rest and deletes it. */
 void *LifeItemList_DestroyBase(void *arg0, int arg1) {
@@ -758,19 +758,19 @@ void *LifeItemList_DestroyBase(void *arg0, int arg1) {
 
 #pragma cplusplus on
 /* Empties the list of articles that help to rest. */
-extern "C" int LifeItemList_Clear(void *arg0) {
+extern "C" int LifeItemList_Clear(LifeItemList *self) {
     VObj45D900 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj45D900 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VObj45D900 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeItemList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeItemList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((LifeItemList *)arg0)->unk4 = 0;
-    ((LifeItemList *)arg0)->unk8 = 1;
-    ((LifeItemList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -793,6 +793,7 @@ int IdList_Append(void *__restrict p, u16 *__restrict arg1) {
 
 /* Makes room for more entries in a list of player numbers. */
 int IdList_AddBlock(void *arg0) {
+    IdList *self = (IdList *)arg0;
     void *node = Memory_NewInHeap(0x8c, 1);
     if (node != 0) {
         node = IdList_InitBlock(node);
@@ -800,21 +801,22 @@ int IdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((IdList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((IdList *)arg0)->unk18 + 4) = node;
-    ((IdList *)arg0)->unk18 = node;
-    ((IdList *)arg0)->unk8 += 1;
-    ((IdList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13A84C[];
 /* Prepares a new part of the list of articles that help to rest. */
 void LifeItemList_InitBlock(void *arg0) {
-    ((LifeItemList *)arg0)->vtable = ((u32 *)lbl_1_data_13A84C);
-    ((LifeItemList *)arg0)->unk8 = (s32)arg0;
-    ((LifeItemList *)arg0)->unk4 = (s32)arg0;
+    LifeItemList *self = (LifeItemList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_13A84C);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
 }
 
 #pragma cplusplus on

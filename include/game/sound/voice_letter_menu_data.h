@@ -11,7 +11,7 @@ typedef struct VoiceLetterMenu {
     /* 293C */ u8 unk293C;
     u8 pad293D[0x7];
     /* 2944 */ s32 unk2944;
-    /* 2948 */ void *unk2948;
+    /* 2948 */ void *stretchFrame;
     /* 294C */ void *unk294C;
     u8 pad2950[0x370];
     /* 2CC0 */ void *unk2CC0;

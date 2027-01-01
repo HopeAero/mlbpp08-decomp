@@ -1612,13 +1612,6 @@ u32 BracketScreen_AreSimulatedGamesDone(u8 *arg0) {
     return ((u32 (*)(u8 *))DaySimulator_AreGamesDone)(*(u8 **)(arg0 + 0x7ec));
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
 extern s32 Season_GetWeekday(void *);
 #pragma cplusplus on
 /* Writes the date and the round on the bracket screen. */

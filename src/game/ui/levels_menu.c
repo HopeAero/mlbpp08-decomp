@@ -785,17 +785,17 @@ extern "C" void LevelsMenu_BuildStep(void *arg0) {
 }
 
 /* Puts the help of the buttons on the majors and minors screen. */
-extern "C" void LevelsMenu_BuildHelpBar(u8 *arg0) {
-    if (Match_IsSeasonMode() != 0 && ((LevelsMenu *)arg0)->unk2D48 == 0) {
+extern "C" void LevelsMenu_BuildHelpBar(LevelsMenu *self) {
+    if (Match_IsSeasonMode() != 0 && self->exporting == 0) {
         Season_GetCalendar();
         if (Season_IsSeptember() != 0) {
-            Screen_ClearHelpBar(arg0);
-            SeasonScreen_AddConfiguredHelpButtons(arg0, SeasonHelpSet_GetSeptemberLevels());
-            Screen_FinishHelpBar(arg0);
+            Screen_ClearHelpBar((u8 *)self);
+            SeasonScreen_AddConfiguredHelpButtons((u8 *)self, SeasonHelpSet_GetSeptemberLevels());
+            Screen_FinishHelpBar((u8 *)self);
             return;
         }
     }
-    SeasonScreen_BuildSceneHelp(arg0);
+    SeasonScreen_BuildSceneHelp((u8 *)self);
 }
 
 /* Updates the roster level screen and runs its active input state. */
@@ -910,7 +910,7 @@ extern "C" void LevelsMenu_MoveCursor(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
+        if (((LevelsMenu *)arg0)->exporting == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);
@@ -978,11 +978,11 @@ extern "C" void LevelsMenu_UpdateListInput(u8 *arg0) {
         PlayerCard_ShowById(arg0, id);
     } else if (Input_IsDeletePressed(0) != 0) {
         u16 id = ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->a;
-        if (((LevelsMenu *)arg0)->unk2D48 == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
+        if (((LevelsMenu *)arg0)->exporting == 1 && ((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->d == 0 && id != 0) {
             *(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c = !*(bool *)&((S549738 *)RosterScrollList_GetSelectedEntry(*(u8 **)(arg0 + col * 4 + 0x2E0C)))->c;
             LevelsMenu_RedrawColumn(arg0, col);
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        } else if (((LevelsMenu *)arg0)->unk2D48 == 0 && Match_IsSeasonMode() != 0) {
+        } else if (((LevelsMenu *)arg0)->exporting == 0 && Match_IsSeasonMode() != 0) {
             Season_GetCalendar();
             if (Season_IsSeptember() != 0) {
                 *(bool *)(arg0 + 0x2D4C) = !*(bool *)(arg0 + 0x2D4C);
@@ -1255,9 +1255,6 @@ extern "C" void LevelListIter_PostIncrement(s32 *arg0, void **arg1, int arg2) {
 #pragma cplusplus reset
 /* Copies a roster list iterator. */
 s32 *LevelListIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 /* Inserts a player row into a roster level list before a given position. */
@@ -1694,25 +1691,26 @@ extern void LevelsMenu_SetInitialCounts(void *, s32, s32);
 extern void LevelsMenu_SetLimitCounters(void *, s32, s32, s32, s32, s32);
 #pragma cplusplus on
 /* Computes and displays the major and minor league roster size limits for the current team. */
-extern "C" void LevelsMenu_InitLimits(u8 *arg0) {
+extern "C" void LevelsMenu_InitLimits(LevelsMenu *self) {
     s32 a;
     s32 b;
     ((VObj54A704 *)Season_GetMode())->vf28();
     a = Roster_CountPlayers();
     b = Roster_GetMajorsLimit();
     if (a >= b) {
-        LevelsMenu_SetColumnMax(arg0, b, a - 10);
+        LevelsMenu_SetColumnMax((u8 *)self, b, a - 10);
     } else {
-        LevelsMenu_SetColumnMax(arg0, a, a - 10);
+        LevelsMenu_SetColumnMax((u8 *)self, a, a - 10);
     }
-    LevelsMenu_SetInitialCounts(arg0, ((LevelsMenu *)arg0)->unk2CD0, ((LevelsMenu *)arg0)->unk2CD4);
-    LevelsMenu_SetLimitCounters(arg0, 1, 9, b, 0, 0);
+    LevelsMenu_SetInitialCounts((u8 *)self, self->unk2CD0, self->unk2CD4);
+    LevelsMenu_SetLimitCounters((u8 *)self, 1, 9, b, 0, 0);
 }
 #pragma cplusplus reset
 /* Sets the maximum number of players allowed in each of the two columns. */
 void LevelsMenu_SetColumnMax(u8 *arg0, s32 arg1, s32 arg2) {
-    ((LevelsMenu *)arg0)->unk2CC8 = arg1;
-    ((LevelsMenu *)arg0)->unk2CCC = arg2;
+    LevelsMenu *self = (LevelsMenu *)arg0;
+    self->unk2CC8 = arg1;
+    self->unk2CCC = arg2;
 }
 
 extern void MenuButtonHolder_Set(void *, void *);
@@ -1720,23 +1718,25 @@ extern void *SeasonPlayerCard_New(void *, void *, s32, s32, s32);
 extern void CursorFrameHolder_Set(void *, void *);
 /* Records the starting number of players in each of the two columns. */
 void LevelsMenu_SetInitialCounts(void *arg0, s32 arg1, s32 arg2) {
-    ((LevelsMenu *)arg0)->unk2CD0 = arg1;
-    ((LevelsMenu *)arg0)->unk2CD4 = arg2;
+    LevelsMenu *self = (LevelsMenu *)arg0;
+    self->unk2CD0 = arg1;
+    self->unk2CD4 = arg2;
 }
 
 #pragma use_lmw_stmw on
 /* Sets the minimum pitcher, minimum fielder, and maximum player counts shown on screen. */
 void LevelsMenu_SetLimitCounters(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    ((LevelsMenu *)arg0)->unk2CD8 = arg1;
-    ((LevelsMenu *)arg0)->unk2CDC = arg2;
-    ((LevelsMenu *)arg0)->unk2CE8 = arg3;
-    ((LevelsMenu *)arg0)->unk2CE0 = arg4;
-    ((LevelsMenu *)arg0)->unk2CE4 = arg5;
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DF0), arg1, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DF4), arg2, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2E00), arg3, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DF8), arg4, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2DFC), arg5, 1, 0);
+    LevelsMenu *self = (LevelsMenu *)arg0;
+    self->unk2CD8 = arg1;
+    self->unk2CDC = arg2;
+    self->unk2CE8 = arg3;
+    self->unk2CE0 = arg4;
+    self->unk2CE4 = arg5;
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2DF0), arg1, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2DF4), arg2, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2E00), arg3, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2DF8), arg4, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2DFC), arg5, 1, 0);
 }
 #pragma use_lmw_stmw reset
 
@@ -1763,8 +1763,8 @@ void LevelsMenu_SetPreviewPlayer(void *arg0, void *arg1, s32 arg2) {
 extern "C" s32 Season_IsRegularSeason(void *);
 extern "C" s32 Season_GetMonth(void *);
 struct O54A964 { virtual void x8(); virtual void xC(); virtual void v10(s32); virtual void x14(); virtual void x18(); virtual void x1C(); virtual void x20(); virtual void x24(); virtual void v28(void *); virtual void x2C(); virtual void x30(); virtual void x34(); virtual void x38(); virtual void x3C(); virtual void x40(); virtual void x44(); virtual void x48(); virtual void x4C(); virtual void x50(); virtual void x54(); virtual void x58(); virtual void x5C(); virtual void x60(); virtual void x64(); virtual void x68(); virtual void x6C(); virtual void x70(); virtual void x74(); virtual void x78(); virtual void x7C(); virtual void x80(); virtual void x84(); virtual void x88(); virtual void x8C(); virtual void x90(); virtual void x94(); virtual void x98(); virtual void x9C(); virtual void xA0(); virtual void xA4(); virtual void xA8(); virtual void xAC(); virtual void xB0(); virtual void xB4(); virtual void xB8(); virtual void xBC(); virtual void xC0(); virtual void xC4(); virtual void xC8(); virtual void xCC(); virtual void xD0(); virtual void xD4(); virtual void xD8(); virtual void xDC(); virtual void xE0(); virtual void xE4(); virtual void xE8(); virtual void xEC(); virtual void xF0(); virtual void vF4(); virtual void xF8(); virtual void xFC(); virtual void v100(void *); virtual void x104(); virtual void x108(); virtual void v10C(); };
-static inline void C10_54A964(void *o, s32 a) { ((O54A964 *)o)->v10(a); }
-static inline void C28_54A964(void *o, void *a) { ((O54A964 *)o)->v28(a); }
+static inline void C10_54A964(O54A964 *self, s32 a) { self->v10(a); }
+static inline void C28_54A964(O54A964 *self, void *a) { self->v28(a); }
 static inline void CF4_54A964(void *o) { ((O54A964 *)o)->vF4(); }
 static inline void C100_54A964(void *o, void *a) { ((O54A964 *)o)->v100(a); }
 static inline void C10C_54A964(void *o) { ((O54A964 *)o)->v10C(); }

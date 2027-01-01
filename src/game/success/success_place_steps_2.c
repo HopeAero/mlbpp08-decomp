@@ -71,7 +71,7 @@ struct V21558C {
 extern u8 lbl_1_bss_BA58[];
 extern u16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93F2;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma dont_inline on
 
@@ -271,9 +271,9 @@ void SuccessSaveTask_Update(u8 *p) {
         if (((s32 (*)())fn_1_B8908)(((s32 (*)())Popup_Get)()) == 0) {
             if (((s32 (*)())Popup_IsAccepted)(((s32 (*)())Popup_Get)()) != 0) {
                 ((F *)(lbl_1_bss_BA58 + 0x139))->a = 0;
-                memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
-                memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
-                ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
+                memcpy(*(void **)(gMatch->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
+                memcpy(*(u8 **)(gMatch->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
+                ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(gMatch->unk1A0AC + 0x9F8), 8, *(void **)(gMatch->unk1A0AC + 0x160), 0x2D68);
                 *(s32 *)(p + 0x38) = 2;
             } else {
                 *(u8 *)&lbl_1_bss_B9B4 = 1;
@@ -282,8 +282,8 @@ void SuccessSaveTask_Update(u8 *p) {
         }
         break;
     case 2:
-        if (((s32 (*)())SavePort_IsBusy)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
-            if (((s32 (*)())SavePort_GetResult)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 1) {
+        if (((s32 (*)())SavePort_IsBusy)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 0) {
+            if (((s32 (*)())SavePort_GetResult)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 1) {
                 *(u8 *)&lbl_1_bss_B9B4 = 0;
                 fn_800224D4(p, 1);
             } else {
@@ -392,7 +392,7 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     extern void SuccessPlaceMenu_Init(void *);
     SuccessWindow_Create(arg0);
     ((SuccessPlaceMenu *)arg0)->vtable = ((u8 *)lbl_1_data_5A4D0);
-    ((SuccessPlaceMenu *)arg0)->unk5C = SuccessStage_Get();
+    ((SuccessPlaceMenu *)arg0)->successMap = SuccessStage_Get();
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
     ((SuccessPlaceMenu *)arg0)->unk1E4 = 0;
@@ -400,7 +400,7 @@ extern "C" void *SuccessPlaceMenu_Create(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x1BD) = 0;
     ((SuccessPlaceMenu *)arg0)->unk1BE = 1;
     SuccessPlaceMenu_Init(arg0);
-    SuccessMap_Show(((SuccessPlaceMenu *)arg0)->unk5C, 1);
+    SuccessMap_Show(((SuccessPlaceMenu *)arg0)->successMap, 1);
     ((V21558C *)arg0)->vf1C(1);
     return arg0;
 }
@@ -415,19 +415,16 @@ void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
     }
     return arg0;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 /* Notes that a task of the menu of places is gone. */
-void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
+void SuccessPlaceMenu_ForgetChild(SuccessPlaceMenu *self, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == ((SuccessPlaceMenu *)arg0)->unk60) {
-            ((SuccessPlaceMenu *)arg0)->unk60 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == self->unk60) {
+            self->unk60 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -453,12 +450,13 @@ extern "C" void SuccessPlaceMenu_Update(void *arg0) {
 #pragma cplusplus on
 /* Builds the menu of places a frame after it opens. */
 extern "C" s32 SuccessPlaceMenu_StartEntry(void *arg0) {
+    SuccessPlaceMenu *self = (SuccessPlaceMenu *)arg0;
     extern void SuccessPlaceMenu_Build(void *);
-    if ((s8)((SuccessPlaceMenu *)arg0)->unk1CC == 0) {
-        ((SuccessPlaceMenu *)arg0)->unk1CC = ((SuccessPlaceMenu *)arg0)->unk1CC + 1;
+    if ((s8)self->unk1CC == 0) {
+        self->unk1CC = self->unk1CC + 1;
     } else {
-        SuccessPlaceMenu_Build(arg0);
-        ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
+        SuccessPlaceMenu_Build(self);
+        self->unk1CC = 0;
         return 1;
     }
     return 0;
@@ -484,7 +482,7 @@ extern "C" s32 SuccessPlaceMenu_UpdateUse(void *arg0) {
             lbl_1_bss_93F0 = (s8)bytes[0x40];
             lbl_1_bss_93F2 = ((SuccessPlaceMenu *)arg0)->unk1CE;
             ((SuccessPlaceMenu *)arg0)->unk1D1 = -1;
-            SuccessMap_HideAtExit(((SuccessPlaceMenu *)arg0)->unk5C, 1);
+            SuccessMap_HideAtExit(((SuccessPlaceMenu *)arg0)->successMap, 1);
             return 1;
         }
     }

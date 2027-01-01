@@ -43,8 +43,8 @@ extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
-static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
+static inline int fn670C34_v3C(VObj670C34 *self) { return self->vf3C(); }
+static inline int fn670C34_v4C(VObj670C34 *self) { return self->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void *PointsTotalHolder_Destroy(void *, int);
@@ -462,8 +462,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
-static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
+static inline void v40658E98(V658E98 *self, f32 a) { self->v40(a); }
+static inline void v44658E98(V658E98 *self, f32 a) { self->v44(a); }
 #pragma cplusplus reset
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
@@ -685,9 +685,9 @@ void SeasonMatchPointsMenu_BuildReportTitle(void *arg0) {
     Screen_AddTitleAt(arg0, v[0], v[1], 0xC5E, c);
 }
 
-void SeasonMatchPointsMenu_Refresh(char *arg0) {
-    SeasonTabbedReportMenu_Refresh(arg0);
-    MatchBonusList_StartBars(((SeasonMatchPointsMenu *)arg0)->matchBonusList);
+void SeasonMatchPointsMenu_Refresh(SeasonMatchPointsMenu *self) {
+    SeasonTabbedReportMenu_Refresh((char *)self);
+    MatchBonusList_StartBars(self->matchBonusList);
 }
 
 void SeasonMatchPointsMenu_UpdateSceneAudio(void *arg0) {
@@ -724,11 +724,11 @@ void SeasonMatchPointsMenu_BuildReportList(u8 *arg0) {
     *(s32 *)(arg0 + 0x2B98) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 1);
 }
 
-void SeasonMatchPointsMenu_HandleHeaderButtons(u8 *arg0) {
-    if (TabbedScrollList_IsHeaderActive(((SeasonMatchPointsMenu *)arg0)->matchBonusList) != 0 && Input_IsAcceptPressed(0) != 0) {
+void SeasonMatchPointsMenu_HandleHeaderButtons(SeasonMatchPointsMenu *self) {
+    if (TabbedScrollList_IsHeaderActive(self->matchBonusList) != 0 && Input_IsAcceptPressed(0) != 0) {
         SeasonMatchBonusManager_Get();
         SeasonMatchBonusManager_ResetDailyResults();
-        SeasonScreen_FinishWithSound(arg0, 2, 1);
+        SeasonScreen_FinishWithSound((u8 *)self, 2, 1);
     }
 }
 

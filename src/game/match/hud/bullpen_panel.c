@@ -59,7 +59,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 }
 #pragma cplusplus reset
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PitchChart_AttachTo(void *, void *);
 
 #pragma cplusplus on
@@ -226,7 +226,7 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
     switch (*(s32 *)(arg0 + 0x120)) {
     case 0:
         ((VCallObjA9020 *)(arg0 + 0x40))->vf10(0);
-        side = ((MatchState *)gMatch)->unk22;
+        side = gMatch->unk22;
         if ((side == 1 && gGameState[0xE] != 2) || (side == 2 && gGameState[0xE] == 1)) {
             *(s32 *)(arg0 + 0x120) = 1;
         }
@@ -236,9 +236,9 @@ extern "C" void BullpenPanel_Update(u8 *arg0) {
         BullpenPanel_Refresh(arg0);
     case 2:
         ((VCallObjA9020 *)(arg0 + 0x40))->vf10(1);
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x240));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x248));
-        if (((MatchState *)gMatch)->unk22 == 0) {
+        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x240));
+        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x248));
+        if (gMatch->unk22 == 0) {
             *(s32 *)(arg0 + 0x120) = 0;
         }
         break;
@@ -327,10 +327,10 @@ void BullpenPanel_Build(void *self_) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma inline_depth(8)
-static inline void setPortrait9183C(void *o, void *v) { ((V9183CObj *)o)->vf44(v); }
+static inline void setPortrait9183C(V9183CObj *self, void *v) { self->vf44(v); }
 void PlayerPlate_SetName(void *, u16 *);
 void WarmUpGauge_SetValue(void *, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u16 lbl_1_rodata_14CF4;
 typedef struct { u8 pad[0xC]; void *player; u16 *condition; u8 pad2[0x2C - 0x14]; } E9183C;
 typedef struct { u8 pad[0xF8]; E9183C tbl[40]; u8 pad3[0x801 - 0xF8 - 40 * 0x2C]; u8 idx[2]; u8 pad4[0x89C - 0x803]; } T9183C;
@@ -349,7 +349,7 @@ extern "C" void BullpenPanel_Refresh(u8 *self) {
     T9183C *t;
     E9183C *tbl;
     u8 idx;
-    g = gMatch;
+    g = ((u8 *)gMatch);
     t = &((G9183C *)g)->team[g[0x22] - 1];
     tbl = t->tbl;
     buf = lbl_1_rodata_14CF4;

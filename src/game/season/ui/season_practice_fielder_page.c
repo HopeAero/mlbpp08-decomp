@@ -206,7 +206,7 @@ s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
+static inline void V10_6A71B0(V6A71B0 *self, s32 n) { self->v10(n); }
 #pragma cplusplus reset
 #define I(o) (*(s32 *)(((u8 *)self_) + (o)))
 #define LST (((u8 *)self_) + *(s32 *)(((u8 *)self_) + 0x1944) * 0x18 + 0x9E4)

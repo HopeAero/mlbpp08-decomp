@@ -20,7 +20,7 @@ extern u32 lbl_1_data_165430[3];
 extern u32 __ptmf_null[4];
 
 extern void *lbl_1_data_165468[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
@@ -39,7 +39,7 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
     }
 }
 
-#define G6F (*(G_6F5828 **)&gMatch)
+#define G6F (*(G_6F5828 **)&((u8 *)gMatch))
 
 #pragma function_align 4
 
@@ -73,18 +73,18 @@ void fn_1_6F6064(void *arg0) {
 #pragma cplusplus on
 /* Starts, moves and ends the show of Great American Ball Park (Cincinnati) for a home run: smoke from its two
    chimneys. */
-extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
+extern "C" void GreatAmericanPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
     u8 *p;
     s32 i;
     if (arg1 == 0) {
-        if (((V6F6068 *)arg0)->vf6C() == 8) {
-            arg0[0x844] = 1;
-            GreatAmericanPark_StartSmoke(arg0);
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_165430;
+        if (self->vf6C() == 8) {
+            ((u8 *)self)[0x844] = 1;
+            GreatAmericanPark_StartSmoke((u8 *)self);
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)lbl_1_data_165430;
         }
     } else if (arg1 == 2) {
-        if (arg0[0x844] != 0) {
-            p = arg0;
+        if (((u8 *)self)[0x844] != 0) {
+            p = ((u8 *)self);
             for (i = 0; i < 2; i++) {
                 SmokeEmitter_Stop(*(void **)(p + 0x83C));
                 if (*(void **)(p + 0x83C) != 0) {
@@ -93,8 +93,8 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
                 }
                 p += 4;
             }
-            arg0[0x844] = 0;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)__ptmf_null;
+            ((u8 *)self)[0x844] = 0;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)__ptmf_null;
         }
     }
 }
@@ -103,7 +103,7 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
 /* Tells whether the home run just hit gets the show of Great American Ball Park (Cincinnati): smoke from its two
    chimneys. */
 s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x15) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x15) {
         return 8;
     }
     return 0;
@@ -122,9 +122,9 @@ void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
         v[2] = -1320.0f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
-        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         { f32 size[1];
         size[0] = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance((u8 *)arg0 + 0x40); }
@@ -150,9 +150,9 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             v[1] = 265.0f;
             v[2] = -1320.0f;
             v[3] = 1.0f;
-            ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
             far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;

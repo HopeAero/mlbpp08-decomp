@@ -5,26 +5,6 @@
 
 extern void *__construct_new_array(void *, void (*)(void *), void *(*)(void *, s32), u32, u32);
 
-static inline void fn_80053CB0_SetMtx(f32 *dst, f32 d3, f32 d2, f32 d1, f32 d0, f32 c3, f32 c2, f32 c1, f32 c0,
-                                      f32 b3, f32 b2, f32 b1, f32 b0, f32 a3, f32 a2, f32 a1, f32 a0) {
-    dst[0] = a0;
-    dst[1] = a1;
-    dst[2] = a2;
-    dst[3] = a3;
-    dst[4] = b0;
-    dst[5] = b1;
-    dst[6] = b2;
-    dst[7] = b3;
-    dst[8] = c0;
-    dst[9] = c1;
-    dst[10] = c2;
-    dst[11] = c3;
-    dst[12] = d0;
-    dst[13] = d1;
-    dst[14] = d2;
-    dst[15] = d3;
-}
-
 typedef struct {
     f32 x, y, z, w;
 } UnkVec4f53CB0;
@@ -54,8 +34,8 @@ public:
 
 extern u8 gPolygonListTypeTag[8];
 extern u8 lbl_801567A8[64];
-int fn_80053ABC(int, void *, int *);
-void *fn_80053B2C(void *, s32);
+int PolygonRender_QueryType(int, void *, int *);
+void *PolygonRender_Destroy(void *, s32);
 void __destroy_new_array(s32, void *);
 void *Polygon_Destroy(void *, s32);
 extern void *lbl_801567E8[];
@@ -248,7 +228,7 @@ int PolygonList_TryCast(int arg0, void *arg1, int *arg2) {
         *arg2 = arg0;
         return 1;
     }
-    return fn_80053ABC(arg0, arg1, arg2);
+    return PolygonRender_QueryType(arg0, arg1, arg2);
 }
 
 void *PolygonList_Destroy(void *arg0, s32 arg1) {
@@ -258,7 +238,7 @@ void *PolygonList_Destroy(void *arg0, s32 arg1) {
             __destroy_new_array(M2C_FIELD(arg0, s32 *, 0x1C), Polygon_Destroy);
             M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         }
-        fn_80053B2C(arg0, 0);
+        PolygonRender_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;

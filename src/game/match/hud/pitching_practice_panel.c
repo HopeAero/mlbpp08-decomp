@@ -21,7 +21,7 @@ typedef struct PitchingPracticePanel {
     u8 pad0[0x38];
     /* 038 */ void *unk38;
     /* 03C */ void *unk3C;
-    /* 040 */ void *unk40;
+    /* 040 */ void *pitchName;
     /* 044 */ s32 unk44;
     /* 048 */ s32 unk48;
     /* 04C */ s32 unk4C;
@@ -81,7 +81,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern s32 Input_GetControllerType(s32);
 extern void *ModelNode_SetModel(void *, void *);
 extern void PitchingPracticePanel_FreeParts(void *);
-extern void *PitchingPracticePanel_Create(void *, void *, void *);
+extern void *PitchingPracticePanel_Create(PitchingPracticePanel *, void *, void *);
 extern void PitchingPracticePanel_Update(void *);
 extern void *lbl_1_data_9C34[];
 void PitchChart_AttachTo(void *, void *);
@@ -214,35 +214,35 @@ void *PitchingPracticePanel_New(void *arg0, void *arg1, void *arg2) {
     return p;
 }
 /* Prepares the empty panel of pitching practice. */
-void *PitchingPracticePanel_Create(void *p, void *a, void *b) {
+void *PitchingPracticePanel_Create(PitchingPracticePanel *self, void *a, void *b) {
     void PitchingPracticePanel_Build(void *);
     s32 i;
 
-    UpdateTask_Create(((u8 *)p));
-    *(u32 **)((u8 *)p) = ((u32 *)lbl_1_data_9C34);
-    ((PitchingPracticePanel *)p)->unk38 = a;
-    ((PitchingPracticePanel *)p)->unk3C = b;
-    *(s32 *)(((u8 *)p) + 0x40) = 0;
-    ((PitchingPracticePanel *)p)->unk44 = 0;
-    Picture_Create(((u8 *)p) + 0x60);
-    ((PitchingPracticePanel *)p)->unk160 = 0;
-    Picture_Create(((u8 *)p) + 0x170);
-    ModelNode_Init(((u8 *)p) + 0x270);
-    ModelNode_Init(((u8 *)p) + 0x380);
-    Picture_Create(((u8 *)p) + 0x490);
-    Picture_Create(((u8 *)p) + 0x590);
-    Picture_Create(((u8 *)p) + 0x6E0);
-    ((PitchingPracticePanel *)p)->unk48 = 0;
-    ((PitchingPracticePanel *)p)->unk4C = 0;
-    ((PitchingPracticePanel *)p)->unk50 = 0;
+    UpdateTask_Create((u8 *)self);
+    *(u32 **)((u8 *)self) = ((u32 *)lbl_1_data_9C34);
+    self->unk38 = a;
+    self->unk3C = b;
+    *(s32 *)((u8 *)self + 0x40) = 0;
+    self->unk44 = 0;
+    Picture_Create((u8 *)self + 0x60);
+    self->unk160 = 0;
+    Picture_Create((u8 *)self + 0x170);
+    ModelNode_Init((u8 *)self + 0x270);
+    ModelNode_Init((u8 *)self + 0x380);
+    Picture_Create((u8 *)self + 0x490);
+    Picture_Create((u8 *)self + 0x590);
+    Picture_Create((u8 *)self + 0x6E0);
+    self->unk48 = 0;
+    self->unk4C = 0;
+    self->unk50 = 0;
     for (i = 0; i < 9; i++) {
-        ((f32 *)(((u8 *)p) + 0x690))[i] = 0.0f;
-        ((f32 *)(((u8 *)p) + 0x6B4))[i] = 0.0f;
-        ((f32 *)(((u8 *)p) + 0x7E0))[i] = 0.0f;
-        ((f32 *)(((u8 *)p) + 0x804))[i] = 0.0f;
+        ((f32 *)((u8 *)self + 0x690))[i] = 0.0f;
+        ((f32 *)((u8 *)self + 0x6B4))[i] = 0.0f;
+        ((f32 *)((u8 *)self + 0x7E0))[i] = 0.0f;
+        ((f32 *)((u8 *)self + 0x804))[i] = 0.0f;
     }
-    PitchingPracticePanel_Build(p);
-    return ((u8 *)p);
+    PitchingPracticePanel_Build(self);
+    return ((u8 *)self);
 }
 
 /* Frees the panel of pitching practice. */
@@ -626,8 +626,9 @@ int fn_1_952A4(int arg0) {
 
 /* Writes the name of the chosen pitch in the panel of pitching practice. */
 void PitchingPracticePanel_RefreshPitchName(void *arg0) {
-    PitchName_Refresh(((PitchingPracticePanel *)arg0)->unk40);
-    PitchName_SetVisible(((PitchingPracticePanel *)arg0)->unk40, 1);
+    PitchingPracticePanel *self = (PitchingPracticePanel *)arg0;
+    PitchName_Refresh(self->pitchName);
+    PitchName_SetVisible(self->pitchName, 1);
 }
 #pragma cplusplus on
 #pragma scheduling once

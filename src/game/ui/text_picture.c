@@ -309,10 +309,10 @@ void RogersCentre_Build(void *arg0) {
 
 #pragma cplusplus on
 /* Moves Rogers Centre (Toronto) one frame, and its roof while it is closing. */
-extern "C" void RogersCentre_Update(void *arg0) {
-    Stadium_Update(arg0);
-    if (((s32 *)arg0)[0x83c / 4] == 4) {
-        ((VObjAC *)arg0)->vAC(1);
+extern "C" void RogersCentre_Update(VObjAC *self) {
+    Stadium_Update(self);
+    if (((s32 *)self)[0x83c / 4] == 4) {
+        self->vAC(1);
     }
 }
 #pragma cplusplus reset
@@ -999,12 +999,12 @@ s32 TextPicture_SetSize(void *arg0, u32 arg1, u32 arg2) {
 extern s32 TextPicture_DrawTextIn256Tones(void *, s32, s32, s32, u16, u16 *);
 extern s32 TextPicture_DrawTextIn16Tones(void *, s32, s32, s32, u16, u16 *);
 /* Writes a text inside a rectangle of the picture. */
-int TextPicture_DrawText(void *arg0, u16 x, u16 y, u16 right, u16 bottom, u16 *text) {
-    switch (((TextPicture *)arg0)->unk1C) {
+int TextPicture_DrawText(TextPicture *self, u16 x, u16 y, u16 right, u16 bottom, u16 *text) {
+    switch (self->unk1C) {
     case 0x13:
-        return TextPicture_DrawTextIn256Tones((struct TextImage711110 *)arg0, x, y, right, bottom, text);
+        return TextPicture_DrawTextIn256Tones((struct TextImage711110 *)self, x, y, right, bottom, text);
     case 0x14:
-        return TextPicture_DrawTextIn16Tones((struct TextImage711110 *)arg0, x, y, right, bottom, text);
+        return TextPicture_DrawTextIn16Tones((struct TextImage711110 *)self, x, y, right, bottom, text);
     default:
         return 0;
     }

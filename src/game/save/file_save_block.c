@@ -667,16 +667,16 @@ public:
     virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
     virtual void vf48(); virtual M638C4 *vf4C();
 };
-extern "C" void FileSaveBlock_FillHeader(u8 *arg0) {
+extern "C" void FileSaveBlock_FillHeader(O638C4 *self) {
     u32 n;
     u32 i;
-    SaveBlock_Clear(arg0);
-    memcpy(arg0 + 0x80, lbl_1_data_6BEC, strlen((const char *)lbl_1_data_6BEC));
-    *(s32 *)(arg0 + 0xC0) = ((O638C4 *)arg0)->vf4C()->vf34()->unk10;
-    *(s32 *)(arg0 + 0xC4) = ((O638C4 *)arg0)->vf4C()->vf20();
-    n = (*(M638C4 **)(arg0 + 0x40))->vf14();
+    SaveBlock_Clear((u8 *)self);
+    memcpy((u8 *)self + 0x80, lbl_1_data_6BEC, strlen((const char *)lbl_1_data_6BEC));
+    *(s32 *)((u8 *)self + 0xC0) = self->vf4C()->vf34()->unk10;
+    *(s32 *)((u8 *)self + 0xC4) = self->vf4C()->vf20();
+    n = (*(M638C4 **)((u8 *)self + 0x40))->vf14();
     for (i = 0; i < n; i++) {
-        ((s32 *)(arg0 + 0xC8))[i] = 0;
+        ((s32 *)((u8 *)self + 0xC8))[i] = 0;
     }
 }
 #pragma opt_strength_reduction reset

@@ -491,10 +491,10 @@ extern "C" void ProfileRemoteMenu_SetCursors(u8 *arg0, s32 arg1) {
     }
 }
 #pragma use_lmw_stmw on
-extern "C" void ProfileRemoteMenu_ShowNames(u8 *arg0, s32 arg1) {
+extern "C" void ProfileRemoteMenu_ShowNames(V522E30B *self, s32 arg1) {
     u8 *p;
     u32 i;
-    p = arg0;
+    p = ((u8 *)self);
     for (i = 0; i < 5; i++) {
         s32 r = (s32)ProfileTable_GetRecord(i);
         if (ProfileRecord_IsUsed() != 0) {
@@ -505,7 +505,7 @@ extern "C" void ProfileRemoteMenu_ShowNames(u8 *arg0, s32 arg1) {
         p += 4;
     }
     if (arg1 != 0) {
-        ((V522E30B *)arg0)->vfE4(1);
+        self->vfE4(1);
     }
 }
 #pragma use_lmw_stmw reset

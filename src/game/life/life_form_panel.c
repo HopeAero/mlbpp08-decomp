@@ -41,7 +41,7 @@ typedef struct LifeFormPanel {
     /* 2900 */ u8 unk2900;
     /* 2901 */ u8 unk2901;
     u8 pad2902[0x2];
-    /* 2904 */ void *unk2904;
+    /* 2904 */ void *scrollBar;
     u8 pad2908[0x8];
 } LifeFormPanel;
 #pragma cplusplus on
@@ -401,25 +401,25 @@ void *LifeFormList_GetAt(void *, u32);
 void PackedPlayer_SetPitchingForm(void *, u16);
 void PackedPlayer_SetBattingForm(void *, u16);
 /* Opens the panel of the form at the groups, or at the forms when coming back. */
-void LifeFormPanel_Open(char *arg0) {
-    LifeInputPanel_Open(arg0);
+void LifeFormPanel_Open(LifeFormPanel *self) {
+    LifeInputPanel_Open((char *)self);
     if (PackedPlayer_GetMainPosition(Life_GetNewPlayer()) == 1) {
-        ((LifeFormPanel *)arg0)->unk658 = 1;
+        self->unk658 = 1;
     } else {
-        ((LifeFormPanel *)arg0)->unk658 = 0;
+        self->unk658 = 0;
     }
-    LifeFormPanel_FillGroups(arg0);
+    LifeFormPanel_FillGroups((char *)self);
     if (lbl_1_bss_1D814 != 0) {
-        ((LifeFormPanel *)arg0)->unk26BD = 1;
-        ((LifeFormPanel *)arg0)->unk26BC = 0;
-        LifeFormPanel_ShowForms((Screen47F *)arg0);
-        LifeInputPanel_SetStep(arg0, 1);
+        self->unk26BD = 1;
+        self->unk26BC = 0;
+        LifeFormPanel_ShowForms((Screen47F *)((char *)self));
+        LifeInputPanel_SetStep((char *)self, 1);
     } else {
         lbl_1_bss_1D810 = 0;
-        LifeFormPanel_ShowGroups(arg0);
-        LifeInputPanel_SetStep(arg0, 0);
+        LifeFormPanel_ShowGroups((char *)self);
+        LifeInputPanel_SetStep((char *)self, 0);
     }
-    LifeInputPanel_SetState(arg0, 2);
+    LifeInputPanel_SetState((char *)self, 2);
 }
 #pragma cplusplus on
 extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0);
@@ -538,7 +538,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
         if (lbl_1_bss_1D814) {
             ListCursor_GetRow(self + 0x244);
             ListCursor_GetVisibleRow(self + 0x244);
-            ScrollBar_SetPosition(((LifeFormPanel *)self)->unk2904, ListCursor_GetLastVisibleRow(self + 0x244), 0);
+            ScrollBar_SetPosition(((LifeFormPanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + 0x244), 0);
         }
     }
 }
@@ -678,7 +678,7 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
     }
     ((s32 (*)(s32))LifeFormPanel_PlaceCursor)((s32)(self));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)self + 0x27A0, 0.0f, 0.0f);
-    ScrollBar_Show(((LifeFormPanel *)self)->unk2904, 0);
+    ScrollBar_Show(((LifeFormPanel *)self)->scrollBar, 0);
 }
 #pragma ppc_iro_level reset
 #pragma dont_inline reset

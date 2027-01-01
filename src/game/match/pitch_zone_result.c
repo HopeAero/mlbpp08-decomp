@@ -140,22 +140,22 @@ void PitchZoneResult_Init(void *arg0) {
     PitchResult_Init(arg0);
 }
 
-void PitchZoneResult_Release(void *arg0) {
-    void *child = ((PitchZoneResult *)arg0)->surfBuilder;
+void PitchZoneResult_Release(PitchZoneResult *self) {
+    void *child = self->surfBuilder;
     char *p;
     int i;
     if (child != 0) {
         if (child != 0) {
             ((struct ObjVt08 *)child)->vf08(1);
         }
-        ((PitchZoneResult *)arg0)->surfBuilder = 0;
+        self->surfBuilder = 0;
     }
-    p = (char *)arg0 + 0x3360;
+    p = (char *)self + 0x3360;
     for (i = 0; i < 8; i++) {
         PitchTypeCounter_Release(p);
         p += 0x120;
     }
-    PitchResult_Release(arg0);
+    PitchResult_Release(self);
 }
 
 void PitchZoneResult_Update(void *arg0) {

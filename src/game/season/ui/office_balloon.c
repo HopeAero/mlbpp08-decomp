@@ -486,9 +486,7 @@ extern "C" void OfficeBalloon_Update(Obj5A79F8 *arg0) {
 
 #pragma cplusplus reset
 void OfficeBalloon_StepRest(void) {}
-#pragma cplusplus on
 
-#pragma cplusplus reset
 #pragma cplusplus on
 #pragma ppc_iro_level 1
 extern "C" {

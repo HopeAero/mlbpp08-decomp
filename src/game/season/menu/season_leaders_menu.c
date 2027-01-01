@@ -362,33 +362,34 @@ extern "C" void TeamPicker_StartForward(void *);
 #pragma dont_inline on
 /* Changes the selected league or team and handles leaving the leaders screen. */
 extern "C" void SeasonLeadersMenu_HandleLeaderInput(u8 *arg0) {
-    if (((Vt55CE2C *)((SeasonLeadersMenu *)arg0)->unk2C8C)->vf3C() == 0) {
+    SeasonLeadersMenu *self = (SeasonLeadersMenu *)arg0;
+    if (((Vt55CE2C *)self->unk2C8C)->vf3C() == 0) {
         if (Input_IsPreviousTabPressed(0)) {
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                ((SeasonLeadersMenu *)arg0)->unk2BD0 = !((SeasonLeadersMenu *)arg0)->unk2BD0;
+                self->unk2BD0 = !self->unk2BD0;
             } else {
-                TeamPicker_StartBack(((SeasonLeadersMenu *)arg0)->unk2D5C);
+                TeamPicker_StartBack(self->unk2D5C);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-            ((SeasonLeadersMenu *)arg0)->unk2BD8 = 0;
-            ((SeasonLeadersMenu *)arg0)->unk2BDC = 1;
-            ((SeasonLeadersMenu *)arg0)->unk2BE0 = 0;
-            SeasonLeadersMenu_SetLeaderStep(arg0, 1);
+            self->unk2BD8 = 0;
+            self->unk2BDC = 1;
+            self->unk2BE0 = 0;
+            SeasonLeadersMenu_SetLeaderStep((u8 *)self, 1);
         } else if (Input_IsNextTabPressed(0)) {
             if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-                ((SeasonLeadersMenu *)arg0)->unk2BD0 = !((SeasonLeadersMenu *)arg0)->unk2BD0;
+                self->unk2BD0 = !self->unk2BD0;
             } else {
-                TeamPicker_StartForward(((SeasonLeadersMenu *)arg0)->unk2D5C);
+                TeamPicker_StartForward(self->unk2D5C);
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
-            ((SeasonLeadersMenu *)arg0)->unk2BD8 = 0;
-            ((SeasonLeadersMenu *)arg0)->unk2BDC = -1;
-            ((SeasonLeadersMenu *)arg0)->unk2BE0 = 0;
-            SeasonLeadersMenu_SetLeaderStep(arg0, 1);
+            self->unk2BD8 = 0;
+            self->unk2BDC = -1;
+            self->unk2BE0 = 0;
+            SeasonLeadersMenu_SetLeaderStep((u8 *)self, 1);
         } else if (Input_IsAcceptPressed(0)) {
-            SeasonScreen_FinishWithSound(arg0, 1, 1);
+            SeasonScreen_FinishWithSound((u8 *)self, 1, 1);
         } else if (Input_IsCancelPressed(0)) {
-            SeasonScreen_FinishWithSound(arg0, 0, 1);
+            SeasonScreen_FinishWithSound((u8 *)self, 0, 1);
         }
     }
 }

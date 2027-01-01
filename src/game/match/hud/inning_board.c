@@ -51,7 +51,7 @@ public:
 #pragma cplusplus reset
 extern void Pane_SetRoot();
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma dont_inline on
 
@@ -111,8 +111,8 @@ void InningBoard_Build(void *arg0) {
     Screen_AttachNode(p->x140, (void *)p->x50);
     Pane_SetRoot(p->x140, 0);
     ((s32 (*)())Picture_SetData)((s32)p->x140, ((s32 (*)())SurfBuilder_Build)((s32)p->x130, 1));
-    team[0] = ((MatchState *)gMatch)->away;
-    team[1] = ((MatchState *)gMatch)->home;
+    team[0] = gMatch->away;
+    team[1] = gMatch->home;
     for (i = 0; i < 2; i++) {
         if (p->x48 != 0) {
             p->x240[i] = (void *)TeamLogo_CreateOtherIn(p->x50);
@@ -196,9 +196,9 @@ void InningBoard_Build(void *arg0) {
 #pragma cplusplus on
 
 /* Shows or hides the board with the innings. */
-extern "C" void InningBoard_Show(u8 *arg0, int arg1) {
-    ((InningBoard *)arg0)->unk3C = arg1;
-    ((V1B3314 *)(arg0 + 0x50))->vf10(arg1);
+extern "C" void InningBoard_Show(InningBoard *self, int arg1) {
+    self->unk3C = arg1;
+    ((V1B3314 *)((u8 *)self + 0x50))->vf10(arg1);
 }
 #pragma cplusplus reset
 void fn_1_1B332C(void *arg0, s32 arg1) {
@@ -209,7 +209,7 @@ void fn_1_1B332C(void *arg0, s32 arg1) {
 class V1B3334 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void T1B3334(void *o, s32 x) { ((V1B3334 *)o)->v10(x); }
+static inline void T1B3334(V1B3334 *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 typedef struct { u8 a[0x264]; void *head[10]; u8 b[0x1C]; void *w[2][13]; } S1B3334;
 /* Fills the board: runs of each inning, total runs, hits and errors of both teams. */
@@ -228,10 +228,10 @@ void InningBoard_Refresh(void *arg0) {
         T1B3334(p->w[0][k], 0);
         T1B3334(p->w[1][k], 0);
     }
-    n = ((MatchState *)gMatch)->inning > 10 ? ((MatchState *)gMatch)->inning - 10 : 10;
+    n = gMatch->inning > 10 ? gMatch->inning - 10 : 10;
     for (j = 0; j < n; j++) {
-        if (((MatchState *)gMatch)->inning <= 10) {
-            if (j == 9 && ((MatchState *)gMatch)->inning != 10) {
+        if (gMatch->inning <= 10) {
+            if (j == 9 && gMatch->inning != 10) {
                 break;
             }
             T1B3334(p->head[j], 1);
@@ -241,41 +241,41 @@ void InningBoard_Refresh(void *arg0) {
             InningBoard_SetHeading(p, j, (u16)(j + 11));
         }
     }
-    InningBoard_SetNumber(p, 0, 10, ((MatchTeam *)((MatchState *)gMatch)->away)->runs, 0);
-    InningBoard_SetNumber(p, 1, 10, ((MatchTeam *)((MatchState *)gMatch)->home)->runs, 0);
-    InningBoard_SetNumber(p, 0, 11, ((MatchTeam *)((MatchState *)gMatch)->away)->hits, 0);
-    InningBoard_SetNumber(p, 1, 11, ((MatchTeam *)((MatchState *)gMatch)->home)->hits, 0);
-    InningBoard_SetNumber(p, 0, 12, ((MatchTeam *)((MatchState *)gMatch)->away)->errors, 0);
-    InningBoard_SetNumber(p, 1, 12, ((MatchTeam *)((MatchState *)gMatch)->home)->errors, 0);
+    InningBoard_SetNumber(p, 0, 10, ((MatchTeam *)gMatch->away)->runs, 0);
+    InningBoard_SetNumber(p, 1, 10, ((MatchTeam *)gMatch->home)->runs, 0);
+    InningBoard_SetNumber(p, 0, 11, ((MatchTeam *)gMatch->away)->hits, 0);
+    InningBoard_SetNumber(p, 1, 11, ((MatchTeam *)gMatch->home)->hits, 0);
+    InningBoard_SetNumber(p, 0, 12, ((MatchTeam *)gMatch->away)->errors, 0);
+    InningBoard_SetNumber(p, 1, 12, ((MatchTeam *)gMatch->home)->errors, 0);
     last = 0;
     for (i = 0; i < n; i++) {
-        if (((MatchState *)gMatch)->inning <= 10) {
-            if (i >= ((MatchState *)gMatch)->inning) {
+        if (gMatch->inning <= 10) {
+            if (i >= gMatch->inning) {
                 break;
             }
             T1B3334(p->w[0][i], 1);
-            InningBoard_SetNumber(p, 0, i, (((MatchState *)gMatch)->away)[i + 0x807], 0);
-            last = (((MatchState *)gMatch)->away)[i + 0x807];
-            if (i < ((MatchState *)gMatch)->inning - 1 || ((MatchState *)gMatch)->bottom == 1) {
+            InningBoard_SetNumber(p, 0, i, (gMatch->away)[i + 0x807], 0);
+            last = (gMatch->away)[i + 0x807];
+            if (i < gMatch->inning - 1 || gMatch->bottom == 1) {
                 T1B3334(p->w[1][i], 1);
-                InningBoard_SetNumber(p, 1, i, (((MatchState *)gMatch)->home)[i + 0x807], 0);
-                last = (((MatchState *)gMatch)->home)[i + 0x807];
+                InningBoard_SetNumber(p, 1, i, (gMatch->home)[i + 0x807], 0);
+                last = (gMatch->home)[i + 0x807];
             }
         } else {
             T1B3334(p->w[0][i], 1);
-            InningBoard_SetNumber(p, 0, i, (((MatchState *)gMatch)->away)[i + 0x811], 0);
-            last = (((MatchState *)gMatch)->away)[i + 0x811];
-            if (i < n - 1 || ((MatchState *)gMatch)->bottom == 1) {
+            InningBoard_SetNumber(p, 0, i, (gMatch->away)[i + 0x811], 0);
+            last = (gMatch->away)[i + 0x811];
+            if (i < n - 1 || gMatch->bottom == 1) {
                 T1B3334(p->w[1][i], 1);
-                InningBoard_SetNumber(p, 1, i, (((MatchState *)gMatch)->home)[i + 0x811], 0);
-                last = (((MatchState *)gMatch)->home)[i + 0x811];
+                InningBoard_SetNumber(p, 1, i, (gMatch->home)[i + 0x811], 0);
+                last = (gMatch->home)[i + 0x811];
             }
         }
     }
-    if ((((MatchState *)gMatch)->unk5F != 0 && ((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs) || (((MatchTeam *)((MatchState *)gMatch)->home)->runs > ((MatchTeam *)((MatchState *)gMatch)->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && ((MatchState *)gMatch)->unk88 != 0 && ((MatchState *)gMatch)->unk84 == 0xFF)) {
-            i = (u16)(((MatchState *)gMatch)->inning > 10 ? ((MatchState *)gMatch)->inning - 10 : ((MatchState *)gMatch)->inning) - 1;
+    if ((gMatch->unk5F != 0 && ((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs) || (((MatchTeam *)gMatch->home)->runs > ((MatchTeam *)gMatch->away)->runs && (Match_IsSuccessMode() != 0 || Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) && gMatch->unk88 != 0 && gMatch->unk84 == 0xFF)) {
+            i = (u16)(gMatch->inning > 10 ? gMatch->inning - 10 : gMatch->inning) - 1;
             T1B3334(p->w[1][i], 1);
-            if (((MatchState *)gMatch)->bottom == 0) {
+            if (gMatch->bottom == 0) {
                 InningBoard_SetNumber(p, 1, i, 0, 1);
             } else {
                 InningBoard_SetNumber(p, 1, i, last, 0);

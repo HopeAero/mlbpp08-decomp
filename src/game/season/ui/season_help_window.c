@@ -37,8 +37,8 @@ typedef int (Unk5C2F8C::*Unk5C2F8CFn)();
 extern void Pane_SetPos(void *, void *);
 extern void *WindowHolder_Access(void *);
 #pragma cplusplus on
-inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
-    return ((VCls5BAB *)o)->vf1C((s32)a, b);
+inline s32 Call5BABvf1C(VCls5BAB *self, void *a, s32 b) {
+    return self->vf1C((s32)a, b);
 }
 #pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
@@ -476,11 +476,12 @@ void fn_1_5C0C78(void) {}
 
 #pragma cplusplus on
 extern "C" void SeasonHelpWindow_ShowTopic(u8 *arg0, int arg1) {
-    *(int *)(arg0 + 0x38) = arg1;
-    ListCursor_InitLine((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)), ((VCls5C0B *)arg0)->vf24(), 1, 0);
-    ScrollPageCounter_SetTotal(fn_1_D88E0(arg0 + 0x48), ((VCls5C0B *)arg0)->vf24());
-    SeasonHelpWindow_ShowPage(arg0, 1);
-    SeasonHelpWindow_FillButtons(arg0);
+    VCls5C0B *self = (VCls5C0B *)arg0;
+    *(int *)((u8 *)self + 0x38) = arg1;
+    ListCursor_InitLine((void *)ListCursorHolder_Access((int *)((u8 *)self + 0x44)), self->vf24(), 1, 0);
+    ScrollPageCounter_SetTotal(fn_1_D88E0((u8 *)self + 0x48), self->vf24());
+    SeasonHelpWindow_ShowPage((u8 *)self, 1);
+    SeasonHelpWindow_FillButtons((u8 *)self);
 }
 #pragma cplusplus reset
 

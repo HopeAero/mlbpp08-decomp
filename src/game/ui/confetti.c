@@ -65,7 +65,7 @@ extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
@@ -161,7 +161,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];

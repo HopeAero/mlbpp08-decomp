@@ -461,11 +461,11 @@ public:
 };
 extern "C" s32 MatchTeam_GetSeasonTeam(u8 *);
 extern "C" void Player_AddEnergy(void *, s32);
-extern "C" void TirednessRules_TakeMatchEnergy(void *arg0, u8 *p) {
+extern "C" void TirednessRules_TakeMatchEnergy(A5BF104 *self, u8 *p) {
     u16 id;
     s32 i;
 
-    if (((A5BF104 *)arg0)->v3() != 0) {
+    if (self->v3() != 0) {
         MatchTeam_GetSeasonTeam((u8 *)((s32)p));
         for (i = 0; i < 40; i++, p += 0x2C) {
             id = *(u16 *)(p + 0xF8);

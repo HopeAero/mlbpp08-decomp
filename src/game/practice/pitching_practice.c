@@ -40,15 +40,15 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern void PlateGroup_PlacePitcher(void);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
@@ -60,7 +60,7 @@ extern void AtBat_NextState(void);
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -266,7 +266,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -410,7 +410,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -505,7 +505,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline on
 extern void *gAtBat[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 lbl_1_bss_BA58[];
 #define G (*(u8 **)gAtBat + 0x30000)
 
@@ -523,7 +523,7 @@ extern void PitchingPractice_MoveTarget(void);
 /* Runs one frame of pitching practice. */
 void PitchingPractice_Update(void) {
     *(u8 *)((u8 *)gAtBat[0] + 0x37569) = 1;
-    ((MatchState *)gMatch)->unk21 = 1;
+    gMatch->unk21 = 1;
     Input_ReadAtBat();
     gPitchingPracticeStates[*(u8 *)((u8 *)gAtBat[0] + 0x37568)]();
 }
@@ -555,7 +555,7 @@ void PitchingPractice_PrepareThrow(void) {
 
     ((void (*)(void))AtBat_RestoreCamera)();
     AtBat_RefreshForPitch();
-    ((MatchState *)gMatch)->unk6C8 = 0;
+    gMatch->unk6C8 = 0;
     if (AtBatScene_Get()) {
         AtBatScene_GetPlateGroup(AtBatScene_Get());
         PlateGroup_PlacePitcher();
@@ -580,7 +580,7 @@ void PitchingPractice_PrepareThrow(void) {
     *(f32 *)(P727D2C + 0x75FC) = 0.0f;
     *(f32 *)(P727D2C + 0x7C50) = 0.0f;
     *(f32 *)(P727D2C + 0x7C54) = 0.0f;
-    ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm((void *)(*(s32 *)(gMatch + 0x19FA0)));
+    gMatch->unk9E = Player_GetPitchingForm((void *)(*(s32 *)(((u8 *)gMatch) + 0x19FA0)));
     Pitch_SelectHeldSlot();
     AtBat_NextState();
 }
@@ -597,14 +597,14 @@ void PitchingPractice_UpdateReady(void) {
     s8 side;
     u32 f;
 
-    if (Screen_IsFadeOver() && ((MatchState *)gMatch)->unk22 == 0) {
+    if (Screen_IsFadeOver() && gMatch->unk22 == 0) {
         if (1.0f == Fade_GetOpacity()) {
             Screen_StartFadeIn(5);
         } else {
-            ((MatchState *)gMatch)->unk21 = 0;
+            gMatch->unk21 = 0;
             P727EAC[0x79B0]++;
             Pitch_UpdateSelection();
-            side = *(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF);
+            side = *(s8 *)(*(u8 **)(gMatch->teams[1] + 0x890) + 0xF);
             if (side == 0) {
                 Hud_ShowPitchList(0.0f, 0.0f);
             } else if (side == 1) {
@@ -613,7 +613,7 @@ void PitchingPractice_UpdateReady(void) {
             }
             Hud_ShowPitchHint();
             PitchingPractice_MoveTarget();
-            if (((MatchState *)gMatch)->unk3E4 & 2) {
+            if (gMatch->unk3E4 & 2) {
                 if (P727EAC[0x7770] == 0) {
                     Bases_MoveRunner(0, 1);
                 } else {
@@ -779,7 +779,7 @@ void PitchingPractice_WaitFrames(void) {
 /* Pitching practice in Success: tells the game that the practice is over. */
 void PitchingPractice_Leave(void) {
     if (Match_IsSuccessMode() != 0) {
-        ((MatchState *)gMatch)->unk1A0B4 = 1;
+        gMatch->unk1A0B4 = 1;
     }
 }
 #pragma ppc_iro_level 0

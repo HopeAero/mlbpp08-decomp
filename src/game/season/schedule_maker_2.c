@@ -2989,13 +2989,6 @@ s32 Contract_CalcSalaryByValue(void *arg0, s32 arg1) {
     return val;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 const s32 lbl_1_rodata_3EDFC[1] = { 52 };
 void *lbl_1_data_154DB8[16] = {
     0, 0, (void *)SeasonMatch_Destroy, (void *)SeasonMatch_ShowsMilestones, (void *)fn_1_39D5E4,

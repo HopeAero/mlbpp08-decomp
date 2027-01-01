@@ -104,7 +104,7 @@ void RoleMenu_DrawHelp(void *, s32);
 s32 Scene_GetCurrent(void *);
 void Scene_SaveCursor(void *, s32, s32);
 void Screen_AddHelpButton(void *, s32, s32);
-void RoleMenu_BuildParts(void *);
+void RoleMenu_BuildParts(RoleMenu *);
 void HelpBox_SetText(void *, void *);
 typedef struct Rod4B4 { s32 v[3]; } Rod4B4;
 
@@ -1087,12 +1087,12 @@ extern "C" void PlayerCard_SetInputLocked(void *arg0, bool arg1) {
 void Player_SetTraits(void *arg0, void *arg1);
 #pragma dont_inline on
 /* Writes the roles marked on the screen in the players of the team. */
-void FielderRoleMenu_KeepRoles(void *arg0) {
+void FielderRoleMenu_KeepRoles(FielderRoleMenu *self) {
     u8 sp8[0x14];
     s32 i;
-    for (i = 0; i < ((FielderRoleMenu *)arg0)->unk31D0; i++) {
-        Traits_Copy(sp8, (char *)arg0 + 0xFC10 + i * 0x14);
-        Player_SetTraits(*(void **)((char *)arg0 + i * 4 + 0x31D4), sp8);
+    for (i = 0; i < self->unk31D0; i++) {
+        Traits_Copy(sp8, (char *)self + 0xFC10 + i * 0x14);
+        Player_SetTraits(*(void **)((char *)self + i * 4 + 0x31D4), sp8);
         Traits_Destroy((int)sp8, -1);
     }
 }
@@ -1103,12 +1103,12 @@ void Player_SetTraits(void *arg0, void *arg1) {
 }
 
 /* Reads the roles of the players again, undoing the changes. */
-void FielderRoleMenu_LoadRoles(void *arg0) {
+void FielderRoleMenu_LoadRoles(FielderRoleMenu *self) {
     u8 sp8[0x14];
     s32 i;
-    for (i = 0; i < ((FielderRoleMenu *)arg0)->unk31D0; i++) {
-        Traits_CopyFromPlayer(sp8, *(void **)((char *)arg0 + i * 4 + 0x31D4));
-        Traits_Assign((s32)((char *)arg0 + 0xFC10 + i * 0x14), sp8);
+    for (i = 0; i < self->unk31D0; i++) {
+        Traits_CopyFromPlayer(sp8, *(void **)((char *)self + i * 4 + 0x31D4));
+        Traits_Assign((s32)((char *)self + 0xFC10 + i * 0x14), sp8);
         Traits_Destroy((int)sp8, -1);
     }
 }
@@ -1147,13 +1147,13 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Changes the help line for the option or the column under the cursor. */
-void FielderRoleMenu_DrawHelp(void *arg0) {
+void FielderRoleMenu_DrawHelp(FielderRoleMenu *self) {
     s32 idx;
-    if (((FielderRoleMenu *)arg0)->unk2938 == 0) {
-        Picture_Load((char *)arg0 + 0x2C50, 0x9D4, helpPictures[ListCursor_GetIndex((char *)arg0 + 0x2944)]);
+    if (self->unk2938 == 0) {
+        Picture_Load((char *)self + 0x2C50, 0x9D4, helpPictures[ListCursor_GetIndex((char *)self + 0x2944)]);
     } else {
-        idx = ListCursor_GetColumn((char *)arg0 + 0x29B0) + 2;
-        Picture_Load((char *)arg0 + 0x2C50, 0x9D4, helpPictures[idx]);
+        idx = ListCursor_GetColumn((char *)self + 0x29B0) + 2;
+        Picture_Load((char *)self + 0x2C50, 0x9D4, helpPictures[idx]);
     }
 }
 #pragma cplusplus on
@@ -1402,13 +1402,13 @@ extern "C" int RoleMenu_SelectOption(Obj18C80 *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 /* Leaves the Role Setup menu. */
-extern "C" int RoleMenu_GoBack(void *arg0) {
-    ((V1A3AC *)arg0)->vfC0(0x1a1, 0);
+extern "C" int RoleMenu_GoBack(V1A3AC *self) {
+    self->vfC0(0x1a1, 0);
     return 1;
 }
 #pragma cplusplus off
 s32 Scene_GetPrevious(void *);
-void RoleMenu_BuildHelp(void *);
+void RoleMenu_BuildHelp(RoleMenu *);
 extern s32 lbl_1_data_2338[];
 #pragma cplusplus on
 extern "C" void Screen_EndSheet(void *);
@@ -1423,7 +1423,7 @@ extern "C" void Screen_WaitFiles(void *);
 const s32 lbl_1_rodata_4A0[3] = { 31, 2390, 0 };
 
 /* Creates the pictures, the three options and the cursor of the Role Setup menu. */
-extern "C" void RoleMenu_BuildParts(void *arg0) {
+extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
     s32 *res = lbl_1_data_2338;
     s32 ids[3];
     f32 pos[4] __attribute__((aligned(16)));
@@ -1431,28 +1431,28 @@ extern "C" void RoleMenu_BuildParts(void *arg0) {
     char *slot;
     s32 i;
     if (Scene_GetPrevious(Scene_GetManager()) >= 0x4E && Scene_GetPrevious(Scene_GetManager()) <= 0x69) {
-        fn_1_E5030(arg0, 0x956, res[0]);
+        fn_1_E5030(self, 0x956, res[0]);
     } else {
-        Screen_AddTitle(arg0, 0x956, res[6]);
+        Screen_AddTitle(self, 0x956, res[6]);
     }
-    Screen_AddPictureGroup(arg0, 0x956, res[1], 0xB);
-    RoleMenu_BuildHelp(arg0);
-    ((RoleMenu *)arg0)->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
-    Pane_SetRoot(((RoleMenu *)arg0)->cursorFrame, 0);
-    M2C_FIELD(arg0, Obj2 **, 0x2938)->vf10(0);
-    CursorFrame_SetSize(((RoleMenu *)arg0)->cursorFrame, 147.0f, 214.0f);
+    Screen_AddPictureGroup(self, 0x956, res[1], 0xB);
+    RoleMenu_BuildHelp(self);
+    self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xB), 6);
+    Pane_SetRoot(self->cursorFrame, 0);
+    M2C_FIELD(self, Obj2 **, 0x2938)->vf10(0);
+    CursorFrame_SetSize(self->cursorFrame, 147.0f, 214.0f);
     ids[0] = res[2];
     ids[1] = res[3];
     ids[2] = res[4];
     id = ids;
-    slot = (char *)arg0 + 0x29B0;
+    slot = (char *)self + 0x29B0;
     for (i = 0; i < 3; i++) {
         Math_ClearVec4(pos);
         Layout_LoadPoint(slot, 0x956, *id);
         id++;
         slot += 16;
     }
-    ListCursor_InitLine((char *)arg0 + 0x293C, 3, 1, 0);
+    ListCursor_InitLine((char *)self + 0x293C, 3, 1, 0);
 }
 #pragma cplusplus reset
 /* Tells which scene ran before the present one. */
@@ -1479,16 +1479,16 @@ extern "C" void RoleMenu_DrawCursor(void *arg0) {
 #pragma cplusplus reset
 
 /* Creates the text line that explains each option. */
-void RoleMenu_BuildHelp(void *arg0) {
+void RoleMenu_BuildHelp(RoleMenu *self) {
     extern s32 lbl_1_data_234C[];
     void *HelpBox_New(s32, s32, s32);
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x956, lbl_1_data_234C[0]);
-    ((RoleMenu *)arg0)->helpBox = HelpBox_New(Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(((RoleMenu *)arg0)->helpBox, 0);
-    Pane_SetPosXY(((RoleMenu *)arg0)->helpBox, pos[0], pos[1]);
-    HelpBox_SetLines(((RoleMenu *)arg0)->helpBox, 1);
+    self->helpBox = HelpBox_New(Screen_GetLayer(self, 4), 0x100, 0x30);
+    Pane_SetRoot(self->helpBox, 0);
+    Pane_SetPosXY(self->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(self->helpBox, 1);
 }
 
 __declspec(section ".rodata") static Rod4B4 lbl_1_rodata_4B4 = { { 37, 38, 39 } };

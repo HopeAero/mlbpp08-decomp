@@ -52,20 +52,20 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 extern void Fade_SetColor(s32, s32, s32);
@@ -151,7 +151,7 @@ s32 Fade_StartTo(f32);
 s32 Scene_GetPrevious(void *);
 void Input_SetControllerType(s32, s32);
 extern void *lbl_1_data_167B94[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 }
 #define START_PICTURE_7150A0(p) ((void (*)(void *))Picture_Create)(p)
 extern "C" void *fn_1_7150A0(void *arg0) {
@@ -170,7 +170,7 @@ extern "C" void *fn_1_7150A0(void *arg0) {
     StepState_Create(&self->step);
     self->frames = 0;
     self->blink = 0;
-    self->demo = ((MatchState *)gMatch)->unk3D2 == 0;
+    self->demo = gMatch->isDemo == 0;
     self->time = 0.0f;
     self->speed = 1.0f;
     Pane_Create(&self->noticeLayer);
@@ -191,7 +191,7 @@ extern "C" void *fn_1_7150A0(void *arg0) {
     fn_80061910(0x2187);
     Fade_SetColor(0, 0, 0);
     Fade_StartTo(1.0f);
-    ((MatchState *)gMatch)->unk3D2 = 0;
+    gMatch->isDemo = 0;
     if (Scene_GetPrevious(Scene_GetManager()) == 5) {
         self->withIntro = 0;
     } else {
@@ -499,16 +499,16 @@ extern "C" void fn_1_715C84(Title_7150A0 *self) {
 #pragma cplusplus reset
 
 void fn_1_715D44(u8 *arg0) {
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     extern void DemoMatch_Setup(void *);
     if (Fade_IsRunning() == 0) {
         if (*(s32 *)(arg0 + 0x724) == 1) {
-            ((MatchState *)gMatch)->unk3D2 = 1;
-            *(s16 *)(gMatch + 0x3d0) = 0x2328;
+            gMatch->isDemo = 1;
+            *(s16 *)(((u8 *)gMatch) + 0x3d0) = 0x2328;
             DemoMatch_Setup(arg0);
             Scene_RequestNoHistory(Scene_GetManager(), 0x19a);
         } else {
-            ((MatchState *)gMatch)->unk3D2 = 0;
+            gMatch->isDemo = 0;
             Scene_RequestNoHistory(Scene_GetManager(), 3);
         }
         Screen_SetState(arg0, 8);
@@ -656,7 +656,7 @@ void fn_1_77A10(void *, u8);
 extern u8 *gGameState;
 }
 #define SETUP_71649C (*(Setup_71649C **)&gGameState)
-#define PLAY_71649C (*(Play_71649C **)&gMatch)
+#define PLAY_71649C (*(Play_71649C **)&((u8 *)gMatch))
 /* Sets up the demo game: two different teams at random. */
 extern "C" void DemoMatch_Setup(void *) {
     s32 side;

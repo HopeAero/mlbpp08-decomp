@@ -573,14 +573,14 @@ extern "C" void *AllStarPanel_New(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 const f32 lbl_1_rodata_3D084[1] = { 1.0f };
-void AllStarPanel_Init(u8 *arg0, void *arg1) {
+void AllStarPanel_Init(AllStarPanel *self, void *arg1) {
     V16S local10;
     s32 *d = (s32 *)lbl_1_data_150120;
-    ((AllStarPanel *)arg0)->pageScrollList = PageScrollList_New(arg1, arg0, 0);
+    self->pageScrollList = PageScrollList_New(arg1, (u8 *)self, 0);
     SeasonLayout_GetPicturePosition(&local10, 0x9D2, d[4]);
-    Pane_SetPos(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList), &local10);
-    ((AllStarPanel *)arg0)->unkF4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[2]);
-    ((AllStarPanel *)arg0)->unkE4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[6]);
+    Pane_SetPos(ScrollListBase_GetContentNode(self->pageScrollList), &local10);
+    self->unkF4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[2]);
+    self->unkE4 = SeasonLayout_GetMarkerHeightByPair(0x9D2, &d[6]);
 }
 
 int AllStarRowList_ReadCount(int *);
@@ -590,21 +590,23 @@ extern void AllStarHeadingHolder_Set(void *, void *);
 extern void *AllStarHeadingHolder_Access(void *);
 extern void AllStarHeading_SetPosition(void *, s32);
 void AllStarPanel_AddHeading(void *arg0, s32 arg1) {
-    void *p = (char *)arg0 + 0x104 + arg1 * 4;
-    AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList)));
+    AllStarPanel *self = (AllStarPanel *)arg0;
+    void *p = (char *)self + 0x104 + arg1 * 4;
+    AllStarHeadingHolder_Set(p, AllStarHeading_New(ScrollListBase_GetContentNode(self->pageScrollList)));
     Pane_SetRoot(AllStarHeadingHolder_Access(p), 0);
     AllStarHeading_SetPosition(AllStarHeadingHolder_Access(p), arg1);
-    Pane_SetY(AllStarHeadingHolder_Access(p), ((AllStarPanel *)arg0)->unkC6C);
-    ((AllStarPanel *)arg0)->unkC6C = ((AllStarPanel *)arg0)->unkC6C + ((AllStarPanel *)arg0)->unkF4;
+    Pane_SetY(AllStarHeadingHolder_Access(p), self->unkC6C);
+    self->unkC6C = self->unkC6C + self->unkF4;
 }
 
 int AllStarPanel_AddRow(u8 *arg0, s32 arg1) {
+    AllStarPanel *self = (AllStarPanel *)arg0;
     void *obj;
-    obj = AllStarRow_New(ScrollListBase_GetContentNode(((AllStarPanel *)arg0)->pageScrollList));
+    obj = AllStarRow_New(ScrollListBase_GetContentNode(self->pageScrollList));
     Pane_SetRoot(obj, 0);
-    Pane_SetY(obj, ((AllStarPanel *)arg0)->unkC6C);
-    AllStarRowList_Add(arg0 + arg1 * 0x120 + 0x12C, &obj);
-    ((AllStarPanel *)arg0)->unkC6C = ((AllStarPanel *)arg0)->unkC6C + ((AllStarPanel *)arg0)->unkE4;
+    Pane_SetY(obj, self->unkC6C);
+    AllStarRowList_Add((u8 *)self + arg1 * 0x120 + 0x12C, &obj);
+    self->unkC6C = self->unkC6C + self->unkE4;
     return (int)obj;
 }
 
@@ -725,23 +727,20 @@ int AllStarRowList_IsEmpty(void) {
 extern "C" void fn_1_5C5928(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void Pane_Draw(void *);
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void fn_1_5C5928(void *arg0) {
     Pane_Draw(arg0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void AllStarPanel_SetInputEnabled(void *arg0, int arg1) {
-    ((VCls5C *)((AllStarPanel *)arg0)->pageScrollList)->vf50(arg1, 1);
+extern "C" void AllStarPanel_SetInputEnabled(AllStarPanel *self, int arg1) {
+    ((VCls5C *)self->pageScrollList)->vf50(arg1, 1);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void AllStarPanel_IsSliding(void *arg0) {
-    ((VCls5C *)((AllStarPanel *)arg0)->pageScrollList)->vf3C();
+extern "C" void AllStarPanel_IsSliding(AllStarPanel *self) {
+    ((VCls5C *)self->pageScrollList)->vf3C();
 }
 #pragma cplusplus reset
 
@@ -762,7 +761,7 @@ void *AllStarRowList_Init(void *arg0) {
     return arg0;
 }
 
-int AllStarRowList_Clear(void *);
+int AllStarRowList_Clear(AllStarRowList *);
 void *AllStarRowList_DestroyBlock(void *, s32);
 void *AllStarRowList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -807,24 +806,24 @@ int AllStarRowList_ReadCount(int* arg0) {
 }
 
 #pragma cplusplus on
-extern "C" int AllStarRowList_Clear(void *arg0) {
+extern "C" int AllStarRowList_Clear(AllStarRowList *self) {
     VClsE0 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VClsE0 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VClsE0 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((AllStarRowList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((AllStarRowList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((AllStarRowList *)arg0)->unk4 = 0;
-    ((AllStarRowList *)arg0)->unk8 = 1;
-    ((AllStarRowList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
-int AllStarRowList_AddBlock(void *arg0) {
+int AllStarRowList_AddBlock(AllStarRowList *self) {
     void *node = Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = AllStarRowList_InitBlock(node);
@@ -832,12 +831,12 @@ int AllStarRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((AllStarRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((AllStarRowList *)arg0)->unk18 + 4) = node;
-    ((AllStarRowList *)arg0)->unk18 = node;
-    ((AllStarRowList *)arg0)->unk8 += 1;
-    ((AllStarRowList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
@@ -879,10 +878,11 @@ extern "C" void AllStarHeadingHolder_Set(void *arg0, void *arg1) {
 
 extern void *lbl_1_data_1501D8[4];
 void *AllStarRowList_InitBlock(void *arg0) {
-    ((AllStarRowList *)arg0)->vtable = lbl_1_data_1501D8;
-    ((AllStarRowList *)arg0)->unk8 = (s32)arg0;
-    ((AllStarRowList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    AllStarRowList *self = (AllStarRowList *)arg0;
+    self->vtable = lbl_1_data_1501D8;
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 extern int AllStarHeadingHolder_Get(int *);

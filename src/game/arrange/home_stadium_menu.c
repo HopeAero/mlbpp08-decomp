@@ -27,7 +27,7 @@ typedef struct TeamFlag {
     /* 1F4 */ void *unk1F4;
     u8 pad1F8[0x108];
     /* 300 */ void *teamInitial;
-    /* 304 */ void *unk304;
+    /* 304 */ void *teamLogo;
     u8 pad308[0x108];
 } TeamFlag;
 
@@ -116,34 +116,34 @@ extern "C" void* TeamFlag_CreateOtherIn(void* arg0) {
 
 extern "C" void Pane_SetPos(void *, void *);
 /* Builds a team flag: cap, colours, initial and MLB logo. */
-extern "C" void TeamFlag_Build(u8 *arg0) {
+extern "C" void TeamFlag_Build(TeamFlag *self) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
-    ((TeamFlag *)arg0)->unk1F0 = 1;
-    ((TeamFlag *)arg0)->unk1F4 = arg0 + 0x1F8;
-    Screen_AttachNode(arg0 + 0xF0, arg0);
-    Pane_SetRoot(arg0 + 0xF0, 0);
-    Picture_Load(arg0 + 0xF0, 0x219, 0x40020950);
-    Picture_SetPalettes(arg0 + 0xF0, arg0 + 0x1F0);
-    Screen_AttachNode(arg0 + 0x200, arg0);
-    Pane_SetRoot(arg0 + 0x200, 0);
-    Picture_Load(arg0 + 0x200, 0x219, 0x4002087C);
-    ((TeamFlag *)arg0)->teamInitial = TeamInitial_CreateIn(arg0, 1);
-    Pane_SetRoot(((TeamFlag *)arg0)->teamInitial, 0);
+    self->unk1F0 = 1;
+    self->unk1F4 = (u8 *)self + 0x1F8;
+    Screen_AttachNode((u8 *)self + 0xF0, (u8 *)self);
+    Pane_SetRoot((u8 *)self + 0xF0, 0);
+    Picture_Load((u8 *)self + 0xF0, 0x219, 0x40020950);
+    Picture_SetPalettes((u8 *)self + 0xF0, (u8 *)self + 0x1F0);
+    Screen_AttachNode((u8 *)self + 0x200, (u8 *)self);
+    Pane_SetRoot((u8 *)self + 0x200, 0);
+    Picture_Load((u8 *)self + 0x200, 0x219, 0x4002087C);
+    self->teamInitial = TeamInitial_CreateIn((u8 *)self, 1);
+    Pane_SetRoot(self->teamInitial, 0);
     Layout_LoadPoint(v, 0x219, 0x4001FAD0);
-    Pane_SetPos(((TeamFlag *)arg0)->teamInitial, v);
-    Screen_AttachNode(arg0 + 0x310, arg0);
-    Pane_SetRoot(arg0 + 0x310, 0);
-    Picture_Load(arg0 + 0x310, 0xBDD, 0x40008D74);
-    if (((TeamFlag *)arg0)->unkE0 != 0) {
-        ((TeamFlag *)arg0)->unk304 = TeamLogo_CreateOtherIn(arg0);
+    Pane_SetPos(self->teamInitial, v);
+    Screen_AttachNode((u8 *)self + 0x310, (u8 *)self);
+    Pane_SetRoot((u8 *)self + 0x310, 0);
+    Picture_Load((u8 *)self + 0x310, 0xBDD, 0x40008D74);
+    if (self->unkE0 != 0) {
+        self->teamLogo = TeamLogo_CreateOtherIn((u8 *)self);
     } else {
-        ((TeamFlag *)arg0)->unk304 = TeamLogo_CreateIn(arg0);
+        self->teamLogo = TeamLogo_CreateIn((u8 *)self);
     }
-    Pane_SetRoot(((TeamFlag *)arg0)->unk304, 0);
-    TeamLogo_SetKind(((TeamFlag *)arg0)->unk304, 0);
+    Pane_SetRoot(self->teamLogo, 0);
+    TeamLogo_SetKind(self->teamLogo, 0);
     Layout_LoadPoint(v, 0x219, 0x4001FAD4);
-    Pane_SetPos(((TeamFlag *)arg0)->unk304, v);
+    Pane_SetPos(self->teamLogo, v);
 }
 
 #pragma optimize_for_size on
@@ -184,10 +184,10 @@ void TeamFlag_SetLetterFromUniform(void *arg0, s32 arg1, u8 *arg2) {
 
 void TeamFlag_SetMode(void *, s32);
 /* Shows the logo of an MLB team on the flag. */
-void TeamFlag_ShowMlbLogo(u8 *arg0, s32 arg1) {
+void TeamFlag_ShowMlbLogo(TeamFlag *self, s32 arg1) {
     if (Team_IsMlb(arg1) != 0) {
-        TeamLogo_SetTeam(((TeamFlag *)arg0)->unk304, arg1);
-        TeamFlag_SetMode(arg0, 1);
+        TeamLogo_SetTeam(self->teamLogo, arg1);
+        TeamFlag_SetMode((u8 *)self, 1);
     }
 }
 

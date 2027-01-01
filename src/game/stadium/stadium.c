@@ -110,7 +110,7 @@ extern u8 gStadiumFrontLightColours[17][6];
 extern s32 lbl_1_data_1646C0[][6];
 extern void *lbl_1_data_164DC0[];
 extern u8 *gReplay;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s32 Replay_IsBottomHalf(void);
 extern void *lbl_1_data_164E70[];
 extern u8 *gGameState;
@@ -127,7 +127,7 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern u8 *gField;
+extern FieldPlay *gField;
 extern void Sky_Show(void *, s32);
 #pragma cplusplus on
 struct V6E7600 {
@@ -681,7 +681,7 @@ extern "C" void Stadium_RestoreForReplay(void *self, u8 *look) {
         Crowd_SetMood(*(s32 *)(arg0 + 0x6B0), look[0xF]);
     }
     if (*(void **)(arg0 + 0x6A0) != 0) {
-        StadiumBoard_RefreshForReplay(*(void **)(arg0 + 0x6A0), gMatch + 0x19EF0, look);
+        StadiumBoard_RefreshForReplay(*(void **)(arg0 + 0x6A0), ((u8 *)gMatch) + 0x19EF0, look);
     }
     ((void (*)(void *, s32, s32, s32, s32))StadiumView_SetTimeOfDay)(arg0 + 0x40, COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
     white[0] = 1.0f;
@@ -1130,7 +1130,7 @@ extern "C" void Stadium_SetHighView(void *self, u8 closeUp) {
     if (arg0[0x5D0] != 0) {
         return;
     }
-    if (((FieldPlay *)gField)->outOfField != 0) {
+    if (gField->outOfField != 0) {
         closeUp = 0;
     }
     if (arg0[0x7B5] == closeUp) {
@@ -1268,9 +1268,9 @@ extern "C" void Stadium_StartSideChange(fn_1_6E82F8_Cls *arg0) {
 /* Ends the change of sides in the stadium: count at zero on the scoreboard. */
 extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
     M2C_FIELD(arg0, u8 *, 0x7BD) = 0;
-    ((MatchState *)gMatch)->strikes = 0;
-    ((MatchState *)gMatch)->balls = 0;
-    ((MatchState *)gMatch)->outs = 0;
+    gMatch->strikes = 0;
+    gMatch->balls = 0;
+    gMatch->outs = 0;
     arg0->vf64(0, 0);
 }
 
@@ -1278,7 +1278,7 @@ extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
 extern "C" void Stadium_UpdateScoreboard(void *arg0, s32 arg1, s32 arg2) {
     void *p = M2C_FIELD(arg0, void **, 0x6A0);
     if (p != NULL && !M2C_FIELD(arg0, u8 *, 0x7BD)) {
-        StadiumBoard_Refresh(p, gMatch, gMatch + 0x19EF0, arg2);
+        StadiumBoard_Refresh(p, ((u8 *)gMatch), ((u8 *)gMatch) + 0x19EF0, arg2);
     }
 }
 
@@ -1288,7 +1288,7 @@ extern "C" void Stadium_ShowFinalScore(void *arg0) {
     case 6: {
         void *p = *(void **)((u8 *)arg0 + 0x6A0);
         if (p != 0) {
-            StadiumBoard_ShowFinal(p, gMatch, gMatch + 0x19EF0);
+            StadiumBoard_ShowFinal(p, ((u8 *)gMatch), ((u8 *)gMatch) + 0x19EF0);
         }
         break;
     }
@@ -1355,19 +1355,20 @@ extern "C" void Stadium_SetCrowdLevel(void *self, s32 state) {
 
 /* Makes it rain in the stadium as hard as asked; one that cannot have rain closes its roof. */
 extern "C" s32 Stadium_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *p = *(void **)((u8 *)arg0 + 0x6AC);
+    VObj6E8250 *self = (VObj6E8250 *)arg0;
+    void *p = *(void **)((u8 *)self + 0x6AC);
     if (p != 0) {
         Rain_Set(p);
         return 1;
     }
-    if (arg3 != 0 && *((u8 *)arg0 + 0x5D0) == 0 && p == 0) {
-        ((VObj6E8250 *)arg0)->vA0();
-        ((VObj6E8250 *)arg0)->vA4(1);
+    if (arg3 != 0 && *((u8 *)self + 0x5D0) == 0 && p == 0) {
+        self->vA0();
+        self->vA4(1);
     }
     return 0;
 }
 
-#define BLINK(off) (*(s8 *)(gMatch + (off)))
+#define BLINK(off) (*(s8 *)(((u8 *)gMatch) + (off)))
 /* one step of the wind: at most two away from where it started, and round the eight directions */
 static inline s8 turn_6E8598(s8 from, s32 to, s8 step) {
     s8 next = from + step - 1;
@@ -1387,7 +1388,7 @@ static inline s8 turn_6E8598(s8 from, s32 to, s8 step) {
 }
 #pragma dont_inline off
 typedef struct { u8 pad0[0x11]; u8 x11; u8 x12; u8 x13; u8 x14; u8 x15; } G_6E8598;
-#define G6E (*(G_6E8598 **)&gMatch)
+#define G6E (*(G_6E8598 **)&((u8 *)gMatch))
 /* Changes the wind of the stadium: any direction, from calm to strong. */
 extern "C" void Stadium_ChangeWind(u8 *self, s32 flag) {
 #define ON on
@@ -1994,7 +1995,7 @@ extern "C" void Stadium_Build(void *self) {
         PARK(s32, 0x6A8) = data[park].second;
         PARK(f32, 0x2A8) = data[park].behindHomeLimit;
     }
-    fn_80044A08(Engine_GetGraphics(), 0);
+    Gfx_SetFrameMode(Engine_GetGraphics(), 0);
     PlayCamera_LoadPaths(arg0 + 0x40, 0x12);
     loadShades_6E9640(arg0);
     loadDepths_6E9640(arg0);
@@ -2243,11 +2244,11 @@ extern "C" void Stadium_CreateScoreboard(void *self) {
         s32 homeMade;
         s32 awayMade;
         if (*(u16 *)(gGameState + 4) == 0) {
-            away = gMatch + 0xF74;
-            home = gMatch + 0x6D8;
+            away = ((u8 *)gMatch) + 0xF74;
+            home = ((u8 *)gMatch) + 0x6D8;
         } else {
-            away = gMatch + 0x6D8;
-            home = gMatch + 0xF74;
+            away = ((u8 *)gMatch) + 0x6D8;
+            home = ((u8 *)gMatch) + 0xF74;
         }
         void *homeLogo = findLogo_6E9F00(home, &homeMade);
         void *awayLogo = findLogo_6E9F00(away, &awayMade);
@@ -2268,7 +2269,7 @@ extern "C" void Stadium_CreateScoreboard(void *self) {
             StadiumBoard_AttachPiece(SCREEN, BOARD(void **, 0x5F0)[i]);
         }
     }
-    StadiumBoard_DrawInningNumbers(SCREEN, ((MatchState *)gMatch)->inning);
+    StadiumBoard_DrawInningNumbers(SCREEN, gMatch->inning);
     ((VObj6E9F00 *)self)->v64(1, 0);
 }
 #pragma legacy_struct_alignment reset
@@ -2290,7 +2291,7 @@ void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
     if (kind == 2) {
         *(s32 *)(arg0 + 0x810) += 30;
         *(s32 *)(arg0 + 0x818) += 30;
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             *(s32 *)(arg0 + 0x80C) += 4;
             *(s32 *)(arg0 + 0x814) += 4;
         } else {
@@ -2380,7 +2381,7 @@ void Stadium_CreateCrowd(u8 *arg0) {
     if (count == 0) {
         return;
     }
-    *(s32 *)(arg0 + 0x6B0) = Crowd_Open((s32)arg0, count, ((MatchState *)gMatch)->unkD, -1);
+    *(s32 *)(arg0 + 0x6B0) = Crowd_Open((s32)arg0, count, gMatch->unkD, -1);
     if (*(s32 *)(arg0 + 0x620) >= 0) {
         *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x50) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x620) * 16));
     }
@@ -2708,7 +2709,7 @@ extern "C" void Stadium_HideUnseenParts(void *self) {
         (*(VObj6EB440 ***)(arg0 + 0x5F0))[i]->v10(shown);
     }
     if (*(void **)(arg0 + 0x698) != 0) {
-        if (arg0[0x7B5] != 0 && ((FieldPlay *)gField)->overFence == 0) {
+        if (arg0[0x7B5] != 0 && gField->overFence == 0) {
             Sky_Show(*(void **)(arg0 + 0x698), 0);
         } else {
             Sky_Show(*(void **)(arg0 + 0x698), 1);
@@ -2775,7 +2776,7 @@ s32 Stadium_IsHomeTeamBatting(void *arg0) {
     if (gReplay != NULL && M2C_FIELD(gReplay, s32 *, 0x138) == 2) {
         return Replay_IsBottomHalf();
     }
-    return ((MatchState *)gMatch)->bottom != 0;
+    return gMatch->bottom != 0;
 }
 
 void *fn_1_6EB7CC(void *arg0, s32 arg1) {

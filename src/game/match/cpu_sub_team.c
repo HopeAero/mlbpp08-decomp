@@ -695,7 +695,7 @@ void CpuSub_PickWarmUps(void) {
         }
     }
     if (canChooseReliever()) {
-        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
+        u32 level = (u32)((MatchState *)gMatch)->innings / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
         s32 inning = ((MatchState *)gMatch)->inning;

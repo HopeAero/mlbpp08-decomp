@@ -34,7 +34,7 @@ extern u32 lbl_1_data_166B40[3];
 extern void CitizensBankPark_SwingBell(void *);
 extern void Angle_WrapVec3(void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 #pragma cplusplus on
@@ -388,27 +388,27 @@ void CitizensBankPark_Build(void *arg0) {
 /* Changes the wind of Citizens Bank Park (Philadelphia): it always blows the same way and only its strength
    changes. */
 void CitizensBankPark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 5;
-        ((MatchState *)gMatch)->unk13 = 5;
+        gMatch->windFrom = 5;
+        gMatch->unk13 = 5;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if (Random_GetBelow_8005F600(4) == 1U) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 #pragma optimize_for_size reset
@@ -420,7 +420,7 @@ void fn_1_705B84(void *arg0) {
 /* Tells whether the home run just hit gets the show of Citizens Bank Park (Philadelphia): the big bell that
    swings. */
 s32 CitizensBankPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x12) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x12) {
         return 4;
     }
     return 0;
@@ -428,29 +428,29 @@ s32 CitizensBankPark_GetHomeRunShow(void *arg0) {
 
 #pragma cplusplus on
 /* Starts, moves and ends the show of Citizens Bank Park (Philadelphia) for a home run: the big bell that swings. */
-extern "C" void CitizensBankPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
+extern "C" void CitizensBankPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
     u8 *p;
     s32 i;
     u8 *obj;
-    if (arg1 == 1 && arg0[0x86C] != 0) {
-        CitizensBankPark_SwingBell(arg0);
+    if (arg1 == 1 && ((u8 *)self)[0x86C] != 0) {
+        CitizensBankPark_SwingBell((u8 *)self);
     } else if (arg1 == 0) {
-        if (((V6F6068 *)arg0)->vf6C() == 4) {
-            arg0[0x86C] = 1;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_166B40;
+        if (self->vf6C() == 4) {
+            ((u8 *)self)[0x86C] = 1;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)lbl_1_data_166B40;
         }
     } else if (arg1 == 2) {
-        if (arg0[0x86C] != 0) {
-            p = arg0;
+        if (((u8 *)self)[0x86C] != 0) {
+            p = ((u8 *)self);
             for (i = 0; i < 4; i++) {
-                obj = *(u8 **)(*(u8 **)(arg0 + 0x5F0) + *(s32 *)(p + 0x840) * 4);
+                obj = *(u8 **)(*(u8 **)((u8 *)self + 0x5F0) + *(s32 *)(p + 0x840) * 4);
                 Angle_WrapVec3(obj + 0x50);
                 Node3D_SetChanged(obj, 1);
                 p += 8;
             }
-            *(s32 *)(arg0 + 0x868) = 0;
-            arg0[0x86C] = 0;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)__ptmf_null;
+            *(s32 *)((u8 *)self + 0x868) = 0;
+            ((u8 *)self)[0x86C] = 0;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)__ptmf_null;
         }
     }
 }
@@ -468,9 +468,9 @@ void CitizensBankPark_StartHomeRunCamera(void *arg0) {
         v[2] = -1542.2089f;
         v[3] = 1.0f;
         M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
-        ((FieldPlay *)gField)->unk60 = v[0] / 10.26739f;
-        ((FieldPlay *)gField)->unk64 = v[2] / 10.26739f;
-        ((FieldPlay *)gField)->unk68 = v[1] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
+        ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
         ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_166B4C;
@@ -606,27 +606,27 @@ s32 PncPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Changes the wind of PNC Park (Pittsburgh): it always blows the same way and only its strength changes. */
 void PncPark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 1;
-        ((MatchState *)gMatch)->unk13 = 1;
+        gMatch->windFrom = 1;
+        gMatch->unk13 = 1;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 /* Hides the ball when a home run leaves PNC Park (Pittsburgh) and falls into the water of the river. */

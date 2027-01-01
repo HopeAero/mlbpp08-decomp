@@ -28,12 +28,12 @@ typedef struct MatchEndScene {
     u8 pad0[0x48];
     /* 0048 */ s32 unk48;
     u8 pad4C[0x19B8];
-    /* 1A04 */ void *unk1A04;
+    /* 1A04 */ void *fileList;
     u8 pad1A08[0x4];
     /* 1A0C */ s32 unk1A0C;
     /* 1A10 */ s32 unk1A10;
     u8 pad1A14[0xDC];
-    /* 1AF0 */ void *unk1AF0;
+    /* 1AF0 */ void *sceneParty;
     u8 pad1AF4[0x80];
     /* 1B74 */ u8 unk1B74;
     u8 pad1B75[0xB];
@@ -49,7 +49,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
@@ -171,17 +171,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -310,7 +310,7 @@ extern void* gMatchEndScene[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -893,7 +893,7 @@ extern "C" void *gStadium;
 
 #pragma cplusplus reset
 
-extern void *gField;
+extern FieldPlay *gField;
 
 static inline void SetResA31A354(ResObj31A354 *self, u32 i, void *res) {
     self->res[i].a = res;
@@ -1038,10 +1038,10 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
     self->speaker[2] = 0;
     self->speaker[3] = 0;
     self->speaker[4] = 0;
-    if (((MatchTeam *)((MatchState *)gMatch)->home)->runs == ((MatchTeam *)((MatchState *)gMatch)->away)->runs) {
+    if (((MatchTeam *)gMatch->home)->runs == ((MatchTeam *)gMatch->away)->runs) {
         self->kind = 5;
-    } else if (((MatchState *)gMatch)->unk59 != 0) {
-        u8 play = ((MatchState *)gMatch)->unk3E;
+    } else if (gMatch->unk59 != 0) {
+        u8 play = gMatch->unk3E;
         if (play == 0x1b || play == 0x1c || play == 0x1d) {
             self->kind = 2;
         } else if (play == 0x1f || play == 0x20 || play == 0x23) {
@@ -1049,18 +1049,18 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
         } else {
             self->kind = 3;
             self->far = 1;
-            if (((MatchState *)gMatch)->play == 0 || ((MatchState *)gMatch)->play == 4) {
-                if (((MatchState *)gMatch)->unk3E <= 0x1a) {
+            if (gMatch->play == 0 || gMatch->play == 4) {
+                if (gMatch->unk3E <= 0x1a) {
                     self->far = 0;
-                } else if (((MatchState *)gMatch)->unk3E >= 0x2e && ((MatchState *)gMatch)->unk3E <= 0x3f) {
+                } else if (gMatch->unk3E >= 0x2e && gMatch->unk3E <= 0x3f) {
                     self->far = 0;
-                } else if (((MatchState *)gMatch)->unk3E >= 0x79 && ((MatchState *)gMatch)->unk3E <= 0x82) {
+                } else if (gMatch->unk3E >= 0x79 && gMatch->unk3E <= 0x82) {
                     self->far = 0;
                 }
             }
         }
     } else {
-        u8 play = ((MatchState *)gMatch)->unk3E;
+        u8 play = gMatch->unk3E;
         if (play == 0x6d || play == 0x6e || play == 0x89 || play == 0x8a) {
             self->kind = 0;
         } else {
@@ -1075,10 +1075,10 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 /* Frees the men, the group of players and the card of the scene of the end. */
-void MatchEndScene_Release(u8 *arg0) {
+void MatchEndScene_Release(MatchEndScene *self) {
     u8 *p;
     s32 i;
-    p = arg0;
+    p = ((u8 *)self);
     for (i = 0; i < 20; i++) {
         void *o = *(void **)(p + 0x1B10);
         if (o != 0) {
@@ -1087,39 +1087,39 @@ void MatchEndScene_Release(u8 *arg0) {
         }
         p += 4;
     }
-    if (((MatchEndScene *)arg0)->unk1AF0 != 0) {
-        SceneParty_Destroy(((MatchEndScene *)arg0)->unk1AF0, 1);
-        ((MatchEndScene *)arg0)->unk1AF0 = 0;
+    if (self->sceneParty != 0) {
+        SceneParty_Destroy(self->sceneParty, 1);
+        self->sceneParty = 0;
     }
     if (gScoreCard[0] != 0) ScoreCard_FreeParts(gScoreCard[0]);
-    FieldScene_Release(arg0);
+    FieldScene_Release((u8 *)self);
     gMatchEndScene[0] = 0;
 }
 
 /* Asks for the file of the scene of the end: last out, home run or hit. */
-void MatchEndScene_RequestFiles(void *arg0) {
+void MatchEndScene_RequestFiles(MatchEndScene *self) {
     extern void *gCutIn[];
     if (gCutIn[0] != 0) {
         if (gCutIn[0] != 0) {
             Task_Kill(gCutIn[0]);
         }
     }
-    FieldScene_RequestFiles(arg0);
-    switch (((MatchEndScene *)arg0)->unk1A0C) {
+    FieldScene_RequestFiles(self);
+    switch (self->unk1A0C) {
     case 0:
     case 1:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6E);
-        ((MatchEndScene *)arg0)->unk1B74 = 1;
+        FileList_AddFile(self->fileList, 0xB6E);
+        self->unk1B74 = 1;
         break;
     case 2:
     case 4:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6F);
+        FileList_AddFile(self->fileList, 0xB6F);
         break;
     case 3:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB8E);
+        FileList_AddFile(self->fileList, 0xB8E);
         break;
     }
-    FileList_SetLoading(((MatchEndScene *)arg0)->unk1A04, 1);
+    FileList_SetLoading(self->fileList, 1);
 }
 
 extern s32 MatchLooks_IsSceneDone(void *);
@@ -1130,7 +1130,7 @@ void MatchEndScene_WaitFiles(u8 *arg0) {
     ((void *(*)(void))MatchLooks_Get)();
     if (MatchLooks_IsAllDone() != 0 && MatchLooks_IsSceneDone(((void *(*)(void))MatchLooks_Get)()) != 0) {
         if (arg0[0x1B74] == 0) {
-            s = *(u8 **)(gMatch + 0x20000 - 0x6110);
+            s = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110);
             *(s32 *)(arg0 + 0x1B60) = *(s32 *)(s + s[0x44] * 0x2C + 0x104);
             *(s32 *)(arg0 + 0x1B64) = *(s32 *)(s + s[0x4A] * 0x2C + 0x104);
             MatchLooks_StartForScene(((void *(*)(void))MatchLooks_Get)(), (s32)(arg0 + 0x1B60), (s32)s, 0, 0);
@@ -1166,12 +1166,12 @@ void MatchEndScene_Build(u8 *p) {
     } else {
         x = Memory_New(0x710);
         if (x != 0) x = (void *)SceneParty_Create(x);
-        ((MatchEndScene *)p)->unk1AF0 = x;
-        SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, *(s32 *)(gMatch + 0x19EF0), *(s32 *)(gMatch + 0x19EF4));
+        ((MatchEndScene *)p)->sceneParty = x;
+        SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, *(s32 *)(((u8 *)gMatch) + 0x19EF0), *(s32 *)(((u8 *)gMatch) + 0x19EF4));
     }
     MatchEndCamera_Setup(p + 0x1a20, ((MatchEndScene *)p)->unk1A0C);
     if (((MatchEndScene *)p)->unk1A0C == 3) MatchEndScene_PlaceMeeting((struct Scene31D *)p);
-    x = ((MatchEndScene *)p)->unk1AF0;
+    x = ((MatchEndScene *)p)->sceneParty;
     ((MatchEndScene *)p)->unk1A10 = 0;
     if (x != 0) ((void (*)(void *, s32))SceneParty_StartPart)(x, 0);
     MatchEndCamera_StartShot(p + 0x1a20, ((MatchEndScene *)p)->unk1A10);
@@ -1209,8 +1209,8 @@ static inline void facePark31D(Scene31D *self) {
 static inline void walkOut31D(Scene31D *self) {
     Vec31D pos(0.0f, 0.0f, 10.26739f * -18.4f);
     Vec31D turn(0.0f, 0.0f, 0.0f);
-    pos.x = 10.26739f * ((FieldPlay *)gField)->fielder[0].x;
-    pos.z = 10.26739f * ((FieldPlay *)gField)->fielder[0].z;
+    pos.x = 10.26739f * gField->fielder[0].x;
+    pos.z = 10.26739f * gField->fielder[0].z;
     Spot31D spot = Ballpark_GetDugoutSpot(gStadium, 1);
     Vec31D target(10.26739f * spot.x, 0.0f, 10.26739f * spot.y);
     Vec31D way = Vec_Subtract(target, pos);
@@ -1265,7 +1265,7 @@ extern "C" void MatchEndScene_Update(Scene31D *self) {
     s32 crowd = 0;
     if (self->kind == 2 && self->cut == 3 && self->frame == 90) {
         cheer = true;
-        switch (((FieldPlay *)gField)->unk114) {
+        switch (gField->unk114) {
         case 1:
         case 2:
         case 3:
@@ -1306,15 +1306,15 @@ extern "C" void MatchEndScene_PlaceMeeting(Scene31D *self) {
     Vec31D pos;
     if (self->far == 0) {
         s32 who = 0;
-        s8 place = ((FieldPlay *)gField)->runner[who].from;
+        s8 place = gField->runner[who].from;
         if (place <= 3) {
             self->ball.x = 10.26739f * 13.0f;
             self->ball.y = 0.0f;
             self->ball.z = 10.26739f * -26.0f;
         } else if (place == 4) {
-            self->ball.x = 10.26739f * ((FieldPlay *)gField)->runner[who].x;
-            self->ball.y = 10.26739f * ((FieldPlay *)gField)->runner[who].y;
-            self->ball.z = 10.26739f * ((FieldPlay *)gField)->runner[who].z;
+            self->ball.x = 10.26739f * gField->runner[who].x;
+            self->ball.y = 10.26739f * gField->runner[who].y;
+            self->ball.z = 10.26739f * gField->runner[who].z;
         } else if (place <= 7) {
             self->ball.x = 10.26739f * -13.0f;
             self->ball.y = 0.0f;
@@ -1351,10 +1351,10 @@ struct Field31D { u8 pad0[0x2C8]; struct { f32 x, y; u8 pad8[0x148]; } man[9]; }
 extern "C" void MatchEndScene_PlaceMen(Scene31D *self) {
     s32 i;
     void *team = MatchLoad_GetCrew((void *)MatchLoad_Get());
-    if (((MatchState *)gMatch)->unk2B == 1) {
+    if (gMatch->unk2B == 1) {
         for (i = 0; i < 9; i++) {
-            ((Field31D *)gField)->man[i].x = (*(Defense31D **)&gAtBat)->man[i].x;
-            ((Field31D *)gField)->man[i].y = (*(Defense31D **)&gAtBat)->man[i].y;
+            ((Field31D *)((void *)gField))->man[i].x = (*(Defense31D **)&gAtBat)->man[i].x;
+            ((Field31D *)((void *)gField))->man[i].y = (*(Defense31D **)&gAtBat)->man[i].y;
         }
         Bases_PlaceRunners();
     }

@@ -114,7 +114,7 @@ extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
@@ -212,7 +212,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -886,9 +886,9 @@ void Camera_SetTarget(void *, f32 *);
 /* Turns the camera round the player, brings it to the part being chosen and moves his form on. */
 extern "C" void LookPreview_UpdateView(u8 *self) {
     s32 w;
-    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ECC);
+    w = Engine_GetGraphics()->width;
     f32 sx = (f32)Layout_GetWidth() / (f32)w;
-    w = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ED0);
+    w = Engine_GetGraphics()->height;
     f32 sy = (f32)Layout_GetHeight() / (f32)w;
     f32 x = (f32)*(s16 *)(self + 0x6BB8) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
     f32 y = (f32)*(s16 *)(self + 0x6BBA) + Pane_GetWorldY(*(void **)(self + 0x6BB4));

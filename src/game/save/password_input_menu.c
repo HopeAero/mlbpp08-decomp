@@ -39,11 +39,11 @@ typedef struct PasswordInputMenu {
     u8 pad2940[0x10A8];
     /* 39E8 */ s32 unk39E8;
     u8 pad39EC[0x1C];
-    /* 3A08 */ void *unk3A08;
+    /* 3A08 */ void *playerSaveList;
     u8 pad3A0C[0x4B0];
-    /* 3EBC */ void *unk3EBC;
+    /* 3EBC */ void *yesNoWindow;
     u8 pad3EC0[0x4];
-    /* 3EC4 */ void *unk3EC4;
+    /* 3EC4 */ void *playerSheet;
     u8 pad3EC8[0xE8];
     /* 3FB0 */ s32 unk3FB0;
     /* 3FB4 */ s32 unk3FB4;
@@ -309,11 +309,11 @@ extern "C" void *PasswordInputMenu_Destroy(u8 *self, s32 flag) {
 
 #pragma cplusplus on
 /* Initializes the password entry screen and starts it in the typing state. */
-extern "C" void PasswordInputMenu_Init(Unk2CA28C *arg0) {
-    MenuScreen_Init(arg0);
-    fn_1_16070(arg0->vfD0(), 0);
-    ((PasswordInputMenu *)arg0)->unk2938 = 1;
-    ((PasswordInputMenu *)arg0)->unk293C = 1;
+extern "C" void PasswordInputMenu_Init(PasswordInputMenu *self) {
+    MenuScreen_Init(((Unk2CA28C *)self));
+    fn_1_16070(((Unk2CA28C *)self)->vfD0(), 0);
+    self->unk2938 = 1;
+    self->unk293C = 1;
 }
 #pragma cplusplus reset
 
@@ -444,14 +444,14 @@ void PasswordInputMenu_LoadFiles(void *arg0) {
 }
 
 /* Builds the password entry screen layout and moves it into the active state. */
-void PasswordInputMenu_BuildStep(void *arg0) {
-    ((PasswordInputMenu *)arg0)->unk293C = 0;
+void PasswordInputMenu_BuildStep(PasswordInputMenu *self) {
+    self->unk293C = 0;
     if (fn_1_DA32C(Scene_GetManager()) == 0) {
         Scene_ShowBackground(Scene_GetManager());
     }
-    MenuScreen_Build(arg0);
-    PasswordInputMenu_Build((Keyboard2C9BAC *)arg0);
-    Screen_SetState(arg0, 5);
+    MenuScreen_Build(self);
+    PasswordInputMenu_Build((Keyboard2C9BAC *)self);
+    Screen_SetState(self, 5);
 }
 
 void PasswordInputMenu_WaitDecodeYesNo(void *);
@@ -550,9 +550,6 @@ void PasswordInputMenu_Update(u8 *arg0) {
     }
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 typedef struct { u8 p0[0x3fb8]; u16 src[235]; u8 p1[0x4a90 - 0x3fb8 - 470]; u16 dst[235]; } S2CA484;
 #pragma function_align 4
 /* Waits for confirmation to decode the entered password and decodes it into a player. */
@@ -995,27 +992,29 @@ extern void YesNoWindow_Open(void *, s32, s32);
 #pragma cplusplus on
 /* Checks whether the decoded password player needs a name before showing the preview card. */
 extern "C" void PasswordInputMenu_CheckNeedsName(void *arg0) {
-    if (fn_1_ECBC((u8 *)arg0 + 0x437C) == 5) {
-        ((PasswordInputMenu *)arg0)->unk2938 = 0xB;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    if (fn_1_ECBC((u8 *)self + 0x437C) == 5) {
+        self->unk2938 = 0xB;
     } else {
-        ((PasswordInputMenu *)arg0)->unk2938 = 5;
+        self->unk2938 = 5;
     }
-    (*(VCls2D4A68 **)((u8 *)arg0 + 0x39E0))->vf10(0);
+    (*(VCls2D4A68 **)((u8 *)self + 0x39E0))->vf10(0);
 }
 
 #pragma dont_inline on
 /* Opens the confirmation dialog asking whether to leave the password entry screen. */
 extern "C" void PasswordInputMenu_OpenQuitYesNo(void *arg0) {
-    YesNoWindow_SetText(((PasswordInputMenu *)arg0)->unk3EBC, DataMenu_GetText(0x36), 1, 1, 0x19);
-    (*(VCls2D4A68 **)((u8 *)arg0 + 0x3EBC))->vf10(1);
-    YesNoWindow_Open(((PasswordInputMenu *)arg0)->unk3EBC, 1, 1);
-    ((PasswordInputMenu *)arg0)->unk2938 = 4;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    YesNoWindow_SetText(self->yesNoWindow, DataMenu_GetText(0x36), 1, 1, 0x19);
+    (*(VCls2D4A68 **)((u8 *)self + 0x3EBC))->vf10(1);
+    YesNoWindow_Open(self->yesNoWindow, 1, 1);
+    self->unk2938 = 4;
 }
 
 /* Waits for the player's answer to the quit confirmation dialog on the password entry screen. */
 extern "C" void PasswordInputMenu_WaitQuitYesNo(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(((PasswordInputMenu *)arg0)->unk3EBC) == 0) {
-        if (YesNoWindow_ReadAnswer(((PasswordInputMenu *)arg0)->unk3EBC) != 0) {
+    if (YesNoWindow_IsWaiting(((PasswordInputMenu *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((PasswordInputMenu *)arg0)->yesNoWindow) != 0) {
             ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
             ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);
@@ -1045,28 +1044,30 @@ extern "C" void PasswordInputMenu_SlideCardIn(void *arg0) {
 
 /* Waits for the player preview card to finish sliding in and populates it with the decoded player. */
 extern "C" void PasswordInputMenu_WaitCardSlideIn(u8 *arg0) {
-    SlideGroup_Update(Screen_GetTransitions(arg0));
-    if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
-        SlideGroup_Clear(Screen_GetTransitions(arg0));
-        ((PasswordInputMenu *)arg0)->unk2938 = 7;
-        PlayerSheet_SetVisible(((PasswordInputMenu *)arg0)->unk3EC4, 1);
-        PlayerSheet_SetAllowPageSwitch(((PasswordInputMenu *)arg0)->unk3EC4, 1);
-        PlayerSheet_SetInputLocked(((PasswordInputMenu *)arg0)->unk3EC4, 0);
-        PlayerSheet_ShowPlayer(((PasswordInputMenu *)arg0)->unk3EC4, (void *)((arg0 + 0x437C)));
-        PlayerSheet_SetFilled(((PasswordInputMenu *)arg0)->unk3EC4, 1);
-        ((PasswordInputMenu *)arg0)->unk3FB0 = 0;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    SlideGroup_Update(Screen_GetTransitions((u8 *)self));
+    if (SlideGroup_IsOver(Screen_GetTransitions((u8 *)self)) != 0) {
+        SlideGroup_Clear(Screen_GetTransitions((u8 *)self));
+        self->unk2938 = 7;
+        PlayerSheet_SetVisible(self->playerSheet, 1);
+        PlayerSheet_SetAllowPageSwitch(self->playerSheet, 1);
+        PlayerSheet_SetInputLocked(self->playerSheet, 0);
+        PlayerSheet_ShowPlayer(self->playerSheet, (void *)(((u8 *)self + 0x437C)));
+        PlayerSheet_SetFilled(self->playerSheet, 1);
+        self->unk3FB0 = 0;
     }
 }
 
 /* Handles input while reviewing a decoded password player before saving or returning to edit. */
 extern "C" void PasswordInputMenu_UpdatePreview(u8 *arg0) {
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
     if (Input_IsAcceptPressed(0) != 0) {
-        ((PasswordInputMenu *)arg0)->unk2938 = 9;
+        self->unk2938 = 9;
     } else if (Input_IsCancelPressed(0) != 0) {
-        ((PasswordInputMenu *)arg0)->unk2938 = 8;
+        self->unk2938 = 8;
     } else if (Input_IsNextTabPressed(0) != 0) {
-        PlayerSheet_ShowPlayer(((PasswordInputMenu *)arg0)->unk3EC4, (void *)((arg0 + 0x437C)));
-        PlayerSheet_SetFilled(((PasswordInputMenu *)arg0)->unk3EC4, 1);
+        PlayerSheet_ShowPlayer(self->playerSheet, (void *)(((u8 *)self + 0x437C)));
+        PlayerSheet_SetFilled(self->playerSheet, 1);
     }
 }
 
@@ -1093,9 +1094,10 @@ extern "C" void PasswordInputMenu_SlideCardOut(u8 *arg0) {
 #pragma dont_inline reset
 /* Locks the preview sheet and starts saving the decoded password player to storage. */
 void PasswordInputMenu_StartSave(u8 *arg0) {
-    PlayerSheet_SetInputLocked(((PasswordInputMenu *)arg0)->unk3EC4, 1);
-    PlayerSaveList_StartSave(((PasswordInputMenu *)arg0)->unk3A08, (s32)(arg0 + 0x437C));
-    ((PasswordInputMenu *)arg0)->unk2938 = 0xA;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    PlayerSheet_SetInputLocked(self->playerSheet, 1);
+    PlayerSaveList_StartSave(self->playerSaveList, (s32)((u8 *)self + 0x437C));
+    self->unk2938 = 0xA;
 }
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1103,8 +1105,8 @@ void PasswordInputMenu_StartSave(u8 *arg0) {
 #pragma dont_inline reset
 /* Waits for the decoded password player to finish saving and exits on success. */
 extern "C" void PasswordInputMenu_WaitSave(u8 *arg0) {
-    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
-        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
+    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->playerSaveList) != 0) {
+        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->playerSaveList) != 0) {
             ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
             ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);
@@ -1265,13 +1267,14 @@ extern "C" void PasswordInputMenu_Build(Keyboard2C9BAC *self) {
 
 /* Moves the text insertion caret one character to the right within the password buffer. */
 s32 PasswordInputMenu_MoveCaretRight(u8 *arg0) {
-    s32 *p = (s32 *)(arg0 + 0x39E8);
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    s32 *p = (s32 *)((u8 *)self + 0x39E8);
     if (++*p > 0xE9) {
         *p = 0xE9;
         return 0;
     }
-    if (*p > ((PasswordInputMenu *)arg0)->unk3FB4) {
-        *p = ((PasswordInputMenu *)arg0)->unk3FB4;
+    if (*p > self->unk3FB4) {
+        *p = self->unk3FB4;
         return 0;
     }
     return 1;
@@ -1319,18 +1322,20 @@ s32 PasswordInputMenu_MoveCaretDown(u8 *arg0) {
 
 /* Increases the recorded password character count up to the maximum length. */
 void PasswordInputMenu_IncLength(void *arg0) {
-    ((PasswordInputMenu *)arg0)->unk3FB4 = ((PasswordInputMenu *)arg0)->unk3FB4 + 1;
-    if (((PasswordInputMenu *)arg0)->unk3FB4 >= 0xEA) {
-        ((PasswordInputMenu *)arg0)->unk3FB4 = 0xEA;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    self->unk3FB4 = self->unk3FB4 + 1;
+    if (self->unk3FB4 >= 0xEA) {
+        self->unk3FB4 = 0xEA;
     }
 }
 
 /* Decreases the recorded password character count down to zero. */
 void PasswordInputMenu_DecLength(u8 *arg0) {
-    s32 v = ((PasswordInputMenu *)arg0)->unk3FB4 - 1;
-    ((PasswordInputMenu *)arg0)->unk3FB4 = v;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    s32 v = self->unk3FB4 - 1;
+    self->unk3FB4 = v;
     if (v < 0) {
-        ((PasswordInputMenu *)arg0)->unk3FB4 = 0;
+        self->unk3FB4 = 0;
     }
 }
 
@@ -1377,8 +1382,9 @@ extern "C" void PasswordInputMenu_DeleteChar(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Opens the player naming screen for an imported password player that lacks a name. */
 void PasswordInputMenu_OpenNameScreen(u8 *arg0) {
-    ((PasswordInputMenu *)arg0)->passwordNameScreen = PasswordNameScreen_New();
-    ((PasswordInputMenu *)arg0)->unk2938 = 0xC;
+    PasswordInputMenu *self = (PasswordInputMenu *)arg0;
+    self->passwordNameScreen = PasswordNameScreen_New();
+    self->unk2938 = 0xC;
 }
 
 /* Waits for the player naming screen to close and copies the entered name onto the decoded player. */

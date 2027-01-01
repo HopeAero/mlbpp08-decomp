@@ -39,9 +39,9 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 /* Practice Batter Menu: 0x56C0 bytes. */
 typedef struct PracticeBatterMenu {
     u8 pad0[0x31A8];
-    /* 31A8 */ void *unk31A8;
+    /* 31A8 */ void *playerCard;
     u8 pad31AC[0x4];
-    /* 31B0 */ void *unk31B0;
+    /* 31B0 */ void *scrollBar;
     u8 pad31B4[0x24E4];
     /* 5698 */ s32 unk5698;
     u8 pad569C[0x10];
@@ -116,14 +116,13 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetCount(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -312,7 +311,7 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 
 /* The batter (0) and the runners on each base (1-3). */
 static inline MatchSlot *getBaseSlot(s32 base) {
-    return &((MatchState *)gMatch)->runner[base];
+    return &gMatch->runner[base];
 }
 
 #pragma dont_inline on
@@ -777,38 +776,38 @@ void PracticeBatterMenu_BuildStep(u8 *arg0) {
 }
 
 /* Updates animations and runs the active step of the batting practice batter screen. */
-void PracticeBatterMenu_Update(u8 *arg0) {
-    Screen_Update(arg0);
-    SlideGroup_Update(arg0 + 0x3088);
-    switch (((PracticeBatterMenu *)arg0)->unk56AC) {
+void PracticeBatterMenu_Update(PracticeBatterMenu *self) {
+    Screen_Update((u8 *)self);
+    SlideGroup_Update((u8 *)self + 0x3088);
+    switch (self->unk56AC) {
     case 0:
-        PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)arg0);
+        PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)((u8 *)self));
         break;
     case 1:
-        PracticeBatterMenu_UpdateBatterPick(arg0);
+        PracticeBatterMenu_UpdateBatterPick((u8 *)self);
         break;
     case 2:
-        PracticeBatterMenu_StartModeSlideIn((Unk29DF5C *)arg0);
+        PracticeBatterMenu_StartModeSlideIn((Unk29DF5C *)((u8 *)self));
         break;
     case 4:
-        PracticeBatterMenu_WaitModeSlideIn(arg0);
+        PracticeBatterMenu_WaitModeSlideIn((u8 *)self);
         break;
     case 5:
-        PracticeBatterMenu_UpdateModePick(arg0);
+        PracticeBatterMenu_UpdateModePick((u8 *)self);
         break;
     case 6:
-        PracticeBatterMenu_StartListSlideIn(arg0);
+        PracticeBatterMenu_StartListSlideIn((u8 *)self);
         break;
     }
 }
 
 /* Plays the screen open sound and shows the cursor for whichever panel is active. */
-void PracticeBatterMenu_OnOpen(u8 *arg0) {
+void PracticeBatterMenu_OnOpen(PracticeBatterMenu *self) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    if (((PracticeBatterMenu *)arg0)->unk56B0 != 0) {
-        (*(struct VDelObj **)(arg0 + 0x30B0))->vf10(1);
+    if (self->unk56B0 != 0) {
+        (*(struct VDelObj **)((u8 *)self + 0x30B0))->vf10(1);
     } else {
-        (*(struct VDelObj **)(arg0 + 0x30AC))->vf10(1);
+        (*(struct VDelObj **)((u8 *)self + 0x30AC))->vf10(1);
     }
 }
 
@@ -1016,7 +1015,7 @@ extern "C" void PracticeBatterMenu_WaitListSlideIn(Unk29DF5C *arg0) {
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_29DB34(void *p, s32 n) { ((V29DB34 *)p)->v10(n); }
+static inline void V10_29DB34(V29DB34 *self, s32 n) { self->v10(n); }
 static inline void V64_29DB34(void *p) { ((V29DB34 *)p)->v64(); }
 static inline void VC0_29DB34(void *p, s32 a, s32 b) { ((V29DB34 *)p)->vC0(a, b); }
 #pragma cplusplus reset
@@ -1223,8 +1222,8 @@ void PracticeBatterMenu_ShowBatterList(void *a, s32 arg1) {
     u8 *p;
     s32 i;
     (*(struct VDelObj **)((u8 *)a + 0x31AC))->vf10(arg1);
-    ScrollBar_Show(((PracticeBatterMenu *)a)->unk31B0, arg1);
-    PlayerCard_SetVisible(((PracticeBatterMenu *)a)->unk31A8, arg1);
+    ScrollBar_Show(((PracticeBatterMenu *)a)->scrollBar, arg1);
+    PlayerCard_SetVisible(((PracticeBatterMenu *)a)->playerCard, arg1);
     for (p = a, i = 0; i < ((PracticeBatterMenu *)a)->unk5698; p += 4, i++) {
         (*(struct VDelObj **)(p + 0x31B4))->vf10(arg1);
     }

@@ -25,7 +25,7 @@
 /* Team Strength Menu: 0x45C0 bytes. */
 typedef struct TeamStrengthMenu {
     u8 pad0[0x45B0];
-    /* 45B0 */ void *unk45B0;
+    /* 45B0 */ void *teamGrid;
     u8 pad45B4[0xC];
 } TeamStrengthMenu;
 
@@ -204,13 +204,13 @@ void TeamStrengthMenu_LoadFiles(void *arg0) {
 
 #pragma cplusplus on
 /* Builds the screen that compares the teams. */
-extern "C" void TeamStrengthMenu_Build(void *arg0) {
-    MenuScreen_Build(arg0);
-    Screen_AddHelpItem(arg0, 0);
-    Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpItem(arg0, 4);
-    ((VCls3E698 *)arg0)->vfDC();
-    Screen_SetState(arg0, 5);
+extern "C" void TeamStrengthMenu_Build(VCls3E698 *self) {
+    MenuScreen_Build(self);
+    Screen_AddHelpItem(self, 0);
+    Screen_AddHelpItem(self, 1);
+    Screen_AddHelpItem(self, 4);
+    self->vfDC();
+    Screen_SetState(self, 5);
 }
 #pragma cplusplus reset
 
@@ -227,7 +227,7 @@ void TeamStrengthMenu_Update(void *arg0) {
 
     Screen_Update(arg0);
     moved = 0;
-    if (TeamGrid_IsScrolling(((TeamStrengthMenu *)arg0)->unk45B0) == 0) {
+    if (TeamGrid_IsScrolling(((TeamStrengthMenu *)arg0)->teamGrid) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             if (self->vfB8(0) != 0) {
                 Screen_SetState(arg0, 7);
@@ -239,20 +239,20 @@ void TeamStrengthMenu_Update(void *arg0) {
                 Screen_SetState(arg0, 7);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            TeamGrid_MoveLeft(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveLeft(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsRightPressed(0) != 0) {
-            TeamGrid_MoveRight(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveRight(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsUpPressed(0) != 0) {
-            TeamGrid_MoveUp(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveUp(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         } else if (Input_IsDownPressed(0) != 0) {
-            TeamGrid_MoveDown(((TeamStrengthMenu *)arg0)->unk45B0);
+            TeamGrid_MoveDown(((TeamStrengthMenu *)arg0)->teamGrid);
             moved = 1;
         }
         if (moved != 0) {
-            self->vfE0(TeamGrid_GetTeam(((TeamStrengthMenu *)arg0)->unk45B0, 0));
+            self->vfE0(TeamGrid_GetTeam(((TeamStrengthMenu *)arg0)->teamGrid, 0));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     }
@@ -497,41 +497,41 @@ extern "C" void CityMenu_Init(VCls3E604 *arg0) {
 
 #pragma cplusplus on
 /* Frees the parts of the city screen when it closes. */
-extern "C" void CityMenu_Release(u8 *arg0) {
+extern "C" void CityMenu_Release(CityMenu *self) {
     VCls3D3DC *p;
     s32 i;
     s32 j;
-    p = *(VCls3D3DC **)(arg0 + 0x2938);
+    p = *(VCls3D3DC **)((u8 *)self + 0x2938);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((CityMenu *)arg0)->unk2938 = 0;
+        self->unk2938 = 0;
     }
-    p = *(VCls3D3DC **)(arg0 + 0x293C);
+    p = *(VCls3D3DC **)((u8 *)self + 0x293C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((CityMenu *)arg0)->unk293C = 0;
+        self->unk293C = 0;
     }
-    p = *(VCls3D3DC **)(arg0 + 0x2940);
+    p = *(VCls3D3DC **)((u8 *)self + 0x2940);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((CityMenu *)arg0)->unk2940 = 0;
+        self->unk2940 = 0;
     }
-    p = *(VCls3D3DC **)(arg0 + 0x2944);
+    p = *(VCls3D3DC **)((u8 *)self + 0x2944);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((CityMenu *)arg0)->unk2944 = 0;
+        self->unk2944 = 0;
     }
     for (i = 0; i < 3; i++) {
-        CityList_Release(arg0 + 0x2A50 + i * 0x520);
+        CityList_Release((u8 *)self + 0x2A50 + i * 0x520);
     }
     for (j = 0; j < 2; j++) {
-        p = *(VCls3D3DC **)(arg0 + j * 4 + 0x294C);
+        p = *(VCls3D3DC **)((u8 *)self + j * 4 + 0x294C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + j * 4 + 0x294C) = 0;
+            *(void **)((u8 *)self + j * 4 + 0x294C) = 0;
         }
     }
-    fn_1_E4D1C(arg0);
+    fn_1_E4D1C((u8 *)self);
 }
 #pragma cplusplus reset
 

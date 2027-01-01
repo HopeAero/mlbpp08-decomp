@@ -59,7 +59,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *memset(void *, int, u32);
 extern s32 stadiumPlaceId_511864;
 extern s32 Match_GetStadium(void);
@@ -225,7 +225,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus reset
 
-/* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
+/* The two sides' 40-entry tables in the state at ((u8 *)gMatch), and the entry in use. */
 
 #pragma dont_inline on
 
@@ -554,7 +554,7 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define G50 ((G50A760 *)gMiniMatch)
 
@@ -571,7 +571,7 @@ static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define GB ((u8 *)gMiniMatch)
 
@@ -592,14 +592,14 @@ static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define P50E6CC (*(u8 **)(gMatch + 0x19ef4))
+#define P50E6CC (*(u8 **)(((u8 *)gMatch) + 0x19ef4))
 
 #undef P50E6CC
 #pragma use_lmw_stmw reset
 
 extern f32 lbl_1_rodata_35918[8];
 
-#define G50E gMatch
+#define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
 #pragma use_lmw_stmw on
 
@@ -640,7 +640,7 @@ static inline void rel510518(VCls501FE8 **slot) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
+static inline void Call51060C(V51060C *self) { self->vf10(0); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -970,7 +970,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
             }
         }
     }
-    outs = ((MatchState *)gMatch)->outs;
+    outs = gMatch->outs;
     SurfBuilder_Clear(self->baseImages);
     switch (outs) {
     case 0:
@@ -994,7 +994,7 @@ extern "C" void QuickLifePanel_Refresh(void *arg0) {
         break;
     }
     for (k = 1; k < 4; k++) {
-        if (gMatch[k * 0x18 + 0x19F38] != 0xFF) {
+        if (((u8 *)gMatch)[k * 0x18 + 0x19F38] != 0xFF) {
             pos = Layout_GetPlace(0x103F, basePlaceIds_511864[k - 1]);
             SurfBuilder_AddFromFileAt(self->baseImages, 0x103F, runnerId_511864, pos[0], pos[1]);
         }

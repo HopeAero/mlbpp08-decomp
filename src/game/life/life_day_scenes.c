@@ -100,18 +100,18 @@ void* LifeCareerStart_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { PlainScreen_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
-void LifeCareerStart_Build(void *arg0) {
+void LifeCareerStart_Build(LifeCareerStart *self) {
     s32 tmp[4];
     Screen_Build();
     fn_1_47F540(tmp);
     Life_StartCareer(tmp);
-    ((LifeCareerStart *)arg0)->lifeRivalMaker = (s32)LifeRivalMaker_New(arg0);
+    self->lifeRivalMaker = (s32)LifeRivalMaker_New(self);
     Life_CreateRival();
     if (SeasonDataBase_IsReady(Season_GetModeData()) == 0) {
         SeasonDataBase_RunSetup(Season_GetModeData(), 8);
     }
     LifeMove_CallUpNow();
-    ((LifeCareerStart *)arg0)->rosterCheck = (s32)RosterCheck_New(arg0);
+    self->rosterCheck = (s32)RosterCheck_New(self);
     RosterCheck_Start();
 }
 

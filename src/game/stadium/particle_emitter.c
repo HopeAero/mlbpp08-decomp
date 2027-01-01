@@ -887,7 +887,7 @@ extern "C" s32 RecordWatch_CheckPlay(Entry52A2B0 *entries) {
             }
         }
     }
-    if (((FieldPlay *)gField)->unk19 || ((FieldPlay *)gField)->unk1A) {
+    if (((FieldPlay *)gField)->runs || ((FieldPlay *)gField)->lastRuns) {
         if (Match_IsLifeMode()) {
             team = &PL;
             rec.value[0] = (*team)->xB + LifeStats_GetRunsBattedInUpTo((s16)game);

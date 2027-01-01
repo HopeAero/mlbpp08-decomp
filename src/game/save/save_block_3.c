@@ -1218,11 +1218,11 @@ static inline void fn_1_60C3C_d3(void *arg0) {
 #pragma inline_depth(4)
 #pragma always_inline on
 #pragma use_lmw_stmw on
-extern "C" void SaveStep_SetNext(void *arg0, void *arg1) {
-    if (((Node60C3C *)arg0)->next != 0) {
-        fn_1_60C3C_d3(arg0);
+extern "C" void SaveStep_SetNext(Node60C3C *self, void *arg1) {
+    if (self->next != 0) {
+        fn_1_60C3C_d3(self);
     }
-    ((Node60C3C *)arg0)->next = (Node60C3C *)arg1;
+    self->next = (Node60C3C *)arg1;
 }
 #pragma use_lmw_stmw reset
 #pragma always_inline reset
@@ -1383,10 +1383,6 @@ void SaveStep_OnTimeout(void *arg0) {
     p[0xC] = 0;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern void *lbl_1_data_6968[];
 void *HeaderStep_Create(void *arg0) {
     register void *result = arg0;
@@ -1491,9 +1487,6 @@ void *ReadStep_Create(void *arg0) {
     *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6A08);
     return result;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma scheduling on
 #pragma cplusplus on
@@ -1835,8 +1828,8 @@ public:
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30();
 };
-extern "C" void NandJob_ClearSteps(void *arg0) {
-    ((V61DEC *)arg0)->vf30();
+extern "C" void NandJob_ClearSteps(V61DEC *self) {
+    self->vf30();
 }
 #pragma cplusplus reset
 

@@ -1,0 +1,124 @@
+# Los archivos del disco
+
+[English](../formats.md)
+
+Cómo guarda el juego sus datos, para quien quiera leerlos, cambiarlos o dibujarlos con otro programa. Las estructuras están en [`file_format.h`](../../include/engine/file/file_format.h), y cada apartado dice qué código las lee. Todo es big-endian.
+
+Comprobado con el disco entero (RL8E54): los 2.423 archivos, 3.249 modelos y 20.571 animaciones de jugadores se leen con estas reglas y no sobra nada.
+
+| Archivo | Qué es |
+| --- | --- |
+| `project.bin` | casi todo: modelos, texturas, pantallas, animaciones, textos |
+| `ovl_main.rel`, `sys/main.dol` | el código del juego y el del motor |
+| `sound/strbgm.bin`, `sound/voice*.bin` | música y voces (`kss_stream.c`, `phrase_stream.c`) |
+| `sound/SeData.bin`, `TrSeData.bin`, `WaveData.bin` | efectos de sonido (`sound_load.c`) |
+| `movie/*.thp` | vídeos, en el formato THP de Nintendo (`thp_player.c`) |
+
+## `project.bin`
+
+`Project_*` en [`shape.c`](../../src/engine/model/shape.c). Los primeros 0x3D800 bytes dicen qué hay (`Project`, `ProjectEntry`, `ProjectPlaces`), y detrás van los archivos. El juego pide un archivo por su número (`FileLoader_Request(files, 0xB82)`), y la tabla tiene además su nombre: 0xB82 es `gamestartdemo.pack`.
+
+Para ver la lista o sacarlos de tu propia copia:
+
+```
+python tools/disc_files.py project.bin
+python tools/disc_files.py project.bin SALIDA 0xB82 stadium_
+```
+
+Las posiciones se cuentan en sectores de 0x800 bytes desde el primer archivo. El código sabe buscar un archivo que esté en varios sitios y leer la copia más cercana (`Project_FindSector`), pero en este disco no hay ninguno repetido.
+
+## `.pack`
+
+`PackFile_*` en [`texture_scroll.c`](../../src/engine/gfx/texture_scroll.c). Son 2.356 de los archivos. Empiezan por `PACKWII ` y no llevan índice: el código sabe dónde está cada cosa. Por eso un sitio en los datos son siempre dos números, archivo y referencia, como en `FileData_GetAddress(0xBFF, 0x40000020)`.
+
+| Referencia | Significado |
+| --- | --- |
+| `0x4.......` | tantos bytes desde el principio del archivo |
+| `0x6.......` | un identificador, que se busca en la lista de nombres de la cabecera; 19 archivos la tienen |
+| 0 | nada |
+
+Las referencias son también los punteros de dentro de los datos. Para añadir algo a un pack, se pone al final y se cambian las referencias que llevan a ello. En `project.bin` ese archivo necesita entonces su tamaño nuevo y, si ya no cabe en sus sectores, otra posición, por ejemplo detrás del último archivo.
+
+## Texturas
+
+`TextureData` y `PaletteData`; `FileData_LoadTexture` y `FileData_LoadPalette` en [`file_data.c`](../../src/engine/file/file_data.c). Los píxeles están como los lee la GPU: en bloques de GX, sin ninguna compresión propia del juego.
+
+| Código | Formato | | Código | Formato |
+| --- | --- | --- | --- | --- |
+| `84000000`, `84001000` | I4 | | `80000000` | RGBA8 |
+| `82001000`, `82002000` | I8 | | `84002000` | C4: 16 colores |
+| `82003000` | IA4 | | `82000000` | C8: 256 colores |
+| `81004000` | IA8 | | `81005000` | C14X2 |
+| `81003000` | RGB565 | | `83000000` | CMPR |
+| `81006000` | RGB5A3 | | | |
+
+Casi todas las texturas de los modelos son C4 o C8 con una paleta RGB5A3. Por eso un mismo dibujo sirve para varios uniformes: solo cambia la paleta.
+
+| | Códigos |
+| --- | --- |
+| Paleta | `81004000` IA8, `81003000` RGB565, `81006000` RGB5A3 |
+| Borde | `82000000` se corta, `80000000` se repite, `81000000` espejo |
+| Filtro | `81000000` sin filtro, `82000000` lineal, de `86000000` a `89000000` con mipmaps |
+
+Ojo con el orden en `TextureData`: primero el alto y después el ancho.
+
+## Modelos
+
+`ModelData` empieza por `PJ7M` y lleva el nombre del modelo. Lo lee `FileData_LoadModel` en [`model_node.c`](../../src/engine/model/model_node.c).
+
+```
+ModelData
+  ShapeData              texturas, paletas y, si tiene, los huesos
+    GeometryData         materiales, y cómo usa cada uno su textura
+      MeshGroup
+        MeshData         un material
+          MeshPart       tablas y una display list de GX
+```
+
+Todos los modelos del disco tienen el mismo formato de vértice, 0x37, y sus listas solo llevan triángulos (0x90) y tiras (0x98). Cada vértice ocupa 9 bytes:
+
+| Byte | Dato | Tabla |
+| --- | --- | --- |
+| 0 | matriz: ranura x 3 | `matrixLists[matrixList]`: una cuenta, y un número de hueso por ranura |
+| 1-2 | posición | 3 floats |
+| 3-4 | normal | 3 floats |
+| 5-6 | color | RGBA, 4 bytes |
+| 7-8 | coordenadas de textura | 2 floats |
+
+Los huesos son un árbol (`BoneLinks`): cada uno dice cuántos números más adelante están su primer hijo y su siguiente hermano. Los vértices de los que tiran varios huesos usan una matriz más, que `Skin_BlendMatrices` hace con `influences` y los pesos en tanto por ciento.
+
+[El renderizador](motor.md#el-renderizador) explica cómo se dibuja todo esto.
+
+## Animaciones de los jugadores
+
+`ClipData`; `Anim_ReadPose` en [`anim.c`](../../src/game/anim/anim.c). La persona tiene 19 huesos. El padre de cada uno:
+
+| Hueso | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Padre | - | 0 | 1 | 0 | 3 | 0 | 5 | 6 | 7 | 7 | 9 | 9 | 6 | 12 | 12 | 14 | 14 | 6 | 0 |
+
+El 0 es la raíz, del 1 al 4 las piernas, 5 y 6 el tronco, del 7 al 11 y del 12 al 16 los brazos. Las piernas (del 0 al 4) y el resto pueden llevar animaciones distintas a la vez.
+
+Cada hueso tiene claves de giro y de posición, no en todos los cuadros:
+
+- `turnIndex` tiene 20 números: las claves del hueso i van de `turnIndex[i]` a `turnIndex[i + 1]`.
+- Un hueso con su bit encendido en `fixedTurns` no cambia: tiene una clave, o ninguna (sin giro).
+- Los demás tienen en `turnFrames` un bit por cuadro, en palabras de 32 empezando por el más bajo: donde hay un 1, hay clave.
+- Las posiciones van igual. Cada una son 3 `s16`, multiplicados por `placeUnit`; sin clave, el hueso se queda en su posición de reposo.
+
+Un giro son 32 bits, de mayor a menor: z (10), x (10), ángulo (10), signo de z, signo de x. `Anim_UnpackTurn`:
+
+```
+ax = x / 1023    az = z / 1023    ay = 1 - (ax + az)
+si x + z > 1023:  ax = 1 - ax,  az = 1 - az
+los signos van a ax y az; el eje se normaliza
+ángulo en radianes = pi * ángulo / 1020
+```
+
+## Animaciones de las cosas
+
+`MotionData`; `Motion_CalcPose` en [`motion.c`](../../src/engine/anim/motion.c). La del propio motor, para los modelos que no son personas. Todos los huesos tienen clave a la vez (`keyTimes`). Posiciones y escalas son `s16` divididos por su unidad, y un giro son 32 bits: 2 para el tamaño del ángulo y 10 para cada uno de x, y, z (`Motion_UnpackQuat`).
+
+## Lo que aún falta
+
+Las pantallas (`Picture_Load`, `PictureAnim`), los bancos de sonido y los textos `.dat` (`PCD`, `TCD`, `SID`).

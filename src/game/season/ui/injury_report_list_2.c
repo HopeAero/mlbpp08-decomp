@@ -180,8 +180,8 @@ public:
     virtual void v0C();
     virtual void v10(s32);
 };
-static inline void Show574280(void *picture, s32 on) {
-    ((Picture574280 *)picture)->v10(on);
+static inline void Show574280(Picture574280 *self, s32 on) {
+    self->v10(on);
 }
 #pragma cplusplus reset
 typedef struct { s32 a, b; } Pair574280;

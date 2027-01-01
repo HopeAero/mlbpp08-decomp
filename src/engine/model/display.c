@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/system/engine.h"
 #include "engine/sound/sound_director.h"
@@ -68,7 +69,6 @@ struct Camera_80055928 {
 };
 
 extern "C" {
-extern u8 *gGraphics;
 }
 
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
@@ -166,17 +166,6 @@ struct Sub8005A588 {
 typedef struct VT8005A588 { void *pad[5]; void (*f14)(void *); } VT8005A588;
 typedef struct Sub8005A588b { VT8005A588 *vt; } Sub8005A588;
 
-extern void Gfx_GetTextures(void);
-extern int fn_80044A10(void);
-extern void Gfx_CheckFrameLate(void);
-extern void Gfx_ClearFrameLate(void);
-extern void fn_80046854(void);
-extern int Gfx_IsFrameLate(void);
-extern void Gfx_EndFrame(void);
-extern void fn_800472B4(void);
-extern void Gfx_WaitRetrace(void);
-extern void Gfx_UpdateRetraceCount(void);
-extern void Gfx_ResetState(void);
 extern s32 HomeMenu_Get(void);
 extern void fn_8004D91C(void);
 extern int lbl_8031AEF8;
@@ -188,33 +177,25 @@ s32 Display_DrawFrame(char *arg0) {
         struct Sub8005A588 *s = (struct Sub8005A588 *)(arg0 + 0x10);
         s->v14();
     }
-    Engine_GetGraphics();
-    r31 = Gfx_IsFrameLate();
-    Engine_GetGraphics();
-    if (fn_80044A10() == 1) {
+    r31 = ((int (*)(GfxState *))Gfx_IsFrameLate)(Engine_GetGraphics());
+    if (Gfx_GetFrameMode(Engine_GetGraphics()) == 1) {
         if (lbl_8031AEF8 >= 1) {
             lbl_8031AEF8 = 0;
-            Engine_GetGraphics();
-            fn_80046854();
+            fn_80046854(Engine_GetGraphics());
         } else {
             lbl_8031AEF8 += 1;
         }
     }
     if (r31 != 0) {
-        Engine_GetGraphics();
-        Gfx_ClearFrameLate();
+        Gfx_ClearFrameLate(Engine_GetGraphics());
         FrameHeap_Swap();
-        Engine_GetGraphics();
-        Gfx_GetTextures();
+        Gfx_GetTextures(Engine_GetGraphics());
         TexSet_InvalidateAll();
-        Engine_GetGraphics();
-        Gfx_WaitRetrace();
-        Engine_GetGraphics();
-        Gfx_UpdateRetraceCount();
+        Gfx_WaitRetrace(Engine_GetGraphics());
+        Gfx_UpdateRetraceCount(Engine_GetGraphics());
         return 0;
     }
-    Engine_GetGraphics();
-    Gfx_ResetState();
+    Gfx_ResetState(Engine_GetGraphics());
     if (lbl_8031A218 != 0) {
         DrawList_Draw();
     }
@@ -222,12 +203,9 @@ s32 Display_DrawFrame(char *arg0) {
     fn_8004D91C();
     RenderState_Use(0);
     FrameHeap_Swap();
-    Engine_GetGraphics();
-    Gfx_CheckFrameLate();
-    Engine_GetGraphics();
-    fn_800472B4();
-    Engine_GetGraphics();
-    Gfx_EndFrame();
+    Gfx_CheckFrameLate(Engine_GetGraphics());
+    Gfx_FinishDrawing(Engine_GetGraphics());
+    Gfx_EndFrame(Engine_GetGraphics());
     return 1;
 }
 

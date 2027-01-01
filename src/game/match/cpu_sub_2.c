@@ -10,7 +10,7 @@
 #include "game/system/mode_checks_and_memory.h"
 
 extern const u8 lbl_1_rodata_1EF90[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 
 
@@ -156,7 +156,7 @@ static inline s32 hasFieldersLeft(void) {
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes off
 #include "common.h"
-extern const u8 lbl_1_rodata_1EF90[]; extern u8 *gMatch;
+extern const u8 lbl_1_rodata_1EF90[]; extern MatchState *gMatch;
 #pragma fp_contract off
 #pragma opt_lifetimes off
 #pragma pop
@@ -200,7 +200,7 @@ extern const u8 lbl_1_rodata_1FE88[];
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
     s32 slot = base + 1;
-    return gMatch[0x19F38 + slot * 0x18];
+    return ((u8 *)gMatch)[0x19F38 + slot * 0x18];
 }
 
 /* CpuSub_IsRunnerSubstitute, for the functions that have it inlined. */
@@ -254,7 +254,7 @@ void CpuSub_PickPinchRunners(void) {
     u32 row;
 
     if (hasFieldersLeft()) {
-        level = (u32)((MatchState *)gMatch)->unk1 / 3;
+        level = (u32)gMatch->innings / 3;
         {
             u32 bases[3] = { 3, 3, 3 };
 
@@ -300,7 +300,7 @@ void CpuSub_PickPinchRunners(void) {
                     const PinchRunRule *rule;
 
                     CpuSub_GetEntryPlayer(entry);
-                    inning = ((MatchState *)gMatch)->inning;
+                    inning = gMatch->inning;
                     lead = Match_GetFieldingLead() + 100;
                     Bases_GetMask();
                     rule = lbl_1_data_614E8[level];
@@ -625,10 +625,10 @@ void CpuSub_UpdateWarmUps(s32 arg0) {
     outer = (u8 *)gAtBat + 0x40000;
     if ((u32)*(outer - 0x79B4) == 5) {
         if (*(outer - 0x79B3) == 0) {
-            game = gMatch;
+            game = ((u8 *)gMatch);
             p = *(u8 **)(game + 0x19EF0);
         } else {
-            game = gMatch;
+            game = ((u8 *)gMatch);
             p = *(u8 **)(game + 0x19EF4);
         }
         while (game[0x4E] == 0) {
@@ -636,7 +636,7 @@ void CpuSub_UpdateWarmUps(s32 arg0) {
             p[0x802] = *(outer - 0x79B0);
             break;
         }
-        ret = ((MatchState *)gMatch)->unk4E != 0;
+        ret = gMatch->cpuSubKind != 0;
     }
     if (ret == 0) {
         gAtBat->unk3864C = 0;
@@ -658,7 +658,7 @@ s32 CpuSub_OrderPinchHitter(void) {
     theirs = ((Unk23B248Side *)outer->unk38750)->entries;
     own = outer->unk38651;
 
-    while ((game = gMatch)[0x4E] == 0) {
+    while ((game = ((u8 *)gMatch))[0x4E] == 0) {
         target = game[0x19F08];
         p = theirs;
         swap = 0x28;
@@ -679,12 +679,12 @@ s32 CpuSub_OrderPinchHitter(void) {
             }
         }
         game[0x4F] = swap;
-        ((MatchState *)gMatch)->unk50 = index;
-        ((MatchState *)gMatch)->unk4E = 2;
-        ((MatchState *)gMatch)->unk51 = 1;
+        gMatch->unk50 = index;
+        gMatch->cpuSubKind = 2;
+        gMatch->unk51 = 1;
         break;
     }
-    return ((MatchState *)gMatch)->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 #pragma ppc_iro_level 1
@@ -708,7 +708,7 @@ s32 CpuSub_OrderPinchRunner(void) {
     own = outer->unk38651;
 
     for (n = 1, offset = 0x18; n <= 3; n++, offset += 0x18) {
-        while ((game = gMatch)[0x4E] == 0) {
+        while ((game = ((u8 *)gMatch))[0x4E] == 0) {
             at = offset + 0x19F38;
             swap = 0x28;
             index = 0x28;
@@ -734,13 +734,13 @@ s32 CpuSub_OrderPinchRunner(void) {
                 }
             }
             game[0x4F] = swap;
-            ((MatchState *)gMatch)->unk50 = n;
-            ((MatchState *)gMatch)->unk4E = 3;
-            ((MatchState *)gMatch)->unk51 = 1;
+            gMatch->unk50 = n;
+            gMatch->cpuSubKind = 3;
+            gMatch->unk51 = 1;
             break;
         }
     }
-    return ((MatchState *)gMatch)->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 /* Orders the changes of position and of pitcher that the plan of the machine has. */
@@ -760,7 +760,7 @@ s32 CpuSub_OrderPitcher(void) {
     own = side->entries;
 
     for (n = 1; n <= 9; n++) {
-        while ((game = gMatch)[0x4E] == 0) {
+        while ((game = ((u8 *)gMatch))[0x4E] == 0) {
             p = theirs;
             q = own;
             swap = 0x28;
@@ -777,9 +777,9 @@ s32 CpuSub_OrderPitcher(void) {
                 break;
             }
             game[0x4F] = swap;
-            ((MatchState *)gMatch)->unk50 = index;
-            ((MatchState *)gMatch)->unk4E = 5;
-            ((MatchState *)gMatch)->unk51 = 1;
+            gMatch->unk50 = index;
+            gMatch->cpuSubKind = 5;
+            gMatch->unk51 = 1;
             break;
         }
     }
@@ -793,7 +793,7 @@ s32 CpuSub_OrderPitcher(void) {
         u32 to;
         u32 from;
 
-        while ((match = gMatch)[0x4E] == 0) {
+        while ((match = ((u8 *)gMatch))[0x4E] == 0) {
             entry = own;
             to = 0x28;
             from = 0x28;
@@ -814,14 +814,14 @@ s32 CpuSub_OrderPitcher(void) {
                 }
             }
             (*(u8 **)(match + 0x19EF4))[0x887] = side->unk4;
-            ((MatchState *)gMatch)->unk4F = to;
-            ((MatchState *)gMatch)->unk50 = from;
-            ((MatchState *)gMatch)->unk4E = 1;
-            ((MatchState *)gMatch)->unk51 = 1;
+            gMatch->unk4F = to;
+            gMatch->unk50 = from;
+            gMatch->cpuSubKind = 1;
+            gMatch->unk51 = 1;
             break;
         }
     }
-    return ((MatchState *)gMatch)->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 /* Orders the changes of position and of fielders that the plan of the machine has. */
@@ -849,7 +849,7 @@ s32 CpuSub_OrderFielders(void) {
     own = side->entries;
 
     for (n = 2; n <= 9; n++) {
-        while ((game = gMatch)[0x4E] == 0) {
+        while ((game = ((u8 *)gMatch))[0x4E] == 0) {
             p = theirs;
             q = own;
             swap = 0x28;
@@ -866,14 +866,14 @@ s32 CpuSub_OrderFielders(void) {
                 break;
             }
             game[0x4F] = swap;
-            ((MatchState *)gMatch)->unk50 = index;
-            ((MatchState *)gMatch)->unk4E = 5;
-            ((MatchState *)gMatch)->unk51 = 1;
+            gMatch->unk50 = index;
+            gMatch->cpuSubKind = 5;
+            gMatch->unk51 = 1;
             break;
         }
     }
     for (place = 2; place <= 9; place++) {
-        while ((match = gMatch)[0x4E] == 0) {
+        while ((match = ((u8 *)gMatch))[0x4E] == 0) {
             entry = own;
             to = 0x28;
             from = 0x28;
@@ -894,13 +894,13 @@ s32 CpuSub_OrderFielders(void) {
                 }
             }
             match[0x4F] = to;
-            ((MatchState *)gMatch)->unk50 = from;
-            ((MatchState *)gMatch)->unk4E = 4;
-            ((MatchState *)gMatch)->unk51 = 1;
+            gMatch->unk50 = from;
+            gMatch->cpuSubKind = 4;
+            gMatch->unk51 = 1;
             break;
         }
     }
-    return ((MatchState *)gMatch)->unk4E != 0;
+    return gMatch->cpuSubKind != 0;
 }
 
 #pragma ppc_iro_level reset

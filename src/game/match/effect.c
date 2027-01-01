@@ -2358,9 +2358,6 @@ extern u8 lbl_1_bss_11FE9[1];
 extern u8 lbl_1_bss_11FEA[1];
 extern u8 lbl_1_bss_11FEB[1];
 extern u16 lbl_1_bss_11FEC[2];
-extern s32 lbl_1_bss_11FF0;
-extern s32 lbl_1_bss_11FF4;
-extern u8 lbl_1_bss_11FF8[8];
 extern void * gMatchEndScene[2];
 extern void * lbl_1_bss_12008[2];
 

@@ -33,8 +33,8 @@
 typedef struct ConfettiPanel {
     u8 pad0[0x17C];
     /* 17C */ void *unk17C;
-    /* 180 */ void *unk180;
-    /* 184 */ void *unk184;
+    /* 180 */ void *camera;
+    /* 184 */ void *paperEffect;
     /* 188 */ s32 unk188;
 } ConfettiPanel;
 
@@ -49,8 +49,8 @@ extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
-static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
+static inline int fn670C34_v3C(VObj670C34 *self) { return self->vf3C(); }
+static inline int fn670C34_v4C(VObj670C34 *self) { return self->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
@@ -448,8 +448,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
-static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
+static inline void v40658E98(V658E98 *self, f32 a) { self->v40(a); }
+static inline void v44658E98(V658E98 *self, f32 a) { self->v44(a); }
 #pragma cplusplus reset
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
@@ -611,7 +611,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
+static inline s32 vt6601C0(V6601C0 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -641,8 +641,8 @@ static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
-static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
+static inline void vC0661980(W661980 *self, s32 a) { self->fC0(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 
@@ -691,8 +691,8 @@ struct Buf6621EC { u8 b[16]; } __attribute__((aligned(16)));
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
-static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
-static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
+static inline s32 v3C664888(V664888 *self) { return self->v3C(); }
+static inline s32 v4C664888(V664888 *self) { return self->v4C(); }
 
 #pragma cplusplus reset
 #undef O664888
@@ -769,7 +769,7 @@ extern s32 Input_IsRightPressed(s32);
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
+static inline void a66767C(VX66767C *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -780,8 +780,8 @@ static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-static inline void v10667A08(void *p, s32 a) { ((V667A08 *)p)->v10(a); }
-static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
+static inline void v10667A08(V667A08 *self, s32 a) { self->v10(a); }
+static inline s32 v3C667A08(V667A08 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #define P(o) (*(void **)(arg0 + (o)))
 #define I(o) (*(s32 *)(arg0 + (o)))
@@ -1208,7 +1208,7 @@ void *ConfettiPanel_New(void *arg0, int arg1, int arg2) {
 
 extern void *Confetti_New(void *, void *, s32, f32 *);
 void PaperEffect_SetSettles(u8 *arg0, u8 arg1);
-void ConfettiPanel_Build(u8 *arg0) {
+void ConfettiPanel_Build(ConfettiPanel *self) {
     f32 rect[4];
     void *p;
     void *q;
@@ -1217,17 +1217,17 @@ void ConfettiPanel_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Scene_Init)(p);
     }
-    ((ConfettiPanel *)arg0)->unk17C = p;
-    Screen_AttachNode(((ConfettiPanel *)arg0)->unk17C, ((void *(*)(u8 *))InsertPanel_GetParent)(arg0));
+    self->unk17C = p;
+    Screen_AttachNode(self->unk17C, ((void *(*)(u8 *))InsertPanel_GetParent)((u8 *)self));
     q = Memory_New(0x2C0);
     if (q != 0) {
         q = ((void *(*)(void *))Camera_Create)(q);
     }
-    ((ConfettiPanel *)arg0)->unk180 = q;
-    Screen_AttachNode(q, ((ConfettiPanel *)arg0)->unk17C);
-    Camera_SetMode(((ConfettiPanel *)arg0)->unk180, 3);
-    q = Confetti_New(arg0, ((ConfettiPanel *)arg0)->unk17C, 0x32, rect);
-    ((ConfettiPanel *)arg0)->unk184 = q;
+    self->camera = q;
+    Screen_AttachNode(q, self->unk17C);
+    Camera_SetMode(self->camera, 3);
+    q = Confetti_New((u8 *)self, self->unk17C, 0x32, rect);
+    self->paperEffect = q;
     PaperEffect_SetSettles(q, 0);
 }
 
@@ -1266,19 +1266,19 @@ void ConfettiPanel_StepEnter(s32 *arg0) {
     }
 }
 
-void ConfettiPanel_StartEnter(u8 *arg0) {
-    ((ConfettiPanel *)arg0)->unk188 = 0x3C;
-    PaperEffect_ClearOnce(((ConfettiPanel *)arg0)->unk184);
-    *(Unk67F310_vec *)(arg0 + 0x170) = (*(Unk67F310_vec *)lbl_1_data_15DE44);
+void ConfettiPanel_StartEnter(ConfettiPanel *self) {
+    self->unk188 = 0x3C;
+    PaperEffect_ClearOnce(self->paperEffect);
+    *(Unk67F310_vec *)((u8 *)self + 0x170) = (*(Unk67F310_vec *)lbl_1_data_15DE44);
 }
 
 void PaperEffect_ClearOnce(void *arg0) {
     *((u8 *)arg0 + 0x5B9) = 0;
 }
 
-void ConfettiPanel_StartLeave(void *arg0) {
-    PaperEffect_Stop(((ConfettiPanel *)arg0)->unk184);
-    InsertPanel_SetStepDone(arg0, 1);
+void ConfettiPanel_StartLeave(ConfettiPanel *self) {
+    PaperEffect_Stop(self->paperEffect);
+    InsertPanel_SetStepDone(self, 1);
 }
 
 void PaperEffect_Stop(void *arg0) {

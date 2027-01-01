@@ -57,7 +57,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 #pragma cplusplus on
@@ -209,17 +209,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -343,7 +343,7 @@ extern void* lbl_1_bss_12008[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -943,23 +943,23 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 #pragma use_lmw_stmw reset
 
 /* Makes the group of up to ten players shown in a scene between plays. */
-void *SceneParty_Create(void *arg0) {
+void *SceneParty_Create(SceneParty *self) {
     s32 i;
-    ((SceneParty *)arg0)->unk60 = 0;
-    ((SceneParty *)arg0)->unk64 = 0;
-    BatModel_Create((u8 *)arg0 + 0x70);
-    ((SceneParty *)arg0)->unk6E0 = ((SceneParty *)arg0)->unk6E4 = ((SceneParty *)arg0)->unk6E8 = 0.0f;
-    ((SceneParty *)arg0)->unk6EC = 1.0f;
-    ((SceneParty *)arg0)->unk6F0 = ((SceneParty *)arg0)->unk6F4 = ((SceneParty *)arg0)->unk6F8 = 0.0f;
-    ((SceneParty *)arg0)->unk6FC = 1.0f;
-    ((SceneParty *)arg0)->unk6D0 = 0;
-    ((SceneParty *)arg0)->unk700 = 0;
-    ((SceneParty *)arg0)->unk708 = 0;
+    self->unk60 = 0;
+    self->unk64 = 0;
+    BatModel_Create((u8 *)self + 0x70);
+    self->unk6E0 = self->unk6E4 = self->unk6E8 = 0.0f;
+    self->unk6EC = 1.0f;
+    self->unk6F0 = self->unk6F4 = self->unk6F8 = 0.0f;
+    self->unk6FC = 1.0f;
+    self->unk6D0 = 0;
+    self->unk700 = 0;
+    self->unk708 = 0;
     for (i = 0; i < 10; i++) {
-        M2C_FIELD(arg0, s32 *, 0x4 + i * 4) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C + i * 4) = 0;
+        M2C_FIELD(self, s32 *, 0x4 + i * 4) = 0;
+        M2C_FIELD(self, s32 *, 0x2C + i * 4) = 0;
     }
-    return arg0;
+    return self;
 }
 
 #pragma use_lmw_stmw on
@@ -1154,7 +1154,7 @@ extern "C" void *MatchCrew_GetThirdCoach(void *);
 /* true if the player is on the bases */
 static inline bool onBase31FB(u8 *player) {
     for (s32 i = 0; i < 4; i++) {
-        if (((Game31FB *)gMatch)->runner[i].player == player) {
+        if (((Game31FB *)((u8 *)gMatch))->runner[i].player == player) {
             return true;
         }
     }
@@ -1228,13 +1228,13 @@ extern "C" u8 *SceneParty_PickPlayer(Party31FB *self, Team31FB *team, s32 role, 
             }
         }
     } else if (role == 10) {
-        s16 hitter = ((Game31FB *)gMatch)->hitter;
+        s16 hitter = ((Game31FB *)((u8 *)gMatch))->hitter;
         if ((u16)hitter <= 9) {
             player = team->member[team->lineup[hitter].who].player;
         } else {
             for (i = 3; i >= 0; i--) {
-                if (((Game31FB *)gMatch)->runner[i].base != 0xFF) {
-                    player = ((Game31FB *)gMatch)->playerOn(i);
+                if (((Game31FB *)((u8 *)gMatch))->runner[i].base != 0xFF) {
+                    player = ((Game31FB *)((u8 *)gMatch))->playerOn(i);
                     break;
                 }
             }
@@ -1269,7 +1269,7 @@ extern "C" u8 *SceneParty_PickPlayer(Party31FB *self, Team31FB *team, s32 role, 
 
 struct S31FE6C;
 extern "C" void SceneParty_ShowLastOut(S31FE6C *self);
-extern "C" void SceneParty_ShowLastBatter(u8 *arg0);
+extern "C" void SceneParty_ShowLastBatter(SceneParty *);
 extern "C" void SceneParty_ShowTwoFielders(u8 *arg0);
 extern "C" void SceneParty_ShowOtherOutfielder(u8 *self);
 extern "C" void SceneParty_ShowEightFielders(u8 *arg0);
@@ -1280,7 +1280,7 @@ extern "C" void SceneParty_ShowHeroWithSix(u8 *arg0);
 extern "C" void SceneParty_ShowHeroWithSixAgain(u8 *arg0);
 extern "C" void SceneParty_ShowFiveAtMeeting(u8 *arg0);
 extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0);
-extern "C" void SceneParty_ShowPitcherAlone(u8 *arg0);
+extern "C" void SceneParty_ShowPitcherAlone(SceneParty *);
 ScenePart lbl_1_data_125708[14] = {
     { 0, -1, (void (*)())SceneParty_ShowLastOut },
     { 0, -1, (void (*)())SceneParty_ShowLastBatter },
@@ -1361,7 +1361,7 @@ extern "C" void SceneParty_SetPlayers(Party31FB *self, Part31FB *parts, s32 n) {
                 } else {
                     ((Figure31FB *)self->ball)->show(0);
                 }
-                if (parts[i].role == 9 && ((MatchState *)gMatch)->leftBatter != 0) {
+                if (parts[i].role == 9 && gMatch->leftBatter != 0) {
                     Model_SetSide(self->figure[i], 1);
                 }
                 {
@@ -1433,8 +1433,8 @@ extern "C" void SceneParty_ShowLastOut(S31FE6C *self) {
 
 extern u8 lbl_1_data_125808[];
 /* End of the match, part 1: the batter of the last out. */
-extern "C" void SceneParty_ShowLastBatter(u8 *arg0) {
-    SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125808, 1); fn_1_319FE8((u8 *)((SceneParty *)arg0)->unk4, 0);
+extern "C" void SceneParty_ShowLastBatter(SceneParty *self) {
+    SceneParty_SetPlayers((struct Party31FB *)((u8 *)self), (struct Part31FB *)lbl_1_data_125808, 1); fn_1_319FE8((u8 *)self->unk4, 0);
 }
 
 #pragma optimize_for_size reset
@@ -1570,11 +1570,11 @@ extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0) {
 }
 
 /* Winning hit, part 12: the pitcher alone. */
-extern "C" void SceneParty_ShowPitcherAlone(u8 *arg0) {
-    SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)((u8 *)lbl_1_data_1259A0), 1);
-    Model_SetPosition(((SceneParty *)arg0)->unk4, arg0 + 0x6E0);
-    Model_SetRotation(((SceneParty *)arg0)->unk4, arg0 + 0x6F0);
-    (*(V320330 **)(arg0 + 4))->v5C(1);
+extern "C" void SceneParty_ShowPitcherAlone(SceneParty *self) {
+    SceneParty_SetPlayers((struct Party31FB *)((u8 *)self), (struct Part31FB *)((u8 *)lbl_1_data_1259A0), 1);
+    Model_SetPosition(self->unk4, (u8 *)self + 0x6E0);
+    Model_SetRotation(self->unk4, (u8 *)self + 0x6F0);
+    (*(V320330 **)((u8 *)self + 4))->v5C(1);
 }
 #pragma cplusplus reset
 

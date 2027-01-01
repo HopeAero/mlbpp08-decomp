@@ -54,8 +54,8 @@ extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
-static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
+static inline int fn670C34_v3C(VObj670C34 *self) { return self->vf3C(); }
+static inline int fn670C34_v4C(VObj670C34 *self) { return self->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void CursorFrame_SetKind(void *, s32);
@@ -541,8 +541,8 @@ extern "C" void Screen_SetState(void *, int);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
-static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
+static inline void v40658E98(V658E98 *self, f32 a) { self->v40(a); }
+static inline void v44658E98(V658E98 *self, f32 a) { self->v44(a); }
 #pragma cplusplus reset
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
@@ -726,7 +726,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
+static inline s32 vt6601C0(V6601C0 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -760,8 +760,8 @@ extern s32 Input_IsDataPressed(void *);
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
-static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
+static inline void vC0661980(W661980 *self, s32 a) { self->fC0(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 
@@ -829,8 +829,8 @@ extern "C" void SeasonMessagePanel_SetCharacter(void *, s32);
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
-static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
-static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
+static inline s32 v3C664888(V664888 *self) { return self->v3C(); }
+static inline s32 v4C664888(V664888 *self) { return self->v4C(); }
 
 #pragma cplusplus reset
 #undef O664888
@@ -918,7 +918,7 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
+static inline void a66767C(VX66767C *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -929,8 +929,8 @@ static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-static inline void v10667A08(void *p, s32 a) { ((V667A08 *)p)->v10(a); }
-static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
+static inline void v10667A08(V667A08 *self, s32 a) { self->v10(a); }
+static inline s32 v3C667A08(V667A08 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #define P(o) (*(void **)(arg0 + (o)))
 #define I(o) (*(s32 *)(arg0 + (o)))
@@ -1287,12 +1287,12 @@ struct VObj66DF50 {
     virtual void vfE8(); virtual void vfEC(); virtual void vfF0(); virtual void vfF4();
 };
 /* Sets up the trade proposal screen. */
-extern "C" void TradeProposalMenu_Build(void *arg0) {
-    SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x368, 0x40062DCC);
-    ((VObj66DF50 *)arg0)->vfF4();
-    TradeProposalMenu_BuildTradePanels(arg0);
-    TradeProposalMenu_InitTradeSelectors(arg0);
+extern "C" void TradeProposalMenu_Build(VObj66DF50 *self) {
+    SeasonScreen_Build(self);
+    Screen_AddTitle(self, 0x368, 0x40062DCC);
+    self->vfF4();
+    TradeProposalMenu_BuildTradePanels(self);
+    TradeProposalMenu_InitTradeSelectors(self);
 }
 
 #pragma cplusplus on
@@ -1359,48 +1359,49 @@ extern "C" void TradeProposalMenu_InstallStepMethod(void *__restrict arg0, void 
 #pragma cplusplus on
 /* Handles tabs and the cursor while editing a trade offer. */
 extern "C" void TradeProposalMenu_HandleOfferEditor(u8 *arg0) {
+    V66E0C4 *self = (V66E0C4 *)arg0;
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V66E0C4 **)(arg0 + 0x2FBC))->vf48();
-        TradeProposalMenu_RefreshOffer(arg0);
+        (*(V66E0C4 **)((u8 *)self + 0x2FBC))->vf48();
+        TradeProposalMenu_RefreshOffer((u8 *)self);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V66E0C4 **)(arg0 + 0x2FBC))->vf44();
-        TradeProposalMenu_RefreshOffer(arg0);
+        (*(V66E0C4 **)((u8 *)self + 0x2FBC))->vf44();
+        TradeProposalMenu_RefreshOffer((u8 *)self);
     } else if (Input_IsHelpPressed() != 0) {
-        SeasonScreen_OpenHelpOverlay(arg0);
+        SeasonScreen_OpenHelpOverlay((u8 *)self);
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2C14, 7);
-        TradeProposalMenu_RefreshTradeCursor(arg0, 0);
-        TradeProposalMenu_SetStep(arg0, 1);
+        ListCursor_SetIndex((u8 *)self + 0x2C14, 7);
+        TradeProposalMenu_RefreshTradeCursor((u8 *)self, 0);
+        TradeProposalMenu_SetStep((u8 *)self, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2C14, 0);
-        TradeProposalMenu_RefreshTradeCursor(arg0, 0);
-        TradeProposalMenu_SetStep(arg0, 1);
+        ListCursor_SetIndex((u8 *)self + 0x2C14, 0);
+        TradeProposalMenu_RefreshTradeCursor((u8 *)self, 0);
+        TradeProposalMenu_SetStep((u8 *)self, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8) != 0) {
-            TradeProposalMenu_RefreshTradeCursor(arg0, 1);
+        if (ListCursor_MoveLeft((u8 *)self + 0x2BA8) != 0) {
+            TradeProposalMenu_RefreshTradeCursor((u8 *)self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8) != 0) {
-            TradeProposalMenu_RefreshTradeCursor(arg0, 1);
+        if (ListCursor_MoveRight((u8 *)self + 0x2BA8) != 0) {
+            TradeProposalMenu_RefreshTradeCursor((u8 *)self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (((V66E0C4 *)arg0)->vfF8() != 0) {
-            CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x3008)), 1);
-            YesNoWindow_Open(*(void **)(arg0 + 0x300C), 1, 1);
-            TradeProposalMenu_SetStep(arg0, 3);
+        if (self->vfF8() != 0) {
+            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)self + 0x3008)), 1);
+            YesNoWindow_Open(*(void **)((u8 *)self + 0x300C), 1, 1);
+            TradeProposalMenu_SetStep((u8 *)self, 3);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         Blk66E0C b;
         SeasonTradeState_SetRosterSelection(SeasonTradeState_Get(), -1);
-        b = *(Blk66E0C *)(arg0 + 0x2C80);
+        b = *(Blk66E0C *)((u8 *)self + 0x2C80);
         SeasonTradeState_SetRosterSnapshot(SeasonTradeState_Get(), &b);
-        ((V66E0C4 *)arg0)->vfFC();
-        TradeProposalMenu_ReturnToTeamPicker((VObj66EA *)arg0);
+        self->vfFC();
+        TradeProposalMenu_ReturnToTeamPicker((VObj66EA *)((u8 *)self));
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }

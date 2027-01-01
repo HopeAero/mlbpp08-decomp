@@ -30,7 +30,7 @@
 typedef struct SuccessStage {
     u8 pad0[0x3C];
     /* 003C */ void *unk3C;
-    /* 0040 */ s8 unk40;
+    /* 0040 */ s8 isReady;
     u8 pad41[0xBB];
     /* 00FC */ s32 unkFC;
     /* 0100 */ s32 unk100;
@@ -75,7 +75,7 @@ extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 extern void Pane_SetRoot();
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *Pane_Create(void *);
 
 extern u8 lbl_1_bss_BA58[];
@@ -487,7 +487,7 @@ void Pane_SetY(void *, f32);
 
 void *SuccessStage_Get(void);
 
-extern s32 SuccessStage_IsReady(void *);
+extern s32 SuccessStage_IsReady(SuccessStage *);
 extern void SuccessMap_Show(void *, s32);
 extern void SuccessDate_Show(u8 *);
 extern void SuccessMap_HideAtExit(void *, s32);
@@ -897,7 +897,7 @@ void * SuccessStage_Create(void * self_, void * a_) {
     SuccessStage_Build(self);
     SuccessFaces_Reset((u8 *)self);
     FileList_Load((void *)scenes17900);
-    if (Success_LoadHeroFaces(*(void **)(gMatch + 0x20000 - 0x5F54)) == 1) {
+    if (Success_LoadHeroFaces(*(void **)(((u8 *)gMatch) + 0x20000 - 0x5F54)) == 1) {
         self->x1C6 |= 2;
     }
     return self;
@@ -950,20 +950,20 @@ void* SuccessStage_Destroy(void* arg0, int arg1) {
 }
 
 /* Forgets the event or a loader when it closes. */
-void SuccessStage_ForgetChild(void *arg0, void *arg1) {
+void SuccessStage_ForgetChild(SuccessStage *self, void *arg1) {
     extern void *Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = Task_GetCaller();
-        if (p == ((SuccessStage *)arg0)->unk3C) {
-            ((SuccessStage *)arg0)->unk3C = 0;
-        } else if (p == M2C_FIELD(arg0, void **, 0xFC)) {
-            M2C_FIELD(arg0, void **, 0xFC) = 0;
-        } else if (p == M2C_FIELD(arg0, void **, 0x100)) {
-            M2C_FIELD(arg0, void **, 0x100) = 0;
+        if (p == self->unk3C) {
+            self->unk3C = 0;
+        } else if (p == M2C_FIELD(self, void **, 0xFC)) {
+            M2C_FIELD(self, void **, 0xFC) = 0;
+        } else if (p == M2C_FIELD(self, void **, 0x100)) {
+            M2C_FIELD(self, void **, 0x100) = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -973,50 +973,50 @@ extern "C" void SuccessWipe_Update(u8 *);
 extern "C" void SuccessTabButtons_Blink(u8 *, s32);
 #pragma cplusplus on
 /* Updates everything on the stage every frame. */
-extern "C" void SuccessStage_Update(u8 *arg0) {
+extern "C" void SuccessStage_Update(SuccessStage *self) {
     s32 i;
-    if (((SuccessStage *)arg0)->unk40 == 0) {
+    if (self->isReady == 0) {
         if (FileList_IsLoaded((void *)scenes17900) == 0) {
             return;
         }
-        if (((SuccessStage *)arg0)->unk1C6 & 2) {
+        if (self->unk1C6 & 2) {
             if (FileLoader_IsBusy(Engine_GetFiles()) != 0) {
                 return;
             }
-            ((SuccessStage *)arg0)->unk1C6 ^= 2;
+            self->unk1C6 ^= 2;
         }
         LoadingSign_Show(0);
-        (((SuccessStage *)arg0)->unk40)++;
+        (self->isReady)++;
     }
     for (i = 0; i < 2; i++) {
-        SuccessMap_Update(arg0, i);
+        SuccessMap_Update((u8 *)self, i);
     }
-    SuccessDate_Update(arg0);
-    SuccessLog_Update(arg0);
-    SuccessBackground_Update(arg0);
-    SuccessStreaks_Update(arg0);
-    SuccessFaces_Update(arg0);
-    SuccessMark_Update(arg0);
-    SuccessWipe_Update(arg0);
-    SuccessStage_UpdateFade(arg0);
+    SuccessDate_Update((u8 *)self);
+    SuccessLog_Update((u8 *)self);
+    SuccessBackground_Update((u8 *)self);
+    SuccessStreaks_Update((u8 *)self);
+    SuccessFaces_Update((u8 *)self);
+    SuccessMark_Update((u8 *)self);
+    SuccessWipe_Update((u8 *)self);
+    SuccessStage_UpdateFade((u8 *)self);
     for (i = 0; i < 2; i++) {
-        SuccessTabButtons_Blink(arg0, i);
+        SuccessTabButtons_Blink((u8 *)self, i);
     }
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
 
 /* Lets go of the parts and loaders of the stage. */
-void SuccessStage_Release(u8 *arg0) {
+void SuccessStage_Release(SuccessStage *self) {
     s32 r;
-    SuccessStage_DestroyParts(arg0);
-    if (SuccessFaceFiles_Get() != 0 && ((SuccessStage *)arg0)->unk100 != 0) {
-        Task_Kill((void *)(((SuccessStage *)arg0)->unk100));
-        ((SuccessStage *)arg0)->unk100 = 0;
+    SuccessStage_DestroyParts((u8 *)self);
+    if (SuccessFaceFiles_Get() != 0 && self->unk100 != 0) {
+        Task_Kill((void *)(self->unk100));
+        self->unk100 = 0;
     }
-    if (SuccessBackground_Get() != 0 && ((SuccessStage *)arg0)->unkFC != 0) {
-        Task_Kill((void *)(((SuccessStage *)arg0)->unkFC));
-        ((SuccessStage *)arg0)->unkFC = 0;
+    if (SuccessBackground_Get() != 0 && self->unkFC != 0) {
+        Task_Kill((void *)(self->unkFC));
+        self->unkFC = 0;
     }
     r = (s32)SuccessStatusPanel_Get();
     if ((unsigned)r != 0 && r != 0) {
@@ -1271,8 +1271,8 @@ extern "C" void SuccessStage_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 /* Tells whether the stage has its files. */
-s32 SuccessStage_IsReady(void *arg0) {
-    return ((SuccessStage *)arg0)->unk40 != 0;
+s32 SuccessStage_IsReady(SuccessStage *self) {
+    return self->isReady != 0;
 }
 
 /* Gives the layer where the main screen draws. */
@@ -1305,7 +1305,7 @@ void *SuccessStage_GetDateLayer(void *arg0) {
 /* Gives the layer for a screen that covers the stage. */
 void *SuccessStage_GetScreenLayer(void *arg0) {
     if (SuccessResume_Get() != 0 || SuccessEndMenu_Get() != 0) {
-        return ((MatchState *)gMatch)->unk1A0AC + 0x380;
+        return gMatch->unk1A0AC + 0x380;
     }
     return M2C_FIELD(arg0, void **, 0x54);
 }
@@ -1926,7 +1926,7 @@ public:
     virtual void f10(s32 a);
 };
 static inline void del1CDA30(void *p) { delete (Obj1CDA30 *)p; }
-static inline void show1CDA30(void *p, s32 a) { ((Obj1CDA30 *)p)->f10(a); }
+static inline void show1CDA30(Obj1CDA30 *self, s32 a) { self->f10(a); }
 #pragma cplusplus reset
 void SuccessDate_AddPicture(u8 *arg0, s32 arg1, s32 arg2);
 extern u8 lbl_1_bss_BA58[];

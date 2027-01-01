@@ -598,7 +598,7 @@ extern "C" s32 LeagueTeam_CalcGamesBehind(s32);
 #pragma cplusplus on
 
 #pragma cplusplus off
-extern void LeagueMatchList_SetKind(void *, s32);
+extern void LeagueMatchList_SetKind(LeagueMatchList *, s32);
 
 #pragma cplusplus reset
 
@@ -1132,7 +1132,7 @@ extern "C" VCls39890C *LeagueMatchList_New(VCls39890C *owner) {
 }
 #pragma cplusplus reset
 
-void LeagueMatchList_BuildParts(void *);
+void LeagueMatchList_BuildParts(LeagueMatchList *);
 extern s32 lbl_1_data_12D268[4];
 extern int LeagueMatchCardList_GetCount(int *);
 extern void LeagueMatchCardList_Add(void *, void *);
@@ -1142,13 +1142,13 @@ extern s32 lbl_1_data_12D258[2];
 extern s32 lbl_1_data_12D260[2];
 void LeagueMatchList_Build(void *arg0) { LeagueMatchList_BuildParts(arg0); }
 
-void LeagueMatchList_SetKind(void *arg0, s32 arg1) {
+void LeagueMatchList_SetKind(LeagueMatchList *self, s32 arg1) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    ((LeagueMatchList *)arg0)->unkDC = arg1;
-    Picture_Load(((LeagueMatchList *)arg0)->unkE4, 0x945, lbl_1_data_12D258[LeagueMatchList_GetKind(arg0)]);
-    SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12D260[LeagueMatchList_GetKind(arg0)]);
-    Pane_SetPos(((LeagueMatchList *)arg0)->unkE4, v);
+    self->unkDC = arg1;
+    Picture_Load(self->unkE4, 0x945, lbl_1_data_12D258[LeagueMatchList_GetKind(self)]);
+    SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12D260[LeagueMatchList_GetKind(self)]);
+    Pane_SetPos(self->unkE4, v);
 }
 
 s32 LeagueMatchList_GetKind(void *arg0) {
@@ -1190,13 +1190,13 @@ void LeagueMatchCardList_Add(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void LeagueMatchList_BuildParts(void *arg0) {
-    Obj3B3F *o = (Obj3B3F *)Screen_CreatePanel(arg0, 0);
-    *(Obj3B3F **)((char *)arg0 + 0xE0) = o;
+extern "C" void LeagueMatchList_BuildParts(LeagueMatchList *self) {
+    Obj3B3F *o = (Obj3B3F *)Screen_CreatePanel(self, 0);
+    *(Obj3B3F **)((char *)self + 0xE0) = o;
     Pane_SetRoot(o, 0);
-    (*(Obj3B3F **)((char *)arg0 + 0xE0))->v40((*(f32 *)lbl_1_rodata_287C8));
-    ((LeagueMatchList *)arg0)->unkE4 = ((void *(*)(void *))Picture_AddEmpty)(arg0);
-    Pane_SetRoot(((LeagueMatchList *)arg0)->unkE4, 0);
+    (*(Obj3B3F **)((char *)self + 0xE0))->v40((*(f32 *)lbl_1_rodata_287C8));
+    self->unkE4 = ((void *(*)(void *))Picture_AddEmpty)(self);
+    Pane_SetRoot(self->unkE4, 0);
 }
 #pragma cplusplus reset
 extern void *lbl_1_data_12D2C4[];

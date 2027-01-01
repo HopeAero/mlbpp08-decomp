@@ -496,8 +496,8 @@ void SuccessLovePage_Release(void) {
 }
 
 /* Asks the love page to close. */
-s32 SuccessLovePage_Close(void *arg0) {
-    ((SuccessLovePage *)arg0)->unk120 = 1;
+s32 SuccessLovePage_Close(SuccessLovePage *self) {
+    self->unk120 = 1;
     return 1;
 }
 

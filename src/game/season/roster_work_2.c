@@ -1,5 +1,6 @@
 /* Functions from 0x005D4B68 to 0x005D4D5C of ovl_main. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "game/season/types.h"
 #include "engine/memory.h"
 #include "engine/sound/sound_director.h"
@@ -18,7 +19,6 @@ typedef void (Obj5DAE4C::*Obj5DAE4CFn)();
 
 
 extern const f32 lbl_1_rodata_3D370[];
-extern u8 *gGraphics;
 extern void *lbl_1_data_150A58[];
 extern void FrameBudget_Start(void *);
 extern void FrameBudget_Measure(void *);
@@ -424,7 +424,7 @@ void FrameBudget_Start(void *p) {
 }
 
 typedef struct { u32 unk0; u32 last; f32 cur; f32 prev; } Timer5D4C10;
-static inline f32 frameRate5D4C10(void) { return *(f32 *)(gGraphics + 0x2050); }
+static inline f32 frameRate5D4C10(void) { return gGraphics->frameRate; }
 void FrameBudget_Measure(void *p) {
     Timer5D4C10 *timer = (Timer5D4C10 *)p;
     u32 now = Engine_GetTick();

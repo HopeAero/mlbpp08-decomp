@@ -43,7 +43,7 @@ typedef struct LifeMoodPanel {
     /* 3C0 */ f32 unk3C0;
     /* 3C4 */ f32 unk3C4;
     /* 3C8 */ f32 unk3C8;
-    /* 3CC */ s32 unk3CC;
+    /* 3CC */ s32 oldTeamMood;
     /* 3D0 */ s32 unk3D0;
     u8 pad3D4[0xC];
 } LifeMoodPanel;
@@ -187,10 +187,10 @@ extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1
 #pragma cplusplus reset
 
 /* Gives a panel of the talks that shows nothing its starting values. */
-void* LifeEmptyPanel_Create(void* arg0, void* arg1, void* arg2) {
-    TalkPanel_Create(arg0);
-    ((LifeEmptyPanel *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_13AB40);
-    return arg0;
+void* LifeEmptyPanel_Create(LifeEmptyPanel *self, void* arg1, void* arg2) {
+    TalkPanel_Create(((void*)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_13AB40);
+    return ((void*)self);
 }
 
 /* Deletes a panel of the talks that shows nothing and what it holds. */
@@ -323,17 +323,17 @@ void LifeMoodPanel_Build(u8 *self) {
     fn_1_71920(self + 0x3B0, p);
     ((LifeMoodPanel *)self)->unk3C0 = (p[0] - a) / 100.0f;
     w = (s32)LifeSeason_GetTeamState();
-    ((LifeMoodPanel *)self)->unk3CC = (u8)Life_GetOldTeamMood();
+    ((LifeMoodPanel *)self)->oldTeamMood = (u8)Life_GetOldTeamMood();
     r = (u8)LifeSeason_GetTeamMood((void *)w);
     ((LifeMoodPanel *)self)->unk3D0 = r;
     ((LifeMoodPanel *)self)->unk3BC = ((LifeMoodPanel *)self)->unk3B4 + r * ((LifeMoodPanel *)self)->unk3C0;
     ((LifeMoodPanel *)self)->unk3BA = ((LifeMoodPanel *)self)->unk3B6;
-    ((LifeMoodPanel *)self)->unk3B8 = ((LifeMoodPanel *)self)->unk3B4 + ((LifeMoodPanel *)self)->unk3CC * ((LifeMoodPanel *)self)->unk3C0;
+    ((LifeMoodPanel *)self)->unk3B8 = ((LifeMoodPanel *)self)->unk3B4 + ((LifeMoodPanel *)self)->oldTeamMood * ((LifeMoodPanel *)self)->unk3C0;
     ((LifeMoodPanel *)self)->unk3C4 = (((LifeMoodPanel *)self)->unk3BC - ((LifeMoodPanel *)self)->unk3B8) / 120.0f;
     ((LifeMoodPanel *)self)->unk3C8 = ((LifeMoodPanel *)self)->unk3B8;
     LifeMoodPanel_PlaceMark(self);
     ((LifeMoodPanel *)self)->unk19C = 1;
-    if (((LifeMoodPanel *)self)->unk3CC == ((LifeMoodPanel *)self)->unk3D0) ((LifeMoodPanel *)self)->unk19C = 2;
+    if (((LifeMoodPanel *)self)->oldTeamMood == ((LifeMoodPanel *)self)->unk3D0) ((LifeMoodPanel *)self)->unk19C = 2;
 }
 }
 #pragma cplusplus reset
@@ -362,7 +362,7 @@ void LifeMoodPanel_UpdateOpen(u8 *self) {
     return;
 c1:
     ((LifeMoodPanel *)self)->unk3C8 += ((LifeMoodPanel *)self)->unk3C4;
-    if (((LifeMoodPanel *)self)->unk3CC < ((LifeMoodPanel *)self)->unk3D0) {
+    if (((LifeMoodPanel *)self)->oldTeamMood < ((LifeMoodPanel *)self)->unk3D0) {
         if (((LifeMoodPanel *)self)->unk3C8 >= (f32)((LifeMoodPanel *)self)->unk3BC) {
             ((LifeMoodPanel *)self)->unk19C = 2;
             ((LifeMoodPanel *)self)->unk3C8 = ((LifeMoodPanel *)self)->unk3BC;

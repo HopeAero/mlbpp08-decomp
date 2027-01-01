@@ -121,7 +121,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 typedef struct Rod2_38E674 { s32 v[2]; } Rod2_38E674;
@@ -173,15 +173,15 @@ static inline u8 conv_28DD8(u32 x) {
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -198,18 +198,18 @@ extern void fn_1_14348(void *);
 extern void SlideGroup_Update(void *);
 extern void LeagueStartMenu_ShowOption(void *, s32);
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 #pragma cplusplus on
 class Obj391;
@@ -1983,7 +1983,7 @@ typedef struct { u8 a, b, c; Name38FEE4 name; } Info38FEE4;
 typedef struct { s32 v; } It38FEE4;
 typedef struct { s32 d[11]; } List38FEE4;
 extern s32 LeagueSetup_GetSettings(void *);
-extern void LeagueSchedule_SetTeamCount(void *, s32);
+extern void LeagueSchedule_SetTeamCount(LeagueSchedule *, s32);
 extern void LeagueSchedule_SetCycles(void *, s32);
 extern void LeagueSchedule_SetSeriesLength(void *, s32);
 extern void Arrange_CopyRecord();
@@ -2123,9 +2123,9 @@ s32 LeagueSetup_GetSettings(void *arg0) {
     return (s32)((u8 *)arg0 + 0x2D4);
 }
 
-void LeagueSchedule_SetTeamCount(void *arg0, s32 arg1) {
+void LeagueSchedule_SetTeamCount(LeagueSchedule *self, s32 arg1) {
     if (arg1 > 1) {
-        ((LeagueSchedule *)arg0)->unk3C = arg1;
+        self->unk3C = arg1;
     }
 }
 
@@ -2396,13 +2396,14 @@ public:
 };
 extern "C" void Injury_PassDay(void);
 extern "C" void LeagueInjuryCheck_UpdatePlayoff(void *arg0) {
+    V390990 *self = (V390990 *)arg0;
     if (LeaguePlayoff_IsOver() != 0) {
         InjuryRules_Get();
         Injury_PassDay();
         Injury_LowerNewsDays();
-        ((V390990 *)arg0)->vfC0(0x89, 0);
+        self->vfC0(0x89, 0);
     } else {
-        ((V390990 *)arg0)->vfC0(0xB8, 0);
+        self->vfC0(0xB8, 0);
     }
 }
 #pragma cplusplus reset

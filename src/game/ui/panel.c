@@ -578,13 +578,13 @@ void Panel_GetCenter(u8 *arg0, f32 *arg1) {
 #pragma opt_optimizecontrolflow reset
 #pragma optimization_level reset
 #pragma cplusplus on
-extern "C" void Panel_SetOuterWidth(u8 *arg0, f32 arg1) {
-    f32 t = *(f32 *)(arg0 + 0x134);
-    t += *(f32 *)(arg0 + 0x138);
+extern "C" void Panel_SetOuterWidth(Obj19D660Cls *self, f32 arg1) {
+    f32 t = *(f32 *)((u8 *)self + 0x134);
+    t += *(f32 *)((u8 *)self + 0x138);
     if (arg1 < t) {
         return;
     }
-    ((Obj19D660Cls *)arg0)->vf4C(arg1 - t);
+    self->vf4C(arg1 - t);
 }
 #pragma cplusplus reset
 
@@ -689,13 +689,13 @@ extern "C" {
 void Panel_CalcInnerPos(void *, s32, s32, f32 *, f32 *);
 }
 /* the size and place of a frame around a table of rows and columns */
-extern "C" void Panel_CalcTextBounds(void *frame, Place_19D0B4 *size, Place_19D0B4 *out, s32 width, s32 height, s32 columns, s32 rows) {
+extern "C" void Panel_CalcTextBounds(Frame_19D0B4 *self, Place_19D0B4 *size, Place_19D0B4 *out, s32 width, s32 height, s32 columns, s32 rows) {
     s32 h, w;
     s32 kind, anchor;
     f32 *at;
-    at = (f32 *)Pane_GetPos(frame);
-    anchor = ((Frame_19D0B4 *)frame)->anchor;
-    kind = ((Frame_19D0B4 *)frame)->kind;
+    at = (f32 *)Pane_GetPos(self);
+    anchor = self->anchor;
+    kind = self->kind;
     Place_19D0B4 edge;
     Vec4_Set(&edge, 0.0f, 0.0f, 0.0f, 1.0f);
     w = width * columns;

@@ -312,30 +312,30 @@ extern void *PlayerPlate_New(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *Label_Add(void *, s32, u16);
 #pragma cplusplus on
-extern "C" void QuickPauseDetail_Build(u8 *arg0) {
+extern "C" void QuickPauseDetail_Build(QuickPauseDetail *self) {
     f32 a[4] __attribute__((aligned(16)));
     s32 i;
     Math_ClearVec4(a);
     Layout_LoadPoint(a, 0x344, lbl_1_data_144330);
-    ((QuickPauseDetail *)arg0)->panel = Screen_CreatePanel(arg0, 2);
-    Pane_SetRoot(((QuickPauseDetail *)arg0)->panel, 0);
-    Pane_SetPos(((QuickPauseDetail *)arg0)->panel, a);
-    (*(V5158C0 **)(arg0 + 0xDC))->vf3C(lbl_1_bss_1E760[0], lbl_1_bss_1E760[1]);
-    ((QuickPauseDetail *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
-    ((QuickPauseDetail *)arg0)->empty = Picture_AddEmpty(arg0);
+    self->panel = Screen_CreatePanel((u8 *)self, 2);
+    Pane_SetRoot(self->panel, 0);
+    Pane_SetPos(self->panel, a);
+    (*(V5158C0 **)((u8 *)self + 0xDC))->vf3C(lbl_1_bss_1E760[0], lbl_1_bss_1E760[1]);
+    self->surfBuilder = SurfBuilder_Create(0x40);
+    self->empty = Picture_AddEmpty((u8 *)self);
     Layout_LoadPoint(a, 0x344, lbl_1_data_144334);
-    ((QuickPauseDetail *)arg0)->playerPlate = PlayerPlate_New(arg0, 1);
-    Pane_SetRoot(((QuickPauseDetail *)arg0)->playerPlate, 0);
-    Pane_SetPos(((QuickPauseDetail *)arg0)->playerPlate, a);
+    self->playerPlate = PlayerPlate_New((u8 *)self, 1);
+    Pane_SetRoot(self->playerPlate, 0);
+    Pane_SetPos(self->playerPlate, a);
     for (i = 0; i < 6; i++) {
-        ((void **)(arg0 + 0xEC))[i] = NumberText_Create(arg0, 0, 0x10);
-        Pane_SetRoot(((void **)(arg0 + 0xEC))[i], 0);
-        NumberText_SetAlign(((void **)(arg0 + 0xEC))[i], 1);
+        ((void **)((u8 *)self + 0xEC))[i] = NumberText_Create((u8 *)self, 0, 0x10);
+        Pane_SetRoot(((void **)((u8 *)self + 0xEC))[i], 0);
+        NumberText_SetAlign(((void **)((u8 *)self + 0xEC))[i], 1);
     }
     Layout_LoadPoint(a, 0x344, lbl_1_data_144350[6]);
-    ((QuickPauseDetail *)arg0)->label = Label_Add(arg0, 0x80, lbl_1_rodata_14CE8);
-    Pane_SetRoot(((QuickPauseDetail *)arg0)->label, 0);
-    Pane_SetPos(((QuickPauseDetail *)arg0)->label, a);
+    self->label = Label_Add((u8 *)self, 0x80, lbl_1_rodata_14CE8);
+    Pane_SetRoot(self->label, 0);
+    Pane_SetPos(self->label, a);
 }
 #pragma cplusplus reset
 

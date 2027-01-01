@@ -1107,9 +1107,9 @@ static inline void fn_1_3D248C_Seek(unsigned char *w, int i) {
 
 static inline void fn_1_3D248C_Add2(float add) {
     float lim = gArmThrowPace[16];
-    *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) += add;
-    if (*(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) >= lim) {
-        *(float *)(gField + (s32)((FieldPlay *)gField)->unk3254 * 0x150 + 0x3d0) = lim;
+    *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) += add;
+    if (*(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) >= lim) {
+        *(float *)(gField + (s32)((FieldPlay *)gField)->motionFielder * 0x150 + 0x3d0) = lim;
     }
 }
 
@@ -1320,7 +1320,7 @@ void Play_Reset(void) {
     *(s16 *)(gField + 0x58) = -1;
     ((FieldPlay *)gField)->unkC4 = 0;
     ((FieldPlay *)gField)->putoutBy = 0;
-    ((FieldPlay *)gField)->unk1E = 2;
+    ((FieldPlay *)gField)->timer = 2;
     ((FieldPlay *)gField)->unk158 = 1;
     ((FieldPlay *)gField)->wait = 0x10;
     if (((MatchState *)gMatch)->play == 0 || ((MatchState *)gMatch)->play == 4) {
@@ -1338,28 +1338,28 @@ void Play_Reset(void) {
     CpuField_Reset();
     if (CommentaryTask_Get()) CommentaryTask_ResetPlay(CommentaryTask_Get());
     ((FieldPlay *)gField)->state = 0;
-    ((FieldPlay *)gField)->unk1 = 0;
-    if ((s8)gGameState[0x157] == 0) ((FieldPlay *)gField)->unk5C5C = 8;
-    else ((FieldPlay *)gField)->unk5C5C = 0xE;
-    if (((MatchState *)gMatch)->unk3C8 == 5) {
-        ((MatchState *)gMatch)->unk8 = 4;
-        if (gGameState[0x12]) ((MatchState *)gMatch)->unk8 = 5;
+    ((FieldPlay *)gField)->stateStep = 0;
+    if ((s8)gGameState[0x157] == 0) ((FieldPlay *)gField)->cameraKind = 8;
+    else ((FieldPlay *)gField)->cameraKind = 0xE;
+    if (((MatchState *)gMatch)->phase == 5) {
+        ((MatchState *)gMatch)->atBatView = 4;
+        if (gGameState[0x12]) ((MatchState *)gMatch)->atBatView = 5;
     }
-    if (((MatchState *)gMatch)->unk3D4) {
+    if (((MatchState *)gMatch)->isReplay) {
         if (gGameState[0xA] == 2) {
-            ((FieldPlay *)gField)->unk5C5C = 9;
-            if (gGameState[0x12]) ((MatchState *)gMatch)->unk8 = 7;
-            else ((MatchState *)gMatch)->unk8 = 6;
+            ((FieldPlay *)gField)->cameraKind = 9;
+            if (gGameState[0x12]) ((MatchState *)gMatch)->atBatView = 7;
+            else ((MatchState *)gMatch)->atBatView = 6;
         } else {
-            if ((s8)gGameState[0x157] == 0) ((FieldPlay *)gField)->unk5C5C = 8;
-            else ((FieldPlay *)gField)->unk5C5C = 0xE;
-            if (gGameState[0x12]) ((MatchState *)gMatch)->unk8 = 3;
-            else ((MatchState *)gMatch)->unk8 = 2;
+            if ((s8)gGameState[0x157] == 0) ((FieldPlay *)gField)->cameraKind = 8;
+            else ((FieldPlay *)gField)->cameraKind = 0xE;
+            if (gGameState[0x12]) ((MatchState *)gMatch)->atBatView = 3;
+            else ((MatchState *)gMatch)->atBatView = 2;
         }
-    } else if ((((MatchState *)gMatch)->unk3D2 == 0 || ((MatchState *)gMatch)->unk3D3 % 2 == 0) && (((MatchState *)gMatch)->unk6C4 || ((MatchState *)gMatch)->cpuRuns == 1) && (((MatchState *)gMatch)->unk6C5 || ((MatchState *)gMatch)->unk6CE == 1)) {
-        ((FieldPlay *)gField)->unk5C5C = 9;
-        if (gGameState[0x12]) ((MatchState *)gMatch)->unk8 = 7;
-        else ((MatchState *)gMatch)->unk8 = 6;
+    } else if ((((MatchState *)gMatch)->isDemo == 0 || ((MatchState *)gMatch)->unk3D3 % 2 == 0) && (((MatchState *)gMatch)->unk6C4 || ((MatchState *)gMatch)->cpuRuns == 1) && (((MatchState *)gMatch)->unk6C5 || ((MatchState *)gMatch)->unk6CE == 1)) {
+        ((FieldPlay *)gField)->cameraKind = 9;
+        if (gGameState[0x12]) ((MatchState *)gMatch)->atBatView = 7;
+        else ((MatchState *)gMatch)->atBatView = 6;
     }
 }
 #pragma opt_strength_reduction reset
@@ -1408,7 +1408,7 @@ static inline void End_3D703C(void) {
         Hud_HideFielderName();
     }
     ((FieldPlay *)gField)->state = 2;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 extern void Hud_UpdateFlightDistance(u16);
 extern void Ball_UpdateVisibility(void);
@@ -1451,10 +1451,10 @@ void HomeRun_StartPlay(void) {
     u8 *view;
     s32 i;
     ((FieldPlay *)gField)->time = 0;
-    ((FieldPlay *)gField)->unk1E = 90;
+    ((FieldPlay *)gField)->timer = 90;
     Ball_SetWindAndCurve();
     ((FieldPlay *)gField)->state++;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
     ((MatchState *)gMatch)->play = 0;
     Ball_LaunchFromBat(0);
     outs = ((MatchState *)gMatch)->leftPitcher;
@@ -1471,7 +1471,7 @@ void HomeRun_StartPlay(void) {
     Ball_StartPlay(0);
     Runner_InitBatterAtPlate();
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     for (i = 0; i < 7; i++) {
         gField[0x55E + i * 0x150] = 0;
     }
@@ -1492,23 +1492,23 @@ void HomeRun_UpdateFlight(void) {
         Play_StartOverFence();
     } else if (((FieldPlay *)gField)->foul != 0 && ((FieldPlay *)gField)->bounces != 0) {
         if (Match_IsHomeRunMode() != 0) {
-            ((FieldPlay *)gField)->unk1E = 0xA;
+            ((FieldPlay *)gField)->timer = 0xA;
         } else {
-            ((FieldPlay *)gField)->unk1E = 0x3C;
+            ((FieldPlay *)gField)->timer = 0x3C;
         }
         ((FieldPlay *)gField)->state = 3;
-        ((FieldPlay *)gField)->unk1 = 0;
+        ((FieldPlay *)gField)->stateStep = 0;
         if (((MatchState *)gMatch)->hitDistance > 100.0f) {
             Sound_PlayEffect(Engine_GetSound(), 0x20D2);
         }
     } else if (((FieldPlay *)gField)->bounces == 0) {
-        ((FieldPlay *)gField)->unk1E = 0x78;
+        ((FieldPlay *)gField)->timer = 0x78;
     } else {
-        if (((FieldPlay *)gField)->unk1E == 0x6E && ((MatchState *)gMatch)->hitDistance > 100.0f) {
+        if (((FieldPlay *)gField)->timer == 0x6E && ((MatchState *)gMatch)->hitDistance > 100.0f) {
             Sound_PlayEffect(Engine_GetSound(), 0x20D2);
         }
-        if (--((FieldPlay *)gField)->unk1E < 0x64) {
-            ((MatchState *)gMatch)->unk2C = 1;
+        if (--((FieldPlay *)gField)->timer < 0x64) {
+            ((MatchState *)gMatch)->isStepDone = 1;
             End_3D703C();
         }
     }
@@ -1525,13 +1525,13 @@ void HomeRun_UpdateFoul(void) {
     Play_UpdateCallText();
     Ball_Update();
     PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
-    if (--((FieldPlay *)gField)->unk1E == 0) {
-        ((MatchState *)gMatch)->unk2C = 1;
+    if (--((FieldPlay *)gField)->timer == 0) {
+        ((MatchState *)gMatch)->isStepDone = 1;
         if (((FieldPlay *)gField)->overFence == 0 && ((FieldPlay *)gField)->groundRuleDouble == 0) {
             Hud_HideFielderName();
         }
         ((FieldPlay *)gField)->state = 2;
-        ((FieldPlay *)gField)->unk1 = 0;
+        ((FieldPlay *)gField)->stateStep = 0;
     }
 }
 
@@ -1543,7 +1543,7 @@ void HomeRun_UpdateOverFence(void) {
     static void (*steps[2])(void) = { HomeRun_StartOverFence, HomeRun_WaitOverFence };
     extern void Play_UpdateCallText(void);
     Play_UpdateCallText();
-    steps[((FieldPlay *)gField)->unk1]();
+    steps[((FieldPlay *)gField)->stateStep]();
 }
 
 /* In Home Run mode, shows that the ball went over the fence. */
@@ -1565,8 +1565,8 @@ void HomeRun_StartOverFence(void) {
             Sound_PlayEffect(Engine_GetSound(), 0x2006);
         }
     }
-    ((FieldPlay *)gField)->unk1E = 0x28;
-    ((FieldPlay *)gField)->unk1++;
+    ((FieldPlay *)gField)->timer = 0x28;
+    ((FieldPlay *)gField)->stateStep++;
 }
 
 /* In Home Run mode, waits after a home run and ends the play. */
@@ -1577,13 +1577,13 @@ void HomeRun_WaitOverFence(void) {
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
-    if ((((FieldPlay *)gField)->unk1E)-- == 0) {
-        ((MatchState *)gMatch)->unk2C = 1;
+    if ((((FieldPlay *)gField)->timer)-- == 0) {
+        ((MatchState *)gMatch)->isStepDone = 1;
         if (((FieldPlay *)gField)->overFence == 0 && ((FieldPlay *)gField)->groundRuleDouble == 0) {
             Hud_HideFielderName();
         }
         ((FieldPlay *)gField)->state = 2;
-        ((FieldPlay *)gField)->unk1 = 0;
+        ((FieldPlay *)gField)->stateStep = 0;
     }
 }
 
@@ -1606,10 +1606,10 @@ extern void Input_ReadFielding(void *);
 /* Starts the scene of the injured players. */
 void Injury_StartScene(void) {
     ((FieldPlay *)gField)->time = 0;
-    ((FieldPlay *)gField)->unk1E = 120;
+    ((FieldPlay *)gField)->timer = 120;
     ((MatchState *)gMatch)->play = 10;
     ((FieldPlay *)gField)->state++;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
     lbl_1_bss_13640 = 0;
     lbl_1_bss_13641 = 0;
 }
@@ -1624,7 +1624,7 @@ void Injury_UpdateSteps(void) {
     extern void Injury_StartLeaving(void);
     extern void Injury_EndScene(void);
     static void (*steps[6])(void) = { Injury_ShowNextInjured, Injury_WaitNotice, Injury_ShowNextResult, Injury_WaitResult, Injury_StartLeaving, Injury_EndScene };
-    steps[((FieldPlay *)gField)->unk1]();
+    steps[((FieldPlay *)gField)->stateStep]();
 }
 extern u8 *gMatch;
 extern void *gInjuryScene;
@@ -1634,11 +1634,11 @@ extern u8 *gField;
 #pragma dont_inline off
 #pragma inline_depth(8)
 static inline void Step3D79CC(void) {
-    if (lbl_1_bss_13641 >= (u32)(9 + (((MatchState *)gMatch)->unk29 != 0))) {
+    if (lbl_1_bss_13641 >= (u32)(9 + (((MatchState *)gMatch)->hasDesignatedHitter != 0))) {
         lbl_1_bss_13641 = 0;
         lbl_1_bss_13640++;
     }
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 /* A team in the menu of changes: its list of men and their records. */
 typedef struct {
@@ -1688,7 +1688,7 @@ void Injury_ShowNextInjured(void) {
     Team3D75A4 *team;
     (((FieldPlay *)gField)->time)++;
     n = 9;
-    n += ((MatchState *)gMatch)->unk29 != 0;
+    n += ((MatchState *)gMatch)->hasDesignatedHitter != 0;
     for (; lbl_1_bss_13640 < 2; lbl_1_bss_13640++) {
         team = team3D75A4(lbl_1_bss_13640);
         for (i = lbl_1_bss_13641; i < n; i++) {
@@ -1696,8 +1696,8 @@ void Injury_ShowNextInjured(void) {
             if (!(team->list[i].state & 4) && (team->list[i].state & 2)) {
                 InjuryScene_ShowInjury(gInjuryScene, man->id, *man->kind, (u8 *)team);
                 lbl_1_bss_13641 = i + 1;
-                ((FieldPlay *)gField)->unk1E = 300;
-                ((FieldPlay *)gField)->unk1 = 1;
+                ((FieldPlay *)gField)->timer = 300;
+                ((FieldPlay *)gField)->stateStep = 1;
                 return;
             }
         }
@@ -1707,10 +1707,10 @@ void Injury_ShowNextInjured(void) {
     }
     lbl_1_bss_13640 = 0;
     lbl_1_bss_13641 = 0;
-    ((FieldPlay *)gField)->unk1E = 60;
-    ((FieldPlay *)gField)->unk1 = 2;
+    ((FieldPlay *)gField)->timer = 60;
+    ((FieldPlay *)gField)->stateStep = 2;
     n = 9;
-    n += ((MatchState *)gMatch)->unk29 != 0;
+    n += ((MatchState *)gMatch)->hasDesignatedHitter != 0;
     for (side = 0; side < 2; side++) {
         team = team3D75A4(side);
         for (i = 0; i < (u32)n; i++) {
@@ -1832,7 +1832,7 @@ void Injury_ShowNextResult(void) {
     u32 n;
     Team3D7C14 *team;
     (((FieldPlay *)gField)->time)++;
-    if (((MatchState *)gMatch)->unk29 != 0) {
+    if (((MatchState *)gMatch)->hasDesignatedHitter != 0) {
         n = 10;
     } else {
         n = 9;
@@ -1846,7 +1846,7 @@ void Injury_ShowNextResult(void) {
         for (i = lbl_1_bss_13641; i < n; i++) {
             if (!(team->list[i].state & 4) && (team->list[i].state & 2)) {
                 /* the pause between two changes */
-                if (((FieldPlay *)gField)->unk1E != 0 && (((FieldPlay *)gField)->unk1E)-- != 0) {
+                if (((FieldPlay *)gField)->timer != 0 && (((FieldPlay *)gField)->timer)-- != 0) {
                     return;
                 }
                 if (lbl_1_bss_13640 ^ ((MatchState *)gMatch)->bottom) {
@@ -1917,8 +1917,8 @@ void Injury_ShowNextResult(void) {
                 if (!(team->list[i].state & 4)) {
                     InjuryScene_ShowResult(gInjuryScene, team->men[team->list[i].man].id, *team->men[team->list[i].man].kind, (u8 *)team);
                     lbl_1_bss_13641 = i + 1;
-                    ((FieldPlay *)gField)->unk1E = 300;
-                    ((FieldPlay *)gField)->unk1 = 3;
+                    ((FieldPlay *)gField)->timer = 300;
+                    ((FieldPlay *)gField)->stateStep = 3;
                     return;
                 }
             }
@@ -1928,11 +1928,11 @@ void Injury_ShowNextResult(void) {
         }
     }
     Injury_NoteChangeNeeded();
-    ((FieldPlay *)gField)->unk1E = 30;
+    ((FieldPlay *)gField)->timer = 30;
     if (Announcer_Get() != 0) {
         Announcer_CallInjuriesDone(Announcer_Get());
     }
-    ((FieldPlay *)gField)->unk1 = 4;
+    ((FieldPlay *)gField)->stateStep = 4;
 }
 #pragma function_align reset
 #pragma auto_inline reset
@@ -1942,13 +1942,13 @@ extern void fn_1_3868E4();
 #pragma inline_depth(8)
 /* The next man of the list; after the last one, the other team. */
 static inline void nextMan3D80C0(void) {
-    if (lbl_1_bss_13641 >= (u32)(9 + (((MatchState *)gMatch)->unk29 != 0))) {
+    if (lbl_1_bss_13641 >= (u32)(9 + (((MatchState *)gMatch)->hasDesignatedHitter != 0))) {
         lbl_1_bss_13641 = 0;
         lbl_1_bss_13640++;
     }
     fn_1_3868E4();
-    ((FieldPlay *)gField)->unk1E = 60;
-    ((FieldPlay *)gField)->unk1 = 2;
+    ((FieldPlay *)gField)->timer = 60;
+    ((FieldPlay *)gField)->stateStep = 2;
 }
 /* Waits until the notice of whether a player goes on is closed. */
 void Injury_WaitResult(void) {
@@ -1982,7 +1982,7 @@ void Injury_WaitResult(void) {
 void Injury_StartLeaving(void) {
     ((FieldPlay *)gField)->time += 1;
     InjuryScene_StartLeaving(gInjuryScene);
-    ((FieldPlay *)gField)->unk1 = 5;
+    ((FieldPlay *)gField)->stateStep = 5;
 }
 
 /* Ends the scene of the injured players. */
@@ -2099,7 +2099,7 @@ void Injury_NoteChangeNeeded(void) {
                             return;
                         }
                     }
-                    ((MatchState *)gMatch)->unk89 = 4;
+                    ((MatchState *)gMatch)->subKind = 4;
                     return;
                 }
             }
@@ -2139,7 +2139,7 @@ void Play_Update(void) {
     Input_KeepPads();
     Input_ReadRunners(gMatch + (((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) * 0x170 + 0x3E0);
     Input_ReadFielding(gMatch + ((((MatchState *)gMatch)->bottom ^ ((MatchState *)gMatch)->unk3) ^ 1) * 0x170 + 0x3E0);
-    if (((FieldPlay *)gField)->state == 4 && ((FieldPlay *)gField)->unk1 == 1) {
+    if (((FieldPlay *)gField)->state == 4 && ((FieldPlay *)gField)->stateStep == 1) {
         Hud_HideHitSign();
     } else if (((FieldPlay *)gField)->state != 0) {
         Hud_ClearPlaySigns();
@@ -2178,8 +2178,8 @@ void Hud_UpdatePlayPanels(void) {
     extern void Hud_UpdateFielderArrows(void);
     if (((FieldPlay *)gField)->state != 1 && ((FieldPlay *)gField)->state != 3) {
         if (Match_IsExhibitionMode() != 0 && gGameState[0xE] == 2) return;
-        if (((s32 (*)())Match_IsPracticeMode)() != 0 || ((MatchState *)gMatch)->unk3D4 != 0 || ((FieldPlay *)gField)->unk5C5C == 9) return;
-        if (((FieldPlay *)gField)->state == 5 && ((FieldPlay *)gField)->unk1 == 0) {
+        if (((s32 (*)())Match_IsPracticeMode)() != 0 || ((MatchState *)gMatch)->isReplay != 0 || ((FieldPlay *)gField)->cameraKind == 9) return;
+        if (((FieldPlay *)gField)->state == 5 && ((FieldPlay *)gField)->stateStep == 0) {
             Hud_UpdateFielderArrows();
             Hud_UpdateOuts();
         }
@@ -2194,7 +2194,7 @@ void Hud_UpdatePlayPanels(void) {
             Hud_HidePitchPanel();
         }
         if (Match_IsExhibitionMode() != 0 && gGameState[0xE] == 2) return;
-        if (((FieldPlay *)gField)->unk5C5C == 9) return;
+        if (((FieldPlay *)gField)->cameraKind == 9) return;
         Hud_UpdateFielderArrows();
         if (((s32 (*)())Match_IsPracticeMode)() == 0) {
             Hud_UpdateOuts();
@@ -2222,11 +2222,11 @@ void Play_Start(void) {
         ((MatchState *)gMatch)->play = 0;
     }
     ((FieldPlay *)gField)->time = 0;
-    ((FieldPlay *)gField)->unk1E = 0x78;
+    ((FieldPlay *)gField)->timer = 0x78;
     Ball_SetWindAndCurve();
     starts[((MatchState *)gMatch)->play]();
     ((FieldPlay *)gField)->state += 1;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
     ((FieldPlay *)gField)->unk4 = ((FieldPlay *)gField)->time;
     Play_Update();
 }
@@ -2632,7 +2632,7 @@ void Play_StartHit(void) {
         ((FieldPlay *)gField)->ballY = 10000.0f;
         Play_StartOverFence();
         ((FieldPlay *)gField)->state = 3;
-        ((FieldPlay *)gField)->unk1 = 0;
+        ((FieldPlay *)gField)->stateStep = 0;
         PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 0xB);
         Ballpark_SetHomeRunShow(gStadium, 1);
         PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
@@ -2647,7 +2647,7 @@ void Play_StartHit(void) {
         Hud_StartFielderName();
         Runner_InitBatterRun();
         Umpire_InitForPlay();
-        PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+        PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
         Bat_StartLoose();
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallHit(CommentaryTask_Get());
@@ -2678,14 +2678,14 @@ void Play_StartSteal(void) {
     if (((MatchState *)gMatch)->unk3D == 0) {
         Runner_InitBatterAtPlate();
     } else {
-        ((FieldPlay *)gField)->unk1E = 0x168;
+        ((FieldPlay *)gField)->timer = 0x168;
         Runner_InitBatterRun();
         for (i = (u8)((s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 ? 0 : ((s32)(u8)((FieldPlay *)gField)->runner[2].from != 5 ? 1 : ((s8)(u8)((FieldPlay *)gField)->runner[3].from != 7 ? 2 : 3))); i < 4; i--) {
             Runner_AwardNextBase((u8)i);
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     ((FieldPlay *)gField)->now = 1;
     gCurrentFielder = gField + ((FieldPlay *)gField)->now * 0x150 + 0x2B0;
@@ -2712,13 +2712,13 @@ void Play_StartPickoff(void) {
     s32 i;
     *(s8 *)(gField + 0x56) = -1;
     ((FieldPlay *)gField)->time = 0x14;
-    ((FieldPlay *)gField)->unk1E = 0x3C;
+    ((FieldPlay *)gField)->timer = 0x3C;
     Ball_StartPlay(0);
     Defense_InitFielders();
     Defense_GivePickoffOrders();
     Runner_InitBatterAtPlate();
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     ((FieldPlay *)gField)->now = 0;
     gCurrentFielder = gField + ((FieldPlay *)gField)->now * 0x150 + 0x2B0;
@@ -2758,14 +2758,14 @@ void Play_StartWildPitch(void) {
     if (((MatchState *)gMatch)->unk3D == 0) {
         Runner_InitBatterAtPlate();
     } else {
-        ((FieldPlay *)gField)->unk1E = 0x168;
+        ((FieldPlay *)gField)->timer = 0x168;
         Runner_InitBatterRun();
         for (i = (u8)((s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 ? 0 : ((s32)(u8)((FieldPlay *)gField)->runner[2].from != 5 ? 1 : ((s8)(u8)((FieldPlay *)gField)->runner[3].from != 7 ? 2 : 3))); i < 4; i--) {
             Runner_AwardNextBase((u8)i);
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     gField[0xA] = 1;
     ((FieldPlay *)gField)->thrown = 1;
@@ -2785,7 +2785,7 @@ void Play_StartBunt(void) {
     Ball_StartPlay(0);
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Bat_StartLoose();
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallBunt(CommentaryTask_Get());
@@ -2804,7 +2804,7 @@ void Play_StartStrikeoutWildPitch(void) {
     Defense_GiveWildPitchOrders();
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     ((FieldPlay *)gField)->firstTouch = ((FieldPlay *)gField)->chosen;
     ((FieldPlay *)gField)->throwsCaught = 1;
@@ -2823,7 +2823,7 @@ void Play_StartPassedBall(void) {
     if (((MatchState *)gMatch)->unk3D == 0) {
         Runner_InitBatterAtPlate();
     } else {
-        ((FieldPlay *)gField)->unk1E = 360;
+        ((FieldPlay *)gField)->timer = 360;
         Runner_InitBatterRun();
         i = (u8)((s32)(u8)((FieldPlay *)gField)->runner[1].from != 3 ? 0 : (s32)(u8)((FieldPlay *)gField)->runner[2].from != 5 ? 1 : ((FieldPlay *)gField)->runner[3].from != 7 ? 2 : 3);
         for (; i < 4; i--) {
@@ -2831,7 +2831,7 @@ void Play_StartPassedBall(void) {
         }
     }
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     gField[0xA] = 1;
     ((FieldPlay *)gField)->thrown = 1;
@@ -2851,7 +2851,7 @@ void Play_StartStrikeoutPassedBall(void) {
     Defense_GivePassedBallOrders();
     Runner_InitBatterRun();
     Umpire_InitForPlay();
-    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->unk5C5C);
+    PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, ((FieldPlay *)gField)->cameraKind);
     Hud_StartFielderName();
     ((FieldPlay *)gField)->firstTouch = ((FieldPlay *)gField)->chosen;
     ((FieldPlay *)gField)->throwsCaught = 1;
@@ -2878,7 +2878,7 @@ void Play_StartWithoutBall(void) {
 /* Starts baserunning practice. */
 void Practice_StartBaserunning(void) {
     ((s8 *)gField)[0x56] = -1;
-    ((FieldPlay *)gField)->unk5C5C = 6;
+    ((FieldPlay *)gField)->cameraKind = 6;
     Runner_InitPracticeRunner(0);
     PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 6);
     ((FieldPlay *)gField)->time = 0;
@@ -2890,7 +2890,7 @@ void Practice_StartBaserunning(void) {
     *(u16 *)(gField + 6) = 1;
     ((FieldPlay *)gField)->held = 1;
     ((FieldPlay *)gField)->state = 8;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 
 /* Joins the marks of the four runners, to know at once whether any of them has one. */
@@ -2928,7 +2928,7 @@ extern u32 Buttons_GetPressed(void *, s32, s32);
 extern u8 *gReplay;
 static inline void setStep3DA600(u8 s) {
     ((FieldPlay *)gField)->state = s;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 /* One of the four runners of the play. */
 typedef struct {
@@ -2973,14 +2973,14 @@ static inline void endPlay3DA600(void) {
     }
     Play_RecordResult();
     if (gReplay) {
-        gReplay[0x150] = ((FieldPlay *)gField)->unk19;
+        gReplay[0x150] = ((FieldPlay *)gField)->runs;
     }
-    ((FieldPlay *)gField)->unk1A = ((FieldPlay *)gField)->unk19;
-    ((FieldPlay *)gField)->unk19 = 0;
+    ((FieldPlay *)gField)->lastRuns = ((FieldPlay *)gField)->runs;
+    ((FieldPlay *)gField)->runs = 0;
     if (!((FieldPlay *)gField)->overFence && !((FieldPlay *)gField)->groundRuleDouble) {
         Hud_HideFielderName();
     }
-    ((MatchState *)gMatch)->unk2C = 1;
+    ((MatchState *)gMatch)->isStepDone = 1;
     setStep3DA600(0xB);
 }
 static inline void cutPlay3DA600(void) {
@@ -2990,7 +2990,7 @@ static inline void cutPlay3DA600(void) {
     Hud_HideRunnerMarkers();
     Hud_HideWindPanel();
     Play_RecordResult();
-    ((FieldPlay *)gField)->unk19 = 0;
+    ((FieldPlay *)gField)->runs = 0;
     setStep3DA600(5);
 }
 /* One frame of a live ball: moves the ball, the fielders and the runners, and sees whether the play has ended. */
@@ -3043,10 +3043,10 @@ void Play_UpdateLive(void) {
     if (Match_IsPracticeMode() && *(u16 *)(gGameState + 0x138) == 2) {
         ((MatchState *)gMatch)->outs = 0;
         if (Buttons_GetPressed((void *)((u32)Buttons_Get()), 0, 0) & 1) {
-            ((MatchState *)gMatch)->unk2C = 1;
+            ((MatchState *)gMatch)->isStepDone = 1;
         }
         if (((FieldPlay *)gField)->outOfField || ((FieldPlay *)gField)->foul) {
-            ((MatchState *)gMatch)->unk2C = 1;
+            ((MatchState *)gMatch)->isStepDone = 1;
         }
         return;
     }
@@ -3061,15 +3061,15 @@ void Play_UpdateLive(void) {
     }
     if (((FieldPlay *)gField)->foul  && (r4 || ((FieldPlay *)gField)->outOfField)) {
         if (Match_IsHomeRunMode()) {
-            ((FieldPlay *)gField)->unk1E = 0xA;
+            ((FieldPlay *)gField)->timer = 0xA;
         } else {
-            ((FieldPlay *)gField)->unk1E = 0x3C;
+            ((FieldPlay *)gField)->timer = 0x3C;
         }
         setStep3DA600(3);
         return;
     }
     if (!r4) {
-        ((FieldPlay *)gField)->unk1E = 0x78;
+        ((FieldPlay *)gField)->timer = 0x78;
         return;
     }
     if (((MatchState *)gMatch)->unk59 || ((MatchState *)gMatch)->unk5A == 2) {
@@ -3081,40 +3081,40 @@ void Play_UpdateLive(void) {
         s16 x = (((FieldPlay *)gField)->runner[3].flags | ((FieldPlay *)gField)->runner[2].flags) | (((FieldPlay *)gField)->runner[0].flags | ((FieldPlay *)gField)->runner[1].flags);
         if (x >= 0) {
             if (((FieldPlay *)gField)->fairMark != 0 || ((FieldPlay *)gField)->foul ) {
-                if (--((FieldPlay *)gField)->unk1E != 0) {
+                if (--((FieldPlay *)gField)->timer != 0) {
                     return;
                 }
                 endPlay3DA600();
             } else {
-                ((FieldPlay *)gField)->unk1E = 0x78;
+                ((FieldPlay *)gField)->timer = 0x78;
             }
             return;
         }
         if (x & 0x80) {
-            ((FieldPlay *)gField)->unk1E = 0x78;
+            ((FieldPlay *)gField)->timer = 0x78;
             return;
         }
     }
     if (!((FieldPlay *)gField)->thrown) {
-        ((FieldPlay *)gField)->unk1E = 0x78;
+        ((FieldPlay *)gField)->timer = 0x78;
         return;
     }
     y = (((FieldPlay *)gField)->runner[3].forceDir | ((FieldPlay *)gField)->runner[2].forceDir) | (((FieldPlay *)gField)->runner[0].forceDir | ((FieldPlay *)gField)->runner[1].forceDir);
     if (y) {
-        ((FieldPlay *)gField)->unk1E = 0x78;
+        ((FieldPlay *)gField)->timer = 0x78;
         return;
     }
     if (*(s32 *)(gField + 0x11C) || *(s32 *)(gField + 0x124) || *(s32 *)(gField + 0x12C) || *(s32 *)(gField + 0x134)) {
-        if (--((FieldPlay *)gField)->unk1E < 0x5A) {
-            ((FieldPlay *)gField)->unk1E = 0x5A;
+        if (--((FieldPlay *)gField)->timer < 0x5A) {
+            ((FieldPlay *)gField)->timer = 0x5A;
         }
         return;
     }
-    if (--((FieldPlay *)gField)->unk1E != 0) {
+    if (--((FieldPlay *)gField)->timer != 0) {
         return;
     }
     if (!((FieldPlay *)gField)->held) {
-        ((FieldPlay *)gField)->unk1E = 0xA;
+        ((FieldPlay *)gField)->timer = 0xA;
         return;
     }
     endPlay3DA600();
@@ -3139,27 +3139,27 @@ void Play_RecordResult(void) {
         ((FieldPlay *)gField)->foul = 0;
     }
     if (((FieldPlay *)gField)->foul != 0) {
-        ((FieldPlay *)gField)->unk19 = 0;
+        ((FieldPlay *)gField)->runs = 0;
     }
     Play_ResolveResult();
     if (((FieldPlay *)gField)->foul != 0) {
         PitchLog_SetResult(0x88);
     }
-    if ((s16)((FieldPlay *)gField)->unk58 >= 0) {
+    if ((s16)((FieldPlay *)gField)->resultCode >= 0) {
         k = Play_CreditRunsBattedIn();
-        Match_RecordPlateAppearance(((FieldPlay *)gField)->unk58, k);
+        Match_RecordPlateAppearance(((FieldPlay *)gField)->resultCode, k);
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallPlayResult(CommentaryTask_Get());
         }
         if (k > 0) {
-            if ((s16)((FieldPlay *)gField)->unk58 >= 0) {
+            if ((s16)((FieldPlay *)gField)->resultCode >= 0) {
                 if (*(s16 *)(gField + 0x58) <= 0x1A && ((FieldPlay *)gField)->runner[0].state == 4) {
             ((FieldPlay *)gField)->runner[0].flags |= 0x2000;
                 }
             }
         }
         if ((s8)Traits_HasMoodMaker(((MatchState *)gMatch)->batter.who + 0x7C) != 0) {
-            c = (s16)((FieldPlay *)gField)->unk58;
+            c = (s16)((FieldPlay *)gField)->resultCode;
             if (c < 0x1F) {
                 d = 1;
             } else if (c < 0x40) {
@@ -3203,22 +3203,22 @@ void Play_StartOverFence(void) {
         }
     }
     ((FieldPlay *)gField)->state = 4;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 /* Counts the runs of a home run and ends the play. */
 void Play_ScoreHomeRun(void) {
     u32 i;
-    ((FieldPlay *)gField)->unk56 = 4;
+    ((FieldPlay *)gField)->hitBases = 4;
     Bases_ScoreRunner(0);
     if ((s8)(u8)((FieldPlay *)gField)->overFence != 0) {
-        ((FieldPlay *)gField)->unk19 = 1;
+        ((FieldPlay *)gField)->runs = 1;
     } else {
-        ((FieldPlay *)gField)->unk19++;
+        ((FieldPlay *)gField)->runs++;
     }
     for (i = 1; i < 4; i++) {
         if (gMatch[i * 0x18 + 0x19F38] != 0xFF) {
             Bases_ScoreRunner(i);
-            ((FieldPlay *)gField)->unk19++;
+            ((FieldPlay *)gField)->runs++;
         }
     }
     Bases_RemoveRunner(1);
@@ -3226,16 +3226,16 @@ void Play_ScoreHomeRun(void) {
     Bases_RemoveRunner(3);
     Play_RecordResult();
     if (gReplay != 0) {
-        gReplay[0x150] = ((FieldPlay *)gField)->unk19;
+        gReplay[0x150] = ((FieldPlay *)gField)->runs;
     }
-    ((FieldPlay *)gField)->unk1A = ((FieldPlay *)gField)->unk19;
-    ((FieldPlay *)gField)->unk19 = 0;
+    ((FieldPlay *)gField)->lastRuns = ((FieldPlay *)gField)->runs;
+    ((FieldPlay *)gField)->runs = 0;
     if ((s8)(u8)((FieldPlay *)gField)->overFence == 0 && ((FieldPlay *)gField)->groundRuleDouble == 0) {
         Hud_HideFielderName();
     }
-    ((MatchState *)gMatch)->unk2C = 1;
+    ((MatchState *)gMatch)->isStepDone = 1;
     ((FieldPlay *)gField)->state = 0xB;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
     ((MatchState *)gMatch)->unk62 = 0;
 }
 
@@ -3249,23 +3249,23 @@ void Sound_PlayRunScored(void) {
 /* Moves everyone two bases on a ground-rule double and ends the play. */
 void Play_ScoreGroundRuleDouble(void) {
     u32 i;
-    ((FieldPlay *)gField)->unk56 = 2;
-    if (((FieldPlay *)gField)->unk19 < 2) {
-        if (((FieldPlay *)gField)->unk19 == 0) {
+    ((FieldPlay *)gField)->hitBases = 2;
+    if (((FieldPlay *)gField)->runs < 2) {
+        if (((FieldPlay *)gField)->runs == 0) {
             for (i = 3; i >= 2; i--) {
                 if (gMatch[i * 0x18 + 0x19F38] != 0xFF) {
                     Bases_ScoreRunner(i);
-                    ((FieldPlay *)gField)->unk19++;
+                    ((FieldPlay *)gField)->runs++;
                 }
             }
-            if (((FieldPlay *)gField)->unk19 != 0) {
+            if (((FieldPlay *)gField)->runs != 0) {
                 if (gGameState[0xD] != 4 || (((MatchState *)gMatch)->outs <= 2 && ((FieldPlay *)gField)->inningOver == 0)) {
                     Sound_PlayEffect(Engine_GetSound(), 0x2006);
                 }
             }
         } else if (((MatchState *)gMatch)->runner[3].player != 0xFF && ((MatchState *)gMatch)->runner[2].player != 0xFF) {
             Bases_ScoreRunner(2);
-            ((FieldPlay *)gField)->unk19++;
+            ((FieldPlay *)gField)->runs++;
         }
     }
     Bases_RemoveRunner(2);
@@ -3275,16 +3275,16 @@ void Play_ScoreGroundRuleDouble(void) {
     Bases_RemoveRunner(1);
     Play_RecordResult();
     if (gReplay != 0) {
-        gReplay[0x150] = ((FieldPlay *)gField)->unk19;
+        gReplay[0x150] = ((FieldPlay *)gField)->runs;
     }
-    ((FieldPlay *)gField)->unk1A = ((FieldPlay *)gField)->unk19;
-    ((FieldPlay *)gField)->unk19 = 0;
+    ((FieldPlay *)gField)->lastRuns = ((FieldPlay *)gField)->runs;
+    ((FieldPlay *)gField)->runs = 0;
     if ((s8)(u8)((FieldPlay *)gField)->overFence == 0 && ((FieldPlay *)gField)->groundRuleDouble == 0) {
         Hud_HideFielderName();
     }
-    ((MatchState *)gMatch)->unk2C = 1;
+    ((MatchState *)gMatch)->isStepDone = 1;
     ((FieldPlay *)gField)->state = 0xB;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 
 void fn_1_3DB450(void) {
@@ -3305,7 +3305,7 @@ void Play_UpdateFoul(void) {
     Bases_Update();
     Umpire_Update();
     Bat_UpdateLoose();
-    if (--((FieldPlay *)gField)->unk1E == 0) {
+    if (--((FieldPlay *)gField)->timer == 0) {
         endPlay3DA600();
     }
 }
@@ -3317,7 +3317,7 @@ void Play_UpdateFoul(void) {
 void Play_UpdateOverFence(void) {
     extern u8 *gField;
     extern void (*gOverFenceSteps[])(void);
-    gOverFenceSteps[((FieldPlay *)gField)->unk1]();
+    gOverFenceSteps[((FieldPlay *)gField)->stateStep]();
 }
 void Play_UpdateCallText(void);
 #pragma dont_inline off
@@ -3356,11 +3356,11 @@ void Play_ShowOverFence(void) {
         ((FieldPlay *)gField)->unk1BF = ((FieldPlay *)gField)->unk1B;
     }
     if ((u8)(((MatchState *)gMatch)->hitSide + 0xFD) <= 1) {
-        ((FieldPlay *)gField)->unk1E = 0;
+        ((FieldPlay *)gField)->timer = 0;
     } else if (Play_IsGameEndingHomeRun() != 0) {
-        ((FieldPlay *)gField)->unk1E = 100;
+        ((FieldPlay *)gField)->timer = 100;
     } else {
-        ((FieldPlay *)gField)->unk1E = 60;
+        ((FieldPlay *)gField)->timer = 60;
     }
     Hud_ShowHomeRunTitle();
     if (((FieldPlay *)gField)->groundRuleDouble == 0) {
@@ -3371,7 +3371,7 @@ void Play_ShowOverFence(void) {
         s32 n;
         u8 *play;
         n = fn_1_3F1650(**(s32 **)&lbl_1_bss_12068, ((MatchState *)gMatch)->batter.player);
-        if (((MatchState *)gMatch)->unk3D4 == 0) n = (u16)((u16)n + 1);
+        if (((MatchState *)gMatch)->isReplay == 0) n = (u16)((u16)n + 1);
         if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
             if (Season_IsRegularSeason(Season_GetCalendar()) == 0 || Season_IsAllStarDay(Season_GetCalendar()) != 0) n = 0;
         } else if (Match_IsLeagueMode() != 0) {
@@ -3396,7 +3396,7 @@ void Play_ShowOverFence(void) {
             CommentaryTask_NoteHomeRunDistance(CommentaryTask_Get());
         }
     }
-    ((FieldPlay *)gField)->unk1++;
+    ((FieldPlay *)gField)->stateStep++;
 }
 #pragma auto_inline reset
 #pragma dont_inline reset
@@ -3415,26 +3415,26 @@ void Play_WaitOverFence(void) {
     if (((FieldPlay *)gField)->groundRuleDouble != 0 && ((FieldPlay *)gField)->thrown == 0) {
         Play_UpdateCallText();
     }
-    if ((((FieldPlay *)gField)->unk1E)-- == 0) {
+    if ((((FieldPlay *)gField)->timer)-- == 0) {
         if (((FieldPlay *)gField)->groundRuleDouble != 0) {
             Play_ScoreGroundRuleDouble();
         } else {
             ((FieldPlay *)gField)->thrown = 1;
             ((FieldPlay *)gField)->chosen = 0;
             Defense_ResetAfterHomeRun();
-            ((FieldPlay *)gField)->unk5C5C = 11;
+            ((FieldPlay *)gField)->cameraKind = 11;
             if (gGameState[0x12] != 0) {
-                ((MatchState *)gMatch)->unk8 = 5;
+                ((MatchState *)gMatch)->atBatView = 5;
             } else {
-                ((MatchState *)gMatch)->unk8 = 4;
+                ((MatchState *)gMatch)->atBatView = 4;
             }
             PlayCamera_Start((u8 *)Ballpark_GetStadium() + 0x40, 11);
             PlayCamera_Update((u8 *)Ballpark_GetStadium() + 0x40);
             Ballpark_SetCrowdLevel(gStadium, 0);
             Ballpark_SetFieldView(gStadium, 0);
             Ball_Hide();
-            ((FieldPlay *)gField)->unk1E = 100;
-            ((FieldPlay *)gField)->unk1++;
+            ((FieldPlay *)gField)->timer = 100;
+            ((FieldPlay *)gField)->stateStep++;
         }
     }
 }
@@ -3508,7 +3508,7 @@ void Play_UpdateHomeRunTrot(void) {
         if (Announcer_Get() != 0) {
             Announcer_CallRunsCard(Announcer_Get());
         }
-        ((FieldPlay *)gField)->unk1++;
+        ((FieldPlay *)gField)->stateStep++;
     }
 }
 #pragma auto_inline reset
@@ -3549,7 +3549,7 @@ void Play_FinishHomeRunTrot(void) {
 /* Runs the scene after the third out or the end of the match, while the players leave the field. */
 void Play_UpdateInningEnd(void) {
     ((FieldPlay *)gField)->time += 1;
-    lbl_1_data_131A20[((FieldPlay *)gField)->unk1]();
+    lbl_1_data_131A20[((FieldPlay *)gField)->stateStep]();
 }
 
 /* Tells whether some injured player on either team has not been dealt with yet. */
@@ -3559,7 +3559,7 @@ s32 Injury_HasPending(void) {
     u8 flags;
     u8 *man;
     u32 i;
-    n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     for (i = 0; i < 2; i++) {
         if (i != 0) {
             man = *(u8 **)(lbl_1_bss_12068 + 8);
@@ -3587,7 +3587,7 @@ void Injury_ResolvePending(void) {
     u8 *p;
     u32 j;
 
-    n = (((MatchState *)gMatch)->unk29 != 0) + 9;
+    n = (((MatchState *)gMatch)->hasDesignatedHitter != 0) + 9;
     for (i = 0; i < 2; i++) {
         if (i != 0) {
             p = *(u8 **)(lbl_1_bss_12068 + 8);
@@ -3627,7 +3627,7 @@ void Injury_MarkAllPending(void) {
     u32 n;
     u8 flags;
     u32 i;
-    if (((MatchState *)gMatch)->unk29 != 0) {
+    if (((MatchState *)gMatch)->hasDesignatedHitter != 0) {
         n = 10;
     } else {
         n = 9;
@@ -3715,7 +3715,7 @@ void Practice_UpdateBaserunning(void) {
     Bases_Update();
     buttons = Buttons_GetPressed((void *)((u32)Buttons_Get()), 0, 0);
     if (buttons & 1) {
-        ((MatchState *)gMatch)->unk2C = 1;
+        ((MatchState *)gMatch)->isStepDone = 1;
     } else if (((MatchState *)gMatch)->unk22 == 0 && (buttons & 2)) {
         if (nearest3DC218() > 1) {
             Match_NextBatter();
@@ -3737,12 +3737,12 @@ void fn_1_3DC3C4(void) {
     Defense_UpdateFielders();
     Bases_Update();
     Umpire_Update();
-    if (--(((FieldPlay *)gField)->unk1E) == 0) {
+    if (--(((FieldPlay *)gField)->timer) == 0) {
         ((MatchState *)gMatch)->unk5E = 3;
         Match_SetPhase(6);
         Screen_StartFadeOut(0xC);
         ((FieldPlay *)gField)->state = 0xB;
-        ((FieldPlay *)gField)->unk1 = 0;
+        ((FieldPlay *)gField)->stateStep = 0;
     }
 }
 
@@ -3760,7 +3760,7 @@ void Play_UpdateFinished(void) {
 /* Changes the stage in which a play is. */
 void Play_SetState(u8 arg0) {
     ((FieldPlay *)gField)->state = arg0;
-    ((FieldPlay *)gField)->unk1 = 0;
+    ((FieldPlay *)gField)->stateStep = 0;
 }
 
 void fn_1_3DC4E4(void) {
@@ -3864,9 +3864,9 @@ void Play_ClearMemory(void)
     ((FieldPlay *)gField)->lastX = 0.0f;
     ((FieldPlay *)gField)->lastZ = 0.0f;
     ((FieldPlay *)gField)->lastY = 0.0f;
-    ((FieldPlay *)gField)->unk324C = 0;
-    ((FieldPlay *)gField)->unk3250 = 0.0f;
-    ((FieldPlay *)gField)->unk3258 = 0;
+    ((FieldPlay *)gField)->motion = 0;
+    ((FieldPlay *)gField)->motionFrame = 0.0f;
+    ((FieldPlay *)gField)->motionEnded = 0;
     *(s32 *)(gField + 0x3254) = 0;
     ((FieldPlay *)gField)->unk3259 = 0;
 }

@@ -22,7 +22,7 @@ extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
 extern void *lbl_1_data_63FD8[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_bss_E970[12];
@@ -227,7 +227,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -251,7 +251,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -407,7 +407,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 
 #pragma pop
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 
@@ -645,7 +645,7 @@ typedef struct PinchRunRule {
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
     s32 slot = base + 1;
-    return gMatch[0x19F38 + slot * 0x18];
+    return ((u8 *)gMatch)[0x19F38 + slot * 0x18];
 }
 
 /* CpuSub_IsRunnerSubstitute, for the functions that have it inlined. */
@@ -782,55 +782,56 @@ extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_63FD8[];
 void *fn_1_23ED6C(void *self_, s32 a, u8 b) {
+    S23ED6C *self = (S23ED6C *)self_;
     u8 *q;
     s32 i;
-    Pane_Create(self_);
-    ((S23ED6C *)self_)->vt = lbl_1_data_63FD8;
-    ((S23ED6C *)self_)->xdc = a;
-    ((S23ED6C *)self_)->xe0 = b;
-    ((S23ED6C *)self_)->xe4 = 0x92;
-    ((S23ED6C *)self_)->xe8 = 2;
-    ((S23ED6C *)self_)->xec = 3;
-    ((S23ED6C *)self_)->xf0 = 0;
-    ((S23ED6C *)self_)->xf4 = 0;
-    Pane_Create(((S23ED6C *)self_)->x100);
-    Pane_Create(((S23ED6C *)self_)->x1e0);
-    Pane_Create(((S23ED6C *)self_)->x2c0);
-    __construct_array(((S23ED6C *)self_)->x3d0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
-    ((S23ED6C *)self_)->x7d0 = 0;
-    ((S23ED6C *)self_)->x7d4 = 0;
-    Screen_AttachNode(((S23ED6C *)self_)->x100, self_);
-    Pane_SetRoot(((S23ED6C *)self_)->x100, 0);
-    Screen_AttachNode(((S23ED6C *)self_)->x1e0, ((S23ED6C *)self_)->x100);
-    Pane_SetRoot(((S23ED6C *)self_)->x1e0, 0);
-    Screen_AttachNode(((S23ED6C *)self_)->x2c0, ((S23ED6C *)self_)->x100);
-    Pane_SetRoot(((S23ED6C *)self_)->x2c0, 0);
+    Pane_Create(self);
+    self->vt = lbl_1_data_63FD8;
+    self->xdc = a;
+    self->xe0 = b;
+    self->xe4 = 0x92;
+    self->xe8 = 2;
+    self->xec = 3;
+    self->xf0 = 0;
+    self->xf4 = 0;
+    Pane_Create(self->x100);
+    Pane_Create(self->x1e0);
+    Pane_Create(self->x2c0);
+    __construct_array(self->x3d0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
+    self->x7d0 = 0;
+    self->x7d4 = 0;
+    Screen_AttachNode(self->x100, self);
+    Pane_SetRoot(self->x100, 0);
+    Screen_AttachNode(self->x1e0, self->x100);
+    Pane_SetRoot(self->x1e0, 0);
+    Screen_AttachNode(self->x2c0, self->x100);
+    Pane_SetRoot(self->x2c0, 0);
     for (i = 0; i < 4; i++) {
         s32 at = i * 4;
         s32 off = i * 0x100;
-        *(void **)((u8 *)self_ + at + 0x3c0) = Surf_Create(0, 0, 0, 0, 1);
-        q = ((u8 *)self_ + 0x3d0 + off);
-        Screen_AttachNode(q, ((S23ED6C *)self_)->x2c0);
+        *(void **)((u8 *)self + at + 0x3c0) = Surf_Create(0, 0, 0, 0, 1);
+        q = ((u8 *)self + 0x3d0 + off);
+        Screen_AttachNode(q, self->x2c0);
         Pane_SetRoot(q, 0);
-        Picture_SetAutoPos(((u8 *)self_ + 0x3d0 + off), 0);
-        Picture_SetData(((u8 *)self_ + 0x3d0 + off), (u8 *)*(void **)((u8 *)self_ + at + 0x3c0) + 0x1C);
-        ((V23ED6C *)((u8 *)self_ + 0x3d0 + off))->v10(0);
+        Picture_SetAutoPos(((u8 *)self + 0x3d0 + off), 0);
+        Picture_SetData(((u8 *)self + 0x3d0 + off), (u8 *)*(void **)((u8 *)self + at + 0x3c0) + 0x1C);
+        ((V23ED6C *)((u8 *)self + 0x3d0 + off))->v10(0);
     }
-    if (((S23ED6C *)self_)->xe0 == 1) {
-        if (((S23ED6C *)self_)->xdc == 0) {
-            Pane_SetPosXY(((S23ED6C *)self_)->x100, -128.0f, -61.0f);
-        } else if (((S23ED6C *)self_)->xdc == 1) {
-            Pane_SetPosXY(((S23ED6C *)self_)->x100, -128.0f, -52.0f);
-        } else if (((S23ED6C *)self_)->xdc == 2) {
-            Pane_SetPosXY(((S23ED6C *)self_)->x100, -128.0f, -24.0f);
+    if (self->xe0 == 1) {
+        if (self->xdc == 0) {
+            Pane_SetPosXY(self->x100, -128.0f, -61.0f);
+        } else if (self->xdc == 1) {
+            Pane_SetPosXY(self->x100, -128.0f, -52.0f);
+        } else if (self->xdc == 2) {
+            Pane_SetPosXY(self->x100, -128.0f, -24.0f);
         }
-        if (((S23ED6C *)self_)->xdc == 3) {
-            Pane_SetPosXY(((S23ED6C *)self_)->x100, -79.5f, -43.0f);
-        } else if (((S23ED6C *)self_)->xdc == 4) {
-            Pane_SetPosXY(((S23ED6C *)self_)->x100, -128.0f, -16.0f);
+        if (self->xdc == 3) {
+            Pane_SetPosXY(self->x100, -79.5f, -43.0f);
+        } else if (self->xdc == 4) {
+            Pane_SetPosXY(self->x100, -128.0f, -16.0f);
         }
     }
-    return self_;
+    return self;
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset

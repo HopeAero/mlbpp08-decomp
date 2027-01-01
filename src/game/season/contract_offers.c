@@ -34,8 +34,8 @@ typedef struct PostseasonResultBanner {
     u8 pad0[0x44];
     /* 044 */ u8 unk44;
     u8 pad45[0x3];
-    /* 048 */ s32 unk48;
-    /* 04C */ s32 unk4C;
+    /* 048 */ s32 step;
+    /* 04C */ s32 status;
     /* 050 */ void *unk50;
     u8 pad54[0x12C];
 } PostseasonResultBanner;
@@ -506,7 +506,7 @@ void *PostseasonResultBanner_Create(void *arg0) {
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStatus(void *arg0, s32 arg1) {
-    ((PostseasonResultBanner *)arg0)->unk4C = arg1;
+    ((PostseasonResultBanner *)arg0)->status = arg1;
 }
 
 #pragma cplusplus on
@@ -552,18 +552,18 @@ void PostseasonResultBanner_Init(void *arg0) {
     PostseasonResultBanner_Build(arg0);
 }
 
-s32 PostseasonResultBanner_GetStep(void *arg0) {
-    return ((PostseasonResultBanner *)arg0)->unk48;
+s32 PostseasonResultBanner_GetStep(PostseasonResultBanner *self) {
+    return self->step;
 }
 
-s32 PostseasonResultBanner_IsShown(void *arg0) {
-    return ((PostseasonResultBanner *)arg0)->unk48 == 3;
+s32 PostseasonResultBanner_IsShown(PostseasonResultBanner *self) {
+    return self->step == 3;
 }
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStep(void *arg0, s32 arg1) {
     Unk1507F4 tbl[1];
-    ((PostseasonResultBanner *)arg0)->unk48 = arg1;
+    ((PostseasonResultBanner *)arg0)->step = arg1;
     tbl[0] = ((Unk1507F4 *)lbl_1_data_1507F4)[arg1];
     PostseasonResultBanner_SetStepFunc(arg0, tbl);
 }
@@ -583,43 +583,44 @@ void PostseasonResultBanner_StepIdle(void) {
 
 #pragma cplusplus on
 extern "C" void PostseasonResultBanner_StepAppear(u8 *arg0) {
-    ((PostseasonResultBanner *)arg0)->unk44 = 0;
-    (*(VObj5D1914 **)(arg0 + 0x50))->vf10(1);
-    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, 0.0f);
-    PostseasonResultBanner_SetStatus(arg0, 1);
-    PostseasonResultBanner_SetStep(arg0, 2);
+    PostseasonResultBanner *self = (PostseasonResultBanner *)arg0;
+    self->unk44 = 0;
+    (*(VObj5D1914 **)((u8 *)self + 0x50))->vf10(1);
+    Node_SetAlphaTree(self->unk50, 0.0f);
+    PostseasonResultBanner_SetStatus((u8 *)self, 1);
+    PostseasonResultBanner_SetStep((u8 *)self, 2);
 }
 #pragma cplusplus reset
 
-void PostseasonResultBanner_StepFadeIn(u8 *arg0) {
-    f32 t = 0.1f + Node_GetAlpha(((PostseasonResultBanner *)arg0)->unk50);
+void PostseasonResultBanner_StepFadeIn(PostseasonResultBanner *self) {
+    f32 t = 0.1f + Node_GetAlpha(self->unk50);
     if (t > 1.0f) {
         t = 1.0f;
     }
-    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, t);
+    Node_SetAlphaTree(self->unk50, t);
     if (t >= 1.0f) {
-        PostseasonResultBanner_SetStep(arg0, 3);
+        PostseasonResultBanner_SetStep((u8 *)self, 3);
     }
 }
 
-void PostseasonResultBanner_StepWait(u8 *arg0) {
-    if (((PostseasonResultBanner *)arg0)->unk44 == 0) {
+void PostseasonResultBanner_StepWait(PostseasonResultBanner *self) {
+    if (self->unk44 == 0) {
         return;
     }
-    PostseasonResultBanner_SetStep(arg0, 4);
+    PostseasonResultBanner_SetStep((u8 *)self, 4);
 }
 
 #pragma cplusplus on
-extern "C" void PostseasonResultBanner_StepFadeOut(u8 *arg0) {
-    f32 t = Node_GetAlpha(((PostseasonResultBanner *)arg0)->unk50) - 0.1f;
+extern "C" void PostseasonResultBanner_StepFadeOut(PostseasonResultBanner *self) {
+    f32 t = Node_GetAlpha(self->unk50) - 0.1f;
     if (t < 0.0f) {
         t = 0.0f;
     }
-    Node_SetAlphaTree(((PostseasonResultBanner *)arg0)->unk50, t);
+    Node_SetAlphaTree(self->unk50, t);
     if (t <= 0.0f) {
-        (*(Cls5D1A28 **)(arg0 + 0x50))->vf10(0);
-        PostseasonResultBanner_SetStatus(arg0, 2);
-        PostseasonResultBanner_SetStep(arg0, 0);
+        (*(Cls5D1A28 **)((u8 *)self + 0x50))->vf10(0);
+        PostseasonResultBanner_SetStatus((u8 *)self, 2);
+        PostseasonResultBanner_SetStep((u8 *)self, 0);
     }
 }
 #pragma cplusplus reset
@@ -630,8 +631,8 @@ void PostseasonResultBanner_Show(void *arg0) {
     PostseasonResultBanner_SetStep(arg0, 1);
 }
 
-void PostseasonResultBanner_Close(u8 *arg0) {
-    ((PostseasonResultBanner *)arg0)->unk44 = 1;
+void PostseasonResultBanner_Close(PostseasonResultBanner *self) {
+    self->unk44 = 1;
 }
 #pragma cplusplus on
 class O5D1D64 {
@@ -640,7 +641,7 @@ public:
 };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void A5D1D64(void *o, s32 x) { ((O5D1D64 *)o)->v10(x); }
+static inline void A5D1D64(O5D1D64 *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 #pragma cplusplus on
 class O5D1B1C {
@@ -649,7 +650,7 @@ public:
 };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void A5D1B1C(void *o, s32 x) { ((O5D1B1C *)o)->v10(x); }
+static inline void A5D1B1C(O5D1B1C *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } V5D1B1C __attribute__((aligned(16)));
 typedef struct { s32 w[7]; } S5D1B1C;

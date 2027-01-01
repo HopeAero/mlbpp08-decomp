@@ -36,9 +36,9 @@ struct VObjC333464 {
 };
 #pragma cplusplus reset
 
-extern void *gField;
+extern FieldPlay *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
+    return gField->runner[i].flags & 0x8000;
 }
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
@@ -49,7 +49,7 @@ static inline s32 fn_1_339F08_noFlags(void) {
     return 0;
 }
 static inline s32 fn_1_368984_check(void) {
-    u8 *p = gField;
+    u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
         if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
@@ -59,13 +59,13 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-static inline void releaseState3797F0(void *state) {
-    if (state) {
-        ((VObj3858A4 *)state)->vf08();
+static inline void releaseState3797F0(VObj3858A4 *self) {
+    if (self) {
+        self->vf08();
     }
 }
-static inline void setVisible3797F0(VObj37C *obj, int visible) {
-    ((VObj3858A4 *)obj)->vf10(visible);
+static inline void setVisible3797F0(VObj3858A4 *self, int visible) {
+    self->vf10(visible);
 }
 #pragma cplusplus reset
 

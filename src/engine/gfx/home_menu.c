@@ -41,11 +41,8 @@ extern "C" MethodData gHomeMenuDrawStates[];
 
 #pragma cplusplus reset
 
-
-
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
-
 
 extern u8 lbl_8031AE10;
 extern s32 gHomeMenuIconShown;
@@ -60,7 +57,6 @@ M2C_UNK GXSetTevOp(s32, M2C_UNK);
 void GXSetCurrentMtx(s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 void GXSetZMode(u8, s32, u8);
-
 
 void GXSetNumTexGens();
 void GXSetNumTevStages(u8);
@@ -77,7 +73,6 @@ s32 GXClearVtxDesc(void);
 s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -107,9 +102,6 @@ extern "C" { void PADControlMotor(s32, s32); }
 
 M2C_UNK Gfx_DisableColorChannels(void *arg0);
 
-
-
-
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
@@ -132,11 +124,9 @@ void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 #pragma schedule twice
 #pragma scheduling reset
 
-
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
 
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
-
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
@@ -186,38 +176,13 @@ void GXBegin(s32, s32, s32);
 
 #pragma pop
 
-
-
-
-
 void GXSetZMode(u8, s32, u8);
 
-
-
-
-
 void GXSetCullMode(s32);
-
-
-
-
-
-
-
-
-
-
-void Gfx_SetAlphaCompare(void *self, s32 compare0, s32 reference0, s32 operation, s32 compare1, s32 reference1);
-
-
-
-
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma use_lmw_stmw on
 void HomeMenu_StreamSpeakers(void) {
@@ -451,7 +416,7 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
         s32 state;
         HomeMenu_SetupData(p, p + 0x2C);
         HBMCreate(p + 0x2C);
-        *(s32 *)(p + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
+        *(s32 *)(p + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
         *(s32 *)(p + 0x42EC) = 5;
         *(s32 *)(p + 0xE8) = 0x3C0;
         gHomeMenuSpeakerOn[0] = 0;
@@ -520,7 +485,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
             GXSetProjection(matrix, 1);
             HBMSetAdjustFlag(1);
             HBMInit();
-            self->renderMode = (s32)Engine_GetGraphics() + 0x1E2C;
+            self->renderMode = (s32)&Engine_GetGraphics()->renderMode;
             if (self->kind == 1) {
                 self->frame = 0;
                 gHomeMenuIconShown = 1;
@@ -648,7 +613,7 @@ extern "C" void HomeMenu_CheckBlockedPress(void *arg0) {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-416.0f), 416.0f, 0.0f, 500.0f);
                 }
                 GXSetProjection(matrix, 1);
-                *(s32 *)(self + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
+                *(s32 *)(self + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
                 zero = 0;
                 *(s32 *)(self + 0xB0) = zero;
                 gHomeMenuIconShown = 1;
@@ -801,14 +766,14 @@ void HomeMenu_Draw(void *arg0) {
     void GXSetScissor(s32, s32, s32, s32);
     void HomeMenu_PrepareDraw(void *);
     HomeMenu_8004D48C *self = arg0;
-    s32 gfx;
+    GfxState *gfx;
     GfxMtx44 *proj;
     s32 h;
 
     if (gHomeMenuOpen != 0) {
         f32 matrix[4][4];
 
-        Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
+        Gfx_ClearBuffers(Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
         PSMTXIdentity(&self->view);
         if (self->wideScreen == 0) {
             C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -818,10 +783,10 @@ void HomeMenu_Draw(void *arg0) {
         GXSetProjection(matrix, 1);
         GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
         GXLoadPosMtxImm(&self->view, 3);
-        gfx = (s32)Engine_GetGraphics();
-        h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-        gfx = (s32)Engine_GetGraphics();
-        GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
+        gfx = Engine_GetGraphics();
+        h = (s32)((f32)gfx->height / gfx->orthoScale[1]);
+        gfx = Engine_GetGraphics();
+        GXSetScissor(0, 0, (s32)((f32)gfx->width / gfx->orthoScale[0]), h);
         GXSetCullMode(0);
         HomeMenu_PrepareDraw(self);
         HBMDraw();
@@ -857,7 +822,7 @@ void HomeMenu_Draw(void *arg0) {
         {
             f32 matrix[4][4];
 
-            Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
+            Gfx_ClearBuffers(Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
             PSMTXIdentity(&self->view);
             if (self->wideScreen == 0) {
                 C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -867,23 +832,23 @@ void HomeMenu_Draw(void *arg0) {
             GXSetProjection(matrix, 1);
             GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
             GXLoadPosMtxImm(&self->view, 3);
-            gfx = (s32)Engine_GetGraphics();
-            h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-            gfx = (s32)Engine_GetGraphics();
-            GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
+            gfx = Engine_GetGraphics();
+            h = (s32)((f32)gfx->height / gfx->orthoScale[1]);
+            gfx = Engine_GetGraphics();
+            GXSetScissor(0, 0, (s32)((f32)gfx->width / gfx->orthoScale[0]), h);
             GXSetCullMode(0);
             HomeMenu_PrepareDraw(self);
         }
         HomeMenu_DrawBlockedIcon(self, self->iconAlpha);
-        Gfx_ApplyViewport((void *)Engine_GetGraphics());
-        Gfx_ApplyScissor((void *)Engine_GetGraphics());
-        proj = &((GfxState *)Engine_GetGraphics())->proj;
-        Gfx_SetProjection((GfxState *)Engine_GetGraphics(), proj);
-        Gfx_DisableColorChannels((void *)Engine_GetGraphics());
-        Gfx_ResetTevStages((Unk80044BCC *)Engine_GetGraphics());
-        Gfx_ResetTexMaps((void *)Engine_GetGraphics());
-        Gfx_ResetTexCoords((Unk80044BCC *)Engine_GetGraphics());
-        Gfx_SetLighting((void *)Engine_GetGraphics(), self->savedZCompLoc);
+        Gfx_ApplyViewport(Engine_GetGraphics());
+        Gfx_ApplyScissor(Engine_GetGraphics());
+        proj = &(Engine_GetGraphics())->projection;
+        Gfx_SetProjection(Engine_GetGraphics(), proj);
+        Gfx_DisableColorChannels(Engine_GetGraphics());
+        Gfx_ResetTevStages(Engine_GetGraphics());
+        Gfx_ResetTexMaps(Engine_GetGraphics());
+        Gfx_ResetTexCoords(Engine_GetGraphics());
+        Gfx_SetLighting(Engine_GetGraphics(), self->savedZCompLoc);
     }
 }
 #pragma pop
@@ -1094,8 +1059,8 @@ void HomeMenu_PrepareDraw(void *arg0) {
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
     if (gHomeMenuIconShown != 0) {
-        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn((void *)Engine_GetGraphics());
-        Gfx_SetLighting((void *)Engine_GetGraphics(), 0);
+        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn(Engine_GetGraphics());
+        Gfx_SetLighting(Engine_GetGraphics(), 0);
     }
     GXSetNumChans(1);
     GXSetNumTexGens(0);
@@ -1114,7 +1079,6 @@ typedef struct GXColor_8004DD84 { u8 r, g, b, a; } GXColor_8004DD84;
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
-    void Gfx_SetAlphaCompare(void *, s32, s32, s32, s32, s32);
     void PSMTXIdentity(GfxMtx34 *);
     M2C_UNK GXSetTexCoordGen2(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
@@ -1123,12 +1087,12 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     extern const u8 lbl_8031BEC0;
     extern const u8 lbl_8031BEC1;
     extern const u8 lbl_8031BEC2;
-#define GFX ((void *)Engine_GetGraphics())
+#define GFX (Engine_GetGraphics())
     GfxMtx34 view;
     u8 texObj[32];
     GXColor_8004DD84 tevColor;
     GXColor_8004DD84 color;
-    f32 *material = (f32 *)Gfx_GetAmbientColor((s32)GFX);
+    f32 *material = (f32 *)Gfx_GetAmbientColor(GFX);
     s32 cullMode = Gfx_GetCullMode(GFX);
     u8 colorUpdate = Gfx_GetColorUpdate(GFX);
     u8 alphaUpdate = Gfx_GetAlphaUpdate(GFX);
@@ -1250,10 +1214,7 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
-
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -1261,7 +1222,6 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -1308,16 +1268,6 @@ extern "C" void HomeMenu_Draw(void *arg0);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback)(s32)) {
-    (arg0->*arg0->pmf1A0)(2);
-    arg0->pmf1A0 = callback;
-    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    (arg0->*arg0->pmf1A0)(1);
-}
-#pragma cplusplus reset
-
 #pragma scheduling on
 #pragma scheduling reset
 
@@ -1334,7 +1284,6 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 extern u32 gHomeMenuSpeakerAlarm[12];
 s32 lbl_8031AE20;

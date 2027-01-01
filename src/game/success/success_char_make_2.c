@@ -388,10 +388,10 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
         SuccessDataMenu_PlaceMark(arg0, ((SuccessDataMenu *)arg0)->unk11C);
     }
     obj = CursorFrame_New((void *)((s32)((SuccessDataMenu *)arg0)->unk10C), 0);
-    ((SuccessDataMenu *)arg0)->unk118 = obj;
+    ((SuccessDataMenu *)arg0)->cursorFrame = obj;
     Pane_SetRoot(obj, 0);
-    CursorFrame_SetSize(((SuccessDataMenu *)arg0)->unk118, 69.0f, 45.0f);
-    CursorFrame_SetKind(((SuccessDataMenu *)arg0)->unk118, 0);
+    CursorFrame_SetSize(((SuccessDataMenu *)arg0)->cursorFrame, 69.0f, 45.0f);
+    CursorFrame_SetKind(((SuccessDataMenu *)arg0)->cursorFrame, 0);
     ((SuccessDataMenu *)arg0)->unk3C = 0;
     ((SuccessDataMenu *)arg0)->unk3E = 0;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
@@ -403,21 +403,22 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
 
 /* Draws the title of the open page. */
 extern "C" void SuccessDataMenu_DrawTitle(u8 *arg0) {
-    struct fn_1_1BE5A8_obj *obj = *(struct fn_1_1BE5A8_obj **)(arg0 + 0x100);
+    SuccessDataMenu *self = (SuccessDataMenu *)arg0;
+    struct fn_1_1BE5A8_obj *obj = *(struct fn_1_1BE5A8_obj **)((u8 *)self + 0x100);
     void *mgr;
     if (obj != NULL) {
         if (obj != NULL) {
             obj->vf08(1);
         }
-        ((SuccessDataMenu *)arg0)->surfBuilder100 = NULL;
+        self->surfBuilder100 = NULL;
     }
-    ((SuccessDataMenu *)arg0)->surfBuilder100 = SurfBuilder_Create(0x40);
+    self->surfBuilder100 = SurfBuilder_Create(0x40);
     mgr = SuccessStage_Get();
     if (mgr != NULL) {
-        SuccessWindow_AddTitleBar(mgr, ((SuccessDataMenu *)arg0)->surfBuilder100);
+        SuccessWindow_AddTitleBar(mgr, self->surfBuilder100);
     }
-    SurfBuilder_AddFromFileAt(((SuccessDataMenu *)arg0)->surfBuilder100, 0x10BC, *(s32 *)(((u8 *)lbl_1_data_46250) + ((SuccessDataMenu *)arg0)->unk11C * 4), 1, 1);
-    Picture_SetData(((SuccessDataMenu *)arg0)->unk104, SurfBuilder_Build(((SuccessDataMenu *)arg0)->surfBuilder100, 1));
+    SurfBuilder_AddFromFileAt(self->surfBuilder100, 0x10BC, *(s32 *)(((u8 *)lbl_1_data_46250) + self->unk11C * 4), 1, 1);
+    Picture_SetData(self->unk104, SurfBuilder_Build(self->surfBuilder100, 1));
 }
 
 extern "C" s32 SuccessDataMenu_GetNameSpacing(void *arg0);
@@ -460,19 +461,19 @@ extern "C" void SuccessDataMenu_RefreshCursor(u8 *arg0) {
 
 #pragma cplusplus on
 /* Puts the cursor on the page name marked. */
-extern "C" void SuccessDataMenu_DrawCursor(u8 *arg0) {
+extern "C" void SuccessDataMenu_DrawCursor(SuccessDataMenu *self) {
     s32 a;
     s16 *v;
     s32 show;
-    if (((SuccessDataMenu *)arg0)->unk11E != 0) {
-        a = SuccessDataMenu_GetNameSpacing(arg0);
+    if (self->unk11E != 0) {
+        a = SuccessDataMenu_GetNameSpacing((u8 *)self);
         v = Layout_GetPlace(0x10BC, 0x400106C0);
-        Pane_SetPosXY(((SuccessDataMenu *)arg0)->unk118, (f32)(v[0] + a * (s8)((SuccessDataMenu *)arg0)->unk3C), (f32)v[1]);
+        Pane_SetPosXY(self->cursorFrame, (f32)(v[0] + a * (s8)self->unk3C), (f32)v[1]);
         show = 1;
     } else {
         show = 0;
     }
-    (*(V1B2C8C **)(arg0 + 0x118))->vf10(show);
+    (*(V1B2C8C **)((u8 *)self + 0x118))->vf10(show);
 }
 #pragma cplusplus reset
 

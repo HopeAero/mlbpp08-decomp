@@ -45,7 +45,7 @@ typedef struct { u32 w[12]; } Blk30_264C;
 extern u8 *gAtBat;
 extern void Node3D_SetChanged(void *, s32);
 extern u8 *gGameState;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 
 #pragma cplusplus on
@@ -86,9 +86,9 @@ typedef void (P25E::*P25EFn)(int);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -192,7 +192,7 @@ struct Match_263084 {
     void *pitcher;          /* 0x19FA0 */
 };
 #define GAME_263084 ((Game_263084 *)gAtBat)
-#define MATCH_263084 ((Match_263084 *)gMatch)
+#define MATCH_263084 ((Match_263084 *)((u8 *)gMatch))
 /* for each pitch: how the ball is turned at the start (axis and angle) and how it spins every frame (axis and angle) */
 struct Spin_263084 { f32 axis[3]; f32 angle; f32 spinAxis[3]; f32 spin; };
 extern "C" const Spin_263084 gPitchSpins[28];
@@ -388,7 +388,7 @@ void Bat_PlaceCursor(u8 *arg0) {
     f32 angle;
     self->shadow->pos[0] = 0.5139f * *(f32 *)(gAtBat + 0x37668);
     self->shadow->pos[1] = 0.5139f * *(f32 *)(gAtBat + 0x3766C);
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         angle = 180.0f - *(s16 *)(gAtBat + 0x37682);
         if (angle > 180.0f) {
             angle -= 360.0f;
@@ -436,7 +436,7 @@ extern "C" void Pitch_UpdateArrivalMark(u8 *self) {
     V263638 *obj = *(V263638 **)(self + 0xD0);
     s32 n = *(s32 *)(gAtBat + 0x37648) - *(s32 *)(gAtBat + 0x37644);
     n -= 5;
-    if (Player_HasSameDeliveryTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0) {
+    if (Player_HasSameDeliveryTrait((void *)gMatch->fielder[0].who) != 0) {
         n -= 5;
     }
     if (n < 0) {
@@ -747,11 +747,11 @@ class V264764 { public: virtual void v08(); virtual void v0C(); virtual void v10
 class W264764 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual s32 v38(); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_264764(void *p, s32 n) { ((V264764 *)p)->v10(n); }
-static inline s32 V38_264764(void *p) { return ((W264764 *)p)->v38(); }
+static inline void V10_264764(V264764 *self, s32 n) { self->v10(n); }
+static inline s32 V38_264764(W264764 *self) { return self->v38(); }
 #pragma cplusplus reset
 #define S gAtBat
-#define G gMatch
+#define G ((u8 *)gMatch)
 #define P (*(void **)(self + 0x23EE8))
 #define STOP(n) ((void (*)(void *, s32))fn_1_235C4C)(P, n)
 #pragma opt_common_subs off

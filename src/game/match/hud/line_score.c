@@ -44,7 +44,7 @@ s32 inningPlaces19B1EC[2][4] = { { 0x4000B7F8, 0x4000B7FC, 0x4000B800, 0x4000B80
 s32 runPlaces19B1EC[2][6] = { { 0x4000B808, 0x4000B80C, 0x4000B810, 0x4000B814, 0x4000B818, 0x4000B81C }, { 0x4000A058, 0x4000A05C, 0x4000A060, 0x4000A064, 0x4000A068, 0x4000A06C } };
 extern void NumberText_SetSymbol(void *arg0, s32 arg1);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 
@@ -377,7 +377,7 @@ extern "C" Board_19B1EC *LineScore_Create(Board_19B1EC *self, s32 mode, s32 turn
     self->y = y;
     self->small = small;
     self->mode = mode;
-    self->innings = ((MatchState *)gMatch)->inning;
+    self->innings = gMatch->inning;
     Pane_Create(self->body);
     self->frame = 0;
     Picture_Create(self->back);
@@ -512,7 +512,7 @@ extern "C" void LineScore_Build(Board_19B1EC *self) {
     Screen_AttachNode(self->back, self->body);
     Pane_SetRoot(self->back, 0);
     Picture_SetData(self->back, SurfBuilder_Build(self->frame, 1));
-    Team_19B1EC *teams[2] = { *(Team_19B1EC **)(gMatch + 0x19EF8), *(Team_19B1EC **)(gMatch + 0x19EFC) };
+    Team_19B1EC *teams[2] = { *(Team_19B1EC **)(((u8 *)gMatch) + 0x19EF8), *(Team_19B1EC **)(((u8 *)gMatch) + 0x19EFC) };
     for (s32 i = 0; i < 2; i++) {
         if (self->small) {
             self->teams[i] = (Part_19B1EC *)TeamLogo_CreateOtherIn(self->body);
@@ -709,7 +709,7 @@ void LineScore_SetRuns(void *, u32, s32, u32, u32);
 void LineScore_SetInningNumber(u8 *, s32, u32);
 void LineScore_SetHits(u8 *, u32, s32, u32);
 }
-#define TEAM(n) (*(Team_19B1EC **)(gMatch + 0x19EF8 + (n) * 4))
+#define TEAM(n) (*(Team_19B1EC **)(((u8 *)gMatch) + 0x19EF8 + (n) * 4))
 /* writes the numbers of the page of innings that is shown */
 extern "C" void LineScore_Refresh(Board_19B1EC *self) {
     s32 i;
@@ -753,7 +753,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->inningHits[j]);
             }
-            if (j < self->innings - 1 || ((MatchState *)gMatch)->bottom == 1) {
+            if (j < self->innings - 1 || gMatch->bottom == 1) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->inningRuns[j], 0);
                 last = TEAM(1)->inningRuns[j];
@@ -770,7 +770,7 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
                 self->hits[0][j]->show(1);
                 LineScore_SetHits((u8 *)self, 0, j, TEAM(0)->extraHits[j]);
             }
-            if (j < count - 1 || ((MatchState *)gMatch)->bottom == 1) {
+            if (j < count - 1 || gMatch->bottom == 1) {
                 self->runs[1][j]->show(1);
                 LineScore_SetRuns(self, 1, j, TEAM(1)->extraRuns[j], 0);
                 last = TEAM(1)->extraRuns[j];
@@ -781,13 +781,13 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
             }
         }
     }
-    u8 *game = gMatch;
-    if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && ((MatchState *)gMatch)->unk88 && ((MatchState *)gMatch)->unk84 == 0xFF)) {
-        if (self->innings >= ((MatchState *)gMatch)->inning) {
+    u8 *game = ((u8 *)gMatch);
+    if ((game[0x5F] && TEAM(1)->runs > TEAM(0)->runs) || (TEAM(1)->runs > TEAM(0)->runs && (Match_IsSuccessMode() || Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) && gMatch->unk88 && gMatch->unk84 == 0xFF)) {
+        if (self->innings >= gMatch->inning) {
             u16 inning = self->innings > 10 ? self->innings - 10 : self->innings;
             s32 at = inning - 1;
             self->runs[1][at]->show(1);
-            if (((MatchState *)gMatch)->bottom == 0) {
+            if (gMatch->bottom == 0) {
                 LineScore_SetRuns(self, 1, at, 0, 1);
             } else {
                 LineScore_SetRuns(self, 1, at, last, 0);
@@ -811,15 +811,16 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma fp_contract off
 extern "C" void LineScore_SetInningNumber(u8 *arg0, s32 arg1, u32 arg2) {
+    LineScore *self = (LineScore *)arg0;
     u16 value = (arg2 > 99) ? 99 : arg2;
 
-    NumberText_SetValue(*(void **)(arg0 + arg1 * 4 + 0x324), value, 1, 0);
+    NumberText_SetValue(*(void **)((u8 *)self + arg1 * 4 + 0x324), value, 1, 0);
     if (value < 10) {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk534 + ((LineScore *)arg0)->unk544 * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk53C);
+        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk534 + self->unk544 * (f32)arg1);
+        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk53C);
     } else {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk538 + ((LineScore *)arg0)->unk548 * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk540);
+        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk538 + self->unk548 * (f32)arg1);
+        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk540);
     }
 }
 #pragma cplusplus on
@@ -884,7 +885,7 @@ extern "C" void LineScore_SetHits(u8 *arg0, u32 arg1, s32 arg2, u32 arg3) {
 void LineScore_TurnPage(u8 *arg0) {
     if (*(u16 *)(arg0 + 0xf0) > 10) {
         u32 lim = 10;
-        u32 v = *gMatch;
+        u32 v = *((u8 *)gMatch);
         if (v < 10) {
             lim = v;
         }
@@ -893,7 +894,7 @@ void LineScore_TurnPage(u8 *arg0) {
         return;
     }
     {
-        u32 v = *gMatch;
+        u32 v = *((u8 *)gMatch);
         if (v > 10) {
             *(u16 *)(arg0 + 0xf0) = v;
             LineScore_Refresh((struct Board_19B1EC *)arg0);
@@ -903,7 +904,7 @@ void LineScore_TurnPage(u8 *arg0) {
 
 
 s32 LineScore_HasTwoPages(void *arg0) {
-    return ((MatchState *)gMatch)->inning > 10;
+    return gMatch->inning > 10;
 }
 
 extern void Pane_Update(void *);

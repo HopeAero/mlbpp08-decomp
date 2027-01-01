@@ -196,23 +196,24 @@ extern s32 PadManager_GetRemote(s32, s32);
 extern s32 RFLLoadControllerAsync(s32);
 /* Starts to read the Miis kept in a Wii Remote. */
 s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
+    Mii *self = (Mii *)arg0;
     s32 r;
     switch (arg1) {
     case 0:
-        if (((Mii *)arg0)->unk2B7C == 0) {
-            ((Mii *)arg0)->unk2B78 = 5;
+        if (self->unk2B7C == 0) {
+            self->unk2B78 = 5;
             return 1;
         }
         break;
     case 1:
-        if (((Mii *)arg0)->unk2B78 == 0) {
-            ((Mii *)arg0)->unk2B7C = 5;
+        if (self->unk2B78 == 0) {
+            self->unk2B7C = 5;
             return 1;
         }
         break;
     }
     r = PadManager_GetRemote((s32)Engine_GetPad(), arg1);
-    *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 2;
+    *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 2;
     r = Remote_GetDeviceKind((void *)r);
     if ((u32)(r - 1) > 2) {
         return 0;
@@ -220,10 +221,10 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
     switch (RFLLoadControllerAsync(arg1)) {
     case 6:
     case 0xB:
-        *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 0;
+        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 0;
         break;
     case 1:
-        *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 5;
+        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 5;
         break;
     }
     return 1;
@@ -355,7 +356,6 @@ void* Mii_GetSlot(char* arg0, int arg1) {
     return arg0 + arg1 * 0x114 + 0x58;
 }
 
-extern s32 gGraphics;
 extern void GXFlush(void);
 extern void GXDisableBreakPt(void);
 typedef struct ClearColorDC19C { u8 r, g, b, a; } ClearColorDC19C;
@@ -399,26 +399,26 @@ void Mii_MakeAsked(char* arg0) {
 void Mii_RestoreDrawing(void *arg0) {
     f32 color[4] __attribute__((aligned(16)));
     ClearColorDC19C clear;
-    u8 *gfx;
+    GfxState *gfx;
     GXFlush();
     clear.r = 0;
     clear.g = 0;
     clear.b = 0;
     clear.a = 0;
     GXSetCopyClear(clear, 0xFFFFFF);
-    gfx = (u8 *)gGraphics;
-    if (Gfx_GetCopyVertFilter((void *)gfx)) {
+    gfx = gGraphics;
+    if (Gfx_GetCopyVertFilter(gfx)) {
         GXSetCopyClamp(3);
     } else {
         GXSetCopyClamp(0);
     }
-    GXSetCopyFilter(gfx[0x1E45], gfx + 0x1E46, Gfx_GetCopyVertFilter((void *)gGraphics), gfx + 0x1E5E);
-    GXSetPixelFmt(*(void **)((u8 *)gGraphics + 0x1ED4), 0);
+    GXSetCopyFilter(gfx->renderMode.aa, gfx->renderMode.sample_pattern, Gfx_GetCopyVertFilter(gGraphics), gfx->renderMode.vfilter);
+    GXSetPixelFmt((void *)gGraphics->pixelFormat, 0);
     color[0] = lbl_1_rodata_E370;
     color[1] = lbl_1_rodata_E370;
     color[2] = lbl_1_rodata_E370;
     color[3] = lbl_1_rodata_E374;
-    Gfx_ClearBuffers((void *)gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
+    Gfx_ClearBuffers(gGraphics, 1, 1, color, 1, lbl_1_rodata_E374);
     GXSetDrawSync(0x6954);
     GXFlush();
     while (GXReadDrawSync() == 0x6954) {

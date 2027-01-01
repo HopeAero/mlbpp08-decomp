@@ -55,7 +55,7 @@ typedef struct LifeCreatedPlayerMenu {
     /* 2D80 */ void *teamPicker;
     u8 pad2D84[0xA8];
     /* 2E2C */ void *unk2E2C;
-    /* 2E30 */ void *unk2E30;
+    /* 2E30 */ void *playerCard;
     /* 2E34 */ s32 unk2E34;
     u8 pad2E38[0x8];
 } LifeCreatedPlayerMenu;
@@ -355,11 +355,11 @@ extern "C" void *LifeCreatedPlayerMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Prepares the first data of the screen where a created player is chosen to start MLB Life with him. */
-extern "C" void LifeCreatedPlayerMenu_Init(Obj43B55C *arg0) {
-    SeasonScreen_Init(arg0);
-    fn_1_10C98(arg0->vfD0(), 1);
-    ((LifeCreatedPlayerMenu *)arg0)->unk2B9C = 0xA6;
-    ((LifeCreatedPlayerMenu *)arg0)->unk2BA0 = 0;
+extern "C" void LifeCreatedPlayerMenu_Init(LifeCreatedPlayerMenu *self) {
+    SeasonScreen_Init(((Obj43B55C *)self));
+    fn_1_10C98(((Obj43B55C *)self)->vfD0(), 1);
+    self->unk2B9C = 0xA6;
+    self->unk2BA0 = 0;
 }
 #pragma cplusplus reset
 /* Asks for the files of the screen where a created player is chosen to start MLB Life with him. */
@@ -401,8 +401,8 @@ extern "C" void LifeCreatedPlayerMenu_Update(u8 *arg0) {
 
     Screen_Update(arg0);
     if (LifeCreatedPlayerMenu_ReadTeamButtons(arg0) != 0) {
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
         ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
         Screen_SetState(arg0, 0xF);
@@ -513,8 +513,8 @@ extern "C" void LifeCreatedPlayerMenu_UpdateTeamSlide(u8 *arg0) {
             if (x < 0.0f) {
                 Pane_AddX(arg0 + 0x2CA0, speed);
             } else {
-                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
                 Pane_SetX(arg0 + 0x2CA0, 0.0f);
                 ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 2;
                 Screen_SetState(arg0, 6);
@@ -525,8 +525,8 @@ extern "C" void LifeCreatedPlayerMenu_UpdateTeamSlide(u8 *arg0) {
             if (x > 0.0f) {
                 Pane_AddX(arg0 + 0x2CA0, -speed);
             } else {
-                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+                PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+                PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
                 Pane_SetX(arg0 + 0x2CA0, 0.0f);
                 ((LifeCreatedPlayerMenu *)arg0)->unk2BB4 = 2;
                 Screen_SetState(arg0, 6);
@@ -552,12 +552,12 @@ void LifeCreatedPlayerMenu_ShowPlayer(u8 *arg0) {
     off = (((LifeCreatedPlayerMenu *)arg0)->unk2B9C - 0xA6) * 0x28;
     Player_Copy(arg0 + 0x2BB8, (void *)((s32)Match_GetLoadedPlayer(((LifeCreatedPlayerMenu *)arg0)->unk2BA0 + off)));
     if (Match_IsLoadedPlayerUsed(((LifeCreatedPlayerMenu *)arg0)->unk2BA0 + off) == 0) {
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
     } else {
-        PlayerCard_SetPlayer(((LifeCreatedPlayerMenu *)arg0)->unk2E30, arg0 + 0x2BB8);
-        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
-        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
+        PlayerCard_SetPlayer(((LifeCreatedPlayerMenu *)arg0)->playerCard, arg0 + 0x2BB8);
+        PlayerCard_SetVisible(((LifeCreatedPlayerMenu *)arg0)->playerCard, 1);
+        PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->playerCard, 0);
         PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), arg0 + 0x2BB8);
     }
     if (Player_IsUsed(arg0 + 0x2BB8) != 0) {
@@ -638,16 +638,17 @@ s32 LifeCreatedPlayerMenu_MoveCursor(Grid43BEB0 *self) {
 
 /* Changes the page of created players with the shoulder buttons. */
 s32 LifeCreatedPlayerMenu_ReadTeamButtons(u8 *arg0) {
+    LifeCreatedPlayerMenu *self = (LifeCreatedPlayerMenu *)arg0;
     if (Input_IsTeamRightPressed(0) != 0) {
-        TeamPicker_StartForward(((LifeCreatedPlayerMenu *)arg0)->teamPicker);
-        ((LifeCreatedPlayerMenu *)arg0)->unk2B9C = TeamPicker_GetNextTeam(((LifeCreatedPlayerMenu *)arg0)->teamPicker);
-        ((LifeCreatedPlayerMenu *)arg0)->unk2BB0 = 2;
+        TeamPicker_StartForward(self->teamPicker);
+        self->unk2B9C = TeamPicker_GetNextTeam(self->teamPicker);
+        self->unk2BB0 = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0) != 0) {
-        TeamPicker_StartBack(((LifeCreatedPlayerMenu *)arg0)->teamPicker);
-        ((LifeCreatedPlayerMenu *)arg0)->unk2B9C = TeamPicker_GetPreviousTeam(((LifeCreatedPlayerMenu *)arg0)->teamPicker);
-        ((LifeCreatedPlayerMenu *)arg0)->unk2BB0 = 1;
+        TeamPicker_StartBack(self->teamPicker);
+        self->unk2B9C = TeamPicker_GetPreviousTeam(self->teamPicker);
+        self->unk2BB0 = 1;
         return 1;
     }
     return 0;
@@ -695,21 +696,21 @@ extern "C" void LifeCreatedPlayerMenu_ShowTeam(void *self) {
 #pragma cplusplus on
 #pragma fp_contract off
 /* Shows the cursor when the screen of created players is in. */
-extern "C" void LifeCreatedPlayerMenu_EndEnter(u8 *arg0) {
+extern "C" void LifeCreatedPlayerMenu_EndEnter(LifeCreatedPlayerMenu *self) {
     s16 *p;
-    (*(VBase658 **)(arg0 + 0x2E2C))->vf10(1);
-    p = Layout_GetPlace(0xF8D, ((LifeCreatedPlayerMenu *)arg0)->unk2E34);
-    Pane_SetPosXY(((LifeCreatedPlayerMenu *)arg0)->unk2E2C,
-                (f32)p[0] + 100.0f * (f32)((LifeCreatedPlayerMenu *)arg0)->unk2BA4 - 5.0f,
-                (f32)p[1] + 30.0f * (f32)((LifeCreatedPlayerMenu *)arg0)->unk2BA8 - 5.0f);
-    PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 0);
+    (*(VBase658 **)((u8 *)self + 0x2E2C))->vf10(1);
+    p = Layout_GetPlace(0xF8D, self->unk2E34);
+    Pane_SetPosXY(self->unk2E2C,
+                (f32)p[0] + 100.0f * (f32)self->unk2BA4 - 5.0f,
+                (f32)p[1] + 30.0f * (f32)self->unk2BA8 - 5.0f);
+    PlayerCard_SetInputLocked(self->playerCard, 0);
 }
 #pragma fp_contract on
 #pragma cplusplus reset
 
 /* Stops the player's card when the screen of created players leaves. */
-void LifeCreatedPlayerMenu_OnLeave(u8 *arg0) {
-    PlayerCard_SetInputLocked(((LifeCreatedPlayerMenu *)arg0)->unk2E30, 1);
+void LifeCreatedPlayerMenu_OnLeave(LifeCreatedPlayerMenu *self) {
+    PlayerCard_SetInputLocked(self->playerCard, 1);
 }
 
 #pragma cplusplus on
@@ -805,11 +806,11 @@ extern "C" __declspec(weak) void Math_ClearVec4(void *arg0) {
 #pragma cplusplus reset
 
 /* Builds the list of the five pages of created players. */
-void LifeCreatedPlayerMenu_BuildTeamPicker(u8 *arg0) {
+void LifeCreatedPlayerMenu_BuildTeamPicker(LifeCreatedPlayerMenu *self) {
     u32 i;
-    ((LifeCreatedPlayerMenu *)arg0)->teamPicker = TeamPicker_CreateIn(arg0, (void *)Screen_GetLayer(arg0, 3), 7);
+    self->teamPicker = TeamPicker_CreateIn((u8 *)self, (void *)Screen_GetLayer((u8 *)self, 3), 7);
     for (i = 0xA6; i <= 0xAA; i++) {
-        TeamPicker_Add(((LifeCreatedPlayerMenu *)arg0)->teamPicker, i, 0, 2, 2, 0, 0);
+        TeamPicker_Add(self->teamPicker, i, 0, 2, 2, 0, 0);
     }
 }
 

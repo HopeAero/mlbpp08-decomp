@@ -39,14 +39,14 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
@@ -55,7 +55,7 @@ extern void *gAtBat[];
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -262,7 +262,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -406,7 +406,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -542,7 +542,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
+    if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -624,14 +624,14 @@ void Fielder_RunToShiftPlace(void) {
         distZ = Math_GetAbsoluteFloat(fielder->z - placeZ);
         step = 0.138f;
         if (FIELD_736A98[0x7584] == 2) {
-            u8 side = ((MatchState *)gMatch)->unk60;
+            u8 side = gMatch->unk60;
             if ((side == 1 && who == 5) || (side != 0 && who == 3)) {
                 step *= 2.5f;
             } else {
                 step *= 1.5f;
             }
         }
-        if (((MatchState *)gMatch)->unk55 == 2) {
+        if (gMatch->infieldFormation == 2) {
             if (who == 2 || who == 4) {
                 if (FIELD_736A98[0x7568] == 13 && fielder->z < -13.0f) {
                     step *= 3.0f;
@@ -712,8 +712,8 @@ s32 Fielder_HasFormationChanged(s32 arg0) {
 
 /* Puts infield and outfield back in the normal formation at once. */
 void Defense_ResetFormation(void) {
-    ((MatchState *)gMatch)->unk55 = 0;
-    ((MatchState *)gMatch)->unk56 = 0;
+    gMatch->infieldFormation = 0;
+    gMatch->outfieldFormation = 0;
     Defense_PlaceFielders();
 }
 /* puts the nine fielders in their places at once */
@@ -760,8 +760,8 @@ void Defense_PlaceFielders(void) {
 static const u8 s_infieldFormations[6] = { 0, 1, 4, 2, 7, 8 };
 /* Tells the formation of the infield, which changes when the batter bunts. */
 u8 Defense_GetInfieldFormation(void) {
-    u8 v = s_infieldFormations[((MatchState *)gMatch)->unk55];
-    if (((MatchState *)gMatch)->play == 4 && v != 0) {
+    u8 v = s_infieldFormations[gMatch->infieldFormation];
+    if (gMatch->play == 4 && v != 0) {
         return 4;
     }
     return v;
@@ -769,7 +769,7 @@ u8 Defense_GetInfieldFormation(void) {
 
 /* Tells the formation of the outfield. */
 u8 Defense_GetOutfieldFormation(void) {
-    u8 v = ((MatchState *)gMatch)->unk56;
+    u8 v = gMatch->outfieldFormation;
     return v > 5 ? 0 : v;
 }
 
@@ -795,8 +795,8 @@ static inline void SetSlotStep(s32 step) {
 }
 /* the buttons that change the formation; says whether it changed */
 s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
-    u32 infield = ((MatchState *)gMatch)->unk55;
-    u32 outfield = ((MatchState *)gMatch)->unk56;
+    u32 infield = gMatch->infieldFormation;
+    u32 outfield = gMatch->outfieldFormation;
     u32 newInfield = infield;
     u32 newOutfield = outfield;
     if (pressed & 0x10000) {
@@ -827,8 +827,8 @@ s32 Defense_ReadFormationButtons(u32 pressed, u32 held) {
         }
     }
     if (newInfield != infield || newOutfield != outfield) {
-        ((MatchState *)gMatch)->unk55 = newInfield;
-        ((MatchState *)gMatch)->unk56 = newOutfield;
+        gMatch->infieldFormation = newInfield;
+        gMatch->outfieldFormation = newOutfield;
         if (AtBatScene_Get() != 0) {
             AtBatScene_RefreshFormation(AtBatScene_Get());
         }
@@ -882,7 +882,7 @@ void Umpire_PlaceBeforePitch(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         Other_737300 *fielder = (Other_737300 *)(FIELD_736A98 + i * 0x24);
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             fielder->x = umpireStartA[i][0];
             fielder->z = umpireStartA[i][1];
         } else {
@@ -898,9 +898,9 @@ void Umpire_PlaceBeforePitch(void) {
 /* Tells whether the first and third basemen have to mind runners on first or second. */
 u8 Defense_GetCornerRunners(u8 formation) {
     if (formation == 1 || formation == 4) return 0;
-    if (((MatchState *)gMatch)->runner[1].player != 0xFF && ((MatchState *)gMatch)->runner[2].player != 0xFF) return 3;
-    if (((MatchState *)gMatch)->runner[1].player != 0xFF) return 1;
-    return ((MatchState *)gMatch)->runner[2].player != 0xFF ? 2 : 0;
+    if (gMatch->runner[1].player != 0xFF && gMatch->runner[2].player != 0xFF) return 3;
+    if (gMatch->runner[1].player != 0xFF) return 1;
+    return gMatch->runner[2].player != 0xFF ? 2 : 0;
 }
 /* places of the defence: [formation][row][x, z]. The last two are for left-handed batters */
 extern f32 gInfieldPlacesRight[9][4][2];
@@ -912,7 +912,7 @@ f32 Defense_GetFormationPlace(s32 formation, s32 who, s32 axis) {
     s32 row = who < 6 ? s_infieldRows[who] : who - 6;
     f32 shift = axis != 0 ? -1.0f : 2.0f;
     f32 place;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         if (who < 6) {
             place = gInfieldPlacesLeft[formation][row][axis];
         } else {
@@ -928,14 +928,14 @@ f32 Defense_GetFormationPlace(s32 formation, s32 who, s32 axis) {
     if (Defense_GetCornerRunners(formation) && who < 6) {
         /* the corners come closer when there are runners */
         if (who == 5) {
-            if (formation == 2 || ((MatchState *)gMatch)->outs == 2) {
+            if (formation == 2 || gMatch->outs == 2) {
                 place += shift / 3.0f;
             } else {
                 place += shift;
             }
         }
         if (who == 3 && formation != 4) {
-            if (formation == 2 || ((MatchState *)gMatch)->outs == 2) {
+            if (formation == 2 || gMatch->outs == 2) {
                 place -= shift / 3.0f;
             } else {
                 place -= shift;
@@ -964,13 +964,13 @@ void *Vec_NormalizeSelf(void *);
 /* works out the two formations the team made itself; the outfielders do not go through the wall */
 extern "C" void Defense_LoadCustomFormations(void) {
     s32 side = 0;
-    if (gMatch + 0xF74 == ((MatchState *)gMatch)->teams[1]) side = 1;
+    if (((u8 *)gMatch) + 0xF74 == gMatch->teams[1]) side = 1;
     struct Rows { s32 row[4]; } __attribute__((aligned(8)));
     Rows rows = { { 2, 0, 3, 1 } };
     Step_737638 *usual = (Step_737638 *)Defense_GetPresetFormation(gGameState + 0x176, 0);
     Step_737638 *first = (Step_737638 *)Defense_GetCustomFormation(gGameState + 0x176, side, 0);
     Step_737638 *second = (Step_737638 *)Defense_GetCustomFormation(gGameState + 0x176, side, 1);
-    if (((MatchState *)gMatch)->unk6CE == 1 && FIELD_736A98[0x7857] == 0) {
+    if (gMatch->unk6CE == 1 && FIELD_736A98[0x7857] == 0) {
         first = s_demoPlacesA;
         second = s_demoPlacesB;
     }

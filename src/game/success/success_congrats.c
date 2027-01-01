@@ -49,7 +49,7 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern s32 lbl_1_data_47248[];
 extern void *lbl_1_data_47298[];
@@ -767,7 +767,7 @@ extern void Screen_UpdateLeave(void *);
 extern void Screen_UpdateReturn(void *);
 extern void Screen_UpdateSheet(void *);
 extern void Screen_WaitFiles(void *);
-extern void SuccessCongrats_Build(u8 *arg0);
+extern void SuccessCongrats_Build(SuccessCongrats *);
 extern void SuccessCongrats_DestroyParts(u8 *arg0);
 extern void SuccessCongrats_Release(void);
 extern s32 SuccessCongrats_Update(u8 *self);
@@ -845,23 +845,23 @@ extern "C" void SuccessCongrats_Show(u8 *, int);
 extern "C" void *Picture_AddFromFile(void *arg0, void *arg1, void *arg2, s16 *arg3);
 #pragma dont_inline on
 /* Creates the pictures of the congratulations and starts their music. */
-extern "C" void SuccessCongrats_Build(u8 *arg0) {
+extern "C" void SuccessCongrats_Build(SuccessCongrats *self) {
     void *p = Memory_New(0xE0);
     if (p != 0) {
         p = ((void *(*)(void *))Pane_Create)(p);
     }
-    ((SuccessCongrats *)arg0)->unk44 = p;
-    Screen_AttachNode(((SuccessCongrats *)arg0)->unk44, (void *)SuccessPage_GetLayer(arg0));
-    ((void (*)(void *, s32))Pane_SetRoot)(((SuccessCongrats *)arg0)->unk44, 1);
-    if (((SuccessCongrats *)arg0)->unk58 != 0) {
-        ((SuccessCongrats *)arg0)->button48 = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x40000110, 0);
+    self->unk44 = p;
+    Screen_AttachNode(self->unk44, (void *)SuccessPage_GetLayer((u8 *)self));
+    ((void (*)(void *, s32))Pane_SetRoot)(self->unk44, 1);
+    if (self->unk58 != 0) {
+        self->button48 = SuccessPage_CreateButton((u8 *)self, ((void **)((u8 *)lbl_1_data_47248))[0], self->unk44, 0x40000110, 0);
     } else {
-        ((SuccessCongrats *)arg0)->button48 = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x4000017C, 0);
+        self->button48 = SuccessPage_CreateButton((u8 *)self, ((void **)((u8 *)lbl_1_data_47248))[0], self->unk44, 0x4000017C, 0);
     }
-    ((SuccessCongrats *)arg0)->button4C = SuccessPage_CreateButton(arg0, ((void **)((u8 *)lbl_1_data_47248))[0], ((SuccessCongrats *)arg0)->unk44, 0x40080704, 0);
-    ((SuccessCongrats *)arg0)->picture = Picture_AddFromFile(((SuccessCongrats *)arg0)->unk44, ((void **)((u8 *)lbl_1_data_47248))[1], lbl_1_data_47258[Player_GetSkinColor(lbl_1_bss_BA58) % 6], 0);
-    ((void (*)(void *, s32))Pane_SetRoot)(((SuccessCongrats *)arg0)->picture, 0);
-    SuccessCongrats_Show(arg0, 0);
+    self->button4C = SuccessPage_CreateButton((u8 *)self, ((void **)((u8 *)lbl_1_data_47248))[0], self->unk44, 0x40080704, 0);
+    self->picture = Picture_AddFromFile(self->unk44, ((void **)((u8 *)lbl_1_data_47248))[1], lbl_1_data_47258[Player_GetSkinColor(lbl_1_bss_BA58) % 6], 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(self->picture, 0);
+    SuccessCongrats_Show((u8 *)self, 0);
     Sound_Post(0x3C4D);
 }
 #pragma dont_inline reset
@@ -1082,17 +1082,17 @@ u8 *SuccessMatch_GetPlayChoices(void) {
 /* Gives the runs of the rival team. */
 u8 SuccessMatch_GetRivalScore(void) {
     if (SuccessMatch_IsAtHome() != 0) {
-        return ((MatchState *)gMatch)->teamData[0].runs;
+        return gMatch->teamData[0].runs;
     }
-    return ((MatchState *)gMatch)->teamData[1].runs;
+    return gMatch->teamData[1].runs;
 }
 
 /* Gives the runs of the player's team. */
 u8 SuccessMatch_GetOwnScore(void) {
     if (SuccessMatch_IsAtHome() != 0) {
-        return ((MatchState *)gMatch)->teamData[1].runs;
+        return gMatch->teamData[1].runs;
     }
-    return ((MatchState *)gMatch)->teamData[0].runs;
+    return gMatch->teamData[0].runs;
 }
 
 extern u8 lbl_1_bss_BA58[];

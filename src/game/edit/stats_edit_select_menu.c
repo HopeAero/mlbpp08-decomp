@@ -43,7 +43,7 @@ typedef struct StatsEditSelectMenu {
     u8 pad39E6[0x9D5E];
     /* D744 */ s32 unkD744;
     u8 padD748[0x428];
-    /* DB70 */ void *unkDB70;
+    /* DB70 */ void *numberText;
     /* DB74 */ void *unkDB74;
     u8 padDB78[0x1058];
 } StatsEditSelectMenu;
@@ -61,7 +61,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -162,17 +162,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -273,7 +273,7 @@ extern s16 Player_GetHomeRuns(void *);
 extern u16 Player_GetBattingAverage(void *);
 extern s16 Player_GetEarnedRunAverage(void *);
 extern void *lbl_1_data_73C80[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PlayerStats_Copy(u16 *__restrict arg0, u16 *__restrict arg1);
 }
 extern "C" void *StatsEditSelectMenu_Create(void *arg0) {
@@ -297,8 +297,8 @@ extern "C" void *StatsEditSelectMenu_Create(void *arg0) {
     }
     self->count = 0;
     for (i = 0; i < 200; i++) {
-        if (Player_IsValidSaved(gMatch + 0xECD0 + i * 0xE4) != 0) {
-            self->players[self->count] = (s32)(gMatch + 0xECD0 + i * 0xE4);
+        if (Player_IsValidSaved(((u8 *)gMatch) + 0xECD0 + i * 0xE4) != 0) {
+            self->players[self->count] = (s32)(((u8 *)gMatch) + 0xECD0 + i * 0xE4);
             self->stats[self->count][0] = Player_GetRunsBattedIn((void *)self->players[self->count]);
             self->stats[self->count][1] = Player_GetHomeRuns((void *)self->players[self->count]);
             self->stats[self->count][2] = Player_GetBattingAverage((void *)self->players[self->count]);
@@ -453,14 +453,14 @@ void StatsEditSelectMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void StatsEditSelectMenu_Build(u8 *arg0) {
+void StatsEditSelectMenu_Build(StatsEditSelectMenu *self) {
     extern void *MenuSavePort_New(void *, s32);
     extern void StatsEditSelectMenu_BuildParts(void *);
     extern int Screen_SetState();
-    ((StatsEditSelectMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
-    MenuScreen_Build(arg0);
-    StatsEditSelectMenu_BuildParts(arg0);
-    Screen_SetState(arg0, 5);
+    self->menuSavePort = MenuSavePort_New((u8 *)self, 0);
+    MenuScreen_Build((u8 *)self);
+    StatsEditSelectMenu_BuildParts((u8 *)self);
+    Screen_SetState((u8 *)self, 5);
 }
 
 extern int Screen_SetState();
@@ -1162,26 +1162,27 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
-    s32 n = ((StatsEditSelectMenu *)arg0)->unk39E0;
+    StatsEditSelectMenu *self = (StatsEditSelectMenu *)arg0;
+    s32 n = self->unk39E0;
     if (n > 1) {
-        NumberText_SetPageOf(((StatsEditSelectMenu *)arg0)->unkDB70, (void *)(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), (void *)n, PageDigits(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), PageDigits(n), 0);
-        ((StatsEditSelectMenu *)arg0)->unk39E2 = ((StatsEditSelectMenu *)arg0)->unk39E4;
-        ((void (*)(void *))StatsEditSelectMenu_ShowPage)(arg0);
-        if (((StatsEditSelectMenu *)arg0)->unk39E2 == 0) {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(0);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(0);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(1);
-        } else if (((StatsEditSelectMenu *)arg0)->unk39E2 == ((StatsEditSelectMenu *)arg0)->unk39E0 - 1) {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(0);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(0);
+        NumberText_SetPageOf(self->numberText, (void *)(self->unk39E4 + 1), (void *)n, PageDigits(self->unk39E4 + 1), PageDigits(n), 0);
+        self->unk39E2 = self->unk39E4;
+        ((void (*)(void *))StatsEditSelectMenu_ShowPage)((u8 *)self);
+        if (self->unk39E2 == 0) {
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(0);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(0);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
+        } else if (self->unk39E2 == self->unk39E0 - 1) {
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(0);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(0);
         } else {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
         }
     }
 }

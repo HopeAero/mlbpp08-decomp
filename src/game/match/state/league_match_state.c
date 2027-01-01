@@ -1619,21 +1619,7 @@ void *lbl_1_data_122848[10] = {
     (void *)LeagueMatchState_Update, (void *)LeagueMatchState_Release, (void *)LeagueMatchState_Init,
     (void *)fn_1_2F0CA4, (void *)MatchState_ChooseAfterMatch
 };
-extern s8 lbl_1_bss_11F80;
 extern s8 lbl_1_bss_11F81;
-extern s8 lbl_1_bss_11F82;
-extern s8 lbl_1_bss_11F83;
-extern s8 lbl_1_bss_11F84;
-extern s8 lbl_1_bss_11F85;
-extern s8 lbl_1_bss_11F86;
-extern s8 lbl_1_bss_11F87;
 
 /* The compiler places these in the opposite order. */
-
-
-
-
-
-
-
 

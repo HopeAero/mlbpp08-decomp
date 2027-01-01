@@ -16,10 +16,10 @@
 #include "game/stadium/stadium.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/match/walked_in_run_scene.h"
-/* fields of the play (gField), of the match (gMatch) and of the camera itself */
-#define PLAY(type, off) (*(type *)(gField + (off)))
-#define RUNNER(type, i, off) (*(type *)(gField + (i) * 0xAC + (off)))
-#define MATCH(type, off) (*(type *)(gMatch + (off)))
+/* fields of the play (((u8 *)gField)), of the match (((u8 *)gMatch)) and of the camera itself */
+#define PLAY(type, off) (*(type *)(((u8 *)gField) + (off)))
+#define RUNNER(type, i, off) (*(type *)(((u8 *)gField) + (i) * 0xAC + (off)))
+#define MATCH(type, off) (*(type *)(((u8 *)gMatch) + (off)))
 #define CAM(type, off) (*(type *)(arg0 + (off)))
 typedef struct { s32 delta, offset, func; } State_6ED57C; /* a pointer to a method, as the compiler keeps it */
 extern void PlayCamera_UpdateBallChase(u8 *);
@@ -42,7 +42,7 @@ extern void *PlayCamera_Create(void *);
 
 extern s32 lbl_1_data_1646C0[][6];
 extern u8 *gReplay;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 class C6EDA7C;
 typedef void (C6EDA7C::*Pm6EDA7C)();
@@ -61,7 +61,7 @@ extern s32 lbl_1_data_1652EC[];
 extern void *lbl_1_data_16531C[];
 extern void *lbl_1_data_1652F8[];
 extern u8 __ptmf_null[16];
-extern u8 *gField;
+extern FieldPlay *gField;
 extern s32 __ptmf_test(void *);
 extern s32 __ptmf_cmpr(void *, void *);
 extern u8 PlayScene_IsRunnerMotionDone(void *, u8);
@@ -413,9 +413,9 @@ extern "C" s32 PlayCamera_Start(C6EDA7C *self, u8 arg1) {
     if (QuickPlay_IsActive() != 0) {
         return 0;
     }
-    ((FieldPlay *)gField)->unk8C = 0.0f;
-    ((FieldPlay *)gField)->unk90 = 0.0f;
-    ((FieldPlay *)gField)->unk94 = 0.0f;
+    gField->cameraVx = 0.0f;
+    gField->cameraVz = 0.0f;
+    gField->cameraVy = 0.0f;
     self->cur = 0;
     self->index = arg1;
     if (self->table[arg1]) {
@@ -464,8 +464,8 @@ s32 PlayCamera_GetHomeRunModeView(u8 *arg0) {
 /* Tells whether the play is seen with one of the two high cameras. */
 s32 PlayCamera_IsHighView(u8 *arg0) {
     s32 v;
-    if (((MatchState *)gMatch)->unk3D4 != 0) {
-        if (((MatchState *)gMatch)->unk3B3 != 0) {
+    if (gMatch->isReplay != 0) {
+        if (gMatch->unk3B3 != 0) {
             return 0;
         }
         if (gReplay != 0 && *(s32 *)(gReplay + 0x158) != 0) {
@@ -541,7 +541,7 @@ static inline f32 getCameraDistance(f32 w) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    f32 *p = (f32 *)gField;
+    f32 *p = (f32 *)((u8 *)gField);
     f32 x;
     f32 y;
     f32 z;
@@ -573,7 +573,7 @@ void PlayCamera_GetDistance(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    f32 *p = (f32 *)gField;
+    f32 *p = (f32 *)((u8 *)gField);
     Vec4f_Set(a, p[0x74 / 4], p[0x7C / 4], p[0x78 / 4], 1.0f);
     Vec4f_Set(b, p[0x80 / 4], p[0x88 / 4], p[0x84 / 4], 1.0f);
     Vec_Subtract(c, b, a);
@@ -583,9 +583,9 @@ void PlayCamera_GetDistance(void *arg0) {
 /* Puts the camera of the play in one of its places. */
 void PlayCamera_UsePlace(u8 *arg0, s32 arg1) {
     f32 *src = (f32 *)(arg0 + arg1 * 16);
-    ((FieldPlay *)gField)->aimX = src[0x38];
-    ((FieldPlay *)gField)->aimZ = src[0x39];
-    ((FieldPlay *)gField)->unk7C = src[0x3A];
+    gField->aimX = src[0x38];
+    gField->aimZ = src[0x39];
+    gField->unk7C = src[0x3A];
     *(s32 *)(arg0 + 0x264) = arg1;
 }
 
@@ -630,114 +630,114 @@ void PlayCamera_FollowSoftly(void *arg0) {
     f32 x;
     f32 y;
     f32 z;
-    if (((FieldPlay *)gField)->foul != 0) {
-        ((FieldPlay *)gField)->unk8C *= 0.9f;
-        ((FieldPlay *)gField)->unk90 *= 0.9f;
-        ((FieldPlay *)gField)->unk94 *= 0.9f;
+    if (gField->foul != 0) {
+        gField->cameraVx *= 0.9f;
+        gField->cameraVz *= 0.9f;
+        gField->cameraVy *= 0.9f;
         return;
     }
-    if (((FieldPlay *)gField)->held != 0) {
-        range = ((FieldPlay *)gField)->unk6C / 3.0f;
-        d = ((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80;
+    if (gField->held != 0) {
+        range = gField->unk6C / 3.0f;
+        d = gField->cameraToX - gField->cameraX;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            ((FieldPlay *)gField)->unk8C *= 0.9f;
+            gField->cameraVx *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            ((FieldPlay *)gField)->unk8C += 0.05f * (speed - ((FieldPlay *)gField)->unk8C);
+            gField->cameraVx += 0.05f * (speed - gField->cameraVx);
         } else {
             speed = 0.1f * d;
-            ((FieldPlay *)gField)->unk8C += 0.05f * (speed - ((FieldPlay *)gField)->unk8C);
+            gField->cameraVx += 0.05f * (speed - gField->cameraVx);
         }
-        d = ((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84;
+        d = gField->cameraToZ - gField->cameraZ;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            ((FieldPlay *)gField)->unk90 *= 0.9f;
+            gField->cameraVz *= 0.9f;
         } else if (d < range && d > -range) {
             speed = 0.05f * d;
-            ((FieldPlay *)gField)->unk90 += 0.05f * (speed - ((FieldPlay *)gField)->unk90);
+            gField->cameraVz += 0.05f * (speed - gField->cameraVz);
         } else {
             speed = 0.1f * d;
-            ((FieldPlay *)gField)->unk90 += 0.05f * (speed - ((FieldPlay *)gField)->unk90);
+            gField->cameraVz += 0.05f * (speed - gField->cameraVz);
         }
-        d = ((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88;
+        d = gField->cameraToY - gField->cameraY;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            ((FieldPlay *)gField)->unk94 *= 0.9f;
+            gField->cameraVy *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
             speed = 0.05f * d;
-            ((FieldPlay *)gField)->unk94 += 0.05f * (speed - ((FieldPlay *)gField)->unk94);
+            gField->cameraVy += 0.05f * (speed - gField->cameraVy);
         } else {
             speed = 0.1f * d;
-            ((FieldPlay *)gField)->unk94 += 0.05f * (speed - ((FieldPlay *)gField)->unk94);
+            gField->cameraVy += 0.05f * (speed - gField->cameraVy);
         }
     } else {
-        x = 0.1f * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
-        y = 0.1f * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
-        z = 0.1f * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
-        ((FieldPlay *)gField)->unk8C += 0.05f * (x - ((FieldPlay *)gField)->unk8C);
-        ((FieldPlay *)gField)->unk90 += 0.05f * (y - ((FieldPlay *)gField)->unk90);
-        ((FieldPlay *)gField)->unk94 += 0.05f * (z - ((FieldPlay *)gField)->unk94);
+        x = 0.1f * (gField->cameraToX - gField->cameraX);
+        y = 0.1f * (gField->cameraToZ - gField->cameraZ);
+        z = 0.1f * (gField->cameraToY - gField->cameraY);
+        gField->cameraVx += 0.05f * (x - gField->cameraVx);
+        gField->cameraVz += 0.05f * (y - gField->cameraVz);
+        gField->cameraVy += 0.05f * (z - gField->cameraVy);
     }
-    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
-    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
-    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 #pragma fp_contract reset
 /* Moves what the camera looks at towards the action, without gathering speed. */
 void PlayCamera_Follow(void *arg0) {
     f32 range;
     f32 d;
-    if (((FieldPlay *)gField)->foul != 0) {
-        ((FieldPlay *)gField)->unk8C *= 0.9f;
-        ((FieldPlay *)gField)->unk90 *= 0.9f;
-        ((FieldPlay *)gField)->unk94 *= 0.9f;
+    if (gField->foul != 0) {
+        gField->cameraVx *= 0.9f;
+        gField->cameraVz *= 0.9f;
+        gField->cameraVy *= 0.9f;
         return;
     }
-    if (((FieldPlay *)gField)->held != 0) {
-        range = ((FieldPlay *)gField)->unk6C / 3.0f;
-        d = ((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80;
+    if (gField->held != 0) {
+        range = gField->unk6C / 3.0f;
+        d = gField->cameraToX - gField->cameraX;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            ((FieldPlay *)gField)->unk8C *= 0.9f;
+            gField->cameraVx *= 0.9f;
         } else if (d < range && d > -range) {
-            ((FieldPlay *)gField)->unk8C = 0.05f * d;
+            gField->cameraVx = 0.05f * d;
         } else {
-            ((FieldPlay *)gField)->unk8C = 0.1f * d;
+            gField->cameraVx = 0.1f * d;
         }
-        d = ((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84;
+        d = gField->cameraToZ - gField->cameraZ;
         if (d < range / 2.0f && d > -range / 2.0f) {
-            ((FieldPlay *)gField)->unk90 *= 0.9f;
+            gField->cameraVz *= 0.9f;
         } else if (d < range && d > -range) {
-            ((FieldPlay *)gField)->unk90 = 0.05f * d;
+            gField->cameraVz = 0.05f * d;
         } else {
-            ((FieldPlay *)gField)->unk90 = 0.1f * d;
+            gField->cameraVz = 0.1f * d;
         }
-        d = ((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88;
+        d = gField->cameraToY - gField->cameraY;
         if (d < range / 4.0f && d > -range / 4.0f) {
-            ((FieldPlay *)gField)->unk94 *= 0.9f;
+            gField->cameraVy *= 0.9f;
         } else if (d < range / 2.0f && d > -range / 2.0f) {
-            ((FieldPlay *)gField)->unk94 = 0.05f * d;
+            gField->cameraVy = 0.05f * d;
         } else {
-            ((FieldPlay *)gField)->unk94 = 0.1f * d;
+            gField->cameraVy = 0.1f * d;
         }
     } else {
-        ((FieldPlay *)gField)->unk8C =
-            0.1f * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
-        ((FieldPlay *)gField)->unk90 =
-            0.1f * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
-        ((FieldPlay *)gField)->unk94 =
-            0.1f * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
+        gField->cameraVx =
+            0.1f * (gField->cameraToX - gField->cameraX);
+        gField->cameraVz =
+            0.1f * (gField->cameraToZ - gField->cameraZ);
+        gField->cameraVy =
+            0.1f * (gField->cameraToY - gField->cameraY);
     }
-    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
-    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
-    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 
 /* Moves what the camera looks at a given part of the way to its goal. */
 void PlayCamera_Approach(f32 arg0) {
-    ((FieldPlay *)gField)->unk8C = arg0 * (((FieldPlay *)gField)->unk60 - ((FieldPlay *)gField)->unk80);
-    ((FieldPlay *)gField)->unk90 = arg0 * (((FieldPlay *)gField)->unk64 - ((FieldPlay *)gField)->unk84);
-    ((FieldPlay *)gField)->unk94 = arg0 * (((FieldPlay *)gField)->unk68 - ((FieldPlay *)gField)->unk88);
-    ((FieldPlay *)gField)->unk80 += ((FieldPlay *)gField)->unk8C;
-    ((FieldPlay *)gField)->unk84 += ((FieldPlay *)gField)->unk90;
-    ((FieldPlay *)gField)->unk88 += ((FieldPlay *)gField)->unk94;
+    gField->cameraVx = arg0 * (gField->cameraToX - gField->cameraX);
+    gField->cameraVz = arg0 * (gField->cameraToZ - gField->cameraZ);
+    gField->cameraVy = arg0 * (gField->cameraToY - gField->cameraY);
+    gField->cameraX += gField->cameraVx;
+    gField->cameraZ += gField->cameraVz;
+    gField->cameraY += gField->cameraVy;
 }
 
 /* how fast the camera goes down to the ball's height, by the frames since the throw */
@@ -753,14 +753,14 @@ static f32 heightSpeed_6EE4B4(void) {
 
 /* Puts the camera in centre field, still, for the scene of an injury. */
 void PlayCamera_StartInjuryView(u8 *arg0) {
-    ((FieldPlay *)gField)->aimX = *(f32 *)(arg0 + 0x170);
-    ((FieldPlay *)gField)->aimZ = *(f32 *)(arg0 + 0x174);
-    ((FieldPlay *)gField)->unk7C = *(f32 *)(arg0 + 0x178);
+    gField->aimX = *(f32 *)(arg0 + 0x170);
+    gField->aimZ = *(f32 *)(arg0 + 0x174);
+    gField->unk7C = *(f32 *)(arg0 + 0x178);
     *(s32 *)(arg0 + 0x264) = 9;
-    ((FieldPlay *)gField)->unk80 = 0.0f;
-    ((FieldPlay *)gField)->unk84 = 9.0f;
-    ((FieldPlay *)gField)->unk88 = 2.0f;
-    ((FieldPlay *)gField)->unk6C = 20.0f;
+    gField->cameraX = 0.0f;
+    gField->cameraZ = 9.0f;
+    gField->cameraY = 2.0f;
+    gField->unk6C = 20.0f;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
@@ -777,16 +777,16 @@ void PlayCamera_StartBaserunningView(u8 *arg0) {
     zero = 0.0f;
     height = 15.0f + zero;
     depth = 38.0f;
-    ((FieldPlay *)gField)->aimX = zero;
-    ((FieldPlay *)gField)->aimZ = height;
-    ((FieldPlay *)gField)->unk7C = depth;
-    ((FieldPlay *)gField)->unk80 = zero;
-    ((FieldPlay *)gField)->unk84 = zero;
-    ((FieldPlay *)gField)->unk88 = zero;
+    gField->aimX = zero;
+    gField->aimZ = height;
+    gField->unk7C = depth;
+    gField->cameraX = zero;
+    gField->cameraZ = zero;
+    gField->cameraY = zero;
     dist = getCameraDistance(1.0f);
     dist /= 0.5139f;
     dist /= 1.525f;
-    ((FieldPlay *)gField)->unk6C =
+    gField->unk6C =
         165.811f * (9.5f * (0.6f * *(f32 *)(arg0 + 0x260))) / dist;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
@@ -863,7 +863,7 @@ State_6ED57C lbl_1_data_1650E8 = { 0, -1, (s32)PlayCamera_UpdateHomeRunMode };
 /* In Home Run mode, looks from the batter at where the ball will land. */
 void PlayCamera_StartHomeRunMode(u8 *arg0) {
     Buttons_GetHeld(Buttons_Get(), 0, 0);
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         PLAY(f32, 0x74) = 0.7f;
     } else {
         PLAY(f32, 0x74) = -0.7f;
@@ -1309,8 +1309,8 @@ void PlayCamera_AimHighView(u8 *arg0) {
             }
         }
         follow_6EFC58(x, y, 0.05f);
-    } else if (*(gField + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2BC) == 6 &&
-               *(gField + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2BD) == 0) {
+    } else if (*(((u8 *)gField) + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2BC) == 6 &&
+               *(((u8 *)gField) + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2BD) == 0) {
         follow_6EFC58(x, y, 0.05f);
     } else {
         follow_6EFC58(x, y, 0.05f);
@@ -1330,8 +1330,8 @@ void PlayCamera_LimitBehindHome(u8 *arg0) {
     if (*(s32 *)(arg0 + 0xD4) == 0xE) {
         f = -7.0f;
     }
-    if (((FieldPlay *)gField)->unk84 > *(f32 *)(arg0 + 0x268) + f) {
-        ((FieldPlay *)gField)->unk84 = *(f32 *)(arg0 + 0x268) + f;
+    if (gField->cameraZ > *(f32 *)(arg0 + 0x268) + f) {
+        gField->cameraZ = *(f32 *)(arg0 + 0x268) + f;
     }
 }
 State_6ED57C lbl_1_data_165178 = { 0, -1, (s32)PlayCamera_UpdateHighView };
@@ -1387,7 +1387,7 @@ void PlayCamera_ZoomInHighView(u8 *arg0) {
     if (PLAY(u8, 0x31FE) != 0 || PLAY(u16, 2) > (s32)((u32)MATCH(u16, 0x3A0) >> 1)) {
         PLAY(f32, 0x6C) += -0.1f;
     }
-    play = gField;
+    play = ((u8 *)gField);
     now = *(f32 *)(play + 0x6C);
     if (now < zoom_6F03E4(play)) {
         CAM(State_6ED57C, 0xBC) = lbl_1_data_165178;
@@ -1406,7 +1406,7 @@ void PlayCamera_UpdateHighView(u8 *arg0) {
         PLAY(f32, 0x78) = PLAY(f32, 0x84) + CAM(f32, 0x26C);
         PLAY(f32, 0x7C) = CAM(f32, 0x270);
     }
-    play = gField;
+    play = ((u8 *)gField);
     *(f32 *)(play + 0x6C) = zoom_6F03E4(play);
 }
 #pragma fp_contract reset
@@ -1461,11 +1461,11 @@ void PlayCamera_StartTurningView(u8 *arg0) {
         break;
     }
     PLAY(f32, 0x88) = 0.1f * PLAY(f32, 0x3218);
-    match = gMatch;
+    match = ((u8 *)gMatch);
     turn = -heading_6F0750(*(f32 *)(match + 0xE4), *(f32 *)(match + 0xE0));
     side = (f32)fabs_6F0750(90.0f + degrees_6F0750(turn));
     CAM(f32, 0x274) = distance_6EF0EC(0.0f, 0.0f, *(f32 *)(match + 0xE0), *(f32 *)(match + 0xE4));
-    match = gMatch;
+    match = ((u8 *)gMatch);
     landTurn = -heading_6F0750(*(f32 *)(match + 0x154), *(f32 *)(match + 0x150));
     landSide = (f32)fabs_6F0750(90.0f + degrees_6F0750(landTurn));
     dist = distance_6EF0EC(0.0f, 0.0f, *(f32 *)(match + 0x150), *(f32 *)(match + 0x154));
@@ -1517,7 +1517,7 @@ void PlayCamera_StartTurningView(u8 *arg0) {
 
 /* Moves the camera that turns with the ball one frame. */
 void PlayCamera_UpdateTurningView(u8 *arg0) {
-    if (((FieldPlay *)gField)->thrown != 0 || arg0[0x289] == 1) {
+    if (gField->thrown != 0 || arg0[0x289] == 1) {
         PlayCamera_TurnWithThrow(arg0);
     } else {
         PlayCamera_TurnWithHit();
@@ -1606,7 +1606,7 @@ void PlayCamera_TurnWithThrow(void *self) {
     turn = 0.0f;
     Vec4f_Set(ball, PLAY(f32, 0x3210), 0.0f, PLAY(f32, 0x3214), 1.0f);
     if (PLAY(u8, 0x3208) != 0) {
-        play = gField + (PLAY(u8, 0x3208) - 1) * 0x150;
+        play = ((u8 *)gField) + (PLAY(u8, 0x3208) - 1) * 0x150;
         Vec4f_Set(throwTo, *(f32 *)(play + 0x2C8), 0.0f, *(f32 *)(play + 0x2CC), 1.0f);
         ball[0] = throwTo[0];
         ball[1] = throwTo[1];
@@ -1681,15 +1681,15 @@ void PlayCamera_AimTurningView(void *self) {
     y = PLAY(f32, 0x3214);
     z = PLAY(f32, 0x3218);
     if (PLAY(u8, 0x3208) != 0) {
-        u8 *play = gField + (PLAY(u8, 0x3208) - 1) * 0x150;
+        u8 *play = ((u8 *)gField) + (PLAY(u8, 0x3208) - 1) * 0x150;
         if (play[0x2BC] == 1 && play[0x2BD] >= 2 && play[0x2BD] <= 7) {
             x = *(f32 *)(play + 0x2C8);
             toBase = 1;
             y = *(f32 *)(play + 0x2CC);
             z = 0.0f;
         } else {
-            x = *(f32 *)(gField + (PLAY(u8, 0x3208) - 1) * 0x150 + 0x2C8);
-            y = *(f32 *)(gField + (PLAY(u8, 0x3208) - 1) * 0x150 + 0x2CC);
+            x = *(f32 *)(((u8 *)gField) + (PLAY(u8, 0x3208) - 1) * 0x150 + 0x2C8);
+            y = *(f32 *)(((u8 *)gField) + (PLAY(u8, 0x3208) - 1) * 0x150 + 0x2CC);
             z = 0.0f;
         }
     }
@@ -1880,7 +1880,7 @@ static void showFielder_6F182C(u8 *arg0, State_6ED57C *state) {
     beginShot_6F182C(arg0, 150, state, 2);
     i = PLAY(u8, 0x3A) - 1;
     if (i <= 9) {
-        AIM_AT(((FieldPlay *)gField)->fielder[i].x, ((FieldPlay *)gField)->fielder[i].z, 1.8f);
+        AIM_AT(gField->fielder[i].x, gField->fielder[i].z, 1.8f);
     }
     jump_6F182C(1.75f);
     PLAY(f32, 0x6C) = 10.0f;
@@ -1895,37 +1895,37 @@ static void showBall_6F182C(u8 *arg0, s32 frames, State_6ED57C *state) {
 #pragma opt_optimizecontrolflow off
 /* Television camera: chooses what to look at, the holder or the ball, and changes sides when it goes far to one. */
 void PlayCamera_AimTelevisionView(u8 *arg0) {
-    if (((FieldPlay *)gField)->holder != 0) {
-        u8 *ball = *(u8 **)(gField + 0xC0);
-        ((FieldPlay *)gField)->unk60 = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
-        ((FieldPlay *)gField)->unk64 = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
-        ((FieldPlay *)gField)->unk68 = 0.1f * ((FieldPlay *)gField)->ballY;
-    } else if (((FieldPlay *)gField)->overFence != 0) {
-        ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
-        ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
-        if (((FieldPlay *)gField)->unk272 != 0) {
-            ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY;
-        } else if (((FieldPlay *)gField)->ballY > 10.0f) {
-            ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY;
+    if (gField->holder != 0) {
+        u8 *ball = *(u8 **)(((u8 *)gField) + 0xC0);
+        gField->cameraToX = *(f32 *)(ball + 0x18) + 20.0f * *(f32 *)(ball + 0x24);
+        gField->cameraToZ = *(f32 *)(ball + 0x1C) + 20.0f * *(f32 *)(ball + 0x28);
+        gField->cameraToY = 0.1f * gField->ballY;
+    } else if (gField->overFence != 0) {
+        gField->cameraToX = gField->ballX;
+        gField->cameraToZ = gField->ballZ;
+        if (gField->unk272 != 0) {
+            gField->cameraToY = gField->ballY;
+        } else if (gField->ballY > 10.0f) {
+            gField->cameraToY = gField->ballY;
         }
-        if (((FieldPlay *)gField)->unk68 < 3.0f) {
-            ((FieldPlay *)gField)->unk68 = 3.0f;
+        if (gField->cameraToY < 3.0f) {
+            gField->cameraToY = 3.0f;
         }
     } else {
-        ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
-        ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
-        if ((s32)((MatchState *)gMatch)->firstHit != 0) {
-            if (((MatchState *)gMatch)->hitY > 7.0f) {
-                ((FieldPlay *)gField)->unk68 = ((FieldPlay *)gField)->ballY - 3.0f;
+        gField->cameraToX = gField->ballX;
+        gField->cameraToZ = gField->ballZ;
+        if ((s32)gMatch->firstHit != 0) {
+            if (gMatch->hitY > 7.0f) {
+                gField->cameraToY = gField->ballY - 3.0f;
             } else {
-                ((FieldPlay *)gField)->unk68 = 0.5f * ((FieldPlay *)gField)->ballY;
+                gField->cameraToY = 0.5f * gField->ballY;
             }
         } else {
-            ((FieldPlay *)gField)->unk68 = 0.1f * ((FieldPlay *)gField)->ballY;
+            gField->cameraToY = 0.1f * gField->ballY;
         }
     }
-    if (((FieldPlay *)gField)->unk64 > 0.0f) {
-        ((FieldPlay *)gField)->unk64 = 0.0f;
+    if (gField->cameraToZ > 0.0f) {
+        gField->cameraToZ = 0.0f;
         PlayCamera_UsePlace(arg0, 15);
         return;
     }
@@ -2010,7 +2010,7 @@ static inline f32 targetDistance_6F2364(f32 w) {
     f32 delta[4] __attribute__((aligned(16)));
     f32 target[4] __attribute__((aligned(16)));
     f32 eye[4] __attribute__((aligned(16)));
-    f32 *p = (f32 *)gField;
+    f32 *p = (f32 *)((u8 *)gField);
     f32 z;
     f32 y;
     f32 x;
@@ -2136,17 +2136,17 @@ extern "C" void PlayCamera_UpdateTelevisionView(u8 *arg0) {
 extern "C" void PlayCamera_Follow(void *);
 static inline void setCenter6F3EE0(s32 i, f32 z) {
     f32 v;
-    v = ((FieldPlay *)gField)->runner[i].x;
-    ((FieldPlay *)gField)->unk60 = v;
-    v = ((FieldPlay *)gField)->runner[i].z;
-    ((FieldPlay *)gField)->unk64 = v;
-    ((FieldPlay *)gField)->unk68 = z;
+    v = gField->runner[i].x;
+    gField->cameraToX = v;
+    v = gField->runner[i].z;
+    gField->cameraToZ = v;
+    gField->cameraToY = z;
 }
 static inline f32 getDistance6F3EE0(f32 w) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
-    f32 *p = (f32 *)gField;
+    f32 *p = (f32 *)((u8 *)gField);
     f32 x;
     f32 y;
     f32 z;
@@ -2255,9 +2255,9 @@ extern "C" void PlayCamera_UpdateHitShot(u8 *arg0) {
         PlayCamera_FollowSoftly(arg0);
         i = (PLAY(u16, 2) + (50 - PLAY(u16, 2)) / 2) / 6;
         if (i < 41) {
-            PLAY(f32, 0x60) = ((MatchState *)gMatch)->path[i].x;
-            PLAY(f32, 0x64) = ((MatchState *)gMatch)->path[i].z;
-            PLAY(f32, 0x68) = 0.1f * ((MatchState *)gMatch)->path[i].y;
+            PLAY(f32, 0x60) = gMatch->path[i].x;
+            PLAY(f32, 0x64) = gMatch->path[i].z;
+            PLAY(f32, 0x68) = 0.1f * gMatch->path[i].y;
         } else {
             CAM(State_6ED57C, 0xC8) = s1652C8;
         }
@@ -2268,8 +2268,8 @@ extern "C" void PlayCamera_UpdateHitShot(u8 *arg0) {
     }
     if (PLAY(u8, 0x3200) == 0 && arg0[0x28A] == 7) {
         who = PLAY(u8, 0x3204) - 1;
-        PLAY(f32, 0x60) = ((FieldPlay *)gField)->fielder[who].x;
-        PLAY(f32, 0x64) = ((FieldPlay *)gField)->fielder[who].z;
+        PLAY(f32, 0x60) = gField->fielder[who].x;
+        PLAY(f32, 0x64) = gField->fielder[who].z;
         PLAY(f32, 0x68) = 1.5f + MATCH(f32, 0x358);
         followFast_6F2C74(0.1f);
         easeZoom_6F2364(6.5f, 0.025f, 0.1f);
@@ -2319,7 +2319,7 @@ extern "C" void PlayCamera_UpdateBallShot(u8 *arg0) {
     dx = PLAY(f32, 0x60) - PLAY(f32, 0x80);
     dy = PLAY(f32, 0x64) - PLAY(f32, 0x84);
     if (arg0[0x288] != 0 ||
-        (PLAY(u8, 0x3201) != 0 && *(s8 *)(gField + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2F3) >= 1 &&
+        (PLAY(u8, 0x3201) != 0 && *(s8 *)(((u8 *)gField) + (PLAY(u8, 0x3204) - 1) * 0x150 + 0x2F3) >= 1 &&
          PLAY(u8, 0x3A) >= 7 && PLAY(u8, 0xB0) != 0 && dx < near && dx > -near && dy < near && dy > -near)) {
         arg0[0x288]++;
         if (arg0[0x288] > 60) {
@@ -2413,7 +2413,7 @@ extern "C" void PlayCamera_UpdateRunnerShot(u8 *arg0) {
         arg0[0x28A] = 1;
         return;
     }
-    ((FieldPlay *)gField)->unk6C = 663.244f / getDistance6F3EE0(1.0f);
+    gField->unk6C = 663.244f / getDistance6F3EE0(1.0f);
 }
 
 #pragma cplusplus reset
@@ -2649,19 +2649,19 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     *(s32 *)(arg0 + 0x284) = 30;
     arg0[0x289] = 1;
     arg0[0x28A] = 0;
-    ((FieldPlay *)gField)->holder = 0;
+    gField->holder = 0;
     PlayCamera_AimTelevisionView(arg0);
     zero = 0.0f;
-    ((FieldPlay *)gField)->unk80 = ((FieldPlay *)gField)->unk60;
+    gField->cameraX = gField->cameraToX;
     one = 1.0f;
-    v = ((FieldPlay *)gField)->unk64;
-    ((FieldPlay *)gField)->unk84 = v;
-    v = ((FieldPlay *)gField)->unk68;
-    ((FieldPlay *)gField)->unk88 = v;
-    ((FieldPlay *)gField)->unk8C = zero;
-    ((FieldPlay *)gField)->unk90 = zero;
-    ((FieldPlay *)gField)->unk94 = zero;
-    cam = (f32 *)gField;
+    v = gField->cameraToZ;
+    gField->cameraZ = v;
+    v = gField->cameraToY;
+    gField->cameraY = v;
+    gField->cameraVx = zero;
+    gField->cameraVz = zero;
+    gField->cameraVy = zero;
+    cam = (f32 *)((u8 *)gField);
     z = cam[0x78 / 4];
     y = cam[0x7C / 4];
     x = cam[0x74 / 4];
@@ -2671,20 +2671,20 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     x = cam[0x80 / 4];
     Vec4f_Set(target, x, y, z, one);
     Vec_Subtract(delta, target, eye);
-    ((FieldPlay *)gField)->unk6C = 829.05505f / Vec_GetLength(delta);
-    ((FieldPlay *)gField)->unk70 = 0.0f;
-    switch (((MatchState *)gMatch)->hitSide) {
+    gField->unk6C = 829.05505f / Vec_GetLength(delta);
+    gField->unk70 = 0.0f;
+    switch (gMatch->hitSide) {
     case 1:
     case 3:
-        ((FieldPlay *)gField)->aimX = 7.3046799f;
-        ((FieldPlay *)gField)->aimZ = 7.3046799f;
-        ((FieldPlay *)gField)->unk7C = 0.87656158f;
+        gField->aimX = 7.3046799f;
+        gField->aimZ = 7.3046799f;
+        gField->unk7C = 0.87656158f;
         break;
     case 2:
     case 4:
-        ((FieldPlay *)gField)->aimX = -7.3046799f;
-        ((FieldPlay *)gField)->aimZ = 7.3046799f;
-        ((FieldPlay *)gField)->unk7C = 0.87656158f;
+        gField->aimX = -7.3046799f;
+        gField->aimZ = 7.3046799f;
+        gField->unk7C = 0.87656158f;
         break;
     }
     *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_165340);
@@ -2693,14 +2693,14 @@ void PlayCamera_StartPoleView(u8 *arg0) {
 extern void PlayCamera_FollowSoftly();
 /* Follows a long ball that goes near a foul pole. */
 void PlayCamera_UpdatePoleView(u8 *arg0) {
-    ((FieldPlay *)gField)->unk60 = ((FieldPlay *)gField)->ballX;
-    ((FieldPlay *)gField)->unk64 = ((FieldPlay *)gField)->ballZ;
-    ((FieldPlay *)gField)->unk68 = 0.35f * ((FieldPlay *)gField)->ballY;
-    if (((FieldPlay *)gField)->unk68 > 30.0f) {
-        ((FieldPlay *)gField)->unk68 = 30.0f;
+    gField->cameraToX = gField->ballX;
+    gField->cameraToZ = gField->ballZ;
+    gField->cameraToY = 0.35f * gField->ballY;
+    if (gField->cameraToY > 30.0f) {
+        gField->cameraToY = 30.0f;
     }
-    if (((FieldPlay *)gField)->unk7C > 0.3f) {
-        ((FieldPlay *)gField)->unk7C -= 0.001f;
+    if (gField->unk7C > 0.3f) {
+        gField->unk7C -= 0.001f;
     }
     PlayCamera_FollowSoftly(arg0);
 }

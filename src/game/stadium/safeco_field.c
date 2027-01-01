@@ -34,7 +34,7 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 }
 #pragma cplusplus reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 #pragma cplusplus on
@@ -339,27 +339,27 @@ s32 PetcoPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Changes the wind of PETCO Park (San Diego): it always blows the same way and only its strength changes. */
 void PetcoPark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 2;
-        ((MatchState *)gMatch)->unk13 = 2;
+        gMatch->windFrom = 2;
+        gMatch->unk13 = 2;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 /* Removes PETCO Park (San Diego) from memory. */
@@ -494,40 +494,40 @@ extern "C" void SafecoField_Build(void *arg0) {
 
 /* Changes the wind of Safeco Field (Seattle): it blows one of two ways and its strength changes. */
 void SafecoField_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windFrom = 3;
-            ((MatchState *)gMatch)->unk13 = 3;
+            gMatch->windFrom = 3;
+            gMatch->unk13 = 3;
         } else {
-            ((MatchState *)gMatch)->windFrom = 2;
-            ((MatchState *)gMatch)->unk13 = 2;
+            gMatch->windFrom = 2;
+            gMatch->unk13 = 2;
         }
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 #pragma cplusplus on
 /* Moves Safeco Field (Seattle) one frame, and its roof while it is closing. */
-extern "C" void SafecoField_Update(void *arg0) {
-    Stadium_Update(arg0);
-    if (((s32 *)arg0)[0x848 / 4] == 4) {
-        ((VObjAC *)arg0)->vAC(1);
+extern "C" void SafecoField_Update(VObjAC *self) {
+    Stadium_Update(self);
+    if (((s32 *)self)[0x848 / 4] == 4) {
+        self->vAC(1);
     }
 }
 #pragma cplusplus reset
@@ -897,14 +897,14 @@ public:
 };
 /* Prepares the small field seen behind the Season screens once its files are loaded: only the pieces, without
    scoreboard, crowd or collision. */
-extern "C" void SeasonStadium_Build(void *arg0) {
-    fn_80044A08(Engine_GetGraphics(), 0);
-    Stadium_LoadLightSets(arg0);
-    Stadium_LoadTurfDetail(arg0);
-    Stadium_BuildPieces(arg0);
-    StadiumTree_Load((u8 *)arg0 + 0x780, ((s32 *)arg0)[0x7E4 / 4], ((s32 *)arg0)[0x838 / 4]);
-    ((VObj54 *)arg0)->v54(0);
-    ((s32 *)arg0)[0x5C4 / 4] = 6;
+extern "C" void SeasonStadium_Build(VObj54 *self) {
+    Gfx_SetFrameMode(Engine_GetGraphics(), 0);
+    Stadium_LoadLightSets(self);
+    Stadium_LoadTurfDetail(self);
+    Stadium_BuildPieces(self);
+    StadiumTree_Load((u8 *)self + 0x780, ((s32 *)self)[0x7E4 / 4], ((s32 *)self)[0x838 / 4]);
+    self->v54(0);
+    ((s32 *)self)[0x5C4 / 4] = 6;
 }
 
 #pragma cplusplus on
@@ -963,29 +963,29 @@ s32 AttPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Changes the wind of AT&T Park (San Francisco): always the same way and never calm. */
 void AttPark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 7;
-        ((MatchState *)gMatch)->unk13 = 7;
+        gMatch->windFrom = 7;
+        gMatch->unk13 = 7;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 2;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 2;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed < 1) {
-            ((MatchState *)gMatch)->windSpeed = 1;
-        } else if (((MatchState *)gMatch)->windSpeed > 4) {
-            ((MatchState *)gMatch)->windSpeed = 4;
+        if (gMatch->windSpeed < 1) {
+            gMatch->windSpeed = 1;
+        } else if (gMatch->windSpeed > 4) {
+            gMatch->windSpeed = 4;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 /* Hides the ball when a home run leaves AT&T Park (San Francisco) and falls into the water of the bay. */

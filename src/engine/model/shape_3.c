@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/model/shape.h"
 #include "engine/system/main_state.h"
@@ -92,7 +93,6 @@ struct Camera_80055928 {
 };
 
 extern "C" {
-extern u8 *gGraphics;
 }
 
 static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }

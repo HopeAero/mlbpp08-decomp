@@ -222,7 +222,6 @@ int LifeShopCarList_GetCount(int *);
 void Life_GetHouseMonthsLeft(void *);
 void LifeShop_DrawHousePage(void *);
 
-
 extern void LifeShop_ShowCarText(void *);
 extern void LifeShop_ShowHouseText(void *);
 
@@ -3662,9 +3661,6 @@ void *lbl_1_data_13860C[5] = { 0, 0, (void *)LifeShopItemChunk_Destroy, 0, (void
 s32 lbl_1_data_138620[1] = { 0 };
 #pragma explicit_zero_data reset
 char lbl_1_data_138624[3] = "%d";
-extern u16 lbl_1_bss_1D628[32];
-extern u16 lbl_1_bss_1D668[32];
-extern u16 lbl_1_bss_1D6A8[32];
 
 /* The compiler places these in the opposite order. */
 

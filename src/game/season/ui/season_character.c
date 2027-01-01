@@ -43,7 +43,7 @@ typedef struct AbilityChoiceList {
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 AbilityChoiceList_GetAbility(void *);
+s32 AbilityChoiceList_GetAbility(AbilityChoiceList *);
 void *BattedBallTab_New(void *, s32);
 void BattedBallTab_SetCount(u8 *, s32);
 u16 PlayerScoreEntry_GetPlayerId(void *);
@@ -234,7 +234,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *BattedBallTab_Create(void *, s32);
 extern void *lbl_1_data_1459A0[];
 #pragma cplusplus on
-static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
+static inline void V53B21C_call3C(V53B21C *self) { self->vf3C(); }
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
@@ -782,13 +782,13 @@ extern "C" void AbilityChoiceList_Update(Ptmf53C0A8 *arg0) {
 #pragma cplusplus reset
 
 #pragma dont_inline on
-void AbilityChoiceList_SetStep(void *arg0, s32 arg1) {
+void AbilityChoiceList_SetStep(AbilityChoiceList *self, s32 arg1) {
     TriTbl tbl;
     Tri32 v;
-    ((AbilityChoiceList *)arg0)->unk8BC = arg1;
+    self->unk8BC = arg1;
     tbl = *(TriTbl *)((u8 *)lbl_1_rodata_36DC0);
     v = tbl.e[arg1];
-    AbilityChoiceList_InstallStepMethod(arg0, (s32 *)&v);
+    AbilityChoiceList_InstallStepMethod(self, (s32 *)&v);
 }
 #pragma dont_inline reset
 
@@ -805,12 +805,12 @@ void fn_1_53C180(void) {
 void fn_1_53C184(void) {
 }
 
-s32 AbilityChoiceList_GetAbility(void *arg0) {
+s32 AbilityChoiceList_GetAbility(AbilityChoiceList *self) {
     extern const s32 lbl_1_rodata_36D70[];
     extern const s32 lbl_1_rodata_36D94[];
     extern void *ScrollListBase_GetIndex(void *);
-    s32 idx = (s32)ScrollListBase_GetIndex(arg0);
-    if (((AbilityChoiceList *)arg0)->unk92C == 0) {
+    s32 idx = (s32)ScrollListBase_GetIndex(self);
+    if (self->unk92C == 0) {
         return lbl_1_rodata_36D70[idx];
     }
     return lbl_1_rodata_36D94[idx];
@@ -818,7 +818,7 @@ s32 AbilityChoiceList_GetAbility(void *arg0) {
 
 extern void ScrollList_Build(void *);
 extern void AbilityChoiceList_BuildRows(void *);
-extern void AbilityChoiceList_SetStep(void *, s32);
+extern void AbilityChoiceList_SetStep(AbilityChoiceList *, s32);
 extern void *ScrollListBase_GetIndex(void *);
 extern const s32 lbl_1_rodata_36D70[];
 extern const s32 lbl_1_rodata_36D94[];

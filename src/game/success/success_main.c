@@ -70,7 +70,7 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 struct fn_1_1C50C8_cls {
     char pad[0x3C];
@@ -626,7 +626,7 @@ u8 lbl_1_data_46A80[68] = { 0x03, 0x3C, 0x00, 0x04, 0x03, 0x00, 0x05, 0x03, 0x00
 /* Tells where on the map a command is done. */
 s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
     u16 r = *(u16 *)&((u8 *)gSuccessCommandTable + 0x10)[(idx - 1) * 0x14];
-    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
         switch (r) {
         case 1: r = 4; break;
         case 2: r = 5; break;
@@ -638,15 +638,17 @@ s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
 #pragma opt_lifetimes reset
 /* Takes the map and the date away before opening a screen. */
 void SuccessMain_HideParts(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     lbl_1_bss_BA58[0x138] |= 0x40;
-    SuccessMap_Hide(((SuccessMain *)arg0)->unk5C, 0);
-    SuccessDate_Hide((u8 *)((SuccessMain *)arg0)->unk5C);
+    SuccessMap_Hide(self->unk5C, 0);
+    SuccessDate_Hide((u8 *)self->unk5C);
 }
 
 /* Brings the map and the date back after a screen. */
 void SuccessMain_ShowParts(u8 *arg0) {
-    SuccessMap_Show(((SuccessMain *)arg0)->unk5C, 0);
-    SuccessDate_Show((u8 *)((SuccessMain *)arg0)->unk5C);
+    SuccessMain *self = (SuccessMain *)arg0;
+    SuccessMap_Show(self->unk5C, 0);
+    SuccessDate_Show((u8 *)self->unk5C);
     ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
 }
 
@@ -720,23 +722,24 @@ extern u8 lbl_1_bss_BA58[];
 
 /* Decides if the story ends this week, and well or badly. */
 void SuccessMain_CheckEnding(u8 *p) {
+    SuccessMain *self = (SuccessMain *)p;
     if (lbl_1_bss_BA58[0x2C48] >= 2 && lbl_1_bss_BA58[0x2C49] >= 9 && lbl_1_bss_BA58[0x2C4A] >= 3) {
         if (*(s16 *)(lbl_1_bss_BA58 + 0x2A32) >= 0x50) {
-            ((SuccessMain *)p)->unk318 = 1;
+            self->unk318 = 1;
         } else {
-            ((SuccessMain *)p)->unk318 = 2;
+            self->unk318 = 2;
         }
     } else if (lbl_1_bss_BA58[0x2C48] >= 2 && lbl_1_bss_BA58[0x2C49] == 8 && lbl_1_bss_BA58[0x2C4A] == 2 && (((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xC) == 0 || lbl_1_bss_BA58[0xFE] != 2)) {
         if (*(s16 *)(lbl_1_bss_BA58 + 0x2A32) >= 0x50) {
-            ((SuccessMain *)p)->unk318 = 1;
+            self->unk318 = 1;
         } else {
-            ((SuccessMain *)p)->unk318 = 2;
+            self->unk318 = 2;
         }
     } else if (lbl_1_bss_BA58[0x2C48] == 1 && lbl_1_bss_BA58[0x2C49] == 0xC && lbl_1_bss_BA58[0x2C4A] == 1 && *(s16 *)(lbl_1_bss_BA58 + 0x2A32) < 0x28) {
-        ((SuccessMain *)p)->unk318 = 2;
+        self->unk318 = 2;
     }
-    if ((s8)((SuccessMain *)p)->unk318 != 0) {
-        lbl_1_bss_BA58[0x13B] = ((SuccessMain *)p)->unk318;
+    if ((s8)self->unk318 != 0) {
+        lbl_1_bss_BA58[0x13B] = self->unk318;
     }
 }
 
@@ -955,8 +958,8 @@ extern "C" void SuccessMain_DestroyParts(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0);
-extern "C" void SuccessMain_BuildCommandGauge(u8 *arg0);
+extern "C" void SuccessMain_BuildInjuryPanel(SuccessMain *);
+extern "C" void SuccessMain_BuildCommandGauge(SuccessMain *);
 extern "C" void SuccessMain_InitIcons(u8 *arg0);
 extern "C" void SuccessMain_HideFigure(u8 *arg0);
 extern s32 lbl_1_data_46660[];
@@ -1199,18 +1202,19 @@ s32 SuccessMain_UpdateParts(void * p_) {
 #pragma cplusplus on
 /* Darkens what is behind the second menu. */
 extern "C" void SuccessMain_DarkenForSubmenu(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     s32 show = 0;
-    if ((s8)((SuccessMain *)arg0)->unk31D != 0 && SuccessWipe_GetStep(*(s8 **)(arg0 + 0x5C)) != -1) {
-        s16 a = ((SuccessMain *)arg0)->unk320;
-        if (((SuccessMain *)arg0)->unk322 != a) {
-            ((SuccessMain *)arg0)->unk322 = a;
-            Node_SetAlpha(((SuccessMain *)arg0)->unk12C, (f32)a / 255.0f);
+    if ((s8)self->unk31D != 0 && SuccessWipe_GetStep(*(s8 **)((u8 *)self + 0x5C)) != -1) {
+        s16 a = self->unk320;
+        if (self->unk322 != a) {
+            self->unk322 = a;
+            Node_SetAlpha(self->unk12C, (f32)a / 255.0f);
         }
-        if (((SuccessMain *)arg0)->unk322 != 0) {
+        if (self->unk322 != 0) {
             show = 1;
         }
     }
-    (*(V1B2C8C **)(arg0 + 0x12C))->vf10(show);
+    (*(V1B2C8C **)((u8 *)self + 0x12C))->vf10(show);
 }
 
 extern "C" void SuccessMain_SetFigurePicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1264,7 +1268,7 @@ extern "C" void SuccessMain_UpdateFigure(void *arg0) {
             return;
         }
     }
-    k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
+    k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
     p->tm--;
     if (p->tm <= 0) {
         p->st++;
@@ -1395,7 +1399,7 @@ extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
                     p->spr = 0;
                 }
                 p->spr = (V *)SurfBuilder_Create(0x40);
-                k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
+                k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
                 Picture_Load(p->w2, 0x1049, ((s32 *)lbl_1_data_46690)[27]);
                 Pane_SetPosXY(p->w2, 160.0f, 192.0f);
                 p->w2->v10(1);
@@ -1483,7 +1487,7 @@ s32 SuccessMain_GetWaitingPicture(s32 arg0, u32 arg1) {
 /* Writes what the marked command does. */
 void SuccessMain_ShowCommandName(u8 *arg0) {
     s32 idx = SuccessMain_GetMarkedCommand(arg0) - 1;
-    SuccessWindow_ShowText(((SuccessMain *)arg0)->unk154, gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
+    SuccessWindow_ShowText(((SuccessMain *)arg0)->successWindow, gSuccessCommandTable[idx].unkC, 0x2E, 0x5C);
     (*(struct fn_1_1C50C8_child **)(arg0 + 0x154))->vf10(1);
 }
 
@@ -1690,7 +1694,7 @@ s32 SuccessMain_TakeNextIcon(void *arg0, s32 arg1, s32 arg2) {
     return -1;
 }
 #pragma cplusplus on
-extern "C" s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2);
+extern "C" s32 SuccessMain_MoveIcon(SuccessMain *, s32 arg1, s16 *arg2);
 /* Draws the icon of a command at its place. */
 extern "C" void SuccessMain_DrawIcon(void *arg0, s32 kind, s32 slot, s32 idx) {
     class V {
@@ -1754,32 +1758,34 @@ extern "C" void SuccessMain_DrawIcon(void *arg0, s32 kind, s32 slot, s32 idx) {
 
 /* Starts sliding the icons of both menus to their new places. */
 void SuccessMain_SlideIcons(u8 *arg0, s32 arg1) {
+    SuccessMain *self = (SuccessMain *)arg0;
     s32 i;
-    ((SuccessMain *)arg0)->unk305 = arg1;
-    for (i = 0; i < (s8)((SuccessMain *)arg0)->unk303; i++) {
-        SuccessMain_SetIconGoal(arg0, 0, i);
+    self->unk305 = arg1;
+    for (i = 0; i < (s8)self->unk303; i++) {
+        SuccessMain_SetIconGoal((u8 *)self, 0, i);
     }
-    for (i = 0; i < (s8)((SuccessMain *)arg0)->unk304; i++) {
-        SuccessMain_SetIconGoal(arg0, 1, i);
+    for (i = 0; i < (s8)self->unk304; i++) {
+        SuccessMain_SetIconGoal((u8 *)self, 1, i);
     }
 }
 
 /* Sets where an icon has to go and how fast. */
 void SuccessMain_SetIconGoal(u8 *arg0, s32 arg1, s32 arg2) {
+    SuccessMain *self = (SuccessMain *)arg0;
     s16 *entry;
     s16 current;
     s16 target;
     s32 step;
 
     if (arg1 == 0) {
-        entry = (s16 *)(arg0 + arg2 * 12 + 0x198);
+        entry = (s16 *)((u8 *)self + arg2 * 12 + 0x198);
     } else {
-        entry = (s16 *)(arg0 + arg2 * 12 + 0x1F8);
+        entry = (s16 *)((u8 *)self + arg2 * 12 + 0x1F8);
     }
 
-    if (((SuccessMain *)arg0)->unk305 == 6) {
+    if (self->unk305 == 6) {
         entry[3] = -60;
-    } else if (((SuccessMain *)arg0)->unk305 != 3) {
+    } else if (self->unk305 != 3) {
         if (arg1 == 0) {
             entry[3] = arg2 * 60 + 18;
         } else {
@@ -1810,14 +1816,14 @@ void SuccessMain_SetIconGoal(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Moves an icon towards its place. */
-s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2) {
+s32 SuccessMain_MoveIcon(SuccessMain *self, s32 arg1, s16 *arg2) {
     s32 ret;
     s16 target;
     s16 cur;
-    if (arg1 == 0 && ((SuccessMain *)arg0)->unk305 == 5) {
+    if (arg1 == 0 && self->unk305 == 5) {
         return 1;
     }
-    if (arg1 == 1 && ((SuccessMain *)arg0)->unk305 == 3) {
+    if (arg1 == 1 && self->unk305 == 3) {
         return 1;
     }
     if (arg2[5] > 0) {
@@ -1845,25 +1851,25 @@ s32 SuccessMain_MoveIcon(u8 *arg0, s32 arg1, s16 *arg2) {
 
 #pragma cplusplus on
 /* Creates the gauge with the commands left this week. */
-extern "C" void SuccessMain_BuildCommandGauge(u8 *arg0) {
+extern "C" void SuccessMain_BuildCommandGauge(SuccessMain *self) {
     s32 i;
     s16 *position;
-    void *tmp = (void *)SuccessStage_GetCommandLayer(((SuccessMain *)arg0)->unk5C);
+    void *tmp = (void *)SuccessStage_GetCommandLayer(self->unk5C);
     for (i = 0; i < 3; i++) {
-        *(void **)(arg0 + i * 4 + 0x15C) = Picture_AddEmpty(tmp);
-        Pane_SetRoot(*(void **)(arg0 + i * 4 + 0x15C), 1);
+        *(void **)((u8 *)self + i * 4 + 0x15C) = Picture_AddEmpty(tmp);
+        Pane_SetRoot(*(void **)((u8 *)self + i * 4 + 0x15C), 1);
     }
     position = Layout_GetPlace(0x103D, 0x4000EA30);
-    Picture_SetClipSides(((SuccessMain *)arg0)->unk160, position[0] + 2, -1, -1, -1);
-    ((SuccessMain *)arg0)->unk32A = 0;
-    SuccessMain_RefreshCommandGauge(arg0, 0);
+    Picture_SetClipSides(self->unk160, position[0] + 2, -1, -1, -1);
+    self->unk32A = 0;
+    SuccessMain_RefreshCommandGauge((u8 *)self, 0);
     for (i = 0; i < 3; i++) {
-        ((V1B2C8C *)*(void **)(arg0 + i * 4 + 0x15C))->vf10(0);
+        ((V1B2C8C *)*(void **)((u8 *)self + i * 4 + 0x15C))->vf10(0);
     }
 }
 
 #pragma cplusplus on
-extern "C" void SuccessMain_PlaceCommandGauge(u8 *arg0);
+extern "C" void SuccessMain_PlaceCommandGauge(SuccessMain *);
 extern "C" void SuccessMain_AddGaugePicture(u8 *arg0, s32 arg1);
 extern "C" void SuccessMain_SetGaugePicture(u8 *arg0, s32 arg1, s32 arg2);
 /* Sets the gauge to the commands left this week, with a sound when it changes. */
@@ -1942,7 +1948,7 @@ void SuccessMain_AddGaugePicture(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Puts the gauge of weekly commands at its place with the bar at its length. */
-extern "C" void SuccessMain_PlaceCommandGauge(u8 *arg0) {
+extern "C" void SuccessMain_PlaceCommandGauge(SuccessMain *self) {
     s16 *position = Layout_GetPlace(0x103D, 0x4000EA30);
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1950,15 +1956,15 @@ extern "C" void SuccessMain_PlaceCommandGauge(u8 *arg0) {
         s32 y = position[1] - 3;
         if (i == 1) {
             y += 4;
-            x = x + ((SuccessMain *)arg0)->unk32E - 0xB2;
+            x = x + self->unk32E - 0xB2;
         } else if (i == 0) {
-            if (((SuccessMain *)arg0)->unk332 != 0) {
+            if (self->unk332 != 0) {
                 x -= 6;
                 y -= 3;
             }
         }
-        Pane_SetPosXY(*(void **)(arg0 + i * 4 + 0x15C), (f32)x, (f32)y);
-        ((V1B2C8C *)*(void **)(arg0 + i * 4 + 0x15C))->vf10(1);
+        Pane_SetPosXY(*(void **)((u8 *)self + i * 4 + 0x15C), (f32)x, (f32)y);
+        ((V1B2C8C *)*(void **)((u8 *)self + i * 4 + 0x15C))->vf10(1);
     }
 }
 
@@ -2044,7 +2050,7 @@ extern "C" void SuccessMain_UpdateCommandGauge(void *arg0) {
 #pragma cplusplus reset
 typedef struct Obj1C5FEC {
     u8 pad00[0x5C];
-    void *unk5C;
+    void *successStage;
     u8 pad60[0x16C - 0x60];
     void *unk16C[2];
     u8 pad174[0x333 - 0x174];
@@ -2058,7 +2064,7 @@ typedef struct Obj1C5FEC {
 #pragma cplusplus on
 /* Creates the small map of the second menu. */
 extern "C" void SuccessMain_BuildMiniMap(Obj1C5FEC *arg0) {
-    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->unk5C);
+    void *tmp = (void *)SuccessStage_GetCommandLayer(arg0->successStage);
     for (s32 i = 0; i < 2; i++) {
         arg0->unk16C[i] = (void *)Picture_AddEmpty(tmp);
     }
@@ -2081,7 +2087,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
     extern s32 SuccessMain_HasPlaceEvent(u8 *, s32);
     extern s16 *SuccessMain_GetMiniMapPos(void *, s32);
     extern const f32 lbl_1_rodata_17840;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(arg0 + 0x168);
     s32 idx;
     s32 kind;
@@ -2097,7 +2103,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
         if (SuccessMain_IsPlaceOffered(arg0, i)) {
             s16 *pos;
             idx = i;
-            if (i == 12 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+            if (i == 12 && Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
                 idx = 13;
             }
             if (idx != 0) {
@@ -2239,9 +2245,9 @@ s16 *SuccessMain_GetMiniMapPos(void *unused, s32 index)
 
 #pragma inline_depth(0)
 /* Marks on the small map the place of the command under the cursor. */
-void SuccessMain_MarkMiniMapPlace(u8 *arg0) {
+void SuccessMain_MarkMiniMapPlace(SuccessMain *self) {
     u8 val;
-    switch (SuccessMain_GetMarkedPlace(arg0)) {
+    switch (SuccessMain_GetMarkedPlace((u8 *)self)) {
     default:
     case 0:
         val = 0;
@@ -2291,9 +2297,9 @@ void SuccessMain_MarkMiniMapPlace(u8 *arg0) {
         val = 6;
         break;
     }
-    ((SuccessMain *)arg0)->unk338 = val;
-    ((SuccessMain *)arg0)->unk334 = 100;
-    ((SuccessMain *)arg0)->unk335 = 0;
+    self->unk338 = val;
+    self->unk334 = 100;
+    self->unk335 = 0;
 }
 
 /* Tells whether a point of the small map can be visited this week. */
@@ -2431,12 +2437,12 @@ s32 SuccessMain_IsEventWaiting(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Creates the panel with the training level and the injury rate. */
-extern "C" void SuccessMain_BuildInjuryPanel(u8 *arg0) {
-    V1B2C8C *p = (V1B2C8C *)Picture_AddEmpty((void *)SuccessStage_GetCommandLayer(((SuccessMain *)arg0)->unk5C));
-    *(V1B2C8C **)(arg0 + 0x178) = p;
+extern "C" void SuccessMain_BuildInjuryPanel(SuccessMain *self) {
+    V1B2C8C *p = (V1B2C8C *)Picture_AddEmpty((void *)SuccessStage_GetCommandLayer(self->unk5C));
+    *(V1B2C8C **)((u8 *)self + 0x178) = p;
     p->vf10(1);
-    ((SuccessMain *)arg0)->unk339 = 0;
-    *(u16 *)(arg0 + 0x33A) = 0;
+    self->unk339 = 0;
+    *(u16 *)((u8 *)self + 0x33A) = 0;
 }
 
 #pragma cplusplus on
@@ -2531,41 +2537,42 @@ extern "C" void SuccessMain_AddInjuryPicture(u8 *arg0, s32 arg1, s32 arg2, s32 a
 #pragma dont_inline on
 /* Shows the injury panel only when a practice is marked. */
 extern "C" void SuccessMain_UpdateInjuryPanel(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     s32 show;
 
-    if ((s8)((SuccessMain *)arg0)->unk31D == 0 && (s8)((SuccessMain *)arg0)->unk339 == 0) {
+    if ((s8)self->unk31D == 0 && (s8)self->unk339 == 0) {
         return;
     }
 
     show = 0;
-    if ((s8)((SuccessMain *)arg0)->unk31D == 0) {
-        ((SuccessMain *)arg0)->unk339 = 0;
+    if ((s8)self->unk31D == 0) {
+        self->unk339 = 0;
     } else {
-        s32 r = SuccessMain_GetMarkedCommand(arg0);
-        if ((s8)((SuccessMain *)arg0)->unk31D == 2 && (s8)((SuccessMain *)arg0)->unk339 == 0 && r >= 12 && r <= 21) {
-            ((SuccessMain *)arg0)->unk339 = 1;
-            SuccessMain_DrawInjuryPanel(arg0);
+        s32 r = SuccessMain_GetMarkedCommand((u8 *)self);
+        if ((s8)self->unk31D == 2 && (s8)self->unk339 == 0 && r >= 12 && r <= 21) {
+            self->unk339 = 1;
+            SuccessMain_DrawInjuryPanel((u8 *)self);
         }
-        if ((s8)((SuccessMain *)arg0)->unk339 != 0) {
-            s16 v = ((SuccessMain *)arg0)->unk320;
-            if (((SuccessMain *)arg0)->unk33A != v) {
-                ((SuccessMain *)arg0)->unk33A = v;
-                Picture_SetAlpha(((SuccessMain *)arg0)->unk178, v);
+        if ((s8)self->unk339 != 0) {
+            s16 v = self->unk320;
+            if (self->unk33A != v) {
+                self->unk33A = v;
+                Picture_SetAlpha(self->unk178, v);
             }
-            if (((SuccessMain *)arg0)->unk33A != 0) {
+            if (self->unk33A != 0) {
                 show = 1;
             }
         }
     }
 
-    (*(V1B2C8C **)(arg0 + 0x178))->vf10(show);
+    (*(V1B2C8C **)((u8 *)self + 0x178))->vf10(show);
 }
 #pragma dont_inline reset
 extern "C" s32 Success_GetTeamFaceSet(void *);
 /* Starts the picture that announces the next week. */
 extern "C" void SuccessMain_StartWeekPicture(u8 *arg0) {
     arg0[0x33C] = 1;
-    if (Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+    if (Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
         arg0[0x33D] = 1;
     } else {
         arg0[0x33D] = 0;

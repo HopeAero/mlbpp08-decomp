@@ -88,9 +88,9 @@ struct VObjDel3311A0 { virtual ~VObjDel3311A0(); };
 #pragma cplusplus reset
 
 
-extern void *gField;
+extern FieldPlay *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
+    return gField->runner[i].flags & 0x8000;
 }
 #pragma cplusplus on
 class VObj331350 {
@@ -119,7 +119,7 @@ static inline s32 fn_1_339F08_noFlags(void) {
     return 0;
 }
 static inline s32 fn_1_368984_check(void) {
-    u8 *p = gField;
+    u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
         if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {
@@ -129,13 +129,13 @@ static inline s32 fn_1_368984_check(void) {
     return 1;
 }
 #pragma cplusplus on
-static inline void releaseState3797F0(void *state) {
-    if (state) {
-        ((VObj3858A4 *)state)->vf08();
+static inline void releaseState3797F0(VObj3858A4 *self) {
+    if (self) {
+        self->vf08();
     }
 }
-static inline void setVisible3797F0(VObj37C *obj, int visible) {
-    ((VObj3858A4 *)obj)->vf10(visible);
+static inline void setVisible3797F0(VObj3858A4 *self, int visible) {
+    self->vf10(visible);
 }
 #pragma cplusplus reset
 
@@ -685,28 +685,29 @@ extern void TeamPicker_StartPreviousGroup(void *);
 /* Changes the team with the shoulder buttons. */
 int HomeRunPlayerMenu_ReadTeamButtons(char *p)
 {
+    HomeRunPlayerMenu *self = (HomeRunPlayerMenu *)p;
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetNextTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk294C = 2;
+        TeamPicker_StartForward((void *)(self->unk2C00));
+        self->unk2938 = TeamPicker_GetNextTeam((void *)(self->unk2C00));
+        self->unk294C = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetNextGroupTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk294C = 2;
+        TeamPicker_StartNextGroup((void *)(self->unk2C00));
+        self->unk2938 = TeamPicker_GetNextGroupTeam((void *)(self->unk2C00));
+        self->unk294C = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetPreviousTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk294C = 1;
+        TeamPicker_StartBack((void *)(self->unk2C00));
+        self->unk2938 = TeamPicker_GetPreviousTeam((void *)(self->unk2C00));
+        self->unk294C = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk2938 = TeamPicker_GetPreviousGroupTeam((void *)(((HomeRunPlayerMenu *)p)->unk2C00));
-        ((HomeRunPlayerMenu *)p)->unk294C = 1;
+        TeamPicker_StartPreviousGroup((void *)(self->unk2C00));
+        self->unk2938 = TeamPicker_GetPreviousGroupTeam((void *)(self->unk2C00));
+        self->unk294C = 1;
         return 1;
     }
     return 0;

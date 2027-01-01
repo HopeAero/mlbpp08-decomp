@@ -21,7 +21,7 @@
 /* Mark Name Label: 0x100 bytes. */
 typedef struct MarkNameLabel {
     u8 pad0[0xF4];
-    /* 0F4 */ void *unkF4;
+    /* 0F4 */ void *numberText;
     u8 padF8[0x8];
 } MarkNameLabel;
 
@@ -123,9 +123,9 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 v44_241A4(void *o, s32 a) { return ((V241A4 *)o)->m44(a); }
-static inline s32 v45_241A4(void *o) { return ((V241A4 *)o)->m45(); }
-static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
+static inline s32 v44_241A4(V241A4 *self, s32 a) { return self->m44(a); }
+static inline s32 v45_241A4(V241A4 *self) { return self->m45(); }
+static inline void w2_241A4(W241A4 *self, s32 a) { self->m2(a); }
 #pragma cplusplus reset
 
 #pragma inline_depth(smart)
@@ -174,16 +174,17 @@ extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 /* Creates the dashes that are shown while there is no mark. */
 extern "C" void MarkNameLabel_Build(void *arg0) {
+    MarkNameLabel *self = (MarkNameLabel *)arg0;
     void *obj;
-    Picture_Load(arg0, 0x93B, 0x40000588);
-    obj = NumberText_Create(arg0, 0xB, 0x10);
-    ((MarkNameLabel *)arg0)->unkF4 = obj;
+    Picture_Load(self, 0x93B, 0x40000588);
+    obj = NumberText_Create(self, 0xB, 0x10);
+    self->numberText = obj;
     Pane_SetRoot(obj, 0);
-    NumberText_SetAlign(((MarkNameLabel *)arg0)->unkF4, 0);
-    NumberText_SetSpacing(((MarkNameLabel *)arg0)->unkF4, -5);
-    NumberText_SetValue(((MarkNameLabel *)arg0)->unkF4, 0, 3, 1);
-    Pane_SetPosXY(((MarkNameLabel *)arg0)->unkF4, 16.0f, 0.0f);
-    (*(VObj **)((char *)arg0 + 0xF4))->vf10(0);
+    NumberText_SetAlign(self->numberText, 0);
+    NumberText_SetSpacing(self->numberText, -5);
+    NumberText_SetValue(self->numberText, 0, 3, 1);
+    Pane_SetPosXY(self->numberText, 16.0f, 0.0f);
+    (*(VObj **)((char *)self + 0xF4))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -364,28 +365,29 @@ void NameText_SetPos(void *arg0, f32 arg1, f32 arg2) {
 extern "C" s32 NameText_GetHeight(void *);
 /* Writes the name of the team in its panel, centred. */
 extern "C" void TeamPanel_SetName(u8 *arg0, void *arg1) {
+    TeamPanel *self = (TeamPanel *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     s32 width;
     s32 height;
-    (*(VObjD0 **)(arg0 + 0xE0))->v40();
+    (*(VObjD0 **)((u8 *)self + 0xE0))->v40();
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x93B, 0x40005E5C);
-    width = NameText_GetWidth(((TeamPanel *)arg0)->teamNameText);
-    height = NameText_GetHeight(((TeamPanel *)arg0)->teamNameText);
+    width = NameText_GetWidth(self->teamNameText);
+    height = NameText_GetHeight(self->teamNameText);
     pos[0] -= (f32)(0.5f * width);
     pos[1] -= (f32)(0.5f * height);
-    NameText_SetPos(((TeamPanel *)arg0)->teamNameText, pos[0], pos[1]);
+    NameText_SetPos(self->teamNameText, pos[0], pos[1]);
 }
 #pragma cplusplus reset
 
 /* Tells how wide a name written with the game's letters is. */
 s32 NameText_GetWidth(void *arg0) {
-    return ((NameText *)arg0)->unk198;
+    return ((NameText *)arg0)->width;
 }
 
 /* Tells how tall a name written with the game's letters is. */
 s32 NameText_GetHeight(void *arg0) {
-    return ((NameText *)arg0)->unk19C;
+    return ((NameText *)arg0)->height;
 }
 
 extern u32 lbl_1_data_2B68[];
@@ -406,18 +408,18 @@ void TeamPanel_ShowInitial(void *arg0, u16 arg1) {
 }
 
 /* Changes the initial of the team in its panel. */
-void TeamPanel_SetInitial(void *arg0, s32 arg1) {
+void TeamPanel_SetInitial(TeamPanel *self, s32 arg1) {
     void TeamInitial_SetLetter(void *);
-    void *p = ((TeamPanel *)arg0)->teamInitial;
+    void *p = self->teamInitial;
     if (p != NULL) {
         TeamInitial_SetLetter(p);
     }
 }
 
 /* Changes the colour of the initial of the team in its panel. */
-void TeamPanel_SetInitialColor(void *arg0, s32 arg1) {
+void TeamPanel_SetInitialColor(TeamPanel *self, s32 arg1) {
     void TeamInitial_SetColor(void *);
-    void *p = ((TeamPanel *)arg0)->teamInitial;
+    void *p = self->teamInitial;
     if (p != NULL) {
         TeamInitial_SetColor(p);
     }
@@ -425,9 +427,10 @@ void TeamPanel_SetInitialColor(void *arg0, s32 arg1) {
 
 /* Shows the name of the team's stadium on the original team screen. */
 void TeamPanel_DrawStadiumName(void *arg0, s32 arg1) {
-    if (((TeamPanel *)arg0)->unkE8 != 0) {
-        Picture_SetAutoPos(((TeamPanel *)arg0)->unkE8, 0);
-        Picture_Load(((TeamPanel *)arg0)->unkE8, 0x93B, TeamPanel_GetStadiumPicture(arg1));
+    TeamPanel *self = (TeamPanel *)arg0;
+    if (self->unkE8 != 0) {
+        Picture_SetAutoPos(self->unkE8, 0);
+        Picture_Load(self->unkE8, 0x93B, TeamPanel_GetStadiumPicture(arg1));
     }
 }
 

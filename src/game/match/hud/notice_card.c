@@ -54,7 +54,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
 extern s32 PictureGroup_Show(void *, s32, void *);
@@ -207,7 +207,7 @@ extern u8 Player_GetAptitude(void *, s32);
 
 #pragma cplusplus reset
 
-/* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
+/* The two sides' 40-entry tables in the state at ((u8 *)gMatch), and the entry in use. */
 
 #pragma dont_inline on
 
@@ -534,7 +534,7 @@ static inline void Pos508078(void *p, s32 y) { CallText_Move(p, lbl_1_rodata_359
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define G50 ((G50A760 *)gMiniMatch)
 
@@ -551,7 +551,7 @@ static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define GB ((u8 *)gMiniMatch)
 
@@ -576,14 +576,14 @@ extern u8 *gAtBat;
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define P50E6CC (*(u8 **)(gMatch + 0x19ef4))
+#define P50E6CC (*(u8 **)(((u8 *)gMatch) + 0x19ef4))
 
 #undef P50E6CC
 #pragma use_lmw_stmw reset
 
 extern f32 lbl_1_rodata_35918[8];
 
-#define G50E gMatch
+#define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
 #pragma use_lmw_stmw on
 
@@ -896,8 +896,8 @@ typedef struct {
     u8 padB[5];
 } Change_50FB50;
 typedef struct { u8 pad0[0x1A070]; Change_50FB50 in; Change_50FB50 out; } Match_50FB50;
-#define MATCH_50FB50 ((Match_50FB50 *)gMatch)
-#define NOW_50FB50 (*(Match_50FB50 **)&gMatch) /* read again */
+#define MATCH_50FB50 ((Match_50FB50 *)((u8 *)gMatch))
+#define NOW_50FB50 (*(Match_50FB50 **)&((u8 *)gMatch)) /* read again */
 #define PLAYER_50FB50(team, index) (*(void **)((team) + (index) * 0x2C + 0x104))
 #define SHOW_PLAYER_50FB50(name, player) ((name)->vf4C(player, Player_GetPlateBack(player), Player_GetOriginIcon(player)))
 #pragma dont_inline off
@@ -1036,7 +1036,7 @@ extern "C" void BatterPanel_SetFromQuickPlay(void *self) {
     u8 number;
     Team_51024C *team;
     s32 style;
-    team = *(Team_51024C **)(gMatch + 0x19EF0);
+    team = *(Team_51024C **)(((u8 *)gMatch) + 0x19EF0);
     if (QuickPlay_IsAtOnce()) {
         u8 *g = gAtBat;
         slot = g[0x37CC9];
@@ -1044,19 +1044,19 @@ extern "C" void BatterPanel_SetFromQuickPlay(void *self) {
         form = (*(Team_51024C **)(g + 0x37CB4))->order[g[0x37CC9]].form;
     } else {
         Team_51024C *now;
-        player = (void *)((MatchState *)gMatch)->batter.who;
+        player = (void *)gMatch->batter.who;
         if (player == 0) {
             return;
         }
-        if ((void *)((MatchState *)gMatch)->fielder[0].who == 0) {
+        if ((void *)gMatch->fielder[0].who == 0) {
             return;
         }
-        now = *(Team_51024C **)(gMatch + 0x19EF0);
+        now = *(Team_51024C **)(((u8 *)gMatch) + 0x19EF0);
         if (now == 0) {
             return;
         }
-        form = (((MatchState *)gMatch)->batter.unk10)[0x37];
-        if ((((MatchState *)gMatch)->batter.unk10)[0x37] == 0) {
+        form = (gMatch->batter.unk10)[0x37];
+        if ((gMatch->batter.unk10)[0x37] == 0) {
             form = now->order[now->pitcher].form;
         }
         slot = now->pitcher;

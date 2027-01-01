@@ -239,7 +239,7 @@ public:
     virtual void f40(s32 a);
 };
 static inline void vA47CEFC(void *p, s32 a) { ((Obj47CEFC *)p)->f10(a); }
-static inline void vB47CEFC(void *p, s32 a) { ((Obj47CEFC *)p)->f40(a); }
+static inline void vB47CEFC(Obj47CEFC *self, s32 a) { self->f40(a); }
 #pragma cplusplus reset
 #pragma opt_propagation off
 extern void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1);

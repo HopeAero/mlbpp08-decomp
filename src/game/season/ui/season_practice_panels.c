@@ -36,7 +36,7 @@ typedef struct SeasonPracticeScene {
     u8 pad0[0x50];
     /* 0050 */ u8 *unk50;
     u8 pad54[0x19AC];
-    /* 1A00 */ void *unk1A00;
+    /* 1A00 */ void *seasonPracticeMen;
     u8 pad1A04[0xC];
 } SeasonPracticeScene;
 #pragma cplusplus on
@@ -288,7 +288,7 @@ s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
+static inline void V10_6A71B0(V6A71B0 *self, s32 n) { self->v10(n); }
 #pragma cplusplus reset
 #define I(o) (*(s32 *)(((u8 *)self_) + (o)))
 #define LST (((u8 *)self_) + *(s32 *)(((u8 *)self_) + 0x1944) * 0x18 + 0x9E4)
@@ -1356,7 +1356,7 @@ void SeasonPracticeScene_Init(u8 *self) {
             (struct VObjDel44E4D4 *)((void *(*)(void *, void *, void *))SeasonPracticeModel_New)(self + 0x60, ((void *(*)(void *))SeasonPracticeNodeHolder_Get)(self + 0x44), other));
     }
     ((void (*)(void *))SeasonPracticeModel_DressStandardCoach)(SeasonPracticeModelHolder_Access(self + 0x19FC));
-    ((SeasonPracticeScene *)self)->unk1A00 = ((void *(*)(void *))SeasonPracticeMen_New)(self);
+    ((SeasonPracticeScene *)self)->seasonPracticeMen = ((void *(*)(void *))SeasonPracticeMen_New)(self);
     {
         void *q;
         d = ((s32 (*)(void *))SeasonPracticeModelHolder_Get)(self + 0x19FC);
@@ -1364,7 +1364,7 @@ void SeasonPracticeScene_Init(u8 *self) {
         bb = ((s32 (*)(void *))SeasonPracticeModelHolder_Get)(self + 0x19F4);
         aa = ((s32 (*)(void *))SeasonPracticeModelHolder_Get)(self + 0x19F0);
         q = (void *)Scene_GetCamera(*(void **)(((SeasonPracticeScene *)self)->unk50 + 0xC), 0);
-        ((void (*)(void *, void *, s32, s32, s32, s32))SeasonPracticeMen_SetModels)(((SeasonPracticeScene *)self)->unk1A00, q, aa, bb, c, d);
+        ((void (*)(void *, void *, s32, s32, s32, s32))SeasonPracticeMen_SetModels)(((SeasonPracticeScene *)self)->seasonPracticeMen, q, aa, bb, c, d);
     }
     SeasonPracticeCamera_ShowPractice(self + 0x38, 0, 0);
     SeasonPracticeScene_UseCamera(self);
@@ -1372,16 +1372,17 @@ void SeasonPracticeScene_Init(u8 *self) {
 #pragma use_lmw_stmw reset
 
 void SeasonPracticeScene_UseCamera(void *arg0) {
+    SeasonPracticeScene *self = (SeasonPracticeScene *)arg0;
     void *p;
-    SeasonPracticeMen_SetView(((SeasonPracticeScene *)arg0)->unk1A00);
-    p = Scene_GetCamera(M2C_FIELD((void *)((SeasonPracticeScene *)arg0)->unk50, void **, 0xC), 0);
+    SeasonPracticeMen_SetView(self->seasonPracticeMen);
+    p = Scene_GetCamera(M2C_FIELD((void *)self->unk50, void **, 0xC), 0);
     CameraDirector_UseCamera(Stadium_Get(), p);
 }
 
-void SeasonPracticeScene_ShowPractice(void *arg0, void *arg1, void *arg2) {
+void SeasonPracticeScene_ShowPractice(SeasonPracticeScene *self, void *arg1, void *arg2) {
     SeasonPractice_GetKind((s32)arg1);
-    SeasonPracticeMen_SetPractice(((SeasonPracticeScene *)arg0)->unk1A00, (s32)(SeasonPracticeCamera_ShowPractice((u8 *)arg0 + 0x38, arg1, arg2)));
-    SeasonPracticeScene_UseCamera(arg0);
+    SeasonPracticeMen_SetPractice(self->seasonPracticeMen, (s32)(SeasonPracticeCamera_ShowPractice((u8 *)self + 0x38, arg1, arg2)));
+    SeasonPracticeScene_UseCamera(self);
 }
 extern s32 PackedPlayer_GetBattingForm(void *);
 extern s32 PackedPlayer_GetPitchingForm(void *);
@@ -1396,28 +1397,28 @@ void SeasonPracticeScene_ShowPlayer(u8 *self, u8 idx, s32 id, s32 kind, u16 val)
     void *p;
     SeasonModel_ShowPlayer(SeasonPracticeModelHolder_Access(self + idx * 4 + 0x19F0), (void *)id, kind);
     p = PlayerTable_GetById((void *)id);
-    SeasonPracticeMen_SetPlayer(((SeasonPracticeScene *)self)->unk1A00, idx, id);
+    SeasonPracticeMen_SetPlayer(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, id);
     if ((u32)(kind - 0x53) <= 0x16) {
-        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->unk1A00, idx, PackedPlayer_GetPitchingForm(p));
+        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, PackedPlayer_GetPitchingForm(p));
     }
     switch (SeasonPractice_GetKind(kind)) {
     case 0:
-        SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->unk1A00, idx, PackedPlayer_GetBattingForm(p));
+        SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, PackedPlayer_GetBattingForm(p));
         break;
     case 2:
     case 3:
     case 4:
-        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->unk1A00, idx, PackedPlayer_GetPitchingForm(p));
+        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, PackedPlayer_GetPitchingForm(p));
         break;
     case 7:
-        if (kind == 0x46) SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->unk1A00, idx, PackedPlayer_GetPitchingForm(p));
+        if (kind == 0x46) SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, PackedPlayer_GetPitchingForm(p));
         break;
     case 8:
-        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->unk1A00, idx, val);
+        SeasonPracticeMen_SetPitchingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, val);
         break;
     case 6:
-        if (kind == 0x45) SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->unk1A00, idx, PackedPlayer_GetBattingForm(p));
-        else SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->unk1A00, idx, val);
+        if (kind == 0x45) SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, PackedPlayer_GetBattingForm(p));
+        else SeasonPracticeMen_SetBattingForm(((SeasonPracticeScene *)self)->seasonPracticeMen, idx, val);
         break;
     }
 }

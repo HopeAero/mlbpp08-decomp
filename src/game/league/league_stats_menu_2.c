@@ -576,8 +576,8 @@ extern "C" void LeagueTableNumberCell_SetEra(O3A *arg0, u16 arg1);
 extern "C" void *LeagueTableRecordCell_Destroy(void *arg0, s32 arg1);
 extern "C" void LeagueTableRecordCell_SetRecord(O3A *arg0, s32 arg1, s32 arg2);
 extern "C" void *LeagueTableGapCell_Destroy(O3A *arg0, s32 arg1);
-extern "C" void LeagueTableGapCell_SetGamesBehind(u8 *arg0);
-extern "C" void LeagueTableGapCell_SetMagicNumber(u8 *arg0, s32 arg1);
+extern "C" void LeagueTableGapCell_SetGamesBehind(LeagueTableGapCell *);
+extern "C" void LeagueTableGapCell_SetMagicNumber(LeagueTableGapCell *, s32 arg1);
 extern "C" void LeagueTableCell_SetEra(void);
 extern "C" void LeagueTableCell_SetAverage(void);
 extern "C" void LeagueTableCell_SetPercentage(void);
@@ -1068,15 +1068,15 @@ extern "C" void LeagueTableGapCell_Build(O3A *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 
-void LeagueTableGapCell_SetGamesBehind(u8 *arg0) {
-    if (((LeagueTableGapCell *)arg0)->unkE0 == 2) {
-        NumberText_SetDecimalOrBlank(((LeagueTableGapCell *)arg0)->unkE8, 1);
+void LeagueTableGapCell_SetGamesBehind(LeagueTableGapCell *self) {
+    if (self->unkE0 == 2) {
+        NumberText_SetDecimalOrBlank(self->unkE8, 1);
     }
 }
 
-void LeagueTableGapCell_SetMagicNumber(u8 *arg0, s32 arg1) {
-    if (((LeagueTableGapCell *)arg0)->unkE0 == 1) {
-        NumberText_SetValue((void *)(((LeagueTableGapCell *)arg0)->unkE8), arg1, 1, 0);
+void LeagueTableGapCell_SetMagicNumber(LeagueTableGapCell *self, s32 arg1) {
+    if (self->unkE0 == 1) {
+        NumberText_SetValue((void *)(self->unkE8), arg1, 1, 0);
     }
 }
 

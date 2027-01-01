@@ -27,7 +27,7 @@ typedef struct CutIn {
     /* 00050 */ void *unk50;
     /* 00054 */ void *unk54;
     u8 pad58[0x80];
-    /* 000D8 */ s32 unkD8;
+    /* 000D8 */ s32 isAsked;
     /* 000DC */ s32 unkDC;
     u8 padE0[0x173C8];
     /* 174A8 */ s32 unk174A8;
@@ -242,7 +242,7 @@ extern "C" {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
-static inline void Call981D8(u8 *p, s32 a, s32 b) { ((V981D8 *)p)->v0C0(a, b); }
+static inline void Call981D8(V981D8 *self, s32 a, s32 b) { self->v0C0(a, b); }
 #pragma cplusplus reset
 
 #pragma always_inline reset
@@ -265,14 +265,14 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B338(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B338(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B73C(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
@@ -290,8 +290,8 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
-static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
+static inline void V10_9BBF0(V9BBF0 *self, int a) { self->v10(a); }
+static inline void V44_9BBF0(V9BBF0 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 
 #pragma opt_optimizecontrolflow reset
@@ -304,8 +304,8 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
-static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
+static inline void V10_9BFB4(V9BFB4 *self, int a) { self->v10(a); }
+static inline void V44_9BFB4(V9BFB4 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 #pragma cplusplus off
 
@@ -338,8 +338,8 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
-static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
+static inline void vis9DE48(V9DE48 *self, int v) { self->vf10(v); }
+static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus reset
 
 #pragma inline_depth(8)
@@ -390,7 +390,7 @@ extern "C" {
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus on
-static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
+static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 #pragma push
 #pragma inline_depth(8)
@@ -419,16 +419,16 @@ void *CutIn_New(void *arg0) {
 
 extern void *gCutIn[2];
 /* Asks for one of the titles: home run, grand slam and so on. */
-void CutIn_SetKind(void *arg0, s32 arg1) {
-    ((CutIn *)arg0)->unkD8 = arg1;
-    ((CutIn *)arg0)->unkDC = 0;
+void CutIn_SetKind(CutIn *self, s32 arg1) {
+    self->isAsked = arg1;
+    self->unkDC = 0;
 }
 
 void CutIn_FreeScene(void *);
 void FileLoader_ReleaseList(void *, s32);
 /* Tells whether a 3D title has been asked for or is being shown. */
-s32 CutIn_IsAsked(void *arg0) {
-    return ((CutIn *)arg0)->unkD8 != 0;
+s32 CutIn_IsAsked(CutIn *self) {
+    return self->isAsked != 0;
 }
 
 s32 fn_1_A1C48(void *arg0) {
@@ -450,11 +450,12 @@ extern "C" void CutIn_Update(void *arg0) {
 #pragma cplusplus reset
 /* Frees the 3D title and its files. */
 void CutIn_Release(u8 *arg0) {
-    CutIn_FreeScene(arg0);
-    if (((CutIn *)arg0)->unk48 != 0) {
-        FileLoader_ReleaseList(Engine_GetFiles(), ((CutIn *)arg0)->unk174A8);
-        ((CutIn *)arg0)->unk48 = 0;
-        *(s32 *)(arg0 + 0x174A8) = 0;
+    CutIn *self = (CutIn *)arg0;
+    CutIn_FreeScene((u8 *)self);
+    if (self->unk48 != 0) {
+        FileLoader_ReleaseList(Engine_GetFiles(), self->unk174A8);
+        self->unk48 = 0;
+        *(s32 *)((u8 *)self + 0x174A8) = 0;
     }
 }
 #pragma dont_inline off
@@ -843,7 +844,7 @@ void CutIn_UnpackCurves(CutIn_A1BA4 *self) {
 
 extern s32 FileLoader_RequestList(void *, const s32 *);
 extern s32 FileLoader_AreLoaded(void *, const s32 *);
-void CutIn_WaitForKind(u8 *arg0);
+void CutIn_WaitForKind(CutIn *);
 Vec3i stateBuild_A1BA4 = { 0, -1, (s32)CutIn_WaitForKind };
 /* Loads the two files of the 3D title. */
 void CutIn_UpdateLoading(u8 *arg0) {
@@ -937,13 +938,13 @@ int CutIn_IsLoaded(u8 *arg0) {
 
 Vec3i statePlay_A1BA4 = { 0, -1, (s32)CutIn_Play };
 /* Waits until a title is asked for and builds its scene. */
-void CutIn_WaitForKind(u8 *arg0) {
-    if (((CutIn *)arg0)->unkD8 != 0) {
-        if (CutIn_Build((struct CutIn_A1BA4 *)arg0) == 0) {
-            CutIn_FreeScene(arg0);
+void CutIn_WaitForKind(CutIn *self) {
+    if (self->isAsked != 0) {
+        if (CutIn_Build((struct CutIn_A1BA4 *)((u8 *)self)) == 0) {
+            CutIn_FreeScene((u8 *)self);
         } else {
-            *(Vec3i *)(arg0 + 0x38) = statePlay_A1BA4;
-            ((CutIn *)arg0)->unk44 = 0;
+            *(Vec3i *)((u8 *)self + 0x38) = statePlay_A1BA4;
+            self->unk44 = 0;
         }
     }
 }

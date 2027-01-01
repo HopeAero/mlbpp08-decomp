@@ -1697,9 +1697,6 @@ extern "C" void *fn_1_D95F0(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 void *lbl_1_data_14CC0[3] = { 0, 0, (void *)FileSet_Destroy };
 void *lbl_1_data_14CCC[3] = { 0, 0, (void *)FileList_Destroy };

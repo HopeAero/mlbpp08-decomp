@@ -46,7 +46,7 @@ extern s32 gSuccessPhase;
 struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern u8 lbl_1_bss_BA58[];
 
@@ -295,9 +295,9 @@ extern "C" f32 Fade_GetOpacity(void);
 #pragma cplusplus reset
 
 extern void* SuccessMain_Destroy(void* arg0, int arg1);
-extern void SuccessMain_ForgetChild(void *arg0, void *arg1);
+extern void SuccessMain_ForgetChild(SuccessMain *, void *arg1);
 extern void SuccessMain_Release(void);
-extern void SuccessMain_Update(void *arg0);
+extern void SuccessMain_Update(SuccessMain *);
 
 #pragma dont_inline on
 
@@ -404,14 +404,14 @@ void* SuccessMain_Destroy(void* arg0, int arg1) {
 }
 
 /* Forgets the screen it opened when that one closes. */
-void SuccessMain_ForgetChild(void *arg0, void *arg1) {
+void SuccessMain_ForgetChild(SuccessMain *self, void *arg1) {
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (Task_GetCaller() == ((SuccessMain *)arg0)->unk60) {
-            ((SuccessMain *)arg0)->unk60 = 0;
+        if (Task_GetCaller() == self->unk60) {
+            self->unk60 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 extern f32 Fade_GetOpacity(void);
@@ -421,9 +421,9 @@ extern s32 Fade_StartUncover(void);
 extern void SuccessMain_ShowAbilityPlate(void *);
 extern void SuccessMain_StartIntro(void *, u8);
 extern const s32 lbl_1_rodata_172E8[];
-extern s32 SuccessMain_StartEntry(void *);
+extern s32 SuccessMain_StartEntry(SuccessMain *);
 extern s32 SuccessMain_RunWeek(void *);
-extern s32 SuccessMain_UpdateExit(void *);
+extern s32 SuccessMain_UpdateExit(SuccessMain *);
 extern void SuccessMain_HideAbilityPlate();
 extern void SuccessMain_GoToMatch();
 extern int SuccessMain_Close(void *);
@@ -434,37 +434,37 @@ extern "C" s32 SuccessMain_RunMenu(u8 *p);
 struct V1C1D68 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28(); };
 #pragma cplusplus reset
 /* Takes the main screen of Success through its steps. */
-void SuccessMain_Update(void *arg0) {
-    switch (((SuccessMain *)arg0)->unk35) {
+void SuccessMain_Update(SuccessMain *self) {
+    switch (self->unk35) {
     case 1:
-        if ((u32)SuccessMain_StartEntry(arg0) == 1) ((struct V1D3C0C *)arg0)->vf1C(3);
+        if ((u32)SuccessMain_StartEntry(self) == 1) ((struct V1D3C0C *)self)->vf1C(3);
         break;
     case 3:
-        if ((u32)SuccessMain_RunWeek(arg0) == 1) {
+        if ((u32)SuccessMain_RunWeek(self) == 1) {
             lbl_1_bss_BA58[0x138] |= 0x40;
-            *((u8 *)arg0 + 0x319) = 0;
-            ((struct V1D3C0C *)arg0)->vf1C(4);
+            *((u8 *)self + 0x319) = 0;
+            ((struct V1D3C0C *)self)->vf1C(4);
         }
         break;
     case 4:
-        if ((u32)SuccessMain_UpdateExit(arg0) == 1) ((struct V1D3C0C *)arg0)->vf1C(5);
+        if ((u32)SuccessMain_UpdateExit(self) == 1) ((struct V1D3C0C *)self)->vf1C(5);
         break;
     case 5:
-        if ((u32)SuccessMain_Close(arg0) == 1) ((struct V1D3C0C *)arg0)->vf1C(6);
+        if ((u32)SuccessMain_Close(self) == 1) ((struct V1D3C0C *)self)->vf1C(6);
         break;
     }
 }
 
 #pragma cplusplus on
 /* Builds the main screen and decides if a scene goes first. */
-s32 SuccessMain_StartEntry(void *arg0) {
-    if (SuccessStage_IsReady(((SuccessMain *)arg0)->unk5C) == 0) {
+s32 SuccessMain_StartEntry(SuccessMain *self) {
+    if (SuccessStage_IsReady(self->unk5C) == 0) {
         return 0;
     }
-    SuccessMap_Show(((SuccessMain *)arg0)->unk5C, 0);
-    SuccessDate_Show((u8 *)((SuccessMain *)arg0)->unk5C);
-    SuccessMain_Build(arg0);
-    SuccessMain_ShowAbilityPlate(arg0);
+    SuccessMap_Show(self->unk5C, 0);
+    SuccessDate_Show((u8 *)self->unk5C);
+    SuccessMain_Build(self);
+    SuccessMain_ShowAbilityPlate(self);
     if ((*(const f32 *)lbl_1_rodata_172E8) != Fade_GetOpacity()) {
         Fade_SetFrames(30);
         Fade_StartTo((*(const f32 *)lbl_1_rodata_172E8));
@@ -473,11 +473,11 @@ s32 SuccessMain_StartEntry(void *arg0) {
     }
     if (((struct Flags1BC *)&lbl_1_bss_BA58[0x139])->b1) {
         ((struct Flags1BC *)&lbl_1_bss_BA58[0x139])->b1 = 0;
-        SuccessMain_StartIntro(arg0, 1);
+        SuccessMain_StartIntro(self, 1);
     } else if ((lbl_1_bss_BA58[0x139] >> 2) & 1) {
-        SuccessMain_StartIntro(arg0, 4);
+        SuccessMain_StartIntro(self, 4);
     } else {
-        SuccessMain_StartIntro(arg0, 0);
+        SuccessMain_StartIntro(self, 0);
     }
     lbl_1_bss_BA58[0x138] |= 4;
     ((struct Flags1BC *)&lbl_1_bss_BA58[0x138])->b1 = 0;
@@ -622,31 +622,31 @@ extern "C" s32 SuccessMain_RunWeek(void *arg0) {
 
 #pragma cplusplus reset
 /* Takes the main screen away. */
-s32 SuccessMain_UpdateExit(void *arg0) {
-    if (((SuccessMain *)arg0)->unk319 == 0) {
-        SuccessMap_HideAtExit(((SuccessMain *)arg0)->unk5C, 0);
-        ((SuccessMain *)arg0)->unk319 += 1;
-    } else if (((SuccessMain *)arg0)->unk319 == 1) {
-        if (SuccessStage_GetFade(((SuccessMain *)arg0)->unk5C) == 0) {
-            SuccessDate_Hide((u8 *)((SuccessMain *)arg0)->unk5C);
-            SuccessMain_HideAbilityPlate(arg0);
-            ((SuccessMain *)arg0)->unk319 += 1;
+s32 SuccessMain_UpdateExit(SuccessMain *self) {
+    if (self->unk319 == 0) {
+        SuccessMap_HideAtExit(self->unk5C, 0);
+        self->unk319 += 1;
+    } else if (self->unk319 == 1) {
+        if (SuccessStage_GetFade(self->unk5C) == 0) {
+            SuccessDate_Hide((u8 *)self->unk5C);
+            SuccessMain_HideAbilityPlate(self);
+            self->unk319 += 1;
         }
     }
     {
-        s32 r = SuccessMain_UpdateParts(arg0);
-        if (((SuccessMain *)arg0)->unk319 >= 2 && r == 0) {
+        s32 r = SuccessMain_UpdateParts(self);
+        if (self->unk319 >= 2 && r == 0) {
             if ((s16)gSuccessCommand == 8) {
                 gSuccessPhase = 8;
             }
             if (((lbl_1_bss_BA58[0x139] >> 2) & 1) != 0) {
-                SuccessMain_GoToMatch(arg0);
+                SuccessMain_GoToMatch(self);
             }
-            SuccessMain_Close(arg0);
+            SuccessMain_Close(self);
             return 1;
         }
     }
-    ((struct V1C1D68 *)arg0)->vf28();
+    ((struct V1C1D68 *)self)->vf28();
     return 0;
 }
 
@@ -698,51 +698,53 @@ void SuccessMain_GoToMatch(void) {
 
 /* Starts a scene to be seen before the player can choose. */
 void SuccessMain_StartIntro(void *arg0, u8 arg1) {
-    ((SuccessMain *)arg0)->unk340 = arg1;
-    ((SuccessMain *)arg0)->unk341 = 0;
-    SuccessMain_HideCursor(arg0);
+    SuccessMain *self = (SuccessMain *)arg0;
+    self->unk340 = arg1;
+    self->unk341 = 0;
+    SuccessMain_HideCursor(self);
 }
 
 /* Plays the scene that goes before the choice, such as the congratulations at the end. */
 s32 SuccessMain_RunIntro(u8 *p) {
+    SuccessMain *self = (SuccessMain *)p;
     void* SuccessCongrats_Get(void);
     void *SuccessCongrats_Open(void *arg0, void *arg1, u8 arg2);
-    if ((s8)((SuccessMain *)p)->unk340 == 1) {
-        if ((s8)((SuccessMain *)p)->unk341 == 0) {
-            ((s32 (*)())SuccessStage_PlayEvent)(((SuccessMain *)p)->unk5C, 0x309);
-            ((SuccessMain *)p)->unk341++;
+    if ((s8)self->unk340 == 1) {
+        if ((s8)self->unk341 == 0) {
+            ((s32 (*)())SuccessStage_PlayEvent)(self->unk5C, 0x309);
+            self->unk341++;
         } else if (((s32 (*)())SuccessTalk_Get)() == 0) {
             Success_PlayMusic();
-            ((SuccessMain *)p)->unk340 = 0;
+            self->unk340 = 0;
         }
-    } else if ((s8)((SuccessMain *)p)->unk340 == 2) {
-        ((SuccessMain *)p)->unk340 = 0;
-    } else if ((s8)((SuccessMain *)p)->unk340 == 3) {
-        if ((s32)((SuccessMain *)p)->unk318 != 1 || ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD) == 0) {
-            ((SuccessMain *)p)->unk340 = 0;
+    } else if ((s8)self->unk340 == 2) {
+        self->unk340 = 0;
+    } else if ((s8)self->unk340 == 3) {
+        if ((s32)self->unk318 != 1 || ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD) == 0) {
+            self->unk340 = 0;
             return 0;
         }
-        if ((s8)((SuccessMain *)p)->unk341 == 0) {
-            SuccessMain_HideParts(p);
-            ((s32 (*)())SuccessMain_HideAbilityPlate)(p);
-            *(s32 *)(p + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)(p, ((MatchState *)gMatch)->unk1A0AC + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
-            ((SuccessMain *)p)->unk341++;
+        if ((s8)self->unk341 == 0) {
+            SuccessMain_HideParts((u8 *)self);
+            ((s32 (*)())SuccessMain_HideAbilityPlate)((u8 *)self);
+            *(s32 *)((u8 *)self + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)((u8 *)self, gMatch->unk1A0AC + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
+            self->unk341++;
         } else if (SuccessCongrats_Get() == 0) {
-            ((SuccessMain *)p)->unk340 = 0;
+            self->unk340 = 0;
         }
-    } else if ((s8)((SuccessMain *)p)->unk340 == 4) {
-        if ((s8)((SuccessMain *)p)->unk341 == 0) {
+    } else if ((s8)self->unk340 == 4) {
+        if ((s8)self->unk341 == 0) {
             Success_PlayMusic();
-            ((s32 (*)())SuccessStage_PlayEvent)(((SuccessMain *)p)->unk5C, 1);
-            ((SuccessMain *)p)->unk341++;
+            ((s32 (*)())SuccessStage_PlayEvent)(self->unk5C, 1);
+            self->unk341++;
         } else if (((s32 (*)())SuccessTalk_Get)() == 0) {
-            ((SuccessMain *)p)->unk340 = 0;
+            self->unk340 = 0;
         }
     } else {
-        ((SuccessMain *)p)->unk340 = 0;
+        self->unk340 = 0;
     }
-    SuccessMain_UpdateParts(p);
-    SuccessMain_UpdateWeekPicture(p);
+    SuccessMain_UpdateParts((u8 *)self);
+    SuccessMain_UpdateWeekPicture((u8 *)self);
     return 0;
 }
 
@@ -751,7 +753,7 @@ s32 SuccessMain_RunIntro(u8 *p) {
 s32 SuccessMain_RunMenu(u8 *p) {
     void SuccessMain_ShowPlaceOnMap(u8 *arg0);
     void SuccessMain_ListCommands(u8 *p);
-    s32 SuccessMain_RunCommand(u8 *arg0);
+    s32 SuccessMain_RunCommand(SuccessMain *);
     s32 SuccessMain_ReadButtons(struct V1C2EBC *arg0);
     typedef struct { u8 a : 1; u8 b : 1; u8 c : 4; u8 d : 1; u8 e : 1; } F;
     if (((SuccessMain *)p)->unk319 == 0) {
@@ -810,13 +812,13 @@ s32 SuccessMain_RunMenu(u8 *p) {
 }
 
 /* Tells which menu is open: none, the main one, training or the others. */
-int SuccessMain_GetMenuKind(u8 *arg0) {
+int SuccessMain_GetMenuKind(SuccessMain *self) {
     int result = 0;
-    if ((((SuccessMain *)arg0)->unk31B >> 7) & 1) {
-        if (((SuccessMain *)arg0)->unk300 == 0) {
+    if ((self->unk31B >> 7) & 1) {
+        if (self->unk300 == 0) {
             result = 1;
         } else {
-            if (*(s8 *)(arg0 + ((SuccessMain *)arg0)->unk301 * 12 + 0x198) == 2)
+            if (*(s8 *)((u8 *)self + self->unk301 * 12 + 0x198) == 2)
                 result = 2;
             else
                 result = 3;
@@ -885,7 +887,7 @@ void SuccessMain_ListSubcommands(u8 * arg0_) {
 }
 /* Decides which places can be visited this week, partly by chance. */
 void SuccessMain_PickOutings(void *arg0) {
-    void SuccessMain_AddOuting(u8 *arg0, s32 arg1);
+    void SuccessMain_AddOuting(SuccessMain *, s32 arg1);
     typedef struct { u8 a : 3, b : 1, c : 4; } B8;
     typedef struct { u8 a[0x304]; s8 x304; u8 b[7]; s32 x30C; } S;
     S *p = (S *)arg0;
@@ -1009,17 +1011,17 @@ void SuccessMain_InitCommand(void *arg0, void *arg1, s32 arg2)
 
 #pragma dont_inline on
 /* Adds a place to go to this week's list. */
-void SuccessMain_AddOuting(u8 *arg0, s32 arg1) {
+void SuccessMain_AddOuting(SuccessMain *self, s32 arg1) {
     extern u8 lbl_1_bss_BA58[232];
     extern void SuccessMain_InitCommand(void *, void *, s32);
     u8 n;
     u32 mask;
-    (lbl_1_bss_BA58 + (s8)((SuccessMain *)arg0)->unk304)[0x109] = arg1;
-    mask = 1 << SuccessMain_GetCommandPlace(arg0, arg1);
-    n = ((SuccessMain *)arg0)->unk304;
-    ((SuccessMain *)arg0)->unk30C |= mask;
-    ((SuccessMain *)arg0)->unk304 = n + 1;
-    SuccessMain_InitCommand(arg0, arg0 + (s8)n * 0xC + 0x1F8, arg1);
+    (lbl_1_bss_BA58 + (s8)self->unk304)[0x109] = arg1;
+    mask = 1 << SuccessMain_GetCommandPlace((u8 *)self, arg1);
+    n = self->unk304;
+    self->unk30C |= mask;
+    self->unk304 = n + 1;
+    SuccessMain_InitCommand((u8 *)self, (u8 *)self + (s8)n * 0xC + 0x1F8, arg1);
 }
 
 extern s32 Input_IsLogHeld(void);
@@ -1146,22 +1148,24 @@ extern "C" s32 SuccessMain_GoBack(V1C2EBC *arg0) {
 #pragma dont_inline reset
 /* Goes back from the choices to the main commands. */
 s32 SuccessMain_CloseSubmenu(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     void SuccessMain_ShowPlaceOnMap(u8 *);
     Sound_Post(0x1002);
-    ((SuccessMain *)arg0)->unk40 = (u8)((SuccessMain *)arg0)->unk301;
-    arg0[0x300] = 0;
-    SuccessMain_SlideIcons(arg0, 5);
-    SuccessMain_ShowPlaceOnMap(arg0);
+    self->unk40 = (u8)self->unk301;
+    ((u8 *)self)[0x300] = 0;
+    SuccessMain_SlideIcons((u8 *)self, 5);
+    SuccessMain_ShowPlaceOnMap((u8 *)self);
     return 0;
 }
 
 /* Moves the map to the place of the marked command. */
 void SuccessMain_ShowPlaceOnMap(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     extern void SuccessMain_MarkMiniMapPlace(u8 *);
-    if ((s32)(u8)((SuccessMain *)arg0)->unk300 == 1) {
-        SuccessMain_MarkMiniMapPlace(arg0);
+    if ((s32)(u8)self->unk300 == 1) {
+        SuccessMain_MarkMiniMapPlace((u8 *)self);
     }
-    SuccessMap_CenterOn(((SuccessMain *)arg0)->unk5C, 0, SuccessMain_GetMarkedPlace(arg0));
+    SuccessMap_CenterOn(self->unk5C, 0, SuccessMain_GetMarkedPlace((u8 *)self));
 }
 
 /* Gives the place on the map of the marked command. */
@@ -1175,11 +1179,12 @@ namespace q1C306C { extern "C" struct G1C306C lbl_1_bss_BA58; }
 
 /* Gives the command under the cursor. */
 s32 SuccessMain_GetMarkedCommand(u8 *arg0) {
+    SuccessMain *self = (SuccessMain *)arg0;
     s8 *p;
-    if (((SuccessMain *)arg0)->unk300 == 0) {
-        p = (s8 *)(arg0 + (s8)((SuccessMain *)arg0)->unk40 * 0xC + 0x198);
+    if (self->unk300 == 0) {
+        p = (s8 *)((u8 *)self + (s8)self->unk40 * 0xC + 0x198);
     } else {
-        p = (s8 *)(arg0 + (s8)((SuccessMain *)arg0)->unk40 * 0xC + 0x1F8);
+        p = (s8 *)((u8 *)self + (s8)self->unk40 * 0xC + 0x1F8);
     }
     return *p;
 }
@@ -1190,45 +1195,45 @@ extern void *SuccessBoostMenu_Open(void *, void *);
 #pragma dont_inline on
 
 /* Carries out the chosen command: train, go out, raise abilities, items, gear, data or settings. */
-extern "C" s32 SuccessMain_RunCommand(u8 *arg0) {
+extern "C" s32 SuccessMain_RunCommand(SuccessMain *self) {
     switch (*(s16 *)&gSuccessCommand) {
     default:
         return 1;
     case 4:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            SuccessMain_HideParts(arg0);
-            ((void (*)(void *))SuccessMain_HideAbilityPlate)(arg0);
-            ((SuccessMain *)arg0)->unk60 = SuccessBoostMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(((SuccessMain *)arg0)->unk5C)));
+        if (self->unk31A == 0) {
+            SuccessMain_HideParts((u8 *)self);
+            ((void (*)(void *))SuccessMain_HideAbilityPlate)((u8 *)self);
+            self->unk60 = SuccessBoostMenu_Open((u8 *)self, (void *)(SuccessStage_GetFaceLayer(self->unk5C)));
         } else if (SuccessBoostMenu_Get() == 0) {
-            SuccessMain_ShowParts(arg0);
-            SuccessMain_ShowAbilityPlate(arg0);
+            SuccessMain_ShowParts((u8 *)self);
+            SuccessMain_ShowAbilityPlate((u8 *)self);
             return 1;
         }
         break;
     case 5:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            SuccessMain_HideParts(arg0);
-            ((SuccessMain *)arg0)->unk60 = SuccessItemMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(((SuccessMain *)arg0)->unk5C)), 0);
+        if (self->unk31A == 0) {
+            SuccessMain_HideParts((u8 *)self);
+            self->unk60 = SuccessItemMenu_Open((u8 *)self, (void *)(SuccessStage_GetFaceLayer(self->unk5C)), 0);
         } else if (SuccessItemMenu_Get() == 0) {
-            SuccessMain_ShowParts(arg0);
+            SuccessMain_ShowParts((u8 *)self);
             return 1;
         }
         break;
     case 6:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            SuccessMain_HideParts(arg0);
-            ((SuccessMain *)arg0)->unk60 = SuccessEquipMenu_Open(arg0, (void *)(SuccessStage_GetFaceLayer(((SuccessMain *)arg0)->unk5C)));
+        if (self->unk31A == 0) {
+            SuccessMain_HideParts((u8 *)self);
+            self->unk60 = SuccessEquipMenu_Open((u8 *)self, (void *)(SuccessStage_GetFaceLayer(self->unk5C)));
         } else if (SuccessEquipMenu_Get() == 0) {
-            SuccessMain_ShowParts(arg0);
+            SuccessMain_ShowParts((u8 *)self);
             return 1;
         }
         break;
     case 7:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            SuccessMain_HideParts(arg0);
-            ((SuccessMain *)arg0)->unk60 = SuccessDataMenu_Open(arg0, SuccessStage_GetScreenLayer(((SuccessMain *)arg0)->unk5C));
+        if (self->unk31A == 0) {
+            SuccessMain_HideParts((u8 *)self);
+            self->unk60 = SuccessDataMenu_Open((u8 *)self, SuccessStage_GetScreenLayer(self->unk5C));
         } else if (SuccessDataMenu_Get() == 0) {
-            SuccessMain_ShowParts(arg0);
+            SuccessMain_ShowParts((u8 *)self);
             return 1;
         }
         break;
@@ -1239,42 +1244,42 @@ extern "C" s32 SuccessMain_RunCommand(u8 *arg0) {
     case 10: case 11:
         return 1;
     case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            q1C306C::lbl_1_bss_BA58.no = SuccessMain_GetCommandPlace(arg0, *(s16 *)&gSuccessCommand);
+        if (self->unk31A == 0) {
+            q1C306C::lbl_1_bss_BA58.no = SuccessMain_GetCommandPlace((u8 *)self, *(s16 *)&gSuccessCommand);
             q1C306C::lbl_1_bss_BA58.kind = lbl_1_data_463D0[*(s16 *)&gSuccessCommand - 12];
-            SuccessWipe_Start((u8 *)((SuccessMain *)arg0)->unk5C, q1C306C::lbl_1_bss_BA58.used[(s8)q1C306C::lbl_1_bss_BA58.no] != 0 ? 5 : 2);
-        } else if (((SuccessMain *)arg0)->unk31A == 1) {
-            if (SuccessWipe_GetStep(*(s8 **)(arg0 + 0x5C)) <= 0) {
-                arg0[0x31A]++;
+            SuccessWipe_Start((u8 *)self->unk5C, q1C306C::lbl_1_bss_BA58.used[(s8)q1C306C::lbl_1_bss_BA58.no] != 0 ? 5 : 2);
+        } else if (self->unk31A == 1) {
+            if (SuccessWipe_GetStep(*(s8 **)((u8 *)self + 0x5C)) <= 0) {
+                ((u8 *)self)[0x31A]++;
             }
-        } else if (((SuccessMain *)arg0)->unk31A == 2) {
-            SuccessDate_Hide((u8 *)((SuccessMain *)arg0)->unk5C);
-            ((SuccessMain *)arg0)->unk60 = SuccessTraining_Open(arg0);
-            arg0[0x31A]++;
+        } else if (self->unk31A == 2) {
+            SuccessDate_Hide((u8 *)self->unk5C);
+            self->unk60 = SuccessTraining_Open((u8 *)self);
+            ((u8 *)self)[0x31A]++;
         } else if (SuccessTraining_Get() == 0) {
-            SuccessDate_Show((u8 *)((SuccessMain *)arg0)->unk5C);
-            return SuccessMain_SpendCommand(arg0);
+            SuccessDate_Show((u8 *)self->unk5C);
+            return SuccessMain_SpendCommand((u8 *)self);
         }
         break;
     case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32:
-        if (((SuccessMain *)arg0)->unk31A == 0) {
-            q1C306C::lbl_1_bss_BA58.no = SuccessMain_GetCommandPlace(arg0, *(s16 *)&gSuccessCommand);
-            SuccessWipe_Start((u8 *)((SuccessMain *)arg0)->unk5C, q1C306C::lbl_1_bss_BA58.used[(s8)q1C306C::lbl_1_bss_BA58.no] != 0 ? 4 : 1);
-        } else if (((SuccessMain *)arg0)->unk31A == 1) {
-            if (SuccessWipe_GetStep(*(s8 **)(arg0 + 0x5C)) <= 0) {
-                arg0[0x31A]++;
+        if (self->unk31A == 0) {
+            q1C306C::lbl_1_bss_BA58.no = SuccessMain_GetCommandPlace((u8 *)self, *(s16 *)&gSuccessCommand);
+            SuccessWipe_Start((u8 *)self->unk5C, q1C306C::lbl_1_bss_BA58.used[(s8)q1C306C::lbl_1_bss_BA58.no] != 0 ? 4 : 1);
+        } else if (self->unk31A == 1) {
+            if (SuccessWipe_GetStep(*(s8 **)((u8 *)self + 0x5C)) <= 0) {
+                ((u8 *)self)[0x31A]++;
             }
-        } else if (((SuccessMain *)arg0)->unk31A == 2) {
-            SuccessStage_PlayEvent(((SuccessMain *)arg0)->unk5C, (void *)0x1A3);
-            arg0[0x31A]++;
+        } else if (self->unk31A == 2) {
+            SuccessStage_PlayEvent(self->unk5C, (void *)0x1A3);
+            ((u8 *)self)[0x31A]++;
         } else if (SuccessTalk_Get() == 0) {
             Success_PlayMusic();
-            return SuccessMain_SpendCommand(arg0);
+            return SuccessMain_SpendCommand((u8 *)self);
         }
         break;
     }
-    if (*(s8 *)(arg0 + 0x31A) == 0) {
-        arg0[0x31A]++;
+    if (*(s8 *)((u8 *)self + 0x31A) == 0) {
+        ((u8 *)self)[0x31A]++;
     }
     return 0;
 }

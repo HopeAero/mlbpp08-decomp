@@ -22,7 +22,7 @@ typedef struct SuccessItemMenu {
     u8 pad69[0xB];
     /* 74 */ void *unk74;
     u8 pad78[0xC];
-    /* 84 */ void *unk84;
+    /* 84 */ void *successWindow;
     u8 pad88[0x14];
     /* 9C */ void *surfBuilder9C;
     /* A0 */ void *emptyA0;

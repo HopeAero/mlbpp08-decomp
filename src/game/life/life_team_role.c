@@ -633,14 +633,8 @@ int Math_LimitBottom(int a, int b) {
     return b;
 }
 s32 Life_GetWantedOrder(void);
-void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
-void *PerformanceScore_Open(void);
-s32 PlayerRanking_GetPlayer(void *, s32);
-void *PerformanceScore_Get(void);
 s32 PerformanceScore_CalcRawBatter(void *, u16);
 s32 PerformanceScore_CalcLastSeasonBatter(void *, u16);
-void PerformanceScore_Close(void);
-void PlayerRanking_SetPlayers(void *, void *);
 #pragma cplusplus on
 class Big4C52AC { public: virtual s32 vf08(); };
 extern "C" void *PlayerScoreList_DestroyBlock(void *, s32);

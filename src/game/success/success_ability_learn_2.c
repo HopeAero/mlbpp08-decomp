@@ -123,11 +123,12 @@ extern const s16 sPos18968_189F8[32][2];
 
 /* Places the cursor on the pitching page. */
 void SuccessAbilityList_PlacePitchingCursor(u8 *arg0) {
+    SuccessAbilityList *self = (SuccessAbilityList *)arg0;
     s8 i;
-    CursorFrame_SetSize(((SuccessAbilityList *)arg0)->unk1E0, (f32)((s8)((SuccessAbilityList *)arg0)->unk3C < 12 ? 122 : 98), 28.0f);
-    i = ((SuccessAbilityList *)arg0)->unk3C;
-    Pane_SetPosXY(*(void **)(arg0 + 0x1E0), (f32)sPos18968_189F8[i][0], (f32)sPos18968_189F8[i][1]);
-    SuccessAbilityList_PickDescription(arg0);
+    CursorFrame_SetSize(self->unk1E0, (f32)((s8)self->unk3C < 12 ? 122 : 98), 28.0f);
+    i = self->unk3C;
+    Pane_SetPosXY(*(void **)((u8 *)self + 0x1E0), (f32)sPos18968_189F8[i][0], (f32)sPos18968_189F8[i][1]);
+    SuccessAbilityList_PickDescription((u8 *)self);
 }
 
 #pragma cplusplus reset

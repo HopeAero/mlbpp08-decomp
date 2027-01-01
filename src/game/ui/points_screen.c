@@ -152,7 +152,7 @@ static inline int fn_1_E740C_valid(u32 idx) {
 #pragma use_lmw_stmw reset
 
 extern u8 *gGameState;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma use_lmw_stmw on
 
@@ -631,21 +631,21 @@ struct VObjE13D8 {
     virtual void vfD8(); virtual s32 vfDC();
 };
 /* Before building the screen, asks how many points were won and how fast the paper must fall. */
-extern "C" void PointsScreen_StartBuild(u8 *arg0) {
+extern "C" void PointsScreen_StartBuild(VObjE13D8 *self) {
     s32 v;
     if (LoadingSign_IsMade() != 0) {
         LoadingSign_Show(0);
     }
-    if (*(s32 *)(arg0 + 0x2938) == 0) {
-        v = ((VObjE13D8 *)arg0)->vfDC();
-        *(s32 *)(arg0 + 0x29B8) = v;
+    if (*(s32 *)((u8 *)self + 0x2938) == 0) {
+        v = self->vfDC();
+        *(s32 *)((u8 *)self + 0x29B8) = v;
         f32 step = 12000.0f / (f32)v;
-        *(s16 *)(arg0 + 0x3870) = 0.9f + step;
-        if (*(s16 *)(arg0 + 0x3870) < 2) {
-            *(s16 *)(arg0 + 0x3870) = 2;
+        *(s16 *)((u8 *)self + 0x3870) = 0.9f + step;
+        if (*(s16 *)((u8 *)self + 0x3870) < 2) {
+            *(s16 *)((u8 *)self + 0x3870) = 2;
         }
     }
-    Screen_SetState(arg0, 4);
+    Screen_SetState((u8 *)self, 4);
 }
 #pragma cplusplus reset
 
@@ -1252,7 +1252,7 @@ s32 PointsScreen_CalcMatchPoints(void) {
     if (Match_IsExhibitionMode() != 0) {
         u8 mode = gGameState[0xE];
         if (mode == 0) {
-            u8 *p = gMatch;
+            u8 *p = ((u8 *)gMatch);
             if (p[0xEDB] > p[0x1777]) {
                 u8 v = p[0];
                 f32 base = (f32)(v * 200);
@@ -1265,7 +1265,7 @@ s32 PointsScreen_CalcMatchPoints(void) {
             return p[0] * 200;
         }
         if (mode == 1) {
-            return ((MatchState *)gMatch)->inning * 200;
+            return gMatch->inning * 200;
         }
     }
     return 0;
@@ -1332,7 +1332,7 @@ void *FilePool_Create(E3564_Pool *arg0) {
     return arg0;
 }
 
-extern void FilePool_FreeMemory(void *);
+extern void FilePool_FreeMemory(E3564_Pool *);
 s32 FilePool_Destroy(s32 arg0, int arg1);
 /* Puts away a store of files. */
 s32 FilePool_Destroy(s32 arg0, int arg1) {
@@ -1366,23 +1366,23 @@ s32 fn_1_E35F8(u8 *arg0) {
 }
 
 /* Frees the files and the memory of a store. */
-void FilePool_FreeMemory(void *arg0) {
-    if (((E3564_Pool *)arg0)->unkC != 0) {
+void FilePool_FreeMemory(E3564_Pool *self) {
+    if (self->unkC != 0) {
         s32 i;
         for (i = 0; i < 0x20; i++) {
-            E3564_Entry *e = &((E3564_Pool *)arg0)->unk14[i];
+            E3564_Entry *e = &self->unk14[i];
             if (e->unk4 != 0) {
                 FileLoader_Release(Engine_GetFiles(), e->unk4);
             }
             e->unk0 = 0;
             e->unk4 = 0;
             e->unk8 = 0;
-            ((E3564_Pool *)arg0)->unk194[i] = 0;
+            self->unk194[i] = 0;
         }
-        Memory_Free(((E3564_Pool *)arg0)->unkC);
-        ((E3564_Pool *)arg0)->unkC = 0;
+        Memory_Free(self->unkC);
+        self->unkC = 0;
     }
-    ((E3564_Pool *)arg0)->unk0 = 0;
+    self->unk0 = 0;
 }
 
 void FilePool_Release(E3564_Pool *arg0, s32 arg1);

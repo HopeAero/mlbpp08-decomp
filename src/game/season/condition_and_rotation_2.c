@@ -782,9 +782,7 @@ void *ConditionList_Create(void *arg0) {
     *(int *)((char *)arg0 + 0x18) = 0;
     return arg0;
 }
-#pragma cplusplus on
 
-#pragma cplusplus reset
 void *ConditionList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
@@ -796,9 +794,7 @@ void *ConditionList_Destroy(void *arg0, int arg1) {
     }
     return arg0;
 }
-#pragma cplusplus on
 
-#pragma cplusplus reset
 void ConditionList_PushBack(int arg0, const Unk57E45CEntry *arg1) {
     void *value;
     unsigned int n;
@@ -813,9 +809,6 @@ void ConditionList_PushBack(int arg0, const Unk57E45CEntry *arg1) {
     *(void **)(arg0 + 8) = value;
     *(unsigned int *)(arg0 + 0x18) = n + 1;
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 void ConditionList_Clear(void *);
 void ConditionList_PopBack(void *);

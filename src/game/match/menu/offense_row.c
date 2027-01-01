@@ -237,10 +237,10 @@ struct Obj250538 {
 };
 extern "C" Obj250538 *PlayerRow_GetPlate(void *);
 extern "C" void *PlayerRow_GetFormIcon(void *);
-extern "C" void OffenseRow_Fill(void *arg0, int arg1, int arg2, int arg3) {
-    PlayerRow_GetPlate(((OffenseRow *)arg0)->playerRow)->vf44(arg1);
-    FormIcon_SetPicture(PlayerRow_GetFormIcon(((OffenseRow *)arg0)->playerRow), arg2);
-    BatterGradeRow_SetPlayer(((OffenseRow *)arg0)->batterGradeRow, (void *)arg1, (void *)arg3);
+extern "C" void OffenseRow_Fill(OffenseRow *self, int arg1, int arg2, int arg3) {
+    PlayerRow_GetPlate(self->playerRow)->vf44(arg1);
+    FormIcon_SetPicture(PlayerRow_GetFormIcon(self->playerRow), arg2);
+    BatterGradeRow_SetPlayer(self->batterGradeRow, (void *)arg1, (void *)arg3);
 }
 #pragma cplusplus reset
 

@@ -41,7 +41,7 @@ typedef struct MatchBattedBallMenu {
     /* 2D30 */ s32 unk2D30;
     /* 2D34 */ s32 unk2D34;
     /* 2D38 */ s32 unk2D38;
-    /* 2D3C */ void *unk2D3C;
+    /* 2D3C */ void *cursorFrame;
     /* 2D40 */ s32 unk2D40;
     /* 2D44 */ s32 unk2D44;
     /* 2D48 */ s32 unk2D48;
@@ -113,7 +113,7 @@ static inline s32 fn_1_53FBFC_in(s32 arg0) {
 }
 #pragma cplusplus reset
 extern void MatchBattedBallMenu_HandleInput(void *);
-extern u8 *gField;
+extern FieldPlay *gField;
 #pragma pack(push, 2)
 #pragma pack(pop)
 extern void fn_1_17308(void *);
@@ -315,7 +315,7 @@ typedef struct { u8 x0; u8 x1; u8 x2; u8 pad[0x19EED]; u8 *p[2]; } G53899C;
 void Replay_RateHighlight(void *arg0, u32 arg1) {
     G53899C *g = *(G53899C **)&gMatch;
     u8 *p1 = g->p[0];
-    u8 *st = gField;
+    u8 *st = ((u8 *)gField);
     s16 f = *(s16 *)(st + 6);
     u32 n1 = p1[0x803];
     u8 *self = (u8 *)arg0;
@@ -323,12 +323,12 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
     u32 n2 = p2[0x803];
     u8 diff = n1 - arg1;
 
-    if ((f & 0x8000) || (((FieldPlay *)gField)->foul && !((FieldPlay *)gField)->bounces)) {
+    if ((f & 0x8000) || (gField->foul && !gField->bounces)) {
         u8 v;
-        if (((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1 && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
+        if (gMatch->inning >= gMatch->innings && g->x2 && ((s32 (*)(void))Match_GetBattingDeficit)() < 0) {
             *(s32 *)(self + 0x36068) = 1;
         }
-        else if (Match_IsOver() && ((MatchState *)gMatch)->unk1A088 <= 1 && n1 < n2) {
+        else if (Match_IsOver() && gMatch->unk1A088 <= 1 && n1 < n2) {
             *(s32 *)(self + 0x36068) = 2;
         }
         else if ((v = self[0x36064]) && (v & 0x20) && (v & 8)) {
@@ -355,7 +355,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (diff == 0 && n2 == 0 && v && (v & 0xF)) {
             *(s32 *)(self + 0x36068) = 21;
         }
-        else if (diff == 0 && n2 == 0 && arg1 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
+        else if (diff == 0 && n2 == 0 && arg1 && gField->resultCode <= 0x1A) {
             *(s32 *)(self + 0x36068) = 22;
         }
         else if (diff == 0 && n2 == 0 && arg1) {
@@ -391,23 +391,23 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
         else if (n2 == diff && n2 < n1) {
             *(s32 *)(self + 0x36068) = 20;
         }
-        else if (diff && n2 == diff && arg1 == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
+        else if (diff && n2 == diff && arg1 == 0 && gField->resultCode <= 0x1A && gField->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 24;
         }
-        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A && ((FieldPlay *)gField)->unk10 >= 1) {
+        else if (diff && (s32)n2 == diff + 1 && arg1 == 0 && gField->resultCode <= 0x1A && gField->unk10 >= 1) {
             *(s32 *)(self + 0x36068) = 25;
         }
         else if (v && (v & 0xF)) {
             *(s32 *)(self + 0x36068) = 26;
         }
-        else if (arg1 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
+        else if (arg1 && gField->resultCode <= 0x1A) {
             *(s32 *)(self + 0x36068) = 27;
         }
-        else if (((MatchTeam *)((MatchState *)gMatch)->teams[0])->hits == 1 && ((MatchTeam *)((MatchState *)gMatch)->teams[1])->hits == 0 && ((FieldPlay *)gField)->unk58 <= 0x1A) {
+        else if (((MatchTeam *)gMatch->teams[0])->hits == 1 && ((MatchTeam *)gMatch->teams[1])->hits == 0 && gField->resultCode <= 0x1A) {
             *(s32 *)(self + 0x36068) = 28;
         }
         else {
-            switch ((s16)((FieldPlay *)gField)->unk58) {
+            switch ((s16)gField->resultCode) {
             case 0x12 ... 0x1A:
                 *(s32 *)(self + 0x36068) = 29;
                 break;
@@ -441,7 +441,7 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
                 break;
             }
         }
-        *(s16 *)(self + 0x36066) = (s16)((FieldPlay *)gField)->unk58;
+        *(s16 *)(self + 0x36066) = (s16)gField->resultCode;
     } else {
         if (((u8 *)g)[0x1A] == 3) {
             *(s32 *)(self + 0x36068) = 0x24;
@@ -456,47 +456,47 @@ void Replay_RateHighlight(void *arg0, u32 arg1) {
 extern void *lbl_1_data_1458B8[];
 extern s32 Scene_GetPrevious(void);
 
-void *MatchBattedBallMenu_Create(void *arg0) {
-    ResultScreen_Create(arg0);
-    ((MatchBattedBallMenu *)arg0)->vtable = ((u8 *)lbl_1_data_1458B8);
-    Pane_Create((u8 *)arg0 + 0x2B40);
-    Picture_Create((u8 *)arg0 + 0x2C20);
-    M2C_FIELD(arg0, s32 *, 0x2D20) = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D24 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D28 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D2C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D30 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D34 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D38 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2D3C) = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D44 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D40 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D48 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D4C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D50 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D54 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D58 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D5C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D60 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D64 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D68 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D6C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D70 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D74 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D78 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D7C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D80 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D84 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D88 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D8C = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D90 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D94 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D98 = 0;
+void *MatchBattedBallMenu_Create(MatchBattedBallMenu *self) {
+    ResultScreen_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_1458B8);
+    Pane_Create((u8 *)self + 0x2B40);
+    Picture_Create((u8 *)self + 0x2C20);
+    M2C_FIELD(self, s32 *, 0x2D20) = 0;
+    self->unk2D24 = 0;
+    self->unk2D28 = 0;
+    self->unk2D2C = 0;
+    self->unk2D30 = 0;
+    self->unk2D34 = 0;
+    self->unk2D38 = 0;
+    M2C_FIELD(self, s32 *, 0x2D3C) = 0;
+    self->unk2D44 = 0;
+    self->unk2D40 = 0;
+    self->unk2D48 = 0;
+    self->unk2D4C = 0;
+    self->unk2D50 = 0;
+    self->unk2D54 = 0;
+    self->unk2D58 = 0;
+    self->unk2D5C = 0;
+    self->unk2D60 = 0;
+    self->unk2D64 = 0;
+    self->unk2D68 = 0;
+    self->unk2D6C = 0;
+    self->unk2D70 = 0;
+    self->unk2D74 = 0;
+    self->unk2D78 = 0;
+    self->unk2D7C = 0;
+    self->unk2D80 = 0;
+    self->unk2D84 = 0;
+    self->unk2D88 = 0;
+    self->unk2D8C = 0;
+    self->unk2D90 = 0;
+    self->unk2D94 = 0;
+    self->unk2D98 = 0;
     Scene_GetManager();
     if (Scene_GetPrevious() == 0x24) {
-        ((MatchBattedBallMenu *)arg0)->unk2B3C = 1;
+        self->unk2B3C = 1;
     }
-    return arg0;
+    return self;
 }
 
 void *MatchBattedBallMenu_Destroy(void *arg0, s32 arg1) {
@@ -512,7 +512,7 @@ void *MatchBattedBallMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 void *MatchBattedBallMenu_New(void *arg0) {
-    extern void *MatchBattedBallMenu_Create(void *);
+    extern void *MatchBattedBallMenu_Create(MatchBattedBallMenu *);
     void *p = Memory_New(0x2DA0);
     if (p != 0) {
         p = MatchBattedBallMenu_Create(p);
@@ -528,52 +528,52 @@ void MatchBattedBallMenu_Init(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void MatchBattedBallMenu_Release(u8 *arg0) {
+extern "C" void MatchBattedBallMenu_Release(MatchBattedBallMenu *self) {
     Dtor53F298 *p;
     s32 i;
-    p = *(Dtor53F298 **)(arg0 + 0x2D20);
+    p = *(Dtor53F298 **)((u8 *)self + 0x2D20);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((MatchBattedBallMenu *)arg0)->surfBuilder = 0;
+        self->surfBuilder = 0;
     }
     for (i = 0; i < 6; i++) {
-        p = *(Dtor53F298 **)(arg0 + i * 4 + 0x2D24);
+        p = *(Dtor53F298 **)((u8 *)self + i * 4 + 0x2D24);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + i * 4 + 0x2D24) = 0;
+            *(void **)((u8 *)self + i * 4 + 0x2D24) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        p = *(Dtor53F298 **)(arg0 + i * 4 + 0x2D3C);
+        p = *(Dtor53F298 **)((u8 *)self + i * 4 + 0x2D3C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + i * 4 + 0x2D3C) = 0;
+            *(void **)((u8 *)self + i * 4 + 0x2D3C) = 0;
         }
     }
     for (i = 0; i < 0x12; i++) {
-        p = *(Dtor53F298 **)(arg0 + i * 4 + 0x2D4C);
+        p = *(Dtor53F298 **)((u8 *)self + i * 4 + 0x2D4C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + i * 4 + 0x2D4C) = 0;
+            *(void **)((u8 *)self + i * 4 + 0x2D4C) = 0;
         }
     }
     for (i = 0; i < 2; i++) {
-        p = *(Dtor53F298 **)(arg0 + i * 4 + 0x2D94);
+        p = *(Dtor53F298 **)((u8 *)self + i * 4 + 0x2D94);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + i * 4 + 0x2D94) = 0;
+            *(void **)((u8 *)self + i * 4 + 0x2D94) = 0;
         }
     }
-    ResultScreen_Release(arg0);
+    ResultScreen_Release((u8 *)self);
 }
 #pragma cplusplus reset
 
-void MatchBattedBallMenu_StartEnter(void *arg0) {
-    fn_1_14348(arg0);
-    if (((MatchBattedBallMenu *)arg0)->unk2B3C != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
+void MatchBattedBallMenu_StartEnter(MatchBattedBallMenu *self) {
+    fn_1_14348(self);
+    if (self->unk2B3C != 0) {
+        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 11));
     }
 }
 
@@ -640,25 +640,25 @@ void MatchBattedBallMenu_Update(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void MatchBattedBallMenu_Refresh(void *arg0) {
-    u8 *p = (u8 *)arg0;
+extern "C" void MatchBattedBallMenu_Refresh(MatchBattedBallMenu *self) {
+    u8 *p = (u8 *)self;
     s32 i;
     for (i = 0; i < 2; i++) {
         (*(Cls539700 **)(p + 0x2D3C))->vf10(1);
         p += 4;
     }
-    ((MatchBattedBallMenu *)arg0)->unk2B3C = 0;
+    self->unk2B3C = 0;
 }
 #pragma cplusplus reset
 
-void MatchBattedBallMenu_StartLeave(void *arg0) {
-    u8 *p = (u8 *)arg0;
+void MatchBattedBallMenu_StartLeave(MatchBattedBallMenu *self) {
+    u8 *p = (u8 *)self;
     s32 i;
-    fn_1_17308(arg0);
-    if (((MatchBattedBallMenu *)arg0)->unk2B3C != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
+    fn_1_17308(self);
+    if (self->unk2B3C != 0) {
+        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
+        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 11));
     }
     for (i = 0; i < 2; i++) {
         CursorFrame_SetStill(*(void **)(p + 0x2D3C), 1);
@@ -676,13 +676,14 @@ extern void MatchBattedBallMenu_ShowContactCounts(void *);
 extern void MatchBattedBallMenu_ShowFielderCounts(void *);
 extern void MatchBattedBallMenu_ShowSwingRates(void *);
 void MatchBattedBallMenu_ShowFirst(void *arg0) {
-    ((MatchBattedBallMenu *)arg0)->unk2D44 = 0;
-    ((MatchBattedBallMenu *)arg0)->unk2D48 = 0;
-    MatchBattedBallMenu_PlaceCursors(arg0);
-    MatchBattedBallMenu_ShowTabCounts(arg0, MatchBattedBallMenu_GetCursor(arg0, 1));
-    MatchBattedBallMenu_ShowContactCounts(arg0);
-    MatchBattedBallMenu_ShowFielderCounts(arg0);
-    MatchBattedBallMenu_ShowSwingRates(arg0);
+    MatchBattedBallMenu *self = (MatchBattedBallMenu *)arg0;
+    self->unk2D44 = 0;
+    self->unk2D48 = 0;
+    MatchBattedBallMenu_PlaceCursors(self);
+    MatchBattedBallMenu_ShowTabCounts(self, MatchBattedBallMenu_GetCursor(self, 1));
+    MatchBattedBallMenu_ShowContactCounts(self);
+    MatchBattedBallMenu_ShowFielderCounts(self);
+    MatchBattedBallMenu_ShowSwingRates(self);
 }
 
 #pragma dont_inline on
@@ -702,7 +703,7 @@ void MatchBattedBallMenu_MoveRight(void *);
 void MatchBattedBallMenu_MoveLeft(void *);
 void MatchBattedBallMenu_Accept(void *);
 void MatchBattedBallMenu_Cancel(void *);
-void MatchBattedBallMenu_SwitchTeam(void *);
+void MatchBattedBallMenu_SwitchTeam(MatchBattedBallMenu *);
 void MatchBattedBallMenu_HandleInput(void *arg0) {
     if (Input_IsUpPressed(0) != 0 || Input_IsUpPressed(1) != 0) {
         MatchBattedBallMenu_MoveUp(arg0);
@@ -777,7 +778,7 @@ void MatchBattedBallMenu_MoveLeft(void *arg0) {
 }
 
 #pragma cplusplus on
-static inline void V53B21C_call3C(void *p) { ((V53B21C *)p)->vf3C(); }
+static inline void V53B21C_call3C(V53B21C *self) { self->vf3C(); }
 #pragma cplusplus reset
 void MatchBattedBallMenu_MoveRight(void *arg0) {
     s32 a = MatchBattedBallMenu_GetCursor(arg0, 0);
@@ -806,21 +807,22 @@ void MatchBattedBallMenu_Cancel(void *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
 }
 
-void MatchBattedBallMenu_SwitchTeam(void *arg0) {
+void MatchBattedBallMenu_SwitchTeam(MatchBattedBallMenu *self) {
     Match_SwitchMenuSide();
-    ((MatchBattedBallMenu *)arg0)->unk2B3C = 1;
-    ((struct ObjVtB8 *)arg0)->vfC0(0x24, 2);
+    self->unk2B3C = 1;
+    ((struct ObjVtB8 *)self)->vfC0(0x24, 2);
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
-    Screen_SetState(arg0, 7);
+    Screen_SetState(self, 7);
 }
 
 void MatchBattedBallMenu_BuildPictures(void *arg0) {
-    Screen_AddTitle(arg0, 0x7CB, 0x400005AC);
-    Screen_AddPicture(arg0, 0x7CB, 0x400004D4, 0xC);
-    SurfBuilder_AddGroup(((MatchBattedBallMenu *)arg0)->surfBuilder, 0x906, 0x40000DA0);
-    SurfBuilder_AddFromFile(((MatchBattedBallMenu *)arg0)->surfBuilder, 0x906, lbl_1_data_14588C);
-    SurfBuilder_AddFromFile(((MatchBattedBallMenu *)arg0)->surfBuilder, 0x906, 0x4008168C);
-    SurfBuilder_AddFromFile(((MatchBattedBallMenu *)arg0)->surfBuilder, 0x906, lbl_1_data_145890);
+    MatchBattedBallMenu *self = (MatchBattedBallMenu *)arg0;
+    Screen_AddTitle(self, 0x7CB, 0x400005AC);
+    Screen_AddPicture(self, 0x7CB, 0x400004D4, 0xC);
+    SurfBuilder_AddGroup(self->surfBuilder, 0x906, 0x40000DA0);
+    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, lbl_1_data_14588C);
+    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, 0x4008168C);
+    SurfBuilder_AddFromFile(self->surfBuilder, 0x906, lbl_1_data_145890);
 }
 typedef struct { f32 x, y, z, w; } Point539DF0;
 typedef Point539DF0 Place539DF0 __attribute__((aligned(16)));
@@ -911,13 +913,14 @@ static inline void cp_53A178(Pair53A178b *d, const Pair53A178b *s) { *d = *s; }
 #pragma cplusplus on
 const Pair53A178b lbl_1_rodata_36B20 = { 0, 1 };
 extern "C" void MatchBattedBallMenu_BuildCursors(u8 *arg0) {
+    MatchBattedBallMenu *self = (MatchBattedBallMenu *)arg0;
     Cls53A178 **dst;
     s32 *src;
-    u8 *base = arg0 + 0x2B40;
+    u8 *base = (u8 *)self + 0x2B40;
     Pair53A178b tbl;
     s32 i;
 
-    dst = (Cls53A178 **)(arg0 + 0x2D3C);
+    dst = (Cls53A178 **)((u8 *)self + 0x2D3C);
     cp_53A178(&tbl, &lbl_1_rodata_36B20);
     src = (s32 *)&tbl;
     for (i = 0; i < 2; i++) {
@@ -927,8 +930,8 @@ extern "C" void MatchBattedBallMenu_BuildCursors(u8 *arg0) {
         dst++;
         src++;
     }
-    CursorFrame_SetKind(((MatchBattedBallMenu *)arg0)->unk2D3C, 2);
-    ((void (*)(void *, f32, f32))CursorFrame_SetSize)(((MatchBattedBallMenu *)arg0)->unk2D3C, 74.0f, 70.0f);
+    CursorFrame_SetKind(self->cursorFrame, 2);
+    ((void (*)(void *, f32, f32))CursorFrame_SetSize)(self->cursorFrame, 74.0f, 70.0f);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -1214,7 +1217,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     s32 flag;
     flag = 1;
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
-        if (((MatchState *)gMatch)->unk9B != 2) {
+        if (gMatch->unk9B != 2) {
             flag = 0;
         }
     }

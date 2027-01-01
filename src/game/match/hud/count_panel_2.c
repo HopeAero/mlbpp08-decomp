@@ -20,7 +20,7 @@ extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
 extern u8 *gGameState;
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma dont_inline on
 
@@ -268,12 +268,12 @@ extern "C" void *InningBoard_Destroy(void *arg0, s32 arg1) {
 /* Makes the number of the inning being played blink. */
 extern "C" void InningBoard_Update(u8 *arg0) {
     if (arg0[0x3C] != 0 && arg0[0x3D] != 0) {
-        u32 inning = ((MatchState *)gMatch)->inning <= 10 ? ((MatchState *)gMatch)->inning : ((MatchState *)gMatch)->inning - 10;
+        u32 inning = gMatch->inning <= 10 ? gMatch->inning : gMatch->inning - 10;
         u16 idx = inning;
-        if (((MatchState *)gMatch)->unk5F == 0) {
+        if (gMatch->unk5F == 0) {
             u32 n = *(u16 *)(arg0 + 0x3E) + 1;
             *(u16 *)(arg0 + 0x3E) = n;
-            if (((MatchState *)gMatch)->bottom == 0) {
+            if (gMatch->bottom == 0) {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2A8))->vf10((n >> 4) & 1);
             } else {
                 (*(V1B2C8C **)(arg0 + (idx - 1) * 4 + 0x2DC))->vf10((n >> 4) & 1);

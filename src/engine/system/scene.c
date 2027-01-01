@@ -53,7 +53,6 @@ static inline void *fn_80061CF8_find(void *head, s32 index, s32 *count, s32 *i) 
     return p;
 }
 extern s32 gCurrentCamera;
-extern void *gGraphics;
 
 
 #pragma cplusplus on

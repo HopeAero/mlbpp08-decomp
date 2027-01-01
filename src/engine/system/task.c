@@ -1,5 +1,6 @@
 /* Functions from 0x80060EF8 to 0x8006161C. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/system/engine.h"
 #include "engine/system/tex_set.h"
 #include "engine/gfx/gfx.h"
@@ -7,54 +8,7 @@
 
 extern f32 lbl_8031C088;
 
-/* one drawable part of a model: GX vertex arrays plus its display list */
-typedef struct MeshPart80061150 {
-    /* 0x00 */ s16 matrixList;
-    /* 0x04 */ u32 listSize;
-    /* 0x08 */ void *list;
-    /* 0x0C */ void *positions;
-    /* 0x10 */ void *normals;
-    /* 0x14 */ void *colors;
-    /* 0x18 */ void *texCoords;
-} MeshPart80061150;
-
-typedef struct Mesh80061150 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 partCount;
-    /* 0x04 */ MeshPart80061150 *parts;
-} Mesh80061150;
-
-typedef struct MeshGroup80061150 {
-    /* 0x00 */ s16 count;
-    /* 0x04 */ Mesh80061150 *meshes;
-    /* 0x08 */ s32 unk8;
-} MeshGroup80061150;
-
-typedef struct Texture80061150 {
-    /* 0x00 */ u8 pad0[0x4C];
-} Texture80061150;
-
-typedef struct Surface80061150 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ s16 texture;
-    /* 0x04 */ u8 pad4[0x14];
-    /* 0x18 */ void *state;
-    /* 0x1C */ u8 pad1C[0x18];
-} Surface80061150;
-
-typedef struct Model80061150 {
-    /* 0x00 */ s32 groupCount;
-    /* 0x04 */ MeshGroup80061150 *groups;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ void **matrixLists;
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ Texture80061150 *textures;
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ Surface80061150 *surfaces;
-    /* 0x20 */ void *state;
-} Model80061150;
-
-extern Model80061150 *gModelRenderModel;
+extern GeometryData *gModelRenderModel;
 extern s32 gModelRenderTexCoordCount;
 extern s32 lbl_8031AFE0;
 extern u8 lbl_8031AFE4;
@@ -66,8 +20,8 @@ class Obj80061150 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
     virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
-    virtual void vf28(void *); virtual void vf2C(void *);
-    virtual void vf30(Surface80061150 *); virtual void vf34(Texture80061150 *);
+    virtual void vf28(u32); virtual void vf2C(u32);
+    virtual void vf30(MaterialData *); virtual void vf34(TextureUse *);
     virtual void vf38(); virtual void vf3C(void *);
 };
 #pragma cplusplus reset
@@ -144,8 +98,8 @@ void ModelRender_SetVertexFormat(void *self, u32 flags) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, Mesh80061150 *mesh) {
-    MeshPart80061150 *part = mesh->parts;
+extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, MeshData *mesh) {
+    MeshPart *part = mesh->parts;
     s32 n = mesh->partCount;
     s32 texCount = gModelRenderTexCoordCount;
     s32 i;
@@ -167,51 +121,48 @@ extern "C" void ModelRender_DrawMesh(Obj80061150 *arg0, Mesh80061150 *mesh) {
 #pragma opt_propagation off
 #include "common.h"
 typedef struct { f32 r, g, b, a; } __attribute__((aligned(16))) C80061220;
-typedef struct { u8 r, g, b, a; } B80061220;
-typedef struct { u8 pad[4]; B80061220 material; B80061220 light[2]; } M80061220;
 extern u8 gModelRenderSurfaceLighting;
 extern C80061220 lbl_802B5910;
 extern C80061220 lbl_802B5920[2];
 
 static inline void set80061220(C80061220 *c, f32 r, f32 g, f32 b, f32 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
-void ModelRender_SetSurface(void *arg0, void *arg1) {
-    M80061220 *mesh = (M80061220 *)arg1;
+void ModelRender_SetSurface(void *arg0, MaterialData *material) {
     s32 count;
     s32 i;
 
     if (gModelRenderSurfaceLighting != 0) {
         C80061220 col;
-        set80061220(&col, (1.0f/255.0f) * mesh->material.r, (1.0f/255.0f) * mesh->material.g, (1.0f/255.0f) * mesh->material.b, 1.0f);
+        set80061220(&col, (1.0f/255.0f) * material->ambient.r, (1.0f/255.0f) * material->ambient.g, (1.0f/255.0f) * material->ambient.b, 1.0f);
         Math_MultiplyVec4InPlace((f32 *)&col, &lbl_802B5910);
         Gfx_SetAmbientColor(Engine_GetGraphics(), (f32 *)&col);
         count = 2;
         for (i = 0; i < count; i++) {
             C80061220 light;
-            set80061220(&light, (1.0f/255.0f) * mesh->light[0].r, (1.0f/255.0f) * mesh->light[0].g, (1.0f/255.0f) * mesh->light[0].b, (1.0f/255.0f) * mesh->light[0].a);
+            set80061220(&light, (1.0f/255.0f) * material->light[0].r, (1.0f/255.0f) * material->light[0].g, (1.0f/255.0f) * material->light[0].b, (1.0f/255.0f) * material->light[0].a);
             Math_MultiplyVec4InPlace((f32 *)&light, &lbl_802B5920[i]);
-            Gfx_SetLightColor(Engine_GetGraphics(), i, &light);
+            Gfx_SetLightColor(Engine_GetGraphics(), i, (f32 *)&light);
         }
     }
 }
 #pragma pop
 
-void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
+void ModelRender_SetTexture(void *arg0, const TextureUse *use) {
     s16 slot;
     s32 a;
     s32 b;
-    slot = arg1[0];
+    slot = use->texture;
     a = 0;
     b = 0;
-    if (arg1[0xE] > 1) {
+    if (use->wrapS > 1) {
         a = 1;
     }
-    if (arg1[0xF] > 1) {
+    if (use->wrapT > 1) {
         b = 1;
     }
     Gfx_SetTextureWrap(Engine_GetGraphics(), a, b);
     Gfx_ResetTexCoords(Engine_GetGraphics());
     Gfx_ResetTexMaps(Engine_GetGraphics());
-    TexSet_Reload((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), slot);
+    TexSet_Reload(Gfx_GetTextures(Engine_GetGraphics()), slot);
 }
 
 void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
@@ -224,32 +175,32 @@ void ModelRender_EndModel(void) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const Model80061150 *model) {
-    void *state = model->state;
-    MeshGroup80061150 *group;
+extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const GeometryData *model) {
+    u32 format = model->vertexFormat;
+    MeshGroup *group;
     s32 groups;
-    Surface80061150 *lastSurface;
-    Texture80061150 *lastTexture;
+    MaterialData *lastMaterial;
+    TextureUse *lastTexture;
 
-    gModelRenderModel = (Model80061150 *)model;
-    arg0->vf28(state);
-    arg0->vf2C(state);
-    lastSurface = 0;
+    gModelRenderModel = (GeometryData *)model;
+    arg0->vf28(format);
+    arg0->vf2C(format);
+    lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
     for (groups = model->groupCount; groups > 0; groups--, group++) {
-        Mesh80061150 *mesh = group->meshes;
+        MeshData *mesh = group->meshes;
         s32 meshes;
         for (meshes = group->count; meshes > 0; meshes--, mesh++) {
-            Surface80061150 *surface = &model->surfaces[mesh->unk0];
-            if (lastSurface != surface) {
-                arg0->vf30(surface);
-                if (state != surface->state) {
-                    arg0->vf2C(state);
-                    state = surface->state;
+            MaterialData *material = &model->materials[mesh->material];
+            if (lastMaterial != material) {
+                arg0->vf30(material);
+                if (format != material->vertexFormat) {
+                    arg0->vf2C(format);
+                    format = material->vertexFormat;
                 }
-                if (surface->texture >= 0) {
-                    Texture80061150 *texture = &model->textures[surface->texture];
+                if (material->textureUse >= 0) {
+                    TextureUse *texture = &model->textureUses[material->textureUse];
                     if (lastTexture != texture) {
                         arg0->vf34(texture);
                         Gfx_SetTextured(Engine_GetGraphics(), 1);
@@ -258,7 +209,7 @@ extern "C" void ModelRender_DrawModel(Obj80061150 *arg0, const Model80061150 *mo
                 } else {
                     Gfx_SetTextured(Engine_GetGraphics(), 0);
                 }
-                lastSurface = surface;
+                lastMaterial = material;
             }
             ModelRender_DrawMesh(arg0, mesh);
         }

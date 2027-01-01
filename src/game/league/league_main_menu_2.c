@@ -40,7 +40,7 @@ void *LeagueMode_ApplySceneAudio(void *, void *);
 void LeagueMode_Close(void);
 void *LeagueMode_Get(void);
 void *LeagueMode_Open(void *);
-void LeagueMode_StartSave(void *);
+void LeagueMode_StartSave(LeagueMode *);
 s32 League_CountHeadToHeadGames(u8, u8);
 #ifdef __cplusplus
 }
@@ -62,11 +62,11 @@ extern s32 LeagueHeadToHead_GetLosses();
 extern s32 LeagueHeadToHead_GetWins(s32, s32);
 
 void* LeagueSave_Get(void);
-void LeagueSave_StartSave(void *);
-void LeagueMode_WaitSave(void *);
-void LeagueMode_WaitLoad(void *);
+void LeagueSave_StartSave(LeagueSave *);
+void LeagueMode_WaitSave(LeagueMode *);
+void LeagueMode_WaitLoad(LeagueMode *);
 int fn_1_B8908(void);
-extern s32 LeagueSave_GetResult(void *);
+extern s32 LeagueSave_GetResult(LeagueSave *);
 extern void League_ClearUnsaved();
 extern void *LeagueSave_New(void *);
 extern void LeagueSave_ClearData();
@@ -469,13 +469,13 @@ void League_ClearUnsaved(void *arg0) {
     gLeagueUnsaved[0] = 0;
 }
 
-void LeagueMode_Update(void *arg0) {
-    switch (((LeagueMode *)arg0)->unk38) {
+void LeagueMode_Update(LeagueMode *self) {
+    switch (self->isBusy) {
     case 1:
         if (LeagueSave_IsIdle(LeagueSave_Get()) != 0) {
             Popup_Get();
             if (fn_1_B8908() == 0) {
-                LeagueMode_WaitSave(arg0);
+                LeagueMode_WaitSave(self);
             }
         }
         break;
@@ -483,16 +483,16 @@ void LeagueMode_Update(void *arg0) {
         if (LeagueSave_IsIdle(LeagueSave_Get()) != 0) {
             Popup_Get();
             if (fn_1_B8908() == 0) {
-                LeagueMode_WaitLoad(arg0);
+                LeagueMode_WaitLoad(self);
             }
         }
         break;
     }
 }
 
-void LeagueSave_StartSave(void *);
-void LeagueMode_WaitSave(void *);
-void LeagueMode_WaitLoad(void *);
+void LeagueSave_StartSave(LeagueSave *);
+void LeagueMode_WaitSave(LeagueMode *);
+void LeagueMode_WaitLoad(LeagueMode *);
 int LeagueSave_IsIdle(s32 *arg0) {
     return arg0[0xE] == 0;
 }
@@ -516,46 +516,46 @@ void* LeagueMode_ApplySceneAudio(void* arg0, void* arg1) {
     return SeasonSceneAudio_ApplySceneAudio(arg1);
 }
 
-void LeagueMode_StartSave(void *arg0) {
+void LeagueMode_StartSave(LeagueMode *self) {
     LeagueSave_StartSave(LeagueSave_Get());
-    ((LeagueMode *)arg0)->unk38 = 1;
+    self->isBusy = 1;
 }
 
-void LeagueSave_StartSave(void *arg0) {
-    ((LeagueSave *)arg0)->unk38 = 1;
+void LeagueSave_StartSave(LeagueSave *self) {
+    self->unk38 = 1;
 }
 
-void LeagueMode_WaitSave(void *arg0) {
+void LeagueMode_WaitSave(LeagueMode *self) {
     if (LeagueSave_GetResult(LeagueSave_Get()) == 1) {
         ((void (*)(void))League_ClearUnsaved)();
     }
-    ((LeagueMode *)arg0)->unk38 = 0;
+    self->isBusy = 0;
 }
 
-void LeagueSave_StartLoad(void *arg0);
-s32 LeagueSave_GetResult(void *arg0) {
-    return ((LeagueSave *)arg0)->unk21868;
+void LeagueSave_StartLoad(LeagueSave *);
+s32 LeagueSave_GetResult(LeagueSave *self) {
+    return self->result;
 }
 
-void LeagueMode_StartLoad(void *arg0) {
+void LeagueMode_StartLoad(LeagueMode *self) {
     LeagueSave_StartLoad(LeagueSave_Get());
-    ((LeagueMode *)arg0)->unk38 = 2;
+    self->isBusy = 2;
 }
 
-void LeagueSave_StartLoad(void *arg0)
+void LeagueSave_StartLoad(LeagueSave *self)
 {
-    ((LeagueSave *)arg0)->unk38 = 4;
+    self->unk38 = 4;
 }
 
 extern s32 LeagueSave_GetResult();
 extern u8 lbl_1_data_12A270[];
-void LeagueMode_WaitLoad(void *arg0) {
+void LeagueMode_WaitLoad(LeagueMode *self) {
     LeagueSave_Get();
     if (LeagueSave_GetResult() == 2) {
         LeagueSave_Get();
         LeagueSave_ClearData();
     }
-    ((LeagueMode *)arg0)->unk38 = 0;
+    self->isBusy = 0;
 }
 
 void *LeagueMatchCard_Create(void *arg0) {

@@ -10,14 +10,14 @@ typedef struct SeasonRegisterPanel {
     /* 2CC8 */ void *child2CC8;
     /* 2CCC */ void *child2CCC;
     /* 2CD0 */ void *teamLogo;
-    /* 2CD4 */ void *unk2CD4;
+    /* 2CD4 */ void *slideGroup;
     /* 2CD8 */ void *unk2CD8;
     /* 2CDC */ void *unk2CDC;
     u8 pad2CE0[0x10];
     /* 2CF0 */ s32 unk2CF0;
     u8 pad2CF4[0x1C];
-    /* 2D10 */ f32 unk2D10;
-    /* 2D14 */ f32 unk2D14;
+    /* 2D10 */ f32 markerWidth;
+    /* 2D14 */ f32 markerHeight;
     u8 pad2D18[0x8];
     /* 2D20 */ f32 unk2D20;
     /* 2D24 */ f32 unk2D24;

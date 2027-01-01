@@ -2728,7 +2728,7 @@ s32 SeasonMatch_GetFirstRoundClincher(s32 which) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    obj = ((MatchState *)gMatch)->unk78;
+    obj = ((MatchState *)gMatch)->winner;
     if (obj == 0) {
         return 0x2C;
     }
@@ -2781,10 +2781,10 @@ s32 SeasonMatch_GetPennantClincher(s32 arg) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    if (((MatchState *)gMatch)->unk78 == 0) {
+    if (((MatchState *)gMatch)->winner == 0) {
         return 0x2C;
     }
-    if (arg != Team_GetLeague((void *)MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78))) {
+    if (arg != Team_GetLeague((void *)MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->winner))) {
         return 0x2C;
     }
     switch (arg) {
@@ -2797,8 +2797,8 @@ s32 SeasonMatch_GetPennantClincher(s32 arg) {
     default:
         return 0x2C;
     }
-    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78), type) >= 3) {
-        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78);
+    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->winner), type) >= 3) {
+        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->winner);
     }
     return 0x2C;
 }
@@ -2808,11 +2808,11 @@ s32 SeasonMatch_GetChampionClincher(void) {
     if (Match_IsSeasonMode() == 0) {
         return 0x2C;
     }
-    if (((MatchState *)gMatch)->unk78 == 0) {
+    if (((MatchState *)gMatch)->winner == 0) {
         return 0x2C;
     }
-    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78), 6) >= 3) {
-        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->unk78);
+    if (Postseason_GetTeamWins((u8)Season_GetYearIndex(), MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->winner), 6) >= 3) {
+        return MatchTeam_GetSeasonTeam(((MatchState *)gMatch)->winner);
     }
     return 0x2C;
 }

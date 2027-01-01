@@ -122,16 +122,7 @@ extern "C" void *BuiltinText_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-typedef struct Mtx34_8001F89C { f32 m[3][4]; } Mtx34_8001F89C;
-typedef struct Mtx44_8001F89C { f32 m[4][4]; } Mtx44_8001F89C;
-typedef struct Viewport_8001F89C { f32 x, y, width, height, nearZ, farZ; } Viewport_8001F89C;
 typedef struct TexObj_8001F89C { u32 dummy[8]; } TexObj_8001F89C;
-typedef struct Renderer_8001F89C {
-    u8 pad0[0x1F5C];
-    Mtx34_8001F89C modelView;
-    Mtx44_8001F89C projection;
-    Mtx34_8001F89C view;
-} Renderer_8001F89C;
 /* text drawn with the engine's built-in fixed-width font */
 typedef struct DebugText_8001F89C {
     u8 pad0[0xDC];
@@ -143,8 +134,8 @@ typedef struct DebugText_8001F89C {
     f32 x;
     f32 y;
 } DebugText_8001F89C;
-static inline Mtx44_8001F89C *Projection_8001F89C(void *renderer) {
-    return &((Renderer_8001F89C *)renderer)->projection;
+static inline GfxMtx44 *Projection_8001F89C(void *renderer) {
+    return &((GfxState *)renderer)->projection;
 }
 static inline void GlyphP_8001F89C(DebugText_8001F89C *self, const u8 *c, f32 x, f32 y) {
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
@@ -155,7 +146,6 @@ static inline void GlyphP_8001F89C(DebugText_8001F89C *self, const u8 *c, f32 x,
 #pragma ppc_iro_level 1
 #pragma opt_optimizecontrolflow off
 void BuiltinText_Draw(void *arg0) {
-    extern s32 gGraphics;
     extern u8 gBuiltinFontImage[];
     extern void BuiltinText_DrawGlyph(void *, f32, f32, f32, f32);
     extern void GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
@@ -168,11 +158,11 @@ void BuiltinText_Draw(void *arg0) {
     extern void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
     extern void GXSetTevOrder(s32, s32, s32, s32);
     extern void *memcpy(void *, const void *, u32);
-    Mtx44_8001F89C projection;
-    Mtx34_8001F89C view;
-    Mtx34_8001F89C modelView;
+    GfxMtx44 projection;
+    GfxMtx34 view;
+    GfxMtx34 modelView;
     TexObj_8001F89C font;
-    Viewport_8001F89C viewport;
+    GfxViewport viewport;
     u32 cell;   /* set for any other control character, never read: the original keeps that jump */
     s32 texMap;
     s32 texCoord;
@@ -189,29 +179,29 @@ void BuiltinText_Draw(void *arg0) {
     }
     Pane_StartClip(self);
     RenderState_Use(self->renderState);
-    Gfx_ResetTexMaps((void *)gGraphics);
-    Gfx_ResetTexCoords((void *)gGraphics);
-    texMap = Gfx_AddTexMap((void *)gGraphics);
-    texCoord = Gfx_AddTexCoord((void *)gGraphics);
+    Gfx_ResetTexMaps(gGraphics);
+    Gfx_ResetTexCoords(gGraphics);
+    texMap = Gfx_AddTexMap(gGraphics);
+    texCoord = Gfx_AddTexCoord(gGraphics);
     GXInitTexObj(&font, gBuiltinFontImage, 256, 128, 0, 1, 1, 0);
     Texture_SetCacheRegion(texMap, &font);
     GXLoadTexObj(&font, texMap);
-    Gfx_ResetTevStages((void *)gGraphics);
+    Gfx_ResetTevStages(gGraphics);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_800451D8((void *)gGraphics);
-    stage = Gfx_AddTevStage((void *)gGraphics);
+    Gfx_ClearTevMode(gGraphics);
+    stage = Gfx_AddTevStage(gGraphics);
     GXSetTevOrder(stage, texCoord, texMap, 4);
     GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
     GXSetTevColorIn(stage, 0xF, 0xA, 0xC, 0xF);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 5, 4, 7);
-    Gfx_AddTevColorStage((void *)gGraphics);
-    memcpy(&projection, Projection_8001F89C((void *)gGraphics), sizeof(projection));
-    view = ((Renderer_8001F89C *)gGraphics)->view;
-    modelView = ((Renderer_8001F89C *)gGraphics)->modelView;
-    viewport = *(Viewport_8001F89C *)Gfx_GetViewport(gGraphics);
-    Gfx_SetVirtualScreenCamera((void *)gGraphics);
+    Gfx_AddTevColorStage(gGraphics);
+    memcpy(&projection, Projection_8001F89C(gGraphics), sizeof(projection));
+    view = gGraphics->modelMatrix;
+    modelView = gGraphics->viewMatrix;
+    viewport = *(GfxViewport *)Gfx_GetViewport(gGraphics);
+    Gfx_SetVirtualScreenCamera(gGraphics);
     Pane_SetScissor(self);
     left = self->x;
     y = self->y;
@@ -245,10 +235,10 @@ void BuiltinText_Draw(void *arg0) {
             x += self->charWidth;
         }
     }
-    Gfx_SetProjection((void *)gGraphics, &projection);
-    fn_80045DF8((void *)gGraphics, &modelView);
-    fn_80046030((void *)gGraphics, &view);
-    Gfx_SetViewport((void *)gGraphics, &viewport);
+    Gfx_SetProjection(gGraphics, &projection);
+    Gfx_SetViewMatrix(gGraphics, &modelView);
+    Gfx_SetModelMatrix(gGraphics, &view);
+    Gfx_SetViewport(gGraphics, &viewport);
     RenderState_Use(0);
 }
 #pragma pop
@@ -261,7 +251,6 @@ struct Window_8001FCF4 {
     u8 framed : 1; u8 flags : 7; u8 pad109[3]; f32 border; f32 color[4];
 };
 extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
-    extern s32 gGraphics;
     extern void Mtx_MultVec4(f32 *, void *, void *);
     Window_8001FCF4 *self = (Window_8001FCF4 *)arg0;
     f32 z = -(self->depth + Layout_GetDepthOffset());
@@ -317,14 +306,14 @@ extern "C" void BuiltinText_DrawGlyph(void *arg0, f32 x, f32 y, f32 s, f32 t) {
         frame.y = first.y - self->border;
         frame.z = second.x + self->border;
         frame.w = second.y + self->border;
-        Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
+        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
         frame.x = rect.x + self->border;
         frame.y = rect.y + self->border;
         frame.z = rect.z - self->border;
         frame.w = rect.w - self->border;
-        Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
+        Gfx_DrawTexturedRect(gGraphics, (f32 *)&frame, (f32 *)&uv, self->color, 1, z);
     }
-    Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&rect, (f32 *)&uv, self->tint, 1, z);
+    Gfx_DrawTexturedRect(gGraphics, (f32 *)&rect, (f32 *)&uv, self->tint, 1, z);
 }
 #pragma pop
 

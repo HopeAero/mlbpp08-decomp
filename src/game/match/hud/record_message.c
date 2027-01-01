@@ -57,7 +57,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *lbl_1_data_EBE8[];
 
 #pragma cplusplus on
@@ -577,7 +577,7 @@ extern "C" void RecordMessage_Write(u8 *self)
     s32 j;
     s32 n;
 
-    switch (((MatchState *)gMatch)->unk90) {
+    switch (gMatch->unk90) {
     case 1:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
@@ -612,28 +612,28 @@ extern "C" void RecordMessage_Write(u8 *self)
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
+        RecordMessage_AddNumber(self, gMatch->unk92);
         RecordMessage_AddText(self, msgThStrikeoutOfHisCareer);
         break;
     case 8:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
+        RecordMessage_AddNumber(self, gMatch->unk92);
         RecordMessage_AddText(self, msgThRbiOfHisCareer);
         break;
     case 9:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
+        RecordMessage_AddNumber(self, gMatch->unk92);
         RecordMessage_AddText(self, msgThHomeRunOfHisCareer);
         break;
     case 10:
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgSpace);
         RecordMessage_AddText(self, msgReachedThe);
-        RecordMessage_AddNumber(self, ((MatchState *)gMatch)->unk92);
+        RecordMessage_AddNumber(self, gMatch->unk92);
         RecordMessage_AddText(self, msgThHitOfHisCareer);
         break;
     case 11:
@@ -765,7 +765,7 @@ extern "C" void RecordMessage_Write(u8 *self)
         RecordMessage_AddText(self, msgHomeRunsInACareerHasBeenBroken);
         break;
     }
-    if ((u32)(((MatchState *)gMatch)->unk90 - 0xB) <= 0x1F) {
+    if ((u32)(gMatch->unk90 - 0xB) <= 0x1F) {
         RecordMessage_AddText(self, msgBy);
         RecordMessage_AddPlayerName(self);
         RecordMessage_AddText(self, msgPeriod);
@@ -850,7 +850,7 @@ extern "C" void RecordMessage_AddPlayerName(void *arg0)
     u16 mask;
 
     mask = lbl_1_rodata_14CEE;
-    match = gMatch;
+    match = ((u8 *)gMatch);
     name = *(u16 **)(match + 0x94);
     if ((mask & name[0]) == lbl_1_rodata_14CEE) {
         addTextB3B98(self, (u16 *)Text_GetShortenedName((u16 *)name));

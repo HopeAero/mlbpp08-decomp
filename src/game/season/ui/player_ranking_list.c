@@ -250,9 +250,9 @@ static void Unk14BB40_Call4(Unk14BB40 *entry, s32 key, s32 arg1, u8 arg2);
 typedef struct Obj585154 Obj585154;
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline s32 F24_584DB8(void *o) { return ((A584DB8 *)o)->f24(); }
-static inline void F14_584DB8(void *o, void *a, u16 b, void *c) { ((A584DB8 *)o)->f14(a, b, c); }
-static inline void F38_584DB8(void *o, u16 a, s32 b, s32 c) { ((B584DB8 *)o)->f38(a, b, c); }
+static inline s32 F24_584DB8(A584DB8 *self) { return self->f24(); }
+static inline void F14_584DB8(A584DB8 *self, void *a, u16 b, void *c) { self->f14(a, b, c); }
+static inline void F38_584DB8(B584DB8 *self, u16 a, s32 b, s32 c) { self->f38(a, b, c); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset

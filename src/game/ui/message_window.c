@@ -50,7 +50,7 @@ typedef struct MessageWindow {
     /* 243 */ u8 unk243;
     /* 244 */ u8 unk244;
     u8 pad245[0x3];
-    /* 248 */ void *unk248;
+    /* 248 */ void *screenShade;
     /* 24C */ u8 unk24C;
     u8 pad24D[0x223];
 } MessageWindow;
@@ -58,9 +58,9 @@ typedef struct MessageWindow {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void MessageWindow_CenterContent(u8 *);
+void MessageWindow_CenterContent(MessageWindow *);
 void *MessageWindow_Create(void *, s32, s32);
-void MessageWindow_Measure(u8 *);
+void MessageWindow_Measure(MessageWindow *);
 void *MessageWindow_New(void *, s32, s32);
 void MessageWindow_Open(void *, s32, s32);
 void MessageWindow_Update(u8 *);
@@ -128,7 +128,7 @@ extern void __ptmf_scall(s32, void *);
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 static inline void SeqStepSt_init(SeqStepSt *step, const SeqOwnerStFn &fn) { step->fn = fn; }
 #pragma cplusplus reset
 static inline void Unk11AA64_run(Unk11AA64 *arg0, void *arg1, s32 arg2) {
@@ -250,7 +250,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];
@@ -742,7 +742,7 @@ extern "C" void MessageWindow_Update(u8 *arg0) {
         }
     }
     if (((MessageWindow *)arg0)->unk24C != 0 && ((MessageWindow *)arg0)->unk240 != 0) {
-        item = (u8 *)((MessageWindow *)arg0)->unk248;
+        item = (u8 *)((MessageWindow *)arg0)->screenShade;
         if (item[0x138] == 0 && ((item[0x24] >> 6) & 1) != 0) {
             ((VObj108C00 *)item)->vf10(0);
         }
@@ -1017,11 +1017,11 @@ extern "C" void MessageWindow_SetPicture(Window_108A38 *self, s32 id) {
 #pragma cplusplus reset
 
 /* Sets the message text shown in a popup window and hides the background shade. */
-extern "C" void MessageWindow_SetText(u8 *arg0, void *arg1, s32 arg2) {
-    WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
-    MessageWindow_LayoutText((Window_108A38 *)arg0, (u16 *)arg1, arg2);
-    ((MessageWindow *)arg0)->unk24C = 0;
-    (*(VObj108C00 **)(arg0 + 0x248))->vf10(0);
+extern "C" void MessageWindow_SetText(MessageWindow *self, void *arg1, s32 arg2) {
+    WindowBox_CloseNow(*(s32 *)((u8 *)self + 0xe8));
+    MessageWindow_LayoutText((Window_108A38 *)((u8 *)self), (u16 *)arg1, arg2);
+    self->unk24C = 0;
+    (*(VObj108C00 **)((u8 *)self + 0x248))->vf10(0);
 }
 extern "C" void WindowBox_OpenNow(void *);
 static inline s32 Busy108C78(u8 *p) {
@@ -1073,17 +1073,17 @@ extern "C" void MessageWindow_OpenQuietly(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus reset
 
 /* Measures the content bounds of a message window so the box can be sized to fit. */
-extern "C" void MessageWindow_Measure(u8 *arg0) {
+extern "C" void MessageWindow_Measure(MessageWindow *self) {
     s32 a, b;
-    Pane_MeasureTreeBox(arg0 + 0x22c, (void *)(*(s32 *)(arg0 + 0x100)));
-    b = ((MessageWindow *)arg0)->unk230 - ((MessageWindow *)arg0)->unk238;
-    a = ((MessageWindow *)arg0)->unk234 - ((MessageWindow *)arg0)->unk22C;
-    Vec4_Set(arg0 + 0xf0, (f32)(a < 0 ? -a : a), (f32)(b < 0 ? -b : b), 0.0f, 1.0f);
+    Pane_MeasureTreeBox((u8 *)self + 0x22c, (void *)(*(s32 *)((u8 *)self + 0x100)));
+    b = self->unk230 - self->unk238;
+    a = self->unk234 - self->unk22C;
+    Vec4_Set((u8 *)self + 0xf0, (f32)(a < 0 ? -a : a), (f32)(b < 0 ? -b : b), 0.0f, 1.0f);
 }
 
 #pragma cplusplus on
 /* Centers the text or picture content inside a message window. */
-extern "C" void MessageWindow_CenterContent(u8 *arg0) {
+extern "C" void MessageWindow_CenterContent(MessageWindow *self) {
     s32 rect[4];
     s32 width;
     f32 x;
@@ -1093,12 +1093,12 @@ extern "C" void MessageWindow_CenterContent(u8 *arg0) {
     rect[1] = 0;
     rect[2] = 0;
     rect[3] = 0;
-    Pane_MeasureTreeBox(rect, (void *)(*(s32 *)(arg0 + 0x100)));
+    Pane_MeasureTreeBox(rect, (void *)(*(s32 *)((u8 *)self + 0x100)));
     width = rect[2] - rect[0];
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((MessageWindow *)arg0)->unk100, -((width < 0 ? -width : width) / 2), -(((MessageWindow *)arg0)->unkF4 / 2.0f));
-    y = -(rect[1] - Pane_GetY(arg0));
-    x = -(rect[0] - Pane_GetX(arg0));
-    Pane_AddPosXY(((MessageWindow *)arg0)->unk100, x, y);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self->unk100, -((width < 0 ? -width : width) / 2), -(self->unkF4 / 2.0f));
+    y = -(rect[1] - Pane_GetY((u8 *)self));
+    x = -(rect[0] - Pane_GetX((u8 *)self));
+    Pane_AddPosXY(self->unk100, x, y);
 }
 #pragma cplusplus reset
 
@@ -1127,44 +1127,44 @@ extern "C" void MessageWindow_HandleInput(VObj109180 *arg0) {
 }
 
 /* Closes a message window in response to accepting and plays the confirm sound. */
-extern "C" void MessageWindow_Accept(u8 *arg0) {
-    if (((MessageWindow *)arg0)->unk241 != 0) {
-        ((MessageWindow *)arg0)->unk240 = 1;
-    } else if (((MessageWindow *)arg0)->unk243 != 0) {
+extern "C" void MessageWindow_Accept(MessageWindow *self) {
+    if (self->unk241 != 0) {
+        self->unk240 = 1;
+    } else if (self->unk243 != 0) {
         f32 v = 1.0f;
-        u8 *obj = ((MessageWindow *)arg0)->unkE8;
+        u8 *obj = self->unkE8;
         obj[0x17d] = 1;
         WindowBox_SetScale(obj, v, v);
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
     } else {
-        WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
+        WindowBox_CloseNow(*(s32 *)((u8 *)self + 0xe8));
     }
-    if (((MessageWindow *)arg0)->unk24C != 0) {
-        ScreenShade_Fade(((MessageWindow *)arg0)->unk248, 8, 0.5f, 0.0f);
+    if (self->unk24C != 0) {
+        ScreenShade_Fade(self->screenShade, 8, 0.5f, 0.0f);
     }
-    if (((MessageWindow *)arg0)->unk244 == 0) {
+    if (self->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     }
 }
 
 #pragma cplusplus on
 /* Closes a message window in response to canceling and plays the cancel sound. */
-extern "C" void MessageWindow_Cancel(u8 *arg0) {
-    if (((MessageWindow *)arg0)->unk241 != 0) {
-        ((MessageWindow *)arg0)->unk240 = 1;
-    } else if (((MessageWindow *)arg0)->unk243 != 0) {
+extern "C" void MessageWindow_Cancel(MessageWindow *self) {
+    if (self->unk241 != 0) {
+        self->unk240 = 1;
+    } else if (self->unk243 != 0) {
         f32 v = 1.0f;
-        u8 *obj = ((MessageWindow *)arg0)->unkE8;
+        u8 *obj = self->unkE8;
         obj[0x17d] = 1;
         WindowBox_SetScale(obj, v, v);
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
     } else {
-        WindowBox_CloseNow(*(s32 *)(arg0 + 0xe8));
+        WindowBox_CloseNow(*(s32 *)((u8 *)self + 0xe8));
     }
-    if (((MessageWindow *)arg0)->unk24C != 0) {
-        ScreenShade_Fade(((MessageWindow *)arg0)->unk248, 8, 0.5f, 0.0f);
+    if (self->unk24C != 0) {
+        ScreenShade_Fade(self->screenShade, 8, 0.5f, 0.0f);
     }
-    if (((MessageWindow *)arg0)->unk244 == 0) {
+    if (self->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }

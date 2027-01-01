@@ -1,5 +1,6 @@
 /* Functions from 0x800181E4 to 0x80018C28. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/2d/builtin_text.h"
 #include "engine/2d/quad.h"
 #include "engine/file/file_data.h"
@@ -91,7 +92,6 @@ struct Mtx_80018310 { f32 m[3][4]; };
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1);
 
 extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
-    extern s32 gGraphics;
     extern void TexSet_SetMatrix(void *, s32, s32 *);
     Scroll_80018310 *self = (Scroll_80018310 *)arg0;
     s32 i = 0;
@@ -118,7 +118,7 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
             Mtx_SetIdentity(&m);
             m.m[0][3] = u;
             m.m[1][3] = v;
-            TexSet_SetMatrix((void *)Gfx_GetTextures(gGraphics), i, (s32 *)&m);
+            TexSet_SetMatrix(Gfx_GetTextures(gGraphics), i, (s32 *)&m);
         }
     }
 }
@@ -209,7 +209,6 @@ static inline void *Palette_80018628(u32 id) { return *TextureSource_GetCurrent(
 #pragma cplusplus reset
 /* vertices written straight into the display list: position, normal, colour, one texture coordinate */
 static inline void SetVertexFormat_80018628(s32 flags) {
-    extern s32 gGraphics;
     extern s32 gModelRenderTexCoordCount;
     extern s32 gModelRenderVertexFlags;
     extern s32 lbl_8031AFE0;
@@ -228,7 +227,7 @@ static inline void SetVertexFormat_80018628(s32 flags) {
     if (flags & 0x10) {
         GXSetVtxDesc(11, 1);
         GXSetVtxAttrFmt(0, 11, 1, 5, 0);
-        Gfx_SetVertexColor((void *)gGraphics, 1);
+        Gfx_SetVertexColor(gGraphics, 1);
     }
     if (flags & 0x20) {
         gModelRenderTexCoordCount = 1;
@@ -247,12 +246,11 @@ void PieceMesh_Draw(void *arg0) {
     extern s32 DisplayListBuffer_GetReadySize(s32);
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void GXCallDisplayList(void *, u32);
-    extern s32 gGraphics;
     PieceMesh_80018628 *self = arg0;
     if (self->count != 0) {
-        s32 textured = Gfx_IsTextured((void *)gGraphics);
-        s32 wrapS = Gfx_GetTextureWrapS((void *)gGraphics);
-        s32 wrapT = Gfx_GetTextureWrapT((void *)gGraphics);
+        s32 textured = Gfx_IsTextured(gGraphics);
+        s32 wrapS = Gfx_GetTextureWrapS(gGraphics);
+        s32 wrapT = Gfx_GetTextureWrapT(gGraphics);
         s32 i;
         for (i = 0; i < self->count; i++) {
             void *list = DisplayListBuffer_GetReadyList(MeshPiece_GetDisplayList((s32)&self->pieces[i]));
@@ -266,8 +264,8 @@ void PieceMesh_Draw(void *arg0) {
                     flags |= 0x20;
                 }
                 SetVertexFormat_80018628(flags);
-                Gfx_SetTextured((void *)gGraphics, (u8)hasTexture);
-                TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+                Gfx_SetTextured(gGraphics, (u8)hasTexture);
+                TexSet_Reset(Gfx_GetTextures(gGraphics));
                 if (hasTexture) {
                     u32 id = MeshPiece_GetTexture(&self->pieces[i]);
                     if (TextureCount_80018628() > id) {
@@ -276,19 +274,19 @@ void PieceMesh_Draw(void *arg0) {
                         if (palette != 0) {
                             Gfx_GetTextures(gGraphics);
                             if (Texture_IsBadPalette(palette) == 0) {
-                                TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+                                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
                             }
                         }
                         if (texture != 0) {
-                            TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), texture, 0);
+                            TexSet_LoadImage(Gfx_GetTextures(gGraphics), texture, 0);
                         }
                     }
                 }
                 GXCallDisplayList(list, size);
             }
         }
-        Gfx_SetTextureWrap((void *)gGraphics, wrapS, wrapT);
-        ((M2C_UNK (*)(s32, s32))Gfx_SetTextured)(gGraphics, textured);
+        Gfx_SetTextureWrap(gGraphics, wrapS, wrapT);
+        ((void (*)(GfxState *, s32))Gfx_SetTextured)(gGraphics, textured);
     }
 }
 #pragma pop
@@ -412,34 +410,34 @@ void *PackFile_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 PackFile_Open(void *arg0, void *arg1, s32 arg2) {
-    if ((u32) (M2C_FIELD(arg1, s32 *, 0) + 0xAFBF0000) != 0x434BU) {
+s32 PackFile_Open(void *arg0, PackHeader *pack, s32 id) {
+    if (pack->magic[0] != 0x5041434B) {
         return 0;
     }
-    if ((u32) (M2C_FIELD(arg1, s32 *, 4) + 0xA8B70000) != 0x4920U) {
+    if (pack->magic[1] != 0x57494920) {
         return 0;
     }
-    M2C_FIELD(arg0, void **, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, PackHeader **, 4) = pack;
+    M2C_FIELD(arg0, s32 *, 8) = id;
     return 1;
 }
 
 #pragma push
 #pragma optimize_for_size on
-s32 PackFile_FindOffset(void *arg0, s32 arg1) {
+s32 PackFile_FindOffset(void *arg0, s32 id) {
     u32 count;
-    u8 *p;
-    u8 *base;
+    PackName *p;
+    PackHeader *pack;
     u32 i;
-    base = M2C_FIELD(arg0, u8 **, 4);
-    count = M2C_FIELD(base, u32 *, 0xC);
-    p = base + (M2C_FIELD(base, u32 *, 0x10) & 0x0FFFFFFF);
-    arg1 &= 0x0FFFFFFF;
+    pack = M2C_FIELD(arg0, PackHeader **, 4);
+    count = pack->nameCount;
+    p = (PackName *)((u8 *)pack + (pack->names & 0x0FFFFFFF));
+    id &= 0x0FFFFFFF;
     for (i = 0; i < count; i++) {
-        if (M2C_FIELD(p, u32 *, 4) == arg1) {
-            return M2C_FIELD(p, s32 *, 8);
+        if (p->id == id) {
+            return p->offset;
         }
-        p += 0xC;
+        p++;
     }
     return 0;
 }
@@ -459,7 +457,6 @@ s32 MeshPiece_GetDisplayList(s32 arg0);
 #pragma push
 #pragma cplusplus on
 extern "C" {
-extern s32 gGraphics;
 extern s32 ModelRender_QueryType(s32, void *, s32 *);
 extern void ModelRender_BeginPass(s32, s32);
 extern void ModelRender_EndPass(void *);
@@ -467,7 +464,7 @@ extern void ModelRender_SetTexture(void);
 }
 void *lbl_80146878[6] = { 0, 0, (void *)TextureScroll_Destroy, (void *)TextureScroll_EditLists, (void *)TextureScroll_Apply, (void *)TextureSetHook_AfterDraw };
 void *lbl_80146890[16] = {
-    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)PieceMesh_Destroy, (void *)fn_8000E184, (void *)ModelRender_BeginPass,
+    0, 0, (void *)RefObject_Release, (void *)ModelRender_QueryType, (void *)PieceMesh_Destroy, (void *)ModelRender_GetPassCount, (void *)ModelRender_BeginPass,
     (void *)ModelRender_EndPass, (void *)PieceMesh_Draw, (void *)ModelRender_DrawModel, (void *)ModelRender_BeginModel, (void *)ModelRender_SetVertexFormat, (void *)ModelRender_SetSurface,
     (void *)ModelRender_SetTexture, (void *)ModelRender_EndModel, (void *)ModelRender_LoadMatrixList
 };

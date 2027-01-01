@@ -376,11 +376,11 @@ extern "C" void Org02Stadium_Update(S7045EC *p) {
 
 /* Shows only what the camera sees of the invented stadium with the big neon signs (file org02), keeping the
    special sign hidden until it is used. */
-extern "C" void Org02Stadium_HideUnseenParts(void *arg0) {
+extern "C" void Org02Stadium_HideUnseenParts(Org02Stadium *self) {
     s32 idx;
-    Stadium_HideUnseenParts(arg0);
-    if (((Org02Stadium *)arg0)->unk8D8 == 0 && (idx = ((Org02Stadium *)arg0)->unk8D4) != 0) {
-        VObj *obj = (VObj *)((void **)((Org02Stadium *)arg0)->unk5F0)[idx];
+    Stadium_HideUnseenParts(self);
+    if (self->unk8D8 == 0 && (idx = self->unk8D4) != 0) {
+        VObj *obj = (VObj *)((void **)self->unk5F0)[idx];
         obj->vf10(0);
     }
 }
@@ -445,9 +445,9 @@ extern "C" void Org02Stadium_StartHomeRunCamera(u8 *arg0) {
             FieldVec low = Vec4_SetFromVec3((f32 *)(box + 0x28), 1.0f);
             FieldVec high = Vec4_SetFromVec3((f32 *)(box + 0x34), 1.0f);
             FieldVec center = Vec_Divide(Vec_Add(low, high), 2.0f);
-            ((FieldPlay *)gField)->unk60 = center.x / 10.26739f;
-            ((FieldPlay *)gField)->unk64 = center.z / 10.26739f;
-            ((FieldPlay *)gField)->unk68 = center.y / 10.26739f;
+            ((FieldPlay *)gField)->cameraToX = center.x / 10.26739f;
+            ((FieldPlay *)gField)->cameraToZ = center.z / 10.26739f;
+            ((FieldPlay *)gField)->cameraToY = center.y / 10.26739f;
             ((Org02Stadium *)arg0)->unk2C4 = 60;
             Stadium_SetCrowdLevel(arg0, 1);
             Stadium_SetHighView(arg0, 0);

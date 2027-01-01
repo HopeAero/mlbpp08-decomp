@@ -299,7 +299,7 @@ extern void TextureSource_AddImages(void *, s32, s32);
 void FlagPicture_Load(void *arg0) {
     void *p;
     ModelTextures_Apply(arg0);
-    TexSet_Reset((void *)Gfx_GetTextures((s32)Engine_GetGraphics()));
+    TexSet_Reset(Gfx_GetTextures(Engine_GetGraphics()));
     p = M2C_FIELD(arg0, void **, 0x1C);
     TextureSource_AddImages(arg0, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s32 *, 0xC));
 }
@@ -353,18 +353,18 @@ s32 MillerPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* Prepares Miller Park (Milwaukee) once its files are loaded and finds the five panels of its roof. */
-void MillerPark_Build(void *arg0) {
+void MillerPark_Build(MillerPark *self) {
     s32 off;
     s32 i;
-    Stadium_Build(arg0);
-    if (((MillerPark *)arg0)->unk5C4 != 7) {
-        for (i = 0, off = 0; i < **(s32 **)((u8 *)arg0 + 0x838); off += 0x54, i++) {
-            s32 t = (((MillerPark *)arg0)->unk6B4 + off)[0x53];
+    Stadium_Build(self);
+    if (self->unk5C4 != 7) {
+        for (i = 0, off = 0; i < **(s32 **)((u8 *)self + 0x838); off += 0x54, i++) {
+            s32 t = (self->unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 4) {
-                *(s32 *)((u8 *)arg0 + t * 4 + 0x840) = i;
+                *(s32 *)((u8 *)self + t * 4 + 0x840) = i;
             }
         }
-        *((u8 *)arg0 + 0x86C) = 1;
+        *((u8 *)self + 0x86C) = 1;
     }
 }
 
@@ -379,10 +379,10 @@ public:
 };
 #endif
 /* Moves Miller Park (Milwaukee) one frame, and its roof while it is closing. */
-extern "C" void MillerPark_Update(void *arg0) {
-    Stadium_Update(arg0);
-    if (((s32 *)arg0)[0x83c / 4] == 4) {
-        ((VObjAC *)arg0)->vAC(1);
+extern "C" void MillerPark_Update(VObjAC *self) {
+    Stadium_Update(self);
+    if (((s32 *)self)[0x83c / 4] == 4) {
+        self->vAC(1);
     }
 }
 struct D702A2C { u8 pad[0x16]; u8 f16; };
