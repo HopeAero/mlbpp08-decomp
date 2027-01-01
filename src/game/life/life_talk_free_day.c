@@ -22,6 +22,7 @@
 #include "game/season/roster_plan.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/life/life_event_ids.h"
 /* tables of the shared money and number texts (16-bit codes that end in 0xFFFF) */
 typedef struct { u16 code[2]; } Sign_477F8C;
 typedef struct { u16 code[3]; } Unit_477F8C;
@@ -44,15 +45,15 @@ void LifeTalk_TellOpening(void) {
     void fn_1_46499C(struct Unk478254);
     void LifeRumor_AddToday(s32, s32);
     if (LifeSeason_GetStartKind() == 0) {
-        LifeTalk_QueueStory(0xF1, 0);
+        LifeTalk_QueueStory(EV_OPENING_ACTIVPLAYER, 0);
     } else {
-        LifeTalk_QueueStory(0xEF, 0);
+        LifeTalk_QueueStory(EV_OPENING_MEJER, 0);
     }
     LifeItemEntry_Create(&s);
     s.a = 1;
     s.c = 1;
     fn_1_46499C(s);
-    LifeTalk_QueueStory(0xF0, 0);
+    LifeTalk_QueueStory(EV_OPENING_MEJER_END, 0);
     LifeContact_AddPerson(1, 5, 10, 1);
     LifeRumor_AddToday(0x11, 0);
 }
@@ -211,7 +212,7 @@ void LifeTalk_TellWedding(void) {
     u8 i;
     s32 cost;
     if (fn_1_4A3A3C() != 0) {
-        LifeTalk_QueueGirlTalk(0x149, 0);
+        LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_ENCOUNTER_2, 0);
         fn_1_4A3A24(0);
         return;
     }
@@ -225,18 +226,18 @@ void LifeTalk_TellWedding(void) {
         case 0:
         case 1:
             if (fn_1_4A3D68() == 0) {
-                LifeTalk_QueueLine(0x320, 0);
+                LifeTalk_QueueLine(EV_SIGN_SESSION_FIRST_ELDER, 0);
             } else {
-                LifeTalk_QueueLine(0x322, 0);
+                LifeTalk_QueueLine(EV_SIGN_SESSION_ELDER, 0);
             }
             LifeTalk_SetPlayer(0, player);
             fn_1_4649B0(0, player);
             break;
         case 2:
             if (fn_1_4A3D68() == 0) {
-                LifeTalk_QueueLine(0x321, 0);
+                LifeTalk_QueueLine(EV_SIGN_SESSION_FIRST_YOUNGER, 0);
             } else {
-                LifeTalk_QueueLine(0x323, 0);
+                LifeTalk_QueueLine(EV_SIGN_SESSION_YOUNGER, 0);
             }
             LifeTalk_SetPlayer(0, player);
             fn_1_4649B0(0, player);
@@ -266,26 +267,26 @@ void LifeTalk_TellWedding(void) {
     if (mates == 0) {
         switch (partner) {
         case 6:
-            LifeTalk_QueueGirlTalk(0x18C, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_CASTER_NOFRIEND, 0);
             break;
         case 7:
-            LifeTalk_QueueGirlTalk(0x18D, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_LADY_NOFRIEND, 0);
             break;
         default:
-            LifeTalk_QueueGirlTalk(0x18F, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_DEFAULT_NOFRIEND, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(2, which));
             break;
         }
     } else {
         switch (partner) {
         case 6:
-            LifeTalk_QueueGirlTalk(0x188, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_CASTER, 0);
             break;
         case 7:
-            LifeTalk_QueueGirlTalk(0x189, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_LADY, 0);
             break;
         default:
-            LifeTalk_QueueGirlTalk(0x18B, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_DEFAULT, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(2, which));
             break;
         }
@@ -309,7 +310,7 @@ void LifeTalk_TellWedding(void) {
                 if (type == 1) {
                     u16 id = LifeContact_GetId(mate);
                     if (id == LifeSeason_GetOakley()) {
-                        LifeTalk_QueueGirlTalk(0x190, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_COMMENT_OAKLEY, 0);
                         talked++;
                     } else if (PackedPlayer_GetProYears(Life_GetPlayerRecord()) > PackedPlayer_GetProYears(PlayerTable_GetById(id))) {
                         LifeTalk_QueueGirlTalk(olderTalks[older % 9], 0);
@@ -343,7 +344,7 @@ void LifeTalk_TellWedding(void) {
             }
         }
         LifeTalk_QueueGirlTalk(partnerTalks.v[which], 0);
-        LifeTalk_QueueGirlTalk(0x1B8, 0);
+        LifeTalk_QueueGirlTalk(EV_GIRL_WEDDING_END, 0);
     }
     cost = 0;
     switch (partner) {
@@ -445,61 +446,61 @@ void LifeTalk_ShowFreeDayCall(void) {
         home = Schedule_HasTeamGame((void *)today, team);
         mood = Life_GetEnergy();
         if (type == 2 && (id == 12 || id == 14)) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
             if (Life_IsRetirementPlanned() == 0 && day >= 1 && today <= Season_GetMonthEnd((void *)Season_GetCalendar(), 7)) {
-                LifeTalk_QueueGirlTalk(0xF9, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_KANTOKU, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0xFA, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_KANTOKU_2, 0);
             }
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && (id == 13 || id == 15)) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
             if (Life_IsPitcher() != 0) {
-                LifeTalk_QueueGirlTalk(0xFB, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_COACH_PITCHER, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0x105, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_COACH_BATTER, 0);
             }
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 1) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueNews(0x62, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueNews(EV_AGENT_MATTHEW_PHONE_CALL, 0);
             LifeTalkCall_SetContact(caller);
             LifeTalk_SetNumber(0, 500);
             LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 2) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueNews(0x76, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueNews(EV_AGENT_JOSHUR_PHONE_CALL, 0);
             LifeTalk_SetNumber(0, 500);
             LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 3) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueNews(0x9A, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueNews(EV_AGENT_MICHAEL_PHONE_CALL, 0);
             LifeTalk_SetNumber(0, 500);
             LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 4) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueNews(0xAB, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueNews(EV_AGENT_JACOB_PHONE_CALL, 0);
             LifeTalk_SetNumber(0, 500);
             LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
             LifeTalkCall_SetContact(caller);
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 5) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
             if (LifeContact_GetTrust(caller) >= 60) {
-                LifeTalk_QueueNews(0xD2, 0);
+                LifeTalk_QueueNews(EV_AGENT_DARRYL_PHONE_CALL_HIGH_FRIENDLY, 0);
             } else {
-                LifeTalk_QueueNews(0xD1, 0);
+                LifeTalk_QueueNews(EV_AGENT_DARRYL_PHONE_CALL_LOW_FRIENDLY, 0);
             }
             LifeTalk_SetNumber(0, 500);
             LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(500)));
@@ -507,8 +508,8 @@ void LifeTalk_ShowFreeDayCall(void) {
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 20) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueGirlTalk(0x112, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_TALK_SPONSOR, 0);
             if (role == 2) {
                 PitchCopy_478E34 name;
                 name.of = pitchText_478E34;
@@ -526,17 +527,17 @@ void LifeTalk_ShowFreeDayCall(void) {
             LifeContact_SetDaysSinceTalk(caller, 0);
         }
         if (type == 2 && id == 21) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
-            LifeTalk_QueueGirlTalk(0x118, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_TALK_TRAINER, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(5, 5));
             LifeTalk_SetNumber(0, 300);
             LifeTalk_SetText(1, (s32)((u16 *)LifeText_FormatDollars(300)));
             LifeTalkCall_SetContact(caller);
         }
         if (type == 1) {
-            LifeTalk_QueueGirlTalk(0xE3, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
             if (id == LifeSeason_GetOakley()) {
-                LifeTalk_QueueGirlTalk(0xF5, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_LATTER_OAKLEY_LUNCH, 0);
                 LifeTalk_SetPlayer(0, LifeSeason_GetOakley());
                 fn_1_4649B0(0, LifeSeason_GetOakley());
                 LifeTalk_SetNumber(0, 300);
@@ -544,9 +545,9 @@ void LifeTalk_ShowFreeDayCall(void) {
                 LifeTalkCall_SetContact(caller);
             } else {
                 if (PackedPlayer_GetProYears(player) <= PackedPlayer_GetProYears(PlayerTable_GetById(LifeContact_GetId(caller)))) {
-                    LifeTalk_QueueGirlTalk(0xF4, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_TALK_LATTER_ELDER_LUNCH, 0);
                 } else {
-                    LifeTalk_QueueGirlTalk(0xF6, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_TALK_FRONT_YOUNGER, 0);
                 }
                 LifeTalk_SetNumber(0, 300);
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(300)));
@@ -558,37 +559,37 @@ void LifeTalk_ShowFreeDayCall(void) {
         }
         if (type == 2 && id == 6) {
             if (Life_GetSpouse() == 6) {
-                LifeTalk_QueueGirlTalk(0x345, 0);
-                LifeTalk_QueueGirlTalk(0x1CB, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_CASTER, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CASTER, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0xE3, 0);
-                LifeTalk_QueueGirlTalk(0x34F, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_CASTER, 0);
                 LifeContact_SetDaysSinceTalk(caller, 0);
             }
         }
         if (type == 2 && id == 7) {
             if (Life_GetSpouse() == 7) {
-                LifeTalk_QueueGirlTalk(0x350, 0);
-                LifeTalk_QueueGirlTalk(0x1CC, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_LADY, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_LADY, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
                 if (Life_IsDating(7) != 0) {
-                    LifeTalk_QueueGirlTalk(0xE3, 0);
-                    LifeTalk_QueueGirlTalk(0x357, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_LADY, 0);
                 } else if (LifeGirl_WouldDate(7) != 0) {
-                    LifeTalk_QueueGirlTalk(0x14D, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_FALL_LOVE, 0);
                     Life_StartDating(7);
                 } else {
                     switch (Random_GetRange(0, 3)) {
                     case 0:
-                        LifeTalk_QueueGirlTalk(0x14A, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_VOLUNTEER_1, 0);
                         break;
                     case 1:
-                        LifeTalk_QueueGirlTalk(0x14B, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_VOLUNTEER_2, 0);
                         break;
                     case 2:
-                        LifeTalk_QueueGirlTalk(0x14C, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_VOLUNTEER_3, 0);
                         break;
                     }
                 }
@@ -597,66 +598,66 @@ void LifeTalk_ShowFreeDayCall(void) {
         }
         if (type == 2 && id == 8) {
             if (Life_GetSpouse() == 8) {
-                LifeTalk_QueueGirlTalk(0x358, 0);
-                LifeTalk_QueueGirlTalk(0x1CD, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_DOCTOR, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_DOCTOR, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
                 if (Life_IsDating(8) != 0) {
                     if (Random_GetRange(0, 3) < 2 || LifePerson_IsBirthdayToday(8) != 0) {
-                        LifeTalk_QueueGirlTalk(0xE3, 0);
-                        LifeTalk_QueueGirlTalk(0x35F, 0);
+                        LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_DOCTOR, 0);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x15A, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_LOVE_START, 0);
                         Life_AddEnergy(30);
                         if (mood > 60) {
-                            LifeTalk_QueueGirlTalk(0x15D, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_LOVE_3, 0);
                         } else if (mood > 30) {
-                            LifeTalk_QueueGirlTalk(0x15C, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_LOVE_2, 0);
                         } else {
-                            LifeTalk_QueueGirlTalk(0x15B, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_LOVE_1, 0);
                         }
-                        LifeTalk_QueueGirlTalk(0x156, 0);
-                        LifeTalk_QueueGirlTalk(0x2DF, 0);
-                        LifeTalk_QueueGirlTalk(0xDD, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_END, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 0);
+                        LifeTalk_QueueGirlTalk(EV_CP_FRIEND_UP_NPC, 0);
                         LifeTalk_SetText(0, (s32)LifeText_GetName(2, id - 6));
                         LifeContact_AddTrust(caller, 5);
                     }
                 } else {
-                    LifeTalk_QueueGirlTalk(0x152, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_START, 0);
                     Life_AddEnergy(30);
                     if (mood > 60) {
-                        LifeTalk_QueueGirlTalk(0x155, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_3, 0);
                     } else if (mood > 30) {
-                        LifeTalk_QueueGirlTalk(0x154, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_2, 0);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x153, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_1, 0);
                     }
-                    LifeTalk_QueueGirlTalk(0x156, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_MEDICAL_CHECK_END, 0);
                     if (LifeGirl_WouldDate(id) != 0 && LifeSeason_GetDayPart() == 0 && home != 0 && Schedule_IsNightGame((void *)place) == 1 &&
                         Life_IsPlayerInMajors() != 0 && Player_GetAbsence((void *)Life_GetPlayerId()) != 1) {
                         if (Life_IsPitcher() != 0) {
                             if (Life_HasNextStart() != 0) {
                                 if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                    LifeTalk_QueueGirlTalk(0x157, 0);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_1, 0);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(id);
                                     fn_1_4A3AD4(1);
                                 }
                             } else if (Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x157, 0);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_1, 0);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                                 fn_1_4A3AD4(1);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x157, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_1, 0);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                             fn_1_4A3AD4(1);
                         }
                     }
-                    LifeTalk_QueueGirlTalk(0x2DF, 0);
-                    LifeTalk_QueueGirlTalk(0xDD, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_FRIEND_UP_NPC, 0);
                     LifeTalk_SetText(0, (s32)LifeText_GetName(2, id - 6));
                     LifeContact_AddTrust(caller, 5);
                 }
@@ -665,41 +666,41 @@ void LifeTalk_ShowFreeDayCall(void) {
         }
         if (type == 2 && id == 9) {
             if (Life_GetSpouse() == 9) {
-                LifeTalk_QueueGirlTalk(0x360, 0);
-                LifeTalk_QueueGirlTalk(0x1CE, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_SHOP, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_SHOP, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0xE3, 0);
-                LifeTalk_QueueGirlTalk(0x367, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_SHOP, 0);
                 LifeContact_SetDaysSinceTalk(caller, 0);
             }
         }
         if (type == 2 && id == 10) {
             if (Life_GetSpouse() == 10) {
-                LifeTalk_QueueGirlTalk(0x368, 0);
-                LifeTalk_QueueGirlTalk(0x1CF, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_ACTRESS, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_ACTRESS, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0xE3, 0);
-                LifeTalk_QueueGirlTalk(0x36F, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_ACTRESS, 0);
                 LifeContact_SetDaysSinceTalk(caller, 0);
             }
         }
         if (type == 2 && id == 11) {
             if (Life_GetSpouse() == 11) {
-                LifeTalk_QueueGirlTalk(0x370, 0);
-                LifeTalk_QueueGirlTalk(0x1D0, 0);
-                LifeTalk_QueueGirlTalk(0x1D2, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_WAITRESS, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_WAITRESS, 0);
+                LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
             } else {
-                LifeTalk_QueueGirlTalk(0xE3, 0);
-                LifeTalk_QueueGirlTalk(0x377, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_CALL, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_WAITRESS, 0);
                 LifeContact_SetDaysSinceTalk(caller, 0);
             }
         }
         if (type == 2 && id == Life_GetSpouse() && id > 11) {
-            LifeTalk_QueueGirlTalk(0x346, 0);
-            LifeTalk_QueueGirlTalk(0x1D1, 0);
-            LifeTalk_QueueGirlTalk(0x1D2, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_TALK_FACE_DEFAULT_WIFE, 0);
+            LifeTalk_QueueGirlTalk(EV_WIFE_TALK_COMMON, 0);
+            LifeTalk_QueueGirlTalk(EV_WIFE_TALK_CHOICE, 0);
         }
     }
 }
@@ -758,10 +759,10 @@ void fn_1_479AA0(void) {
         switch (id) {
         case 6:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x34D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_CASTER_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
@@ -772,63 +773,63 @@ void fn_1_479AA0(void) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2E6, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_CASTER, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x2E6, 1);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_CASTER, 1);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                         }
                     } else if (Life_GetSpouse() == 0) {
-                        LifeTalk_QueueGirlTalk(0x2E6, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_CASTER, 1);
                         fn_1_4A3AA8(1);
                         Life_SetMatchGuest(id);
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x2ED, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_CASTER, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x34D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_CASTER_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2EE, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_CASTER, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x34D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_CASTER_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2EF, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_CASTER, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x34D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_CASTER_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F0, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_CASTER, 1);
             }
             break;
         case 7:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x355, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_LADY_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
@@ -839,63 +840,63 @@ void fn_1_479AA0(void) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2E7, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_LADY, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x2E7, 1);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_LADY, 1);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                         }
                     } else if (Life_GetSpouse() == 0) {
-                        LifeTalk_QueueGirlTalk(0x2E7, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_LADY, 1);
                         fn_1_4A3AA8(1);
                         Life_SetMatchGuest(id);
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x2F1, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_LADY, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x355, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_LADY_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F2, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_LADY, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x355, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_LADY_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F3, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_LADY, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x355, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_LADY_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F4, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_LADY, 1);
             }
             break;
         case 8:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x35D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_DOCTOR_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
@@ -906,63 +907,63 @@ void fn_1_479AA0(void) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2E8, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_DOCTOR, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x2E8, 1);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_DOCTOR, 1);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                         }
                     } else if (Life_GetSpouse() == 0) {
-                        LifeTalk_QueueGirlTalk(0x2E8, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_DOCTOR, 1);
                         fn_1_4A3AA8(1);
                         Life_SetMatchGuest(id);
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x2F5, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_DOCTOR, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x35D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_DOCTOR_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F6, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_DOCTOR, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x35D, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_DOCTOR_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueGirlTalk(0x2F7, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_DOCTOR, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x35D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_DOCTOR_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2F8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_DOCTOR, 1);
             }
             break;
         case 9:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x365, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_SHOP_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
@@ -973,63 +974,63 @@ void fn_1_479AA0(void) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2E9, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_SHOP, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x2E9, 1);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_SHOP, 1);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                         }
                     } else if (Life_GetSpouse() == 0) {
-                        LifeTalk_QueueGirlTalk(0x2E9, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_SHOP, 1);
                         fn_1_4A3AA8(1);
                         Life_SetMatchGuest(id);
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x2F9, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_SHOP, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x365, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_SHOP_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2FA, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_SHOP, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x365, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_SHOP_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2FB, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_SHOP, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x365, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_SHOP_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2FC, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_SHOP, 1);
             }
             break;
         case 10:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x36D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_ACTRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
@@ -1040,63 +1041,63 @@ void fn_1_479AA0(void) {
                     if (Life_IsPitcher() != 0) {
                         if (Life_HasNextStart() != 0) {
                             if (Life_GetDaysToStart(1) == 0 && Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2EA, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_ACTRESS, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(id);
                             }
                         } else if (Life_GetSpouse() == 0) {
-                            LifeTalk_QueueGirlTalk(0x2EA, 1);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_ACTRESS, 1);
                             fn_1_4A3AA8(1);
                             Life_SetMatchGuest(id);
                         }
                     } else if (Life_GetSpouse() == 0) {
-                        LifeTalk_QueueGirlTalk(0x2EA, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_ACTRESS, 1);
                         fn_1_4A3AA8(1);
                         Life_SetMatchGuest(id);
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x2FD, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_ACTRESS, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x36D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_ACTRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
-                LifeTalk_QueueGirlTalk(0x2FE, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_ACTRESS, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x36D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_ACTRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x2FF, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_ACTRESS, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x36D, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_ACTRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x300, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_ACTRESS, 1);
             }
             break;
         case 11:
             if (obj == 0) {
-                LifeTalk_QueueGirlTalk(0x375, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_WAITRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
@@ -1111,27 +1112,27 @@ void fn_1_479AA0(void) {
                                     if (Life_HasItem(0xCD, 0, 1) != 0 || Life_HasItem(0xCE, 0, 1) != 0 ||
                                         Life_HasItem(0xCF, 0, 1) != 0 || Life_HasItem(0xD0, 0, 1) != 0) {
                                         if (LifeGirl_AnswerProposal(11, 0xCD) == 0) {
-                                            LifeTalk_QueueGirlTalk(0x16D, 0);
+                                            LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_1, 0);
                                             fn_1_4A3AA8(1);
                                             Life_SetMatchGuest(11);
                                         } else if (Life_GetSpouse() == 0) {
-                                            LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                            LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                             fn_1_4A3AA8(1);
                                             Life_SetMatchGuest(11);
                                         }
                                     } else if (Life_GetSpouse() == 0) {
-                                        LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                         fn_1_4A3AA8(1);
                                         Life_SetMatchGuest(11);
                                     }
                                 }
                                 if (Life_IsDating(11) == 0) {
                                     if (LifeGirl_WouldDate(11) != 0) {
-                                        LifeTalk_QueueGirlTalk(0x16A, 1);
+                                        LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_1, 1);
                                         fn_1_4A3AA8(1);
                                         Life_SetMatchGuest(11);
                                     } else if (Life_GetSpouse() == 0) {
-                                        LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                         fn_1_4A3AA8(1);
                                         Life_SetMatchGuest(11);
                                     }
@@ -1142,27 +1143,27 @@ void fn_1_479AA0(void) {
                                 if (Life_HasItem(0xCD, 0, 1) != 0 || Life_HasItem(0xCE, 0, 1) != 0 ||
                                     Life_HasItem(0xCF, 0, 1) != 0 || Life_HasItem(0xD0, 0, 1) != 0) {
                                     if (LifeGirl_AnswerProposal(11, 0xCD) == 0) {
-                                        LifeTalk_QueueGirlTalk(0x16D, 0);
+                                        LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_1, 0);
                                         fn_1_4A3AA8(1);
                                         Life_SetMatchGuest(11);
                                     } else if (Life_GetSpouse() == 0) {
-                                        LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                         fn_1_4A3AA8(1);
                                         Life_SetMatchGuest(11);
                                     }
                                 } else if (Life_GetSpouse() == 0) {
-                                    LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(11);
                                 }
                             }
                             if (Life_IsDating(11) == 0) {
                                 if (LifeGirl_WouldDate(11) != 0) {
-                                    LifeTalk_QueueGirlTalk(0x16A, 1);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_1, 1);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(11);
                                 } else if (Life_GetSpouse() == 0) {
-                                    LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(11);
                                 }
@@ -1173,73 +1174,73 @@ void fn_1_479AA0(void) {
                             if (Life_HasItem(0xCD, 0, 1) != 0 || Life_HasItem(0xCE, 0, 1) != 0 ||
                                 Life_HasItem(0xCF, 0, 1) != 0 || Life_HasItem(0xD0, 0, 1) != 0) {
                                 if (LifeGirl_AnswerProposal(11, 0xCD) == 0) {
-                                    LifeTalk_QueueGirlTalk(0x16D, 0);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_1, 0);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(11);
                                 } else if (Life_GetSpouse() == 0) {
-                                    LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                    LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                     fn_1_4A3AA8(1);
                                     Life_SetMatchGuest(11);
                                 }
                             } else if (Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(11);
                             }
                         }
                         if (Life_IsDating(11) == 0) {
                             if (LifeGirl_WouldDate(11) != 0) {
-                                LifeTalk_QueueGirlTalk(0x16A, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_1, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(11);
                             } else if (Life_GetSpouse() == 0) {
-                                LifeTalk_QueueGirlTalk(0x2EB, 1);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_AFTER_LUNCH_WAITRESS, 1);
                                 fn_1_4A3AA8(1);
                                 Life_SetMatchGuest(11);
                             }
                         }
                     }
                 }
-                LifeTalk_QueueGirlTalk(0x301, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_NICE_WAITRESS, 1);
             } else if (obj == 1) {
-                LifeTalk_QueueGirlTalk(0x375, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_WAITRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x302, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_GOOD_WAITRESS, 1);
             } else if (obj == 2) {
-                LifeTalk_QueueGirlTalk(0x375, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_WAITRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x303, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_BAD_WAITRESS, 1);
             } else if (obj == 3) {
-                LifeTalk_QueueGirlTalk(0x375, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_TALK_EXECUTE_WAITRESS_END, 1);
                 LifeTalk_QueueGirlTalk(msgs.of.v[id - 6], 1);
-                LifeTalk_QueueGirlTalk(0x2DF, 1);
-                LifeTalk_QueueStory(0xD8, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+                LifeTalk_QueueStory(EV_HANYOU_PAY_OUT, 1);
                 v = pts.v[idx];
                 m = v * 100;
                 LifeTalk_SetText(0, (s32)((u16 *)LifeText_FormatDollars(m)));
                 LifeTalk_SetNumber(0, m);
                 Life_AddMoney(-v);
-                LifeTalk_QueueGirlTalk(0x305, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_MEAL_SAME_WAITRESS, 1);
             }
             break;
         }
-        LifeTalk_QueueGirlTalk(0x2E0, 1);
-        LifeTalk_QueueGirlTalk(0x2DF, 1);
-        LifeTalk_QueueGirlTalk(0x2DF, 1);
+        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_RESTAURANT_START, 1);
+        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
+        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
     }
 }
 #pragma legacy_struct_alignment reset

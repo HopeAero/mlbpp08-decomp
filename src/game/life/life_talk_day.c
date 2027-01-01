@@ -24,6 +24,7 @@
 #include "game/roster/player_table.h"
 #include "game/season/performance_score.h"
 #include "game/season/roster_plan.h"
+#include "game/life/life_event_ids.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -556,13 +557,13 @@ extern "C" void LifeTalk_ReviewDay(void) {
         s32 date = Season_GetDayOfMonth();
         PackedPlayer_CalcAgeOnDate((u16)year, (u8)month, (u8)date, player);
         u32 n = PackedPlayer_GetProYears(player);
-        LifeTalk_QueueLine(0x54, 0);
-        LifeTalk_QueueGirlTalk(0xb2, 0);
-        LifeTalk_QueueGirlTalk(0xb5, 0);
-        if ((u8)n >= 10) LifeTalk_QueueGirlTalk(0xb4, 0);
-        else LifeTalk_QueueGirlTalk(0xb3, 0);
-        LifeTalk_QueueGirlTalk(0xb9, 0);
-        LifeTalk_QueueLine(0x55, 0);
+        LifeTalk_QueueLine(EV_BG_MANAGER_IN, 0);
+        LifeTalk_QueueGirlTalk(EV_CP2_RETIRE_GAME1, 0);
+        LifeTalk_QueueGirlTalk(EV_CP2_RETIRE_GAME4, 0);
+        if ((u8)n >= 10) LifeTalk_QueueGirlTalk(EV_CP2_RETIRE_GAME3, 0);
+        else LifeTalk_QueueGirlTalk(EV_CP2_RETIRE_GAME2, 0);
+        LifeTalk_QueueGirlTalk(EV_CP2_RETIRE_GAME8, 0);
+        LifeTalk_QueueLine(EV_BG_MANAGER_OUT, 0);
         TextIds7 messages = careerText0;
         s32 kind = Life_GetSpouse();
         s32 contact = kind;
@@ -574,14 +575,14 @@ extern "C" void LifeTalk_ReviewDay(void) {
             LifeTalk_QueueGirlTalk(messages.v[6], 0);
             LifeTalk_SetNumber(0, (u8)n);
         }
-        LifeTalk_QueueGirlTalk(0xba, 0);
+        LifeTalk_QueueGirlTalk(EV_CP2_ENDING1, 0);
         s32 found = 0;
         if (kind >= 6 && contact <= 11) {
-            LifeTalk_QueueGirlTalk(0xbc, 0);
+            LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_MARRIED, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(2, contact - 6));
             found = 1;
         } else if (kind >= 100 && contact <= 106) {
-            LifeTalk_QueueGirlTalk(0xbc, 0);
+            LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_MARRIED, 0);
             LifeTalk_SetText(0, LifeContact_GetPersonName(contact));
             found = 1;
         }
@@ -603,46 +604,46 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 for (u8 j = 0; j < count && j < 3; j++)
                     LifeTalk_SetText(j, LifeContact_GetPersonName(*fn_1_46C838(list, j)));
                 if (count == 4) {
-                    LifeTalk_QueueGirlTalk(0xc1, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_CHILD_4_2, 0);
                     LifeTalk_SetText(0, LifeContact_GetPersonName(*fn_1_46C838(list, 3)));
                 } else if (count == 5) {
-                    LifeTalk_QueueGirlTalk(0xc2, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_CHILD_5_2, 0);
                     LifeTalk_SetText(0, LifeContact_GetPersonName(*fn_1_46C838(list, 3)));
                     LifeTalk_SetText(1, LifeContact_GetPersonName(*fn_1_46C838(list, 4)));
                 }
             }
             fn_1_46C7DC(list, -1);
         } else if (LifeDayFlags_IsWeddingDay((u32 *)LifeDay_GetFlags())) {
-            LifeTalk_QueueGirlTalk(0xc3, 0);
+            LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_MARRIAGE_PLAN, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(2, Life_GetFiancee() - 6));
         } else {
-            LifeTalk_QueueGirlTalk(0xc4, 0);
+            LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_SINGLE, 0);
         }
-        LifeTalk_QueueGirlTalk(0xc7, 0);
+        LifeTalk_QueueGirlTalk(EV_CP2_ENDING1_END, 0);
         Life_Retire();
         return;
     }
     LifeTalk_GreetTeam();
     if ((u32)day == Season_GetStopDate(Season_GetCalendar(), 19)) {
-        LifeTalk_QueueStory(0x16c, 0);
+        LifeTalk_QueueStory(EV_CAMP_FINAL_1, 0);
         if ((u8)number == 0 && mode == 0) {
-            LifeTalk_QueueStory(0xfb, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_OUT, 0);
             u16 other;
             LifeTalk_PickVeteran(team, id, 2, &other);
-            LifeTalk_QueueStory(0x173, 0);
+            LifeTalk_QueueStory(EV_CAMP_FINAL_SENIOR_1, 0);
             LifeTalk_SetPlayer(0, other);
             ((void (*)(s32, u16))fn_1_4649B0)(0, other);
             if (!fn_1_483C3C(LifeContactBook_Get(), other)) ((void (*)(u16, u8))LifeContact_AddPlayer)(other, 20);
         } else {
-            LifeTalk_QueueStory(0xfb, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_OUT, 0);
         }
     }
     if (fn_1_4A3A68() && !Season_IsAllStarDay(Season_GetCalendar())) {
         s32 opponent = Schedule_GetGameTeam(Schedule_FindTeamGame((void *)day, (void *)team), 1);
         if (!fn_1_46EAD8((void *)(day - 1), team) ||
             !Schedule_IsGameTeam(Schedule_FindTeamGame((void *)(day - 1), (void *)team), 1, opponent)) {
-            if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)day, (void *)team))) LifeTalk_QueueLine(0x8f, 0);
-            else LifeTalk_QueueLine(0x90, 0);
+            if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)day, (void *)team))) LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_A, 0);
+            else LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1L_A, 0);
         } else if (!fn_1_46EAD8((void *)(day - 2), team) ||
                    !Schedule_IsGameTeam(Schedule_FindTeamGame((void *)(day - 2), (void *)team), 1, opponent)) {
             s32 wins = 0;
@@ -653,12 +654,12 @@ extern "C" void LifeTalk_ReviewDay(void) {
             }
             if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)(day - 1), (void *)team))) wins++;
             switch (wins) {
-            case 0: LifeTalk_QueueLine(0x94, 0); break;
+            case 0: LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_2L_A, 0); break;
             case 1:
-                if (won) LifeTalk_QueueLine(0x95, 0);
-                else LifeTalk_QueueLine(0x96, 0);
+                if (won) LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_1L_A_W, 0);
+                else LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_1L_A_L, 0);
                 break;
-            case 2: LifeTalk_QueueLine(0x93, 0); break;
+            case 2: LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_2W_A, 0); break;
             }
         } else {
             s32 wins = 0;
@@ -666,11 +667,11 @@ extern "C" void LifeTalk_ReviewDay(void) {
             if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)(day - 1), (void *)team))) wins++;
             if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)(day - 2), (void *)team))) wins++;
             switch (wins) {
-            case 0: LifeTalk_QueueLine(0x9b, 0); break;
-            case 1: LifeTalk_QueueLine(0x9d, 0); break;
-            case 2: LifeTalk_QueueLine(0x9c, 0); break;
+            case 0: LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_3L_A, 0); break;
+            case 1: LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_2L_A, 0); break;
+            case 2: LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_2W_1L_A, 0); break;
             case 3:
-                LifeTalk_QueueLine(0x9a, 0);
+                LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_3W_A, 0);
                 LifeTalk_SetNumber(0, 1000);
                 Life_AddMoney(10);
                 LifeTalk_SetText(0, LifeText_FormatDollars(1000));
@@ -681,11 +682,11 @@ extern "C" void LifeTalk_ReviewDay(void) {
     }
     if (lbl_1_bss_1D770) {
         if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)day, (void *)team))) {
-            LifeTalk_QueueLine(0x2a6, 0);
+            LifeTalk_QueueLine(EV_PREGAME_OWNER_WATCH_WIN, 0);
             LifeTalk_SetNumber(0, 1000);
             Life_AddMoney(10);
             LifeTalk_SetText(0, LifeText_FormatDollars(1000));
-        } else LifeTalk_QueueLine(0x2a7, 0);
+        } else LifeTalk_QueueLine(EV_PREGAME_OWNER_WATCH_LOSE, 0);
         lbl_1_bss_1D770 = 0;
     }
     s32 group;
@@ -706,9 +707,9 @@ extern "C" void LifeTalk_ReviewDay(void) {
         }
     }
     switch (category) {
-    case 1: LifeTalk_QueueStory(0xf8, 0); break;
-    case 2: LifeTalk_QueueStory(0xf7, 0); break;
-    case 3: LifeTalk_QueueStory(0xf9, 0); break;
+    case 1: LifeTalk_QueueStory(EV_PLAYOFF_3WIN, 0); break;
+    case 2: LifeTalk_QueueStory(EV_PLAYOFF_WIN_TOMORROW, 0); break;
+    case 3: LifeTalk_QueueStory(EV_PLAYOFF_3LOSE, 0); break;
     }
     TextIds7 table = careerText4;
     s32 status = LifeTalk_JudgeSeries(team, day, table.v, 7);
@@ -730,93 +731,93 @@ extern "C" void LifeTalk_ReviewDay(void) {
             if ((LifeDayFlags_IsTrustRaised((UnkBits_1_740 *)LifeDay_GetFlags()) || fn_1_469C34((u32 *)LifeDay_GetFlags())) && active != 1) {
                 switch (kind) {
                 case 6:
-                    LifeTalk_QueueGirlTalk(0x256, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_CASTER, 0);
                     break;
                 case 7:
-                    LifeTalk_QueueGirlTalk(0x259, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_LADY, 0);
                     break;
                 case 8:
                     if (fn_1_4A3AEC()) {
-                        LifeTalk_QueueGirlTalk(0x159, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_2_GOOD, 0);
                         Life_StartDating(8);
                         adjust = 0;
-                    } else LifeTalk_QueueGirlTalk(0x25c, 0);
+                    } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_DOCTOR, 0);
                     break;
                 case 9:
-                    LifeTalk_QueueGirlTalk(0x25f, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_SHOP, 0);
                     break;
                 case 10:
-                    LifeTalk_QueueGirlTalk(0x262, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_ACTRESS, 0);
                     break;
                 case 11:
                     if (fn_1_4A3AEC()) {
                         if (!Life_IsDating(11)) {
-                            LifeTalk_QueueGirlTalk(0x16b, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_2_GOOD, 0);
                             Life_StartDating(11);
                             Life_AddEnergy(20);
                             adjust = 0;
                         } else {
                             if (Life_HasItem(0xcd, 0, 1) || Life_HasItem(0xce, 0, 1) ||
                                 Life_HasItem(0xcf, 0, 1) || Life_HasItem(0xd0, 0, 1)) {
-                                LifeTalk_QueueGirlTalk(0x16e, 0);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_2_GOOD, 0);
                                 Life_AddEnergy(20);
                             } else {
-                                LifeTalk_QueueGirlTalk(0x170, 0);
+                                LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_2_BAD, 0);
                                 Life_AddEnergy(20);
                             }
                             adjust = 0;
                         }
-                    } else LifeTalk_QueueGirlTalk(0x265, 0);
+                    } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_WAITRESS, 0);
                     break;
                 default:
-                    LifeTalk_QueueGirlTalk(0x268, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_GOOD_OTHER, 0);
                     break;
                 }
                 if (!Life_GetSpouse() && adjust) {
                     LifeContact_AddTrust(entry, 3);
-                    LifeTalk_QueueGirlTalk(0x2dd, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_FRIEND_POINT_UP, 0);
                     if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
                     else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
                 }
             } else {
                 switch (kind) {
                 case 6:
-                    LifeTalk_QueueGirlTalk(0x257, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_CASTER, 0);
                     break;
                 case 7:
-                    LifeTalk_QueueGirlTalk(0x25a, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_LADY, 0);
                     break;
                 case 8:
                     if (fn_1_4A3AEC()) {
-                        LifeTalk_QueueGirlTalk(0x158, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_2_BAD, 0);
                         adjust = 0;
-                    } else LifeTalk_QueueGirlTalk(0x25d, 0);
+                    } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_DOCTOR, 0);
                     break;
                 case 9:
-                    LifeTalk_QueueGirlTalk(0x260, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_SHOP, 0);
                     break;
                 case 10:
-                    LifeTalk_QueueGirlTalk(0x263, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_ACTRESS, 0);
                     break;
                 case 11:
                     if (fn_1_4A3AEC()) {
                         if (!Life_IsDating(11)) {
-                            LifeTalk_QueueGirlTalk(0x16c, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_2_BAD, 0);
                             adjust = 0;
                         } else {
-                            LifeTalk_QueueGirlTalk(0x170, 0);
+                            LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_2_BAD, 0);
                             Life_AddEnergy(20);
                             adjust = 0;
                         }
-                    } else LifeTalk_QueueGirlTalk(0x266, 0);
+                    } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_WAITRESS, 0);
                     break;
                 default:
-                    LifeTalk_QueueGirlTalk(0x269, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_BAD_OTHER, 0);
                     break;
                 }
                 if (!Life_GetSpouse() && adjust) {
                     LifeContact_AddTrust(entry, -3);
-                    LifeTalk_QueueGirlTalk(0x2de, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_FRIEND_DOWN, 0);
                     if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
                     else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
                 }
@@ -824,63 +825,63 @@ extern "C" void LifeTalk_ReviewDay(void) {
         } else {
         switch (kind) {
         case 6:
-            LifeTalk_QueueGirlTalk(0x258, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_CASTER, 0);
             break;
         case 7:
-            LifeTalk_QueueGirlTalk(0x25b, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_LADY, 0);
             break;
         case 8:
             if (fn_1_4A3AEC()) {
-                LifeTalk_QueueGirlTalk(0x158, 0);
-            } else LifeTalk_QueueGirlTalk(0x25e, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_FALL_LOVE_2_BAD, 0);
+            } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_DOCTOR, 0);
             break;
         case 9:
-            LifeTalk_QueueGirlTalk(0x261, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_SHOP, 0);
             break;
         case 10:
-            LifeTalk_QueueGirlTalk(0x264, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_ACTRESS, 0);
             break;
         case 11:
             if (fn_1_4A3AEC()) {
                 if (!Life_IsDating(11)) {
-                    LifeTalk_QueueGirlTalk(0x16c, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_FALL_LOVE_2_BAD, 0);
                 } else {
-                    LifeTalk_QueueGirlTalk(0x170, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_PROPOSE_2_BAD, 0);
                     Life_AddEnergy(20);
                 }
-            } else LifeTalk_QueueGirlTalk(0x267, 0);
+            } else LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_WAITRESS, 0);
             break;
         default:
-            LifeTalk_QueueGirlTalk(0x26a, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_GAME_AFTER_NO_OTHER, 0);
             break;
         }
         if (!Life_GetSpouse()) {
             LifeContact_AddTrust(entry, -3);
-            LifeTalk_QueueGirlTalk(0x2de, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_FRIEND_DOWN, 0);
             if (index != 6) LifeTalk_SetText(0, (s32)LifeText_GetName(2, index));
             else LifeTalk_SetText(0, LifeContact_GetPersonName(Life_GetSpouse()));
         }
         }
-        LifeTalk_QueueGirlTalk(0x2df, 0);
+        LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 0);
         fn_1_4A3AD4(0);
         fn_1_4A3AA8(0);
     } else if (!Life_GetSpouse() && !Life_GetFiancee() && !skip && result) {
         if (type) {
             if (!a[11] && (((Flags465938 *)(a + 1))->b3 || ((Flags465938 *)(a + 2))->b7)) {
-                if (Life_IsDating(6)) LifeTalk_QueueGirlTalk(0x145, 0);
-                else LifeTalk_QueueGirlTalk(0x142, 0);
+                if (Life_IsDating(6)) LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_INTERVIEW_LOVER, 0);
+                else LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_INTERVIEW, 0);
                 void *entry = LifeContactBook_GetAt(LifeContactBook_Get(), 6);
                 LifeContact_AddTrust(entry, 3);
-                LifeTalk_QueueGirlTalk(0xdd, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_FRIEND_UP_NPC, 0);
                 LifeTalk_SetText(0, (s32)LifeText_GetName(2, 0));
                 LifeContact_SetDaysSinceTalk((char *)entry, 0);
             }
         } else if (b[7] > 3 || b[10] > 1 || b[11] > 3) {
-            if (Life_IsDating(6)) LifeTalk_QueueGirlTalk(0x145, 0);
-            else LifeTalk_QueueGirlTalk(0x142, 0);
+            if (Life_IsDating(6)) LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_INTERVIEW_LOVER, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_INTERVIEW, 0);
             void *entry = LifeContactBook_GetAt(LifeContactBook_Get(), 6);
             LifeContact_AddTrust(entry, 3);
-            LifeTalk_QueueGirlTalk(0xdd, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_FRIEND_UP_NPC, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(2, 0));
             LifeContact_SetDaysSinceTalk((char *)entry, 0);
         }
@@ -908,13 +909,13 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 LifeTalk_QueueGirlTalk(messages.v[index], 0);
                 LifeTalk_SetNumber(0, hits);
                 LifeTalk_SetText(0, LifeContact_GetPersonName(key));
-                LifeTalk_QueueGirlTalk(0x2df, 1);
+                LifeTalk_QueueGirlTalk(EV_GIRL_DATE_ACTION_END, 1);
                 break;
             }
         }
     }
     if (day == Season_CalcEventDate(Season_GetCalendar(), 1, -1) && AllStar_IsPlayerSelected(id) && !LifeContactBook_FindPerson(LifeContactBook_Get(), 4)) {
-        LifeTalk_QueueNews(0xa4, 0);
+        LifeTalk_QueueNews(EV_AGENT_JACOB_ENCOUNT, 0);
         LifeContact_AddPerson(4, 5, 5, 1);
     }
     if (Random_GetRange(0, 9) == 0 && !Season_IsAllStarDay(Season_GetCalendar())) {
@@ -930,10 +931,10 @@ extern "C" void LifeTalk_ReviewDay(void) {
         if (fn_1_46C8D4(list)) {
             player = *((void **(*)(void *, u32))fn_1_46C8D8)(list, Random_GetRange(0, fn_1_46C8D4(list)));
             bool same = (u16)PackedPlayer_GetId(player) == (u16)LifeSeason_GetOakley();
-            if (same) LifeTalk_QueueGirlTalk(0x12d, 0);
-            else if ((u8)number < (u8)PackedPlayer_GetProYears(player)) LifeTalk_QueueGirlTalk(0x12b, 0);
-            else if ((u8)number > (u8)PackedPlayer_GetProYears(player)) LifeTalk_QueueGirlTalk(0x12e, 0);
-            else LifeTalk_QueueGirlTalk(0x12d, 0);
+            if (same) LifeTalk_QueueGirlTalk(EV_CP_YOUNGER_DINNER_ASK, 0);
+            else if ((u8)number < (u8)PackedPlayer_GetProYears(player)) LifeTalk_QueueGirlTalk(EV_CP_OLDER_DINNER_ASK, 0);
+            else if ((u8)number > (u8)PackedPlayer_GetProYears(player)) LifeTalk_QueueGirlTalk(EV_CP_YOUNGER_DINNER_ASK_2, 0);
+            else LifeTalk_QueueGirlTalk(EV_CP_YOUNGER_DINNER_ASK, 0);
             u32 playerId = PackedPlayer_GetId(player);
             LifeTalk_SetPlayer(0, (u16)playerId);
             playerId = PackedPlayer_GetId(player);
@@ -961,13 +962,13 @@ extern "C" void LifeTalk_ReviewDay(void) {
             }
         }
         if (fn_1_46CC30(list) && !fn_1_4A39B8()) {
-            LifeTalk_QueueGirlTalk(0x10b, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_SPONSOR_FROM_ELDER, 0);
             void *player = *(void **)fn_1_46CC38(list, Random_GetRange(0, fn_1_46CC30(list)));
             u32 playerId = PackedPlayer_GetId(player);
             LifeTalk_SetPlayer(0, (u16)playerId);
             fn_1_4A39A0(1);
         } else if (state >= 50000 || fn_1_4A39B8()) {
-            LifeTalk_QueueGirlTalk(0x110, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_SPONSOR_VIST, 0);
             if (role == 2) {
                 s32 a1;
                 s32 a0;
@@ -993,7 +994,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 u16 name[6] = { a0, a1, src[2], src[3], src[4], src[5] };
                 LifeTalk_SetText(0, (s32)name);
             }
-            LifeTalk_QueueGirlTalk(0xd5, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_ADD_FRIEND_NPC, 0);
             LifeTalk_SetText(0, (s32)LifeText_GetName(5, 4));
             LifeContact_AddPerson(20, 1, 5, 1);
         }
@@ -1006,7 +1007,7 @@ extern "C" void LifeTalk_ReviewDay(void) {
             u16 first, second;
             if (LifeTalk_PickTeammateLike(team, (u16)Life_GetPlayerId(), result, 1, 1, &first) &&
                 LifeTalk_PickTeammateLike(team, first, result, 1, 1, &second)) {
-                LifeTalk_QueueStory(0x1a8, 0);
+                LifeTalk_QueueStory(EV_SEASONEV_WELCOME_ROOKIE, 0);
                 LifeTalk_SetPlayer(0, first);
                 LifeTalk_SetPlayer(1, second);
                 Life_AddEnergy(-10);
@@ -1017,30 +1018,30 @@ extern "C" void LifeTalk_ReviewDay(void) {
     if (Season_IsInPeriod(Season_GetCalendar(), 5, day)) {
         if (fn_1_4A3D68()) {
             if (Random_GetRange(0, 300) == 0 && !fn_1_4A3D54()) {
-                LifeTalk_QueueLine(0x31d, 0);
+                LifeTalk_QueueLine(EV_SIGN_SESSION_FORCED, 0);
                 fn_1_4A3D3C(1);
             }
         } else if ((u32)Life_GetFanCount() > 50000 && Random_GetRange(0, 10) == 0 && !fn_1_4A3D54()) {
-            LifeTalk_QueueLine(0x31d, 0);
+            LifeTalk_QueueLine(EV_SIGN_SESSION_FORCED, 0);
             fn_1_4A3D3C(1);
         }
     }
     if (!Life_GetSpouse() && !Life_GetFiancee() && !Season_IsAllStarDay(Season_GetCalendar())) {
         if (!fn_1_46C788((UnkBits_1_120 *)Life_GetGirlRecord(1)) && !fn_1_46C794((UnkBits_1_210 *)Life_GetGirlRecord(1)) &&
             !fn_1_4A3A3C() && Life_GetCareerDonations() > 1000) {
-            LifeTalk_QueueGirlTalk(0x148, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_LADY_MAIN_ENCOUNTER_1, 0);
             fn_1_4A3A24(1);
         }
         if (!fn_1_46C788((UnkBits_1_120 *)Life_GetGirlRecord(3)) && !fn_1_46C794((UnkBits_1_210 *)Life_GetGirlRecord(3)) &&
             Life_IsPlayerInMajors() && Life_GetShopSpending() > 500) {
-            LifeTalk_QueueGirlTalk(0x161, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_SHOP_ENCOUNTER, 0);
             LifeContact_AddPerson(9, 2, 5, 1);
         }
         s32 other = LifeSeason_GetOakley();
         void *entry = fn_1_483C3C(LifeContactBook_Get(), (u16)other);
         if (entry && (u8)LifeContact_GetTrust(entry) > 50 && !fn_1_46C788((UnkBits_1_120 *)Life_GetGirlRecord(5)) &&
             !fn_1_46C794((UnkBits_1_210 *)Life_GetGirlRecord(5))) {
-            LifeTalk_QueueGirlTalk(0x169, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_WAITRESS_ENCOUNTER, 0);
             LifeContact_AddPerson(11, 2, 5, 1);
         }
         if (active == 1) {
@@ -1051,13 +1052,13 @@ extern "C" void LifeTalk_ReviewDay(void) {
                     switch (slot) {
                     case 0:
                     case 1:
-                        LifeTalk_QueueGirlTalk(0x150, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_ENCOUNTER_ELDER, 0);
                         ((void (*)(s32, u16))fn_1_4649B0)(0, selected);
                         LifeTalk_SetPlayer(0, selected);
                         LifeContact_AddPerson(8, 2, 5, 1);
                         break;
                     case 2:
-                        LifeTalk_QueueGirlTalk(0x151, 0);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_ENCOUNTER_YOUNGER, 0);
                         ((void (*)(s32, u16))fn_1_4649B0)(0, selected);
                         LifeTalk_SetPlayer(0, selected);
                         LifeContact_AddPerson(8, 2, 5, 1);
@@ -1069,13 +1070,13 @@ extern "C" void LifeTalk_ReviewDay(void) {
                 switch (slot) {
                 case 0:
                 case 1:
-                    LifeTalk_QueueGirlTalk(0x150, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_ENCOUNTER_ELDER, 0);
                     ((void (*)(s32, u16))fn_1_4649B0)(0, selected);
                     LifeTalk_SetPlayer(0, selected);
                     LifeContact_AddPerson(8, 2, 0, 1);
                     break;
                 case 2:
-                    LifeTalk_QueueGirlTalk(0x151, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_DOCTOR_ENCOUNTER_YOUNGER, 0);
                     ((void (*)(s32, u16))fn_1_4649B0)(0, selected);
                     LifeTalk_SetPlayer(0, selected);
                     LifeContact_AddPerson(8, 2, 0, 1);
@@ -1791,11 +1792,11 @@ void LifeTalk_GreetTeammate(u16 arg0) {
     PackedPlayer_GetProYears(Life_GetPlayerRecord());
     PackedPlayer_GetProYears(PlayerTable_GetById(arg0));
     if (a < b) {
-        LifeTalk_QueueStory(0x17b, 1);
+        LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_CONVERSATION2_3, 1);
     } else if (a == b) {
-        LifeTalk_QueueStory(0x17a, 1);
+        LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_CONVERSATION2_2, 1);
     } else {
-        LifeTalk_QueueStory(0x179, 1);
+        LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_CONVERSATION2_1, 1);
     }
     fn_1_4649B0(0, arg0);
     LifeTalk_SetPlayer(0, arg0);
@@ -1842,8 +1843,8 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
     s32 league = Life_GetPlayerLeague();
     u32 years = PackedPlayer_GetProYears(Life_GetPlayerRecord());
     if (fn_1_46E34C(LifeDay_GetFlags())) {
-        LifeTalk_QueueStory(0x34, 0);
-        LifeTalk_QueueStory(0xD2, 0);
+        LifeTalk_QueueStory(EV_OMISSION_TRAINING_INTERRUPTED2, 0);
+        LifeTalk_QueueStory(EV_HANYOU_COACH_TRUST_DOWN, 0);
         if (Life_IsPlayerInMajors()) {
             LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 13), -5);
         } else {
@@ -1853,45 +1854,45 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
     if (Season_IsInPeriod(Season_GetCalendar(), 6, day)) {
         if (day == Season_GetStopDate(Season_GetCalendar(), 14)) {
             if (mode == 0) {
-                LifeTalk_QueueGirlTalk(0x13F, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_ENCOUNTER_1, 0);
             } else if (!LifeContactBook_FindPerson(LifeContactBook_Get(), 21)) {
-                LifeTalk_QueueGirlTalk(0x11A, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_TALK_ABOUT_TRAINER, 0);
                 LifeTalk_SetText(0, (s32)LifeText_GetName(5, 5));
             }
         } else if (day == Season_GetStopDate(Season_GetCalendar(), 15)) {
             if (mode == 0) {
-                LifeTalk_QueueGirlTalk(0x140, 0);
+                LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_ENCOUNTER_2, 0);
                 if (!Life_GetSpouse() && !Life_GetFiancee()) {
-                    LifeTalk_QueueGirlTalk(0x141, 0);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_ENCOUNTER_3, 0);
                     LifeContact_AddPerson(6, 2, 5, 1);
                 }
             }
-            LifeTalk_QueueStory(0xFA, 0);
-            LifeTalk_QueueStory(0x16B, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_IN, 0);
+            LifeTalk_QueueStory(EV_CAMP_EXHIBITION_START, 0);
             if (mode == 0) {
-                LifeTalk_QueueStory(0x17E, 0);
+                LifeTalk_QueueStory(EV_CAMP_CALLME, 0);
             }
             if (!(u8)years && mode == 0 && LifeSeason_GetStartKind()) {
                 /* how each team is described to a pitcher */
                 u8 kinds[30] = { 1, 0, 2, 2, 0, 1, 0, 2, 2, 1, 0, 1, 2, 1, 2, 1, 2, 1, 1, 3, 1, 1, 3, 2, 1, 3, 2, 0, 0, 3 };
-                LifeTalk_QueueStory(0x15F, 0);
+                LifeTalk_QueueStory(EV_CAMP_POSITIONWAR, 0);
                 u8 role = PackedPlayer_GetMainPosition(Life_GetPlayerRecord());
                 switch (role) {
                 case 1:
                     switch (kinds[team]) {
-                    case 1: LifeTalk_QueueStory(0x160, 0); break;
-                    case 2: LifeTalk_QueueStory(0x161, 0); break;
-                    case 3: LifeTalk_QueueStory(0x162, 0); break;
-                    default: LifeTalk_QueueStory(0x163, 0); break;
+                    case 1: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_STARTER_P, 0); break;
+                    case 2: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_RELIEF_P, 0); break;
+                    case 3: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_LAST_P, 0); break;
+                    default: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_ENOUGH_P, 0); break;
                     }
                     break;
                 case 2: case 3: case 4: case 5: case 6: {
                     u16 rival;
                     if (LifeTalk_FindLineupPlayerAt((void *)team, self, role, &rival, 0) >= 9) {
-                        LifeTalk_QueueStory(0x165, 0);
+                        LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_REGULAR_F, 0);
                         LifeTalk_SetText(0, (s32)LifeText_GetName(7, role - 1));
                     } else {
-                        LifeTalk_QueueStory(0x164, 0);
+                        LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_ENOUGH_REGULAR_F, 0);
                         fn_1_4649B0(0, rival);
                     }
                     LifeTalk_SetText(0, (s32)LifeText_GetName(7, role - 1));
@@ -1909,10 +1910,10 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
                         from = found + 1;
                     }
                     switch (count) {
-                    case 1: LifeTalk_QueueStory(0x166, 0); break;
-                    case 2: LifeTalk_QueueStory(0x167, 0); break;
-                    case 3: LifeTalk_QueueStory(0x168, 0); break;
-                    default: LifeTalk_QueueStory(0x169, 0); break;
+                    case 1: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_REGULAR_ONE_F, 0); break;
+                    case 2: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_REGULAR_TWO_F, 0); break;
+                    case 3: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_REGULAR_THREE_F, 0); break;
+                    default: LifeTalk_QueueStory(EV_CAMP_POSITIONWAR_NOREGULAR_F, 0); break;
                     }
                     if (count > 0) {
                         for (s32 i = 0; i < count; i++) {
@@ -1924,9 +1925,9 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
                 }
             }
             if (mode == 0) {
-                LifeTalk_QueueLine(0x2AD, 0);
+                LifeTalk_QueueLine(EV_GAME2_WORK_WISH, 0);
             }
-            LifeTalk_QueueStory(0xFB, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_OUT, 0);
             if ((u32)mode == 19 || Life_GetPlayerAge() == 60) {
                 s32 opponent;
                 s32 place;
@@ -1937,9 +1938,9 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
                 u16 date = Season_GetDayOfMonthAt(Season_GetCalendar(), next);
                 Schedule_FindRival(next, Life_GetPlayerTeam(), &opponent, &place);
                 if ((u32)mode == 19) {
-                    LifeTalk_QueueStory(0xC1, 0);
+                    LifeTalk_QueueStory(EV_HANYOU_20YEARS_RETIRED, 0);
                 } else {
-                    LifeTalk_QueueStory(0xC0, 0);
+                    LifeTalk_QueueStory(EV_HANYO_RETIRE, 0);
                 }
                 LifeTalk_SetNumber(0, 60);
                 LifeTalk_SetNumber(1, month);
@@ -1953,16 +1954,16 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
         if (Life_IsPlayerInMajors()) {
             if (fn_1_46E358((int *)LifeContactBook_FindPerson(LifeContactBook_Get(), 13)) > 60) {
                 if (role == 1) {
-                    LifeTalk_QueueLine(0x324, 0);
+                    LifeTalk_QueueLine(EV_FORM_CHANGE_PITCHER, 0);
                 } else {
-                    LifeTalk_QueueLine(0x325, 0);
+                    LifeTalk_QueueLine(EV_FORM_CHANGE_BATTER, 0);
                 }
             }
         } else if (fn_1_46E358((int *)LifeContactBook_FindPerson(LifeContactBook_Get(), 15)) > 60) {
             if (role == 1) {
-                LifeTalk_QueueLine(0x324, 0);
+                LifeTalk_QueueLine(EV_FORM_CHANGE_PITCHER, 0);
             } else {
-                LifeTalk_QueueLine(0x325, 0);
+                LifeTalk_QueueLine(EV_FORM_CHANGE_BATTER, 0);
             }
         }
     }
@@ -1976,8 +1977,8 @@ extern "C" void LifeTalk_ReviewSpringDay(void *arg0) {
             }
         }
         if (chosen && LifeGirl_WouldDate(6)) {
-            LifeTalk_QueueGirlTalk(0x143, 0);
-            LifeTalk_QueueGirlTalk(0x144, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_FALL_LOVE_1, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_CASTER_MAIN_FALL_LOVE_2, 0);
             fn_1_4A3F1C(1);
         }
         LeaderBoard_Free();
@@ -2064,25 +2065,25 @@ void LifeTalk_GreetTeam(void) {
                         }
                         sel = *(u16 *)fn_1_87FE8(&list2, Random_GetBelow(((s32 (*)())fn_1_873A4)(&list2)));
                         if (sel == (u16)LifeSeason_GetOakley()) {
-                            LifeTalk_QueueStory(0x174, 0);
+                            LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_BEGIN, 0);
                         } else {
                             if ((u8)r31 > (u8)PackedPlayer_GetProYears(PlayerTable_GetById(sel))) {
-                                LifeTalk_QueueStory(0x175, 0);
+                                LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_BEGIN_YOUNGER, 0);
                             } else {
-                                LifeTalk_QueueStory(0x174, 0);
+                                LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_BEGIN, 0);
                             }
                         }
                         LifeTalk_SetPlayer(0, *(u16 *)fn_1_87FE8(&list, n));
                         LifeTalk_SetPlayer(1, sel);
                         IdList_Destroy(&list2, -1);
                     }
-                    LifeTalk_QueueStory(0x176, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING1, 0);
                     LifeTalk_SetNumber(0, Season_GetTeamOfPlayer(*(u16 *)fn_1_87FE8(&list, n)));
                     fn_1_4649B0(0, *(u16 *)fn_1_87FE8(&list, n));
                     LifeTalk_SetPlayer(0, *(u16 *)fn_1_87FE8(&list, n));
                     LifeTalk_SetText(0, (s32)LifeText_GetName(7, PackedPlayer_GetMainPosition(PlayerTable_GetById(*(u16 *)fn_1_87FE8(&list, n))) - 1));
                 }
-                LifeTalk_QueueStory(0x178, 0);
+                LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING_CONVERSATION1, 0);
             }
         }
         fn_1_4A3D10(0);

@@ -34,6 +34,7 @@
 #include "game/season/menu/player_search_results_menu.h"
 #include "game/season/season_match_bonus.h"
 #include "game/season/team_score_list.h"
+#include "game/season/season_event_ids.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
 s32 sMsg66A9A4[2] = { 0x40000078, 0x4000007C };
@@ -1240,18 +1241,18 @@ extern "C" void SeasonMessage_QueueMonthlyNotices(void) {
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 3, mgr) != 0) {
         if (SpringCamp_GetLeague((s32)team) == 1) {
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x41, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MONTH_MARCH_CACTUS, 0);
         } else {
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x42, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MONTH_MARCH_GRAPEFRUIT, 0);
         }
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 5, mgr) != 0) {
         if (Team_GetDivisionPlace((s32)team) <= 2) {
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x35, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MAY_START1, 0);
         } else if (Team_IsLastInDivision(team) != 0) {
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x37, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MAY_START3, 0);
         } else {
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x36, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MAY_START2, 0);
         }
     }
 }
@@ -1349,17 +1350,17 @@ extern "C" void SeasonMessage_QueueDraftPicks(void) {
     obj = 0;
     switch (sel) {
     case 0:
-        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x57, 0);
+        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_DRAFT_RESULT_ZERO, 0);
         *(u16 *)(obj + 4) = pos[0];
         *(u16 *)(obj + 6) = pos[1];
         break;
     case 1:
-        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x56, 0);
+        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_DRAFT_RESULT_ONE, 0);
         *(u16 *)(obj + 4) = pos[0];
         *(u16 *)(obj + 6) = pos[1];
         break;
     case 2:
-        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x55, 0);
+        obj = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_DRAFT_RESULT_TWO, 0);
         *(u16 *)(obj + 4) = pos[0];
         *(u16 *)(obj + 6) = pos[1];
         break;
@@ -1397,11 +1398,11 @@ extern "C" void SeasonMessage_QueueWinLossMilestone(void) {
     Schedule_FindScheduledRival(n, obj, &a, &c);
     if (c == 2) return;
     if (r31 == c && r30 == 0x52) {
-        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xB, 0);
+        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_SEASON_WIN, 0);
     }
     x = TeamRecord_GetLosses((s32)obj);
     if (r31 != c && x == 0x52) {
-        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xC, 0);
+        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_SEASON_LOSE, 0);
     }
 }
 
@@ -1436,16 +1437,16 @@ extern "C" void SeasonMessage_QueueStreakNotice(void) {
     }
     switch (n) {
     case -10:
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(10, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_STREAK_LOSE_10, 0);
         break;
     case -5:
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(9, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_STREAK_LOSE_05, 0);
         break;
     case 5:
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(7, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_STREAK_WIN_05, 0);
         break;
     case 10:
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(8, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_STREAK_WIN_10, 0);
         break;
     }
 }
@@ -1581,9 +1582,9 @@ extern "C" void SeasonMessages_QueueTeamLeadersNews(void) {
     }
     total = base + count;
     if (total == 0) {
-        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x25, 0);
+        ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_RECORD_PERSONAL_TITLE_02, 0);
     } else {
-        *(int *)(((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x24, 0) + 0x18) = total;
+        *(int *)(((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_RECORD_PERSONAL_TITLE_01, 0) + 0x18) = total;
     }
     LeaderBoard_Free();
     NumberMap_Destroy(set, -1);
@@ -1620,21 +1621,21 @@ extern "C" void SeasonMessages_QueueFinanceSummary(void) {
                 s32 r = Finance_CalcYearProfit((void *)prev);
 
                 if (r < 0) {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x31, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_YEAR_MONEY_ANNOUNCE_2, 0);
                 } else if (r > 0) {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x30, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_YEAR_MONEY_ANNOUNCE_1, 0);
                 } else {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x32, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_YEAR_MONEY_ANNOUNCE_3, 0);
                 }
             } else {
                 s32 r = Finance_CalcMonthProfit((void *)rest);
 
                 if (r < 0) {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x2E, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MONTH_MONEY_ANNOUNCE_2, 0);
                 } else if (r > 0) {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x2D, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MONTH_MONEY_ANNOUNCE_1, 0);
                 } else {
-                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x2F, 0);
+                    ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MONTH_MONEY_ANNOUNCE_3, 0);
                 }
             }
         }
@@ -1670,9 +1671,9 @@ extern "C" void SeasonMessages_QueueMonthlyAwards(void *arg0) {
         count++;
     }
     if (count == 0) {
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x1E, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MVP_MONTHLY_0, 0);
     } else {
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x1F, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_MVP_MONTHLY_1, 0);
         Finance_AddIncome(1, count * 0xFA);
     }
 }
@@ -1742,7 +1743,7 @@ extern "C" void Season_QueueFreeAgentRumors(void) {
     for (j = 0; j < cnt; j++) {
         if ((u32)Random_GetBelow(0x64) < 0x50) {
             s32 v = PlayerRanking_GetPlayer(a, j);
-            u8 *o = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0x97, 0);
+            u8 *o = ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_41, 0);
             *(u16 *)(o + 4) = v;
             *(void **)(o + 0x10) = Player_GetTeam((void *)(u16)v);
             if (++k >= 3) break;
@@ -1761,24 +1762,24 @@ void SeasonMessages_QueueRosterCalendarNews(void) {
     if (((int (*)(void *, int, s32))Season_IsEventDay)(Season_GetCalendar(), 0x3A, team) != 0) {
         if (Season_GetYearIndex() == 0) {
 #pragma cplusplus on
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x5D, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_SEPTEMBER_CALLUP_1, 0);
 #pragma cplusplus reset
         } else {
 #pragma cplusplus on
-            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x5E, 0);
+            ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_SEPTEMBER_CALLUP_2, 0);
 #pragma cplusplus reset
         }
     } else if (Season_IsStopDay(Season_GetCalendar(), 0x13, n) != 0 && Season_GetYearIndex() > 0) {
 #pragma cplusplus on
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x5F, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_ROSTER_SEASON_START, 0);
 #pragma cplusplus reset
     } else if (((int (*)(void *, int, s32))Season_IsEventDay)(Season_GetCalendar(), 0x15, team) != 0) {
 #pragma cplusplus on
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x60, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_ELECTION_PLAYOFF_PLAYER, 0);
 #pragma cplusplus reset
     } else if (((int (*)(void *, int, s32))Season_IsEventDay)(Season_GetCalendar(), 0x20, team) != 0) {
 #pragma cplusplus on
-        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(0x61, 0);
+        ((VObj655070 *)SeasonMessage_GetQueue())->vf08(SEV_ROSTER_OPEN_MATCH, 0);
 #pragma cplusplus reset
     }
 }

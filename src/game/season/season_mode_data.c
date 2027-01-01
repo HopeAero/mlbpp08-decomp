@@ -38,6 +38,7 @@
 #include "game/season/season_practice.h"
 #include "game/season/ui/stats_row_list.h"
 #include "game/ui/page_scroll_list.h"
+#include "game/season/season_event_ids.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -2195,13 +2196,13 @@ extern "C" s32 DayWork_FinishMonth(void)
       SeasonMessages_QueueTeamLeadersNews();
       if (Season_GetYearIndex() == 0)
     {
-      ((V63F218 *) SeasonMessage_GetQueue())->vf08(0x82, 0);
+      ((V63F218 *) SeasonMessage_GetQueue())->vf08(SEV_84, 0);
     }
       if (Season_GetYearIndex() == 0)
     {
-      ((V63F218 *) SeasonMessage_GetQueue())->vf08(0x78, 0);
+      ((V63F218 *) SeasonMessage_GetQueue())->vf08(SEV_LUXURY_TAX, 0);
     }
-      ((V63F218 *) SeasonMessage_GetQueue())->vf08(0x2C, 0);
+      ((V63F218 *) SeasonMessage_GetQueue())->vf08(SEV_DISTRIBUTION_MONEY, 0);
       Finance_AddStandingsIncome();
       n = Finance_CalcPayroll();
       Finance_SetYearPayroll((void *)Season_GetYearIndex(), n);
@@ -2258,7 +2259,7 @@ extern "C" s32 Season_OpenModeSeason(void) {
     }
     Season_SaveTeamLevel(0);
     if (Season_GetYearIndex() == 9) {
-        ((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x8D, 0);
+        ((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_58, 0);
     }
     return 1;
 }

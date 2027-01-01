@@ -25,6 +25,7 @@
 #include "game/life/life_school_panel.h"
 #include "game/roster/player_table.h"
 #include "game/season/performance_score.h"
+#include "game/life/life_event_ids.h"
 s32 Roster_GetTeamSize(void);
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 const u16 lbl_1_rodata_2BA78[] = { 79, 0xFFFF };
@@ -544,8 +545,8 @@ extern "C" void LifeTalk_ReviewPregame(void) {
     s32 mode = Season_GetYearIndex();
     if (!Season_IsAllStarDay(Season_GetCalendar())) {
         if (LifeDayFlags_IsRetirement(LifeDay_GetFlags())) {
-            LifeTalk_QueueLine(0xA6, 0);
-            LifeTalk_QueueGirlTalk(0x9F, 0);
+            LifeTalk_QueueLine(EV_GAME_RETIRE_GAME_COMMENT, 0);
+            LifeTalk_QueueGirlTalk(EV_CP2_COATCH_RETIRE_GAME, 0);
             s32 messages[7] = { 0x272, 0x273, 0x274, 0x275, 0x276, 0x277, 0x278 };
             s32 kind = Life_GetSpouse();
             s32 contact = kind;
@@ -559,7 +560,7 @@ extern "C" void LifeTalk_ReviewPregame(void) {
         }
         if (!Life_GetSpouse() && !Life_GetFiancee() && !fn_1_46C788((UnkBits_1_120 *)Life_GetGirlRecord(4))
             && !fn_1_46C794((UnkBits_1_210 *)Life_GetGirlRecord(4)) && (u8)Life_GetRankPoints() > 125) {
-            LifeTalk_QueueGirlTalk(0x165, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_ACTRESS_ENCOUNTER, 0);
             LifeContact_AddPerson(10, 2, 5, 1);
         }
 
@@ -567,38 +568,38 @@ extern "C" void LifeTalk_ReviewPregame(void) {
         if (Season_IsInPeriod(Season_GetCalendar(), 7, day)) {
             spoken = 0;
             if (day == Season_GetStopDate(Season_GetCalendar(), 16)) {
-                LifeTalk_QueueStory(0x10A, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_MLB_FIRST, 0);
                 s32 state = Life_GetDraftRound();
                 if (!(u8)PackedPlayer_GetProYears(Life_GetPlayerRecord()) && mode == 0 && LifeSeason_GetStartKind() == 1) {
                     switch (state) {
                     case 0:
                         if (!Life_IsPitcher()) {
-                            LifeTalk_QueueStory(0xFD, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_1_FIELDER, 0);
                         } else {
-                            LifeTalk_QueueStory(0x104, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_1_PITCHER, 0);
                         }
                         break;
                     case 1:
                     case 2:
                         if (!Life_IsPitcher()) {
-                            LifeTalk_QueueStory(0xFE, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_23_FIELDER, 0);
                         } else {
-                            LifeTalk_QueueStory(0x105, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_2_PITCHER, 0);
                         }
                         break;
                     case 3:
                     case 4:
                         if (!Life_IsPitcher()) {
-                            LifeTalk_QueueStory(0xFF, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_4_FIELDER, 0);
                         } else {
-                            LifeTalk_QueueStory(0x106, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_4_PITCHER, 0);
                         }
                         break;
                     case 5:
                         if (!Life_IsPitcher()) {
-                            LifeTalk_QueueStory(0x100, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_6_FIELDER, 0);
                         } else {
-                            LifeTalk_QueueStory(0x107, 0);
+                            LifeTalk_QueueStory(EV_OPENGAME_MLB_1_6_PITCHER, 0);
                         }
                         break;
                     }
@@ -607,49 +608,49 @@ extern "C" void LifeTalk_ReviewPregame(void) {
                     s32 id = Life_GetPlayerId();
                     switch (RosterPlan_GetImportance(RosterPlan_GetShared(), (u16)id)) {
                     case 3:
-                        LifeTalk_QueueStory(0x101, 0);
+                        LifeTalk_QueueStory(EV_OPENGAME_MLB_2_1, 0);
                         break;
                     case 2:
-                        LifeTalk_QueueStory(0x102, 0);
+                        LifeTalk_QueueStory(EV_OPENGAME_MLB_2_4, 0);
                         break;
                     case 1:
-                        LifeTalk_QueueStory(0x103, 0);
+                        LifeTalk_QueueStory(EV_OPENGAME_MLB_2_6, 0);
                         break;
                     }
                     RosterPlan_DestroyShared();
                 }
                 if (!Life_IsPitcher()) {
-                    LifeTalk_QueueStory(0x10B, 0);
+                    LifeTalk_QueueStory(EV_OPENGAME_MLB_STARTER, 0);
                     spoken = 1;
                 }
             }
             if (day == Season_GetStopDate(Season_GetCalendar(), 17)) {
-                LifeTalk_QueueStory(0x10C, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_SECOND, 0);
                 if (!Life_IsPitcher()) {
-                    LifeTalk_QueueStory(0x10D, 0);
+                    LifeTalk_QueueStory(EV_OPENGAME_MLB_SECOND_STARTER, 0);
                     spoken = 1;
                 }
             }
             if (day == Season_GetStopDate(Season_GetCalendar(), 18)) {
-                LifeTalk_QueueStory(0x10E, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_THIRD, 0);
                 if (!Life_IsPitcher()) {
-                    LifeTalk_QueueStory(0x10D, 0);
+                    LifeTalk_QueueStory(EV_OPENGAME_MLB_SECOND_STARTER, 0);
                     spoken = 1;
                 }
             }
             if (day == Season_GetStopDate(Season_GetCalendar(), 19)) {
-                LifeTalk_QueueStory(0x112, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_MLB_FOURTH, 0);
                 if (!Life_IsPitcher()) {
-                    LifeTalk_QueueStory(0x114, 0);
+                    LifeTalk_QueueStory(EV_OPENGAME_MLB_FOURTH_STARTER, 0);
                     spoken = 1;
                 }
             }
             if (Life_IsPitcher() && (u8)Roster_GetSlotPitcherRole(Roster_GetPlayerSlot((void *)(u16)Life_GetPlayerId())) <= 1) {
-                LifeTalk_QueueStory(0x113, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_MLB_FOURTH_PITCHER, 0);
                 spoken = 1;
             }
             if (!spoken) {
-                LifeTalk_QueueStory(0xFB, 0);
+                LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_OUT, 0);
             }
         }
 
@@ -673,12 +674,12 @@ extern "C" void LifeTalk_ReviewPregame(void) {
         switch (round) {
         case 4:
             if (fn_1_46EAD8((void *)day, team)) {
-                LifeTalk_QueueStory(0xF6, 0);
+                LifeTalk_QueueStory(EV_PLAYOFF_WIN_HOME, 0);
             }
             break;
         case 5:
             if (!fn_1_46EB44((void *)day, team) && fn_1_46EB44((void *)(day + 1), team)) {
-                LifeTalk_QueueStory(0xF5, 0);
+                LifeTalk_QueueStory(EV_PLAYOFF_RETURN_HOME, 0);
             }
             break;
         }
@@ -689,29 +690,29 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             LifeTalk_PickGearLender(&player, &reason, &level, team);
             switch (reason) {
             case 0:
-                LifeTalk_QueueLine(0xBE, 0);
-                LifeTalk_QueueLine(0xC1, 0);
-                LifeTalk_QueueLine(0xC4, 0);
-                LifeTalk_QueueLine(0xC7, 0);
+                LifeTalk_QueueLine(EV_PREGAME_OKUI_IN, 0);
+                LifeTalk_QueueLine(EV_PREGAME_OKUI_CALL, 0);
+                LifeTalk_QueueLine(EV_PREGAME_NO_BAT_OKUI, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_OKUI, 0);
                 break;
             case 1:
-                LifeTalk_QueueLine(0xBF, 0);
+                LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC2, 0);
+                LifeTalk_QueueLine(EV_PREGAME_ELDER_CALL, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC5, 0);
+                LifeTalk_QueueLine(EV_PREGAME_NO_BAT_ELDER, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC8, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_ELDER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             case 2:
-                LifeTalk_QueueLine(0xBF, 0);
+                LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC3, 0);
+                LifeTalk_QueueLine(EV_PREGAME_YOUNGER_CALL, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC6, 0);
+                LifeTalk_QueueLine(EV_PREGAME_NO_BAT_YOUNGER, 0);
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC9, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_YOUNGER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             }
@@ -722,102 +723,102 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             switch (reason) {
             case 0:
                 if (known) {
-                    LifeTalk_QueueLine(0xBE, 0);
-                    LifeTalk_QueueLine(0xC1, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_OKUI_IN, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_OKUI_CALL, 0);
                 }
                 switch (role) {
                 case 2:
                     if (known) {
-                        LifeTalk_QueueLine(0xCC, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_OKUI, 0);
                     } else {
-                        LifeTalk_QueueLine(0xCF, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_OKUI_TOO, 0);
                     }
                     break;
                 case 3:
                     if (known) {
-                        LifeTalk_QueueLine(0xD2, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_OKUI, 0);
                     } else {
-                        LifeTalk_QueueLine(0xD5, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_OKUI_TOO, 0);
                     }
                     break;
                 default:
                     if (known) {
-                        LifeTalk_QueueLine(0xD8, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_OKUI, 0);
                     } else {
-                        LifeTalk_QueueLine(0xDB, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_OKUI_TOO, 0);
                     }
                     break;
                 }
-                LifeTalk_QueueLine(0xC7, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_OKUI, 0);
                 break;
             case 1:
                 if (known) {
-                    LifeTalk_QueueLine(0xBF, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xC2, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_ELDER_CALL, 0);
                     LifeTalk_SetPlayer(0, player);
                 }
                 switch (role) {
                 case 2:
                     if (known) {
-                        LifeTalk_QueueLine(0xCD, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_ELDER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xD0, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_ELDER_TOO, 0);
                     }
                     LifeTalk_SetPlayer(0, player);
                     break;
                 case 3:
                     if (known) {
-                        LifeTalk_QueueLine(0xD3, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_ELDER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xD6, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_ELDER_TOO, 0);
                     }
                     LifeTalk_SetPlayer(0, player);
                     break;
                 default:
                     if (known) {
-                        LifeTalk_QueueLine(0xD9, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_ELDER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xDC, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_ELDER_TOO, 0);
                     }
                     LifeTalk_SetPlayer(0, player);
                     break;
                 }
-                LifeTalk_QueueLine(0xC8, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_ELDER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             case 2:
                 if (known) {
-                    LifeTalk_QueueLine(0xBF, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xC3, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_YOUNGER_CALL, 0);
                     LifeTalk_SetPlayer(0, player);
                 }
                 switch (role) {
                 case 2:
                     if (known) {
-                        LifeTalk_QueueLine(0xCE, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_YOUNGER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xD1, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_MITT_YOUNGER_TOO, 0);
                     }
                     break;
                 case 3:
                     if (known) {
-                        LifeTalk_QueueLine(0xD4, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_YOUNGER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xD7, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_FIRSTMITT_YOUNGER_TOO, 0);
                     }
                     break;
                 default:
                     if (known) {
-                        LifeTalk_QueueLine(0xDA, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_YOUNGER, 0);
                     } else {
-                        LifeTalk_QueueLine(0xDD, 0);
+                        LifeTalk_QueueLine(EV_PREGAME_NO_GLOVE_YOUNGER_TOO, 0);
                     }
                     break;
                 }
                 LifeTalk_SetPlayer(0, player);
-                LifeTalk_QueueLine(0xC9, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_YOUNGER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             }
@@ -828,48 +829,48 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             switch (reason) {
             case 0:
                 if (known) {
-                    LifeTalk_QueueLine(0xBE, 0);
-                    LifeTalk_QueueLine(0xC1, 0);
-                    LifeTalk_QueueLine(0xE2, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_OKUI_IN, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_OKUI_CALL, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_OKUI, 0);
                 } else {
-                    LifeTalk_QueueLine(0xE5, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_OKUI_TOO, 0);
                 }
-                LifeTalk_QueueLine(0xC7, 0);
+                LifeTalk_QueueLine(EV_PREGAME_GET_EQUIP_OKUI, 0);
                 break;
             case 1:
                 if (known) {
-                    LifeTalk_QueueLine(0xBF, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xC2, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_ELDER_CALL, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xE3, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_ELDER, 0);
                     LifeTalk_SetPlayer(0, player);
                 } else {
-                    LifeTalk_QueueLine(0xE6, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_ELDER_TOO, 0);
                     LifeTalk_SetPlayer(0, player);
                 }
-                LifeTalk_QueueLine(0xEA, 0);
+                LifeTalk_QueueLine(EV_PREGAME_USE_SPIKE_ELDER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             case 2:
                 if (known) {
-                    LifeTalk_QueueLine(0xBF, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_SENSYU_IN, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xC3, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_YOUNGER_CALL, 0);
                     LifeTalk_SetPlayer(0, player);
-                    LifeTalk_QueueLine(0xE4, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_YOUNGER, 0);
                     LifeTalk_SetPlayer(0, player);
                 } else {
-                    LifeTalk_QueueLine(0xE7, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_NO_SPIKE_YOUNGER_TOO, 0);
                     LifeTalk_SetPlayer(0, player);
                 }
-                LifeTalk_QueueLine(0xEB, 0);
+                LifeTalk_QueueLine(EV_PREGAME_USE_SPIKE_YOUNGER, 0);
                 LifeTalk_SetPlayer(0, player);
                 break;
             }
         }
         if (reason != 99) {
-            LifeTalk_QueueLine(0xC0, 0);
+            LifeTalk_QueueLine(EV_PREGAME_EREASE_CUT, 0);
         }
 
         /* the next rival */
@@ -885,16 +886,16 @@ extern "C" void LifeTalk_ReviewPregame(void) {
                     if (fn_1_46EAD8((void *)(day + 1), team) && fn_1_46EAD8((void *)(day + 2), team)
                         && Schedule_IsGameTeam(Schedule_FindTeamGame((void *)(day + 1), (void *)team), 1, rival)
                         && Schedule_IsGameTeam(Schedule_FindTeamGame((void *)(day + 2), (void *)team), 1, rival) && Random_GetBelow(20) == 0) {
-                        LifeTalk_QueueLine(0x8E, 0);
+                        LifeTalk_QueueLine(EV_GAME_OWNER_WATCH, 0);
                         fn_1_4A3A50(1);
                     }
                 } else if (fn_1_4A3A68()) {
                     void *game = Schedule_FindTeamGame((void *)(day - 1), (void *)team);
                     if (!fn_1_46EAD8((void *)(day - 2), team) || !Schedule_IsGameTeam(Schedule_FindTeamGame((void *)(day - 2), (void *)team), 1, rival)) {
                         if (team == Schedule_GetWinnerTeam(game)) {
-                            LifeTalk_QueueLine(0x91, 0);
+                            LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_B, 0);
                         } else {
-                            LifeTalk_QueueLine(0x92, 0);
+                            LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1L_B, 0);
                         }
                     } else {
                         s32 wins = 0;
@@ -902,35 +903,35 @@ extern "C" void LifeTalk_ReviewPregame(void) {
                         if (team == Schedule_GetWinnerTeam(Schedule_FindTeamGame((void *)(day - 2), (void *)team))) wins++;
                         switch (wins) {
                         case 0:
-                            LifeTalk_QueueLine(0x98, 0);
+                            LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_2L_B, 0);
                             break;
                         case 1:
-                            LifeTalk_QueueLine(0x99, 0);
+                            LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_1W_1L_B, 0);
                             break;
                         case 2:
-                            LifeTalk_QueueLine(0x97, 0);
+                            LifeTalk_QueueLine(EV_GAME_OWNER_WATCH_2W_B, 0);
                             break;
                         }
                     }
                 }
                 if (!fn_1_4A3A68() && Random_GetBelow(100) == 0) {
                     lbl_1_bss_1D770 = 1;
-                    LifeTalk_QueueLine(0xED, 0);
+                    LifeTalk_QueueLine(EV_PREGAME_OWNER_WATCH, 0);
                     LifeTalk_SetPlayer(0, LifeTalk_PickTeammateNear(team, 1, 0, 0));
                 }
             }
             if (!fn_1_4A3D94()) {
                 if (Schedule_HasTeamGame((void *)(day + 1), (s32)team) && Random_GetBelow(300) == 0) {
-                    LifeTalk_QueueStory(0x63, 0);
+                    LifeTalk_QueueStory(EV_OMISSION_AUTOGRAPH_SESSION_BEFORE, 0);
                 }
             } else {
-                LifeTalk_QueueStory(0x65, 0);
+                LifeTalk_QueueStory(EV_OMISSION_AUTOGRAPH_SESSION_SECOND, 0);
                 Life_AddFans(1000);
                 if (!fn_1_4A3DC0()) {
                     if (LifeSeason_GetStartKind() && !(u8)PackedPlayer_GetProYears(Life_GetPlayerRecord())) {
                         u16 friendId = LifeTalk_PickTeammateNear(team, 1, 0, 1);
                         if (friendId) {
-                            LifeTalk_QueueStory(0x64, 0);
+                            LifeTalk_QueueStory(EV_OMISSION_AUTOGRAPH_SESSION_FIRST, 0);
                             LifeTalk_SetPlayer(0, friendId);
                         }
                     }
@@ -941,7 +942,7 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             }
         }
         if (Life_IsPitcher() && season && Season_IsInPeriod(Season_GetCalendar(), 0, day) && Life_HasNextStart() && !Life_GetDaysToStart(1)) {
-            LifeTalk_QueueLine(0xF2, 0);
+            LifeTalk_QueueLine(EV_PREGAME_TODAY_TANONDAZO, 0);
             void *game = Schedule_FindTeamGame((void *)day, (void *)team);
             if (team == Schedule_GetGameTeam(game, 0)) {
                 opponent = Schedule_GetGameTeam(game, 1);
@@ -951,15 +952,15 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             LifeTalk_SetTeam(0, opponent);
         }
         if (season && day == Season_CalcEventDate(Season_GetCalendar(), 4, -1)) {
-            LifeTalk_QueueStory(0x1A0, 0);
+            LifeTalk_QueueStory(EV_HEADCOACH_MOTHERS_DAY, 0);
         }
         if (season && day == Season_CalcEventDate(Season_GetCalendar(), 5, -1)) {
-            LifeTalk_QueueStory(0x1A1, 0);
+            LifeTalk_QueueStory(EV_HEADCOACH_FATHERS_DAY, 0);
         }
         if (season && Random_GetBelow(300) == 0) {
             u16 friendId = LifeTalk_PickTeammateNear(team, 1, 0, 1);
             if (friendId) {
-                LifeTalk_QueueStory(0xDD, 0);
+                LifeTalk_QueueStory(EV_PREGAME_FUNLETTER, 0);
                 LifeTalk_SetPlayer(0, friendId);
             }
         }
@@ -970,97 +971,97 @@ extern "C" void LifeTalk_ReviewPregame(void) {
             case 6:
                 if (Life_GetSpouse() == 6) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x23D, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_CASTER, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x23E, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_CASTER, 1);
                     }
                 } else {
                     Life_IsDating(6);
-                    LifeTalk_QueueGirlTalk(0x23F, 1);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_CASTER, 1);
                 }
                 break;
             case 7:
                 if (Life_GetSpouse() == 7) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x240, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_LADY, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x241, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_LADY, 1);
                     }
                 } else {
                     if (Life_IsDating(7)) {
-                        LifeTalk_QueueGirlTalk(0x242, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_LADY, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x243, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FRIEND_LADY, 1);
                     }
                 }
                 break;
             case 8:
                 if (Life_GetSpouse() == 8) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x244, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_DOCTOR, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x245, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_DOCTOR, 1);
                     }
                 } else {
                     if (Life_IsDating(8)) {
-                        LifeTalk_QueueGirlTalk(0x246, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_DOCTOR, 1);
                     } else if (fn_1_4A3AEC()) {
-                        LifeTalk_QueueGirlTalk(0x247, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_EVENT_DOCTOR, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x246, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_DOCTOR, 1);
                     }
                 }
                 break;
             case 9:
                 if (Life_GetSpouse() == 9) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x248, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_SHOP, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x249, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_SHOP, 1);
                     }
                 } else {
                     if (Life_IsDating(9)) {
-                        LifeTalk_QueueGirlTalk(0x24A, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_SHOP, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x24B, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FRIEND_SHOP, 1);
                     }
                 }
                 break;
             case 10:
                 if (Life_GetSpouse() == 10) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x24C, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_ACTRESS, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x24D, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_ACTRESS, 1);
                     }
                 } else {
                     if (Life_IsDating(10)) {
-                        LifeTalk_QueueGirlTalk(0x24E, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_ACTRESS, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x24F, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FRIEND_ACTRESS, 1);
                     }
                 }
                 break;
             case 11:
                 if (Life_GetSpouse() == 11) {
                     if ((u8)Life_CountChildren()) {
-                        LifeTalk_QueueGirlTalk(0x250, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_WAITRESS, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x251, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_WAITRESS, 1);
                     }
                 } else {
                     if (Life_IsDating(11)) {
-                        LifeTalk_QueueGirlTalk(0x252, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_LOVER_WAITRESS, 1);
                     } else {
-                        LifeTalk_QueueGirlTalk(0x253, 1);
+                        LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FRIEND_WAITRESS, 1);
                     }
                 }
                 break;
             default:
                 if ((u8)Life_CountChildren()) {
-                    LifeTalk_QueueGirlTalk(0x254, 1);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_FAMILY_OTHER, 1);
                 } else {
-                    LifeTalk_QueueGirlTalk(0x255, 1);
+                    LifeTalk_QueueGirlTalk(EV_GIRL_GAME_LOOKING_WIFE_OTHER, 1);
                 }
                 break;
             }
@@ -1094,13 +1095,13 @@ void LifeTalk_ReviewCampStart(void) {
         Life_GetPlayerTeam();
         r31 = PackedPlayer_GetProYears(Life_GetPlayerRecord());
         if ((u32)day == Season_GetStopDate(Season_GetCalendar(), 0xE)) {
-            LifeTalk_QueueStory(0xFA, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_IN, 0);
             if ((u8)r31 == 0 && r30 == 0) {
-                LifeTalk_QueueStory(0x14F, 0);
+                LifeTalk_QueueStory(EV_CAMP_ROOKIE_GREETING_START, 0);
             } else {
-                LifeTalk_QueueStory(0x150, 0);
+                LifeTalk_QueueStory(EV_CAMP_VETERAN_GREETING_START, 0);
             }
-            LifeTalk_QueueStory(0x154, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET2_FIRST, 0);
             {
                 u8 *p = (u8 *)LifeSeason_GetTeamState();
                 if (*(s32 *)(p + 0x10) == 0) goto c0;
@@ -1110,31 +1111,31 @@ void LifeTalk_ReviewCampStart(void) {
                 goto cd;
             }
         c0:
-            LifeTalk_QueueStory(0x155, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET3_RUN, 0);
             goto done;
         c1:
-            LifeTalk_QueueStory(0x156, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET3_POWER, 0);
             goto done;
         c2:
-            LifeTalk_QueueStory(0x157, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET3_BATTING, 0);
             goto done;
         c3:
-            LifeTalk_QueueStory(0x158, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET3_DEFENSE, 0);
             goto done;
         cd:
-            LifeTalk_QueueStory(0x159, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET3_PITCHER, 0);
         done:
-            LifeTalk_QueueStory(0x15A, 0);
+            LifeTalk_QueueStory(EV_CAMP_ROOKIE_TARGET4_LAST, 0);
             if (r30 == 0) {
-                LifeTalk_QueueStory(0x15E, 0);
-                LifeTalk_QueueStory(0x17F, 0);
+                LifeTalk_QueueStory(EV_CAMP_ROOKIE_EXPLANATION_TRAINING_START, 0);
+                LifeTalk_QueueStory(EV_CAMP_KOUYU_ALL, 0);
                 if (!LifeSeason_GetStartKind() || (u8)r31 != 0) {
-                    LifeTalk_QueueStory(0x17D, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ENCOUNT_OAKLEY_2, 0);
                 } else {
-                    LifeTalk_QueueStory(0x17C, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ENCOUNT_OAKLEY_1, 0);
                     LifeTalk_SetNumber(0, Season_GetTeamOfPlayer((u16)LifeSeason_GetOakley()));
                 }
-                if ((u8)r31 == 0) LifeTalk_QueueStory(0x172, 0);
+                if ((u8)r31 == 0) LifeTalk_QueueStory(EV_CAMP_FINAL_SUPERVISOR, 0);
                 if (!LifeSeason_GetStartKind()) {
                     if (Life_IsPitcher()) {
                         LifeContact_AddPerson(0xC, 4, 0x28, 1);
@@ -1160,16 +1161,16 @@ void LifeTalk_ReviewCampStart(void) {
                 }
                 LifeContact_AddPlayer((u16)LifeSeason_GetOakley(), 0x14);
             } else {
-                LifeTalk_QueueStory(0x15B, 0);
+                LifeTalk_QueueStory(EV_CAMP_ROOKIE_EXPLANATION_TRAINING2_NO, 0);
             }
         } else if ((u32)day == Season_GetStopDate(Season_GetCalendar(), 0xF)) {
-            LifeTalk_QueueStory(0xFA, 0);
-            LifeTalk_QueueStory(0, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_IN, 0);
+            LifeTalk_QueueStory(EV_OTHER_BEFORE_PRACTICE, 0);
             if ((u8)r31 == 0 && r30 == 0) {
-                LifeTalk_QueueStory(0x16A, 0);
+                LifeTalk_QueueStory(EV_CAMP_RETIRED_NUMBER, 0);
                 { s32 t = PackedPlayer_GetUniformNumber(Life_GetPlayerRecord()); LifeTalk_SetUniformNumber(0, t); }
             }
-            LifeTalk_QueueStory(0xFB, 0);
+            LifeTalk_QueueStory(EV_OPENGAME_HEAD_COACH_OUT, 0);
         }
     }
 }
@@ -1225,166 +1226,166 @@ extern "C" void LifeTalk_TellContractWeek(void) {
         if (!(u8)Contract_GetYears((void *)((u16)id))) {
             if (!known) {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
                     if (enough) {
-                        LifeTalk_QueueNews(0x4C, 0);
+                        LifeTalk_QueueNews(EV_AGENT_MATTHEW_BEFORE_CONTRACT_GOOD_STATS, 0);
                     } else {
-                        LifeTalk_QueueNews(0x4D, 0);
+                        LifeTalk_QueueNews(EV_AGENT_MATTHEW_BEFORE_CONTRACT_BAD_STATS, 0);
                     }
-                    LifeTalk_QueueNews(0x52, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MATTHEW_RESULT_REPORT, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x52, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MATTHEW_RESULT_REPORT, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x53, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MATTHEW_RESULT_REPORT_PRE_LAST, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x55, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MATTHEW_RESULT_REPORT_LAST_NOT_FA, 0);
                 }
             } else {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x57, 0);
-                    LifeTalk_QueueNews(0x58, 0);
+                    LifeTalk_QueueNews(EV_ADD_MATTHEW_EXPLAIN_FA, 0);
+                    LifeTalk_QueueNews(EV_ADD_MATTHEW_SELECT_FA, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x58, 0);
+                    LifeTalk_QueueNews(EV_ADD_MATTHEW_SELECT_FA, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x59, 0);
+                    LifeTalk_QueueNews(EV_ADD_MATTHEW_SELECT_FA_2, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x54, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MATTHEW_RESULT_REPORT_LAST_FA, 0);
                 }
             }
         } else {
-            LifeTalk_QueueNews(0x67, 0);
-            LifeTalk_QueueNews(0x5E, 0);
+            LifeTalk_QueueNews(EV_AGENT_CONTRACT_START2, 0);
+            LifeTalk_QueueNews(EV_ADD_MATTHEW_CONTINUATION, 0);
             Life_KeepSalary();
         }
     } else if (kind == 2) {
         if (!(u8)Contract_GetYears((void *)((u16)id))) {
             if (!known) {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
                     if (enough) {
-                        LifeTalk_QueueNews(0x6B, 0);
+                        LifeTalk_QueueNews(EV_AGENT_JOSHUR_BEFORE_CONTRACT_GOOD_STATS, 0);
                     } else {
-                        LifeTalk_QueueNews(0x6C, 0);
+                        LifeTalk_QueueNews(EV_AGENT_JOSHUR_BEFORE_CONTRACT_BAD_STATS, 0);
                     }
-                    LifeTalk_QueueNews(0x87, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JOSHUR_RESULT_REPORT_BASE, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x87, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JOSHUR_RESULT_REPORT_BASE, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x88, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JOSHUR_RESULT_REPORT_BASE_PRE_LAST, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x89, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JOSHUR_RESULT_REPORT_BASE_LAST_NOT_FA, 0);
                 }
             } else {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x7A, 0);
-                    LifeTalk_QueueNews(0x8A, 0);
+                    LifeTalk_QueueNews(EV_ADD_JOSHUR_EXPLAIN_FA, 0);
+                    LifeTalk_QueueNews(EV_ADD_JOSHUR_SELECT_FA_BASE, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x8A, 0);
+                    LifeTalk_QueueNews(EV_ADD_JOSHUR_SELECT_FA_BASE, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x8B, 0);
+                    LifeTalk_QueueNews(EV_ADD_JOSHUR_SELECT_FA__PRE_LAST_BASE, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x8C, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_ADD_JOSHUR_SELECT_FA_LAST_BASE, 0);
                 }
             }
         } else {
-            LifeTalk_QueueNews(0x67, 0);
-            LifeTalk_QueueNews(0x85, 0);
+            LifeTalk_QueueNews(EV_AGENT_CONTRACT_START2, 0);
+            LifeTalk_QueueNews(EV_ADD_JOSHUR_CONTINUATION, 0);
             Life_KeepSalary();
         }
     } else if (kind == 3) {
         if (!(u8)Contract_GetYears((void *)((u16)id))) {
             if (!known) {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
                     if (enough) {
-                        LifeTalk_QueueNews(0x8E, 0);
+                        LifeTalk_QueueNews(EV_AGENT_MICHAEL_BEFORE_CONTRACT_GOOD_STATS, 0);
                     } else {
-                        LifeTalk_QueueNews(0x8F, 0);
+                        LifeTalk_QueueNews(EV_AGENT_MICHAEL_BEFORE_CONTRACT_BAD_STATS, 0);
                     }
-                    LifeTalk_QueueNews(0x93, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MICHAEL_RESULT_REPORT, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x93, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MICHAEL_RESULT_REPORT, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x96, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MICHAEL_RESULT_REPORT_PRE_LAST, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x98, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MICHAEL_RESULT_REPORT_LAST_NOT_FA, 0);
                 }
             } else {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x9D, 0);
-                    LifeTalk_QueueNews(0x94, 0);
+                    LifeTalk_QueueNews(EV_ADD_MICHAEL_EXPLAIN_FA, 0);
+                    LifeTalk_QueueNews(EV_ADD_MICHAEL_SELECT_FA, 0);
                 } else if (week == 1) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x94, 0);
+                    LifeTalk_QueueNews(EV_ADD_MICHAEL_SELECT_FA, 0);
                 } else if (week == 2) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0x95, 0);
+                    LifeTalk_QueueNews(EV_ADD_MICHAEL_SELECT_FA_PRE_LAST, 0);
                 } else {
-                    LifeTalk_QueueNews(0x66, 0);
-                    LifeTalk_QueueNews(0x97, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
+                    LifeTalk_QueueNews(EV_AGENT_MICHAEL_RESULT_REPORT_LAST_FA, 0);
                 }
             }
         } else {
-            LifeTalk_QueueNews(0x67, 0);
-            LifeTalk_QueueNews(0xA2, 0);
+            LifeTalk_QueueNews(EV_AGENT_CONTRACT_START2, 0);
+            LifeTalk_QueueNews(EV_ADD_MICHAEL_CONTINUATION, 0);
             Life_KeepSalary();
         }
     } else if (kind == 4) {
         if (!(u8)Contract_GetYears((void *)((u16)id))) {
             if (!known) {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0xA5, 0);
-                    LifeTalk_QueueNews(0xA9, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JACOB_BEFORE_CONTRACT, 0);
+                    LifeTalk_QueueNews(EV_AGENT_JACOB_RESULT_REPORT, 0);
                 }
             } else {
                 if (week == 0) {
-                    LifeTalk_QueueNews(0x65, 0);
+                    LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                     LifeTalk_SetNumber(0, week + 1);
-                    LifeTalk_QueueNews(0xAD, 0);
-                    LifeTalk_QueueNews(0xAE, 0);
+                    LifeTalk_QueueNews(EV_ADD_JACOB_EXPLAIN_FA, 0);
+                    LifeTalk_QueueNews(EV_ADD_JACOB_SELECT_FA, 0);
                 }
             }
         } else {
-            LifeTalk_QueueNews(0x67, 0);
-            LifeTalk_QueueNews(0xB3, 0);
+            LifeTalk_QueueNews(EV_AGENT_CONTRACT_START2, 0);
+            LifeTalk_QueueNews(EV_ADD_JACOB_CONTINUATION, 0);
             Life_KeepSalary();
         }
         LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 4));
@@ -1395,81 +1396,81 @@ extern "C" void LifeTalk_TellContractWeek(void) {
             if (!(u8)Contract_GetYears((void *)((u16)id))) {
                 if (!known) {
                     if (week == 0) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xB8, 0);
-                            LifeTalk_QueueNews(0xC0, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_BEFORE_CONTRACT_HIGH_FRIENDLY, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_HIGH_FRIENDLY, 0);
                         } else {
-                            LifeTalk_QueueNews(0xB7, 0);
-                            LifeTalk_QueueNews(0xBF, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_BEFORE_CONTRACT_LOW_FRIENDLY, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LOW_FRIENDLY, 0);
                         }
                     } else if (week == 1) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xC0, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_HIGH_FRIENDLY, 0);
                         } else {
-                            LifeTalk_QueueNews(0xBF, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LOW_FRIENDLY, 0);
                         }
                     } else if (week == 2) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xC2, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_HIGH_FRIENDLY_PRE_LAST, 0);
                         } else {
-                            LifeTalk_QueueNews(0xC1, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LOW_FRIENDLY_PRE_LAST, 0);
                         }
                     } else {
-                        LifeTalk_QueueNews(0x66, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
                         if (close) {
-                            LifeTalk_QueueNews(0xC4, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LAST_NOT_FA_HIGH_FRIENDLY, 0);
                         } else {
-                            LifeTalk_QueueNews(0xC3, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LAST_NOT_FA_LOW_FRIENDLY, 0);
                         }
                     }
                 } else {
                     if (week == 0) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xCE, 0);
-                            LifeTalk_QueueNews(0xC6, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_EXPLAIN_FA_GOOD, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA_GOOD, 0);
                         } else {
-                            LifeTalk_QueueNews(0xCD, 0);
-                            LifeTalk_QueueNews(0xC5, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_EXPLAIN_FA, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA, 0);
                         }
                     } else if (week == 1) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xC6, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA_GOOD, 0);
                         } else {
-                            LifeTalk_QueueNews(0xC5, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA, 0);
                         }
                     } else if (week == 2) {
-                        LifeTalk_QueueNews(0x65, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START, 0);
                         LifeTalk_SetNumber(0, week + 1);
                         if (close) {
-                            LifeTalk_QueueNews(0xC8, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA_GOOD_PRE_LAST, 0);
                         } else {
-                            LifeTalk_QueueNews(0xC7, 0);
+                            LifeTalk_QueueNews(EV_ADD_DARRYL_SELECT_FA_PRE_LAST, 0);
                         }
                     } else {
-                        LifeTalk_QueueNews(0x66, 0);
+                        LifeTalk_QueueNews(EV_AGENT_CONTRACT_START_LAST, 0);
                         if (close) {
-                            LifeTalk_QueueNews(0xCA, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LAST_FA_HIGH_FRIENDLY, 0);
                         } else {
-                            LifeTalk_QueueNews(0xC9, 0);
+                            LifeTalk_QueueNews(EV_AGENT_DARRYL_RESULT_REPORT_LAST_FA_LOW_FRIENDLY, 0);
                         }
                     }
                 }
             } else {
-                LifeTalk_QueueNews(0x67, 0);
+                LifeTalk_QueueNews(EV_AGENT_CONTRACT_START2, 0);
                 if (close) {
-                    LifeTalk_QueueNews(0xDE, 0);
+                    LifeTalk_QueueNews(EV_ADD_DARRYL_CONTINUATION_GOOD, 0);
                 } else {
-                    LifeTalk_QueueNews(0xDD, 0);
+                    LifeTalk_QueueNews(EV_ADD_DARRYL_CONTINUATION, 0);
                 }
                 Life_KeepSalary();
             }
@@ -1491,26 +1492,26 @@ void LifeTalk_ChangeAgent(void) {
     s32 place = (s32)LifeChoiceList_GetChoice(3);
 
     Life_SetAgent();
-    LifeTalk_QueueNews(0x64, 1);
+    LifeTalk_QueueNews(EV_ADD_MATTHEW_SELECT_AGENT_2, 1);
     LifeTalk_SetText(0, (s32)LifeText_GetName(3, place - 1));
     if (place == 1) {
-        LifeTalk_QueueNews(0x56, 1);
+        LifeTalk_QueueNews(EV_AGENT_MATTHEW_CONTRACT_HIM, 1);
         LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 1), 5);
     } else if (place == 2) {
-        LifeTalk_QueueNews(0x77, 1);
+        LifeTalk_QueueNews(EV_AGENT_JOSHUR_CONTRACT_HIM, 1);
         LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 2), 5);
     } else if (place == 3) {
-        LifeTalk_QueueNews(0x9B, 1);
+        LifeTalk_QueueNews(EV_AGENT_MICHAEL_CONTRACT_HIM, 1);
         LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 3), 5);
     } else if (place == 4) {
-        LifeTalk_QueueNews(0xAC, 1);
+        LifeTalk_QueueNews(EV_AGENT_JACOB_CONTRACT_HIM, 1);
         LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 4), 5);
     } else if (place == 5) {
         if ((u8)LifeContact_GetTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 5)) >= 60) {
-            LifeTalk_QueueNews(0xD4, 1);
+            LifeTalk_QueueNews(EV_AGENT_DARRYL_CONTRACT_HIM_HIGH_FRIENDLY, 1);
             LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 5), 5);
         } else {
-            LifeTalk_QueueNews(0xD3, 1);
+            LifeTalk_QueueNews(EV_AGENT_DARRYL_CONTRACT_HIM_LOW_FRIENDLY, 1);
             LifeContact_AddTrust(LifeContactBook_FindPerson(LifeContactBook_Get(), 5), 5);
         }
     }
@@ -1591,12 +1592,12 @@ void LifeTalk_ReviewNight(void) {
         if (LifeSeason_HasNoOakley()) {
             s32 value = LifeTalk_PickTeammate(1, 1, 0);
             if ((u16)value) {
-                LifeTalk_QueueGirlTalk(0x137, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_BUY_PRIVATE_JET, 0);
                 LifeTalk_SetPlayer(0, value);
             }
         } else {
             s32 value;
-            LifeTalk_QueueGirlTalk(0x137, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_BUY_PRIVATE_JET, 0);
             value = LifeSeason_GetOakley();
             LifeTalk_SetPlayer(0, value);
         }
@@ -1617,12 +1618,12 @@ void LifeTalk_ReviewNight(void) {
             if (LifeSeason_HasNoOakley()) {
                 s32 value = LifeTalk_PickTeammate(1, 1, 0);
                 if ((u16)value) {
-                    LifeTalk_QueueGirlTalk(0x13a, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_BUY_HOUSE, 0);
                     LifeTalk_SetPlayer(0, value);
                 }
             } else {
                 s32 value;
-                LifeTalk_QueueGirlTalk(0x13a, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_BUY_HOUSE, 0);
                 value = LifeSeason_GetOakley();
                 LifeTalk_SetPlayer(0, value);
             }
@@ -1643,12 +1644,12 @@ void LifeTalk_ReviewNight(void) {
             if (LifeSeason_HasNoOakley()) {
                 s32 value = LifeTalk_PickTeammate(1, 1, 0);
                 if ((u16)value) {
-                    LifeTalk_QueueGirlTalk(0x13b, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_SELL_HOUSE, 0);
                     LifeTalk_SetPlayer(0, value);
                 }
             } else {
                 s32 value;
-                LifeTalk_QueueGirlTalk(0x13b, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_SELL_HOUSE, 0);
                 value = LifeSeason_GetOakley();
                 LifeTalk_SetPlayer(0, value);
             }
@@ -1673,12 +1674,12 @@ void LifeTalk_ReviewNight(void) {
             if (LifeSeason_HasNoOakley()) {
                 s32 value = LifeTalk_PickTeammate(1, 1, 0);
                 if ((u16)value) {
-                    LifeTalk_QueueGirlTalk(0x138, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_BUY_CAR, 0);
                     LifeTalk_SetPlayer(0, value);
                 }
             } else {
                 s32 value;
-                LifeTalk_QueueGirlTalk(0x138, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_BUY_CAR, 0);
                 value = LifeSeason_GetOakley();
                 LifeTalk_SetPlayer(0, value);
             }
@@ -1703,12 +1704,12 @@ void LifeTalk_ReviewNight(void) {
             if (LifeSeason_HasNoOakley()) {
                 s32 value = LifeTalk_PickTeammate(1, 1, 0);
                 if ((u16)value) {
-                    LifeTalk_QueueGirlTalk(0x139, 0);
+                    LifeTalk_QueueGirlTalk(EV_CP_SELL_CAR, 0);
                     LifeTalk_SetPlayer(0, value);
                 }
             } else {
                 s32 value;
-                LifeTalk_QueueGirlTalk(0x139, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_SELL_CAR, 0);
                 value = LifeSeason_GetOakley();
                 LifeTalk_SetPlayer(0, value);
             }
@@ -1719,12 +1720,12 @@ void LifeTalk_ReviewNight(void) {
         if (LifeSeason_HasNoOakley()) {
             s32 value = LifeTalk_PickTeammate(1, 1, 0);
             if ((u16)value) {
-                LifeTalk_QueueGirlTalk(0x134, 0);
+                LifeTalk_QueueGirlTalk(EV_CP_BUY_TV, 0);
                 LifeTalk_SetPlayer(0, value);
             }
         } else {
             s32 value;
-            LifeTalk_QueueGirlTalk(0x134, 0);
+            LifeTalk_QueueGirlTalk(EV_CP_BUY_TV, 0);
             value = LifeSeason_GetOakley();
             LifeTalk_SetPlayer(0, value);
         }
@@ -1735,20 +1736,20 @@ void LifeTalk_ReviewNight(void) {
     LifeRank_CheckFans();
     LifeRank_CheckDonations();
     if ((s8)Life_GetDayRankPoints() > 0) {
-        LifeTalk_QueueStory(0x51, 0);
+        LifeTalk_QueueStory(EV_PLAYER_RANK_UP, 0);
     } else if ((s8)Life_GetDayRankPoints() < 0) {
-        LifeTalk_QueueStory(0x4d, 0);
+        LifeTalk_QueueStory(EV_PLAYER_RANK_DOWN, 0);
     }
     level = Life_CalcRankAfter((s8)Life_GetDayRankPoints());
     previous = Life_GetRank();
     if (level > previous) {
-        if (level == 3) LifeTalk_QueueStory(0x52, 0);
-        else if (level == 2) LifeTalk_QueueStory(0x53, 0);
-        else LifeTalk_QueueStory(0x54, 0);
+        if (level == 3) LifeTalk_QueueStory(EV_PLAYER_RANK_UP_A, 0);
+        else if (level == 2) LifeTalk_QueueStory(EV_PLAYER_RANK_UP_B, 0);
+        else LifeTalk_QueueStory(EV_PLAYER_RANK_UP_C, 0);
     } else if (level < previous) {
-        if (level == 2) LifeTalk_QueueStory(0x4e, 0);
-        else if (level == 1) LifeTalk_QueueStory(0x4f, 0);
-        else LifeTalk_QueueStory(0x50, 0);
+        if (level == 2) LifeTalk_QueueStory(EV_PLAYER_RANK_DOWN_B, 0);
+        else if (level == 1) LifeTalk_QueueStory(EV_PLAYER_RANK_DOWN_C, 0);
+        else LifeTalk_QueueStory(EV_PLAYER_RANK_DOWN_D, 0);
     }
     if (year >= 1 && Life_IsPlayerInMajors() && Season_IsInPeriod(Season_GetCalendar(), 20, day)) {
         s32 trigger = 0;
@@ -1756,18 +1757,18 @@ void LifeTalk_ReviewNight(void) {
             if (Random_GetRange(0, 100) <= 30) trigger = 1;
             if (Season_IsPeriodEnd(Season_GetCalendar(), 20, day) && !trigger) trigger = 1;
             if (trigger) {
-                LifeTalk_QueueNews(0x8d, 0);
+                LifeTalk_QueueNews(EV_AGENT_MICHAEL_ENCOUNT, 0);
                 LifeContact_AddPerson(3, 5, 5, 1);
             }
         }
     }
     if ((u8)Life_GetRankPoints() >= 127 && !LifeContactBook_FindPerson(LifeContactBook_Get(), 5)) {
-        if (LifeSeason_HasNoOakley()) LifeTalk_QueueNews(0xb6, 0);
-        else LifeTalk_QueueNews(0xb5, 0);
+        if (LifeSeason_HasNoOakley()) LifeTalk_QueueNews(EV_AGENT_DARRYL_ENCOUNT_WITHOUT_OAKLEY, 0);
+        else LifeTalk_QueueNews(EV_AGENT_DARRYL_ENCOUNT, 0);
         LifeContact_AddPerson(5, 5, 5, 1);
     }
     if (day == Season_GetStopDate(Season_GetCalendar(), 0)) {
-        LifeTalk_QueueNews(0x63, 0);
+        LifeTalk_QueueNews(EV_ADD_MATTHEW_SELECT_AGENT, 0);
         LifeTalk_SetText(0, (s32)LifeText_GetName(3, 0));
     }
     if (day >= Season_GetEventDate(Season_GetCalendar(), 19) && Life_GetPledgeKind()) {
@@ -1800,14 +1801,14 @@ void LifeTalk_ReviewNight(void) {
     }
     if (LifeContactBook_FindPerson(LifeContactBook_Get(), 20) && year >= 1) {
         fn_1_62B6A4();
-        if (day == Season_FindOpeningDay(2, 3)) LifeTalk_QueueGirlTalk(0x132, 0);
+        if (day == Season_FindOpeningDay(2, 3)) LifeTalk_QueueGirlTalk(EV_CP_SPONSOR_GREETING, 0);
     }
     {
         u32 amount = Life_GetFanCount();
         if (amount >= 10000 && Life_GetCareerDonations() && !Random_GetBelow(300)) {
             s32 rank;
             Entry46DA54 entry;
-            LifeTalk_QueueStory(0x199, 0);
+            LifeTalk_QueueStory(EV_FAN_REWARD, 0);
             if (amount < 20000) rank = 1;
             else if (amount < 50000) rank = 2;
             else if (amount < 100000) rank = 3;
@@ -1821,7 +1822,7 @@ void LifeTalk_ReviewNight(void) {
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 49)) {
         fn_1_4A39F8(0);
-        LifeTalk_QueueStory(0x18f, 0);
+        LifeTalk_QueueStory(EV_FAN_HALLOWEEN, 0);
         if (active) LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 13));
         else LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 15));
     }
@@ -1831,20 +1832,20 @@ void LifeTalk_ReviewNight(void) {
             void *game = ((void *(*)(u32, s32))Schedule_FindTeamGame)(day, team);
             if (game && Schedule_HasGame(game)) notify = 0;
         }
-        if (notify) LifeTalk_QueueStory(0x1a3, 0);
+        if (notify) LifeTalk_QueueStory(EV_SEASONEV_HALLOWEEN, 0);
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 50)) {
         fn_1_4A39F8(0);
-        LifeTalk_QueueStory(0x191, 0);
+        LifeTalk_QueueStory(EV_FAN_THANKSGIVING, 0);
         if (active) LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 13));
         else LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 15));
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 47) && fn_1_4A3A10()) {
-        LifeTalk_QueueStory(0x1a4, 0);
+        LifeTalk_QueueStory(EV_SEASONEV_THANKS_DAY, 0);
     }
     if (day == Season_GetStopDate(Season_GetCalendar(), 4) && fn_1_4A3A10()) {
         Entry46DA54 entry;
-        LifeTalk_QueueStory(0x1a6, 0);
+        LifeTalk_QueueStory(EV_SEASONEV_PRESENT_THANKS_DAY, 0);
         LifeTalk_SetText(0, (s32)LifeText_GetName(6, 1));
         LifeItemEntry_Create(&entry);
         entry.id = 1;
@@ -1853,13 +1854,13 @@ void LifeTalk_ReviewNight(void) {
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 51)) {
         fn_1_4A39F8(0);
-        LifeTalk_QueueStory(0x193, 0);
+        LifeTalk_QueueStory(EV_FAN_CHRISTMAS, 0);
         if (active) LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 13));
         else LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 15));
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 48) && fn_1_4A3A10()) {
         u16 selected;
-        LifeTalk_QueueStory(0x1a2, 0);
+        LifeTalk_QueueStory(EV_SEASONEV_CHRISTMAS, 0);
         LifeTalk_PickTeammateLike(team, player, 0, 0, 0, &selected);
         LifeTalk_SetPlayer(0, selected);
         Life_AddRankPoints(3);
@@ -1868,33 +1869,33 @@ void LifeTalk_ReviewNight(void) {
     if (active && day == Season_CalcEventDate(Season_GetCalendar(), 6, -1) &&
         Schedule_HasTeamGame((void *)(Season_CalcEventDate(Season_GetCalendar(), 4, -1)), (s32)team)) {
         fn_1_4A39F8(0);
-        if (year == 0) LifeTalk_QueueStory(0x197, 0);
-        else LifeTalk_QueueStory(0x198, 0);
+        if (year == 0) LifeTalk_QueueStory(EV_FAN_MOTHERS_DAY_FIRST, 0);
+        else LifeTalk_QueueStory(EV_FAN_MOTHERS_DAY_OTHER, 0);
         if (active) LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 12));
         else LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 14));
     }
     if (active && day == Season_CalcEventDate(Season_GetCalendar(), 7, -1) &&
         Schedule_HasTeamGame((void *)(Season_CalcEventDate(Season_GetCalendar(), 5, -1)), (s32)team)) {
         fn_1_4A39F8(0);
-        if (year == 0) LifeTalk_QueueStory(0x195, 0);
-        else LifeTalk_QueueStory(0x196, 0);
+        if (year == 0) LifeTalk_QueueStory(EV_FAN_FATHERS_DAY_FIRST, 0);
+        else LifeTalk_QueueStory(EV_FAN_FATHERS_DAY_OTHER, 0);
         if (active) LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 12));
         else LifeTalkCall_SetContact(LifeContactBook_FindPerson(LifeContactBook_Get(), 14));
     }
     if (day == Season_GetEventDate(Season_GetCalendar(), 58) - 1) {
-        if (year == 0) LifeTalk_QueueStory(0x19a, 0);
-        else LifeTalk_QueueStory(0x19b, 0);
+        if (year == 0) LifeTalk_QueueStory(EV_HEADCOACH_CALL_UP_ROOKIE, 0);
+        else LifeTalk_QueueStory(EV_HEADCOACH_CALL_UP, 0);
     }
     if (Season_IsInPeriod(Season_GetCalendar(), 7, day)) {
         if (day == Season_GetStopDate(Season_GetCalendar(), 16)) {
             s32 amount;
             Life_SetPledgeKind(0);
             if (!id) {
-                LifeTalk_QueueStory(0x130, 0);
-                LifeTalk_QueueStory(0x132, 0);
-                LifeTalk_QueueStory(0x13b, 0);
+                LifeTalk_QueueStory(EV_CAMP_CONTRIBUTION_1, 0);
+                LifeTalk_QueueStory(EV_CAMP_CONTRIBUTION_4, 0);
+                LifeTalk_QueueStory(EV_CAMP_CONTRIBUTION_5, 0);
             } else {
-                LifeTalk_QueueStory(0x14d, 0);
+                LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_OTHER1, 0);
             }
             if (Life_IsPitcher()) {
                 amount = Life_CalcPledgeAmount(4) * 100;
@@ -1930,58 +1931,58 @@ void LifeTalk_ReviewNight(void) {
                 Life_SetPledgeAmount(value);
                 switch (kind) {
                 case 4:
-                    LifeTalk_QueueStory(0x13d, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_WIN_P, 0);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
                     LifeTalk_SetPlayer(0, selected);
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x148, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS_WIN_P, 0);
                     break;
                 case 5:
-                    LifeTalk_QueueStory(0x13e, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_HOLD_P, 0);
                     LifeTalk_SetPlayer(0, selected);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x149, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS5_HOLD, 0);
                     break;
                 case 6:
-                    LifeTalk_QueueStory(0x13f, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_SAVE_P, 0);
                     LifeTalk_SetPlayer(0, selected);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x14a, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS5_SAVE_P, 0);
                     break;
                 case 2:
-                    LifeTalk_QueueStory(0x140, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_HR_F, 0);
                     LifeTalk_SetPlayer(0, selected);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x145, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS5_HR_F, 0);
                     break;
                 case 1:
-                    LifeTalk_QueueStory(0x141, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_HIT_F, 0);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
                     LifeTalk_SetPlayer(0, selected);
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x146, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS5_HIT_F, 0);
                     break;
                 case 3:
-                    LifeTalk_QueueStory(0x142, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS2_SCORE_P, 0);
                     LifeTalk_SetPlayer(0, selected);
                     amount = value * 100;
                     LifeTalk_SetNumber(0, amount);
                     LifeTalk_SetText(0, LifeText_FormatDollars(amount));
-                    LifeTalk_QueueStory(0x144, 0);
-                    LifeTalk_QueueStory(0x147, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTION_MISS4, 0);
+                    LifeTalk_QueueStory(EV_CAMP_ONTRIBUTIO_MISS5_SCORE_F, 0);
                     break;
                 }
                 amount = value * 100;
@@ -1995,7 +1996,7 @@ void LifeTalk_ReviewNight(void) {
         if (day == Season_GetEventDate(Season_GetCalendar(), 52) &&
             team == entry[2 + ((s32)(((u32)entry[4] << 25) & 0xf0000000) >> 29)]) {
             u16 selected;
-            LifeTalk_QueueLine(0x31c, 0);
+            LifeTalk_QueueLine(EV_VICTORY_PARADE, 0);
             LifeTalk_PickTeammateLike(team, player, 0, 0, 0, &selected);
             LifeTalk_SetPlayer(0, selected);
             Life_AddFans(20000);
@@ -2004,7 +2005,7 @@ void LifeTalk_ReviewNight(void) {
     if (!fn_1_4A3E00() &&
         ((!year && day >= Season_GetEventDate(Season_GetCalendar(), 39)) || year) &&
         Random_GetRange(0, 200) <= year * 10) {
-        LifeTalk_QueueGirlTalk(0xce, 0);
+        LifeTalk_QueueGirlTalk(EV_CRYSTAL_TRUEMIRROR_FIRST, 0);
         if (LifeSeason_HasNoOakley()) {
             s32 value = LifeTalk_PickTeammate(1, 1, 1);
             LifeTalk_SetPlayer(0, value);
@@ -2016,7 +2017,7 @@ void LifeTalk_ReviewNight(void) {
         LifeRumor_AddOnce(45, 0);
     }
     if (fn_1_4A3E00() && !fn_1_4A3E2C() && !Random_GetRange(0, 50)) {
-        LifeTalk_QueueGirlTalk(0xcf, 0);
+        LifeTalk_QueueGirlTalk(EV_CRYSTAL_TRUEMIRROR_RECEIPT, 0);
         if (LifeSeason_HasNoOakley()) {
             s32 value = LifeTalk_PickTeammate(1, 1, 1);
             LifeTalk_SetPlayer(0, value);
@@ -2032,55 +2033,55 @@ void LifeTalk_ReviewNight(void) {
 
     if (fn_1_4726C4((u32 *)LifeDay_GetFlags())) {
         if (Life_IsDating(6)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1c0, 0);
-            else LifeTalk_QueueGirlTalk(0x1bf, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_CASTER_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_CASTER_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1b9, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_CASTER, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(0), 1);
     }
     if (fn_1_4726E0((u32 *)LifeDay_GetFlags())) {
         if (Life_IsDating(7)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1c2, 0);
-            else LifeTalk_QueueGirlTalk(0x1c1, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_LADY_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_LADY_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1ba, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_LADY, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(1), 1);
     }
     if (fn_1_4726EC((UnkBits_1_790 *)LifeDay_GetFlags())) {
         if (Life_IsDating(8)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1c4, 0);
-            else LifeTalk_QueueGirlTalk(0x1c3, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_DOCTOR_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_DOCTOR_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1bb, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_DOCTOR, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(2), 1);
     }
     if (fn_1_4726F8((u32 *)LifeDay_GetFlags())) {
         if (Life_IsDating(9)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1c6, 0);
-            else LifeTalk_QueueGirlTalk(0x1c5, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_SHOP_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_SHOP_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1bc, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_SHOP, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(3), 1);
     }
     if (fn_1_472704((u32 *)LifeDay_GetFlags())) {
         if (Life_IsDating(10)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1c8, 0);
-            else LifeTalk_QueueGirlTalk(0x1c7, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_ACTRESS_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_ACTRESS_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1bd, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_ACTRESS, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(4), 1);
     }
     if (fn_1_472710((UnkBits472710 *)LifeDay_GetFlags())) {
         if (Life_IsDating(11)) {
-            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(0x1ca, 0);
-            else LifeTalk_QueueGirlTalk(0x1c9, 0);
+            if (Life_GetSpouse()) LifeTalk_QueueGirlTalk(EV_GIRL_END_WAITRESS_LOVE_MARRIED, 0);
+            else LifeTalk_QueueGirlTalk(EV_GIRL_END_WAITRESS_LOVE_SINGLE, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x1be, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_END_WAITRESS, 0);
         }
         fn_1_4726D0(Life_GetGirlRecord(5), 1);
     }

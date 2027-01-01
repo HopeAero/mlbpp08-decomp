@@ -34,6 +34,7 @@
 #include "game/season/injuries_and_player_worth.h"
 #include "game/season/menu/shared_screens.h"
 #include "game/season/trade.h"
+#include "game/season/season_event_ids.h"
 
 /* Free Number Chunk: 0x7DC bytes. */
 typedef struct FreeNumberChunk {
@@ -307,10 +308,10 @@ extern "C" void *SeasonMessage_GetQueue(void);
 extern "C" void SeasonInjury_AnnounceHealed(s32 arg0, s32 arg1, u8 *arg2) {
     if ((s32)Player_GetTeam((void *)arg1) == (s32)Season_GetUserTeam() && Condition_GetInjuryType((u32 *)((s32)(arg2 + 4))) != 0) {
         if (Condition_GetListDays(arg2 + 4) <= 1) {
-            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x46, 0);
+            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_PLAYER_CURE_OUT_DL, 0);
             *(s16 *)(obj + 4) = (s16)arg1;
         } else {
-            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x45, 0);
+            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_PLAYER_CURE_IN_DL, 0);
             *(s16 *)(obj + 4) = (s16)arg1;
         }
         DayEvents_AddUserFlag((u32 *)Season_GetChangeFlags(), 0x10);
@@ -327,10 +328,10 @@ extern "C" void SeasonInjury_AnnounceListEnd(s32 arg0, s32 arg1, u8 *arg2) {
     if ((s32)Player_GetTeam((void *)arg1) == (s32)Season_GetUserTeam()) {
         r = Injury_PutOnList((void *)arg0, (void *)arg1, arg2 + 4, 0);
         if ((u32)Condition_GetInjuryDays((s32)(arg2 + 4)) <= 1) {
-            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x48, 0);
+            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_OUT_DL_CURE, 0);
             *(s16 *)(obj + 4) = (s16)arg1;
         } else if (r != 0) {
-            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x47, 0);
+            u8 *obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_OUT_DL_NO_CURE, 0);
             *(s16 *)(obj + 4) = (s16)arg1;
         }
     }
@@ -385,7 +386,7 @@ extern "C" void SeasonInjury_AnnounceLong(s32 arg0, s32 arg1, void *arg2, s32 ar
     u8 *obj;
     if (arg3 != 0) {
         if ((s32)Player_GetTeam(arg2) == (s32)Season_GetUserTeam()) {
-            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x44, 0);
+            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_PLAYER_NO_DL, 0);
             *(s16 *)(obj + 4) = (s16)(s32)arg2;
             *(s32 *)(obj + 0x18) = Condition_GetInjuryDays(arg1) - 1;
             *(s32 *)(obj + 0x1c) = Condition_GetInjuryType((u32 *)arg1);
@@ -398,7 +399,7 @@ extern "C" void SeasonInjury_AnnounceVeryLong(s32 arg0, s32 arg1, void *arg2, s3
     u8 *obj;
     if (arg3 != 0) {
         if ((s32)Player_GetTeam(arg2) == (s32)Season_GetUserTeam()) {
-            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x43, 0);
+            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_PLAYER_DL, 0);
             *(s16 *)(obj + 4) = (s16)(s32)arg2;
             *(s32 *)(obj + 0x18) = Condition_GetInjuryDays(arg1) - 1;
             *(s32 *)(obj + 0x1c) = Condition_GetInjuryType((u32 *)arg1);

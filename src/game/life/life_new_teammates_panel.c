@@ -35,6 +35,7 @@
 #include "game/league/league_flow.h"
 #include "game/season/ui/season_change_gauge.h"
 #include "game/success/success_game_over.h"
+#include "game/life/life_event_ids.h"
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern void InsertPanel_SetStepDone(void *, s32);
@@ -727,7 +728,7 @@ int LifeTeammateListNode_DestroyBase(int arg0, int arg1) {
 /* Takes away the scene shown after the match, if it is still there. */
 void LifeTalk_CloseAfterMatch(s32 idx) {
     if (lbl_1_bss_1D774[idx] != 0) {
-        LifeTalk_QueueLine(0x41, 0);
+        LifeTalk_QueueLine(EV_BG_AFTERGAME_OUT, 0);
         lbl_1_bss_1D774[idx] = 0;
     }
 }

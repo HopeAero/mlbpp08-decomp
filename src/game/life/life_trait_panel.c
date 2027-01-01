@@ -27,6 +27,7 @@
 #include "game/season/day_simulator.h"
 #include "game/season/performance_score.h"
 #include "game/season/roster_plan.h"
+#include "game/life/life_event_ids.h"
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
 extern "C" {
@@ -210,7 +211,7 @@ extern "C" void LifeTrade_NoteTrade(s32 arg0, s32 arg1) {
             b = arg1;
         }
         LifeMoveRules_SetTradedTo(p, a);
-        obj = ((VObj4DC618 *)SeasonMessage_GetQueue())->vf18(0xB2, 1);
+        obj = ((VObj4DC618 *)SeasonMessage_GetQueue())->vf18(EV_HANYO_TRADE, 1);
         *(s32 *)(obj + 0x10) = a;
         *(s32 *)(obj + 0x14) = b;
     }
@@ -263,7 +264,7 @@ extern "C" void LifeTrade_NewsOfTrade(u8 *arg0, s32 arg1, s32 arg2) {
             LifeNews_AddHeading();
         }
         arg0[0x1B05] = 1;
-        o = ((Cls4DC6E0 *)SeasonMessage_GetQueue())->vf14(0x41, 0);
+        o = ((Cls4DC6E0 *)SeasonMessage_GetQueue())->vf14(EV_MS_TRADE, 0);
         o->f10 = arg1;
         o->f14 = arg2;
         TradeNotice_SetPlayers(arg0, o, arg2);

@@ -54,6 +54,7 @@
 #include "game/season/condition.h"
 #include "game/season/menu/skip_days_menu.h"
 #include "game/season/roster_work.h"
+#include "game/season/season_event_ids.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -3423,7 +3424,7 @@ extern "C" void CpuTrade_DropBrokenOffers(void *arg0) {
             DayEvents_AddLeagueFlag((u32 *)Season_GetChangeFlags(), 2);
         }
         if (fn_1_605814() != 1) {
-            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x4D, 0);
+            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_TRADE_FAIL, 0);
             *(void **)(obj + 0x10) = a;
             TradeNotice_SetPlayers(arg0, (char *)obj, (s32)b);
         }
@@ -3431,7 +3432,7 @@ extern "C" void CpuTrade_DropBrokenOffers(void *arg0) {
     }
     if (TradeOffer_IsToUser(a) != 0 && Trade_KeepsBothTeamsLegal(a) == 0) {
         if (fn_1_605814() != 1) {
-            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x4E, 0);
+            obj = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_TRADE_CANCEL, 0);
             *(void **)(obj + 0x10) = a;
             TradeNotice_SetPlayers(arg0, (char *)obj, (s32)a);
         }
@@ -5022,13 +5023,13 @@ extern "C" void *Renewal_CheckUnsigned(void *arg0, void *arg1, void *arg2) {
     int found = Season_IsPeriodEnd(Season_GetCalendar(), 0xC, id);
     u8 *w;
     if (found) {
-        w = (u8 *)((Msg638704 *)SeasonMessage_GetQueue())->vf08(0x91, 0);
+        w = (u8 *)((Msg638704 *)SeasonMessage_GetQueue())->vf08(SEV_CONTRACT_FINISH_1, 0);
     } else {
-        w = (u8 *)((Msg638704 *)SeasonMessage_GetQueue())->vf08(0x8F, 0);
+        w = (u8 *)((Msg638704 *)SeasonMessage_GetQueue())->vf08(SEV_51, 0);
         *(s32 *)(w + 0x18) = ((s32 (*)(s32))fn_1_873A4)((s32)(&buf));
         u32 nid = ((u32 (*)(void *, u32))Season_GetNextDay)(Season_GetCalendar(), id);
         if (Season_IsPeriodEnd(Season_GetCalendar(), 0xC, nid)) {
-            ((Msg638704 *)SeasonMessage_GetQueue())->vf08(0x90, 0);
+            ((Msg638704 *)SeasonMessage_GetQueue())->vf08(SEV_52, 0);
         }
     }
     It2_638704 i = ((Get638704)IdList_Begin)(&buf);
@@ -5123,7 +5124,7 @@ extern "C" s32 RosterFiller_Complete(u8 *arg0) {
         Roster_ReplanTeam((void *)Season_GetUserTeam());
     }
     if (result != 0) {
-        u8 *msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x95, 0);
+        u8 *msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_EMPTY_MEMBER_HELP, 0);
         for (IdList_Begin(it, arg0 + 4); IdList_End(end, arg0 + 4), IdListIter_NotEqual(it, end); IdListIter_Next(it)) {
             u16 *id;
             AwardEntry_InitPlayerEntry(entry);

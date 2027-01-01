@@ -21,6 +21,7 @@
 #include "game/season/message_queue.h"
 #include "game/season/player_generator.h"
 #include "game/season/season_dates.h"
+#include "game/life/life_event_ids.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -159,7 +160,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeMsg4599DC *msg;
         u16 *str;
         if (LifeContactBook_FindPerson(LifeContactBook_Get(), 2) == 0) {
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(0x6A, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(EV_AGENT_JOSHUR_ENCOUNT, 1);
             msg->id = LifeSeason_GetOakley();
             msg->unkAE4 = LifeSeason_GetOakley();
             msg->value = 300;
@@ -170,7 +171,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
             LifeContact_AddPerson(2, 5, 5, 1);
         } else {
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xEC, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_LATTER_OAKLEY_FRIEND_BETTER, 1);
             msg->id = LifeSeason_GetOakley();
             msg->value = 300;
             str = (u16 *)LifeText_FormatDollars((u32)msg->value);
@@ -181,7 +182,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 2) {
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf18(0xED, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf18(EV_CP_NEGOTIATOR_TUTORIAL_1, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 5) {
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
@@ -194,10 +195,10 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
             LifeContact_AddPlayer(id, 5);
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xD4, 1)->id = id;
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_ADD_FRIEND_PLAYER, 1)->id = id;
         } else {
             LifeContact_AddTrust(p, 5);
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDC, 1)->id = id;
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP, 1)->id = id;
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x11) {
@@ -205,17 +206,17 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         void *p = fn_1_483C3C(LifeContactBook_Get(), id);
         if (!p) {
             LifeContact_AddPlayer(id, 5);
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xD4, 1)->id = id;
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_ADD_FRIEND_PLAYER, 1)->id = id;
         } else {
             LifeContact_AddTrust(p, 5);
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDC, 1)->id = id;
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP, 1)->id = id;
         }
     }
     if (0x13 <= M2C_FIELD(arg0, s32 *, 0x38) && M2C_FIELD(arg0, s32 *, 0x38) <= 0x19) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP_NPC, 1);
         {
             u16 tmp[5] = { itemText1[0], itemText1[1], itemText1[2], itemText1[3], itemText1[4] };
             for (s32 i = 0; i < 40; i++) {
@@ -224,7 +225,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10F, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_VIST_END, 1);
         LifeItemEntry_Create(&s);
         s.a = 0x44;
         s.c = 0xF;
@@ -246,7 +247,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP_NPC, 1);
         {
             u16 tmp[5] = { itemText2[0], itemText2[1], itemText2[2], itemText2[3], itemText2[4] };
             for (s32 i = 0; i < 40; i++) {
@@ -255,7 +256,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10F, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_VIST_END, 1);
         LifeItemEntry_Create(&s);
         s.a = 0x45;
         s.c = 0xF;
@@ -272,7 +273,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         struct Item4599DC s;
         LifeMsg4599DC *msg;
         u16 *str;
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP_NPC, 1);
         {
             u16 tmp[5] = { itemText3[0], itemText3[1], itemText3[2], itemText3[3], itemText3[4] };
             for (s32 i = 0; i < 40; i++) {
@@ -281,7 +282,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             }
         }
         if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10F, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_VIST_END, 1);
         LifeItemEntry_Create(&s);
         s.a = 0x50;
         s.c = 1;
@@ -299,7 +300,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x46);
             if (Life_GetMoney() < lim) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x111, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_NO_MONEY, 1);
             } else {
                 ok = 1;
             }
@@ -310,7 +311,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
             struct Item4599DC s;
             LifeMsg4599DC *msg;
             u16 *str;
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP_NPC, 1);
             {
                 u16 tmp[5] = { itemText4[0], itemText4[1], itemText4[2], itemText4[3], itemText4[4] };
                 for (s32 i = 0; i < 40; i++) {
@@ -319,7 +320,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
                 }
             }
             if (gLifeTalkCallContact) LifeContact_AddTrust((void *)gLifeTalkCallContact, 5);
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10F, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_VIST_END, 1);
             LifeItemEntry_Create(&s);
             s.a = 0x46;
             s.c = 0xF;
@@ -388,7 +389,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         v1 = Season_GetMonthAt(Season_GetCalendar(), (u16)day);
         v2 = Season_GetDayOfMonthAt(Season_GetCalendar(), (u16)day);
         Schedule_FindRival((u16)day, Life_GetPlayerTeam(), &a, &b);
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xF8, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_KANTOKU_RETIRE, 1);
         msg->value = v1;
         msg->value2 = v2;
         msg->unk10 = a;
@@ -407,12 +408,12 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3B) {
         if (Life_HasItem(0x84, 1, 1)) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x115, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_ALREADY, 1);
         } else {
             struct Item4599DC s;
             LifeMsg4599DC *msg;
             u16 *str;
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x116, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_BUY, 1);
             LifeItemEntry_Create(&s);
             s.a = 0x84;
             s.c = 0xF;
@@ -438,12 +439,12 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3C) {
         if (Life_HasItem(0x85, 1, 1)) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x115, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_ALREADY, 1);
         } else {
             struct Item4599DC s;
             LifeMsg4599DC *msg;
             u16 *str;
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x116, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_TRAINER_GOODS_BUY, 1);
             LifeItemEntry_Create(&s);
             s.a = 0x85;
             s.c = 0xF;
@@ -468,23 +469,23 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x44) {
         Life_SetPitcherRole(0);
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFF, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_STARTER, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x45) {
         Life_SetPitcherRole(1);
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x101, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_SETUPPER, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x46) {
         Life_SetPitcherRole(2);
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x103, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_CLOSER, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x47) {
         Life_SetWantedOrder(1);
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x107, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ORDER_LEADOFF, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x48) {
         Life_SetWantedOrder(2);
-        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x109, 1);
+        ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ORDER_CLEANUP, 1);
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x3F) {
         u8 k = LifeGrowth_GetPhase(Life_GetPlayerAge(), Life_GetGrowthType());
@@ -495,24 +496,24 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         s32 side = Life_IsPlayerInMajors();
         s32 ids[2] = {0xF, 0xD};
         if (fn_1_4A3EB0()) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFE, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE_2, 1);
         } else if (LifeContact_GetTrust((void *)LifeContactBook_FindPerson(LifeContactBook_Get(), ids[side])) >= 60) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFC, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_PITCHER_ROLE_SELECT, 1);
             fn_1_4A3E98(1);
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFD, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE, 1);
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4C) {
         s32 side = Life_IsPlayerInMajors();
         s32 ids[2] = {0xF, 0xD};
         if (fn_1_4A3EB0()) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFE, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE_2, 1);
         } else if (LifeContact_GetTrust((void *)LifeContactBook_FindPerson(LifeContactBook_Get(), ids[side])) >= 60) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x106, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_BATTER_ORDER_SELECT, 1);
             fn_1_4A3E98(1);
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xFD, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_TALK_COACH_ROLE_REFUSE, 1);
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x4D) {
@@ -524,7 +525,7 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         s32 after = Life_GetSkillLevel(5);
         LifeMsg4599DC *msg;
         u16 *str;
-        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0xDD, 1);
+        msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_FRIEND_UP_NPC, 1);
         str = (u16 *)LifeText_GetName(3, 0);
         for (s32 i = 0; i < 40; i++) {
             msg->text[i] = str[i];
@@ -533,15 +534,15 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         LifeContact_AddTrust((void *)LifeContactBook_FindPerson(LifeContactBook_Get(), 1), 5);
         if (after > before) {
             if (after == 1) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x56, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_HOBBY_VS_CHESS_END_SKILLUP_F, 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x55, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_HOBBY_VS_CHESS_END_SKILLUP, 1);
             }
         }
         if (got == 1) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(0x60, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(EV_ADD_MATTHEW_CHESS_WIN, 1);
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(0x61, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf14(EV_ADD_MATTHEW_CHESS_LOSE, 1);
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x51) {
@@ -551,36 +552,36 @@ extern "C" void LifeTalkCall_RunFriends(void *arg0) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x44);
             if (Life_GetMoney() < lim) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x111, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_NO_MONEY, 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10C, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_SELECT_BAT, 1);
             }
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10C, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_SELECT_BAT, 1);
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x53) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x45);
             if (Life_GetMoney() < lim) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x111, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_NO_MONEY, 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10D, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_GLOVE, 1);
             }
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10D, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_GLOVE, 1);
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x54) {
         if (Life_GetSponsorGearCount() > 6) {
             u32 lim = LifeItem_GetPrice(0x50);
             if (Life_GetMoney() < lim) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x111, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_NO_MONEY, 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10E, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_WRISTBAND, 1);
             }
         } else {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x10E, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_CP_SPONSOR_WRISTBAND, 1);
         }
     }
     TalkCall_SetDone(arg0, 1);

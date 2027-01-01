@@ -232,6 +232,50 @@ The `.dat` files are **little-endian**, not as the others. All start with `DatHe
 | `env_player_card_team_data` | `TCD` | 8 bytes: team, wins, losses, and five more (`CardTeamMenu_ReadTeamData`) |
 | `ShopItem_EE` | `SID` | 24 bytes: number, group, what it is, price, and more (`ShopItem_LoadTable`) |
 
+### Orders inside a text
+
+The dialogues have numbers from `0xD000` on that are not letters (`SeasonMessage_ReadCode`). `tools/game_text.py` shows them as `{2D}`:
+
+| Number | What it does |
+| --- | --- |
+| `0xD000` | new line |
+| `0xD001` to `0xD032` | the game writes something here: a name, a number of the message (`SeasonMessage_ReplaceCode`), or changes the colour: `2B` to `2D` begin one and `2A` ends it |
+| `0xD037` to `0xD04C` | the picture of a button |
+| `0xD04D` to `0xD066` | a word in singular or plural, as the number asks (`SeasonMessage_WriteWordForNumber`) |
+
+## Events
+
+What people say and do in Season and MLB Life is in scripts: `season_event.pack` and `mylife_event1.pack` to `mylife_event6.pack`, 2,711 in all. The disc keeps **the name that each one had in the code of the studio**, such as `EV_HOBBY_DARTS_GO_GOOD`. They are in [`season_event_ids.h`](../include/game/season/season_event_ids.h) and [`life_event_ids.h`](../include/game/life/life_event_ids.h), and our code uses them.
+
+```
+python tools/disc_events.py project.bin
+python tools/disc_events.py project.bin EV_HOBBY_DARTS
+```
+
+The second one shows what the events do, with their texts:
+
+```
+0x4d SEV_TRADE_FAIL
+     3 ShowSpeaker 5, 4
+     6 ShowNewLine 5, 268  'The trade you requested with\nthe {17}\nhas been {2B}declined{2A}.'
+     9 WaitAccept
+```
+
+Each file has a table with a reference to each script, and another with the texts, the titles and the names, one after another. A script is a list of `u32`: an order, and the numbers it takes. `gScriptCommands` has the 45 orders, in [`draft_prospects_3.c`](../src/game/season/draft_prospects_3.c), and `Script_StepRun` runs them:
+
+| Order | Numbers | What it does |
+| --- | --- | --- |
+| 19, 20 | who, text | shows a line; 19 in a clean window |
+| 24 | | waits for the button |
+| 29 | | ends |
+| 30, 32, 31 | value, number to compare, test | if: each case begins with a test (`0x2E` equal, `0x2F` not equal, `0x30` greater, `0x31` less, `0x32`, `0x33`) and ends with 32; 31 closes it |
+| 33 | place | goes on from there |
+| 34, 36, 35 | text | a question, each answer, and its end |
+| 37 | event | plays another event of the same file, and comes back |
+| 38, 40, 41, 39 | how many | by chance: one of the cases |
+
+The scripts of the Success mode (`ScsEventData.pack`) are another language: [`success_event.c`](../src/game/success/success_event.c).
+
 ## Sound
 
 Everything is in the ADPCM of the console (`AdpcmInfo`): 14 samples in 8 bytes. To list it or save it as WAV:
@@ -265,4 +309,4 @@ A sequence is a list of notes and commands, as in an old music player: `SoundSeq
 
 ## What is not here yet
 
-The paths of the cameras and the scripts of the events and of the Success mode. The [saved games](saves.md) have their own page.
+The paths of the cameras and the scripts of the Success mode. The [saved games](saves.md) have their own page.

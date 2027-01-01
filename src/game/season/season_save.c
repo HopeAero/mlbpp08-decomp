@@ -37,6 +37,7 @@
 #include "game/season/roster_work.h"
 #include "game/season/ui/season_change_gauge.h"
 #include "game/season/season_save_reader_data.h"
+#include "game/season/season_event_ids.h"
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
 extern void FreeAgents_ListUserPlayers(u8 *);
@@ -929,9 +930,9 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
     if (MarketMap_IsEmpty(arg0 + 0x5D34) == 0) {
         msg = 0;
         if (i == 0) {
-            msg = ((MsgMgr5F1EE4 *)SeasonMessage_GetQueue())->vf08(0x92, 0);
+            msg = ((MsgMgr5F1EE4 *)SeasonMessage_GetQueue())->vf08(SEV_FA_01, 0);
         } else if (i > 0) {
-            msg = ((MsgMgr5F1EE4 *)SeasonMessage_GetQueue())->vf08(0x93, 0);
+            msg = ((MsgMgr5F1EE4 *)SeasonMessage_GetQueue())->vf08(SEV_FA_02, 0);
             *(s32 *)(msg + 0x18) = i;
         }
         if (msg != 0) {
