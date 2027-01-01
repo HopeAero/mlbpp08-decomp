@@ -274,7 +274,29 @@ Cada archivo tiene una tabla con la referencia de cada guion, y otra con los tex
 | 37 | evento | hace otro evento del mismo archivo, y vuelve |
 | 38, 40, 41, 39 | cuántos | al azar: uno de los casos |
 
-Los guiones del modo Success (`ScsEventData.pack`) son otro lenguaje: [`success_event.c`](../../src/game/success/success_event.c).
+### El modo Success
+
+Sus 971 eventos están en `ScsEventData.pack`, sin nombres, y son otro lenguaje. `gSuccessEventScripts` dice dónde empieza cada uno, y los ejecuta `Success_RunEventScript` en [`success_event.c`](../../src/game/success/success_event.c).
+
+```
+python tools/success_events.py project.bin
+python tools/success_events.py project.bin 40 "tropical steak"
+```
+
+Un evento es una lista de `u16`. Por debajo de `0xF000` son letras de lo que dice la persona, y de ahí en adelante, órdenes:
+
+| Números | Qué hacen |
+| --- | --- |
+| de `0xF000` a `0xF016` | línea nueva, esperar al botón, color, tipo de cuadro, nombre del jugador |
+| de `0xF020` a `0xF040` | marcas, azar, habilidades, objetos, sonido y llamadas a funciones del juego |
+| de `0xF100` a `0xF333` | quién está, dónde, con qué cara, y el fondo |
+| de `0xFE00` a `0xFF5F` | si, según y mientras; los 5 bits bajos dicen qué bloque es |
+| de `0xFFE0` a `0xFFE5` | preguntas; el texto de una respuesta va entre dos `0xFFE1` |
+| de `0xFFE7` a `0xFFEA` | ir a otro evento, llamarlo o parar |
+| de `0xFFEB` a `0xFFFE` | sumas y otras operaciones con variables |
+| `0xFFFF` | fin |
+
+Un valor es `0xFFFD` y un número, `0xFFFE` y dos mitades (la baja primero), desde `0x8000` una variable del evento, o si es menor, una variable del juego: su sitio en `gSuccessScriptVariables`, que también tiene las funciones.
 
 ## Sonido
 
@@ -309,4 +331,4 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 
 ## Lo que todavía no está
 
-Los recorridos de las cámaras y los guiones del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.
+Los recorridos de las cámaras. Las [partidas guardadas](partidas.md) tienen su propia página.
