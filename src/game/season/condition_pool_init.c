@@ -16,6 +16,8 @@ extern "C" void ConditionMap_InitStatics(void) {
     ConditionPool_Create(gFreeConditions);
     __register_global_object(gFreeConditions, ConditionPool_Destroy, lbl_1_bss_1EDE0);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_5B8634_ctor)(void) = ConditionMap_InitStatics;
+#pragma force_active reset
 #pragma cplusplus reset
 

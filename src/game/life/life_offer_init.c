@@ -10,4 +10,6 @@ u8 LifeOffer_InitStatics(void) {
 }
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static u8 (*const fn_1_459888_ctor)(void) = LifeOffer_InitStatics;
+#pragma force_active reset

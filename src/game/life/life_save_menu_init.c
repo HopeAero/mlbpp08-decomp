@@ -35,7 +35,9 @@ void LifeSaveMenu_InitStatics(void) {
     idList1380CC[9] = lbl_1_data_1380C4;
     idList1380CC[10] = lbl_1_data_1380C8;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_445758_ctor)(void) = LifeSaveMenu_InitStatics;
+#pragma force_active reset
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

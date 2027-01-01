@@ -2187,4 +2187,6 @@ void * lbl_1_data_4B68[90] = {
 u32 lbl_1_bss_72D0[4];
 u32 lbl_1_bss_72E0[4];
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const PickPage_InitFrames_ctor)(void) = PickPage_InitFrames;
+#pragma force_active reset

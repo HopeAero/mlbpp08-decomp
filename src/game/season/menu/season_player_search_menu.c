@@ -1059,6 +1059,8 @@ void Math_SetPoint(void *, f32, f32);
 void SeasonPlayerSearchMenu_InitStatics(void) {
     Math_SetPoint(&lbl_1_bss_1EA20, 265.0f, 23.0f);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_55C870_ctor)(void) = SeasonPlayerSearchMenu_InitStatics;
+#pragma force_active reset
 const f32 lbl_1_rodata_37BE4 = 0.0f;
 const f32 lbl_1_rodata_37BE8 = 1.0f;

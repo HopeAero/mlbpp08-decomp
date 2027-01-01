@@ -10,4 +10,6 @@ void fn_1_578B8(void) {
     Math_SetRect(lbl_1_bss_72D0, s_fileIds[160], s_fileIds[161], s_fileIds[162], s_fileIds[163]);
     Math_SetRect(lbl_1_bss_72E0, s_fileIds[164], s_fileIds[161], s_fileIds[165], s_fileIds[163]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_578B8_ctor)(void) = fn_1_578B8;
+#pragma force_active reset

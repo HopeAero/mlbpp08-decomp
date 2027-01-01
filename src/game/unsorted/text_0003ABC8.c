@@ -12,6 +12,8 @@ void fn_1_3ABC8(void) {
     gSearchedPlayers[1] = 0;
     __register_global_object(gSearchedPlayers, SearchedPlayers_Destroy, lbl_1_bss_6F78);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_3ABC8_ctor)(void) = fn_1_3ABC8;
+#pragma force_active reset
 
 void *lbl_1_data_3980[4] = { 0, 0, (void *)SearchedPlayers_Destroy, 0 };

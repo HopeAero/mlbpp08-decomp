@@ -17,7 +17,9 @@ struct S72FBC {
 };
 S72FBC lbl_1_data_72FBC = { 0x000d0400, 0x000d0000, 0x000d0000, 0x000d4000, 0x08051001, 0x00000004, 0, 0, 0 };
 extern "C" void fn_1_2C474C(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_2C474C_ctor)(void) = fn_1_2C474C;
+#pragma force_active reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

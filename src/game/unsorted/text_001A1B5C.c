@@ -48,4 +48,6 @@ void fn_1_1A1B5C(void) {
 }
 #pragma pop
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_1A1B5C_ctor)(void) = fn_1_1A1B5C;
+#pragma force_active reset

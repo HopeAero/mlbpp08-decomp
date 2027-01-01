@@ -19,5 +19,7 @@ void fn_1_6996F8(void) {
     lbl_1_bss_22AC0[7] = values[3];
 }
 #pragma pop
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6996F8_ctor)(void) = fn_1_6996F8;
+#pragma force_active reset
 

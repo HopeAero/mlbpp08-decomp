@@ -44,4 +44,6 @@ void *lbl_1_data_153888[16] = {
 };
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_5ED5CC_ctor)(void) = fn_1_5ED5CC;
+#pragma force_active reset

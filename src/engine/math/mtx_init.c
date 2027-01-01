@@ -8,7 +8,9 @@ extern const f32 kMtxZero;
 extern const f32 kMtxOne;
 
 void Mtx_InitConstants(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80060A40_ctor)(void) = Mtx_InitConstants;
+#pragma force_active reset
 
 void Mtx_InitConstants(void) {
     gMtxZero[0][0] = kMtxZero;

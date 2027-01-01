@@ -8,4 +8,6 @@ void LifeDayFlags_InitStatics(void) {
     gLifeDayFlags[1] = 0;
     gLifeDayFlags[2] = 0;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_45FD04_ctor)(void) = LifeDayFlags_InitStatics;
+#pragma force_active reset

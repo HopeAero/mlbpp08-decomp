@@ -7,4 +7,6 @@ void UpdateTask_InitTypeId(void) {
     gUpdateTaskTypeId = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80022500_ctor)(void) = UpdateTask_InitTypeId;
+#pragma force_active reset

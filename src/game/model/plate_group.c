@@ -3308,5 +3308,7 @@ void CatcherGlove_InitReach(void) {
     ((void (*)(void *, f32, f32, f32))Math_SetVec4)(&sReachFar[7], 0.0f, -0.058377117f, 0.0f);
     ((void (*)(void *, f32, f32, f32))Math_SetVec4)(&sReachFar[8], -2.1404943f, -0.058377117f, 0.0f);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const CatcherGlove_InitReach_ctor)(void) = CatcherGlove_InitReach;
+#pragma force_active reset
 

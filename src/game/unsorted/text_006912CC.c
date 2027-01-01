@@ -8,7 +8,9 @@ void Math_SetPoint(void *, f32, f32);
 void fn_1_6912CC(void) {
     Math_SetPoint(((u8 *)lbl_1_bss_22A70), 0.0f, lbl_1_rodata_41A2C[0]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6912CC_ctor)(void) = fn_1_6912CC;
+#pragma force_active reset
 
 const f32 lbl_1_rodata_41A2C[1] = { 80.0f };
 u32 lbl_1_bss_22A88[2];

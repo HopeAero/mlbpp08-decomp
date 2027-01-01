@@ -371,3 +371,24 @@ BOOL DVDReadDir(DVDDir* dir, DVDDirEntry* dirent) {
 BOOL DVDCloseDir(DVDDir* dir) {
     return TRUE;
 }
+
+static void cbForSeekAsync(s32 result, DVDCommandBlock* block);
+
+// Not in the imported source: written from the original binary.
+BOOL DVDSeekAsyncPrio(DVDFileInfo* fileInfo, s32 offset, DVDCallback callback, s32 prio) {
+    if (!(offset >= 0 && offset <= fileInfo->length)) OSPanic(sDvdfsFileName, 980, "DVDSeek(): offset is out of the file  ");
+
+    fileInfo->callback = callback;
+    DVDSeekAbsAsyncPrio(&fileInfo->cb, (u32)(fileInfo->startAddr + (offset >> 2)), cbForSeekAsync, prio);
+
+    return TRUE;
+}
+
+// Not in the imported source: written from the original binary.
+static void cbForSeekAsync(s32 result, DVDCommandBlock* block) {
+    DVDFileInfo* fileInfo = (DVDFileInfo*)((char*)block - offsetof(DVDFileInfo, cb));
+
+    if (fileInfo->callback) {
+        (fileInfo->callback)(result, fileInfo);
+    }
+}

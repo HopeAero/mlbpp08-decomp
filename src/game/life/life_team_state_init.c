@@ -10,4 +10,6 @@ u8 LifeTeamState_InitStatics(void) {
 }
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static u8 (*const fn_1_4B98F0_ctor)(void) = LifeTeamState_InitStatics;
+#pragma force_active reset

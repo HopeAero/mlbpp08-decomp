@@ -7,4 +7,6 @@ extern s32 gPlayerCodeFields;
 void ProfileRemoteMenu_InitStatics(void) {
     gPlayerCodeFields = lbl_1_data_8BF0[2];
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_524D90_ctor)(void) = ProfileRemoteMenu_InitStatics;
+#pragma force_active reset

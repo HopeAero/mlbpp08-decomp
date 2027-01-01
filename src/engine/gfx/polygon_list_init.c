@@ -7,4 +7,6 @@ void PolygonList_InitTypeTag(void) {
     gPolygonListTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80054344_ctor)(void) = PolygonList_InitTypeTag;
+#pragma force_active reset

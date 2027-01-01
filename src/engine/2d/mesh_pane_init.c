@@ -7,4 +7,6 @@ void MeshPane_InitTypeId(void) {
     gMeshPaneTypeId = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8001CE40_ctor)(void) = MeshPane_InitTypeId;
+#pragma force_active reset

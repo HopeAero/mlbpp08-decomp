@@ -1296,6 +1296,8 @@ const f32 lbl_1_rodata_35F18[1] = { 6.0f };
 void QuickPauseMenu_InitStatics(void) {
     Math_SetPoint(((u8 *)&lbl_1_bss_1E750), 76.0f, lbl_1_rodata_35F20[0]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_51515C_ctor)(void) = QuickPauseMenu_InitStatics;
+#pragma force_active reset
 
 const f32 lbl_1_rodata_35F20[2] = { 26.0f, 0.0f };

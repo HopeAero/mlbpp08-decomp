@@ -13,4 +13,6 @@ const f32 lbl_1_rodata_421E4[1] = { 9.0f };
 u32 lbl_1_bss_22AE0[4];
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_699E58_ctor)(void) = fn_1_699E58;
+#pragma force_active reset

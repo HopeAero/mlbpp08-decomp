@@ -7,4 +7,6 @@ void Camera_InitTypeTag(void) {
     gCameraTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80055614_ctor)(void) = Camera_InitTypeTag;
+#pragma force_active reset

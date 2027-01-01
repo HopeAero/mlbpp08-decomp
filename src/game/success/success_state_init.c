@@ -15,4 +15,6 @@ void fn_1_22B43C(void) {
     __construct_array(lbl_1_bss_BA58 + 0x17C, SuccessMate_Create, SuccessMate_Destroy, 0x104, 0x28);
     __register_global_object(lbl_1_bss_BA58, SuccessState_Destroy, lbl_1_bss_BA48);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_22B43C_ctor)(void) = fn_1_22B43C;
+#pragma force_active reset

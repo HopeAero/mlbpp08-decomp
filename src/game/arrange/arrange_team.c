@@ -1391,7 +1391,9 @@ extern "C" void fn_1_2CE88(void) {
     __construct_array(gArrangeWorkTeam.players, (void *)Player_Create, (void *)Player_Destroy, 0xE4, 40);
     __register_global_object(&gArrangeWorkTeam, (void *)fn_1_2CF18, lbl_1_bss_2660);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_2CE88_ctor)(void) = fn_1_2CE88;
+#pragma force_active reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 

@@ -49,7 +49,9 @@ void *lbl_801687F0[4] = { 0, 0, (void *)BoneTable_Destroy, 0 };
 u32 gMtxIdentity[12];
 u32 gMtxZero[12];
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8005DD00_ctor)(void) = Motion_InitStatics;
+#pragma force_active reset
 
 BoneTable_8005DD00 gBoneTable;
 u8 lbl_8031AF4C[4];

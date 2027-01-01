@@ -7,4 +7,6 @@ void fn_8001775C(void) {
     gTextureSetType = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8001775C_ctor)(void) = fn_8001775C;
+#pragma force_active reset

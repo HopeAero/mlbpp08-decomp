@@ -248,7 +248,9 @@ cflags_rel = [
     "-sdata2 0",
 ]
 
-config.linker_version = "GC/2.6"
+# The linkers up to GC/2.6 leave the last section of the game with 0x16 bytes, the size of what it holds, and the game
+# says 0x18: from GC/2.7 on a section ends at a multiple of 4. All the later ones give the same game.
+config.linker_version = "Wii/1.1p1"
 config.shift_jis = False
 config.rel_empty_file = "libs/REL/empty.c"
 
@@ -395,7 +397,7 @@ config.warn_missing_source = False
 config.libs = [
     {
         "lib": "game",
-        "mw_version": config.linker_version,
+        "mw_version": "GC/2.6",
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
@@ -557,7 +559,7 @@ config.libs = [
     },
     {
         "lib": "modules",
-        "mw_version": config.linker_version,
+        "mw_version": "GC/2.6",
         "cflags": cflags_rel,
         "progress_category": "game",
         "objects": [
@@ -1797,7 +1799,6 @@ config.libs = [
             Ext("libs/RVLFaceLib/RFL_DataUtility.c", "x8", "GC/3.0a5.2"),
             Ext("libs/RVLFaceLib/RFL_Format.c", "x8", "GC/3.0a5.2"),
             Ext("libs/from/wiiplay/RVL_SDK/mtx/mtx44.c", "x11", "GC/3.0a5.2"),
-            Ext("libs/from/pbr/RVL_SDK/dvd/dvdfs.c", "x12", "GC/3.0a5.2"),
             Ext("libs/RVL_SDK/pad/rvlPad.c", "x13", "GC/3.0a5.2"),
             Ext("libs/RVL_SDK/ax/AX.c", "x14", "GC/3.0a5.2"),
             Ext("libs/from/wiiplay/RVL_SDK/ax/AXAux.c", "x14", "GC/3.0a5.2"),

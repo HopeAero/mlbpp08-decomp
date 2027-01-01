@@ -29,4 +29,6 @@ void Growth_InitDefaultValues(void) {
     lbl_1_bss_22958[20] = v;
     lbl_1_bss_22958[21] = v;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_685400_ctor)(void) = Growth_InitDefaultValues;
+#pragma force_active reset

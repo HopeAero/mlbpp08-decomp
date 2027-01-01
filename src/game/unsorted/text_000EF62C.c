@@ -18,4 +18,6 @@ u32 lbl_1_bss_8228[4];
 f32 lbl_1_bss_8218[4];
 
 /* the static objects of the file are set up by this function */
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_EF62C_ctor)(void) = fn_1_EF62C;
+#pragma force_active reset
