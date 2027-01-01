@@ -21,6 +21,7 @@
 #include "game/life/life_zone_chart.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/life/life_event_ids.h"
 
 typedef void (*MenuCallback)(void);
 
@@ -445,7 +446,7 @@ extern "C" void LifeDraft_ShowNews(void *arg0) {
         a[2] = 0;
         fn_1_5E870C(&a[0]);
         Draft_GetUserPicks(&a[0], &a[1], &a[2]);
-        obj = (u8 *)((VObj459164 *)SeasonMessage_GetQueue())->vf14(0x36, 0);
+        obj = (u8 *)((VObj459164 *)SeasonMessage_GetQueue())->vf14(EV_MS_DRAFT, 0);
         fn_1_459228(obj + 0x2B8, &a[0]);
         *(u16 *)(obj + 4) = *(u16 *)&a[1];
         *(u16 *)(obj + 6) = *((u16 *)&a[1] + 1);
@@ -643,20 +644,20 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
         pct = Life_GetSalary();
         pct = (u32)(LifeOffer_GetSalary((s32 *)p) * 100) / pct;
         if (pct > 100) {
-            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(0x326, 1);
+            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(EV_CONTRACT_AFTER_UP, 1);
             msg->value = pct - 100;
         } else if (pct < 100) {
-            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(0x327, 1);
+            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(EV_CONTRACT_AFTER_DOWN, 1);
             msg->value = 100 - pct;
         } else {
-            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(0x328, 1);
+            msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(EV_CONTRACT_AFTER_SAME, 1);
         }
         str = (u16 *)LifeText_FormatDollars((u32)(LifeOffer_GetSalary((s32 *)p) * 100));
         for (i = 0; i < 40; i++) {
             msg->text[i] = str[i];
             if (str[i] == 0xFFFF) break;
         }
-        msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf14(0x69, 1);
+        msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf14(EV_AGENT_CONTRACT_PAY_GOOD_WORK, 1);
         msg->value = Life_GetNextSalary() * 5;
         str = (u16 *)LifeText_FormatDollars((u32)(Life_GetNextSalary() * 5 / 100 * 100));
         for (i = 0; i < 40; i++) {
@@ -670,7 +671,7 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
     }
     if (*(s32 *)(arg0 + 0x38) == 0x31) {
         Row4594F4 empty;
-        LifeMsg4594F4 *msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(0x336, 1);
+        LifeMsg4594F4 *msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(EV_FA_MOVE_2, 1);
         msg->team = ((Row4594F4 *)gLifeSignedOffer)->signTeam;
         Life_AddSigningToHistory(((Row4594F4 *)gLifeSignedOffer)->signTeam, 0);
         Life_SetNextSalary(((Row4594F4 *)gLifeSignedOffer)->salary);

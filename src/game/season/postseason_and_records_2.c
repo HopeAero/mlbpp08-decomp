@@ -39,6 +39,7 @@
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/schedule_maker.h"
 #include "game/ui/scroll_window.h"
+#include "game/season/season_event_ids.h"
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
    translation unit. Groups after 0x156E70 are split by their uses where known, otherwise one word each. */
@@ -4115,10 +4116,10 @@ extern "C" void Retirement_StepAnnounce(u8 *arg0) {
     fn_1_873A4(arg0 + 0x3C);
     if (IdList_IsEmpty(arg0 + 0x3C) == 0) {
         if (Match_IsSeasonMode() != 0) {
-            msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(0x33, 0);
+            msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf08(SEV_RETIREMENT, 0);
         } else if (Match_IsLifeMode() != 0) {
             LifeNews_AddHeading();
-            msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf14(0x37, 0);
+            msg = (u8 *)((VClsAlloc *)SeasonMessage_GetQueue())->vf14(SEV_MAY_START3, 0);
         } else {
             *(struct Rod12_6155_ *)(arg0 + 0x25C) = (*(struct Rod12_6155_ *)lbl_1_data_1556A8);
             return;

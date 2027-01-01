@@ -27,6 +27,7 @@
 #include "game/season/expansion_roster_lists.h"
 #include "game/season/ui/season_character.h"
 #include "game/system/file_set.h"
+#include "game/season/season_event_ids.h"
 #pragma cplusplus on
 class Ptr6AF074 {
 public:
@@ -691,14 +692,14 @@ void SeasonPostseasonCheck_PaySalaries(void) {
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserWildCard(void) {
     SeasonTrophies_AddWildCard();
-    SeasonMessage_GetQueue()->vf08(0x62, 0);
+    SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_ENTRY_WILDCARD, 0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserDivisionTitle(void) {
     SeasonTrophies_AddDivisionTitle();
-    SeasonMessage_GetQueue()->vf08(0x63, 0);
+    SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_ENTRY_DIVISION_WINNER, 0);
 }
 #pragma cplusplus reset
 
@@ -706,9 +707,9 @@ extern "C" void SeasonPostseasonCheck_NoteUserDivisionTitle(void) {
 extern "C" void SeasonPostseasonCheck_NoteUserSeriesWin(void *arg0, s32 arg1) {
     SeasonTrophies_AddDivisionSeries();
     if (arg1 != 0) {
-        SeasonMessage_GetQueue()->vf08(0x66, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_WIN_DIVISION_SERIES_SWEEP, 0);
     } else {
-        SeasonMessage_GetQueue()->vf08(0x65, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_WIN_DIVISION_SERIES, 0);
     }
 }
 #pragma cplusplus reset
@@ -716,9 +717,9 @@ extern "C" void SeasonPostseasonCheck_NoteUserSeriesWin(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserSeriesLoss(void *arg0, s32 arg1) {
     if (arg1 != 0) {
-        SeasonMessage_GetQueue()->vf08(0x68, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_DIVISION_SERIES_SWEEP, 0);
     } else {
-        SeasonMessage_GetQueue()->vf08(0x67, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_DIVISION_SERIES, 0);
     }
 }
 #pragma cplusplus reset
@@ -726,9 +727,9 @@ extern "C" void SeasonPostseasonCheck_NoteUserSeriesLoss(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserPennant(void *arg0, s32 arg1) {
     if (arg1 != 0) {
-        SeasonMessage_GetQueue()->vf08(0x6B, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_WIN_LEAGUE_SERIES_SWEEP, 0);
     } else {
-        SeasonMessage_GetQueue()->vf08(0x6A, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_WIN_LEAGUE_SERIES, 0);
     }
     SeasonTrophies_AddPennant();
 }
@@ -737,9 +738,9 @@ extern "C" void SeasonPostseasonCheck_NoteUserPennant(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserChampionshipLoss(void *arg0, s32 arg1) {
     if (arg1 != 0) {
-        SeasonMessage_GetQueue()->vf08(0x6C, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_LEAGUE_SERIES_SWEEP, 0);
     } else {
-        SeasonMessage_GetQueue()->vf08(0x6D, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_LEAGUE_SERIES, 0);
     }
 }
 #pragma cplusplus reset
@@ -751,16 +752,16 @@ extern "C" void SeasonPostseasonCheck_NoteUserWorldSeriesWin(void) {
     if (Team_IsLowPayroll() != 0) {
         fn_1_697BF4(1);
     }
-    SeasonMessage_GetQueue()->vf08(6, 0);
+    SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_WIN_WORLD_SERIES, 0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SeasonPostseasonCheck_NoteUserWorldSeriesLoss(void *arg0, s32 arg1) {
     if (arg1 != 0) {
-        SeasonMessage_GetQueue()->vf08(5, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_WORLD_SERIES_SWEEP, 0);
     } else {
-        SeasonMessage_GetQueue()->vf08(4, 0);
+        SeasonMessage_GetQueue()->vf08(SEV_PLAYOFF_LOSE_WORLD_SERIES, 0);
     }
 }
 #pragma cplusplus reset

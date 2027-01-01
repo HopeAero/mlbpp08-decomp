@@ -31,6 +31,7 @@
 #include "engine/system/task.h"
 #include "game/season/performance_score.h"
 #include "game/season/postseason_and_records.h"
+#include "game/season/season_event_ids.h"
 struct Unk12 { s32 a; s32 b; s32 c; };
 
 #include "unk8003E330.h"
@@ -814,9 +815,9 @@ extern "C" void DayWork_EndRegularDay(void *arg0) {
                 kind = 1;
             }
             if (cur == kind) {
-                ((MsgMgr5D8794 *)SeasonMessage_GetQueue())->vf08(0x59, 0);
+                ((MsgMgr5D8794 *)SeasonMessage_GetQueue())->vf08(SEV_ALLSTAR_MATCH_WIN, 0);
             } else {
-                ((MsgMgr5D8794 *)SeasonMessage_GetQueue())->vf08(0x5A, 0);
+                ((MsgMgr5D8794 *)SeasonMessage_GetQueue())->vf08(SEV_ALLSTAR_MATCH_LOSE, 0);
             }
             AllStar_SetWinningLeague(kind);
         }

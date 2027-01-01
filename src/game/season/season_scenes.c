@@ -23,6 +23,7 @@
 #include "game/season/season_dates.h"
 #include "game/season/season_mode_tools.h"
 #include "game/season/finance_display_data.h"
+#include "game/season/season_event_ids.h"
 void *SeasonSceneQueue_GetOrCreateContext(void);
 
 extern void* lbl_1_bss_22AB8[];
@@ -362,14 +363,14 @@ extern "C" void Season_PlanScenes(u8 *arg0) {
         if (Finance_IsInDebt() != 0) {
             ((PushId697)SceneList_Add)(arg0 + 4, 303);
             ((PushId697)SceneList_Add)(arg0 + 4, 5);
-            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xC3, 0);
+            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_SEASON_MODE_GAME_OVER, 0);
         } else if (Season_GetYearIndex() >= 10) {
             ((PushId697)SceneList_Add)(arg0 + 4, 213);
             ((PushId697)SceneList_Add)(arg0 + 4, 304);
-            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xC5, 0);
+            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_SEASON_MODE_ENDING, 0);
         } else {
             ((PushId697)SceneList_Add)(arg0 + 4, 213);
-            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(0xC4, 0);
+            ((VObj62B6C8 *)SeasonMessage_GetQueue())->vf08(SEV_SEASON_MODE_END_CHECK, 0);
         }
     }
     ((PushId697)SceneList_Add)(arg0 + 4, 212);

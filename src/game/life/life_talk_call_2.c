@@ -32,6 +32,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/edit/id_list_data.h"
 #include "game/life/life_item_list_data.h"
+#include "game/life/life_event_ids.h"
 
 #pragma cplusplus on
 struct LifeMsg4599DC {
@@ -222,31 +223,31 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
             Life_RemoveItem(flag);
         }
         if (res == 1) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t90[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
         }
         if (res == 2) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(tA8[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
         }
         if (res == 3) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(tC0[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
         }
         if (res == 4) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(tD8[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
         }
         if (res == 5) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(tD8[id - 6], 1);
             ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t30[id - 6], 1);
@@ -254,46 +255,46 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x38) == 0x37) {
         if ((s32)id == 9 && LifeGirl_WouldDate(9)) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             LifeContact_AddTrust(p, 8);
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_FRIEND_POINT_UP, 1);
             str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x162, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_SHOP_FALL_LOVE, 1);
             Life_StartDating(9);
         } else if ((s32)id == 10 && LifeGirl_WouldDate(10)) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             LifeContact_AddTrust(p, 8);
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_FRIEND_POINT_UP, 1);
             str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x166, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_ACTRESS_FALL_LOVE, 1);
             Life_StartDating(10);
         } else if ((s32)id == 7 && LifeGirl_WouldDate(7)) {
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
             LifeContact_AddTrust(p, 8);
-            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
+            msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_FRIEND_POINT_UP, 1);
             str = (u16 *)LifeText_GetName(2, id - 6);
             for (i = 0; i < 40; i++) {
                 msg->text[i] = str[i];
                 if (str[i] == 0xFFFF) break;
             }
-            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x14D, 1);
+            ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_LADY_MAIN_FALL_LOVE, 1);
             Life_StartDating(10);
         } else {
             switch ((s32)LifeTalk_GetOutcome()) {
             case 0: {
                 s32 ok;
                 u32 *info;
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 LifeContact_AddTrust(p, 8);
-                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
+                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_FRIEND_POINT_UP, 1);
                 str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
@@ -311,9 +312,9 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 break;
             }
             case 1:
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 LifeContact_AddTrust(p, 5);
-                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DD, 1);
+                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_FRIEND_POINT_UP, 1);
                 str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
@@ -324,7 +325,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 }
                 break;
             case 2:
-                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                msg = ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 str = (u16 *)LifeText_GetName(2, id - 6);
                 for (i = 0; i < 40; i++) {
                     msg->text[i] = str[i];
@@ -335,7 +336,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 }
                 break;
             case 3:
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 if (!fn_1_4A3AC0()) {
                     ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(t48[id - 6], 1);
                 }
@@ -354,10 +355,10 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
         s32 a4[7] = {0x26B, 0x26C, 0x26D, 0x26E, 0x26F, 0x270, 0x271};
         if (Life_IsBabyExpected()) {
             if (Life_GetBabyDueDay() - cur < 30) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(a3[sub], 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(a2[sub], 1);
             }
         } else {
@@ -367,7 +368,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                 s32 b;
                 s32 c;
                 s32 d;
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 a = Season_GetToday();
                 b = Life_GetPlayerTeam();
                 c = (s32)Schedule_FindTeamGame((void *)a, b);
@@ -415,7 +416,7 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
                     break;
                 }
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(a1[sub], 1);
             }
         }
@@ -427,20 +428,20 @@ extern "C" void LifeTalkCall_RunGirls(void *arg0) {
         s32 b3[7] = {0x1FE, 0x200, 0x202, 0x204, 0x206, 0x208, 0x20A};
         if (Life_IsBabyExpected()) {
             if (Life_GetBabyDueDay() - cur < 30) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(b3[sub], 1);
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(b2[sub], 1);
             }
         } else {
             s32 n = LifeContact_GetTrust(p) / 20 + 3;
             if (Random_GetRange(0, 10) < n) {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(b0[sub], 1);
                 LifeHome_TidyUp();
             } else {
-                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(0x2DF, 1);
+                ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(EV_GIRL_DATE_ACTION_END, 1);
                 ((MsgMgr4599DC *)SeasonMessage_GetQueue())->vf10(b1[sub], 1);
             }
         }
@@ -878,7 +879,7 @@ public:
 /* Brings in the picture of the computer after a talk. */
 extern "C" void LifeTalkComputerCall_Run(void *arg0) {
     fn_1_5E7784(arg0);
-    ((Unk45DC08 *)SeasonMessage_GetQueue())->vf0C(0x4E, 1);
+    ((Unk45DC08 *)SeasonMessage_GetQueue())->vf0C(EV_BG_PC_IN, 1);
     TalkCall_SetDone(arg0, 1);
 }
 #pragma cplusplus reset

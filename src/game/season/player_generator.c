@@ -62,6 +62,7 @@
 #include "game/season/roster_work.h"
 #include "game/season/team_score_list.h"
 #include "game/season/ui/season_change_gauge.h"
+#include "game/season/season_event_ids.h"
 
 #pragma cplusplus on
 inline void operator delete(void *p) { Memory_Delete(p); }
@@ -4717,13 +4718,13 @@ extern "C" void Standings_AnnounceMagicNumber(void) {
             if (a == 0 && b != 0) {
                 ((void (*)(s32))Season_SetMagicTimes)(((s32 (*)(void))Season_GetMagicTimes)() + 1);
                 if (((s32 (*)(void))Season_GetMagicTimes)() == 1) {
-                    ((V5FD14C *)SeasonMessage_GetQueue())->vf08(0xD, 0);
+                    ((V5FD14C *)SeasonMessage_GetQueue())->vf08(SEV_MAGIC_01, 0);
                 } else {
-                    ((V5FD14C *)SeasonMessage_GetQueue())->vf08(0xE, 0);
+                    ((V5FD14C *)SeasonMessage_GetQueue())->vf08(SEV_MAGIC_02, 0);
                 }
             }
             if (a != 0 && b == 0) {
-                ((V5FD14C *)SeasonMessage_GetQueue())->vf08(0xF, 0);
+                ((V5FD14C *)SeasonMessage_GetQueue())->vf08(SEV_MAGIC_03, 0);
             }
         }
     }

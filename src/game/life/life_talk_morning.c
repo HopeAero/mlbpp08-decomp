@@ -16,6 +16,7 @@
 #include "game/life/life_talk_day.h"
 #include "game/season/season_dates.h"
 #include "game/season/season_setup_and_calendar.h"
+#include "game/life/life_event_ids.h"
 
 /* Life Award Line List: 0x10C bytes. */
 typedef struct LifeAwardLineList {
@@ -70,7 +71,7 @@ static inline u16 fn_1_479AA0_GetId(s32 obj) {
 
 void LifeTalk_TellFormHeld(void) {
     if (LifeDayFlags_IsFormHeld((void *)LifeDay_GetFlags())) {
-        LifeTalk_QueueStory(0x60, 0);
+        LifeTalk_QueueStory(EV_OMISSION_ADVICE_DOWN, 0);
         LifeDayFlags_SetFormHeld((void *)LifeDay_GetFlags(), 0);
     }
 }
@@ -105,7 +106,7 @@ extern s32 *LifeAwardLineList_GetAt(void *, u32);
 /* news of the day that wait to be told: a new friend, a date that was missed and what a game brought */
 void LifeTalk_TellMorningNews(void) {
     if (LifeDayFlags_IsRecovered((void *)LifeDay_GetFlags()) != 0) {
-        LifeTalk_QueueStory(0xDB, 0);
+        LifeTalk_QueueStory(EV_HANYOU_INJURE_RECOVER, 0);
         LifeDayFlags_SetRecovered((void *)LifeDay_GetFlags(), 0);
     }
     if (LifeDayFlags_IsBabyBorn((void *)LifeDay_GetFlags()) != 0) {
@@ -118,9 +119,9 @@ void LifeTalk_TellMorningNews(void) {
         }
         LifeContact_AddPerson(character, 3, 100, 1);
         if (*place == 1) {
-            LifeTalk_QueueGirlTalk(0x222, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_BIRTH_NOW_BOY, 0);
         } else {
-            LifeTalk_QueueGirlTalk(0x223, 0);
+            LifeTalk_QueueGirlTalk(EV_GIRL_BIRTH_NOW_GIRL, 0);
         }
         {
             s32 talks[7] = { 0x225, 0x226, 0x227, 0x228, 0x229, 0x22A, 0x22B };
@@ -171,12 +172,12 @@ void LifeTalk_TellMorningNews(void) {
             }
         }
         if (LifeAwardLineList_GetCount((int *)&news) != 0) {
-            LifeTalk_QueueLine(0x3C, 0);
+            LifeTalk_QueueLine(EV_BG_JOY_IN, 0);
             for (j = 0; j < (u32)LifeAwardLineList_GetCount((int *)&news); j++) {
                 LifeTalk_QueueLine(*LifeAwardLineList_GetAt(&news, j), 0);
             }
-            LifeTalk_QueueLine(0x2C1, 0);
-            LifeTalk_QueueLine(0x3D, 0);
+            LifeTalk_QueueLine(EV_GAME_MVP_AFTER, 0);
+            LifeTalk_QueueLine(EV_BG_JOY_OUT, 0);
         }
         LifeAwardLineList_Destroy(&news, -1);
     }

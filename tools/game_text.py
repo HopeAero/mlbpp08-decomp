@@ -21,6 +21,9 @@ def decode(numbers):
     for n in numbers:
         if n == END:
             break
+        if n & 0xF000 == 0xD000:  # an order: new line, colour, or something that the game writes here
+            text += "\n" if n == 0xD000 else f"{{{n & 0xFFF:02X}}}"
+            continue
         n &= 0x1FFF  # the bits above say how to draw the letter
         if n == NEW_LINE:
             text += "\n"

@@ -232,6 +232,50 @@ Los archivos `.dat` son **little-endian**, al revés que los demás. Todos empie
 | `env_player_card_team_data` | `TCD` | 8 bytes: equipo, victorias, derrotas y cinco más (`CardTeamMenu_ReadTeamData`) |
 | `ShopItem_EE` | `SID` | 24 bytes: número, grupo, qué es, precio y más (`ShopItem_LoadTable`) |
 
+### Órdenes dentro de un texto
+
+Los diálogos tienen números de `0xD000` en adelante que no son letras (`SeasonMessage_ReadCode`). `tools/game_text.py` los enseña como `{2D}`:
+
+| Número | Qué hace |
+| --- | --- |
+| `0xD000` | línea nueva |
+| de `0xD001` a `0xD032` | el juego escribe algo ahí: un nombre, un número del mensaje (`SeasonMessage_ReplaceCode`), o cambia el color: de `2B` a `2D` empiezan uno y `2A` lo termina |
+| de `0xD037` a `0xD04C` | el dibujo de un botón |
+| de `0xD04D` a `0xD066` | una palabra en singular o plural, según el número (`SeasonMessage_WriteWordForNumber`) |
+
+## Eventos
+
+Lo que la gente dice y hace en Temporada y en MLB Life está en guiones: `season_event.pack` y de `mylife_event1.pack` a `mylife_event6.pack`, 2.711 en total. El disco conserva **el nombre que tenía cada uno en el código del estudio**, como `EV_HOBBY_DARTS_GO_GOOD`. Están en [`season_event_ids.h`](../../include/game/season/season_event_ids.h) y [`life_event_ids.h`](../../include/game/life/life_event_ids.h), y nuestro código los usa.
+
+```
+python tools/disc_events.py project.bin
+python tools/disc_events.py project.bin EV_HOBBY_DARTS
+```
+
+La segunda orden enseña lo que hacen los eventos, con sus textos:
+
+```
+0x4d SEV_TRADE_FAIL
+     3 ShowSpeaker 5, 4
+     6 ShowNewLine 5, 268  'The trade you requested with\nthe {17}\nhas been {2B}declined{2A}.'
+     9 WaitAccept
+```
+
+Cada archivo tiene una tabla con la referencia de cada guion, y otra con los textos, los títulos y los nombres, unos detrás de otros. Un guion es una lista de `u32`: una orden, y los números que lleva. `gScriptCommands` tiene las 45 órdenes, en [`draft_prospects_3.c`](../../src/game/season/draft_prospects_3.c), y las ejecuta `Script_StepRun`:
+
+| Orden | Números | Qué hace |
+| --- | --- | --- |
+| 19, 20 | quién, texto | enseña una frase; la 19 en una ventana limpia |
+| 24 | | espera al botón |
+| 29 | | termina |
+| 30, 32, 31 | valor, número con el que se compara, prueba | si: cada caso empieza con una prueba (`0x2E` igual, `0x2F` distinto, `0x30` mayor, `0x31` menor, `0x32`, `0x33`) y acaba con la 32; la 31 lo cierra |
+| 33 | sitio | sigue desde ahí |
+| 34, 36, 35 | texto | una pregunta, cada respuesta y su final |
+| 37 | evento | hace otro evento del mismo archivo, y vuelve |
+| 38, 40, 41, 39 | cuántos | al azar: uno de los casos |
+
+Los guiones del modo Success (`ScsEventData.pack`) son otro lenguaje: [`success_event.c`](../../src/game/success/success_event.c).
+
 ## Sonido
 
 Todo está en el ADPCM de la consola (`AdpcmInfo`): 14 muestras en 8 bytes. Para ver la lista o guardarlo en WAV:
@@ -265,4 +309,4 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 
 ## Lo que todavía no está
 
-Los recorridos de las cámaras y los guiones de los eventos y del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.
+Los recorridos de las cámaras y los guiones del modo Success. Las [partidas guardadas](partidas.md) tienen su propia página.
