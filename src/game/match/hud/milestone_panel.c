@@ -770,7 +770,6 @@ void MilestonePanel_CheckMilestone(void *arg0, s32 type, s32 kind, s32 *outId, u
 u32 Player_GetSeasonHomeRuns(void *arg0) { return SeasonStats_GetHomeRuns((unsigned int*)((char*)Player_GetSeasonStatsById() + 0x40)); }
 
 void* Player_GetSeasonStats();
-void* Player_GetSeasonStatsById(void);
 unsigned int SeasonStats_GetHomeRuns(unsigned int* arg0);
 void* Player_GetPostseasonStats();
 void* Player_GetCareerStats(void);
@@ -780,7 +779,7 @@ unsigned int CareerStats_GetHomeRuns(void* arg0);
 unsigned int SeasonStats_GetHomeRuns(unsigned int* arg0) { return (arg0[1] >> 2) & 0x3FF; }
 
 /* Gives a player's statistics of the current regular season. */
-void* Player_GetSeasonStatsById(void) { return Player_GetSeasonStats(); }
+__declspec(noinline) void* Player_GetSeasonStatsById(void) { return Player_GetSeasonStats(); }
 
 /* Tells how many home runs a player has hit in his career. */
 s32 Player_GetCareerHomeRuns(u16 arg0) { return CareerStats_GetHomeRuns((char*)Player_GetCareerStats() + 0x1c); }
@@ -889,7 +888,6 @@ s32 Player_GetCareerSacrificeBunts(u16 arg0) { return CareerStats_GetSacrificeBu
 /* Reads the sacrifice bunts from the record of a career. */
 unsigned int CareerStats_GetSacrificeBunts(void* arg0) { return ((unsigned int*)arg0)[5] >> 18; }
 
-void* Player_GetSeasonStatsById(void);
 extern unsigned int SeasonPitching_GetStrikeouts(void*);
 
 /* Tells how many batters a pitcher has struck out this season. */

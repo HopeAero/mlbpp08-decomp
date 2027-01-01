@@ -29,7 +29,6 @@
 #include "game/ui/batter_grade_row.h"
 #include "game/edit/looks_editor.h"
 #include "game/menu/keyboard_screen.h"
-#pragma merge_float_consts on
 
 #pragma cplusplus on
 class Obj4231Sub {
@@ -1030,6 +1029,7 @@ void LifeFamilyNameMenu_BuildSideButtons(void * arg0_) {
 #pragma opt_lifetimes reset
 
 extern "C" void CursorFrame_SetStill(void *, s32);
+#pragma merge_float_consts on
 /* Adds the keyboard and the line of 10 letters. */
 extern "C" void LifeFamilyNameMenu_BuildKeyboard(void *p) {
     u8 *arg0 = (u8 *)p;
@@ -1050,6 +1050,7 @@ extern "C" void LifeFamilyNameMenu_BuildKeyboard(void *p) {
     Layout_LoadPoint(pos, lbl_1_data_135138, x17C);
     Pane_SetPosXY(arg0 + 0x2C40, lbl_1_rodata_2A1EC[0], (-23.0f));
 }
+#pragma merge_float_consts reset
 class VObj22FCAC_4248A4 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32);

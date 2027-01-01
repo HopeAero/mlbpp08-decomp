@@ -830,14 +830,6 @@ s32 SeasonMatchState_IsInnerOver(void *arg0, s32 arg1);
 void SeasonMatchState_NextStep(void *arg0);
 
 extern s32 fn_1_2F0CA4(void);
-s32 lbl_1_data_123AAC[1] = { 0 };
-s32 lbl_1_data_123AB0[1] = { 0 };
-s32 lbl_1_data_123AB4[1] = { 0 };
-s32 lbl_1_data_123AB8[1] = { 0 };
-s32 lbl_1_data_123ABC[1] = { 0 };
-s32 lbl_1_data_123AC0[1] = { 0 };
-s32 lbl_1_data_123AC4[1] = { 0 };
-s32 lbl_1_data_123AC8[2] = { 0, 0 };
 Step16 lbl_1_data_123AD0[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -987,8 +979,6 @@ void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 SeasonMatchState_IsInnerOver(void *arg0, s32 arg1);
 void SeasonMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_123C04[1] = { 0 };
-s32 lbl_1_data_123C08[1] = { 0 };
 Step16 lbl_1_data_123C10[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1041,8 +1031,6 @@ extern "C" void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 extern "C" s32 SeasonMatchState_IsInnerOver(void *arg0, s32 arg1);
 extern "C" void SeasonMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_123C64[1] = { 0 };
-s32 lbl_1_data_123C68[1] = { 0 };
 Step16 lbl_1_data_123C70[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1108,26 +1096,6 @@ void SeasonMatchState_StartReplay(u8 *arg0);
 void SeasonMatchState_WaitReplay(u8 *arg0);
 void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_123CC4[1] = { 0 };
-s32 lbl_1_data_123CC8[1] = { 0 };
-s32 lbl_1_data_123CCC[1] = { 0 };
-s32 lbl_1_data_123CD0[1] = { 0 };
-s32 lbl_1_data_123CD4[1] = { 0 };
-s32 lbl_1_data_123CD8[1] = { 0 };
-s32 lbl_1_data_123CDC[1] = { 0 };
-s32 lbl_1_data_123CE0[1] = { 0 };
-s32 lbl_1_data_123CE4[1] = { 0 };
-s32 lbl_1_data_123CE8[1] = { 0 };
-s32 lbl_1_data_123CEC[1] = { 0 };
-s32 lbl_1_data_123CF0[1] = { 0 };
-s32 lbl_1_data_123CF4[1] = { 0 };
-s32 lbl_1_data_123CF8[1] = { 0 };
-s32 lbl_1_data_123CFC[1] = { 0 };
-s32 lbl_1_data_123D00[1] = { 0 };
-s32 lbl_1_data_123D04[1] = { 0 };
-s32 lbl_1_data_123D08[1] = { 0 };
-s32 lbl_1_data_123D0C[1] = { 0 };
-s32 lbl_1_data_123D10[2] = { 0, 0 };
 Step16 lbl_1_data_123D18[20] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1445,17 +1413,6 @@ void SeasonMatchState_WaitScreen(void *arg0);
 void fn_1_308880(void);
 void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_123F48[1] = { 0 };
-s32 lbl_1_data_123F4C[1] = { 0 };
-s32 lbl_1_data_123F50[1] = { 0 };
-s32 lbl_1_data_123F54[1] = { 0 };
-s32 lbl_1_data_123F58[1] = { 0 };
-s32 lbl_1_data_123F5C[1] = { 0 };
-s32 lbl_1_data_123F60[1] = { 0 };
-s32 lbl_1_data_123F64[1] = { 0 };
-s32 lbl_1_data_123F68[1] = { 0 };
-s32 lbl_1_data_123F6C[1] = { 0 };
-s32 lbl_1_data_123F70[2] = { 0, 0 };
 Step16 lbl_1_data_123F78[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1518,8 +1475,6 @@ void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 SeasonMatchState_IsInnerOver(void *arg0, s32 arg1);
 void SeasonMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_1240AC[1] = { 0 };
-s32 lbl_1_data_1240B0[1] = { 0 };
 Step16 lbl_1_data_1240B8[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -1662,16 +1617,6 @@ void SeasonMatchState_WaitCelebration(u8 *arg0);
 void SeasonMatchState_CloseCelebration(u8 *arg0);
 void SeasonMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_12410C[1] = { 0 };
-s32 lbl_1_data_124110[1] = { 0 };
-s32 lbl_1_data_124114[1] = { 0 };
-s32 lbl_1_data_124118[1] = { 0 };
-s32 lbl_1_data_12411C[1] = { 0 };
-s32 lbl_1_data_124120[1] = { 0 };
-s32 lbl_1_data_124124[1] = { 0 };
-s32 lbl_1_data_124128[1] = { 0 };
-s32 lbl_1_data_12412C[1] = { 0 };
-s32 lbl_1_data_124130[2] = { 0, 0 };
 Step16 lbl_1_data_124138[10] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
@@ -1984,4 +1929,3 @@ s8 lbl_1_bss_11FAD;
 s8 lbl_1_bss_11FAE;
 s8 lbl_1_bss_11FAF;
 s8 lbl_1_bss_11FB0;
-u8 lbl_1_bss_11FB1[7];

@@ -654,7 +654,6 @@ s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
 extern s32 fn_1_2F0CA4(void);
-s32 lbl_1_data_122200[2] = { 0, 0 };
 Step16 lbl_1_data_122208[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -806,8 +805,6 @@ void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_12233C[1] = { 0 };
-s32 lbl_1_data_122340[1] = { 0 };
 Step16 lbl_1_data_122348[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -862,8 +859,6 @@ void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_12239C[1] = { 0 };
-s32 lbl_1_data_1223A0[1] = { 0 };
 Step16 lbl_1_data_1223A8[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };
@@ -927,26 +922,6 @@ void LeagueMatchState_StartReplay(u8 *arg0);
 void LeagueMatchState_WaitReplay(u8 *arg0);
 void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_1223FC[1] = { 0 };
-s32 lbl_1_data_122400[1] = { 0 };
-s32 lbl_1_data_122404[1] = { 0 };
-s32 lbl_1_data_122408[1] = { 0 };
-s32 lbl_1_data_12240C[1] = { 0 };
-s32 lbl_1_data_122410[1] = { 0 };
-s32 lbl_1_data_122414[1] = { 0 };
-s32 lbl_1_data_122418[1] = { 0 };
-s32 lbl_1_data_12241C[1] = { 0 };
-s32 lbl_1_data_122420[1] = { 0 };
-s32 lbl_1_data_122424[1] = { 0 };
-s32 lbl_1_data_122428[1] = { 0 };
-s32 lbl_1_data_12242C[1] = { 0 };
-s32 lbl_1_data_122430[1] = { 0 };
-s32 lbl_1_data_122434[1] = { 0 };
-s32 lbl_1_data_122438[1] = { 0 };
-s32 lbl_1_data_12243C[1] = { 0 };
-s32 lbl_1_data_122440[1] = { 0 };
-s32 lbl_1_data_122444[1] = { 0 };
-s32 lbl_1_data_122448[2] = { 0, 0 };
 Step16 lbl_1_data_122450[20] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1257,17 +1232,6 @@ void LeagueMatchState_WaitScreen(void *arg0);
 void fn_1_3016C0(void);
 void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 
-s32 lbl_1_data_122680[1] = { 0 };
-s32 lbl_1_data_122684[1] = { 0 };
-s32 lbl_1_data_122688[1] = { 0 };
-s32 lbl_1_data_12268C[1] = { 0 };
-s32 lbl_1_data_122690[1] = { 0 };
-s32 lbl_1_data_122694[1] = { 0 };
-s32 lbl_1_data_122698[1] = { 0 };
-s32 lbl_1_data_12269C[1] = { 0 };
-s32 lbl_1_data_1226A0[1] = { 0 };
-s32 lbl_1_data_1226A4[1] = { 0 };
-s32 lbl_1_data_1226A8[2] = { 0, 0 };
 Step16 lbl_1_data_1226B0[11] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" },
@@ -1335,8 +1299,6 @@ void LeagueMatchState_RunLevel(void *p, void *arg1, s32 arg2);
 s32 LeagueMatchState_IsInnerOver(void *arg0, s32 arg1);
 void LeagueMatchState_NextStep(void *arg0);
 
-s32 lbl_1_data_1227E4[1] = { 0 };
-s32 lbl_1_data_1227E8[1] = { 0 };
 Step16 lbl_1_data_1227F0[3] = {
     { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }, { { 0, 0, 0 }, "" }
 };

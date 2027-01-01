@@ -949,3 +949,5 @@ void *lbl_1_data_404F8[6] = {
 #pragma explicit_zero_data on
 s32 lbl_1_data_40510[6] = { 0 };
 #pragma explicit_zero_data reset
+/* The areas of the table are set up in place when the game loads. */
+#pragma dont_inline off
