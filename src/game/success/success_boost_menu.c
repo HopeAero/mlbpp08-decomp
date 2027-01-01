@@ -29,12 +29,6 @@
 #include "game/success/success_boost_menu_data.h"
 #include "game/success/success_gamble_data.h"
 
-typedef void (*VF214AF8)(void *, int);
-typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
-typedef void (*VF214AF8_0)(void *);
-typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
-#define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
-#define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern void CursorFrame_SetSize(void *, f32, f32);
 
 extern const f32 lbl_1_rodata_18B38[];
@@ -527,15 +521,6 @@ extern void* SuccessGamble_Destroy(void* arg0, int arg1);
 extern void SuccessGamble_Release(void *arg0);
 extern void SuccessGamble_Update(void *arg0);
 extern void fn_1_20C78C(void *arg0, void *arg1);
-void * gSuccessBoostMenu[1];
-s8 lbl_1_bss_B934[2];
-s8 lbl_1_bss_B938[2];
-s16 lbl_1_bss_B93C[2];
-s8 lbl_1_bss_B940[2];
-s8 lbl_1_bss_B944[2];
-s8 lbl_1_bss_B948[2];
-s8 lbl_1_bss_B94C[2];
-
 #pragma fp_contract off
 
 #pragma fp_contract reset
@@ -3973,12 +3958,25 @@ void *lbl_1_data_599D8[22] = {
     (void *)SuccessBlinkWindow_SetBlinkOn, (void *)SuccessBlinkWindow_IsBlinkOn,
     (void *)SuccessBlinkWindow_StartBlink, (void *)SuccessBlinkWindow_UpdateBlinks, 0
 };
+
+#pragma cplusplus on
+extern "C" {
+void *gSuccessBoostMenu[1];
+/* What the player has now and what he would have with the chosen upgrade. */
+s8 lbl_1_bss_B934[2];
+s8 lbl_1_bss_B938[2];
+s16 lbl_1_bss_B93C[2];
+s8 lbl_1_bss_B940[2];
+s8 lbl_1_bss_B944[2];
+s8 lbl_1_bss_B948[2];
+s8 lbl_1_bss_B94C[2];
+u8 lbl_1_bss_B950[4];
+u8 lbl_1_bss_B954[4];
+u8 lbl_1_bss_B958[4];
+s8 lbl_1_bss_B95C[28];
 s8 lbl_1_bss_B978[11];
 s8 lbl_1_bss_B983;
 s16 gSuccessBoostCosts[6];
-void * gSuccessGamble[2];
-u32 gSuccessPrologue[2];
-s8 lbl_1_bss_B95C[28];
-u8 lbl_1_bss_B958[4];
-u8 lbl_1_bss_B954[4];
-u8 lbl_1_bss_B950[4];
+void *gSuccessGamble[2];
+}
+#pragma cplusplus reset

@@ -368,6 +368,7 @@ game/match/batting_box_score.c
 game/match/bench_players.c
 game/match/box_score.c
 game/match/box_score_table.c
+game/match/camera_planes.c
 game/match/celebration.c
 game/match/celebration_cast.c
 game/match/celebration_cast_2.c
@@ -381,6 +382,7 @@ game/match/decision.c
 game/match/demo_task.c
 game/match/effect.c
 game/match/field/ball.c
+game/match/field/cpu_field.c
 game/match/field/cpu_run.c
 game/match/field/cpu_steal.c
 game/match/field/defense_formation.c
@@ -513,6 +515,7 @@ game/match/walked_in_run_scene.c
 game/menu/ability_plate.c
 game/menu/ability_plate_2.c
 game/menu/album_card.c
+game/menu/boot_scene.c
 game/menu/card_album_menu.c
 game/menu/card_collection.c
 game/menu/card_player_menu.c
@@ -624,7 +627,9 @@ game/replay/replay.c
 game/replay/replay_camera.c
 game/replay/replay_mix.c
 game/roster/batting_record_panel.c
+game/roster/club_info.c
 game/roster/game_data_tables.c
+game/roster/name_pool.c
 game/roster/packed_player.c
 game/roster/pitch_chart.c
 game/roster/pitch_list.c
@@ -632,7 +637,9 @@ game/roster/pitch_list_2.c
 game/roster/pitch_list_3.c
 game/roster/player_card.c
 game/roster/player_code.c
+game/roster/player_code_2.c
 game/roster/player_list_sort.c
+game/roster/player_pack.c
 game/roster/player_ranking.c
 game/roster/player_sheet.c
 game/roster/player_table.c
@@ -968,6 +975,7 @@ game/success/success_ability_list.c
 game/success/success_ability_list_2.c
 game/success/success_auto_boost.c
 game/success/success_blink_window.c
+game/success/success_boost_menu.c
 game/success/success_boost_steps.c
 game/success/success_char_make.c
 game/success/success_char_make_2.c
@@ -1035,6 +1043,7 @@ game/ui/credits_build.c
 game/ui/credits_items.c
 game/ui/credits_screen.c
 game/ui/divider_line.c
+game/ui/fade.c
 game/ui/form_icon.c
 game/ui/glyph_text.c
 game/ui/grid_scroll_list.c
@@ -1043,6 +1052,7 @@ game/ui/label_and_slides_2.c
 game/ui/label_and_slides_3.c
 game/ui/label_and_slides_4.c
 game/ui/levels_menu.c
+game/ui/list_cursor.c
 game/ui/message_window.c
 game/ui/number_text.c
 game/ui/number_text_2.c
@@ -1050,6 +1060,7 @@ game/ui/page_scroll_list.c
 game/ui/page_scroll_list_2.c
 game/ui/panel.c
 game/ui/picture_model.c
+game/ui/player_list_mark.c
 game/ui/player_plate_name.c
 game/ui/points_screen.c
 game/ui/rotation_badge.c

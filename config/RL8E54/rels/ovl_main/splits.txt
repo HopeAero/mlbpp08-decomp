@@ -363,16 +363,39 @@ game/roster/player_code.c:
 	.bss        start:0x00007400 end:0x00007420
 
 game/roster/player_code_2.c:
-	.text       start:0x0007D8B0 end:0x00086460
+	.text       start:0x0007D8B0 end:0x00081F68
+	.rodata     start:0x000047E8 end:0x00004810
+	.data       start:0x00008E80 end:0x00008EE8
+	.bss        start:0x00007420 end:0x00007518
+
+game/ui/list_cursor.c:
+	.text       start:0x00081F68 end:0x000854E0
+	.data       start:0x00008EE8 end:0x00008F00
+	.bss        start:0x00007518 end:0x00007538
+
+game/ui/player_list_mark.c:
+	.text       start:0x000854E0 end:0x00085B84
+	.rodata     start:0x00004810 end:0x00004820
+	.data       start:0x00008F00 end:0x00008FC0
+
+game/ui/fade.c:
+	.text       start:0x00085B84 end:0x00085F58
+	.rodata     start:0x00004820 end:0x00004828
+	.data       start:0x00008FC0 end:0x00008FE0
+	.bss        start:0x00007538 end:0x00007540
+
+game/roster/name_pool.c:
+	.text       start:0x00085F58 end:0x00086460
 	.ctors      start:0x00000040 end:0x00000044
-	.rodata     start:0x000047E8 end:0x00005148
-	.data       start:0x00008E80 end:0x00009030
-	.bss        start:0x00007420 end:0x000078A0
+	.rodata     start:0x00004828 end:0x00005148
+	.data       start:0x00008FE0 end:0x00009030
+	.bss        start:0x00007540 end:0x00007548
 
 game/edit/form_menu.c:
 	.text       start:0x00086460 end:0x0008843C
 	.rodata     start:0x00005148 end:0x00005198
 	.data       start:0x00009030 end:0x000091D0
+	.bss        start:0x00007548 end:0x000078A0
 
 game/roster/pitch_list.c:
 	.text       start:0x0008843C end:0x00089124
@@ -1343,7 +1366,7 @@ game/success/success_boost_menu.c:
 	.text       start:0x002088F0 end:0x0020D50C
 	.rodata     start:0x00018B38 end:0x00018C18
 	.data       start:0x00055660 end:0x00059A30
-	.bss        start:0x0000B930 end:0x0000B9A0
+	.bss        start:0x0000B930 end:0x0000B998
 
 game/success/success_gamble.c:
 	.text       start:0x0020D50C end:0x0020F2C4
@@ -1363,7 +1386,7 @@ game/success/success_prologue.c:
 	.text       start:0x002123C4 end:0x00214050
 	.rodata     start:0x0001A100 end:0x0001A130
 	.data       start:0x0005A210 end:0x0005A380
-	.bss        start:0x0000B9A0 end:0x0000B9A8
+	.bss        start:0x0000B998 end:0x0000B9A8
 
 game/success/success_love_page.c:
 	.text       start:0x00214050 end:0x00214C60
@@ -5121,15 +5144,19 @@ game/ui/text_picture.c:
 	.bss        start:0x00025780 end:0x00025788
 
 game/ui/text_picture_2.c:
-	.text       start:0x007114D8 end:0x00713520
+	.text       start:0x007114D8 end:0x007132E8
 	.rodata     start:0x00045EB0 end:0x00045ED0
-	.data       start:0x001675A8 end:0x001676A4
+	.data       start:0x001675A8 end:0x001675B8
 	.bss        start:0x00025788 end:0x00025988
 
+game/roster/club_info.c:
+	.text       start:0x007132E8 end:0x00714250
+	.rodata     start:0x00045ED0 end:0x00046480
+	.data       start:0x001675B8 end:0x001678E0
+
 game/menu/boot_scene.c:
-	.text       start:0x00713520 end:0x007149EC
-	.rodata     start:0x00045ED0 end:0x00046488
-	.data       start:0x001676A4 end:0x001678E0
+	.text       start:0x00714250 end:0x007149EC
+	.rodata     start:0x00046480 end:0x00046488
 
 game/unsorted/text_007149EC.c:
 	.text       start:0x007149EC end:0x00714A14

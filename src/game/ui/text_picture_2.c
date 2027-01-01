@@ -1,4 +1,4 @@
-/* Functions from 0x007114D8 to 0x00713520 of ovl_main. */
+/* Functions from 0x007114D8 to 0x007132E8 of ovl_main. */
 #include "common.h"
 #include "game/ui/types.h"
 #include "engine/memory.h"
@@ -8,15 +8,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Team_GetMlbLeague(s32);
 void *fn_1_71327C(void *, s32);
-s32 fn_1_7132E8(s32);
 #ifdef __cplusplus
 }
 #endif
-
-extern s32 Match_GetGameMode_6D3988(void);
-
 
 struct TextImage711110;
 extern void TextPicture_CopyIn256Tones(struct TextImage711110 *);
@@ -28,9 +23,7 @@ struct V71311C { virtual void vf04(); virtual void vf08(); virtual void vf0C(); 
 #pragma cplusplus reset
 typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_rest : 6; } Unk713184;
 
-
 #pragma function_align 4
-
 
 #pragma function_align reset
 
@@ -38,27 +31,21 @@ typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_res
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma fp_contract off
 
 #pragma fp_contract reset
 
-
 #pragma dont_inline on
-
 
 #pragma dont_inline off
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -69,7 +56,6 @@ typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_res
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
@@ -78,7 +64,6 @@ typedef struct { u32 unk0; void *unk4; u8 unk8_0 : 1; u8 unk8_1 : 1; u8 unk8_res
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -89,7 +74,6 @@ extern "C" u8 gMem1Heap[];
 
 #pragma cplusplus reset
 
-
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
@@ -98,18 +82,15 @@ extern "C" u8 gMem1Heap[];
 #pragma optimize_for_size reset
 
 #pragma cplusplus on
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-
 #pragma dont_inline off
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 
@@ -117,11 +98,9 @@ extern "C" u8 gMem1Heap[];
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma dont_inline off
-
 
 #pragma dont_inline reset
 
@@ -135,7 +114,6 @@ extern "C" u8 gMem1Heap[];
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-
 
 #pragma cplusplus on
 #ifndef VOBJ_CLASSES
@@ -150,24 +128,19 @@ extern "C" u8 gMem1Heap[];
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -178,23 +151,18 @@ extern "C" u8 gMem1Heap[];
 #define VOBJ_CLASSES
 #endif
 
-
 #pragma dont_inline on
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline on
 
-
 #pragma dont_inline on
-
 
 #pragma optimize_for_size on
 
 #pragma optimize_for_size reset
 
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -207,7 +175,6 @@ extern "C" u8 gMem1Heap[];
 
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
@@ -215,12 +182,8 @@ extern "C" u8 gMem1Heap[];
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
 
 #pragma dont_inline on
-
-
-
 
 #pragma cplusplus on
 
@@ -232,14 +195,11 @@ extern "C" u8 gMem1Heap[];
 
 #pragma dont_inline reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
 
-
 #pragma dont_inline on
-
 
 #pragma cplusplus on
 extern "C" void *fn_1_71311C(void *arg0, s32 arg1);
@@ -248,9 +208,7 @@ extern "C" void fn_1_713200(Unk713184 *arg0);
 
 #pragma cplusplus reset
 
-
 #pragma dont_inline reset
-
 
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -266,7 +224,6 @@ typedef struct { f32 v[4]; } Box71091C __attribute__((aligned(16)));
 #pragma function_align reset
 #pragma inline_depth(smart)
 #pragma dont_inline reset
-
 
 #pragma function_align 4
 
@@ -325,9 +282,7 @@ static inline void release711110(TextImage711110 *self) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma dont_inline reset
-
 
 extern s32 TextPicture_DrawTextIn256Tones(struct TextImage711110 *, s32, s32, s32, u16, u16 *);
 extern s32 TextPicture_DrawTextIn16Tones(struct TextImage711110 *, s32, s32, s32, u16, u16 *);
@@ -730,7 +685,6 @@ void TextPicture_CopyIn16Tones(TextImage711110 *self) {
 }
 #pragma pop
 
-
 #pragma opt_optimizecontrolflow off
 typedef struct { s32 flags; u8 a[0x10]; u32 w; u32 h; s32 fmt; u8 b[0xC]; void *obj; u8 *src; u8 c[4]; void *dst; } Img71275C;
 typedef struct { u16 h; u16 w; s32 fmt; void *data; s32 a; s32 b; s32 c; s32 d; f32 lod; u8 e; u8 f; u8 g; u8 i; } Tpl71275C;
@@ -930,7 +884,6 @@ s32 TextPicture_AllocBuffers(TextImage711110 *self, u32 size) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
-
 #pragma cplusplus on
 extern "C" void *fn_1_71311C(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -990,88 +943,6 @@ extern "C" void *fn_1_71327C(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-s32 fn_1_7132E8(s32 arg0) {
-    return Team_GetLeague((void *)arg0);
-}
-
-/* Tells the real league of a club outside Season and MLB Life: 0 American, 1 National, 2 none. */
-s32 Team_GetMlbLeague(s32 arg0) {
-    s32 r = Match_GetGameMode_6D3988();
-    if (r != 1 && r != 11) {
-        if (1 <= arg0 && arg0 <= 14) {
-            return 0;
-        }
-        if (15 <= arg0 && arg0 <= 30) {
-            return 1;
-        }
-        if (arg0 == 31) {
-            return 0;
-        }
-        if (arg0 == 32) {
-            return 1;
-        }
-    }
-    return 2;
-}
-
 void * lbl_1_data_1675A8[4] = { 0, 0, (void *)fn_1_71311C, (void *)fn_1_713184 };
-/* Tells the city of a club, as the number the Original Team screen uses. */
-u8 Team_GetCity(u8 arg0) {
-    switch (arg0) {
-    case 3:
-    case 17: return 0x10;
-    case 2: return 4;
-    case 1: return 3;
-    case 5: return 0x1B;
-    case 4: return 0x19;
-    case 10: return 0xF;
-    case 7: return 7;
-    case 6:
-    case 20: return 5;
-    case 8: return 9;
-    case 9: return 0xD;
-    case 13: return 0x16;
-    case 11: return 0;
-    case 12: return 0x11;
-    case 14: return 0x18;
-    case 18: return 0x12;
-    case 15: return 2;
-    case 16: return 0xA;
-    case 19: return 0x1A;
-    case 25: return 0x17;
-    case 23: return 0xE;
-    case 22: return 0xB;
-    case 21: return 6;
-    case 24: return 0x13;
-    case 26: return 1;
-    case 28: return 0xC;
-    case 27: return 8;
-    case 30: return 0x15;
-    case 29: return 0x14;
-    }
-    return 0x7F;
-}
-
-/* Tells which club of the other league is the natural rival of a club. */
-s32 Team_GetInterleagueRival(s32 arg0) {
-    switch (arg0) {
-    case 25: return 9;
-    case 9: return 25;
-    case 6: return 20;
-    case 20: return 6;
-    case 3: return 17;
-    case 17: return 3;
-    case 4: return 16;
-    case 16: return 4;
-    case 11: return 28;
-    case 28: return 11;
-    case 12: return 30;
-    case 30: return 12;
-    case 14: return 22;
-    case 22: return 14;
-    }
-    return 0x92;
-}
-
 extern void *lbl_1_data_167598[4];
 u32 lbl_1_bss_25788[128];

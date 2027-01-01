@@ -498,8 +498,12 @@ s32 Camera_TestPlane(S755DE4 *self, V755DE4 *pl) {
 #pragma function_align reset
 #pragma ppc_iro_level reset
 
-const f32 lbl_1_rodata_48298[44] = {
-    2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f,
-    0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 320.0f, 224.0f,
-    -100.0f, -320.0f, -224.0f, -1.0f, 332.0f, 228.0f, 176.0f, -0.0f
+/* Constants of functions that were left out of the game: nothing reads them. */
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) PlanePoint;
+const f32 lbl_1_rodata_48298 = 2.0f;
+const PlanePoint lbl_1_rodata_482A0[8] = {
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }
 };
+const f32 lbl_1_rodata_48320[8] = { 320.0f, 224.0f, -100.0f, -320.0f, -224.0f, -1.0f, 332.0f, 228.0f };
+const f64 lbl_1_rodata_48340 = 4503601774854144.0; /* 2^52 + 2^31, to turn whole numbers into floats */

@@ -17,9 +17,9 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`stadium`](#stadium) | Estadios, público, cielo, luces y fuegos artificiales | 39 |
 | [`arrange`](#arrange) | Arrange: equipos propios, nombres, logos, uniformes y alineaciones | 33 |
 | [`edit`](#edit) | Editor de jugadores | 16 |
-| [`roster`](#roster) | Datos y fichas de los jugadores | 15 |
+| [`roster`](#roster) | Datos y fichas de los jugadores | 17 |
 | [`menu`](#menu) | Menú principal y menús antes del partido | 51 |
-| [`ui`](#ui) | Ventanas, listas, textos e imágenes que usan todas las pantallas | 50 |
+| [`ui`](#ui) | Ventanas, listas, textos e imágenes que usan todas las pantallas | 53 |
 | [`system`](#system) | Cargador de modos, archivos y memoria | 8 |
 | [`save`](#save) | Partidas guardadas y contraseñas | 23 |
 | [`profile`](#profile) | Récords del perfil | 17 |
@@ -388,7 +388,8 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`pitch_chart.c`](../../src/game/roster/pitch_chart.c) | `0x4C08` | `PackedPlayer`, `GradeIcon`, `PitchChart`, `Screen`, `PlayerSheet` |
 | [`player_sheet.c`](../../src/game/roster/player_sheet.c) | `0x6B0C` | `PlayerSheet`, `Player`, `ListCursor`, `Math` |
 | [`player_code.c`](../../src/game/roster/player_code.c) | `0x7462C` | `Player`, `Match`, `Input`, `Defense`, `Password` |
-| [`player_code_2.c`](../../src/game/roster/player_code_2.c) | `0x7D8B0` | `ListCursor`, `Match`, `RosterSort`, `Fade`, `NumberTree` |
+| [`player_code_2.c`](../../src/game/roster/player_code_2.c) | `0x7D8B0` | `Match`, `RosterSort`, `RosterRowList`, `Roster`, `Input` |
+| [`name_pool.c`](../../src/game/roster/name_pool.c) | `0x85F58` | `NamePool`, `Text`, `TAKE`, `PUT` |
 | [`pitch_list.c`](../../src/game/roster/pitch_list.c) | `0x8843C` | `PitchList`, `PitchSlot` |
 | [`pitch_list_2.c`](../../src/game/roster/pitch_list_2.c) | `0x89124` | `PitchCount`, `PitchName`, `Math` |
 | [`pitch_list_3.c`](../../src/game/roster/pitch_list_3.c) | `0x89F2C` | `PitchSpeed`, `Hud` |
@@ -399,6 +400,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`game_data_tables.c`](../../src/game/roster/game_data_tables.c) | `0x3397A4` | `GameData` |
 | [`packed_player.c`](../../src/game/roster/packed_player.c) | `0x4E56A8` | `PackedPlayer`, `Player`, `CardAlbumMenu` |
 | [`player_ranking.c`](../../src/game/roster/player_ranking.c) | `0x58A7FC` | `PlayerSearch`, `SearchCondition`, `PlayerRanking`, `ClubIdList`, `PlayerScoreEntry` |
+| [`club_info.c`](../../src/game/roster/club_info.c) | `0x7132E8` | `Team`, `Season` |
 
 ## menu
 
@@ -447,7 +449,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`shop_cart_2.c`](../../src/game/menu/shop_cart_2.c) | `0x6E1450` | `ShopCardPlaceList`, `ShopCardPool`, `CardList`, `CardEntry` |
 | [`shop_cart_3.c`](../../src/game/menu/shop_cart_3.c) | `0x6E2330` | `ShopCart`, `ShopCardPool`, `SoundOptions`, `ShopCartEntry`, `SoundMenu` |
 | [`sound_menu.c`](../../src/game/menu/sound_menu.c) | `0x6E2FF0` | `SoundMenu` |
-| [`boot_scene.c`](../../src/game/menu/boot_scene.c) | `0x713520` | `Team`, `BootScene`, `Season` |
+| [`boot_scene.c`](../../src/game/menu/boot_scene.c) | `0x714250` | `BootScene` |
 | [`logo_scene.c`](../../src/game/menu/logo_scene.c) | `0x714A14` | `LogoScene`, `BootScene` |
 | [`opening_movie_scene.c`](../../src/game/menu/opening_movie_scene.c) | `0x717218` | `OpeningMovieScene` |
 | [`rules_menu.c`](../../src/game/menu/rules_menu.c) | `0x755F3C` | `RulesMenu` |
@@ -469,6 +471,9 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`stretch_frame.c`](../../src/game/ui/stretch_frame.c) | `0x71F98` | `StretchFrame` |
 | [`stretch_frame_2.c`](../../src/game/ui/stretch_frame_2.c) | `0x73910` | `StretchFrame` |
 | [`stretch_frame_3.c`](../../src/game/ui/stretch_frame_3.c) | `0x73CF8` | `CursorFrame` |
+| [`list_cursor.c`](../../src/game/ui/list_cursor.c) | `0x81F68` | `ListCursor`, `NumberTree`, `NumberMap`, `TAKE`, `PUT` |
+| [`player_list_mark.c`](../../src/game/ui/player_list_mark.c) | `0x854E0` | `PlayerListMark`, `Team` |
+| [`fade.c`](../../src/game/ui/fade.c) | `0x85B84` | `Fade` |
 | [`points_screen.c`](../../src/game/ui/points_screen.c) | `0xE0D88` | `PointsScreen`, `FilePool`, `File`, `Shop`, `Math` |
 | [`text_field.c`](../../src/game/ui/text_field.c) | `0xE3870` | `TextField` |
 | [`number_text.c`](../../src/game/ui/number_text.c) | `0xE39AC` | `TextField`, `Voice`, `MenuScreen`, `Text` |
@@ -509,7 +514,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`page_scroll_list.c`](../../src/game/ui/page_scroll_list.c) | `0x598A90` | `PageScrollList`, `Math`, `Slide` |
 | [`page_scroll_list_2.c`](../../src/game/ui/page_scroll_list_2.c) | `0x59A280` | `ScrollListBase`, `ScrollStepList`, `ScrollNodeList`, `ScrollStepListIter`, `PlayerSearch` |
 | [`text_picture.c`](../../src/game/ui/text_picture.c) | `0x710038` | `RogersCentre`, `TextPicture`, `StadiumTree`, `RfkStadium`, `Stadium` |
-| [`text_picture_2.c`](../../src/game/ui/text_picture_2.c) | `0x7114D8` | `TextPicture`, `Team` |
+| [`text_picture_2.c`](../../src/game/ui/text_picture_2.c) | `0x7114D8` | `TextPicture` |
 
 ## system
 
