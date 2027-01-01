@@ -36,13 +36,6 @@ typedef struct { u8 b0; u8 b1; u8 pad2[2]; u16 h4; u8 pad6[2]; u8 b8; u8 pad9[2]
 typedef struct { P73F77C *p; u8 pad[0x28]; } Ent73F77C;
 
 typedef struct {
-    f32 *data[7];
-    u16 frames;
-    u8 fixed[7];
-    u8 pad25[3];
-} Entry315A04;
-
-typedef struct {
     u32 flag : 1;
     u32 pad1 : 3;
     u32 b : 4;

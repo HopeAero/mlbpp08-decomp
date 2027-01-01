@@ -507,7 +507,7 @@ extern "C" void MinuteMaidPark_SetAtBatView(O6FDBDC *arg0) {
 /* Tells whether the home run just hit gets the show of Minute Maid Park (Houston): the train that runs on the
    left, with smoke and fireworks. */
 s32 MinuteMaidPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x16) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->homePark == 0x16) {
         return 1;
     }
     return 0;

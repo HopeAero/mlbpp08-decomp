@@ -325,7 +325,7 @@ s32 AngelStadium_GetHomeRunShow(void *arg0) {
     if (p != 0 && *(u8 *)((u8 *)p + 0x3CC) != 0) {
         return 0;
     }
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0xB) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->homePark == 0xB) {
         return 7;
     }
     return 0;

@@ -118,7 +118,7 @@ void ComericaPark_Update(void *arg0) {
 
 /* Tells whether the home run just hit gets the show of Comerica Park (Detroit): its fountains. */
 s32 ComericaPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 8) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->homePark == 8) {
         return 5;
     }
     return 0;

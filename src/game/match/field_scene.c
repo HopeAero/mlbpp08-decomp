@@ -973,65 +973,13 @@ static inline s32 InBullpen315554(u8 player, u8 *plan, u16 id) {
 
 #pragma function_align 4
 
-typedef struct { f32 x, y, z, w; } Vec315A04 __attribute__((aligned(16)));
 
-typedef struct {
-    void *unk0;
-    Entry315A04 *entries;
-    u8 pad8[8];
-    Vec315A04 unk10;
-    Vec315A04 unk20;
-    f32 angle;
-    s32 step;
-    s32 count;
-    u8 flipX;
-    u8 flipZ;
-    u8 pad3E[2];
-    s32 index;
-    s32 frame;
-    u8 pad48[8];
-    f32 unk50[4];
-    u8 pad60[0x14];
-    f32 unk74;
-    f32 unk78;
-} Self315A04;
 
 extern double atan2(double, double);
 
 #pragma fp_contract off
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline f32 Atan315A04(f32 y, f32 x) { return (f32)atan2(y, x); }
-static inline f32 Value315A04(Self315A04 *self, Entry315A04 *entry, s32 channel, s32 frame) {
-    f32 slope;
-    s32 step;
-    s32 key;
-    s32 prev;
-    s32 next;
-    const f32 *data;
-    u16 frames;
-
-    frames = entry->frames;
-    data = entry->data[channel];
-    if (frame == 0) {
-        return data[0];
-    }
-    if (self->step == 1) {
-        return data[frame];
-    }
-    step = self->step;
-    key = frame / step;
-    next = key + 1;
-    slope = (data[next] - data[key]) / step;
-    if (frames % step != 0 && frames - frame < step) {
-        prev = key - 1;
-        if (prev < 0) {
-            prev = 0;
-        }
-        slope = (data[prev + 1] - data[prev]) / self->step;
-    }
-    return data[key] + slope * (frame % self->step);
-}
 
 #pragma inline_depth(smart)
 #pragma dont_inline reset

@@ -175,7 +175,7 @@ The 40 stadiums have 2,925 pieces. The names of the models say how each one is d
 | `0x800` | `MIP` | its texture is sharper than its distance asks: grass, lines |
 | `0x2000` | `EVC` | takes the colour of the sky: the outside |
 | `0x4000` | `_F` | in front of the camera in some views, and hidden in them |
-| `0x8000` | `NOUPCAM` | not for the camera from above |
+| `0x8000` | `NOUPCAM` | hidden in the at-bat, where the camera is near; seen in the plays |
 
 | Kind | What it is | | Kind | What it is |
 | --- | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ The ball and the players do not touch the models, but a mesh of triangles (`Stad
 | 9, 10, 15 to 17 | they stop a player (`playerStopMask`) |
 | 3, 9, 17 | they count for the height of the wall; 17 is the top of the fence |
 | 14 | the foul poles |
-| 22 | something that only the stadium of Texas has |
+| 22 | tells that the ball hit the left wall of Fenway Park; [the code asks for it in another stadium](stadiums.md#the-left-wall-of-fenway) |
 
 ## Texts
 
@@ -329,6 +329,8 @@ The sound effects are in three files, which [`sound_load.c`](../src/engine/sound
 
 A sequence is a list of notes and commands, as in an old music player: `SoundSeq_RunCommand` and the functions `SoundSeq_Cmd...` in [`sound_sequence.c`](../src/engine/sound/sound_sequence.c) are the whole language.
 
-## What is not here yet
+## The other pages
 
-The paths of the cameras. The [saved games](saves.md) have their own page.
+- [Cameras](cameras.md): the views of the match and the paths of the scenes.
+- [Stadiums](stadiums.md): what each one has and does.
+- [Saved games](saves.md).

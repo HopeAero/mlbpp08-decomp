@@ -231,17 +231,48 @@ typedef struct ModelData {
 typedef struct StadiumData {
     s32 partCount;
     struct StadiumPart *parts;
-    void *viewNodes; /* tree of boxes, to know what the camera sees (StadiumTree_Load) */
-    void *viewOrder;
-    void *meshNodes; /* tree of planes, to find the triangles near a line (StadiumMesh_Load) */
+    struct StadiumNode *viewNodes; /* tree of planes, to know which parts the camera may see (StadiumTree_Load) */
+    u16 *viewOrder;
+    struct StadiumNode *meshNodes; /* the same, to find the triangles near a line (StadiumMesh_Load) */
     u16 *meshOrder;
     f32 (*points)[3];
     struct StadiumFaces *faces;
-    void *lamps;    /* LampGlare_Open */
-    void *benches;  /* where the players sit */
-    void *pictures; /* texture and palette of the board, the crowd and others; references to the other file */
-    s32 *pictureSlots;
+    struct StadiumTower *towers; /* the floodlights (LampGlare_Open); one without lamps ends the list */
+    struct StadiumBenches *benches;
+    struct StadiumPicture *pictures; /* the ones that the code changes */
+    s32 *pictureSlots; /* how many (8), and which one is each: the figures and the two names of the scoreboard, the video board, and the four of the crowd */
 } StadiumData;
+
+/* One plane of a tree. Child 0 is the side behind it and child 1 the one in front; without a child, that side is a leaf: a piece
+   of the list of numbers (viewOrder, meshOrder). Number 0 is the root. */
+typedef struct StadiumNode {
+    f32 plane[4];
+    u16 child[2];
+    u16 first[2];
+    s8 count[2];
+    u8 pad[2];
+} StadiumNode;
+
+typedef struct StadiumLamp { f32 place[3]; f32 rotation[3]; } StadiumLamp;
+
+typedef struct StadiumTower {
+    StadiumLamp *lamps;
+    s32 count;
+    f32 boxMax[3];
+    f32 boxMin[3];
+} StadiumTower;
+
+typedef struct StadiumSeat { f32 place[3]; f32 scale[3]; f32 angle; } StadiumSeat;
+
+/* where the players sit: first the dugout of the first base side (x > 0) */
+typedef struct StadiumBenches {
+    StadiumSeat *right;
+    s32 rightCount;
+    StadiumSeat *left;
+    s32 leftCount;
+} StadiumBenches;
+
+typedef struct StadiumPicture { u32 texture; u32 palette; u32 unk8[2]; } StadiumPicture; /* references to stadium_XXX.pack */
 
 typedef struct StadiumPart {
     u32 model; /* reference to a ModelData of stadium_XXX.pack */
@@ -265,6 +296,32 @@ typedef struct StadiumFaces {
     u32 unk4;
     StadiumFace faces[1];
 } StadiumFaces;
+
+/* What each stadium has in stadium_common.pack, at 0x40000980: 37, from number 1 on. Places in metres, x and z (Stadium_Build). */
+typedef struct StadiumSettings {
+    f32 dugout[2];       /* of the home team: where the players come out */
+    f32 onDeck[2];       /* and where its next batter waits */
+    f32 awayDugout[2];
+    f32 awayOnDeck[2];
+    u32 figureColour;    /* of the scoreboard, ARGB */
+    u32 figureColour2;
+    f32 cameraLimit;     /* how far the play camera may go behind home */
+} StadiumSettings;
+
+/* Paths of the cameras (RecordedCamera_Load). The reference of this table is in the code. */
+typedef struct CameraPathTable {
+    struct CameraPath *paths;
+    s32 count;
+    s32 step; /* frames from one key to the next */
+} CameraPathTable;
+
+/* place of the camera (x, y, z), where it looks (x, y, z) and how wide it sees */
+typedef struct CameraPath {
+    f32 *curves[7];
+    u16 frames;
+    u8 fixed[7]; /* not 0: this curve has only one key */
+    u8 pad25[3];
+} CameraPath;
 
 /* Sound: strbgm.bin and voice*.bin. The places are in sectors of 0x800 bytes. */
 typedef struct SoundBankHeader {

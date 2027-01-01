@@ -65,7 +65,8 @@ void Ballpark_SetVideoBoardParent(void *, s32);
 struct O702380 { u8 pad[0x3C]; V702380 *stadium; s32 state; };
 #pragma cplusplus reset
 typedef struct { void *(*create)(void *, s32, s32); s32 unk4; } Entry701DD0;
-extern Entry701DD0 gStadiumMakers[41];
+extern /* who makes each stadium, by the number of its files */
+Entry701DD0 gStadiumMakers[41];
 extern void *gScoreCard[2];
 #pragma cplusplus on
 struct V701DD0 {
@@ -583,8 +584,8 @@ void fn_1_702328(void *arg0, void *arg1) {
     Stadium_GetRightFoulPole(arg0, M2C_FIELD(arg1, void **, 0x3C));
 }
 
-/* Tells which show the stadium would make for this home run: 1 train, 3 apple, 4 bell, 5 fountains, 6 sign, 7
-   fireworks, 8 smoke. */
+/* Tells which show the stadium would make for this home run: 1 train, 2 wall of Fenway,
+   3 apple, 4 bell, 5 fountains, 6 sign, 7 fireworks, 8 smoke. */
 s32 Ballpark_GetHomeRunShow(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
         return 0;
@@ -823,6 +824,7 @@ Entry701DD0 gStadiumMakers[41] = {
     { (void *)BullpenStadium_Open, 0 },
     { (void *)SeasonStadium_Open, 0 }
 };
+/* how much the ball weighs in each stadium, by day and by night: 1.0 is the usual, and less carries farther */
 f32 gStadiumGravity[43][2] = {
     { 1.0f, 1.0f },
     { 1.0f, 1.0f },

@@ -175,7 +175,7 @@ Los 40 estadios tienen 2.925 piezas. Los nombres de los modelos dicen cómo se d
 | `0x800` | `MIP` | su textura se ve más nítida de lo que pide la distancia: césped, líneas |
 | `0x2000` | `EVC` | toma el color del cielo: el exterior |
 | `0x4000` | `_F` | en algunas vistas queda delante de la cámara, y en esas se esconde |
-| `0x8000` | `NOUPCAM` | no sale en la cámara de arriba |
+| `0x8000` | `NOUPCAM` | oculta en el turno al bate, donde la cámara está cerca; se ve en las jugadas |
 
 | Tipo | Qué es | | Tipo | Qué es |
 | --- | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ La pelota y los jugadores no tocan los modelos, sino una malla de triángulos (`
 | 9, 10, de 15 a 17 | paran a un jugador (`playerStopMask`) |
 | 3, 9, 17 | cuentan para la altura del muro; la 17 es lo alto de la valla |
 | 14 | los postes de foul |
-| 22 | algo que solo tiene el estadio de Texas |
+| 22 | avisa de que la pelota dio en el muro izquierdo de Fenway Park; [el código la pide en otro estadio](estadios.md#el-muro-izquierdo-de-fenway) |
 
 ## Textos
 
@@ -329,6 +329,8 @@ Los efectos de sonido están en tres archivos, que lee [`sound_load.c`](../../sr
 
 Una secuencia es una lista de notas y órdenes, como en un reproductor de música antiguo: `SoundSeq_RunCommand` y las funciones `SoundSeq_Cmd...` de [`sound_sequence.c`](../../src/engine/sound/sound_sequence.c) son el lenguaje entero.
 
-## Lo que todavía no está
+## Las otras páginas
 
-Los recorridos de las cámaras. Las [partidas guardadas](partidas.md) tienen su propia página.
+- [Cámaras](camaras.md): las vistas del partido y los recorridos de las escenas.
+- [Estadios](estadios.md): qué tiene y qué hace cada uno.
+- [Partidas guardadas](partidas.md).

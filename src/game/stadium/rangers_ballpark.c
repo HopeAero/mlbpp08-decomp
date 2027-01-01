@@ -308,7 +308,8 @@ void RangersBallpark_RequestFiles(void *arg0) {
     FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
 }
 
-/* Prepares Rangers Ballpark (Texas) once its files are loaded: one more solid surface. */
+/* Prepares Rangers Ballpark (Texas) once its files are loaded: one more solid surface, 22. The mesh of this stadium has
+   none; the only one of the disc is in front of the left wall of Fenway Park (docs/stadiums.md). */
 void RangersBallpark_Build(void *arg0) {
     Stadium_Build(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x5C4) == 7) return;
@@ -321,10 +322,10 @@ void RangersBallpark_ChangeWind(u8 *arg0, s32 arg1) {
         gMatch->wind = 0;
         gMatch->windSpeed = 0;
         gMatch->windFrom = 0;
-        gMatch->unk13 = 0;
+        gMatch->windStart = 0;
     } else {
         gMatch->windFrom = 3;
-        gMatch->unk13 = 3;
+        gMatch->windStart = 3;
         if (arg1 != 0) {
             gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
@@ -385,7 +386,7 @@ s32 RangersBallpark_GetHomeRunShow(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x77C) != 0) {
         return 2;
     }
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0xE) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->homePark == 0xE) {
         p = M2C_FIELD(arg0, void **, 0x6AC);
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;

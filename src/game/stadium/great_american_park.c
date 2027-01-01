@@ -104,7 +104,7 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
 /* Tells whether the home run just hit gets the show of Great American Ball Park (Cincinnati): smoke from its two
    chimneys. */
 s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x15) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->homePark == 0x15) {
         return 8;
     }
     return 0;
