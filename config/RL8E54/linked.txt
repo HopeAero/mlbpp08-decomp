@@ -235,6 +235,7 @@ game/life/life_pitching_stats_menu.c
 game/life/life_pitching_stats_menu_2.c
 game/life/life_place_picture.c
 game/life/life_player_box.c
+game/life/life_player_data.c
 game/life/life_player_sheet_menu.c
 game/life/life_playoff_menus.c
 game/life/life_portrait.c
@@ -281,6 +282,7 @@ game/life/life_talk_match.c
 game/life/life_talk_morning.c
 game/life/life_talk_night.c
 game/life/life_talk_screen.c
+game/life/life_team_role.c
 game/life/life_team_select_menu.c
 game/life/life_team_state_init.c
 game/life/life_trait_panel.c
@@ -360,6 +362,7 @@ game/match/hud/feat_banner.c
 game/match/hud/fielding_practice_panel.c
 game/match/hud/inning_board.c
 game/match/hud/inning_break_board.c
+game/match/hud/intro_card.c
 game/match/hud/line_score.c
 game/match/hud/lineup_intro.c
 game/match/hud/lineup_intro_colors.c
@@ -382,6 +385,7 @@ game/match/hud/score_card.c
 game/match/hud/scoreboard.c
 game/match/hud/shift_panel.c
 game/match/hud/side_change_wipe.c
+game/match/hud/speed_panel.c
 game/match/hud/wind_panel.c
 game/match/hud/zone_grid.c
 game/match/injury_scene.c
@@ -394,6 +398,7 @@ game/match/match_intro.c
 game/match/match_intro_camera.c
 game/match/match_load.c
 game/match/match_plate_appearance.c
+game/match/match_queries.c
 game/match/match_result.c
 game/match/menu/batter_stats_panel_2.c
 game/match/menu/match_lineup_menu.c
@@ -432,6 +437,7 @@ game/menu/fielder_menu.c
 game/menu/head_to_head_menu_init.c
 game/menu/input_pads.c
 game/menu/keyboard.c
+game/menu/keyboard_screen.c
 game/menu/lineup_menu.c
 game/menu/logo_scene.c
 game/menu/main_menu.c
@@ -444,6 +450,7 @@ game/menu/name_keyboard_3.c
 game/menu/opening_movie_scene.c
 game/menu/order_menu_2.c
 game/menu/pitcher_menu.c
+game/menu/remote_guide.c
 game/menu/rules_menu.c
 game/menu/shop_card_throw.c
 game/menu/shop_cart.c
@@ -454,6 +461,7 @@ game/menu/shop_item_rows.c
 game/menu/stadium_select_menu.c
 game/menu/team_grid.c
 game/menu/team_select_figure.c
+game/menu/team_setup_scene.c
 game/mii/mii.c
 game/mii/mii_2.c
 game/mii/mii_team.c
@@ -467,9 +475,11 @@ game/model/model_set.c
 game/model/piece_textures.c
 game/model/plate_group.c
 game/practice/batting_practice.c
+game/practice/batting_practice_mode.c
 game/practice/fielding_practice.c
 game/practice/pitching_practice.c
 game/practice/practice_batter_menu.c
+game/practice/practice_course_menu.c
 game/practice/practice_defense_menu.c
 game/practice/practice_menu.c
 game/practice/practice_order_menu.c
@@ -484,10 +494,12 @@ game/profile/profile_match.c
 game/profile/profile_memorial_menu.c
 game/profile/profile_pitcher_record_menu.c
 game/profile/profile_pitching_menu.c
+game/profile/profile_record.c
 game/profile/profile_records_menu.c
 game/profile/profile_remote_menu.c
 game/profile/profile_remote_menu_init.c
 game/profile/profile_save_job.c
+game/profile/profile_table.c
 game/quick_play/mini_match.c
 game/quick_play/mini_match_pitch.c
 game/quick_play/quick_life_panel.c
@@ -818,16 +830,20 @@ game/system/mode_loader.c
 game/system/popup.c
 game/system/popup_text.c
 game/system/step_stack.c
+game/ui/accept_prompt.c
+game/ui/batter_grade_row.c
 game/ui/batter_grade_row_2.c
 game/ui/big_text.c
 game/ui/blinker_2.c
 game/ui/card_text.c
 game/ui/confetti.c
 game/ui/controller_prompt.c
+game/ui/credits_build.c
 game/ui/credits_items.c
 game/ui/credits_screen.c
 game/ui/form_icon.c
 game/ui/glyph_text.c
+game/ui/grid_scroll_list.c
 game/ui/label_and_slides.c
 game/ui/label_and_slides_3.c
 game/ui/label_and_slides_4.c
