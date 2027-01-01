@@ -227,6 +227,49 @@ typedef struct ModelData {
     s32 unk24;
 } ModelData;
 
+/* Sound: strbgm.bin and voice*.bin. The places are in sectors of 0x800 bytes. */
+typedef struct SoundBankHeader {
+    u32 magic;  /* 0x5A8AAB */
+    u32 sector; /* the table: a u16 with the sector of each phrase, and then another that in the voices says how long it is, in ms */
+    u32 count;
+    u32 size;
+    u32 times;      /* not 0: the table has the second list */
+    u32 places[32]; /* little-endian. From each of these phrases on, the sector has one more 0x10000 */
+    u32 indexOffset; /* not 0: a table of 16 bytes for each phrase; 0 on this disc */
+} SoundBankHeader;
+
+/* one channel, in the numbers of the DSP of the console: addresses in halves of byte */
+typedef struct AdpcmInfo {
+    u16 loops;
+    u16 format;
+    u32 loopAddress;
+    u32 endAddress;
+    u32 address;
+    s16 coefs[16];
+    u16 gain;
+    u16 scale; /* the first byte of the sound */
+    s16 last, beforeLast;
+    u16 loopScale;
+    s16 loopLast, loopBeforeLast;
+    u16 unk3E;
+} AdpcmInfo;
+
+/* the sector before the data of a piece of music (PhraseStream); the voices have KssHeader and only one channel */
+typedef struct MusicHeader {
+    s32 size; /* of the two channels, that go in turns of 0x100 bytes */
+    s32 rate;
+    s32 volume;
+    s32 unkC;
+    s32 loops;
+    s32 loopStart; /* in bytes of the data */
+    s32 time; /* ms */
+    u8 unk1C[0x64];
+    AdpcmInfo channels[2];
+} MusicHeader;
+
+/* Texts: the .dat files are little-endian */
+typedef struct DatHeader { char magic[4]; f32 version; s32 count; } DatHeader;
+
 /* Animations of the models of the engine (things of the stadiums): FileData_LoadMotion, Motion_DecodeKey */
 typedef struct MotionData {
     u32 flags;

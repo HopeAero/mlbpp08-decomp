@@ -156,6 +156,68 @@ angle in radians = pi * angle / 1020
 
 `MotionData`; `Motion_CalcPose` in [`motion.c`](../src/engine/anim/motion.c). The engine's own, for the models that are not people. All the bones have a key at the same time (`keyTimes`). Places and scales are `s16` divided by their unit, and a turn is 32 bits: 2 for the size of the angle and 10 for each of x, y and z (`Motion_UnpackQuat`).
 
+## Texts
+
+The game does not use ASCII. Each letter is a `u16`: its place in the Japanese table JIS X 0208, `(row - 1) * 94 + (column - 1)`. For the latin letters that is ASCII + 0x9B.
+
+| Number | Letter | | Number | Letter |
+| --- | --- | --- | --- | --- |
+| 0 | space | | `0xCB` to `0xD4` | 0 to 9 |
+| `3`, `4` | comma, full stop | | `0xDC` to `0xF5` | A to Z |
+| `0xA`, `0x26`, `0x1D` | `"` `'` `-` | | `0xFC` to `0x115` | a to z |
+| `0x1FFE` | new line | | `0x11A`, `0x178` | the first hiragana and katakana |
+| `0xFFFF` | end | | | |
+
+The 13 low bits are the letter; `0x2000` and above say how to draw it. Most menus are pictures, and the other texts are in the code, as lists of numbers. To read or write them:
+
+```
+python tools/game_text.py src/game/menu
+python tools/game_text.py "Home Run"
+```
+
+The first one finds about a thousand texts in the whole of `src`. It only knows the latin letters, and the Success mode has other ways to keep some of its own.
+
+The `.dat` files are **little-endian**, not as the others. All start with `DatHeader`: three letters, a version and how many there are. A text there is an `s32` with its number of letters and then the letters, with one more if the number is odd.
+
+| File | Letters | What each one has |
+| --- | --- | --- |
+| `env_playercard_data*` | `PCD` | the data of a player card, and 5 texts: name and surname, the same in katakana, and the nickname, if there is one (`CardAlbumMenu_Build`) |
+| `env_playercard_comment*` | `PCD` | `u16` player, `u16`, and the text of the card: 543 in all |
+| `env_player_card_team_comment_ee` | `TCD` | `u32` team and its text (`CardTeamMenu_LoadComment`) |
+| `env_player_card_team_data` | `TCD` | 8 bytes: team, wins, losses, and five more (`CardTeamMenu_ReadTeamData`) |
+| `ShopItem_EE` | `SID` | 24 bytes: number, group, what it is, price, and more (`ShopItem_LoadTable`) |
+
+## Sound
+
+Everything is in the ADPCM of the console (`AdpcmInfo`): 14 samples in 8 bytes. To list it or save it as WAV:
+
+```
+python tools/disc_sound.py sound/strbgm.bin
+python tools/disc_sound.py sound/voice0.bin OUT 0x4020
+```
+
+`strbgm.bin` is the music and `voice0.bin` to `voice17.bin` the voices: 470 pieces and 48,443 phrases. They start with `SoundBankHeader`, and it says where the table is: the sector of each phrase. A phrase is one sector with its header and then the sound.
+
+| | Music | Voices |
+| --- | --- | --- |
+| Number in the code | from `0x3C00` | a range for each file: `KssPhrase_GetBank` |
+| Header | `MusicHeader` | `KssHeader`, and an `AdpcmInfo` at 0x80 |
+| Channels | 2, in turns of 0x100 bytes | 1 |
+| Loop | `loopStart`: when it ends, it goes back there | no |
+| Read by | [`phrase_stream.c`](../src/engine/sound/phrase_stream.c) | [`kss_stream.c`](../src/engine/sound/kss_stream.c) |
+
+Some music starts with a little silence, so that the loop falls at the start of a turn.
+
+The sound effects are in three files, which [`sound_load.c`](../src/engine/sound/sound_load.c) reads:
+
+| File | What it has |
+| --- | --- |
+| `SeData.bin` | the effects: 48 short sequences, and how to play each one |
+| `TrSeData.bin` | 1,102 more, in 5 banks |
+| `WaveData.bin` | the sounds that they use, in 6 banks (`WaveHeader`) |
+
+A sequence is a list of notes and commands, as in an old music player: `SoundSeq_RunCommand` and the functions `SoundSeq_Cmd...` in [`sound_sequence.c`](../src/engine/sound/sound_sequence.c) are the whole language.
+
 ## What is not here yet
 
-The sound banks, and the `.dat` texts (`PCD`, `TCD`, `SID`).
+The stadiums (`stadium_*`: where each part goes), the scripts of the events and of the Success mode, and the save files.

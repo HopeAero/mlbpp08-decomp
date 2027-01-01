@@ -156,6 +156,68 @@ los signos van a ax y az; el eje se normaliza
 
 `MotionData`; `Motion_CalcPose` en [`motion.c`](../../src/engine/anim/motion.c). La del propio motor, para los modelos que no son personas. Todos los huesos tienen clave a la vez (`keyTimes`). Posiciones y escalas son `s16` divididos por su unidad, y un giro son 32 bits: 2 para el tamaño del ángulo y 10 para cada uno de x, y, z (`Motion_UnpackQuat`).
 
-## Lo que aún falta
+## Textos
 
-Los bancos de sonido y los textos `.dat` (`PCD`, `TCD`, `SID`).
+El juego no usa ASCII. Cada letra es un `u16`: su sitio en la tabla japonesa JIS X 0208, `(fila - 1) * 94 + (columna - 1)`. Para las letras latinas eso es ASCII + 0x9B.
+
+| Número | Letra | | Número | Letra |
+| --- | --- | --- | --- | --- |
+| 0 | espacio | | de `0xCB` a `0xD4` | 0 a 9 |
+| `3`, `4` | coma, punto | | de `0xDC` a `0xF5` | A a Z |
+| `0xA`, `0x26`, `0x1D` | `"` `'` `-` | | de `0xFC` a `0x115` | a a z |
+| `0x1FFE` | línea nueva | | `0x11A`, `0x178` | el primer hiragana y el primer katakana |
+| `0xFFFF` | fin | | | |
+
+La letra son los 13 bits bajos; de `0x2000` en adelante dicen cómo dibujarla. Casi todos los menús son imágenes, y los demás textos están en el código, como listas de números. Para leerlos o escribirlos:
+
+```
+python tools/game_text.py src/game/menu
+python tools/game_text.py "Home Run"
+```
+
+La primera orden encuentra unos mil textos en todo `src`. Solo conoce las letras latinas, y el modo Success guarda algunos de los suyos de otra manera.
+
+Los archivos `.dat` son **little-endian**, al revés que los demás. Todos empiezan por `DatHeader`: tres letras, una versión y cuántos hay. Un texto es ahí un `s32` con su número de letras y después las letras, con una de más si el número es impar.
+
+| Archivo | Letras | Qué tiene cada uno |
+| --- | --- | --- |
+| `env_playercard_data*` | `PCD` | los datos de la carta de un jugador, y 5 textos: nombre y apellido, lo mismo en katakana, y el apodo, si tiene (`CardAlbumMenu_Build`) |
+| `env_playercard_comment*` | `PCD` | `u16` jugador, `u16`, y el texto de la carta: 543 en total |
+| `env_player_card_team_comment_ee` | `TCD` | `u32` equipo y su texto (`CardTeamMenu_LoadComment`) |
+| `env_player_card_team_data` | `TCD` | 8 bytes: equipo, victorias, derrotas y cinco más (`CardTeamMenu_ReadTeamData`) |
+| `ShopItem_EE` | `SID` | 24 bytes: número, grupo, qué es, precio y más (`ShopItem_LoadTable`) |
+
+## Sonido
+
+Todo está en el ADPCM de la consola (`AdpcmInfo`): 14 muestras en 8 bytes. Para ver la lista o guardarlo en WAV:
+
+```
+python tools/disc_sound.py sound/strbgm.bin
+python tools/disc_sound.py sound/voice0.bin SALIDA 0x4020
+```
+
+`strbgm.bin` es la música, y de `voice0.bin` a `voice17.bin` son las voces: 470 piezas y 48.443 frases. Empiezan por `SoundBankHeader`, que dice dónde está la tabla: el sector de cada frase. Una frase es un sector con su cabecera y después el sonido.
+
+| | Música | Voces |
+| --- | --- | --- |
+| Número en el código | desde `0x3C00` | un tramo para cada archivo: `KssPhrase_GetBank` |
+| Cabecera | `MusicHeader` | `KssHeader`, y un `AdpcmInfo` en 0x80 |
+| Canales | 2, en turnos de 0x100 bytes | 1 |
+| Bucle | `loopStart`: al acabar vuelve ahí | no |
+| Lo lee | [`phrase_stream.c`](../../src/engine/sound/phrase_stream.c) | [`kss_stream.c`](../../src/engine/sound/kss_stream.c) |
+
+Alguna música empieza con un poco de silencio, para que el bucle caiga al principio de un turno.
+
+Los efectos de sonido están en tres archivos, que lee [`sound_load.c`](../../src/engine/sound/sound_load.c):
+
+| Archivo | Qué tiene |
+| --- | --- |
+| `SeData.bin` | los efectos: 48 secuencias cortas, y cómo suena cada una |
+| `TrSeData.bin` | 1.102 más, en 5 bancos |
+| `WaveData.bin` | los sonidos que usan, en 6 bancos (`WaveHeader`) |
+
+Una secuencia es una lista de notas y órdenes, como en un reproductor de música antiguo: `SoundSeq_RunCommand` y las funciones `SoundSeq_Cmd...` de [`sound_sequence.c`](../../src/engine/sound/sound_sequence.c) son el lenguaje entero.
+
+## Lo que todavía no está
+
+Los estadios (`stadium_*`: dónde va cada parte), los guiones de los eventos y del modo Success, y las partidas guardadas.
