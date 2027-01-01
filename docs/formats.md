@@ -274,7 +274,29 @@ Each file has a table with a reference to each script, and another with the text
 | 37 | event | plays another event of the same file, and comes back |
 | 38, 40, 41, 39 | how many | by chance: one of the cases |
 
-The scripts of the Success mode (`ScsEventData.pack`) are another language: [`success_event.c`](../src/game/success/success_event.c).
+### The Success mode
+
+Its 971 events are in `ScsEventData.pack`, without names, and they are another language. `gSuccessEventScripts` says where each one begins, and `Success_RunEventScript` in [`success_event.c`](../src/game/success/success_event.c) runs them.
+
+```
+python tools/success_events.py project.bin
+python tools/success_events.py project.bin 40 "tropical steak"
+```
+
+An event is a list of `u16`. Below `0xF000` they are letters that the person says, and from there on, orders:
+
+| Numbers | What they do |
+| --- | --- |
+| `0xF000` to `0xF016` | new line, wait for the button, colour, kind of box, name of the player |
+| `0xF020` to `0xF040` | flags, chance, abilities, things, sound, and calls to functions of the game |
+| `0xF100` to `0xF333` | who is there, where, with which face, and the background |
+| `0xFE00` to `0xFF5F` | if, switch and while; the low 5 bits say which block it is |
+| `0xFFE0` to `0xFFE5` | questions; the text of an answer goes between two `0xFFE1` |
+| `0xFFE7` to `0xFFEA` | go to another event, call it, or stop |
+| `0xFFEB` to `0xFFFE` | sums and other operations with variables |
+| `0xFFFF` | end |
+
+A value is `0xFFFD` and a number, `0xFFFE` and two halves (the low one first), from `0x8000` a variable of the event, or less, a variable of the game: the place in `gSuccessScriptVariables`, which also has the functions.
 
 ## Sound
 
@@ -309,4 +331,4 @@ A sequence is a list of notes and commands, as in an old music player: `SoundSeq
 
 ## What is not here yet
 
-The paths of the cameras and the scripts of the Success mode. The [saved games](saves.md) have their own page.
+The paths of the cameras. The [saved games](saves.md) have their own page.
