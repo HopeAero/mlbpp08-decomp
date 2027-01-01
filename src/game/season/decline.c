@@ -1500,4 +1500,4 @@ void *lbl_1_data_14FFE0[18] = {
 };
 void *lbl_1_data_150028[3] = { 0, 0, (void *)AllStarGroupMap_Destroy };
 void *lbl_1_data_150034[3] = { 0, 0, (void *)AllStarGroupPlayers_Destroy };
-u32 gSalaryByPerformance[54];
+__declspec(weak) u32 gSalaryByPerformance[54];

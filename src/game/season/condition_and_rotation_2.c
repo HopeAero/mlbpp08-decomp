@@ -70,10 +70,6 @@ extern void *SeasonRosterNameRow_New(void *, s32);
 extern void StatsRowList_Destroy(void *, s32);
 }
 #pragma cplusplus reset
-extern u32 lbl_1_bss_1EAD8;
-extern u32 lbl_1_bss_1EADC;
-extern u32 lbl_1_bss_1EAE0;
-extern u32 lbl_1_bss_1EAE4;
 void AbilityScore_Copy(s32 *arg0, const s32 *arg1);
 extern s32 Rotation_GetCount(void *);
 extern u16 Rotation_GetPitcher(void *, s32);
@@ -2773,34 +2769,35 @@ s32 AbilityScore_SortArray(s32 *arg0, u32 arg1, s32 (*arg2)(s32 *, s32 *)) {
 
 #pragma use_lmw_stmw on
 void AbilityScore_MergeSort(s32 *a, s32 *b, u32 lo, u32 hi, s32 (*cmp)(s32 *, s32 *)) {
+    static u32 right, left, out, count;
     u32 mid;
     if (lo < hi) {
         mid = (lo + hi) >> 1;
         AbilityScore_MergeSort(a, b, lo, mid, cmp);
         AbilityScore_MergeSort(a, b, mid + 1, hi, cmp);
-        lbl_1_bss_1EAE4 = 0;
-        for (lbl_1_bss_1EAD8 = lo; lbl_1_bss_1EAD8 <= mid; lbl_1_bss_1EAD8++) {
-            AbilityScore_Copy(b + lbl_1_bss_1EAE4 * 2, a + lbl_1_bss_1EAD8 * 2);
-            lbl_1_bss_1EAE4++;
+        count = 0;
+        for (right = lo; right <= mid; right++) {
+            AbilityScore_Copy(b + count * 2, a + right * 2);
+            count++;
         }
-        lbl_1_bss_1EAD8 = mid + 1;
-        lbl_1_bss_1EADC = 0;
-        lbl_1_bss_1EAE0 = lo;
-        while (lbl_1_bss_1EAD8 <= hi && lbl_1_bss_1EADC < lbl_1_bss_1EAE4) {
-            if (cmp(b + lbl_1_bss_1EADC * 2, a + lbl_1_bss_1EAD8 * 2) <= 0) {
-                AbilityScore_Copy(a + lbl_1_bss_1EAE0 * 2, b + lbl_1_bss_1EADC * 2);
-                lbl_1_bss_1EAE0++;
-                lbl_1_bss_1EADC++;
+        right = mid + 1;
+        left = 0;
+        out = lo;
+        while (right <= hi && left < count) {
+            if (cmp(b + left * 2, a + right * 2) <= 0) {
+                AbilityScore_Copy(a + out * 2, b + left * 2);
+                out++;
+                left++;
             } else {
-                AbilityScore_Copy(a + lbl_1_bss_1EAE0 * 2, a + lbl_1_bss_1EAD8 * 2);
-                lbl_1_bss_1EAE0++;
-                lbl_1_bss_1EAD8++;
+                AbilityScore_Copy(a + out * 2, a + right * 2);
+                out++;
+                right++;
             }
         }
-        while (lbl_1_bss_1EADC < lbl_1_bss_1EAE4) {
-            AbilityScore_Copy(a + lbl_1_bss_1EAE0 * 2, b + lbl_1_bss_1EADC * 2);
-            lbl_1_bss_1EAE0++;
-            lbl_1_bss_1EADC++;
+        while (left < count) {
+            AbilityScore_Copy(a + out * 2, b + left * 2);
+            out++;
+            left++;
         }
     }
 }
@@ -3165,10 +3162,6 @@ void AbilitySet_MarkNewTreeEntry(D8008_Tree *tree, D8008_Node *node)
         }
     }
 }
-u32 lbl_1_bss_1EAE4;
-u32 lbl_1_bss_1EAE0;
-u32 lbl_1_bss_1EADC;
-u32 lbl_1_bss_1EAD8;
 
 void AbilitySet_RebalanceAfterInsert(D8008_Tree *tree, D8008_Node *node)
 {
