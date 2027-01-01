@@ -86,6 +86,7 @@ game/anim/motion.c
 game/anim/pitcher_anim.c
 game/anim/skeleton.c
 game/anim/umpire_anim_and_dressing.c
+game/anim/umpire_anim_and_dressing_2.c
 game/arrange/arrange_roster.c
 game/arrange/arrange_search_mode.c
 game/arrange/arrange_teams_menu_2.c
@@ -230,6 +231,7 @@ game/life/life_stats_panel.c
 game/life/life_store_panel.c
 game/life/life_store_panel_2.c
 game/life/life_store_panel_3.c
+game/life/life_talk_call_1.c
 game/life/life_talk_call_2.c
 game/life/life_talk_day.c
 game/life/life_talk_free_day.c
@@ -269,6 +271,7 @@ game/match/at_bat/strike_zone.c
 game/match/batting_box_score_2.c
 game/match/celebration.c
 game/match/celebration_cast.c
+game/match/celebration_cast_2.c
 game/match/cpu_sub.c
 game/match/cpu_sub_2.c
 game/match/cpu_sub_fielders.c
@@ -354,6 +357,7 @@ game/match/scene_party.c
 game/match/side_change_camera.c
 game/match/side_change_scene.c
 game/match/state/demo_match.c
+game/match/state/exhibition_match_state.c
 game/match/walked_in_run_scene.c
 game/menu/ability_plate.c
 game/menu/ability_plate_2.c
@@ -381,6 +385,8 @@ game/menu/shop_cart_3.c
 game/menu/shop_item_rows.c
 game/menu/team_grid.c
 game/menu/team_select_figure.c
+game/mii/mii.c
+game/mii/mii_2.c
 game/mii/mii_team.c
 game/model/field_model.c
 game/model/model.c
@@ -500,6 +506,7 @@ game/season/menu/trade_proposal_menu.c
 game/season/menu/trade_team_menu.c
 game/season/menu/weekly_awards_menu.c
 game/season/menu/year_stats_menu.c
+game/season/message_queue.c
 game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
@@ -511,6 +518,8 @@ game/season/schedule_maker.c
 game/season/script.c
 game/season/search_session_and_feats.c
 game/season/season_dates.c
+game/season/season_match_bonus.c
+game/season/season_match_bonus_3.c
 game/season/season_match_bonus_init.c
 game/season/season_mode_task.c
 game/season/season_mode_tools.c
@@ -635,7 +644,6 @@ game/stadium/stadium_map_picture.c
 game/stadium/stadium_mesh.c
 game/stadium/stadium_view.c
 game/stadium/tropicana_field.c
-game/stadium/wrigley_field.c
 game/success/success_ability_learn_2.c
 game/success/success_ability_learn_3.c
 game/success/success_ability_list_2.c

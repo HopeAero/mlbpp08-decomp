@@ -135,6 +135,7 @@ void LifeTalkFriendCall_SetNumber(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
+u32 gLifeTalkCallContact;
 void LifeTalkCall_SetContact(void *arg0_) {
     u32 arg0 = (u32)arg0_;
     gLifeTalkCallContact = arg0;
@@ -639,6 +640,13 @@ void *lbl_1_data_13A7A0[10] = {
     0, 0, (void *)LifeTalkFriendCall_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_5E776C, (void *)fn_1_5E7770,
     (void *)TalkCall_IsDone, (void *)LifeTalkCall_RunFriends, 0
 };
-u32 lbl_1_bss_1D748[2];
+extern u32 lbl_1_bss_1D748[2];
+extern u32 gLifeDayFlags[4];
+extern u32 gLifeTalkCallContact;
+
+/* The compiler places these in the opposite order. */
 u32 gLifeDayFlags[4];
-u32 gLifeTalkCallContact;
+
+u32 lbl_1_bss_1D748[2];
+
+

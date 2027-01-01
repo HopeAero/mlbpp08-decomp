@@ -82,6 +82,7 @@ void CursorMap_Remove(void *arg0, void *arg1);
 extern void CursorMap_RemoveAt(u8 *, int *);
 extern void fn_1_D98BC(void*);
 void* Scene_GetManager(void);
+void *gSceneManager[1];
 /* Creates the manager that decides which scene of the game runs. */
 void *Scene_CreateManager(void *arg0) {
     void *p = Memory_New(0x450);
@@ -469,6 +470,7 @@ extern u8 lbl_1_bss_81AC[];
 class DA120_Cls { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(); };
 #pragma cplusplus reset
 #pragma cplusplus on
+u8 lbl_1_bss_81AC[4];
 /* Gives the last scene of the history. */
 extern "C" void *Scene_GetLastOfHistory(u8 *arg0) {
     DA120_Cls *obj = *(DA120_Cls **)(arg0 + 8);
@@ -1265,6 +1267,9 @@ struct DemoDC44C {
 const f32 lbl_1_rodata_CF50 = 0.0f;
 const f32 lbl_1_rodata_CF54 = 1.0f;
 
-void *gSceneManager[1];
-u8 lbl_1_bss_81AC[4];
+extern void *gSceneManager[1];
+extern u8 lbl_1_bss_81AC[4];
+
+/* The compiler places these in the opposite order. */
+
 

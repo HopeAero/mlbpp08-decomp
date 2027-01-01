@@ -2353,14 +2353,26 @@ f32 lbl_1_data_125698[5] = { 0.0f, 0.2f, 0.3f, 0.5f, 0.7f };
 void * lbl_1_data_1256AC[7] = {
     0, 0, (void *)Effect_DestroySet, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)fn_1_32EB0, (void *)UpdateTask_End_4B1C
 };
-u8 lbl_1_bss_11FE8[1];
-u8 lbl_1_bss_11FE9[1];
-u8 lbl_1_bss_11FEA[1];
-u8 lbl_1_bss_11FEB[1];
-u16 lbl_1_bss_11FEC[2];
-s32 lbl_1_bss_11FF0;
-s32 lbl_1_bss_11FF4;
-u8 lbl_1_bss_11FF8[8];
-void * gMatchEndScene[2];
-void * lbl_1_bss_12008[2];
+extern u8 lbl_1_bss_11FE8[1];
+extern u8 lbl_1_bss_11FE9[1];
+extern u8 lbl_1_bss_11FEA[1];
+extern u8 lbl_1_bss_11FEB[1];
+extern u16 lbl_1_bss_11FEC[2];
+extern s32 lbl_1_bss_11FF0;
+extern s32 lbl_1_bss_11FF4;
+extern u8 lbl_1_bss_11FF8[8];
+extern void * gMatchEndScene[2];
+extern void * lbl_1_bss_12008[2];
 
+/* The compiler places these in the opposite order. */
+
+void * lbl_1_bss_12008[2];
+void * gMatchEndScene[2];
+u8 lbl_1_bss_11FF8[8];
+s32 lbl_1_bss_11FF4;
+s32 lbl_1_bss_11FF0;
+u16 lbl_1_bss_11FEC[2];
+u8 lbl_1_bss_11FEB[1];
+u8 lbl_1_bss_11FEA[1];
+u8 lbl_1_bss_11FE9[1];
+u8 lbl_1_bss_11FE8[1];

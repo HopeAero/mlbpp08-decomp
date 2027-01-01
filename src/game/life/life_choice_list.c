@@ -1011,6 +1011,8 @@ void LifeChoiceList_MoveDown(u8 *arg0) {
 }
 
 #pragma optimize_for_size on
+void * lbl_1_bss_1D968[12];
+void * lbl_1_bss_1D938[12];
 /* Keeps the option chosen in the list. */
 void LifeChoiceList_Accept(u8 *arg0) {
     Blob70 buf;
@@ -1776,6 +1778,7 @@ MenuCallback lbl_1_data_13C330[32] = {
     (MenuCallback)LifeModeTools_GetLastPlayerId, (MenuCallback)LifeModeTools_GetMaxYears, (MenuCallback)fn_1_492CD8,
 };
 
+u16 lbl_1_bss_1D998[0x40];
 u16 *LifeItem_GetNameWithArticle(s32 arg0, s32 arg1) {
     u16 name[0x40];
     memset(lbl_1_bss_1D998, 0xFFFF, 0x40);
@@ -1975,7 +1978,14 @@ const u8 gLifeShopStock[3376] = {
     0, 0, 59, 0, 0, 0, 8, 0, 0, 19, 136, 1, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 9, 0, 0, 1, 244, 1, 0, 0, 0, 0, 0, 0, 61,
     0, 0, 0, 9
 };
-void * lbl_1_bss_1D938[12];
-void * lbl_1_bss_1D968[12];
-u16 lbl_1_bss_1D998[0x40];
+extern void * lbl_1_bss_1D938[12];
+extern void * lbl_1_bss_1D968[12];
+extern u16 lbl_1_bss_1D998[0x40];
+extern void * lbl_1_bss_1DA18[2];
+
+/* The compiler places these in the opposite order. */
 void * lbl_1_bss_1DA18[2];
+
+
+
+

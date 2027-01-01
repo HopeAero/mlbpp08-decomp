@@ -254,6 +254,8 @@ extern "C" void MenuBackground_Update(S5B1CC *arg0) {
 }
 #pragma cplusplus reset
 
+f32 lbl_1_bss_7300[4];
+s8 lbl_1_bss_72F0;
 void MenuBackground_GetColor(f32 *arg0) {
     if (lbl_1_bss_72F0 == 0) {
         lbl_1_bss_7300[3] = 1.0f;
@@ -621,5 +623,9 @@ void *lbl_1_data_6398[6] = { 0, 0, (void *)BlinkList_DestroyEnd, (void *)BlinkLi
 #pragma explicit_zero_data on
 s32 lbl_1_data_63B0[6] = { 0, 0, 0, 0, 0, 0 };
 #pragma explicit_zero_data reset
-s8 lbl_1_bss_72F0;
-f32 lbl_1_bss_7300[4];
+extern s8 lbl_1_bss_72F0;
+extern f32 lbl_1_bss_7300[4];
+
+/* The compiler places these in the opposite order. */
+
+
