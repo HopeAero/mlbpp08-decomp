@@ -117,7 +117,7 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
             Mtx_SetIdentity(&m);
             m.m[0][3] = u;
             m.m[1][3] = v;
-            TexSet_SetMatrix((void *)Gfx_GetTextures(gGraphics), i, (s32 *)&m);
+            TexSet_SetMatrix(Gfx_GetTextures(gGraphics), i, (s32 *)&m);
         }
     }
 }
@@ -264,7 +264,7 @@ void PieceMesh_Draw(void *arg0) {
                 }
                 SetVertexFormat_80018628(flags);
                 Gfx_SetTextured(gGraphics, (u8)hasTexture);
-                TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+                TexSet_Reset(Gfx_GetTextures(gGraphics));
                 if (hasTexture) {
                     u32 id = MeshPiece_GetTexture(&self->pieces[i]);
                     if (TextureCount_80018628() > id) {
@@ -273,11 +273,11 @@ void PieceMesh_Draw(void *arg0) {
                         if (palette != 0) {
                             Gfx_GetTextures(gGraphics);
                             if (Texture_IsBadPalette(palette) == 0) {
-                                TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), palette, 0);
+                                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), palette, 0);
                             }
                         }
                         if (texture != 0) {
-                            TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), texture, 0);
+                            TexSet_LoadImage(Gfx_GetTextures(gGraphics), texture, 0);
                         }
                     }
                 }

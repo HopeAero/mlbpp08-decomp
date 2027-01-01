@@ -197,3 +197,67 @@ Todavía sin entender bien
 | `text_8001A730.c` | `8001A730` | - |
 | `text_80041738.c` | `80041738` | - |
 | `text_80053CA4.c` | `80053CA4` | - |
+
+## El renderizador
+
+Todo lo que se dibuja pasa por un objeto, `GfxState` ([`gfx_state.h`](../../include/engine/gfx/gfx_state.h), funciones en [`gfx.h`](../../include/engine/gfx/gfx.h)). Es `gGraphics` dentro del motor y `Engine_GetGraphics()` fuera. Guarda una copia de lo último que se le dijo a la GPU, y sus funciones son una capa fina sobre el GX del SDK.
+
+### Un cuadro
+
+`Display_DrawFrame` hace, en este orden:
+
+1. `Gfx_ResetState`: pantalla entera, blanco, sin textura, sin mezcla, sin niebla, con prueba de profundidad y sin luces.
+2. `DrawList_Draw`: los árboles de escena se dibujan solos, cada nodo con su matriz. Una cámara (`Camera_Apply`) pone recorte, proyección, viewport y matriz de vista, y limpia.
+3. El menú HOME encima.
+4. `Gfx_FinishDrawing`: vuelve a dibujar la imagen a través de una textura, y espera a la GPU y al televisor.
+5. `Gfx_EndFrame`: copia la imagen al frame buffer, que `Gfx_OnPreRetrace` muestra.
+
+### Matrices
+
+`Gfx_SetViewMatrix` (del mundo a la cámara) y `Gfx_SetModelMatrix` (del objeto al mundo) dejan su producto en `modelView`, que es la matriz 0 de la GPU. Las matrices son 3 filas de 4 y multiplican a una columna. La proyección es la de GX: la profundidad va de -w a 0. Un modelo con huesos añade sus matrices (`Gfx_SetMatrixArray`), y antes de cada parte de una malla `Gfx_LoadMatrixList` pone en las 10 ranuras de la GPU las que esa parte usa. Cada vértice dice qué ranura usa: una matriz por vértice. Donde tiran varios huesos con pesos, la CPU los mezcla antes en una matriz más (`Skin_BlendMatrix`).
+
+### Cómo se dibuja un modelo
+
+`ModelRender` y sus hijos dibujan por pasadas: `BeginPass`, `DrawPass` y `EndPass`, tantas veces como diga `GetPassCount`. `ModelRender_DrawModel` recorre grupos, mallas y partes, y solo cambia de material y de textura cuando son otros. Cada parte es una display list de GX con índices de 16 bits a estas tablas:
+
+| Dato | Formato |
+| --- | --- |
+| Posición | 3 floats |
+| Normal | 3 floats (9 con binormal y tangente) |
+| Color | 4 bytes, RGBA |
+| Coordenadas de textura | 2 floats |
+| Matriz | 1 byte: ranura x 3 |
+
+`ModelRender_SetVertexFormat` dice cuáles hay. Las tablas y las listas son big-endian, como en el disco.
+
+### Todas las fórmulas de un píxel
+
+El motor solo prepara las etapas de color de la GPU (TEV) de estas maneras, así que un renderizador con shaders no necesita un traductor general:
+
+| Quién | Color | Notas |
+| --- | --- | --- |
+| `Gfx_SetTextured(1)` | textura x vértice x `tevColor` | la normal |
+| `Gfx_SetTextured(0)` | vértice x `tevColor` | |
+| `ToonShader` | (textura x vértice - rampa) x `tevColor` | sin luces; rampa: 128 pasos del ángulo con la luz 0 |
+| `AdditiveShader` | textura x `tevColor` | segunda pasada, sumada a la imagen; coordenadas de bola de espejo hechas por la CPU |
+| `ProjectedShadowShader` | `tevColor` | la profundidad sale de una textura |
+| `Gfx_SetMovieTev` | de Y, U y V a RGB | imágenes de vídeo |
+
+"Vértice" es el color iluminado: ambiente más dos luces direccionales (`Gfx_SetLight`), o el color del vértice tal cual si no hay luces. El alfa nunca se ilumina. El menú HOME, los Mii y el pintor de uniformes preparan las suyas.
+
+### Qué tiene que reemplazar un renderizador nativo
+
+De 1.879 funciones del motor, **103 en 18 archivos hablan con la GPU**. En el juego en sí solo lo hacen los Mii y el pintor de uniformes. El juego dibuja a través de 34 funciones del motor, así que un port puede cambiar lo que hay detrás y dejar el juego como está.
+
+| Archivo | Funciones | Qué hacen |
+| --- | --- | --- |
+| `gfx/gfx_2.c` | 61 | estado, luces, matrices, rectángulos, fin de cuadro |
+| `system/tex_set.c` | 13 | carga texturas y paletas |
+| `gfx/home_menu.c` | 5 | menú HOME: un port puede quitarlo |
+| `file/file_data.c`, `model/toon_shader.c`, `model/projected_shadow_shader.c` | 7 | los tres sombreadores especiales |
+| `system/task.c`, `system/module_5.c` | 3 | formato de vértice y dibujo de una malla |
+| `gfx/camera.c`, `gfx/mesh_piece.c`, `gfx/texture_scroll.c` | 4 | polígonos sueltos y mallas hechas en el juego |
+| `gfx/render_state.c` | 3 | copia la imagen a una textura |
+| `2d/quad.c`, `2d/builtin_text.c`, `file/depth_clear.c`, `scene/node.c`, `gfx/movie.c`, `system/exit.c` | 7 | un rectángulo, texto, limpieza, vídeos y apagado |
+
+Hay dos caminos. Una capa que implementa GX (como [Aurora](https://github.com/encounter/aurora)) no necesita cambios aquí, y convierte el estado de la GPU en cada dibujo. Reemplazar las funciones de arriba da más trabajo, y entonces esa conversión no existe. Encajan entre sí: se empieza por el primero y se pasan archivos uno a uno al segundo.

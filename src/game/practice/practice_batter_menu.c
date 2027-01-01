@@ -116,7 +116,6 @@ struct VDelObj {
 };
 #pragma cplusplus reset
 extern s32 ListCursor_GetIndex(void *);
-extern s32 ListCursor_GetCount(void *);
 extern void PlayerCard_SetPlayer(void *, void *);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)

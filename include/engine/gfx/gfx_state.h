@@ -46,14 +46,14 @@ typedef struct GfxState {
     void *vtbl;
     u8 textures[0x1E14 - 4];          /* TexSet: the textures loaded in the GPU */
     u8 mtxStack[0x10];                /* MtxStack */
-    s32 frameSkip;                    /* 2: a late frame is not drawn (Gfx_IsFrameLate) */
+    s32 frameMode;                    /* Gfx_SetFrameMode. 2: a late frame is not drawn */
     u8 frameLate;                     /* a retrace went by while the frame was being made */
     GXRenderModeObj renderMode;
     u8 copyVertFilter;                /* the copy to the frame buffer uses renderMode.vfilter */
     s32 firstFifoSize;
     void *firstFifo;                  /* command buffer given to GXInit; Gfx_InitFifo changes it for the big one */
     void *firstFifoObj;
-    volatile GfxVideoFlags flags;     /* black: the screen is black until the first retrace; copying: a frame is on its way to the frame buffer */
+    volatile GfxVideoFlags flags;     /* black: the screen is black until the first retrace; copying: from Gfx_CopyDisplay until the next frame is drawn */
     GfxFrameFlags frameFlags[1];      /* ready: the GPU finished copying this frame buffer */
     void *frameBuffer[1];
     void *screenCopy;                 /* the picture as a texture (Gfx_RedrawScreenCopy) */
@@ -76,9 +76,9 @@ typedef struct GfxState {
     s32 height;
     s32 pixelFormat;                  /* format of the GPU's own frame buffer (GXSetPixelFmt) */
     s32 unk1ED8[6];
-    f32 orthoScale[2];                /* size of the picture / size an orthographic camera sees */
+    f32 orthoScale[2];                /* the same for the cameras of the 2D layout: picture / layout */
     u8 pad1EF8[8];
-    f32 pixelAspect[2];               /* shape of a pixel: the cameras take width and height from here */
+    f32 pixelAspect[2];               /* width and height that a camera starts with */
     u8 pad1F08[0x1F1C - 0x1F08];
     s32 unk1F1C[3];
     u8 pad1F28[0x1F3C - 0x1F28];

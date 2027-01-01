@@ -11,42 +11,22 @@ static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
 static const u8 streamConfig2[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
-extern s32 lbl_8031AC98;
-extern s32 lbl_8031ACA0;
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 void SoundHeap_InsertFree(MemBlock *);
 
 void *memset(void *, int, unsigned long);
 
-extern s32 lbl_8031ACDC;
-
-
-
 #pragma cplusplus on
 extern "C" {
-extern Unk80236930 lbl_80236930[55];
-extern s32 lbl_8023FD00[26];
-extern Unk802407E8 lbl_802407E8[16];
 extern u8 lbl_802418A8[12];
 extern u8 lbl_80242878[16];
 }
 #pragma cplusplus reset
 
-extern u8 gSoundLevels[28];
-
 typedef struct Vec4A8002 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4A8002;
 
-extern UnkListNode *gDrawListBuckets;
-extern UnkListNode *lbl_8031ABE0;
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
-
-extern void (*lbl_802366D0[32])(void *);
-extern s32 lbl_8031ABE8;
-extern UnkListNode *lbl_8031ABDC;
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
@@ -54,16 +34,10 @@ extern UnkListNode *lbl_8031ABDC;
 #pragma function_align reset
 #pragma pop
 
-extern UnkListNode *lbl_8031ABDC;
-extern s32 lbl_8031ABE8;
 #pragma function_align 4
 
 #pragma function_align reset
 
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
 #pragma push
 #pragma inline_depth(4)
 
@@ -72,10 +46,6 @@ extern UnkListNode lbl_80236750[32];
 #pragma push
 #pragma inline_depth(4)
 #pragma fp_contract off
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
 #pragma pop
 #pragma push
 #pragma inline_depth(4)
@@ -114,11 +84,8 @@ extern UnkListNode lbl_80236750[32];
 #pragma inline_depth(4)
 extern "C" {
 }
-extern const f32 lbl_8031BC74;
 #pragma cplusplus reset
 #pragma pop
-
-extern const f32 lbl_8031BC74;
 
 #pragma cplusplus reset
 
@@ -126,8 +93,6 @@ extern const f32 lbl_8031BC74;
 
 #pragma push
 #pragma opt_propagation off
-extern u8 lbl_8014EC80[];
-int printf(const char *, ...);
 #pragma auto_inline off
 
 #pragma pop
@@ -201,11 +166,6 @@ extern volatile s32 lbl_8031ACC4;
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-#pragma cplusplus on
-struct SndRequest80028DAC;
-#pragma cplusplus reset
-struct Req8002873C;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)
@@ -244,30 +204,6 @@ struct SndMotion80028DAC {
     SndReal80028DAC unk18;
     s32 unk1C;
 };
-struct SndRequest80028DAC {
-    s32 id;
-    s16 volume;
-    s16 pan;
-    s16 pitch;
-    s16 unkA;
-    u32 options;
-    u8 unk10[8];
-    SndMotion80028DAC motion;
-    s32 fade;
-    s32 fadeStep;
-    u16 unk40;
-    s16 unk42;
-    s16 unk44;
-    s16 unk46;
-    s16 unk48;
-    s16 unk4A;
-    s32 parent;
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
-    s32 channel;
-    u32 flags;
-};
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
@@ -305,8 +241,6 @@ extern volatile s32 lbl_8031ACC4;
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern const u8 lbl_801548C4[128];
-extern s32 lbl_8031AC90;
 #pragma pop
 
 #pragma optimize_for_size on

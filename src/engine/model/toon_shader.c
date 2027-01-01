@@ -51,6 +51,8 @@ extern void *DefaultRender_Init(void *);
 extern f32 *Vec_NegateSelf(f32 *);
 extern void *lbl_801462C8[];
 extern f32 lbl_802B59B0[4];
+/* Shader with shadows of a single step: the angle between each normal and the light picks a column of gToonRampTexture, which is
+   either 0 or a fixed amount, and that amount is taken from the colour. ModelNode_SetShaderMode(2) chooses it. */
 void *ToonShader_Create(void) {
     u8 *obj = Memory_New(0x60);
     if (obj != 0) {
@@ -138,7 +140,7 @@ extern "C" void ToonShader_SetSurface(void* self, const Unk8000E3E8Item* item) {
         Gfx_SetTextureWrap(gGraphics, first, second);
         Gfx_ResetTexCoords(gGraphics);
         Gfx_ResetTexMaps(gGraphics);
-        TexSet_Reload((void *)Gfx_GetTextures(gGraphics), id);
+        TexSet_Reload(Gfx_GetTextures(gGraphics), id);
         Gfx_AddTexMap(gGraphics);
         Gfx_SetTextured(gGraphics, 1);
         if (gToonTevMode != 0) {
@@ -194,6 +196,7 @@ extern void GXSetArray(s32, void *, s32);
 extern void GXLoadTexMtxImm(Mtx24_8000E650 *, s32, s32);
 extern void DCFlushRange(void *, u32);
 
+/* One texture matrix for each bone: it turns a normal into a column of the ramp (how much it faces light 0). */
 void ToonShader_LoadLightMatrices(void **arg0) {
     ToonHandler_8000E650 *self = (ToonHandler_8000E650 *)arg0;
     GfxMtx34 texture __attribute__((aligned(16)));

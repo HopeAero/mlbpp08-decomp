@@ -172,10 +172,6 @@ void *LifeProfileMenu_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 /* Notes whether the profile was opened from the home menu or from a finished career. */
 void LifeProfileMenu_Init(LifeProfileMenu *self) {
     s32 mode;

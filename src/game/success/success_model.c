@@ -1454,9 +1454,7 @@ void *SuccessEndMenu_Open(void *arg0, void *arg1) {
 }
 
 extern void* gSuccessEndMenu[];
-#pragma cplusplus on
 
-#pragma cplusplus reset
 /* Gives the last menu of Success, if it is open. */
 void* SuccessEndMenu_Get(void) { return gSuccessEndMenu[0]; }
 

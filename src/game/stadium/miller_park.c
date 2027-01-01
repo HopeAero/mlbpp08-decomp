@@ -299,7 +299,7 @@ extern void TextureSource_AddImages(void *, s32, s32);
 void FlagPicture_Load(void *arg0) {
     void *p;
     ModelTextures_Apply(arg0);
-    TexSet_Reset((void *)Gfx_GetTextures(Engine_GetGraphics()));
+    TexSet_Reset(Gfx_GetTextures(Engine_GetGraphics()));
     p = M2C_FIELD(arg0, void **, 0x1C);
     TextureSource_AddImages(arg0, M2C_FIELD(p, s32 *, 8), M2C_FIELD(p, s32 *, 0xC));
 }

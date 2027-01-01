@@ -1505,10 +1505,6 @@ s32 SuccessEquipMenu_StartEntry(void *arg0) {
     return 1;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern u32 SuccessEquipMenu_Slide(void*, int);
 /* Waits until the equipment screen has finished sliding in. */
 int SuccessEquipMenu_WaitEntry(void* arg0) {

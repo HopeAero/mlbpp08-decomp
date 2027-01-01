@@ -41,11 +41,8 @@ extern "C" MethodData gHomeMenuDrawStates[];
 
 #pragma cplusplus reset
 
-
-
 void *memcpy(void *, const void *, unsigned long);
 void *memset(void *, int, unsigned long);
-
 
 extern u8 lbl_8031AE10;
 extern s32 gHomeMenuIconShown;
@@ -60,7 +57,6 @@ M2C_UNK GXSetTevOp(s32, M2C_UNK);
 void GXSetCurrentMtx(s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 void GXSetZMode(u8, s32, u8);
-
 
 void GXSetNumTexGens();
 void GXSetNumTevStages(u8);
@@ -77,7 +73,6 @@ s32 GXClearVtxDesc(void);
 s32 GXSetVtxAttrFmt(s32, s32, s32, s32, s32);
 
 extern void* memset(void*, int, u32);
-
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -107,9 +102,6 @@ extern "C" { void PADControlMotor(s32, s32); }
 
 M2C_UNK Gfx_DisableColorChannels(void *arg0);
 
-
-
-
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
@@ -132,11 +124,9 @@ void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 #pragma schedule twice
 #pragma scheduling reset
 
-
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
 
 void GXLoadPosMtxImm(GfxMtx34 *, s32);
-
 
 #define MAX_466D8(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_466D8(a, b) ((a) > (b) ? (b) : (a))
@@ -186,37 +176,13 @@ void GXBegin(s32, s32, s32);
 
 #pragma pop
 
-
-
-
-
 void GXSetZMode(u8, s32, u8);
 
-
-
-
-
 void GXSetCullMode(s32);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #define MAX_4C3E0(a, b) ((a) > (b) ? (a) : (b))
 #define MIN_4C3E0(a, b) ((a) > (b) ? (b) : (a))
 #define ABS_4C3E0(a) ((a) >= 0 ? (a) : -(a))
-
 
 #pragma use_lmw_stmw on
 void HomeMenu_StreamSpeakers(void) {
@@ -1248,10 +1214,7 @@ s32 HomeMenu_MoveCursorByDpad(void *arg0, u32 buttons, f32 *stick) {
 #pragma opt_propagation off
 #pragma opt_propagation reset
 
-
-
 Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
-
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -1259,7 +1222,6 @@ Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *arg0, s32 arg1);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
-
 
 #pragma cplusplus on
 
@@ -1306,9 +1268,6 @@ extern "C" void HomeMenu_Draw(void *arg0);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-#pragma cplusplus reset
-
 #pragma scheduling on
 #pragma scheduling reset
 
@@ -1325,7 +1284,6 @@ extern "C" void HomeMenu_Draw(void *arg0);
 #pragma dont_inline on
 
 #pragma dont_inline on
-
 
 extern u32 gHomeMenuSpeakerAlarm[12];
 s32 lbl_8031AE20;

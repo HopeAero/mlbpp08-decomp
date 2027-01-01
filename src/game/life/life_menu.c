@@ -1841,9 +1841,6 @@ void LifeCareerSheetMenu_EndEnter(void *arg0) {
 void LifeCareerSheetMenu_OnLeave(void *arg0) {
     fn_1_17308(arg0);
 }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

@@ -2389,10 +2389,6 @@ void LifeStatsKeeper_StoreSpring(void *arg0, char *arg1) {
     }
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 extern void LifeStats_SetAllStar(s32, void *);
 void LifeStatLine_Load(void *arg0, void *arg1);
 void LifeStatLine_AddPitchingCounts(void *arg0, void *arg1, const Unk4D42DC *arg2);

@@ -10,9 +10,6 @@
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_voice.h"
 #include "engine/sound/sound_work.h"
-struct VoiceBankDesc;
-extern char gSoundDir[];
-extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, u32);
 
 /* Voice bank pieces: start pointer and byte size. */
@@ -87,7 +84,6 @@ typedef struct KssStream {
     u32 magic2;
 } KssStream;
 
-extern s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
 /* Request to play a phrase, as the callers fill it. */
 
 extern void *memcpy(void *, const void *, u32);
@@ -104,8 +100,6 @@ static inline s32 fn_800352B4_busy(s32 id) {
     return 0;
 }
 
-extern u8 lbl_80236930[];
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -114,7 +108,6 @@ extern u8 lbl_80236930[];
 
 #pragma dont_inline reset
 
-extern u8 gSoundEnvelopes[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -132,14 +125,7 @@ extern u8 gSoundEnvelopes[];
 #pragma optimization_level reset
 #pragma dont_inline on
 
-
-
-
-
-
-
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
-
 
 #pragma dont_inline on
 
@@ -185,7 +171,6 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma inline_depth(smart)
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -217,8 +202,6 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma dont_inline reset
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
 extern s32 lbl_8029BFA0[4][0x20];
 
 #pragma dont_inline on
@@ -227,21 +210,12 @@ extern s32 lbl_8029BFA0[4][0x20];
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
-extern char *strcpy(char *, const char *);
-extern u32 strlen(const char *);
-
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
 #pragma auto_inline off
 
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
@@ -263,8 +237,6 @@ extern struct VoiceSlot {
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
-
-
 
 #pragma auto_inline reset
 
@@ -1284,8 +1256,6 @@ void PhraseStream_LoadTableHeader(void *arg0) {
     s->f8fc += i << 16;
 }
 
-s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -1332,7 +1302,6 @@ s32 Ring_GetDistance(volatile s32 *, volatile s32 *, s32);
 #pragma use_lmw_stmw on
 
 #pragma pop
-
 
 void * gPhraseStreams[4];
 u32 gap_10_8031AD84_sbss;

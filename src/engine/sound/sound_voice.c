@@ -49,8 +49,6 @@ void fn_8002EE34(s32, u32 *);
 #endif
 extern const f32 lbl_8031BCD8[1], lbl_8031BCDC[1], lbl_8031BCE0[1];
 struct VoiceBankDesc;
-extern char gSoundDir[];
-extern char *strcpy(char *, const char *);
 extern void *gDefaultVoiceFiles[];
 extern void *gDefaultStreamFiles[];
 extern void *memset(void *, int, u32);
@@ -137,7 +135,6 @@ extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 /* Order for other sounds that a sequence gives; the sound thread carries it out on its next turn. */
 /* Lowers the sounds of a range of numbers while another one plays. */
 
-extern void* gPhraseStreams[4];
 extern s32 gSoundPadSpeakers;
 
 void DCFlushRange(void *, u32);
@@ -1957,8 +1954,6 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma use_lmw_stmw on
 
-
-
 #pragma use_lmw_stmw reset
 
 #pragma peephole on
@@ -1981,7 +1976,6 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma pop
 
-
 #pragma push
 #pragma optimization_level 1
 #pragma peephole off
@@ -1989,14 +1983,9 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma pop
 
-
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
-extern s32 lbl_8029BFA0[4][0x20];
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -2004,22 +1993,12 @@ extern s32 lbl_8029BFA0[4][0x20];
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
-extern char *strcpy(char *, const char *);
-extern u32 strlen(const char *);
-
-
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
 #pragma auto_inline off
 
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
@@ -2053,7 +2032,6 @@ extern VoiceBankDesc gSoundDataFiles[3];
 #pragma use_lmw_stmw on
 
 #pragma pop
-
 
 #pragma optimize_for_size on
 
@@ -2126,9 +2104,6 @@ void DCFlushRange(void *, u32);
 M2C_UNK SoundEnvelope_SetHoldRelease(s32, M2C_UNK, M2C_UNK);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
-
-s32 Ring_GetDistance(void *, void *, s32);
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -2141,30 +2116,6 @@ s32 Ring_GetDistance(void *, void *, s32);
 #pragma pop
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
-
-
-typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
-typedef struct KssStream {
-    u8 pad0[0x820];
-    u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
-    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 f85c;
-    s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
-    s32 f888; s32 f88c; s32 f890;
-    s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
-    s32 dataSize; s32 f8a8; s32 f8ac; s32 f8b0;
-    s32 f8b4; s32 f8b8; s32 f8bc; s32 timeout;
-    s32 f8c4; s32 f8c8; s32 f8cc; s32 f8d0; s32 f8d4; s32 f8d8; s32 f8dc; s32 f8e0;
-    s32 f8e4; u8 *f8e8;
-    u16 f8ec; u16 f8ee; s32 f8f0; s32 f8f4;
-    s16 f8f8; s16 f8fa;
-    s32 f8fc; s32 blocks; s32 step;
-    u8 pad3b[0x930 - 0x908];
-    KssStreamBlk A;
-    KssStreamBlk B;
-    s32 f1940;
-    u8 pad4[0x1960 - 0x1944];
-    u32 magic2;
-} KssStream;
 
 /* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */

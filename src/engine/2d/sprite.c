@@ -248,13 +248,13 @@ void Sprite_Draw(void *arg0) {
         return;
     }
     RenderState_Use(self->renderState);
-    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_Reset(Gfx_GetTextures(gGraphics));
     if (self->picture->image != 0) {
-        TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), self->picture->image, 0);
+        TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->picture->image, 0);
         if (self->picture->palette != 0) {
             Gfx_GetTextures(gGraphics);
             if (((s32 (*)(void *))(u32)Texture_IsBadPalette)(self->picture->palette) == 0) {
-                TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), self->picture->palette, 0);
+                TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->picture->palette, 0);
             }
         }
         Gfx_SetTextured(gGraphics, 1);

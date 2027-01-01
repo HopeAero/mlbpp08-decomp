@@ -24,9 +24,7 @@ typedef void (PtmfHolder::*FadeMethod)(s32);
 
 void Memory_Free(void *);
 
-
 void *memset(void *, int, unsigned long);
-
 
 typedef struct Unk8004E5D8Languages {
     Unk8004E52C entries[10];
@@ -64,7 +62,6 @@ extern "C" void HomeMenuFiles_UpdateDone(void);
 #pragma dont_inline reset
 
 s32 FileLoader_RequestList(s32 arg0, s32 *arg1);
-
 
 #pragma dont_inline on
 void FileLoader_ReleaseList(s32 arg0, s32 *arg1);
@@ -387,9 +384,6 @@ void *lbl_80155F70[8] = {
     0, 0, (void *)HomeMenuFiles_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)HomeMenuFiles_Update, (void *)HomeMenuFiles_Release, 0
 };
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
 #pragma cplusplus reset
 
 #pragma scheduling on

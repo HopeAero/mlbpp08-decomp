@@ -808,10 +808,10 @@ void Picture_Draw(void *self)
                                 goto tlut_done;
                             }
                         }
-                        TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+                        TexSet_Reset(Gfx_GetTextures(gGraphics));
                         changed = 1;
-                        TexSet_InvalidatePalette((void *)Gfx_GetTextures(gGraphics), &lbl_802366C0);
-                        TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), &lbl_802366C0, 0);
+                        TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &lbl_802366C0);
+                        TexSet_LoadPalette(Gfx_GetTextures(gGraphics), &lbl_802366C0, 0);
                         lastHi = hi;
                         lastLo = lo;
                         lastPal = 0;
@@ -824,9 +824,9 @@ void Picture_Draw(void *self)
                     if (pal) {
                         Gfx_GetTextures(gGraphics);
                         if (EAE0_IsBusy(pal) == 0) {
-                            TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+                            TexSet_Reset(Gfx_GetTextures(gGraphics));
                             changed = 1;
-                            TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), pal, 0);
+                            TexSet_LoadPalette(Gfx_GetTextures(gGraphics), pal, 0);
                             lastPal = e->pal;
                             lastHi = 0;
                             lastLo = 0;
@@ -836,7 +836,7 @@ void Picture_Draw(void *self)
             }
             tex = (EAE0_Tex *)M2C_FIELD(self, EAE0_List **, 0xE0)->items[e->tex];
             if (changed) {
-                TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), tex, 0);
+                TexSet_LoadImage(Gfx_GetTextures(gGraphics), tex, 0);
                 lastTex = e->tex;
             }
             w = tex->w;

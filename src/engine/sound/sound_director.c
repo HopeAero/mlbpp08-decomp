@@ -75,14 +75,10 @@ void SoundFile_SetStreamTable(void *, s32);
 void KssStream_Create(s32, s32, s32, const void *);
 void PhraseStream_Create(s32, s32, s32, s32);
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
-extern s32 lbl_8031AC98;
 extern s32 lbl_8031ACA0;
-extern Unk802407E8 lbl_802407E8[16];
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 void SoundEngine_CreateStreams(void);
 void SoundLevels_Reset(void);
-
-extern s32 lbl_8023FD00[26];
 
 extern s32 lbl_8031AC10;
 extern s32 lbl_8031AC14;
@@ -3655,7 +3651,6 @@ M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c);
 #pragma inline_depth(4)
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-extern const u8 lbl_801548C4[128];
 extern s32 lbl_8031AC90;
 #pragma pop
 

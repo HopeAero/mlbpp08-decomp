@@ -540,10 +540,6 @@ void* SeasonModeTools_NewGrowthPolicy(void) {
     return p;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
 void* SeasonModeTools_NewRosterManager(void) {
     void* p = Memory_New(0x34D4);
     if (p != 0) {

@@ -65,18 +65,6 @@ extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern u32 lbl_8031ACB4;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 
-extern void* gPhraseStreams[4];
-extern u8 lbl_80236930[];
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern u8 gSoundEnvelopes[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -89,6 +77,13 @@ extern u8 gSoundEnvelopes[];
 
 #pragma dont_inline reset
 
+#pragma dont_inline on
+
+#pragma dont_inline reset
+
+#pragma dont_inline on
+
+#pragma dont_inline reset
 
 #pragma optimization_level 2
 
@@ -132,7 +127,6 @@ extern u8 gRemoteSpeakerAlarm[0x30];
 
 #pragma dont_inline reset
 #pragma peephole on
-
 
 #pragma inline_depth(0)
 
@@ -1317,8 +1311,6 @@ extern s32 gSoundPaused;
 
 #pragma pop
 
-s32 Ring_GetDistance(void *, void *, s32);
-
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -1331,30 +1323,6 @@ s32 Ring_GetDistance(void *, void *, s32);
 #pragma pop
 /* Statics of the original audio-thread file (thread, its stack, two queues and their messages),
    still merged into this one. */
-
-
-typedef struct KssStreamBlk { u8 data[0x800]; s32 a; s32 b; } KssStreamBlk;
-typedef struct KssStream {
-    u8 pad0[0x820];
-    u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
-    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 f85c;
-    s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
-    s32 f888; s32 f88c; s32 f890;
-    s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
-    s32 dataSize; s32 f8a8; s32 f8ac; s32 f8b0;
-    s32 f8b4; s32 f8b8; s32 f8bc; s32 timeout;
-    s32 f8c4; s32 f8c8; s32 f8cc; s32 f8d0; s32 f8d4; s32 f8d8; s32 f8dc; s32 f8e0;
-    s32 f8e4; u8 *f8e8;
-    u16 f8ec; u16 f8ee; s32 f8f0; s32 f8f4;
-    s16 f8f8; s16 f8fa;
-    s32 f8fc; s32 blocks; s32 step;
-    u8 pad3b[0x930 - 0x908];
-    KssStreamBlk A;
-    KssStreamBlk B;
-    s32 f1940;
-    u8 pad4[0x1960 - 0x1944];
-    u32 magic2;
-} KssStream;
 
 /* Pending index-sector read of a stream (0x8CC): 1 while the DVD request is still busy; once done, frees it,
    stores the sector into the bank's index table and hands the data on. Inlined into KssStream_StartPhrase. */

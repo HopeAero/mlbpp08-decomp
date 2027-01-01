@@ -773,6 +773,7 @@ void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
 }
+/* Second pass: the model again with the reflection texture, added to what is there (no light, no depth write). */
 extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Handler_8000CD0C *self = (Handler_8000CD0C *)arg0;
     Model_8000CD0C *model;
@@ -892,6 +893,7 @@ extern s32 gReflectionTevStage;
 void TexSet_LoadImage(void *, void *, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 }
+/* The reflection texture and a single TEV stage: texture x tevColor. */
 extern "C" void AdditiveShader_SetupTev(void *arg0) {
     Handler_8000D0B8 *self = (Handler_8000D0B8 *)arg0;
     s32 stage;
@@ -902,11 +904,11 @@ extern "C" void AdditiveShader_SetupTev(void *arg0) {
 
     Gfx_ClearTevMode(gGraphics);
     Gfx_ResetTevStages(gGraphics);
-    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_Reset(Gfx_GetTextures(gGraphics));
     if (self->palette != 0 && Texture_IsBadPalette(self->palette) == 0) {
-        TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), self->palette, 0);
+        TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->palette, 0);
     }
-    TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), self->texture, 0);
+    TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->texture, 0);
     stage = Gfx_AddTevStage(gGraphics);
     gReflectionTevStage = stage;
     texCoord = Gfx_GetLastTexCoord(gGraphics);
@@ -942,6 +944,7 @@ typedef struct DisplayList_8000D57C {
 extern "C" void *Shape_Create(void *, s32);
 extern "C" void **Shape_GetMesh(void *, u32);
 extern "C" void AdditiveShader_ReadBoneIndices(void *, u8 **, const DisplayList_8000D57C *, void *);
+/* Own copy of the shape of the model, with its own texture coordinates, and the bone of each vertex. */
 extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
     u32 i;
     s32 off;
@@ -999,6 +1002,7 @@ struct ReflectModel_8000D770 {
 #pragma push
 #pragma optimize_for_size off
 #pragma opt_optimizecontrolflow off
+/* Bytes of a vertex in a display list with this vertex format (ModelRender_SetVertexFormat); 0 if it is not one that it can read. */
 s32 AdditiveShader_GetVertexSize(void *arg0, u32 flags) {
     s32 n;
     s32 size;
@@ -1085,6 +1089,7 @@ extern "C" void AdditiveShader_ReadBoneIndices(void *self, u8 **out, const Displ
 #pragma fp_contract off
 #pragma use_lmw_stmw on
 
+/* Texture coordinates of a mirror ball: for every vertex, from the direction in which it reflects the camera. Done by the CPU. */
 void AdditiveShader_UpdateReflection(struct ReflectModel_8000D770 *self) {
     extern void Shape_SelectNextBuffer(void *);
     extern Uv_8000D770 *Shape_GetUVs(void *, s32);

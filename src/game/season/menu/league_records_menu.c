@@ -675,9 +675,6 @@ void LeagueRecordsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict
 }
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" s32 Node_IsVisible(void *);
 class V558D64 { public: virtual int m0(); virtual int m1(); virtual int m2(); virtual int m3(); virtual int m4(); virtual int m5(); virtual int m6(); virtual int m7(); virtual int m8(); virtual int m9(); virtual int m10(); virtual int m11(); virtual int m12(); virtual int m13(); };
 #pragma dont_inline off

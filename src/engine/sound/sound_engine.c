@@ -70,8 +70,6 @@ extern s32 lbl_8031ACDC;
 
 s32 PhraseStream_GetPhraseAt(s32);
 
-
-
 #pragma cplusplus on
 extern "C" {
 Unk80236930 lbl_80236930[55];
@@ -99,21 +97,10 @@ u8 lbl_80243EB8[4096];
 extern s32 lbl_8031ACB4;
 extern s32 lbl_8031ACB8;
 
-extern u8 gSoundLevels[28];
-
 typedef struct Vec4A8002 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4A8002;
 
-extern UnkListNode *gDrawListBuckets;
-extern UnkListNode *lbl_8031ABE0;
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
-
-extern void (*lbl_802366D0[32])(void *);
-extern s32 lbl_8031ABE8;
-extern UnkListNode *lbl_8031ABDC;
 #pragma push
 #pragma inline_depth(4)
 #pragma function_align 4
@@ -121,16 +108,10 @@ extern UnkListNode *lbl_8031ABDC;
 #pragma function_align reset
 #pragma pop
 
-extern UnkListNode *lbl_8031ABDC;
-extern s32 lbl_8031ABE8;
 #pragma function_align 4
 
 #pragma function_align reset
 
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
 #pragma push
 #pragma inline_depth(4)
 
@@ -139,10 +120,6 @@ extern UnkListNode lbl_80236750[32];
 #pragma push
 #pragma inline_depth(4)
 #pragma fp_contract off
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
 #pragma pop
 #pragma push
 #pragma inline_depth(4)
@@ -181,11 +158,8 @@ extern UnkListNode lbl_80236750[32];
 #pragma inline_depth(4)
 extern "C" {
 }
-extern const f32 lbl_8031BC74;
 #pragma cplusplus reset
 #pragma pop
-
-extern const f32 lbl_8031BC74;
 
 #pragma cplusplus reset
 
@@ -193,8 +167,6 @@ extern const f32 lbl_8031BC74;
 
 #pragma push
 #pragma opt_propagation off
-extern u8 lbl_8014EC80[];
-int printf(const char *, ...);
 #pragma auto_inline off
 
 #pragma pop
@@ -217,33 +189,17 @@ static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
 
 #pragma pop
 
-
-
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
 
 #pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
-
-
-
-
-
-
 extern s32 gSoundPhraseLevel;
-
 
 #pragma inline_depth(0)
 
 #pragma inline_depth reset
-
-
-
-
-
-
-
 
 void SoundEngine_Setup(void) {
     extern s32 lbl_8031ACCC;
@@ -2646,7 +2602,6 @@ void fn_8002B16C(s32 arg0, s32 arg1) {
         fn_80035488(idx - 1, arg1);
     }
 }
-
 
 #pragma push
 #pragma inline_depth(4)

@@ -1084,9 +1084,6 @@ extern "C" void *SeasonPracticeEntryList_MovePrev(void *arg0) {
 
 #pragma cplusplus reset
 void SeasonPracticeEntryList_GetFirst(void *arg0, void *arg1) { SeasonPracticeEntryList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
-#pragma cplusplus on
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 *SeasonPracticeEntryList_GetEntry(void *arg0) {

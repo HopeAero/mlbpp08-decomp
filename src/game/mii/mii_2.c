@@ -568,9 +568,6 @@ s32 Scene_LoadCursor(u8 *arg0, int arg1, int arg2) {
     return result;
 }
 
-#pragma cplusplus on
-
-#pragma cplusplus reset
 /* Tells whether two places of the table of chosen options are not the same. */
 int CursorMap_AreDifferent(void *arg0, void *arg1) {
     return !CursorMap_AreSame(arg0, arg1);
@@ -1272,5 +1269,4 @@ extern void *gSceneManager[1];
 extern u8 lbl_1_bss_81AC[4];
 
 /* The compiler places these in the opposite order. */
-
 

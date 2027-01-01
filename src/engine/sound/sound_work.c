@@ -29,35 +29,17 @@ extern const f32 lbl_8031BC90, lbl_8031BC94;
 
 extern s32 lbl_8031ACDC;
 
-
-
 #pragma cplusplus on
 extern "C" {
 extern Unk80236930 lbl_80236930[55];
-extern u8 lbl_8023E940[720];
-extern u8 lbl_8023EC10[16];
-extern u8 lbl_8023EC20[2880];
-extern u8 lbl_8023F760[1440];
 extern s32 lbl_8023FD00[26];
-extern Unk8023FD68 lbl_8023FD68[48];
 extern Unk802407E8 lbl_802407E8[16];
-extern Unk80240B68 lbl_80240B68[48];
-extern u8 lbl_80240F28[2432];
 extern u8 lbl_802418A8[12];
-extern Bank8002873C lbl_802418B8[16];
-extern Set8002A3B0 lbl_80241938[180];
-extern u8 lbl_80242748[288];
-extern u8 lbl_80242868[16];
 extern u8 lbl_80242878[16];
-extern u8 lbl_80242888[792];
-extern u8 lbl_80242BA0[792];
-extern u8 lbl_80242EB8[4096];
-extern u8 lbl_80243EB8[4096];
 }
 #pragma cplusplus reset
 
 extern u8 gSoundLevels[28];
-
 
 typedef struct Vec4A8002 {
     f32 x, y, z, w;
@@ -292,8 +274,6 @@ static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
     v[3] = lbl_8031BC74;
     return v;
 }
-
-extern Unk80236890 gSoundSituation[1];
 
 #pragma push
 #pragma opt_propagation off

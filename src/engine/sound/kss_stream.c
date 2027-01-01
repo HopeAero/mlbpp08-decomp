@@ -23,9 +23,6 @@ void KssStream_UpdateAll(void);
 #ifdef __cplusplus
 }
 #endif
-struct VoiceBankDesc;
-extern char gSoundDir[];
-extern char *strcpy(char *, const char *);
 extern void *memset(void *, int, u32);
 
 /* Voice bank pieces: start pointer and byte size. */
@@ -37,7 +34,6 @@ extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 extern u16 lbl_80154FD4[258];
 
-extern void* gPhraseStreams[4];
 /* Sound parameters given with a phrase and handed on to the channel callbacks. */
 /* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
 typedef struct KssIndexEntry { u16 sector; u16 freq; u32 sizeRate; } KssIndexEntry;
@@ -206,7 +202,6 @@ extern u8 lbl_80236930[];
 
 #pragma dont_inline reset
 
-extern u8 gSoundEnvelopes[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -224,15 +219,7 @@ extern u8 gSoundEnvelopes[];
 #pragma optimization_level reset
 #pragma dont_inline on
 
-
-
-
-
-
-
 M2C_UNK SoundChannel_SetPitch(s32 arg0, u32 arg1);
-
-
 
 #pragma dont_inline on
 
@@ -269,7 +256,6 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline on
 
-
 #pragma dont_inline reset
 #pragma peephole on
 
@@ -280,7 +266,6 @@ extern s32 lbl_8031ACA8;
 #pragma use_lmw_stmw reset
 
 #pragma inline_depth(smart)
-
 
 #pragma dont_inline on
 
@@ -313,9 +298,6 @@ extern s32 lbl_8031ACA8;
 
 #pragma dont_inline reset
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
-extern s32 lbl_8029BFA0[4][0x20];
 extern u8 lbl_8029C2D8[0x200];
 
 #pragma dont_inline on
@@ -324,21 +306,12 @@ extern u8 lbl_8029C2D8[0x200];
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
-extern char *strcpy(char *, const char *);
-extern u32 strlen(const char *);
-
-extern char gSoundDir[];
-extern char gSoundDirAlt[];
 #pragma auto_inline off
 
 #pragma auto_inline reset
 
 /* Voice bank descriptor: docs ingenieria-inversa.md, stride 0x14. */
 
-extern char gSoundDir[0xC0];
-extern char gSoundDirAlt[0xC0];
 extern struct VoiceSlot {
     void *ptr;
     s32 count;
@@ -353,18 +326,15 @@ extern struct VoiceSlot {
 
 #pragma pop
 
-
 #pragma auto_inline off
 
 #pragma auto_inline reset
-
 
 /* Voice work area at gSoundDir: two base directories, then bank slots and tables. */
 
 #pragma auto_inline off
 
 #pragma auto_inline reset
-
 
 #pragma auto_inline off
 
@@ -452,7 +422,6 @@ typedef struct PhraseStream {
 } PhraseStream;
 
 extern s32 gSoundPaused;
-M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma push
@@ -465,7 +434,6 @@ M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma pop
 
-M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 #pragma push

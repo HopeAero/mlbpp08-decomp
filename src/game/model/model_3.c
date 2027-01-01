@@ -491,10 +491,6 @@ void *PlateBatterModel_GetBat(void *arg0) {
 }
 
 #pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 /* Shows or hides the batter of the at-bat with his bat. */
 extern "C" void PlateBatterModel_SetVisible(VObj1703A4 *arg0, int arg1) {
     ((VObj1703A4 *)((u8 *)arg0 + 0x1C30))->vf10();
@@ -665,7 +661,6 @@ extern "C" int PlateUmpireModel_Init(VObj1705D8 *arg0, void *arg1) {
 #pragma inline_depth inline_depth(0)
 
 const f32 lbl_1_rodata_12E48[2] = { 2.5f, 0.0f };
-extern u32 lbl_1_data_267F8[14];
 
 void *lbl_1_data_26868[24] = {
     0, 0, (void *)PlateBatterModel_Destroy, (void *)Node_QueryType, (void *)PlateBatterModel_SetVisible,

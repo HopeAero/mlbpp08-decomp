@@ -1556,7 +1556,6 @@ public:
 };
 #pragma dont_inline reset
 #pragma dont_inline off
-extern "C" void fn_1_17308(void *);
 #pragma dont_inline reset
 #pragma dont_inline off
 extern "C" void DraftProspectMenu_StartLeave(u8 *arg0) {

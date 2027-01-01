@@ -147,7 +147,7 @@ void FrameEffect_Apply(void *arg0) {
     Gfx_ResetTevStages(gGraphics);
     Gfx_ResetTexMaps(gGraphics);
     Gfx_ResetTexCoords(gGraphics);
-    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_Reset(Gfx_GetTextures(gGraphics));
     Gfx_SetLighting(gGraphics, 0);
     Gfx_SetMovieTev(gGraphics);
     Gfx_AddTevColorStage(gGraphics);
@@ -157,12 +157,12 @@ void FrameEffect_Apply(void *arg0) {
     GXInitTexObj(&lumaTexture, frame, width, height, 1, 0, 0, 0);
     GXInitTexObjLOD(&lumaTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(&lumaTexture, lumaMap);
-    TexSet_SetCurrent((void *)Gfx_GetTextures(gGraphics), 1);
-    TexSet_SetTexObj((void *)Gfx_GetTextures(gGraphics), 1, &lumaTexture, lumaMap);
+    TexSet_SetCurrent(Gfx_GetTextures(gGraphics), 1);
+    TexSet_SetTexObj(Gfx_GetTextures(gGraphics), 1, &lumaTexture, lumaMap);
     GXInitTexObj(&colorTexture, frame + width * height, width / 2, height / 2, 3, 0, 0, 0);
     GXInitTexObjLOD(&colorTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     GXLoadTexObj(&colorTexture, colorMap);
-    TexSet_SetTexObj((void *)Gfx_GetTextures(gGraphics), 0, &colorTexture, colorMap);
+    TexSet_SetTexObj(Gfx_GetTextures(gGraphics), 0, &colorTexture, colorMap);
     zero = 0.0f;
     screen.left = zero;
     screen.right = width;

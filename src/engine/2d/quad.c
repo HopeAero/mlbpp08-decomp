@@ -207,7 +207,7 @@ void Quad_Draw(void *arg0) {
     f32 z;
 
     RenderState_Use(self->renderState);
-    TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
+    TexSet_Reset(Gfx_GetTextures(gGraphics));
     Gfx_SetTevColor(gGraphics, self->tint);
     Gfx_SetVertexColor(gGraphics, 1);
     Gfx_SetTextured(gGraphics, 0);

@@ -49,6 +49,7 @@ extern "C" M2C_UNK GXSetTevOrder(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK gShadowDepthPixels[8];
 extern "C" void **gCurrentModelRender;
 extern "C" void *gModelRenderPassArgs;
+/* Draws the model in the colour of tevColor and with a depth that comes from a 4 x 4 texture, not from the model. */
 extern "C" void ProjectedShadowShader_DrawPass(VObj80060B68 *arg0, void *arg1) {
     s32 texMap;
     s32 zTextureOp;

@@ -1749,7 +1749,6 @@ extern "C" O4AEFF8 *fn_1_4AEFF8(O4AEFF8 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-extern void *lbl_1_data_13DA88[];
 #pragma cplusplus on
 extern "C" void *fn_1_4AF0E4(void *arg0, s32 arg1) {
     if (arg0 != 0) {

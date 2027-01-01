@@ -197,3 +197,67 @@ Not understood well enough yet
 | `text_8001A730.c` | `8001A730` | - |
 | `text_80041738.c` | `80041738` | - |
 | `text_80053CA4.c` | `80053CA4` | - |
+
+## The renderer
+
+Everything that is drawn goes through one object, `GfxState` ([`gfx_state.h`](../include/engine/gfx/gfx_state.h), functions in [`gfx.h`](../include/engine/gfx/gfx.h)). It is `gGraphics` inside the engine and `Engine_GetGraphics()` outside. It keeps a copy of what the GPU was last told, and its functions are a thin layer over the SDK's GX.
+
+### A frame
+
+`Display_DrawFrame` does, in this order:
+
+1. `Gfx_ResetState`: whole screen, white, no texture, no blending, no fog, depth test on, no lights.
+2. `DrawList_Draw`: the scene trees draw themselves, each node with its own matrix. A camera (`Camera_Apply`) sets scissor, projection, viewport and view matrix, and clears.
+3. The HOME menu on top.
+4. `Gfx_FinishDrawing`: redraws the picture through a texture, and waits for the GPU and for the television.
+5. `Gfx_EndFrame`: copies the picture to the frame buffer, which `Gfx_OnPreRetrace` shows.
+
+### Matrices
+
+`Gfx_SetViewMatrix` (world to camera) and `Gfx_SetModelMatrix` (object to world) leave their product in `modelView`, which is matrix 0 of the GPU. Matrices are 3 rows of 4, and multiply a column. The projection is GX's: depth goes from -w to 0. A model with bones adds its own matrices (`Gfx_SetMatrixArray`), and before each mesh part `Gfx_LoadMatrixList` puts in the 10 slots of the GPU the ones that the part uses. Each vertex says which slot it uses: one matrix per vertex. Where several bones pull with weights, the CPU blends them first into one more matrix (`Skin_BlendMatrix`).
+
+### How a model is drawn
+
+`ModelRender` and its children draw in passes: `BeginPass`, `DrawPass` and `EndPass`, as many times as `GetPassCount` says. `ModelRender_DrawModel` goes over groups, meshes and parts, and changes material and texture only when they change. Each part is a GX display list with 16-bit indices to these arrays:
+
+| Data | Format |
+| --- | --- |
+| Position | 3 floats |
+| Normal | 3 floats (9 with binormal and tangent) |
+| Colour | 4 bytes, RGBA |
+| Texture coordinates | 2 floats |
+| Matrix | 1 byte: slot x 3 |
+
+`ModelRender_SetVertexFormat` tells which ones there are. Arrays and lists are big-endian, as on the disc.
+
+### Every formula for a pixel
+
+The engine only sets up the GPU's colour stages (TEV) in these ways, so a renderer with shaders needs no general translator:
+
+| Who | Colour | Notes |
+| --- | --- | --- |
+| `Gfx_SetTextured(1)` | texture x vertex x `tevColor` | the usual one |
+| `Gfx_SetTextured(0)` | vertex x `tevColor` | |
+| `ToonShader` | (texture x vertex - ramp) x `tevColor` | no lights; ramp: 128 steps of the angle with light 0 |
+| `AdditiveShader` | texture x `tevColor` | second pass, added to the picture; mirror-ball coordinates made by the CPU |
+| `ProjectedShadowShader` | `tevColor` | the depth comes from a texture |
+| `Gfx_SetMovieTev` | Y, U and V to RGB | film pictures |
+
+"Vertex" is the lit colour: ambient plus two directional lights (`Gfx_SetLight`), or the plain vertex colour without lights. Alpha is never lit. The HOME menu, the Miis and the painter of uniforms set up their own.
+
+### What a native renderer has to replace
+
+Out of 1,879 functions of the engine, **103 in 18 files talk to the GPU**. In the game itself only the Miis and the painter of uniforms do. The game draws through 34 of the engine's functions, so a port can change what is behind them and leave the game as it is.
+
+| File | Functions | What they do |
+| --- | --- | --- |
+| `gfx/gfx_2.c` | 61 | state, lights, matrices, rectangles, end of a frame |
+| `system/tex_set.c` | 13 | loads textures and palettes |
+| `gfx/home_menu.c` | 5 | HOME menu: a port can drop it |
+| `file/file_data.c`, `model/toon_shader.c`, `model/projected_shadow_shader.c` | 7 | the three special shaders |
+| `system/task.c`, `system/module_5.c` | 3 | vertex format and drawing of a mesh |
+| `gfx/camera.c`, `gfx/mesh_piece.c`, `gfx/texture_scroll.c` | 4 | loose polygons and meshes made in the game |
+| `gfx/render_state.c` | 3 | copies the picture into a texture |
+| `2d/quad.c`, `2d/builtin_text.c`, `file/depth_clear.c`, `scene/node.c`, `gfx/movie.c`, `system/exit.c` | 7 | one rectangle, text, clearing, films and shutdown |
+
+There are two ways. A layer that implements GX (such as [Aurora](https://github.com/encounter/aurora)) needs no changes here, and converts the GPU's state for every draw. Replacing the functions above costs more work, and then that conversion does not exist. They fit together: start with the first and move files one by one to the second.

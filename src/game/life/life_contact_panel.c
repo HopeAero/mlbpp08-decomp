@@ -939,9 +939,7 @@ extern "C" void LifeContactPanel_ShowCursor(u8 *arg0, s32 arg1) {
 u8 LifeContactPanel_AreFacesReady(u8 *arg0) {
     return arg0[0x2BD5];
 }
-#pragma cplusplus on
 
-#pragma cplusplus reset
 /* Gives the contact chosen, or nobody if he cannot be called now. */
 s32 LifeContactPanel_GetChosen(u8 *arg0) {
     u8 *p;

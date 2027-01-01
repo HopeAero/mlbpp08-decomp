@@ -211,7 +211,7 @@ void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
     Gfx_SetTextureWrap(Engine_GetGraphics(), a, b);
     Gfx_ResetTexCoords(Engine_GetGraphics());
     Gfx_ResetTexMaps(Engine_GetGraphics());
-    TexSet_Reload((void *)Gfx_GetTextures(Engine_GetGraphics()), slot);
+    TexSet_Reload(Gfx_GetTextures(Engine_GetGraphics()), slot);
 }
 
 void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
