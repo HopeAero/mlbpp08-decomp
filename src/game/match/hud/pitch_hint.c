@@ -1,4 +1,4 @@
-/* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
+/* PitchHint. Code from 0xC519C to 0xC6420 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/hud/types.h"

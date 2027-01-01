@@ -1,4 +1,4 @@
-/* Functions from 0x005C645C to 0x005C6C00 of ovl_main, found by decomp-toolkit. */
+/* AllStar, AskingSalaryBase and AllStarPlayer. Code from 0x5C645C to 0x5C6C00 of ovl_main. */
 #include "common.h"
 #include "engine/gfx/random.h"
 #include "game/life/life_trait_panel.h"

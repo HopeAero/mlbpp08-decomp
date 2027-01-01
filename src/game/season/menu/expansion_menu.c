@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* ExpansionMenu, SeasonSetup and Uniform. Code from 0x64AF68 to 0x64C04C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

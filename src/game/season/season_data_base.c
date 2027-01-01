@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* SeasonDataBase, ImportPlaceList and ImportRotationMap. Code from 0x63ABA8 to 0x63D7F4 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

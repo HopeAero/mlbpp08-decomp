@@ -1,4 +1,4 @@
-/* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
+/* Save, UnlockedExtras and ShopItem. Code from 0x6D4CF4 to 0x6D587C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

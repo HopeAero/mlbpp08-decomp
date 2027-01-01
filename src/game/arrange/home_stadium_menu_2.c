@@ -1,4 +1,4 @@
-/* Functions from 0x00050FD8 to 0x000578B8 of ovl_main, found by decomp-toolkit. */
+/* HomeStadiumMenu, HomeRunMode and Save. Code from 0x51770 to 0x53218 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

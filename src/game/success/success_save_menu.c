@@ -1,4 +1,4 @@
-/* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
+/* SuccessSaveMenu and PlayerSaveList. Code from 0x1D6F5C to 0x1D7B94 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

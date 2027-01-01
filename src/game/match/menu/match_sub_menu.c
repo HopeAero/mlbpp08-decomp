@@ -1,4 +1,4 @@
-/* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
+/* MatchSub, DefenseSubMenu and BullpenStage. Code from 0x24A4C0 to 0x24E004 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

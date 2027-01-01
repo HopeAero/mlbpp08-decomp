@@ -1,4 +1,4 @@
-/* Functions of src/game/model/model_set.c and src/game/model/model_set_2.c that other files use. */
+/* Functions of src/game/model/motion_files.c and src/game/model/model_set_2.c that other files use. */
 #ifndef GAME_MODEL_MODEL_SET_H
 #define GAME_MODEL_MODEL_SET_H
 

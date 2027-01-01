@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* SeasonAwardsMenu, AwardEntry and SeasonPlayerRecord. Code from 0x55D210 to 0x55E5EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
+/* AllStarRow and PlaceNumberHolder. Code from 0x5C4610 to 0x5C5004 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

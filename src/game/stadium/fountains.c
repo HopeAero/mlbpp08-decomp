@@ -1,4 +1,4 @@
-/* Functions from 0x006FBB60 to 0x006FC2AC of ovl_main. */
+/* Fountains. Code from 0x6FBB60 to 0x6FC2AC of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

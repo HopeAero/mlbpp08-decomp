@@ -1,4 +1,4 @@
-/* Functions from 0x006BE8C0 to 0x006C08EC of ovl_main. */
+/* SeasonRegisterList, SeasonRegisterRoster and TeamHistoryEntry. Code from 0x6BE8C0 to 0x6C08EC of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "game/screen.h"

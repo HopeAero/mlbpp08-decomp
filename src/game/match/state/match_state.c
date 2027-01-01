@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* MatchState, Replay and FieldScene. Code from 0x2F0A24 to 0x2F7518 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

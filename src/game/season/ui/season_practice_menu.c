@@ -1,4 +1,4 @@
-/* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeMenu, SeasonPracticeIconCell and SeasonPracticeIconHolder. Code from 0x6BCAE4 to 0x6BE1F0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

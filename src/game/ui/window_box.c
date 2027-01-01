@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* WindowBox and STEPS. Code from 0x109F88 to 0x10B588 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

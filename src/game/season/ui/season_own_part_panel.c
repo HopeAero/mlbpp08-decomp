@@ -1,4 +1,4 @@
-/* Functions from 0x006CFA78 to 0x006D1FF8 of ovl_main. */
+/* SeasonTrophies, SeasonOwnPartPanel and SeasonOwnPart. Code from 0x6CFA78 to 0x6D1FF8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

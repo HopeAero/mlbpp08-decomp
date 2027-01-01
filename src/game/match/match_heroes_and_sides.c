@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* Match, SideChange and SuccessMatch. Code from 0x323D7C to 0x327B3C of ovl_main. */
 #include "common.h"
 #include "game/match/match_team.h"
 #include "game/match/match_state.h"

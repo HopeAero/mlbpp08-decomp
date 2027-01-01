@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* PlayerSearchResultsMenu. Code from 0x55CACC to 0x55D210 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

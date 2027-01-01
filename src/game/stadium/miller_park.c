@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* MillerPark, Metrodome and FlagPicture. Code from 0x7026D4 to 0x703868 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/stadium/types.h"

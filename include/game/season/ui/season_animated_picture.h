@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_animated_picture.c and src/game/season/ui/season_animated_picture_2.c that other files use. */
+/* Functions of src/game/season/ui/season_animated_picture.c and src/game/season/ui/team_player_stats_list_2.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_ANIMATED_PICTURE_H
 #define GAME_SEASON_UI_SEASON_ANIMATED_PICTURE_H
 

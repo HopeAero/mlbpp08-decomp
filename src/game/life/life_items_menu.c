@@ -1,4 +1,4 @@
-/* Functions from 0x0042B4B4 to 0x00433024 of ovl_main. */
+/* LifeItemsMenu, LifeItemFocus and LifeHomeItems. Code from 0x42B4B4 to 0x432278 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

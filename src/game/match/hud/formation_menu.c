@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* FormationMenu, Defense and FormationCard. Code from 0x973C4 to 0x9CB24 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

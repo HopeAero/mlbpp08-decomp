@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* DayAdvanceFade, SeasonInserts and SeasonMessageQueue. Code from 0x67BFFC to 0x67D6B8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x001495FC to 0x0014BF54 of ovl_main. */
+/* Look, PieceLoader and UniformPainter. Code from 0x1495FC to 0x14BF54 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

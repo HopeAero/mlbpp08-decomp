@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* LineScore and Layout. Code from 0x19B1EC to 0x19D0B4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

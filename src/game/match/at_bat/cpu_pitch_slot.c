@@ -1,4 +1,4 @@
-/* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
+/* CpuPitch. Code from 0x262C54 to 0x263084 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

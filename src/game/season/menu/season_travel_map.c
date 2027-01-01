@@ -1,4 +1,4 @@
-/* Functions from 0x00659C98 to 0x0065A4A8 of ovl_main. */
+/* SeasonTravelMap and TravelMap. Code from 0x659C98 to 0x65A128 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

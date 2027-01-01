@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* Commentary, Player and LineScore. Code from 0x1962BC to 0x19B1EC of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00085F58 to 0x00086460 of ovl_main. */
+/* NamePool, Text and TAKE. Code from 0x85F58 to 0x86460 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/types.h"

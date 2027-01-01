@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* PracticeTask. Code from 0x771C44 to 0x772748 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/match/types.h"

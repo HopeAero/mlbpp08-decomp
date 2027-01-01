@@ -1,4 +1,4 @@
-/* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
+/* SeasonChangeGauge, Roster and GameMode. Code from 0x591BB8 to 0x592DF8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/ui/types.h"

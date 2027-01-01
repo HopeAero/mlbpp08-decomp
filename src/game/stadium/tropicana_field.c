@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* TropicanaField and BuschStadium. Code from 0x70F634 to 0x70F948 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"

@@ -1,4 +1,4 @@
-/* Functions of src/game/match/hud/edge_marks.c and src/game/match/hud/edge_marks_2.c that other files use. */
+/* Functions of src/game/match/hud/hud_files.c and src/game/match/hud/edge_marks_2.c that other files use. */
 #ifndef GAME_MATCH_HUD_EDGE_MARKS_H
 #define GAME_MATCH_HUD_EDGE_MARKS_H
 

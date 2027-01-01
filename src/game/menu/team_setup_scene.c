@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* PlayerRow, TeamSetupScene and StadiumPreview. Code from 0xFC9A8 to 0xFDFC8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

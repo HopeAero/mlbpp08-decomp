@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* Decision, Pitcher and Lineup. Code from 0x73E6E8 to 0x73FB58 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

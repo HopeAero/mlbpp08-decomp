@@ -1,4 +1,4 @@
-/* Functions from 0x00659188 to 0x00659C98 of ovl_main. */
+/* MonthlyResultsMenu. Code from 0x659188 to 0x659C98 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

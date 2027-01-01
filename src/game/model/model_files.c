@@ -1,4 +1,4 @@
-/* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
+/* ModelFiles, Uniform and CharacterView. Code from 0x17A3F4 to 0x17B1A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/model/shape.h"

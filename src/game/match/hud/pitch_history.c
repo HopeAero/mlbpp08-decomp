@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* PitchHistory and ReplayOverlay. Code from 0x9F604 to 0xA0488 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

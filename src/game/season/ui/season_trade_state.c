@@ -1,4 +1,4 @@
-/* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
+/* SeasonTradeState. Code from 0x6C5694 to 0x6C5A78 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

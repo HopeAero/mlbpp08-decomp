@@ -1,4 +1,4 @@
-/* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
+/* PageScrollList and Slide. Code from 0x598A90 to 0x59A280 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/ui/types.h"

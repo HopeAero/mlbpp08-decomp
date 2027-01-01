@@ -1,4 +1,4 @@
-/* Functions from 0x000653C4 to 0x000654AC of ovl_main, found by decomp-toolkit. */
+/* SeasonSaveLayout and Save. Code from 0x653C4 to 0x654AC of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/save/save_jobs.h"

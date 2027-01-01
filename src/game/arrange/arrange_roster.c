@@ -1,4 +1,4 @@
-/* Functions from 0x0002CF18 to 0x0002E070 of ovl_main, found by decomp-toolkit. */
+/* Arrange. Code from 0x2CF18 to 0x2E070 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"

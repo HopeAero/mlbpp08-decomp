@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* Camera. Code from 0x7556B4 to 0x755F3C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/match/types.h"

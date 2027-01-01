@@ -1,4 +1,4 @@
-/* Functions from 0x000A0BA8 to 0x000A1388 of ovl_main. */
+/* HomeRunPanel and HomeRunMode. Code from 0xA0BA8 to 0xA1388 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

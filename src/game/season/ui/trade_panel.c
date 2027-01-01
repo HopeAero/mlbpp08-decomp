@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
+/* TeamNameHolder, TradePanel and TalkScreenBase. Code from 0x5F05A0 to 0x5F1088 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

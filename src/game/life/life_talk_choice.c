@@ -1,4 +1,4 @@
-/* Functions from 0x00457A1C to 0x00458414 of ovl_main. */
+/* LifeTalkChoice, LifeContact and LifeOffer. Code from 0x457A1C to 0x458414 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

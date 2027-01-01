@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* LampGlare and Ballpark. Code from 0x700A5C to 0x701C5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

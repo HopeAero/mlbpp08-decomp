@@ -1,4 +1,4 @@
-/* Functions from 0x000F9848 to 0x000FC944 of ovl_main, found by decomp-toolkit. */
+/* MinorPitcherMenu and MinorPitcherColumn. Code from 0xF9848 to 0xFC944 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

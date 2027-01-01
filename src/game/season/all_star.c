@@ -1,4 +1,4 @@
-/* Functions from 0x005C6D04 to 0x005E5DE0 of ovl_main, found by decomp-toolkit. */
+/* AllStarPicker, AllStarPositionIter and AllStarPositionStore. Code from 0x5CC69C to 0x5CE86C of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/memory.h"

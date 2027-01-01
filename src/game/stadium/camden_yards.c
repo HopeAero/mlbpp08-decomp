@@ -1,4 +1,4 @@
-/* Functions from 0x006E65A8 to 0x006E67F4 of ovl_main. */
+/* CamdenYards. Code from 0x6E65A8 to 0x6E67F4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

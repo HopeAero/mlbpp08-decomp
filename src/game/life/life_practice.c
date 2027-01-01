@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* LifePractice and LifeItem. Code from 0x4C81E4 to 0x4C9148 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "pair.h"

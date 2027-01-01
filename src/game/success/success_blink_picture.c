@@ -1,4 +1,4 @@
-/* Functions from 0x001D33B0 to 0x001D5A64 of ovl_main. */
+/* BlinkPicture. Code from 0x1D33B0 to 0x1D3B74 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

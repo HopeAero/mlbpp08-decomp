@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* SuccessBoostMenu and SuccessPrologue. Code from 0x211CCC to 0x2123C4 of ovl_main. */
 #include "common.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"

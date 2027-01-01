@@ -1,4 +1,4 @@
-/* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
+/* PlayerTable, Roster and PerformanceScore. Code from 0x58F4FC to 0x591BB8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

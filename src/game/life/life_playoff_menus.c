@@ -1,4 +1,4 @@
-/* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
+/* LifePlayoffOtherDayMenu, LifePlayoffSkipMenu and LifeTeamStatsMenu. Code from 0x441EA0 to 0x442644 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "engine/2d/update_task.h"

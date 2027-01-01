@@ -1,4 +1,4 @@
-/* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
+/* ProfileTeamCountMenu, ProfileTeamCountRow and ProfileWinLossMenu. Code from 0x524DA8 to 0x525980 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

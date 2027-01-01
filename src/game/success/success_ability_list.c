@@ -1,4 +1,4 @@
-/* Functions from 0x001FCD38 to 0x001FFB94 of ovl_main. */
+/* SuccessAbilityList, Player and SuccessStatusPanel. Code from 0x1FCD38 to 0x1FFB94 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

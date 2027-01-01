@@ -1,4 +1,4 @@
-/* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
+/* RemoteSaveLayout, MainFileState and LifeFileStates. Code from 0x654D4 to 0x65FF0 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/save/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifeCareerStart, LifeDayEnd and LifeDayStart. Code from 0x47F3C8 to 0x47F914 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/life/types.h"

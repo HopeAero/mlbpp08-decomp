@@ -1,4 +1,4 @@
-/* Functions of src/game/roster/pitch_list.c and src/game/roster/pitch_list_2.c and src/game/roster/pitch_list_3.c that other files use. */
+/* Functions of src/game/roster/pitch_list.c and src/game/roster/pitch_name.c and src/game/roster/pitch_speed.c that other files use. */
 #ifndef GAME_ROSTER_PITCH_LIST_H
 #define GAME_ROSTER_PITCH_LIST_H
 

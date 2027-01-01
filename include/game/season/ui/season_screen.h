@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_screen.c and src/game/season/ui/season_screen_2.c and src/game/season/ui/season_screen_3.c and src/game/season/ui/season_screen_4.c that other files use. */
+/* Functions of src/game/season/season_tuning.c and src/game/season/ui/roster_event_list.c and src/game/season/ui/picture_depth_mask.c and src/game/season/ui/season_screen_4.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_SCREEN_H
 #define GAME_SEASON_UI_SEASON_SCREEN_H
 

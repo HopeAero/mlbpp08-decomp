@@ -1,4 +1,4 @@
-/* Functions of src/game/season/schedule_maker.c and src/game/season/schedule_maker_2.c that other files use. */
+/* Functions of src/game/season/ui/standings_heading.c and src/game/season/schedule_maker_2.c that other files use. */
 #ifndef GAME_SEASON_SCHEDULE_MAKER_H
 #define GAME_SEASON_SCHEDULE_MAKER_H
 

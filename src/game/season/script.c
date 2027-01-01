@@ -1,4 +1,4 @@
-/* Functions from 0x005E5E4C to 0x005ED5CC of ovl_main, found by decomp-toolkit. */
+/* Script, FilledRosterPanel and Season. Code from 0x5E6384 to 0x5E71E4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

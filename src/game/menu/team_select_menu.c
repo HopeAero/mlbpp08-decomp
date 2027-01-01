@@ -1,4 +1,4 @@
-/* Functions from 0x0075E9FC to 0x00766534 of ovl_main. */
+/* TeamSelectMenu. Code from 0x75E9FC to 0x766534 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

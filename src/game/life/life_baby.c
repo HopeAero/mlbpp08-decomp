@@ -1,4 +1,4 @@
-/* Functions from 0x0047E98C to 0x0047F3B0 of ovl_main, found by decomp-toolkit. */
+/* LifeFacePicker and Life. Code from 0x47E98C to 0x47F3C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

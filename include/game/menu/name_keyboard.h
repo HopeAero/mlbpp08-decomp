@@ -1,4 +1,4 @@
-/* Functions of src/game/menu/name_keyboard.c and src/game/menu/name_keyboard_2.c and src/game/menu/name_keyboard_3.c that other files use. */
+/* Functions of src/game/menu/name_keyboard.c and src/game/ui/screen.c and src/game/ui/slide_group.c that other files use. */
 #ifndef GAME_MENU_NAME_KEYBOARD_H
 #define GAME_MENU_NAME_KEYBOARD_H
 

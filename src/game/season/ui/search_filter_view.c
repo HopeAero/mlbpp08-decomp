@@ -1,4 +1,4 @@
-/* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
+/* SearchFilterPictureList, SearchFilterNumberList and SearchFilterGradeList. Code from 0x59BC14 to 0x59DE14 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

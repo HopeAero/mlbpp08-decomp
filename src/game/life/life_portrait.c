@@ -1,4 +1,4 @@
-/* Functions from 0x0049856C to 0x004B98F0 of ovl_main, found by decomp-toolkit. */
+/* LifePortrait, LifePortraitSteps and LifeProfileSheet. Code from 0x49B120 to 0x49BCB4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

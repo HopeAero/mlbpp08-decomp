@@ -1,4 +1,4 @@
-/* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
+/* TeamMarkPicture and TeamMark. Code from 0x48DB4 to 0x493F8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

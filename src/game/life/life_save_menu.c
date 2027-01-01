@@ -1,4 +1,4 @@
-/* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
+/* LifeSaveMenu, LifeTitlesMenu and LifeRecordBookMenu. Code from 0x4435E0 to 0x445758 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

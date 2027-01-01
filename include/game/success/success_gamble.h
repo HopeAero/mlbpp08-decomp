@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_gamble.c and src/game/success/success_gamble_2.c that other files use. */
+/* Functions of src/game/success/success_gamble.c and src/game/success/success_boost.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_GAMBLE_H
 #define GAME_SUCCESS_SUCCESS_GAMBLE_H
 

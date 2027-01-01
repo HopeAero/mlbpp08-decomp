@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* SuccessPrologue, SuccessAssessmentPage and Screen. Code from 0x2123C4 to 0x214050 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

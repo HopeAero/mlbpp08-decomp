@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* PitcherAnim and UmpireAnim. Code from 0x139570 to 0x1449EC of ovl_main. */
 /* every empty name of the step tables is a string of its own */
 #pragma dont_reuse_strings on
 #include "common.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
+/* ColorNumberLabel and MarkNameLabel. Code from 0x25024 to 0x255A4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

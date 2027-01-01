@@ -1,4 +1,4 @@
-/* Functions from 0x005C9C80 to 0x005CC69C of ovl_main. */
+/* FreeAgentMarket, BracketSegment and FreeAgentTree. Code from 0x5C9C80 to 0x5CC69C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

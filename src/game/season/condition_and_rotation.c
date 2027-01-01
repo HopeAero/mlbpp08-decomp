@@ -1,4 +1,4 @@
-/* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
+/* ModeMatch, LineupFiller and Match. Code from 0x57C428 to 0x57D69C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

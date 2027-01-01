@@ -1,4 +1,4 @@
-/* Functions from 0x0069D844 to 0x0069F64C of ovl_main. */
+/* SeasonTeamSetupList, SeasonSetup and SeasonTeamSetupSort. Code from 0x69D844 to 0x69F64C of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "engine/memory.h"

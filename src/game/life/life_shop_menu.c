@@ -1,4 +1,4 @@
-/* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
+/* LifeShop, LifeShopIconList and LifeShopItemList. Code from 0x446370 to 0x44E770 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x006FBA00 to 0x006FBED0 of ovl_main. */
+/* DolphinStadium. Code from 0x6FBA00 to 0x6FBB60 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/match/field/field_play.h"

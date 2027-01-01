@@ -1,4 +1,4 @@
-/* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
+/* LifeTalk, Roster and LifeContact. Code from 0x46A4A4 to 0x46E694 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/life/types.h"

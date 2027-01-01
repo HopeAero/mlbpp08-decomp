@@ -1,4 +1,4 @@
-/* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
+/* SuccessTalk, SuccessEvent and SuccessScript. Code from 0x1D7BAC to 0x1E3B50 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions of src/game/menu/match_options_menu.c and src/game/menu/match_options_menu_2.c that other files use. */
+/* Functions of src/game/menu/match_options_menu.c and src/game/ui/number_text_2.c that other files use. */
 #ifndef GAME_MENU_MATCH_OPTIONS_MENU_H
 #define GAME_MENU_MATCH_OPTIONS_MENU_H
 

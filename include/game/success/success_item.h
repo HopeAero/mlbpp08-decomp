@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_item.c and src/game/success/success_item_2.c and src/game/success/success_item_3.c and src/game/success/success_item_4.c that other files use. */
+/* Functions of src/game/success/success_item.c and src/game/success/success_equip_list.c and src/game/success/success_item_3.c and src/game/success/success_item_4.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_ITEM_H
 #define GAME_SUCCESS_SUCCESS_ITEM_H
 

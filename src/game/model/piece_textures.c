@@ -1,4 +1,4 @@
-/* Functions from 0x00158E04 to 0x00166398 of ovl_main, found by decomp-toolkit. */
+/* PieceTextures, TextureSwap and TextureHook. Code from 0x158E04 to 0x159878 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x000A3F88 to 0x000A45F4 of ovl_main. */
+/* ScorePanel and InningBreakBoard. Code from 0xA3F88 to 0xA45F4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

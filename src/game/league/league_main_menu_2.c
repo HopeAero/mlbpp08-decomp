@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* LeagueMode, LeagueMatchCard and LeagueMainMatchCard. Code from 0x3974B8 to 0x398330 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

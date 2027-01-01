@@ -1,4 +1,4 @@
-/* Functions from 0x001795E8 to 0x00181CE0 of ovl_main, found by decomp-toolkit. */
+/* Quat. Code from 0x1795E8 to 0x17A3F4 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 

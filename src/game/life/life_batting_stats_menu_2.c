@@ -1,4 +1,4 @@
-/* Functions from 0x004265A0 to 0x00427708 of ovl_main. */
+/* LifeBattingStatsMenu, LifeDayGamesMenu and LifeOtherDayGamesMenu. Code from 0x4265A0 to 0x427708 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

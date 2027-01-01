@@ -1,4 +1,4 @@
-/* Functions from 0x00251F60 to 0x002579D0 of ovl_main, found by decomp-toolkit. */
+/* PinchRunnerMenu, PitchingSubMenu and PinchRunnerBaseSlot. Code from 0x252E20 to 0x254D1C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/menu/types.h"

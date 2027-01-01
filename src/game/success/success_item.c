@@ -1,4 +1,4 @@
-/* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
+/* SuccessEquipMenu, SuccessItem and ShortBag. Code from 0x1E6370 to 0x1EB024 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

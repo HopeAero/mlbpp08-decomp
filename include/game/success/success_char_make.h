@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_char_make.c and src/game/success/success_char_make_2.c and src/game/success/success_char_make_3.c that other files use. */
+/* Functions of src/game/success/success_char_make.c and src/game/success/success_data_menu.c and src/game/success/success_main_2.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_CHAR_MAKE_H
 #define GAME_SUCCESS_SUCCESS_CHAR_MAKE_H
 

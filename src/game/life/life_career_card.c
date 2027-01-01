@@ -1,4 +1,4 @@
-/* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
+/* LifeCareerCard, TeamCellHolder and Season. Code from 0x40B9B0 to 0x40D2AC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

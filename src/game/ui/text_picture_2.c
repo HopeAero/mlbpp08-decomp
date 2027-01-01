@@ -1,4 +1,4 @@
-/* Functions from 0x007114D8 to 0x007132E8 of ovl_main. */
+/* TextPicture. Code from 0x7114D8 to 0x7132E8 of ovl_main. */
 #include "common.h"
 #include "game/ui/types.h"
 #include "engine/memory.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x004BC808 to 0x004BD2E4 of ovl_main, found by decomp-toolkit. */
+/* LifeStats, IdList and LifeMatchup. Code from 0x4BC808 to 0x4BD2E4 of ovl_main. */
 #include "common.h"
 #include "game/edit/form_menu.h"
 #include "game/life/life_day_plan.h"

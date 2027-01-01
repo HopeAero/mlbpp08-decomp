@@ -1,4 +1,4 @@
-/* Functions from 0x00575228 to 0x0057C3AC of ovl_main, found by decomp-toolkit. */
+/* SeasonNumberSpinner and NumberSpinner. Code from 0x57B64C to 0x57C428 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

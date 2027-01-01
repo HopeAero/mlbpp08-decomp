@@ -1,4 +1,4 @@
-/* Functions from 0x0025E1B4 to 0x0027F338 of ovl_main, found by decomp-toolkit. */
+/* HelpBox, MainFlowTask and Pitch. Code from 0x25E884 to 0x25EFCC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/match/menu/types.h"

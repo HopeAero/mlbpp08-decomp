@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_position_panel.c and src/game/life/life_position_panel_2.c that other files use. */
+/* Functions of src/game/life/life_position_panel.c and src/game/life/life_input_panel.c that other files use. */
 #ifndef GAME_LIFE_LIFE_POSITION_PANEL_H
 #define GAME_LIFE_LIFE_POSITION_PANEL_H
 

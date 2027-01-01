@@ -1,4 +1,4 @@
-/* Functions from 0x001A679C to 0x001AC444 of ovl_main, found by decomp-toolkit. */
+/* PitchZoneResult, PitchTypeCounter and PitchTypeLabel. Code from 0x1A679C to 0x1A7E0C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

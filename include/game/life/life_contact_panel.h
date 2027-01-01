@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_contact_panel.c and src/game/life/life_contact_panel_2.c that other files use. */
+/* Functions of src/game/life/life_contact_panel.c and src/game/life/life_contact_book.c that other files use. */
 #ifndef GAME_LIFE_LIFE_CONTACT_PANEL_H
 #define GAME_LIFE_LIFE_CONTACT_PANEL_H
 

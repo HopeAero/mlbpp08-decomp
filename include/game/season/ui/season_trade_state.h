@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_trade_state.c and src/game/season/ui/season_trade_state_2.c that other files use. */
+/* Functions of src/game/season/ui/season_trade_state.c and src/game/season/ui/season_shop_row.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_TRADE_STATE_H
 #define GAME_SEASON_UI_SEASON_TRADE_STATE_H
 

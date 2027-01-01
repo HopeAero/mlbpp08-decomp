@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* Commentary, PitchingForm and BattingForm. Code from 0x181F4C to 0x1871F0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

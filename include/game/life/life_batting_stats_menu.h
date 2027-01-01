@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_batting_stats_menu.c and src/game/life/life_batting_stats_menu_2.c and src/game/life/life_contact_menu.c that other files use. */
+/* Functions of src/game/life/life_batter_stats_menu.c and src/game/life/life_batting_stats_menu_2.c and src/game/life/life_contact_menu.c that other files use. */
 #ifndef GAME_LIFE_LIFE_BATTING_STATS_MENU_H
 #define GAME_LIFE_LIFE_BATTING_STATS_MENU_H
 

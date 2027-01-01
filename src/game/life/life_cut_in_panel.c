@@ -1,4 +1,4 @@
-/* Functions from 0x00457650 to 0x00457A1C of ovl_main. */
+/* LifeCutInPanel and LifeCutInHolder. Code from 0x457650 to 0x457A1C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

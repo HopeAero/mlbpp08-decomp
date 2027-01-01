@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_real_player_menu.c and src/game/life/life_real_player_menu_2.c that other files use. */
+/* Functions of src/game/life/life_real_player_menu.c and src/game/life/life_album_menu.c that other files use. */
 #ifndef GAME_LIFE_LIFE_REAL_PLAYER_MENU_H
 #define GAME_LIFE_LIFE_REAL_PLAYER_MENU_H
 

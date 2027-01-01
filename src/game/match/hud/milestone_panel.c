@@ -1,4 +1,4 @@
-/* Functions from 0x000B1630 to 0x000B31A0 of ovl_main. */
+/* Player, MilestonePanel and SeasonStats. Code from 0xB1630 to 0xB31A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

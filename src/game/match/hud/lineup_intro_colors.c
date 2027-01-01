@@ -1,4 +1,4 @@
-/* Functions from 0x000BABA0 to 0x000D14B4 of ovl_main, found by decomp-toolkit. */
+/* LineupIntro. Code from 0xC4E84 to 0xC519C of ovl_main. */
 #include "common.h"
 #include "game/menu/boot_scene.h"
 

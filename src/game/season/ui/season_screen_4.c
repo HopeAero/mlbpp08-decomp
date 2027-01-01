@@ -1,4 +1,4 @@
-/* Functions from 0x00576F60 to 0x005786A0 of ovl_main. */
+/* SeasonScreen, SeasonPictureList and SeasonScreenSlotStorage. Code from 0x576F60 to 0x5786A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/ui/types.h"

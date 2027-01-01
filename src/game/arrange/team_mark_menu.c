@@ -1,4 +1,4 @@
-/* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
+/* TeamMarkMenu. Code from 0x477AC to 0x48D90 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

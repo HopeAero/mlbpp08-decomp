@@ -1,4 +1,4 @@
-/* Functions from 0x000F6750 to 0x000F97C4 of ovl_main, found by decomp-toolkit. */
+/* PitcherMenu and PitcherPick. Code from 0xF7918 to 0xF97C4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"

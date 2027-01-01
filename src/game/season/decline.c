@@ -1,4 +1,4 @@
-/* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
+/* AllStarGroupPlayers, AllStarGroupMap and Decline. Code from 0x5C2864 to 0x5C4610 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "game/screen.h"

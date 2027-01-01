@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* LifeDifficulty, LifeStats and LifeStreaks. Code from 0x4D4AAC to 0x4D6674 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "engine/memory.h"

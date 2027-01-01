@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* ClubSet, Schedule and ClubTeamMap. Code from 0x622850 to 0x624A04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00710038 to 0x007114D8 of ovl_main. */
+/* RogersCentre, TextPicture and StadiumTree. Code from 0x710038 to 0x7114D8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/ui/types.h"

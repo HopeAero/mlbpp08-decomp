@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* PitcherRoleMap, LineupSnapshotMap and SeasonPitcherConditionList. Code from 0x67219C to 0x677A30 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

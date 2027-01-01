@@ -1,4 +1,4 @@
-/* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
+/* SavedPlayersStore, DataMenu and SavedPlayers. Code from 0x2C4774 to 0x2C9BAC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/save/types.h"

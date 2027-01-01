@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* Season, DaySimulator and RosterCheck. Code from 0x62E2C0 to 0x631758 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

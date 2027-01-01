@@ -1,4 +1,4 @@
-/* Functions from 0x0065C15C to 0x0065C344 of ovl_main. */
+/* SeasonPointsScreen. Code from 0x65C15C to 0x65C344 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

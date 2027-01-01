@@ -1,4 +1,4 @@
-/* Functions from 0x004DC3B8 to 0x0051515C of ovl_main, found by decomp-toolkit. */
+/* CardCollection. Code from 0x4E94CC to 0x4E9964 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

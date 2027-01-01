@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifeItemIcon, LifeItem and LifeEquipment. Code from 0x493A1C to 0x494C68 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

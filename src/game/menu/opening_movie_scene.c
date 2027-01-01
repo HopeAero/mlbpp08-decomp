@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* OpeningMovieScene. Code from 0x717218 to 0x7176B8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/screen.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* SeasonLayout, SeasonTeamVoiceMenu and NumberText. Code from 0x56F2D4 to 0x5701AC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/2d/update_task.h"

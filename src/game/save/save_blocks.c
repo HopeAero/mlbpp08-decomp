@@ -1,4 +1,4 @@
-/* Functions from 0x00063E38 to 0x0006528C of ovl_main, found by decomp-toolkit. */
+/* MainSaveBlock, SlotSaveBlock and RemoteSaveBlock. Code from 0x63E38 to 0x6528C of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/save/life_save_layout.h"

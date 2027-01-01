@@ -1,4 +1,4 @@
-/* Functions from 0x005A6190 to 0x005A8B7C of ovl_main, found by decomp-toolkit. */
+/* OfficeBalloon and OfficeBalloonZoomList. Code from 0x5A7490 to 0x5A8C00 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

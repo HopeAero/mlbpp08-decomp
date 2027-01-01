@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* Org05Stadium, Org06Stadium and Stadium. Code from 0x705100 to 0x705924 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/stadium/types.h"

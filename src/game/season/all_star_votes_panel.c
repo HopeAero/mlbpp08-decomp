@@ -1,4 +1,4 @@
-/* Functions from 0x005E3664 to 0x005E4200 of ovl_main. */
+/* AllStarVotesPanel, ScriptCmd and ScriptValue. Code from 0x5E3664 to 0x5E4200 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

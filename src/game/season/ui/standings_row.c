@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
+/* StandingsRow. Code from 0x606440 to 0x60715C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

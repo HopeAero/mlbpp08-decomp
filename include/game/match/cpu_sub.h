@@ -1,4 +1,4 @@
-/* Functions of src/game/match/cpu_sub.c and src/game/match/cpu_sub_2.c and src/game/match/cpu_sub_3.c that other files use. */
+/* Functions of src/game/match/cpu_sub.c and src/game/match/cpu_sub_2.c and src/game/ui/logo_text.c that other files use. */
 #ifndef GAME_MATCH_CPU_SUB_H
 #define GAME_MATCH_CPU_SUB_H
 

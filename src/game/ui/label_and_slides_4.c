@@ -1,4 +1,4 @@
-/* Functions from 0x001B952C to 0x001BA0E0 of ovl_main. */
+/* SlideList, Slide and ScrollBar. Code from 0x1B952C to 0x1BA0E0 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/ui/types.h"

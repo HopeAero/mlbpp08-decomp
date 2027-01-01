@@ -1,4 +1,4 @@
-/* Functions from 0x0065564C to 0x006561BC of ovl_main. */
+/* SeasonContinueMenu and SeasonAlternateSystemMenu. Code from 0x65564C to 0x6561BC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

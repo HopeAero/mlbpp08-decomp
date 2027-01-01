@@ -1,4 +1,4 @@
-/* Functions from 0x00421164 to 0x004231D8 of ovl_main. */
+/* LifeMarriageMenu, LifeChildrenBoxHolder and LifeFamilyMember. Code from 0x421164 to 0x4231D8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

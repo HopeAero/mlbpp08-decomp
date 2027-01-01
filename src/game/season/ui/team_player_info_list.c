@@ -1,4 +1,4 @@
-/* Functions from 0x0057C428 to 0x00587F4C of ovl_main, found by decomp-toolkit. */
+/* PlayerNameCard, PlayerPool and TeamPlayerInfoList. Code from 0x585B30 to 0x58707C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

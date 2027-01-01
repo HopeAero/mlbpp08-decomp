@@ -1,4 +1,4 @@
-/* Functions from 0x004DD838 to 0x004DD938 of ovl_main. */
+/* LifeGauge and LifeTraitPanel. Code from 0x4DD838 to 0x4DD938 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/2d/picture.h"

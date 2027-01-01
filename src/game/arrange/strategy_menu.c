@@ -1,4 +1,4 @@
-/* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
+/* StrategyMenu and StrategyOption. Code from 0x23D7C to 0x25024 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

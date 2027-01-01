@@ -1,4 +1,4 @@
-/* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
+/* BatterGradeRow. Code from 0xF0F4 to 0xF7B8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/scene/node.h"

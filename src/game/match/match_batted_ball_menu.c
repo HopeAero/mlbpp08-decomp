@@ -1,4 +1,4 @@
-/* Functions from 0x00524DA8 to 0x005404A4 of ovl_main, found by decomp-toolkit. */
+/* MatchBattedBallMenu and Replay. Code from 0x53899C to 0x53B0EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

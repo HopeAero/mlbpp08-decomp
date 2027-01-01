@@ -1,4 +1,4 @@
-/* Functions from 0x00573DD0 to 0x0057511C of ovl_main, found by decomp-toolkit. */
+/* StandingsHelpPrompt, ModeTools and InjuryReportList. Code from 0x573DD0 to 0x574040 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/scene/node.h"

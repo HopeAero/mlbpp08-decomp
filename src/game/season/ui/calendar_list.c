@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* CalendarList, SeasonAwardEntry and CalendarRowPtr. Code from 0x628ED0 to 0x629328 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

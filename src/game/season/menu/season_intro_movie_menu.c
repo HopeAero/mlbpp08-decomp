@@ -1,4 +1,4 @@
-/* Functions from 0x0065A5F8 to 0x0065AAA4 of ovl_main. */
+/* SeasonIntroMovieMenu. Code from 0x65A5F8 to 0x65AAA4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

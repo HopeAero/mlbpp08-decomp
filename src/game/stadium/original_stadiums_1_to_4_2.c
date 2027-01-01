@@ -1,4 +1,4 @@
-/* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
+/* Org02Stadium. Code from 0x70424C to 0x704D18 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

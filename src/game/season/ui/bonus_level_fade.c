@@ -1,4 +1,4 @@
-/* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
+/* BonusLevelFade. Code from 0x6A4250 to 0x6A4754 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

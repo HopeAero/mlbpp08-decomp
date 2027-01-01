@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/all_star_panel.c and src/game/season/ui/all_star_panel_2.c that other files use. */
+/* Functions of src/game/season/ui/all_star_panel.c and src/game/season/ui/all_star_header.c that other files use. */
 #ifndef GAME_SEASON_UI_ALL_STAR_PANEL_H
 #define GAME_SEASON_UI_ALL_STAR_PANEL_H
 

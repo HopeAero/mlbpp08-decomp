@@ -1,4 +1,4 @@
-/* Functions from 0x0025AF94 to 0x0025E190 of ovl_main, found by decomp-toolkit. */
+/* MatchLineupMenu, MatchLineupSide and MatchLineupEntry. Code from 0x25B6F4 to 0x25E190 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/menu/types.h"

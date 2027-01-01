@@ -1,4 +1,4 @@
-/* Functions from 0x0022B4A8 to 0x00236BB4 of ovl_main, found by decomp-toolkit. */
+/* Stadium, AbilityPlate and StadiumPicture. Code from 0x232AAC to 0x233AFC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

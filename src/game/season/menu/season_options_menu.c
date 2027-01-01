@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* SeasonOptions, SeasonOptionsMenu and SeasonOptionsRowHolder. Code from 0x64F41C to 0x6528C4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

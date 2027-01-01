@@ -1,4 +1,4 @@
-/* Functions from 0x001A217C to 0x001A3E6C of ovl_main. */
+/* NumberPaneList, BattingBoxScore and TableRowList. Code from 0x1A217C to 0x1A3E6C of ovl_main. */
 #include "common.h"
 #include "game/match/types.h"
 #include "game/screen.h"

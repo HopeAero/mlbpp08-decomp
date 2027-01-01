@@ -1,4 +1,4 @@
-/* Functions from 0x00550678 to 0x0055C870 of ovl_main, found by decomp-toolkit. */
+/* SeasonCommemorationRoomMenu. Code from 0x550678 to 0x551AD4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/menu/types.h"

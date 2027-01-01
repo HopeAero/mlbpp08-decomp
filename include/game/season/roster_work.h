@@ -1,4 +1,4 @@
-/* Functions of src/game/season/roster_work.c and src/game/season/roster_work_2.c that other files use. */
+/* Functions of src/game/season/roster_work.c and src/game/season/frame_budget.c that other files use. */
 #ifndef GAME_SEASON_ROSTER_WORK_H
 #define GAME_SEASON_ROSTER_WORK_H
 

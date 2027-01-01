@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_previous_month_finance.c and src/game/season/ui/season_previous_month_finance_2.c that other files use. */
+/* Functions of src/game/season/ui/season_previous_month_finance.c and src/game/season/ui/confetti_panel.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_PREVIOUS_MONTH_FINANCE_H
 #define GAME_SEASON_UI_SEASON_PREVIOUS_MONTH_FINANCE_H
 

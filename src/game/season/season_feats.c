@@ -1,4 +1,4 @@
-/* Functions from 0x005A3FF4 to 0x005A6148 of ovl_main. */
+/* Player, SeasonStats and SeasonFeats. Code from 0x5A3FF4 to 0x5A6148 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

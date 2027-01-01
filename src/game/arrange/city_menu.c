@@ -1,4 +1,4 @@
-/* Functions from 0x0003ABF8 to 0x00041234 of ovl_main, found by decomp-toolkit. */
+/* CityMenu, CityList and Arrange. Code from 0x3F000 to 0x41234 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x005B8698 to 0x005B9710 of ovl_main, found by decomp-toolkit. */
+/* DriftingTeamMark. Code from 0x5B8AD0 to 0x5B90B8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

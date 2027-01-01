@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* Postseason, MonthStats and WeekStats. Code from 0x60CA80 to 0x613658 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

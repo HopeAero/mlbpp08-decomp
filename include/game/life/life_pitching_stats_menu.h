@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_pitching_stats_menu.c and src/game/life/life_pitching_stats_menu_2.c that other files use. */
+/* Functions of src/game/life/life_pitcher_stats_menu.c and src/game/life/life_pitching_stats_menu_2.c that other files use. */
 #ifndef GAME_LIFE_LIFE_PITCHING_STATS_MENU_H
 #define GAME_LIFE_LIFE_PITCHING_STATS_MENU_H
 

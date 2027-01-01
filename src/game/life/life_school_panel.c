@@ -1,4 +1,4 @@
-/* Functions from 0x00408BE8 to 0x0040D870 of ovl_main, found by decomp-toolkit. */
+/* LifeSchoolPanel and LifeCar. Code from 0x408BE8 to 0x40942C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

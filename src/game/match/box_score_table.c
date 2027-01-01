@@ -1,4 +1,4 @@
-/* Functions from 0x001AC50C to 0x001AD6EC of ovl_main. */
+/* BoxScoreTable and TableRowList. Code from 0x1AC50C to 0x1AD6EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

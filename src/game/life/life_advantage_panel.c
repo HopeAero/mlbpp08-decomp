@@ -1,4 +1,4 @@
-/* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
+/* LifeAdvantagePanel, PanelPictureList and LifeHandPanel. Code from 0x401774 to 0x4038EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

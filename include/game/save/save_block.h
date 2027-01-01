@@ -1,4 +1,4 @@
-/* Functions of src/game/save/save_block.c and src/game/save/save_block_2.c and src/game/save/save_block_3.c that other files use. */
+/* Functions of src/game/ui/warm_up_gauge.c and src/game/ui/button_bar.c and src/game/save/save_block_3.c that other files use. */
 #ifndef GAME_SAVE_SAVE_BLOCK_H
 #define GAME_SAVE_SAVE_BLOCK_H
 

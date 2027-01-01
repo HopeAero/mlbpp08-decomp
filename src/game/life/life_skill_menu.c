@@ -1,4 +1,4 @@
-/* Functions from 0x0040D888 to 0x00417960 of ovl_main, found by decomp-toolkit. */
+/* LifeSkillMenu and LifeSkillGrid. Code from 0x412324 to 0x413ED8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
+/* Traits, Player and PlayerCard. Code from 0x0 to 0x4C08 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"

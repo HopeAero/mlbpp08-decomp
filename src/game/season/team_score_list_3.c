@@ -1,4 +1,4 @@
-/* Functions from 0x005BE6D0 to 0x005BF4F0 of ovl_main. */
+/* TirednessRules, TeamFigureRow and TeamFigureList. Code from 0x5BE6D0 to 0x5BF4F0 of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/season/types.h"

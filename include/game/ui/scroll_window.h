@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/scroll_window.c and src/game/ui/scroll_window_2.c and src/game/ui/scroll_window_3.c and src/game/ui/scroll_window_4.c that other files use. */
+/* Functions of src/game/ui/roster_scroll_list.c and src/game/ui/scroll_window.c and src/game/ui/scroll_list.c and src/game/ui/scroll_list_2.c that other files use. */
 #ifndef GAME_UI_SCROLL_WINDOW_H
 #define GAME_UI_SCROLL_WINDOW_H
 

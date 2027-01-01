@@ -1,4 +1,4 @@
-/* Functions from 0x00236D68 to 0x0024FF18 of ovl_main, found by decomp-toolkit. */
+/* TeamGrid, PackedPlayer and Player. Code from 0x24364C to 0x24651C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"

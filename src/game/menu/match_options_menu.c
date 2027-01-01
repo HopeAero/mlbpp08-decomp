@@ -1,4 +1,4 @@
-/* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
+/* MatchOptionsMenu, MatchOptionItem and MatchOptionsPane. Code from 0xE744C to 0xEBA14 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

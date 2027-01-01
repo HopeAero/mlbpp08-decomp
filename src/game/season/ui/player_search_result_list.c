@@ -1,4 +1,4 @@
-/* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
+/* PlayerSearchResultList, StatsListAttachment and Roster. Code from 0x597F40 to 0x598A90 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

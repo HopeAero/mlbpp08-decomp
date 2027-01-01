@@ -1,4 +1,4 @@
-/* Functions from 0x005BB9C8 to 0x005BE6D0 of ovl_main. */
+/* TeamFigure, TeamFigureRow and TeamRecord. Code from 0x5BE358 to 0x5BE6D0 of ovl_main. */
 #include "common.h"
 #include "game/season/types.h"
 #include "unk8003E330.h"

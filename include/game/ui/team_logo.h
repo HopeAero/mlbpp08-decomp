@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/team_logo.c and src/game/ui/team_logo_2.c that other files use. */
+/* Functions of src/game/ui/team_logo.c and src/game/ui/name_text.c that other files use. */
 #ifndef GAME_UI_TEAM_LOGO_H
 #define GAME_UI_TEAM_LOGO_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x006561BC to 0x00658024 of ovl_main. */
+/* OfficeMenu, OfficeActions and OfficeDivisionStandings. Code from 0x6561BC to 0x658024 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions of src/game/arrange/team_mark.c and src/game/arrange/team_mark_2.c that other files use. */
+/* Functions of src/game/arrange/team_mark.c that other files use. */
 #ifndef GAME_ARRANGE_TEAM_MARK_H
 #define GAME_ARRANGE_TEAM_MARK_H
 

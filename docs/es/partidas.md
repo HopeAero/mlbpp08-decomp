@@ -32,7 +32,7 @@ El número de control de una parte es la suma de sus bytes, y después cada uno 
 
 | Parte | Sitio | Tamaño | Qué tiene | La lee |
 | --- | --- | --- | --- | --- |
-| 0 | `0x88` | `0x21828` | modo Liga | `league_team_entry_menu_6.c` |
+| 0 | `0x88` | `0x21828` | modo Liga | `league_start_window.c` |
 | 1 | `0x218B0` | `0x16A` | lo que ha vendido la tienda, y las cartas: 2 bits para cada una | `Save_UnpackUnlockedExtras`, `CardCollection_Unpack` |
 | 2 | `0x21A1A` | `0x36B00` | Arrange: 32 equipos de 7.000 bytes, con 40 jugadores cada uno | `Arrange_UnpackTeams` |
 | 3 | `0x5851A` | 4 | reglas | `rules_menu.c` |

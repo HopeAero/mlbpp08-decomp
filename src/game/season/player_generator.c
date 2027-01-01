@@ -1,4 +1,4 @@
-/* Functions from 0x005FF6E0 to 0x0060656C of ovl_main. */
+/* PlayerGenerator, DayAdvance and Season. Code from 0x5FF6E0 to 0x604F98 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

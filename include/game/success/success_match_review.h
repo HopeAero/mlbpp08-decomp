@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_match_review.c and src/game/success/success_match_review_2.c that other files use. */
+/* Functions of src/game/success/success_match_review.c and src/game/success/success_versus_2.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_MATCH_REVIEW_H
 #define GAME_SUCCESS_SUCCESS_MATCH_REVIEW_H
 

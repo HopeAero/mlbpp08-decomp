@@ -1,4 +1,4 @@
-/* Functions of src/game/menu/order_menu.c and src/game/menu/order_menu_2.c that other files use. */
+/* Functions of src/game/menu/order_menu.c and src/game/menu/pre_match_menu.c that other files use. */
 #ifndef GAME_MENU_ORDER_MENU_H
 #define GAME_MENU_ORDER_MENU_H
 

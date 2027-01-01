@@ -1,4 +1,4 @@
-/* Functions from 0x001F7214 to 0x001FB230 of ovl_main. */
+/* SuccessAbilityList, SuccessStatusPanel and SuccessMatch. Code from 0x1F7214 to 0x1FB230 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/number_text.c and src/game/ui/number_text_2.c that other files use. */
+/* Functions of src/game/ui/text_field_2.c and src/game/ui/number_text.c that other files use. */
 #ifndef GAME_UI_NUMBER_TEXT_H
 #define GAME_UI_NUMBER_TEXT_H
 

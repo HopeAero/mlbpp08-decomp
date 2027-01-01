@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
+/* ByteMap, LastSeason and MatchRoster. Code from 0x5F5B9C to 0x5FC0EC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

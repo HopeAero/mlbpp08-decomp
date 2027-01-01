@@ -1,4 +1,4 @@
-/* Functions from 0x005ED614 to 0x0060C988 of ovl_main, found by decomp-toolkit. */
+/* RetiredPlayersPanel. Code from 0x5EEDD8 to 0x5EF1D4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

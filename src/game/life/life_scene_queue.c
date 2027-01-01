@@ -1,4 +1,4 @@
-/* Functions from 0x00498B98 to 0x00498FA8 of ovl_main. */
+/* LifeSceneQueue, Life and SceneList. Code from 0x498B98 to 0x498FA8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

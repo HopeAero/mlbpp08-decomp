@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* ExpansionPositionList, ExpansionCountryList and ExpansionGradeList. Code from 0x683AB8 to 0x685400 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

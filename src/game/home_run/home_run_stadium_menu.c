@@ -1,4 +1,4 @@
-/* Functions from 0x00339530 to 0x003397A4 of ovl_main. */
+/* HomeRunStadiumMenu and HomeRunMode. Code from 0x339530 to 0x3397A4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

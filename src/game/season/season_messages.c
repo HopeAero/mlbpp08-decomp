@@ -1,4 +1,4 @@
-/* Functions from 0x00646588 to 0x00685400 of ovl_main, found by decomp-toolkit. */
+/* SeasonMessages, SeasonPreviousYearFinance and SeasonMessage. Code from 0x67F580 to 0x681000 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x003880E8 to 0x00401750 of ovl_main, found by decomp-toolkit. */
+/* LeagueTeamFiguresMenu, LeagueMatchEnd and LeagueMatchResult. Code from 0x3A5868 to 0x3A736C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

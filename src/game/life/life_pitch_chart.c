@@ -1,4 +1,4 @@
-/* Functions from 0x00401774 to 0x00408BA8 of ovl_main, found by decomp-toolkit. */
+/* LifePitchChart. Code from 0x404C78 to 0x405DF8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

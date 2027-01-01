@@ -1,4 +1,4 @@
-/* Functions from 0x002C4774 to 0x002DA6E8 of ovl_main, found by decomp-toolkit. */
+/* PasswordPlayersMenu, PasswordPlayerEntry and CheatCode. Code from 0x2CD3C0 to 0x2D21D0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/save/types.h"

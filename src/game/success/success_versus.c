@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* SuccessShop and SuccessVersus. Code from 0x21C4F8 to 0x21FB4C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

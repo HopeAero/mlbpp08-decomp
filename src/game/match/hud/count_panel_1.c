@@ -1,4 +1,4 @@
-/* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
+/* CountPanel and Team. Code from 0x1B1DF8 to 0x1B226C of ovl_main. */
 #include "common.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"

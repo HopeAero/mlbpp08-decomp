@@ -1,4 +1,4 @@
-/* Functions from 0x006C2B94 to 0x006D587C of ovl_main, found by decomp-toolkit. */
+/* CheerTask, CheerTaskSteps and CheerPanel. Code from 0x6D2F20 to 0x6D3998 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/sound/sound.h"

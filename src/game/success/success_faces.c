@@ -1,4 +1,4 @@
-/* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
+/* SuccessFaces, SuccessStreaks and SuccessMark. Code from 0x1CF488 to 0x1D17A8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

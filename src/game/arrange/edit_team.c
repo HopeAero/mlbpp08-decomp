@@ -1,4 +1,4 @@
-/* Functions from 0x000362DC to 0x0003A868 of ovl_main. */
+/* EditTeam. Code from 0x362DC to 0x3A868 of ovl_main. */
 #include "common.h"
 #include "engine/memory.h"
 #include "game/roster/player_card.h"

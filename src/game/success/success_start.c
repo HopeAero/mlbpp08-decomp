@@ -1,4 +1,4 @@
-/* Functions from 0x001F43D4 to 0x00224BA8 of ovl_main, found by decomp-toolkit. */
+/* SuccessStart. Code from 0x223404 to 0x224BD0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

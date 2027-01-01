@@ -1,4 +1,4 @@
-/* Functions from 0x00041298 to 0x00048D90 of ovl_main, found by decomp-toolkit. */
+/* LogoLetters and OriginalTeamMenu. Code from 0x448C0 to 0x4511C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

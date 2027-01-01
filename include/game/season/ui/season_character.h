@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/season_character.c and src/game/season/ui/season_character_2.c and src/game/season/ui/season_character_3.c and src/game/season/ui/season_character_4.c that other files use. */
+/* Functions of src/game/season/ui/season_character.c and src/game/season/ui/season_character_2.c and src/game/season/ui/season_moving_character.c and src/game/season/ui/season_character_4.c that other files use. */
 #ifndef GAME_SEASON_UI_SEASON_CHARACTER_H
 #define GAME_SEASON_UI_SEASON_CHARACTER_H
 

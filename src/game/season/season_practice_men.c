@@ -1,4 +1,4 @@
-/* Functions from 0x006B29A0 to 0x006B51F4 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeMen, SeasonPracticeMan and SeasonPractice. Code from 0x6B29A0 to 0x6B5340 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/sound/sound.h"

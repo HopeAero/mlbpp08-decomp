@@ -1,4 +1,4 @@
-/* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
+/* PackedPlayer, ControlPanel and Player. Code from 0x2B3758 to 0x2B917C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/packed_player_data.h"

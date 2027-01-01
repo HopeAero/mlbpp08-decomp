@@ -1,4 +1,4 @@
-/* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeRoster, SeasonPracticePlayerCard and SeasonPracticeSavedList. Code from 0x6B6320 to 0x6B9E88 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

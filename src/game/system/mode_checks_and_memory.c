@@ -1,4 +1,4 @@
-/* Functions from 0x0027F380 to 0x002C474C of ovl_main, found by decomp-toolkit. */
+/* QuickPlay. Code from 0x294DC0 to 0x294F2C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

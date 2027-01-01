@@ -1,4 +1,4 @@
-/* Functions of src/game/match/hud/batter_panel.c and src/game/match/hud/batter_panel_2.c that other files use. */
+/* Functions of src/game/match/hud/batter_panel.c and src/game/match/hud/skill_strip.c that other files use. */
 #ifndef GAME_MATCH_HUD_BATTER_PANEL_H
 #define GAME_MATCH_HUD_BATTER_PANEL_H
 

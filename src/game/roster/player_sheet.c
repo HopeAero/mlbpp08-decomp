@@ -1,4 +1,4 @@
-/* Functions from 0x00000000 to 0x0000F4C4 of ovl_main, found by decomp-toolkit. */
+/* PlayerSheet, Player and ListCursor. Code from 0x6B0C to 0xED90 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

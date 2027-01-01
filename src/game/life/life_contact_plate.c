@@ -1,4 +1,4 @@
-/* Functions from 0x004BD37C to 0x004BF770 of ovl_main, found by decomp-toolkit. */
+/* LifeContactPlate and LifeStatsGrid. Code from 0x4BD37C to 0x4BD70C of ovl_main. */
 #include "common.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"

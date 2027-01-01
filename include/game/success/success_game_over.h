@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_game_over.c and src/game/success/success_game_over_2.c that other files use. */
+/* Functions of src/game/ui/scroll_bar.c and src/game/success/success_char_make_2.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_GAME_OVER_H
 #define GAME_SUCCESS_SUCCESS_GAME_OVER_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x00570D4C to 0x005713B0 of ovl_main. */
+/* DreamDraftWindow. Code from 0x570D4C to 0x5713B0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

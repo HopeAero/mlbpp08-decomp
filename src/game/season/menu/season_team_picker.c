@@ -1,4 +1,4 @@
-/* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
+/* SeasonTeamPicker, TeamPlayerScrollList and RosterIdList. Code from 0x5B9CFC to 0x5BB9C8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

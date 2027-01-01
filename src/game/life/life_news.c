@@ -1,4 +1,4 @@
-/* Functions from 0x0045FD20 to 0x00477F28 of ovl_main, found by decomp-toolkit. */
+/* LifeNews, LifeWildCardBlocks and LifeDivisionWinnerBlocks. Code from 0x475B40 to 0x477F28 of ovl_main. */
 #include "common.h"
 #include "game/life/types.h"
 #include "engine/memory.h"

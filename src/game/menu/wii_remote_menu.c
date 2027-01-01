@@ -1,4 +1,4 @@
-/* Functions from 0x00181F4C to 0x001A1B5C of ovl_main, found by decomp-toolkit. */
+/* WiiRemoteMenu, RELEASE and WRAP. Code from 0x19F254 to 0x1A1B5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"
@@ -357,7 +357,7 @@ void WiiRemoteMenu_AnimateCards(ModeScreen_19F254 *);
 extern u8 *gGameState;
 }
 #define VEC_19F254(x, y, z) (((void *(*)(const NewVec_19F254 &, f32, f32, f32))Math_SetVec4)(NewVec_19F254(), x, y, z))
-/* fn_1_1A1B5C copies the picture and palette into both cards at startup. */
+/* WiiRemoteMenu_InitStatics copies the picture and palette into both cards at startup. */
 u32 facePicture_19F254 = 0x4002A920;
 static u32 facePalette_19F254 = 0x4006AB60;
 static Card_19F254 cards_19F254[2] = {

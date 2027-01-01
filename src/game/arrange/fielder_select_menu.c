@@ -1,4 +1,4 @@
-/* Functions from 0x0002E088 to 0x000328C0 of ovl_main, found by decomp-toolkit. */
+/* FielderSelectMenu, ArrangeMenu and ArrangeRosterMenu. Code from 0x2E088 to 0x328C0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/roster/player.h"

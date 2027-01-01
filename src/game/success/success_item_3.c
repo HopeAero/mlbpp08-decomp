@@ -1,4 +1,4 @@
-/* Functions from 0x001D7BAC to 0x001F43A4 of ovl_main, found by decomp-toolkit. */
+/* SuccessItem, SuccessItemMenu and Success. Code from 0x1EC2B8 to 0x1EE4BC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

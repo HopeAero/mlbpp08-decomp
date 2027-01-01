@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/stretch_frame.c and src/game/ui/stretch_frame_2.c and src/game/ui/stretch_frame_3.c that other files use. */
+/* Functions of src/game/ui/stretch_frame.c and src/game/ui/stretch_frame_2.c and src/game/ui/cursor_frame.c that other files use. */
 #ifndef GAME_UI_STRETCH_FRAME_H
 #define GAME_UI_STRETCH_FRAME_H
 

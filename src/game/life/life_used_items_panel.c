@@ -1,4 +1,4 @@
-/* Functions from 0x00477F8C to 0x0047E348 of ovl_main, found by decomp-toolkit. */
+/* LifeItemList, LifeUsedItemsPanel and LifeColorPanel. Code from 0x47BB60 to 0x47C534 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"

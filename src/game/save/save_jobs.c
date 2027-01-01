@@ -1,4 +1,4 @@
-/* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
+/* NandSavePort, MainSavePort and SlotSavePort. Code from 0x65FF0 to 0x70AA4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

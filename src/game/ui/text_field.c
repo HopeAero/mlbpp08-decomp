@@ -1,4 +1,4 @@
-/* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
+/* TextField. Code from 0xE3870 to 0xE39AC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/scene/node.h"

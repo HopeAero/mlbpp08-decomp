@@ -1,4 +1,4 @@
-/* Functions from 0x005EB2E4 to 0x005EBED8 of ovl_main. */
+/* SeasonPictureFrame, SeasonPicturePanel and SeasonPictureLightsHolder. Code from 0x5EB2E4 to 0x5EBED8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

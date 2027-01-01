@@ -1,4 +1,4 @@
-/* Functions from 0x0069FE0C to 0x006B1D34 of ovl_main, found by decomp-toolkit. */
+/* SeasonPracticeModel, SeasonPracticeUniform and SeasonMatch. Code from 0x69FE0C to 0x6A0CD8 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* ProfileSaveJob. Code from 0x10E588 to 0x111A2C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/profile/types.h"

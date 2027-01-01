@@ -1,4 +1,4 @@
-/* Functions from 0x004457B0 to 0x0044E74C of ovl_main, found by decomp-toolkit. */
+/* LifeCalendarMenu and LifePlayerNameMenu. Code from 0x4457B0 to 0x446370 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/2d/update_task.h"

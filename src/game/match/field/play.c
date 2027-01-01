@@ -1,4 +1,4 @@
-/* Functions from 0x003D6688 to 0x003DC5C8 of ovl_main. */
+/* Play, Injury and HomeRun. Code from 0x3D6688 to 0x3DC5C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

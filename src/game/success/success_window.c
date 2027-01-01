@@ -1,4 +1,4 @@
-/* Functions from 0x001EFFEC to 0x001F170C of ovl_main. */
+/* SuccessWindow, ShortBag and SuccessMates. Code from 0x1EFFEC to 0x1F170C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/success/types.h"

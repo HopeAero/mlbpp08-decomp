@@ -261,7 +261,7 @@ The second one shows what the events do, with their texts:
      9 WaitAccept
 ```
 
-Each file has a table with a reference to each script, and another with the texts, the titles and the names, one after another. A script is a list of `u32`: an order, and the numbers it takes. `gScriptCommands` has the 45 orders, in [`draft_prospects_3.c`](../src/game/season/draft_prospects_3.c), and `Script_StepRun` runs them:
+Each file has a table with a reference to each script, and another with the texts, the titles and the names, one after another. A script is a list of `u32`: an order, and the numbers it takes. `gScriptCommands` has the 45 orders, in [`script_commands.c`](../src/game/season/script_commands.c), and `Script_StepRun` runs them:
 
 | Order | Numbers | What it does |
 | --- | --- | --- |

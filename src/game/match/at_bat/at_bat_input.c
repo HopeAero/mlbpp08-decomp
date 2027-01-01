@@ -1,4 +1,4 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* AtBat, Input and Pitch. Code from 0x748934 to 0x749BDC of ovl_main. */
 #include "common.h"
 #include "game/match/match_state.h"
 #include "game/types.h"

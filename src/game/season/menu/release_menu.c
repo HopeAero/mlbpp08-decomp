@@ -1,4 +1,4 @@
-/* Functions from 0x0065C344 to 0x0065D2F4 of ovl_main. */
+/* ReleaseMenu and ReleaseList. Code from 0x65C344 to 0x65D2F4 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x00595D28 to 0x0059F960 of ovl_main, found by decomp-toolkit. */
+/* MajorsPicker, Roster and PlayerSearchResultList. Code from 0x595D28 to 0x597F40 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/system/task.h"

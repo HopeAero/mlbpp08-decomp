@@ -1,4 +1,4 @@
-/* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
+/* PitcherSelectMenu, ArrangeSearchMenu and ArrangeSearchFilterMenu. Code from 0x32908 to 0x34F04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

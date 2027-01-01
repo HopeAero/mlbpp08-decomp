@@ -1,4 +1,4 @@
-/* Functions from 0x0047F3C8 to 0x00498544 of ovl_main, found by decomp-toolkit. */
+/* LifePastFile, LifePlayerData and LifeMode. Code from 0x4966E8 to 0x498544 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/life/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x001FFC70 to 0x00201500 of ovl_main. */
+/* Player and SuccessAbilityList. Code from 0x1FFC70 to 0x201500 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "engine/2d/picture.h"

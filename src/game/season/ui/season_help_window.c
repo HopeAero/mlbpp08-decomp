@@ -1,4 +1,4 @@
-/* Functions from 0x005B9CFC to 0x005C6434 of ovl_main, found by decomp-toolkit. */
+/* SeasonHelpWindow, HelpTextWindow and LifeHelpTextWindow. Code from 0x5C0670 to 0x5C133C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

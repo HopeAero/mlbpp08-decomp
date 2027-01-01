@@ -1,4 +1,4 @@
-/* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
+/* SeasonModeTask, OfficeGameWeather and SeasonUserGameTime. Code from 0x6966CC to 0x697144 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

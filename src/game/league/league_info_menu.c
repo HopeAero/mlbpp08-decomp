@@ -1,4 +1,4 @@
-/* Functions from 0x00393EA4 to 0x00395A84 of ovl_main. */
+/* LeagueInfoMenu, LeagueMainMenu and League. Code from 0x393EA4 to 0x395A84 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"

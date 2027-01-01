@@ -1,4 +1,4 @@
-/* Functions from 0x00518964 to 0x00524D90 of ovl_main, found by decomp-toolkit. */
+/* ProfileMemorialMenu and ProfilePitchingMenu. Code from 0x518964 to 0x519A30 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/profile/types.h"

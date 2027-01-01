@@ -1,4 +1,4 @@
-/* Functions from 0x00658474 to 0x006587C8 of ovl_main. */
+/* SeasonModeEntryMenu and SeasonSetup. Code from 0x658474 to 0x6587C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

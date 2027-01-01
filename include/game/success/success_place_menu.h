@@ -1,4 +1,4 @@
-/* Functions of src/game/success/success_place_menu.c and src/game/success/success_place_menu_2.c that other files use. */
+/* Functions of src/game/success/success_place_menu.c and src/game/success/success_order_board.c that other files use. */
 #ifndef GAME_SUCCESS_SUCCESS_PLACE_MENU_H
 #define GAME_SUCCESS_SUCCESS_PLACE_MENU_H
 

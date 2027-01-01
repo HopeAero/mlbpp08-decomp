@@ -1,4 +1,4 @@
-/* Functions from 0x005B979C to 0x005B9C90 of ovl_main, found by decomp-toolkit. */
+/* SeasonTeamLogo, Season and TeamLogo. Code from 0x5B979C to 0x5B9CFC of ovl_main. */
 #include "common.h"
 #include "game/screen.h"
 #include "engine/scene/node.h"

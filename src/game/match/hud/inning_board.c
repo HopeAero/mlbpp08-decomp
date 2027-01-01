@@ -1,4 +1,4 @@
-/* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
+/* StepTask, InningBoard and ScreenShade. Code from 0x1B2D78 to 0x1B4104 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"

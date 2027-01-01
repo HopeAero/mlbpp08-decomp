@@ -1,4 +1,4 @@
-/* Functions from 0x006D589C to 0x006E0FD0 of ovl_main, found by decomp-toolkit. */
+/* ExtrasSave, ShopRowList and CardList. Code from 0x6E0458 to 0x6E0FD0 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/menu/types.h"

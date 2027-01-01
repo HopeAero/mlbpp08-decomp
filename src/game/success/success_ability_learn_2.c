@@ -1,4 +1,4 @@
-/* Functions from 0x00201500 to 0x00201C1C of ovl_main. */
+/* Player and SuccessAbilityList. Code from 0x201500 to 0x201C1C of ovl_main. */
 #include "common.h"
 #include "engine/2d/pane.h"
 #include "game/success/success_ability_learn.h"

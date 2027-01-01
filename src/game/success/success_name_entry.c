@@ -1,4 +1,4 @@
-/* Functions from 0x001F6D48 to 0x001F7214 of ovl_main. */
+/* SuccessPoints, SuccessNameEntry and NameScreen. Code from 0x1F6D48 to 0x1F7214 of ovl_main. */
 #include "common.h"
 #include "game/success/types.h"
 #include "engine/2d/update_task.h"

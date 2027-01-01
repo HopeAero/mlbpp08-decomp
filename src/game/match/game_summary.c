@@ -1,4 +1,4 @@
-/* Functions from 0x001AD6EC to 0x001B024C of ovl_main. */
+/* HomeRunRowList, GameSummary and MatchHomeRunList. Code from 0x1AD6EC to 0x1B024C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

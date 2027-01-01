@@ -1,4 +1,4 @@
-/* Functions from 0x0043722C to 0x00445758 of ovl_main, found by decomp-toolkit. */
+/* LifeCreatedPlayerMenu, LifePasswordMenu and PasswordGridHolder. Code from 0x43B2F4 to 0x43CF8C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

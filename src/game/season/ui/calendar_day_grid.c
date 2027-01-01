@@ -1,4 +1,4 @@
-/* Functions from 0x0060CA80 to 0x0064650C of ovl_main, found by decomp-toolkit. */
+/* CalendarDayGrid, Schedule and SeasonAwardEntry. Code from 0x62227C to 0x622850 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

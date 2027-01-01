@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/page_scroll_list.c and src/game/ui/page_scroll_list_2.c that other files use. */
+/* Functions of src/game/ui/page_scroll_list.c and src/game/ui/scroll_list_base.c that other files use. */
 #ifndef GAME_UI_PAGE_SCROLL_LIST_H
 #define GAME_UI_PAGE_SCROLL_LIST_H
 

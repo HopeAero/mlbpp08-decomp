@@ -1,4 +1,4 @@
-/* Functions from 0x003AE400 to 0x003B31E8 of ovl_main. */
+/* LeagueTeamEntryMenu, LeagueTeamCard and TeamGrid. Code from 0x3AF6B4 to 0x3B1054 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

@@ -1,4 +1,4 @@
-/* Functions from 0x0058801C to 0x00594014 of ovl_main, found by decomp-toolkit. */
+/* PlayerSearch, SearchCondition and PlayerRanking. Code from 0x58A7FC to 0x58F4FC of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "engine/memory.h"

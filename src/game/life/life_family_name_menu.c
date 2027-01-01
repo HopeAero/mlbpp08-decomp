@@ -1,4 +1,4 @@
-/* Functions from 0x004231D8 to 0x00425B6C of ovl_main. */
+/* LifeFamilyNameMenu, LifeFamilyNameList and Text. Code from 0x4231D8 to 0x425B94 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

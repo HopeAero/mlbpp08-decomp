@@ -1,4 +1,4 @@
-/* Functions from 0x00540674 to 0x0055065C of ovl_main, found by decomp-toolkit. */
+/* LevelsMenu, LevelList and MenuButtonHolder. Code from 0x547E0C to 0x54B5C8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

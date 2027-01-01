@@ -1,4 +1,4 @@
-/* Functions from 0x00699740 to 0x00699E58 of ovl_main, found by decomp-toolkit. */
+/* Code from 0x699740 to 0x699E58 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

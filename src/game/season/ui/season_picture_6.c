@@ -1,4 +1,4 @@
-/* Functions from 0x005ECD84 to 0x005ED1A8 of ovl_main. */
+/* SeasonPictureLights, DRAW and SeasonPictureLogo. Code from 0x5ECD84 to 0x5ED1A8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

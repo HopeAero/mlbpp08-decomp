@@ -1,4 +1,4 @@
-/* Functions from 0x0008843C to 0x00089124 of ovl_main. */
+/* PitchList and PitchSlot. Code from 0x8843C to 0x89124 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"

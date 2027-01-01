@@ -1,4 +1,4 @@
-/* Functions from 0x00032908 to 0x000362B8 of ovl_main, found by decomp-toolkit. */
+/* SaveTeamMenu and SaveTeamRow. Code from 0x34F04 to 0x362DC of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"

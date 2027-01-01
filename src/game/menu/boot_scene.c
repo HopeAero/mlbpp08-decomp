@@ -1,4 +1,4 @@
-/* Functions from 0x00714250 to 0x007149EC of ovl_main. */
+/* BootScene. Code from 0x714250 to 0x7149EC of ovl_main. */
 #include "common.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/game_root.h"

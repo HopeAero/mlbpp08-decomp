@@ -1,0 +1,40 @@
+/* The start-up function of shop_menu_lists.c. */
+#include "common.h"
+#include "engine/2d/update_task.h"
+#include "game/arrange/fielder_select_menu.h"
+#include "game/menu/shop_menu_lists.h"
+#include "game/season/ui/travel_map.h"
+#pragma cplusplus on
+const char *lbl_1_data_164544 = "pawameja3";
+const char *lbl_1_data_164550 = ".dat";
+const char *lbl_1_data_164560 = "pm3usma";
+struct S164564 {
+    u32 f0, f4, f8, fC, f10, f14;
+    const char *a, *b, *c;
+};
+S164564 lbl_1_data_164564 = { 0x000d0400, 0x000d0000, 0x000d0000, 0x000d4000, 0x08051001, 0x00000004, 0, 0, 0 };
+extern "C" void ShopMenuLists_InitStatics(void);
+#pragma force_active on
+__declspec(section ".ctors") static void (*const ShopMenuLists_InitStatics_ctor)(void) = ShopMenuLists_InitStatics;
+#pragma force_active reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void ShopMenuLists_InitStatics(void) {
+    lbl_1_data_164564.a = lbl_1_data_164544;
+    lbl_1_data_164564.b = lbl_1_data_164560;
+    lbl_1_data_164564.c = lbl_1_data_164550;
+}
+#pragma cplusplus reset
+
+extern void SaveJob_Open(void);
+extern void SaveJob_OpenForCheck(void);
+void *lbl_1_data_164588[30] = {
+    0, 0, (void *)ExtrasSave_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SaveJob_Update,
+    (void *)ExtrasSave_Release, (void *)ExtrasSave_Write, (void *)SaveJob_StartWrite, (void *)ExtrasSave_Read,
+    (void *)SaveJob_StartRead, (void *)fn_1_2EA5C, (void *)fn_1_2EA54, (void *)fn_1_2EA44, (void *)fn_1_2EA14,
+    (void *)fn_1_2EA0C, (void *)SaveJob_Open, (void *)ExtrasSave_Close, (void *)ExtrasSave_PackBuffer, (void *)ExtrasSave_OnWriteDone,
+    (void *)fn_1_2EA08, (void *)ExtrasSave_ClearBuffer, (void *)ExtrasSave_UnpackBuffer, (void *)fn_1_2EA00, (void *)SaveJob_OpenForCheck,
+    (void *)SaveJob_UpdateCheck, (void *)SaveJob_StartCheck, (void *)SaveJob_CancelCheck,
+    (void *)SaveJob_ResumeCheck, (void *)ExtrasSave_QueueWrite
+};

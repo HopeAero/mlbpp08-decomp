@@ -1,4 +1,4 @@
-/* Functions of src/game/ui/label_and_slides.c and src/game/ui/label_and_slides_2.c and src/game/ui/label_and_slides_3.c and src/game/ui/label_and_slides_4.c that other files use. */
+/* Functions of src/game/ui/label_and_slides.c and src/game/ui/text.c and src/game/ui/season_message.c and src/game/ui/label_and_slides_4.c that other files use. */
 #ifndef GAME_UI_LABEL_AND_SLIDES_H
 #define GAME_UI_LABEL_AND_SLIDES_H
 

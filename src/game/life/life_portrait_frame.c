@@ -1,4 +1,4 @@
-/* Functions from 0x0040942C to 0x00409C40 of ovl_main. */
+/* LifeCutIn, LifePortraitFrame and LifeText. Code from 0x40942C to 0x409C40 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

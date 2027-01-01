@@ -1,4 +1,4 @@
-/* Functions from 0x000D1544 to 0x000D967C of ovl_main, found by decomp-toolkit. */
+/* FileMap, FileList and FileSet. Code from 0xD6A00 to 0xD967C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

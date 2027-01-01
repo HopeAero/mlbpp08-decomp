@@ -1,4 +1,4 @@
-/* Functions from 0x000F3028 to 0x000F672C of ovl_main, found by decomp-toolkit. */
+/* OrderMenu and OrderMenuTab. Code from 0xF4540 to 0xF672C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/menu/types.h"

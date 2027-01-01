@@ -1,4 +1,4 @@
-/* Functions from 0x0047E368 to 0x0047E974 of ovl_main, found by decomp-toolkit. */
+/* LifeChildrenBox. Code from 0x47E368 to 0x47E98C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/screen.h"

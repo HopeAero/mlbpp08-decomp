@@ -1,4 +1,4 @@
-/* Functions from 0x0016FAE0 to 0x00170878 of ovl_main. */
+/* PlateBatterModel, PlateCatcherModel and BatModel. Code from 0x16FAE0 to 0x170878 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

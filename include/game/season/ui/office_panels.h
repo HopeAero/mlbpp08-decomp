@@ -1,4 +1,4 @@
-/* Functions of src/game/season/ui/office_panels.c and src/game/season/ui/office_panels_2.c and src/game/season/ui/office_panels_3.c and src/game/season/ui/office_panels_4.c that other files use. */
+/* Functions of src/game/season/ui/office_header.c and src/game/season/ui/office_actions.c and src/game/season/ui/office_calendar_actions.c and src/game/season/ui/office_division_standings.c that other files use. */
 #ifndef GAME_SEASON_UI_OFFICE_PANELS_H
 #define GAME_SEASON_UI_OFFICE_PANELS_H
 

@@ -1,4 +1,4 @@
-/* Functions from 0x004BF7EC to 0x004DC390 of ovl_main, found by decomp-toolkit. */
+/* LifeRivalMaker and Life. Code from 0x4BF7EC to 0x4BFC14 of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/task.h"

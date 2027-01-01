@@ -1,4 +1,4 @@
-/* Functions from 0x006F5510 to 0x007149EC of ovl_main, found by decomp-toolkit. */
+/* WrigleyField. Code from 0x6F5510 to 0x6F5FC0 of ovl_main. */
 #include "common.h"
 #include "game/stadium/types.h"
 #include "engine/2d/update_task.h"

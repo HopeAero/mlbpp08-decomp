@@ -1,4 +1,4 @@
-/* Functions from 0x00427708 to 0x00427F04 of ovl_main. */
+/* LifeContactMenu. Code from 0x427708 to 0x427F04 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/life/types.h"

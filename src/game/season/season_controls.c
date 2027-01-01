@@ -1,4 +1,4 @@
-/* Functions from 0x00604F98 to 0x0060656C of ovl_main. */
+/* StandingsTable, SeasonOptions and Lineup. Code from 0x604F98 to 0x606440 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

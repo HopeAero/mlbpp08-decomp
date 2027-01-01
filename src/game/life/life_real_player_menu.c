@@ -1,4 +1,4 @@
-/* Functions from 0x00413ED8 to 0x00415F60 of ovl_main. */
+/* LifeRealPlayerMenu, LifeBabyNameMenu and LifePracticeMenu. Code from 0x413ED8 to 0x415F60 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

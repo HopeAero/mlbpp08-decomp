@@ -1,4 +1,4 @@
-/* Functions from 0x000D96A4 to 0x000EBA14 of ovl_main, found by decomp-toolkit. */
+/* Mii and MiiHeadModel. Code from 0xDBAA4 to 0xDD218 of ovl_main. */
 #include "common.h"
 #include "game/mii/types.h"
 #include "engine/scene/node.h"

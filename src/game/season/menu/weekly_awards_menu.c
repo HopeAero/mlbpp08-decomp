@@ -1,4 +1,4 @@
-/* Functions from 0x0055C88C to 0x00573DB0 of ovl_main, found by decomp-toolkit. */
+/* WeeklyAwardsMenu. Code from 0x5701AC to 0x570780 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

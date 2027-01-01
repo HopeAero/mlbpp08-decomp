@@ -1,4 +1,4 @@
-/* Functions from 0x00621490 to 0x0062227C of ovl_main. */
+/* Retirement. Code from 0x621490 to 0x62227C of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/season/types.h"

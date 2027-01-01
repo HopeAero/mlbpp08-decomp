@@ -1,4 +1,4 @@
-/* Functions from 0x00704158 to 0x00704D18 of ovl_main. */
+/* Org01Stadium. Code from 0x704158 to 0x70424C of ovl_main. */
 #include "common.h"
 #include "engine/2d/update_task.h"
 #include "game/match/play_camera.h"

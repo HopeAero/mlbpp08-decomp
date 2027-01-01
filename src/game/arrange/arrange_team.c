@@ -1,4 +1,4 @@
-/* Functions from 0x0001F874 to 0x0002CE88 of ovl_main, found by decomp-toolkit. */
+/* Arrange, RankedPlayerList and RankedPlayer. Code from 0x260F8 to 0x2CF18 of ovl_main. */
 #include "common.h"
 #include "game/arrange/types.h"
 #include "engine/memory.h"

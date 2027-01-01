@@ -1,4 +1,4 @@
-/* Functions from 0x001B6D20 to 0x001B952C of ovl_main. */
+/* Label. Code from 0x1B6D20 to 0x1B750C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

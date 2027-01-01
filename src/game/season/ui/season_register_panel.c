@@ -1,4 +1,4 @@
-/* Functions from 0x006B5340 to 0x006C2B78 of ovl_main, found by decomp-toolkit. */
+/* SeasonRegisterPanel, SeasonRegisterPage and SeasonRegisterEntry. Code from 0x6C0EC0 to 0x6C2B78 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/season/types.h"

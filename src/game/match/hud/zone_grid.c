@@ -1,4 +1,4 @@
-/* Functions from 0x000654D4 to 0x0007451C of ovl_main, found by decomp-toolkit. */
+/* ZoneGrid. Code from 0x713B4 to 0x71F98 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"

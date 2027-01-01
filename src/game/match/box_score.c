@@ -1,4 +1,4 @@
-/* Functions from 0x001B024C to 0x001D7B94 of ovl_main, found by decomp-toolkit. */
+/* BoxScore, MatchResult and ResultSide. Code from 0x1B024C to 0x1B0D58 of ovl_main. */
 #include "common.h"
 #include "game/types.h"
 #include "game/match/types.h"
