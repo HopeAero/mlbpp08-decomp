@@ -1327,7 +1327,7 @@ Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0);
 s32 SaveTeamRow_Destroy(s32 arg0, int arg1);
 /* Prepares the screen that saves an Arrange team. */
 Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0) {
-    extern const f32 lbl_1_rodata_29C0[];
+    extern const f32 kSaveTeamLayout[];
     MenuScreen_Create(arg0);
     arg0->unk0 = lbl_1_data_3890;
     __construct_array((u8 *)arg0 + 0x2938, SaveTeamRow_Create, SaveTeamRow_Destroy, 0xC, 0xA);
@@ -1346,7 +1346,7 @@ Unk8003E330* SaveTeamMenu_Create(Unk8003E330* arg0) {
     ((SaveTeamMenu *)arg0)->unk2C3C = 0;
     ((SaveTeamMenu *)arg0)->unk2B90 = 0;
     ((SaveTeamMenu *)arg0)->unk2B94 = 0;
-    ((SaveTeamMenu *)arg0)->unk2B98 = lbl_1_rodata_29C0[0];
+    ((SaveTeamMenu *)arg0)->unk2B98 = kSaveTeamLayout[0];
     ((SaveTeamMenu *)arg0)->unk2C40 = 0;
     return arg0;
 }

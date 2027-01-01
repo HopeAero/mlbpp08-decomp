@@ -57,7 +57,7 @@ struct Obj36170 {
     Obj36170Sub sub;
 };
 #pragma cplusplus reset
-extern f32 lbl_1_rodata_29C0[];
+extern f32 kSaveTeamLayout[];
 
 #pragma dont_inline on
 
@@ -166,7 +166,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma opt_common_subs reset
 
 extern void *lbl_1_data_3890[];
-extern f32 lbl_1_rodata_29C0[18];
+extern f32 kSaveTeamLayout[18];
 
 const s32 lbl_1_rodata_2998[11] = { FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_save,
     FILE_env_arrange_teamflag, 0, 0x20EB20E4, 0x20EF20DE, 0x20E320E0, 0x20EDFFFF, 0 };
@@ -539,7 +539,7 @@ extern "C" s32 SaveTeamMenu_IsScrolling(Obj36170 *o) {
 /* Slides the list of players one line up. */
 extern "C" void SaveTeamMenu_ScrollUp(Obj36170 *o) {
     o->sub.vf28();
-    o->sub.vf10(8, lbl_1_rodata_29C0[0], o->rowHeight);
+    o->sub.vf10(8, kSaveTeamLayout[0], o->rowHeight);
     o->sub.vf18(o->buf);
     o->topRow--;
     ScrollBar_SetPosition((void *)o->scrollBar, o->topRow + 9, 0);
@@ -547,7 +547,7 @@ extern "C" void SaveTeamMenu_ScrollUp(Obj36170 *o) {
 /* Slides the list of players one line down. */
 extern "C" void SaveTeamMenu_ScrollDown(Obj36170 *o) {
     o->sub.vf28();
-    o->sub.vf10(8, lbl_1_rodata_29C0[0], -o->rowHeight);
+    o->sub.vf10(8, kSaveTeamLayout[0], -o->rowHeight);
     o->sub.vf18(o->buf);
     o->topRow++;
     ScrollBar_SetPosition((void *)o->scrollBar, o->topRow + 9, 0);

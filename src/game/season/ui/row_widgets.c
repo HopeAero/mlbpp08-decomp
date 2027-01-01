@@ -115,7 +115,7 @@ struct V595898 {
     virtual void vf48(); virtual void vf4C();
 };
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_3BF98[];
+extern const f32 kCellInitialValue[];
 extern void *lbl_1_data_14CF68[];
 void *RankNumber_Create(void *arg0);
 void *RankNumber_Create(void *arg0) {
@@ -825,7 +825,7 @@ extern "C" void *CellBoxList_DestroyBlock(void *arg0, s32 arg1) {
 #pragma scheduling 750
 void *CellBox_Create(void *arg0) {
     Pane_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_14CF68); *(s32 *)((char *)arg0 + 0xdc) = 0; *(s32 *)((char *)arg0 + 0xe0) = 0; *(float *)((char *)arg0 + 0xe4) = lbl_1_rodata_3BF98[0];
+    *(void **)arg0 = ((u8 *)lbl_1_data_14CF68); *(s32 *)((char *)arg0 + 0xdc) = 0; *(s32 *)((char *)arg0 + 0xe0) = 0; *(float *)((char *)arg0 + 0xe4) = kCellInitialValue[0];
     return arg0;
 }
 #pragma scheduling reset
@@ -1065,7 +1065,7 @@ extern "C" void SeasonAnimatedPicture_Draw(void *);
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-const f32 lbl_1_rodata_3BF98[2] = { 0, 0 };
+const f32 kCellInitialValue[2] = { 0, 0 };
 const f32 lbl_1_rodata_3BFA0[1] = { 30.0f };
 const f32 lbl_1_rodata_3BFA4[1] = { 24.0f };
 const f32 lbl_1_rodata_3BFA8[4] = { 0.0f, 50.0f, 100.0f, 1.0f };

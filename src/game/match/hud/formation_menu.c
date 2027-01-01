@@ -1656,7 +1656,6 @@ void Screen_AddHelpLabel(void *, s32, s32, s32);
 s32 Screen_GetLayer(void *, s32);
 void *TeamCell_CreateForMatch(void *, s32, s32, s32, f32, f32);
 s32 Match_GetControlMode(void);
-void *fn_1_9A84C(void *);
 s32 FormationMenu_GetTeamId(void *);
 u8 *Picture_GetData(void *);
 void Picture_SetPalettes(void *, void *);
