@@ -950,6 +950,7 @@ libs/MSL_C/file_io.c
 libs/MSL_C/mbstring.c
 libs/MSL_C/mem.c
 libs/MSL_C/rand.c
+libs/MetroTRK/__exception.s
 libs/MetroTRK/custconn/CircleBuffer.c
 libs/MetroTRK/custconn/cc_gdev.c
 libs/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c

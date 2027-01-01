@@ -6,6 +6,7 @@ __init_registers = .init:0x800041A8; // type:function size:0x90 scope:local
 __init_data = .init:0x80004238; // type:function size:0xA8 scope:local
 __init_hardware = .init:0x800042E0; // type:function size:0x24 scope:global
 __flush_cache = .init:0x80004304; // type:function size:0x34 scope:global
+gTRKInterruptVectorTable = .init:0x80004338; // type:function size:0x1F34 scope:global
 gTRKInterruptVectorTable = .init:0x80004338; // type:label scope:global
 memcpy = .init:0x8000626C; // type:function size:0x29C scope:global
 gTRKInterruptVectorTableEnd = .init:0x8000626C; // type:label scope:global
