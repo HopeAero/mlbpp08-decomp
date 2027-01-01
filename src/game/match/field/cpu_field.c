@@ -302,6 +302,7 @@ static f32 fieldTargetZ372358 = 0;
 static u8 fieldTargetActive372358 = 0;
 static u8 fieldTargetSet372358 = 0;
 static s8 fieldRunner375544 = 0; /* runner off his base, -1 when there is none */
+s32 lbl_1_bss_13540; /* nothing reads it; the next file starts 8 bytes further on, so something small was here */
 extern void Vec_Cross(void *, void *, void *);
 extern u8 CpuField_RollDive(void);
 extern s32 CpuField_ShouldDive(s32, f32);
