@@ -1312,34 +1312,38 @@ void *Life_GetGirlRecord(s32 arg0) { return (char *)gLifePlayer + arg0 * 4 + 0x6
 /* Gives the marks of the feats that already gave rank points. */
 u32 *Life_GetFeatFlags(void) { return (u32 *)((char *)gLifePlayer + 0x683C); }
 
-extern Fn4A2A60Obj gLifeNewPlayer;
+typedef union {
+    Fn4A2A60Obj fields;
+    u8 bytes[0xB0];
+} LifeNewPlayer;
+extern LifeNewPlayer gLifeNewPlayer;
 /* Gives the player being made to start MLB Life. */
 u8 *Life_GetNewPlayer(void) {
-    return (u8 *)&gLifeNewPlayer;
+    return gLifeNewPlayer.bytes;
 }
 
 extern void *memset(void *, int, unsigned long);
 /* Empties the player being made to start MLB Life. */
 void Life_ClearNewPlayer(void) {
-    memset(&gLifeNewPlayer, 0, 0xB0);
-    gLifeNewPlayer.a4C_16 = 3;
-    gLifeNewPlayer.a54_0 = 0xF6;
-    gLifeNewPlayer.a4C_19 = 3;
-    gLifeNewPlayer.a80_20 = 0x7C5;
-    gLifeNewPlayer.a84_0 = 1;
-    gLifeNewPlayer.a84_4 = 1;
-    gLifeNewPlayer.a5C_22 = 1;
+    memset(gLifeNewPlayer.bytes, 0, sizeof(gLifeNewPlayer.bytes));
+    gLifeNewPlayer.fields.a4C_16 = 3;
+    gLifeNewPlayer.fields.a54_0 = 0xF6;
+    gLifeNewPlayer.fields.a4C_19 = 3;
+    gLifeNewPlayer.fields.a80_20 = 0x7C5;
+    gLifeNewPlayer.fields.a84_0 = 1;
+    gLifeNewPlayer.fields.a84_4 = 1;
+    gLifeNewPlayer.fields.a5C_22 = 1;
     PackedPlayer_SetPitchType(&gLifeNewPlayer, 1, 1);
-    gLifeNewPlayer.a68_20 = 0;
-    gLifeNewPlayer.a6C_0 = 0;
-    gLifeNewPlayer.a6C_8 = 1;
-    gLifeNewPlayer.a6C_12 = 1;
-    gLifeNewPlayer.a6C_16 = 1;
-    gLifeNewPlayer.a6C_20 = 1;
-    gLifeNewPlayer.a78_6 = 0x50;
-    ((Flags4ADD94 *)&gLifeNewPlayer.pad60[1])->a78_14 = 0;
-    gLifeNewPlayer.a68_23 = 1;
-    ((Flags4ADD94 *)&gLifeNewPlayer.pad60[1])->a78_22 = 0;
+    gLifeNewPlayer.fields.a68_20 = 0;
+    gLifeNewPlayer.fields.a6C_0 = 0;
+    gLifeNewPlayer.fields.a6C_8 = 1;
+    gLifeNewPlayer.fields.a6C_12 = 1;
+    gLifeNewPlayer.fields.a6C_16 = 1;
+    gLifeNewPlayer.fields.a6C_20 = 1;
+    gLifeNewPlayer.fields.a78_6 = 0x50;
+    ((Flags4ADD94 *)&gLifeNewPlayer.fields.pad60[1])->a78_14 = 0;
+    gLifeNewPlayer.fields.a68_23 = 1;
+    ((Flags4ADD94 *)&gLifeNewPlayer.fields.pad60[1])->a78_22 = 0;
 }
 
 /* Gives the record of the wife or of a child. */
@@ -2163,4 +2167,4 @@ extern int Life_GetDayPitching();
 #pragma opt_propagation reset
 #pragma function_align reset
 
-Fn4A2A60Obj gLifeNewPlayer;
+LifeNewPlayer gLifeNewPlayer;

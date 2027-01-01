@@ -1540,6 +1540,7 @@ u32 __fwrite(u32 arg0, u32 arg1, s32 arg2, void *arg3);
 #pragma pop
 extern s32 __AID_Callback[2];
 
+#pragma force_active on
 /* ASSEMBLY: this function is written in assembly in the original library */
 /* text of mp8 */
 asm u32 TRKAccessFile(u32 command, u32 file_handle, u32* length_ptr, u8* buffer_ptr)
@@ -1575,3 +1576,4 @@ asm u32 TRKPositionFile(u32 command, u32 file_handle, u32* length_ptr, u8* buffe
     twi 31, r0, 0
     blr
 }
+#pragma force_active reset

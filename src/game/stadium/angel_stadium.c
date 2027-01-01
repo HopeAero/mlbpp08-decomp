@@ -504,5 +504,5 @@ void *lbl_1_data_165B90[46] = {
     (void *)AngelStadium_UpdateHomeRunCamera
 };
 void * gStadium[4];
-f32 lbl_1_bss_25740[4];
+__attribute__((aligned(16))) f32 lbl_1_bss_25740[4];
 s8 guard6FF95C;

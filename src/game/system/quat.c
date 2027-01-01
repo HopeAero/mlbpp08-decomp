@@ -323,7 +323,7 @@ void Quat_FromMatrix(void *out, void *__restrict from) {
 
 #pragma fp_contract reset
 
-Vec4f lbl_1_bss_90D0;
+__attribute__((aligned(16))) Vec4f lbl_1_bss_90D0;
 s8 lbl_1_bss_90C0;
 u32 lbl_1_bss_90B0[4];
 u32 lbl_1_bss_9030[32];

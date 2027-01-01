@@ -3397,7 +3397,7 @@ void fn_1_76652C(u8 *arg0) {
 __declspec(section ".data") const f32 lbl_1_data_16A3D8 = 0.45f;
 __declspec(section ".data") const f32 lbl_1_data_16A3DC = -10.0f;
 f32 lbl_1_data_16A3E0[2] = { 0.1f, 0.0f };
-s32 lbl_1_bss_25A10[1];
+s32 lbl_1_bss_25A10[1] = {0};
 __declspec(section ".data") const f32 lbl_1_bss_25A14;
 
 extern void MenuScreen_Refresh(void *);

@@ -21,6 +21,7 @@ extern u32 currentDirectory;
 
 OSThreadQueue __DVDThreadQueue;
 u32 __DVDLongFileNameFlag = 1;
+char sDvdfsFileName[] = "dvdfs.c";
 #define entryIsDir(i)   (((FstStart[i].isDirAndStringOff & 0xFF000000) == 0) ? FALSE : TRUE)
 #define stringOff(i)    (FstStart[i].isDirAndStringOff & 0x00FFFFFF)
 #define parentDir(i)    (FstStart[i].parentOrPosition)
@@ -120,7 +121,7 @@ s32 DVDConvertPathToEntrynum(const char* pathPtr) {
             }
 
             if (illegal) {
-                OSPanic(__FILE__, 0x1BB, "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be removed soon\n", origPathPtr);
+                OSPanic(sDvdfsFileName, 0x1BB, "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory or file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be removed soon\n", origPathPtr);
             }
         }
         else {
@@ -256,11 +257,11 @@ static void cbForReadAsync(s32 result, DVDCommandBlock* block);
 
 BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCallback callback, s32 prio) {
     if (!((0 <= offset) && (offset <= fileInfo->length))) {
-        OSPanic(__FILE__, 0x337, "DVDReadAsync(): specified area is out of the file  ");
+        OSPanic(sDvdfsFileName, 0x337, "DVDReadAsync(): specified area is out of the file  ");
     }
 
     if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
-        OSPanic(__FILE__, 0x33D, "DVDReadAsync(): specified area is out of the file  ");
+        OSPanic(sDvdfsFileName, 0x33D, "DVDReadAsync(): specified area is out of the file  ");
     }
 
     fileInfo->callback = callback;
@@ -284,11 +285,11 @@ s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 p
     s32 state, retVal;
 
     if (!((0 <= offset) && (offset <= fileInfo->length))) {
-        OSPanic(__FILE__, 0x37D, "DVDRead(): specified area is out of the file  ");
+        OSPanic(sDvdfsFileName, 0x37D, "DVDRead(): specified area is out of the file  ");
     }
 
     if (!((0 <= offset + length) && (offset + length < fileInfo->length + 32))) {
-         OSPanic(__FILE__, 0x383, "DVDRead(): specified area is out of the file  ");
+         OSPanic(sDvdfsFileName, 0x383, "DVDRead(): specified area is out of the file  ");
     }
 
     block = &fileInfo->cb;
