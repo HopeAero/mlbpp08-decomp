@@ -137,8 +137,8 @@ extern s32 CharacterEffects_IsPlaying(void *);
 extern void SeasonAnimatedPicture_PlacePicture(void *, s32, s32, s32);
 extern f32 lbl_1_data_145B00[];
 extern s32 lbl_1_data_145B08[2];
-extern f32 TimedValue_GetCurrentValue(void);
-extern void Pane_SetScaleXY(f32, f32);
+extern f32 TimedValue_GetCurrentValue(void *);
+extern void Pane_SetScaleXY(void *, f32, f32);
 extern void *lbl_1_data_145BFC[];
 s32 SeasonAnimatedPicture_GetPlaceIndex(void *);
 typedef struct { void *vt; s32 a; u8 sub[0x1ADC]; s32 f1AE4, f1AE8, f1AEC; } Obj53CFB4;
@@ -534,10 +534,8 @@ void *SeasonAnimatedPicture_GetPicture(void *arg0) {
 
 void SeasonPulseEffect_ApplyAnimatedScale(void *arg0) {
     f32 f;
-    SeasonAnimatedPicture_GetTimer(arg0);
-    f = TimedValue_GetCurrentValue();
-    SeasonAnimatedPicture_GetPicture(arg0);
-    Pane_SetScaleXY(f, f);
+    f = TimedValue_GetCurrentValue((void *)SeasonAnimatedPicture_GetTimer(arg0));
+    Pane_SetScaleXY((void *)SeasonAnimatedPicture_GetPicture(arg0), f, f);
 }
 
 void SeasonPulseEffect_PlaceSelectedArtwork(void *arg0) {

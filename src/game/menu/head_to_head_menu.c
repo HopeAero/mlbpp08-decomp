@@ -1016,7 +1016,7 @@ typedef struct Point54E { f32 x, y, z, w; } Point54E __attribute__((aligned(16))
 extern "C" void *Math_SetPoint(void *, f32, f32);
 struct ScreenSize54E : Point54E {
     ScreenSize54E(f32 width, f32 height) { Math_SetPoint(this, width, height); }
-};
+} __attribute__((aligned(16)));
 #pragma cplusplus reset
 extern struct ScreenSize54E lbl_1_bss_1E9F0;
 extern "C" {

@@ -1492,6 +1492,17 @@ void *GrowthValuesTree_Insert(void *arg0, void *arg1, void *arg2)
     return node;
 }
 
+void GrowthValuesTree_FreeNodes(void *, Node_682 *);
+/* Empties the tree. */
+void GrowthValuesTree_Clear(void *arg0) {
+    s32 *p = (s32 *)arg0;
+    if (p[0] != 0) {
+        GrowthValuesTree_FreeNodes(arg0, (void *)p[0]);
+        p[0] = 0;
+        p[1] = 0;
+    }
+}
+
 void *GrowthValuesTree_Find(void *arg0, void *key) {
     D8008_Tree *tree = (D8008_Tree *)arg0;
     u8 *node = (u8 *)tree->root;
@@ -1622,15 +1633,6 @@ void GrowthValuesTree_FreeNodes(void *tree, Node_682 *node)
         GrowthValuesTree_FreeNodes(tree, node->unk154);
     }
     Memory_Delete(node);
-}
-
-void GrowthValuesTree_Clear(void *arg0) {
-    s32 *p = (s32 *)arg0;
-    if (p[0] != 0) {
-        GrowthValuesTree_FreeNodes(arg0, (void *)p[0]);
-        p[0] = 0;
-        p[1] = 0;
-    }
 }
 
 void GrowthValuesTree_Remove(void *, int);
@@ -1776,4 +1778,3 @@ void *lbl_1_data_15DF58[18] = {
 };
 void *lbl_1_data_15DFA0[3] = { 0, 0, (void *)GrowthSource_Destroy };
 void *lbl_1_data_15DFAC[3] = { 0, 0, (void *)GrowthValuesMap_Destroy };
-s32 lbl_1_bss_22958[28];
