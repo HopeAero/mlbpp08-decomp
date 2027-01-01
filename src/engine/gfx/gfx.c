@@ -78,18 +78,38 @@ void *memset(void *, int, unsigned long);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern void KPADSetPosParam(void*, f32, f32);
-extern void KPADSetHoriParam(void*, f32, f32);
-extern void KPADSetDistParam(void*, f32, f32);
-extern void KPADSetAccParam(void*, f32, f32);
+extern void KPADSetPosParam(s32, f32, f32);
+extern void KPADSetHoriParam(s32, f32, f32);
+extern void KPADSetDistParam(s32, f32, f32);
+extern void KPADSetAccParam(s32, f32, f32);
 extern void* memset(void*, int, u32);
 extern void *lbl_80155CF0[];
 extern Unk8003E330* Pad_Create(Unk8003E330*);
 
+/* A rumble pattern: levels and how long each one lasts. */
+typedef struct RumbleStep { s32 wait; f32 level; } RumbleStep;
+typedef struct RumblePattern { u32 flags; RumbleStep *steps; } RumblePattern;
+
+/* The remote of one player. */
+typedef struct Remote {
+    /* 00 */ void **vtbl;
+    /* 04 */ s32 chan;
+    /* 08 */ u8 paused;          /* the rumble */
+    /* 0C */ s32 rumbleKind;     /* number given to Remote_StartRumble; -1 when the pattern came from outside */
+    /* 10 */ u8 pad10[4];
+    /* 14 */ s32 historySize;    /* pad states kept */
+    /* 18 */ u8 pad18[0x5C];
+    /* 74 */ void *history;
+    /* 78 */ u8 pad78[4];
+    /* 7C */ RumblePattern *script;
+    /* 80 */ s32 pos;
+    /* 84 */ s32 timer;
+} Remote;
+
 void* Remote_Create(void* arg0) {
     void* result = arg0;
     Pad_Create(result);
-    M2C_FIELD(result, void**, 0) = ((u8 *)lbl_80155CF0);
+    *(void ***)result = lbl_80155CF0;
     return result;
 }
 
@@ -103,22 +123,22 @@ s32 Remote_Destroy(s32 arg0, int arg1) {
 }
 
 /* Sets the remote's KPAD smoothing parameters and allocates a history of `count` pad states. */
-s32 Remote_Init(void *arg0, s32 arg1) {
+s32 Remote_Init(Remote *arg0, s32 arg1) {
     s32 size;
     void *buffer;
     s32 result;
     if (arg1 <= 0) {
         result = 0;
     } else {
-        KPADSetPosParam(M2C_FIELD(arg0, void **, 4), 0.1f, 0.9f);
-        KPADSetHoriParam(M2C_FIELD(arg0, void **, 4), 0.1f, 0.9f);
-        KPADSetDistParam(M2C_FIELD(arg0, void **, 4), 0.1f, 0.9f);
-        KPADSetAccParam(M2C_FIELD(arg0, void **, 4), 0.1f, 0.9f);
+        KPADSetPosParam(arg0->chan, 0.1f, 0.9f);
+        KPADSetHoriParam(arg0->chan, 0.1f, 0.9f);
+        KPADSetDistParam(arg0->chan, 0.1f, 0.9f);
+        KPADSetAccParam(arg0->chan, 0.1f, 0.9f);
         size = arg1 << 5;
         buffer = Memory_NewArray(size);
-        M2C_FIELD(arg0, void **, 0x74) = buffer;
+        arg0->history = buffer;
         memset(buffer, 0, size);
-        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        arg0->historySize = arg1;
         result = 1;
     }
     return result;
@@ -198,11 +218,11 @@ s32 Remote_IsKnownDevice(Unk8003E330 *arg0) {
     return result != 4;
 }
 
-void Remote_StartRumble(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x7C) = fn_80010CC0(arg1);
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+void Remote_StartRumble(Remote *arg0, s32 arg1) {
+    arg0->rumbleKind = arg1;
+    arg0->script = (RumblePattern *)fn_80010CC0(arg1);
+    arg0->pos = 0;
+    arg0->timer = 0;
 }
 
 #pragma cplusplus on
@@ -212,15 +232,12 @@ extern "C" void Remote_StartRumblePattern(VBase5C* arg0, s32 arg1) {
         arg0->v5C(0);
         return;
     }
-    M2C_FIELD(arg0, s32*, 0xC) = -1;
-    M2C_FIELD(arg0, s32*, 0x7C) = arg1;
-    M2C_FIELD(arg0, s32*, 0x80) = 0;
-    M2C_FIELD(arg0, s32*, 0x84) = 0;
+    ((Remote *)arg0)->rumbleKind = -1;
+    ((Remote *)arg0)->script = (RumblePattern *)arg1;
+    ((Remote *)arg0)->pos = 0;
+    ((Remote *)arg0)->timer = 0;
 }
 #pragma cplusplus on
-typedef struct Step_80041F7C { s32 wait; f32 level; } Step_80041F7C;
-typedef struct Script_80041F7C { u32 flags; Step_80041F7C *steps; } Script_80041F7C;
-typedef struct Obj_80041F7C { u8 pad0[4]; s32 chan; u8 paused; u8 pad9[0x7C - 9]; Script_80041F7C *script; s32 pos; s32 timer; } Obj_80041F7C;
 extern "C" { u8 *Pad_GetManager(Unk8003E330 *); s32 PadManager_IsMotorEnabled(void); void WPADControlMotor(s32, s32); }
 static inline s32 Mode_80041F7C(u8 *p, s32 chan) {
     switch ((p + chan * 2112)[1788]) {
@@ -234,7 +251,7 @@ static inline s32 Mode_80041F7C(u8 *p, s32 chan) {
         return 4;
     }
 }
-static inline void Stop_80041F7C(Obj_80041F7C *o) {
+static inline void Stop_80041F7C(Remote *o) {
     if (o->script != 0) {
         o->script = 0;
         WPADControlMotor(o->chan, 0);
@@ -395,8 +412,8 @@ extern "C" void Remote_Update(void *arg0) {
 #pragma cplusplus reset
 
 extern "C" void Remote_UpdateRumble(void *arg0) {
-    Obj_80041F7C *o = (Obj_80041F7C *)arg0;
-    Step_80041F7C *step;
+    Remote *o = (Remote *)arg0;
+    RumbleStep *step;
 
     if (o->paused == 0) {
         Stop_80041F7C(o);
@@ -532,7 +549,7 @@ void DisplayListBuffer_Release(Unk800423CC *arg0) {
 }
 
 s32 DisplayListBuffer_GetSize(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((Unk800423CC *)arg0)->size;
 }
 
 s32 DisplayListBuffer_GetWriteCursor(Unk800423CC *arg0) {

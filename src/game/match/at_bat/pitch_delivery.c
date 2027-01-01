@@ -185,7 +185,7 @@ void Pitch_ScatterTarget(f32 control) {
     f32 miss;
     f32 spread = 0.0f;
     f32 dx, dist, dy, angle;
-    f32 tired;
+    f32 controlLoss;
     miss = 0.75f - 0.25f * PITCH_F32(0x37700) + (3.0f + PITCH_F32(0x376FC)) * PITCH_F32(0x37708);
     miss *= 1.5f;
     spread += 0.75f * (1.0f - control);
@@ -198,11 +198,11 @@ void Pitch_ScatterTarget(f32 control) {
     dx = Math_GetAbsoluteFloat(PITCH_F32(0x376D0));
     dy = Math_GetAbsoluteFloat(PITCH_F32(0x376D4) - 10.26739f);
     spread += 0.1f * Math_Sqrt(Math_Square(dx) + Math_Square(dy) / (Math_Square(10.5f) + Math_Square(11.9f)));
-    tired = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
+    controlLoss = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
     if (gMatch->unk6C8 != 0) {
-        spread += tired * (0.8f * (u32)(4 - (gMatch->cpuPitchLevel <= 4 ? gMatch->cpuPitchLevel : 4)));
+        spread += controlLoss * (0.8f * (u32)(4 - (gMatch->cpuPitchLevel <= 4 ? gMatch->cpuPitchLevel : 4)));
     } else {
-        spread += 3.0f * tired;
+        spread += 3.0f * controlLoss;
     }
     angle = 0.0062831854f * (Rand_GetUpTo(1001) - 500);
     dist = (miss + spread) * Math_Sqrt((Rand_GetUpTo(601) + Rand_GetUpTo(401)) / 1000.0f);
@@ -222,8 +222,8 @@ extern s32 Trait_CalcFieldingMorale(void);
 static const f32 s_formBonus[5] = { -0.03f, -0.005f, 0.0f, 0.005f, 0.015f };
 f32 Pitch_CalcControlChance(void) {
     f32 chance = 1.0f;
-    s32 lead = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
-    s32 stamina = (s32)PITCH_F32(0x376F8);
+    s32 stamina = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
+    s32 control = (s32)PITCH_F32(0x376F8);
     u32 kind = gAtBat[0x37711];
     if (kind == 0x1C) {
         kind = Player_GetOwnPitchType(PITCHER);
@@ -276,22 +276,22 @@ f32 Pitch_CalcControlChance(void) {
             chance -= 0.1f;
             break;
     }
-    if (lead < -30) {
+    if (stamina < -30) {
         chance -= 0.1f;
     }
     chance -= 0.05f;
-    if (stamina < 0) {
+    if (control < 0) {
         chance += 0.0f;
-    } else if (stamina < 255) {
-        chance += 0.00039215687f * stamina;
+    } else if (control < 255) {
+        chance += 0.00039215687f * control;
     } else {
         chance += 0.1f;
     }
     if (gAtBat[0x37713] == 3) {
         return Math_ClampFloat(0.67f, chance, 0.82f);
-    } else if (lead < -30) {
+    } else if (stamina < -30) {
         return Math_ClampFloat(0.67f, chance, 0.82f);
-    } else if (lead < 0) {
+    } else if (stamina < 0) {
         return Math_ClampFloat(0.8f, chance, 0.95f);
     } else {
         return Math_ClampFloat(0.84f, chance, 0.99f);
@@ -305,7 +305,7 @@ extern s32 Trait_IsLostWinActive(void);
 extern s32 Pitcher_IsFielderPitching(void);
 extern f32 Pitch_CalcControlChance(void);
 void Pitch_RollArrivalPoint(void) {
-    s32 stamina = (s32)PITCH_F32(0x376F8);
+    s32 control = (s32)PITCH_F32(0x376F8);
     f32 chance = Pitch_CalcControlChance();
     f32 left, right, outside;
     s32 span;
@@ -350,7 +350,7 @@ void Pitch_RollArrivalPoint(void) {
             gAtBat[0x37715] |= 2;
             PITCH_F32(0x37750) = PITCH_F32(0x376D0);
             PITCH_F32(0x37754) = PITCH_F32(0x376D4);
-            span = (240 - stamina) / 4;
+            span = (240 - control) / 4;
             if (span > 36) {
                 span = 36;
             }

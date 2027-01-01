@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void CpuPitch_PrepareQuickPlay(void);
+void CpuPitch_Prepare(void);
 void CpuPitch_WaitToThrow(void);
 void CpuPitch_PressButtons(void);
 s32 CpuPitch_PickPickoffBase(void);

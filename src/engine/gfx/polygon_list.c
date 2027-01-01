@@ -1,5 +1,6 @@
 /* Functions from 0x80053CB0 to 0x80054344, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/memory.h"
 #include "engine/gfx/camera.h"
 
@@ -18,12 +19,6 @@ typedef struct {
     void *vtable;
 } Unk80053CB0;
 
-typedef struct Unk80053FE8Flags {
-    u8 unk0 : 1;
-    u8 enabled : 1;
-    u8 rest : 6;
-} Unk80053FE8Flags;
-
 #pragma cplusplus on
 class Unk80053FE8Element {
 public:
@@ -36,7 +31,7 @@ extern u8 gPolygonListTypeTag[8];
 extern u8 lbl_801567A8[64];
 int PolygonRender_QueryType(int, void *, int *);
 void *PolygonRender_Destroy(void *, s32);
-void __destroy_new_array(s32, void *);
+void __destroy_new_array(void *, void *);
 void *Polygon_Destroy(void *, s32);
 extern void *lbl_801567E8[];
 #pragma optimize_for_size on
@@ -203,20 +198,20 @@ extern "C" void *PolygonList_New(s32 arg0, s32 arg1) {
     s32 count = 1;
     s32 size;
     void *array;
-    void *obj;
+    PolygonList *obj;
     if (arg0 > 0) count = arg0;
     size = count + 1;
     array = __construct_new_array(Memory_NewArray(size * 0xE0 + 0x10), (void (*)(void *))Polygon_Create, Polygon_Destroy, 0xE0, size);
     if (array == NULL) return NULL;
-    obj = Memory_New(0x24);
-    if (obj != NULL) obj = PolygonList_Create(obj);
+    obj = (PolygonList *)Memory_New(sizeof(PolygonList));
+    if (obj != NULL) obj = (PolygonList *)PolygonList_Create(obj);
     if (obj != NULL) {
-        M2C_FIELD(obj, Unk80053FE8Flags *, 0x20).enabled = arg1;
-        M2C_FIELD(obj, u8 *, 4) = 1;
-        M2C_FIELD(obj, s32 *, 8) += 1;
-        M2C_FIELD(obj, s32 *, 0x18) = count;
-        M2C_FIELD(obj, void **, 0x1C) = array;
-        M2C_FIELD(obj, s32 *, 0x14) = 0;
+        obj->enabled = arg1;
+        obj->counted = 1;
+        obj->refCount += 1;
+        obj->capacity = count;
+        obj->polygons = array;
+        obj->count = 0;
     } else if (array != NULL) {
         if (array != NULL) ((Unk80053FE8Element *)array)->destroy(1);
     }
@@ -231,12 +226,12 @@ int PolygonList_TryCast(int arg0, void *arg1, int *arg2) {
     return PolygonRender_QueryType(arg0, arg1, arg2);
 }
 
-void *PolygonList_Destroy(void *arg0, s32 arg1) {
+void *PolygonList_Destroy(PolygonList *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = lbl_801567A8;
-        if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-            __destroy_new_array(M2C_FIELD(arg0, s32 *, 0x1C), Polygon_Destroy);
-            M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+        arg0->vtbl = lbl_801567A8;
+        if (arg0->polygons != 0) {
+            __destroy_new_array(arg0->polygons, Polygon_Destroy);
+            arg0->polygons = 0;
         }
         PolygonRender_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

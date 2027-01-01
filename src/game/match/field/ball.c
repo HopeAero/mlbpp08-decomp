@@ -243,10 +243,10 @@ static inline void setFielderHead(s32 i, u32 way) {
 extern "C" {
 void Ball_UpdateRelease(void); void Ball_UpdateFlight(void); void Ball_UpdateRoll(void); void Ball_UpdatePickup(void); void Ball_UpdateHeld(void); void fn_1_34A9C8(void); void Ball_UpdateInGlove(void);
 f32 gHitFlightRates = 0.0046f;
-f32 lbl_1_data_126404 = 0.00465f;
-f32 lbl_1_data_126408 = 0.0048f;
-f32 lbl_1_data_12640C = 0.0042f;
-f32 lbl_1_data_126410 = 0.994f;
+f32 gBouncedGravity = 0.00465f;
+f32 gRisingGravity = 0.0048f;
+f32 gFallingGravity = 0.0042f;
+f32 gRisingDrag = 0.994f;
 f32 gThrowAirDrag = 0.997f;
 f32 gBounceSpeedScale = 1.0f;
 f32 gBounceHeightScale = 1.0f;
@@ -269,9 +269,9 @@ void Ball_StartPlay(u8 bend) {
 void Ball_SetGravityScale(f32 scale) {
     f32 slow;
     gHitFlightRates = 0.0046f * scale;
-    lbl_1_data_126404 = 0.00465f * scale;
-    lbl_1_data_126408 = 0.0048f * scale;
-    lbl_1_data_12640C = 0.0042f * scale;
+    gBouncedGravity = 0.00465f * scale;
+    gRisingGravity = 0.0048f * scale;
+    gFallingGravity = 0.0042f * scale;
     slow = 0.994f;
     slow = 0.997f;
 }
@@ -297,7 +297,7 @@ void Ball_CalcSpeedAndDistances(void) {
     field->toBase[2] = Math_GetDistance(field->ballX, field->ballZ, 0.0f, -38.8f);
     field->toBase[3] = Math_GetDistance(field->ballX, field->ballZ, -19.4f, -19.4f);
     field->toBase[4] = field->toBase[0];
-    if (field->throwTime == 0) {
+    if (field->groundTouches == 0) {
         field->spinStep = -(6.0f * field->speed);
     } else {
         field->spinStep = 6.0f * field->speed;
@@ -370,7 +370,7 @@ void Ball_LaunchFromBat(u8 bend) {
     gLowHitPushX = 0.0f;
     gLowHitPushZ = 0.0f;
     if (STICK(0x3767E) <= 10) {
-        field->throwTime = 1;
+        field->groundTouches = 1;
         s16 up = STICK(0x3767E);
         if (up >= -90 && STICK(0x37680) >= -50 && STICK(0x37680) <= 50) {
             f32 drag = (10.0f - (f32)up) / 1000.0f;
@@ -379,7 +379,7 @@ void Ball_LaunchFromBat(u8 bend) {
             gLowHitPushZ *= -drag;
         }
     } else {
-        field->throwTime = 0;
+        field->groundTouches = 0;
     }
     field->visible = 1;
     field->mode = 1;
@@ -501,12 +501,12 @@ static inline void blow(void) {
 static inline void fall(void) {
     if (field->thrown) {
         field->ballVy -= 0.0027222f;
-    } else if (field->throwTime) {
-        field->ballVy -= lbl_1_data_126404;
+    } else if (field->groundTouches) {
+        field->ballVy -= gBouncedGravity;
     } else if (field->ballVy > 0.0f) {
-        field->ballVy -= lbl_1_data_126408;
+        field->ballVy -= gRisingGravity;
     } else {
-        field->ballVy -= lbl_1_data_12640C;
+        field->ballVy -= gFallingGravity;
     }
 }
 /* A ball that hardly bounces starts to roll. */
@@ -697,7 +697,7 @@ void Ball_HandleOverthrow(void) {
 void Ball_KnockFromGlove(void) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->throwTime = 0;
+    field->groundTouches = 0;
     field->unk2FB7 = 0;
     if (Rand_Get() & 1) {
         field->ballVx = 0.02f;
@@ -1411,7 +1411,7 @@ void Ball_ThrowToBase(u8 base) {
     s32 wait;
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->throwTime = 0;
+    field->groundTouches = 0;
     field->unk2FB7 = 0;
     switch (field->throwKind26) {
     case 2:
@@ -1496,7 +1496,7 @@ void Ball_ThrowToBase(u8 base) {
 void Ball_ThrowIntoStands(u8 base) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->throwTime = 0;
+    field->groundTouches = 0;
     field->unk2FB7 = 0;
     Play_MoveBallToHand();
     Ball_AimAtPoint(field->thrower->arm, 0.4f, 71.0f, -91.0f);
@@ -1512,7 +1512,7 @@ void Ball_ThrowIntoStands(u8 base) {
 void Ball_TossAfterLastOut(u8 base) {
     field->unk2FB8 = 0;
     field->unk2FBA = 0;
-    field->throwTime = 0;
+    field->groundTouches = 0;
     field->unk2FB7 = 0;
     Play_MoveBallToHand();
     Ball_AimAtPoint(field->thrower->arm, 0.15f, 22.0f, -13.0f);
@@ -2175,7 +2175,7 @@ f32 lbl_1_data_126608 = 0.996f;
 f32 lbl_1_data_12660C = 0.995f;
 s32 lbl_1_data_126610 = 20;
 f32 lbl_1_data_126614 = 0.9937f;
-f32 lbl_1_data_126618 = 0.9941f;
+f32 gFallingDrag = 0.9941f;
 /* The first bounce: where the bat met the ball decides how the ground changes its way. */
 void Ball_ApplyFirstBounceSpin(void) {
     u8 *hit = gAtBat;
@@ -2254,7 +2254,7 @@ void Ball_TouchGround(void) {
     u32 hit;
     if (field->outOfSight) {
         field->bounces++;
-        field->throwTime++;
+        field->groundTouches++;
         return;
     }
     gBallProbe.x = 10.26739f * (field->ballX + field->ballVx);
@@ -2275,7 +2275,7 @@ void Ball_TouchGround(void) {
     Ball_ApplyGroundBounce(hit);
     field->ballY = 0.08f;
     field->bounces++;
-    field->throwTime++;
+    field->groundTouches++;
 }
 
 static inline void bounceKeep(f32 rate, f32 height) {
@@ -2315,7 +2315,7 @@ void Ball_ApplyGroundBounce(u32 ground) {
     } else {
         bounceKeep(0.91f, 0.38f);
     }
-    if (field->throwTime) {
+    if (field->groundTouches) {
         if (field->bounces == 0) {
             field->ballVx += gLowHitPushX;
             field->ballVz += gLowHitPushZ;
@@ -2395,9 +2395,9 @@ void Ball_ApplyAirDrag(void) {
         field->spin--;
     } else if ((gAtBat[0x375D3] & 8) && (gAtBat[0x375D3] & 3)) {
         if (field->ballVy > 0.0f) {
-            field->ballVx *= lbl_1_data_126410;
-            field->ballVz *= lbl_1_data_126410;
-            field->ballVy *= lbl_1_data_126410;
+            field->ballVx *= gRisingDrag;
+            field->ballVz *= gRisingDrag;
+            field->ballVy *= gRisingDrag;
         } else if (Pitch_GetFinalStep(0) <= 5 && Bat_GetHitSector() <= 1) {
             dragBoth(0.9943f, 0.9938f);
         } else if (Trait_IsSprayHitterActive() && Bat_GetHitSector() >= 2) {
@@ -2405,17 +2405,17 @@ void Ball_ApplyAirDrag(void) {
         } else if (Bat_GetHitSector() >= 3) {
             drag(lbl_1_data_126614);
         } else {
-            field->ballVx *= lbl_1_data_126410;
-            field->ballVz *= lbl_1_data_126410;
-            field->ballVy *= lbl_1_data_126410;
+            field->ballVx *= gRisingDrag;
+            field->ballVz *= gRisingDrag;
+            field->ballVy *= gRisingDrag;
         }
     } else if (field->ballVy > 0.0f) {
-        field->ballVx *= lbl_1_data_126410;
-        field->ballVz *= lbl_1_data_126410;
-        field->ballVy *= lbl_1_data_126410;
+        field->ballVx *= gRisingDrag;
+        field->ballVz *= gRisingDrag;
+        field->ballVy *= gRisingDrag;
     } else {
         f32 vx = field->ballVx;
-        f32 rate = lbl_1_data_126618;
+        f32 rate = gFallingDrag;
         field->ballVx = vx * rate;
         field->ballVz *= rate;
         field->ballVy *= 0.9938f;
@@ -2680,7 +2680,7 @@ void Ball_PredictNextFrames(void) {
     vy = field->ballVy;
     mode = field->mode;
     step = field->step;
-    groundTouches = field->throwTime;
+    groundTouches = field->groundTouches;
     unk1FF = field->unk1FF;
     bounces = field->bounces;
     time = field->time;
@@ -2715,7 +2715,7 @@ void Ball_PredictNextFrames(void) {
     field->ballVy = vy;
     field->mode = mode;
     field->step = step;
-    field->throwTime = groundTouches;
+    field->groundTouches = groundTouches;
     field->unk1FF = unk1FF;
     field->bounces = bounces;
     field->time = time;

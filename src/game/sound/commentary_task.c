@@ -91,8 +91,8 @@ extern u32 Player_GetPitchType(void *, u8);
 
 #pragma peephole reset
 typedef struct Condition266FA8 {
-    s16 energy;
-    u16 thrown;
+    s16 stamina;
+    u16 warmUp;
 } Condition266FA8;
 #define PITCHER_266FA8 ((Pitcher266FA8 *)gAtBat)
 extern u8 Player_GetPitchSpeed(void *);
@@ -138,13 +138,13 @@ void Pitcher_CalcPitchAbilities(void) {
     }
 
     if ((*(u32 *)(gGameState + 0x14C) >> 6) & 1) {
-        s32 thrown = condition->thrown;
-        if (thrown < 1000) {
-            loss = (1000 - thrown) / 1000.0f;
-        } else if (thrown < 1200) {
+        s32 warmUp = condition->warmUp;
+        if (warmUp < 1000) {
+            loss = (1000 - warmUp) / 1000.0f;
+        } else if (warmUp < 1200) {
             loss = 0.0f;
         } else {
-            loss = 0.2f + 0.6f * (thrown - 1200) / 200.0f;
+            loss = 0.2f + 0.6f * (warmUp - 1200) / 200.0f;
         }
         speed -= 10.0f * (speed - 80.0f) / 80.0f * loss;
         control -= 80.0f * loss;
@@ -170,14 +170,14 @@ void Pitcher_CalcPitchAbilities(void) {
         }
     }
 
-    if (PITCHER_266FA8->pressure == 3 || condition->energy <= 0) {
-        s32 energy = condition->energy;
+    if (PITCHER_266FA8->pressure == 3 || condition->stamina <= 0) {
+        s32 stamina = condition->stamina;
         if (PITCHER_266FA8->pressure == 3) {
             loss = 1.0f;
-        } else if (energy <= -50) {
+        } else if (stamina <= -50) {
             loss = 1.0f;
         } else {
-            loss = -energy / 50.0f;
+            loss = -stamina / 50.0f;
         }
         speed -= 15.0f * (speed - 80.0f) / 80.0f * loss;
         control -= 120.0f * loss;

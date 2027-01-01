@@ -107,11 +107,11 @@ f32 lbl_1_data_131F80[5][2] = {
     {-18.9f, -19.4f},
     {0.0f, -0.2f},
 };
-f32 lbl_1_data_131FA8[8] = {
+f32 gPaceFactors[8] = {
     1.0f, 0.88f, 0.68f, 0.43f, 0.2f, 0.15f, 0.125f, 0.0f,
 };
 u8 gFramesToFullSpeed[16] = {44, 43, 42, 40, 38, 37, 35, 34, 32, 31, 29, 28, 26, 25, 23, 22};
-u8 lbl_1_data_131FD8[16] = {23, 22, 21, 20, 19, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7};
+u8 gFramesToSecondPace[16] = {23, 22, 21, 20, 19, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7};
 f32 gLegSpeeds[32] = {
     0.129f, 0.13f, 0.131f, 0.132f, 0.1335f, 0.1345f, 0.136f, 0.137f,
     0.1385f, 0.1395f, 0.141f, 0.142f, 0.1435f, 0.1445f, 0.146f, 0.147f,
@@ -218,7 +218,7 @@ static inline s32 canPickUp(FieldPlay *f, s32 i) {
     if (f->held || f->outOfField) {
         return 0;
     }
-    if (f->thrown && f->throwTime < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
+    if (f->thrown && f->groundTouches < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
         return 0;
     }
     grounder = f->hitFence;
@@ -1794,7 +1794,7 @@ void Fielder_CalcSpeed(s32 i, u32 dir) {
     {
         speed = legs_3F7ADC(i);
         if (!way) {
-            if ((u32)f->fielder[i].runTime < lbl_1_data_131FD8[speed]) {
+            if ((u32)f->fielder[i].runTime < gFramesToSecondPace[speed]) {
                 way = 2;
             } else if ((u32)f->fielder[i].runTime < gFramesToFullSpeed[speed]) {
                 way = 1;
@@ -1817,7 +1817,7 @@ void Fielder_CalcSpeed(s32 i, u32 dir) {
         f->fielder[i].gait = 0;
         break;
     }
-    lbl_1_bss_13678 = field->fielder[i].legs > 0xF ? gLegSpeeds[15] * lbl_1_data_131FA8[way] : lbl_1_data_131FA8[(u8)way] * gLegSpeeds[field->fielder[i].legs];
+    lbl_1_bss_13678 = field->fielder[i].legs > 0xF ? gLegSpeeds[15] * gPaceFactors[way] : gPaceFactors[(u8)way] * gLegSpeeds[field->fielder[i].legs];
     if (!field->thrown) {
         if (Traits_HasGoldGlover(man->action)) {
             lbl_1_bss_13678 *= lbl_1_data_132088[eighth(field->fielder[i].look)];
@@ -1909,7 +1909,7 @@ u8 Fielder_CanReachBall(u8 i) {
         return 0;
     }
     if (f->thrown) {
-        if (f->throwTime < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
+        if (f->groundTouches < 2 && f->throwTarget >= 0 && f->fielder[i].push < 40) {
             return 0;
         }
     } else if (match->play == 4 && f->unk113 && f->chosen != f->fielder[i].number && !f->foul && f->bounces) {

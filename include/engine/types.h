@@ -18,28 +18,6 @@ struct PtmfHolder {
     void (PtmfHolder::*pmf3C)();
     char pad48[0x60 - 0x48];
     void (PtmfHolder::*pmf60)();
-    char pad6C[0x14C - 0x6C];
-    s32 requestKind;
-    s32 path;
-    s8 permission;
-    char pad155[3];
-    s32 result;
-    u8 fileOpen;
-    char pad15D[3];
-    s32 ioResult;
-    s32 cardFlags;
-    s32 buffer;
-    s32 filePos;
-    s32 bytesLeft;
-    s32 size;
-    s32 start;
-    s32 data;
-    s32 dataPos;
-    char pad184[12];
-    s32 waitFrames;
-    s8 waiting;
-    char pad195[11];
-    void (PtmfHolder::*pmf1A0)(s32);
 };
 
 #pragma cplusplus reset

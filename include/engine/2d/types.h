@@ -3,12 +3,60 @@
 #define ENGINE_2D_TYPES_H
 
 #include "common.h"
+#include "engine/file/file_format.h"
+#include "engine/scene/types.h"
 
 typedef struct Flags8 {
     u8 b7 : 1;
     u8 b6 : 1;
     u8 rest : 6;
 } Flags8;
+
+/* A node of the 2D layout (512 x 448). Everything on a screen is one, or starts with one. */
+typedef struct PaneVec { f32 x, y, z, w; } PaneVec;
+typedef struct PaneRect { f32 left, top, right, bottom; } PaneRect;
+
+typedef struct Pane {
+    /* 00 */ Node node;
+    /* 40 */ PaneVec position;
+    /* 50 */ PaneVec rotation;
+    /* 60 */ PaneVec scale;
+    /* 70 */ PaneRect rect;          /* what a clipping pane lets through */
+    /* 80 */ PaneRect bounds;        /* the same on the screen (Pane_UpdateMatrix) */
+    /* 90 */ s32 savedScissor[4];
+    /* A0 */ struct Pane *clipParent;
+    /* A4 */ f32 depth;
+    /* A8 */ u8 isRoot : 1;          /* starts at gPaneOrigin and not at its parent */
+    u8 changed : 1;                  /* the matrix has to be made again */
+    u8 clips : 1;
+    u8 updating : 1;
+    u8 rectTransformed : 1;          /* rect goes through the matrix */
+    u8 unkA8_5 : 3;
+    /* AC */ f32 matrix[3][4];
+} Pane;
+
+/* A picture: a list of rectangles, each with a piece of a texture. */
+typedef struct Picture {
+    /* 00 */ Pane pane;
+    /* DC */ struct PictureData *data;
+    /* E0 */ struct PictureList *textures;
+    /* E4 */ struct PictureList *palettes;
+    /* E8 */ void *renderState;
+    /* EC */ f32 inset;              /* texels left out of each side of the parts */
+    /* F0 */ union {
+        struct {
+            u8 paletteOffset;        /* added to the palette of each part */
+            u8 autoPos : 1;          /* the data gives the place and the scale */
+            u8 ownTextures : 1;      /* the data gives the textures */
+            u8 ownPalettes : 1;
+            u8 useOffset : 1;        /* the parts are moved by the place of the data */
+            u8 flipX : 1;
+            u8 flipY : 1;
+            u8 filter : 2;
+        } b;
+        struct { s32 unk0 : 14; s32 filter : 2; s32 unk16 : 16; } w; /* filter: 0 off, 1 on, 2 what the data says */
+    } f;
+} Picture;
 
 #pragma cplusplus on
 

@@ -4,7 +4,8 @@
 #include "engine/2d/builtin_text.h"
 #include "engine/2d/quad.h"
 #include "engine/file/file_data.h"
-#include "engine/gfx/texture_scroll.h"
+#include "engine/gfx/types.h"
+#include "engine/scene/types.h"
 #include "engine/model/projected_shadow_shader.h"
 #include "engine/system/scene.h"
 #include "engine/file/disc_queue.h"
@@ -18,45 +19,45 @@
 extern void *lbl_801468D0[];
 extern void *Camera_Destroy(void *, s32);
 extern void __destroy_arr(void *, void *(*)(void *, s32), s32, s32);
-extern u8 lbl_80145FF0[];
-extern u8 lbl_80146008[];
+extern void *lbl_80145FF0[];
+extern void *lbl_80146008[];
 
 
 #pragma opt_common_subs off
 #pragma opt_common_subs reset
 
 
-void TextureScroll_Init(void *arg0) {
+void TextureScroll_Init(TextureScroll *arg0) {
     extern void *lbl_80146878[];
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146878);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x24) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
+    arg0->hook.next = 0;
+    arg0->hook.prevLink = 0;
+    arg0->hook.set = 0;
+    arg0->hook.vtbl = lbl_80146878;
+    arg0->texture = 0;
+    arg0->u = 0.0f;
+    arg0->v = 0.0f;
+    arg0->speedU = 0.0f;
+    arg0->speedV = 0.0f;
 }
 
-void *TextureScroll_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
-    s32 value;
-    void *next;
-    void **prev;
+void *TextureScroll_Destroy(TextureScroll *arg0, s32 arg1) {
+    void TextureSet_RemoveHook(void *, void *);
+    void *value;
+    TextureSetHook *next;
+    TextureSetHook **prev;
     if (arg0 != NULL) {
-        if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = lbl_80145FF0;
+        if (arg0 != NULL) {
+            value = arg0->hook.set;
+            arg0->hook.vtbl = lbl_80145FF0;
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
-            if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = lbl_80146008;
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
-                if ((s32)prev != 0) { *prev = next; }
-                if ((s32)next != 0) { M2C_FIELD(next, void ***, 4) = prev; }
+            if (arg0 != NULL) {
+                prev = arg0->hook.prevLink;
+                next = arg0->hook.next;
+                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.prevLink = NULL;
+                arg0->hook.next = NULL;
+                if (prev != NULL) { *prev = next; }
+                if (next != NULL) { next->prevLink = prev; }
             }
         }
         if (arg1 > 0) { Memory_Delete(arg0); }
@@ -64,18 +65,18 @@ void *TextureScroll_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void TextureScroll_SetTexture(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+void TextureScroll_SetTexture(TextureScroll *arg0, TextureImage *arg1) {
+    arg0->texture = arg1;
 }
 
-void TextureScroll_SetSpeed(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x34) = farg1;
+void TextureScroll_SetSpeed(TextureScroll *arg0, f32 farg0, f32 farg1) {
+    arg0->speedU = farg0;
+    arg0->speedV = farg1;
 }
 
-void TextureScroll_Update(void *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x20) += M2C_FIELD(arg0, f32 *, 0x30);
-    M2C_FIELD(arg0, f32 *, 0x24) += M2C_FIELD(arg0, f32 *, 0x34);
+void TextureScroll_Update(TextureScroll *arg0) {
+    arg0->u += arg0->speedU;
+    arg0->v += arg0->speedV;
 }
 
 void TextureScroll_EditLists(void) {
@@ -128,27 +129,38 @@ extern const f32 lbl_8031BB00 = 1.6093f;
 #pragma pop
 
 
+/* one piece of a mesh: a display list and the texture it uses */
+typedef struct Piece { u8 data[0x30]; } Piece;
+
+/* A model made in the game out of pieces. */
+typedef struct PieceMesh {
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 pad4[0xC];
+    /* 10 */ s32 count;
+    /* 14 */ Piece *pieces;
+} PieceMesh;
+
 extern void *lbl_80146890[];
-void *PieceMesh_Init(void *arg0) {
+void *PieceMesh_Init(PieceMesh *arg0) {
     M2C_UNK ModelRender_Init();
     ModelRender_Init();
-    M2C_FIELD(arg0, u8 **, 0) = (u8 *)lbl_80146890;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    arg0->vtbl = lbl_80146890;
+    arg0->count = 0;
+    arg0->pieces = 0;
     return arg0;
 }
 
-void *PieceMesh_Destroy(void *arg0, s32 arg1) {
-    void __destroy_new_array(s32, void *);
+void *PieceMesh_Destroy(PieceMesh *arg0, s32 arg1) {
+    void __destroy_new_array(void *, void *);
     void ModelRender_Destroy(void *, s32);
     extern u8 MeshPiece_Destroy[];
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, u8 **, 0) = (u8 *)lbl_80146890;
-        if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-            __destroy_new_array(M2C_FIELD(arg0, s32 *, 0x14), MeshPiece_Destroy);
-            M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        arg0->vtbl = lbl_80146890;
+        if (arg0->pieces != 0) {
+            __destroy_new_array(arg0->pieces, MeshPiece_Destroy);
+            arg0->pieces = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        arg0->count = 0;
         ModelRender_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -157,40 +169,33 @@ void *PieceMesh_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 PieceMesh_SetPieceCount(void *arg0, s32 arg1) {
-    s32 __construct_new_array(s32, void *, void *, s32, s32);
-    void __destroy_new_array(s32, void *);
+s32 PieceMesh_SetPieceCount(PieceMesh *arg0, s32 arg1) {
+    void *__construct_new_array(void *, void *, void *, s32, s32);
+    void __destroy_new_array(void *, void *);
     extern u8 MeshPiece_Init[];
     extern u8 MeshPiece_Destroy[];
-    s32 old;
-    s32 array;
+    Piece *old;
+    Piece *array;
 
-    old = M2C_FIELD(arg0, s32 *, 0x14);
+    old = arg0->pieces;
     if (old != 0) {
         __destroy_new_array(old, MeshPiece_Destroy);
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+        arg0->pieces = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    array = __construct_new_array((s32)Memory_NewArray((s32)(arg1 * 0x30 + 0x10)), MeshPiece_Init, MeshPiece_Destroy, 0x30, arg1);
-    M2C_FIELD(arg0, s32 *, 0x14) = array;
+    arg0->count = 0;
+    array = __construct_new_array(Memory_NewArray(arg1 * sizeof(Piece) + 0x10), MeshPiece_Init, MeshPiece_Destroy, sizeof(Piece), arg1);
+    arg0->pieces = array;
     if (array == 0) return 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    arg0->count = arg1;
     return 1;
 }
 
-s32 PieceMesh_GetPiece(void *arg0, s32 arg1) {
-    if (arg1 < (s32) M2C_FIELD(arg0, s32 *, 0x10)) {
-        return M2C_FIELD(arg0, s32 *, 0x14) + (arg1 * 0x30);
+Piece *PieceMesh_GetPiece(PieceMesh *arg0, s32 arg1) {
+    if (arg1 < arg0->count) {
+        return &arg0->pieces[arg1];
     }
-    return 0;
+    return NULL;
 }
-/* one piece of a mesh: a display list and the texture it uses */
-typedef struct Piece_80018628 { u8 data[0x30]; } Piece_80018628;
-typedef struct PieceMesh_80018628 {
-    u8 pad0[0x10];
-    s32 count;
-    Piece_80018628 *pieces;
-} PieceMesh_80018628;
 #pragma cplusplus on
 class TextureList_80018628 {
 public:
@@ -239,14 +244,13 @@ static inline void SetVertexFormat_80018628(s32 flags) {
 }
 #pragma push
 #pragma use_lmw_stmw on
-void PieceMesh_Draw(void *arg0) {
+void PieceMesh_Draw(PieceMesh *self) {
     extern s32 MeshPiece_GetTexture(void *);
     extern s32 MeshPiece_GetDisplayList(s32);
     extern void *DisplayListBuffer_GetReadyList(s32);
     extern s32 DisplayListBuffer_GetReadySize(s32);
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void GXCallDisplayList(void *, u32);
-    PieceMesh_80018628 *self = arg0;
     if (self->count != 0) {
         s32 textured = Gfx_IsTextured(gGraphics);
         s32 wrapS = Gfx_GetTextureWrapS(gGraphics);
@@ -325,83 +329,90 @@ void *fn_80018960(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma optimize_for_size on
-void Node_InsertAt_80018A04(void *arg0, void *arg1, s32 arg2) {
+void Node_InsertAt_80018A04(Node *arg0, Node *arg1, s32 arg2) {
     s32 flag = arg2 & 0x1000;
-    void *node;
-    void *next;
+    Node *node;
+    Node *next;
 
     if (flag) {
-        M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+        arg0->order = arg2;
     }
-    if (M2C_FIELD(arg0, void **, 0x14) != NULL || arg1 == arg0) {
+    if (arg0->parent != NULL || arg1 == arg0) {
         return;
     }
-    M2C_FIELD(arg0, void **, 0x14) = arg1;
-    node = M2C_FIELD(arg1, void **, 0x20);
+    arg0->parent = arg1;
+    node = arg1->child;
     if (node == NULL) {
-        M2C_FIELD(arg1, void **, 0x20) = arg0;
-        M2C_FIELD(arg0, void **, 0x1C) = NULL;
+        arg1->child = arg0;
+        arg0->prev = NULL;
         return;
     }
     switch (arg2) {
     case 0:
-        M2C_FIELD(arg1, void **, 0x20) = arg0;
-        M2C_FIELD(node, void **, 0x1C) = arg0;
-        M2C_FIELD(arg0, void **, 0x18) = node;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0x1000;
+        arg1->child = arg0;
+        node->prev = arg0;
+        arg0->next = node;
+        arg0->order = 0x1000;
         return;
     case -1:
-        while (M2C_FIELD(node, void **, 0x18) != NULL) {
-            node = M2C_FIELD(node, void **, 0x18);
+        while (node->next != NULL) {
+            node = node->next;
         }
-        M2C_FIELD(node, void **, 0x18) = arg0;
-        M2C_FIELD(arg0, void **, 0x1C) = node;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0x10FF;
+        node->next = arg0;
+        arg0->prev = node;
+        arg0->order = 0x10FF;
         return;
     default:
         if (flag) {
-            if (M2C_FIELD(node, s32 *, 0x10) > arg2) {
-                M2C_FIELD(arg1, void **, 0x20) = arg0;
-                M2C_FIELD(node, void **, 0x1C) = arg0;
-                M2C_FIELD(arg0, void **, 0x18) = node;
+            if (node->order > arg2) {
+                arg1->child = arg0;
+                node->prev = arg0;
+                arg0->next = node;
                 return;
             }
-            while ((next = M2C_FIELD(node, void **, 0x18)) != NULL) {
-                if (M2C_FIELD(next, s32 *, 0x10) > arg2) {
+            while ((next = node->next) != NULL) {
+                if (next->order > arg2) {
                     break;
                 }
                 node = next;
             }
-            M2C_FIELD(arg0, void **, 0x18) = next;
-            M2C_FIELD(arg0, void **, 0x1C) = node;
-            M2C_FIELD(node, void **, 0x18) = arg0;
-            if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x1C) = arg0;
+            arg0->next = next;
+            arg0->prev = node;
+            node->next = arg0;
+            if (arg0->next != NULL) {
+                arg0->next->prev = arg0;
             }
         } else {
-            while (arg2 > 1 && M2C_FIELD(node, void **, 0x18) != NULL) {
-                node = M2C_FIELD(node, void **, 0x18);
+            while (arg2 > 1 && node->next != NULL) {
+                node = node->next;
                 arg2--;
             }
-            M2C_FIELD(arg0, void **, 0x18) = M2C_FIELD(node, void **, 0x18);
-            M2C_FIELD(arg0, void **, 0x1C) = node;
-            M2C_FIELD(node, void **, 0x18) = arg0;
-            if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0x1C) = arg0;
+            arg0->next = node->next;
+            arg0->prev = node;
+            node->next = arg0;
+            if (arg0->next != NULL) {
+                arg0->next->prev = arg0;
             }
         }
         break;
     }
 }
 #pragma pop
+/* A PACK file already in memory. */
+typedef struct PackFile {
+    /* 00 */ void **vtbl;
+    /* 04 */ PackHeader *pack;
+    /* 08 */ s32 id;
+} PackFile;
+
 extern void *lbl_801468E0[];
-void PackFile_Init(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_801468E0);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void PackFile_Init(PackFile *arg0) {
+    arg0->vtbl = lbl_801468E0;
+    arg0->pack = 0;
+    arg0->id = 0;
 }
 
-void *PackFile_Destroy(void *arg0, s32 arg1) {
+void *PackFile_Destroy(PackFile *arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -410,26 +421,26 @@ void *PackFile_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 PackFile_Open(void *arg0, PackHeader *pack, s32 id) {
+s32 PackFile_Open(PackFile *arg0, PackHeader *pack, s32 id) {
     if (pack->magic[0] != 0x5041434B) {
         return 0;
     }
     if (pack->magic[1] != 0x57494920) {
         return 0;
     }
-    M2C_FIELD(arg0, PackHeader **, 4) = pack;
-    M2C_FIELD(arg0, s32 *, 8) = id;
+    arg0->pack = pack;
+    arg0->id = id;
     return 1;
 }
 
 #pragma push
 #pragma optimize_for_size on
-s32 PackFile_FindOffset(void *arg0, s32 id) {
+s32 PackFile_FindOffset(PackFile *arg0, s32 id) {
     u32 count;
     PackName *p;
     PackHeader *pack;
     u32 i;
-    pack = M2C_FIELD(arg0, PackHeader **, 4);
+    pack = arg0->pack;
     count = pack->nameCount;
     p = (PackName *)((u8 *)pack + (pack->names & 0x0FFFFFFF));
     id &= 0x0FFFFFFF;

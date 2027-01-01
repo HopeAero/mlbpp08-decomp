@@ -3,74 +3,64 @@
 #include "engine/gfx/types.h"
 #include "engine/file/file_data.h"
 #include "engine/memory.h"
-/* not from their header: this file has another function of it with other types */
-#ifdef __cplusplus
-extern "C" {
-#endif
-void *CaptureTexture_Destroy(void *, s32);
-void *CaptureTexture_Init(void *);
-void CaptureTexture_SetSize(void *, s32, s32);
-void *TextureReplace_Destroy(void *, s32);
-void TextureReplace_Init(void *);
-#ifdef __cplusplus
-}
-#endif
+
+void CaptureTexture_SetSize(CaptureTexture *, s32, s32);
 
 extern void *lbl_80146860[];
-extern u8 lbl_80145FF0[];
-extern u8 lbl_80146008[];
+extern void *lbl_80145FF0[];
+extern void *lbl_80146008[];
 
 
 
 extern void *lbl_80146848[];
 void *memset(void *, int, u32);
 
-void *CaptureTexture_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146848);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, Unk80019E60Flags *, 0x14).unk0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+void *CaptureTexture_Init(CaptureTexture *arg0) {
+    arg0->hook.next = 0;
+    arg0->hook.prevLink = 0;
+    arg0->hook.set = 0;
+    arg0->hook.vtbl = lbl_80146848;
+    arg0->moment = 0;
+    arg0->srcX = 0;
+    arg0->srcY = 0;
+    arg0->srcWidth = 0;
+    arg0->srcHeight = 0;
+    arg0->unk14 = 0;
+    arg0->target = 0;
     memset((u8 *)arg0 + 0x3C, 0, 0x24);
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    arg0->pixels = 0;
+    arg0->pixelsSize = 0;
     CaptureTexture_SetSize(arg0, 0x100, 0x100);
     return arg0;
 }
 
-void *CaptureTexture_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
-    s32 value;
-    void *next;
-    void **prev;
-    if ((s32)arg0 != 0) {
-        value = M2C_FIELD(arg0, s32 *, 0x60);
-        M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146848);
+void *CaptureTexture_Destroy(CaptureTexture *arg0, s32 arg1) {
+    void TextureSet_RemoveHook(void *, void *);
+    void *value;
+    TextureSetHook *next;
+    TextureSetHook **prev;
+    if (arg0 != NULL) {
+        value = arg0->pixels;
+        arg0->hook.vtbl = lbl_80146848;
         if (value != 0) {
-            Memory_Free((void *)value);
-            M2C_FIELD(arg0, s32 *, 0x60) = 0;
+            Memory_Free(value);
+            arg0->pixels = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
-        if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = lbl_80145FF0;
+        arg0->pixelsSize = 0;
+        if (arg0 != NULL) {
+            value = arg0->hook.set;
+            arg0->hook.vtbl = lbl_80145FF0;
             if (value != 0) {
                 TextureSet_RemoveHook(value, arg0);
             }
-            if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = lbl_80146008;
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
-                if ((s32)prev != 0) *prev = next;
-                if ((s32)next != 0) M2C_FIELD(next, void ***, 4) = prev;
+            if (arg0 != NULL) {
+                prev = arg0->hook.prevLink;
+                next = arg0->hook.next;
+                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.prevLink = NULL;
+                arg0->hook.next = NULL;
+                if (prev != NULL) *prev = next;
+                if (next != NULL) next->prevLink = prev;
             }
         }
         if (arg1 > 0) Memory_Delete(arg0);
@@ -78,7 +68,7 @@ void *CaptureTexture_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void CaptureTexture_SetSource(void *__restrict arg0, void *__restrict arg1) {
+void CaptureTexture_SetSource(CaptureTexture *__restrict arg0, void *__restrict arg1) {
     ((s32 *)arg0)[6] = ((s32 *)arg1)[0];
     ((s32 *)arg0)[7] = ((s32 *)arg1)[1];
     ((s32 *)arg0)[8] = ((s32 *)arg1)[2];
@@ -88,121 +78,116 @@ void CaptureTexture_SetSource(void *__restrict arg0, void *__restrict arg1) {
 extern u8 gMem1Heap[32];
 void DCFlushRange(void *, u32);
 u32 GXGetTexBufferSize(u16, u16, s32, s32, s32);
-void CaptureTexture_SetSize(void *arg0, s32 arg1, s32 arg2) {
-    s32 value;
+void CaptureTexture_SetSize(CaptureTexture *arg0, s32 arg1, s32 arg2) {
+    void *value;
     u32 size;
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg2;
-    M2C_FIELD(arg0, u16 *, 0x3C) = arg2;
-    M2C_FIELD(arg0, u16 *, 0x3E) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 4;
-    M2C_FIELD(arg0, s32 *, 0x48) = 1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x50) = 1;
-    M2C_FIELD(arg0, s32 *, 0x54) = 1;
-    M2C_FIELD(arg0, f32 *, 0x58) = 0.0f;
-    M2C_FIELD(arg0, u8 *, 0x5C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x5D) = 0;
-    M2C_FIELD(arg0, u8 *, 0x5E) = 0;
-    M2C_FIELD(arg0, u8 *, 0x5F) = 0;
-    value = M2C_FIELD(arg0, s32 *, 0x60);
+    arg0->width = arg1;
+    arg0->height = arg2;
+    arg0->image.height = arg2;
+    arg0->image.width = arg1;
+    arg0->image.format = 4;
+    arg0->image.wrapS = 1;
+    arg0->image.wrapT = 1;
+    arg0->image.minFilter = 1;
+    arg0->image.magFilter = 1;
+    arg0->image.lodBias = 0.0f;
+    arg0->image.edgeLod = 0;
+    arg0->image.minLod = 0;
+    arg0->image.maxLod = 0;
+    arg0->image.unpacked = 0;
+    value = arg0->pixels;
     if (value != 0) {
-        Memory_Free((void *)value);
-        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+        Memory_Free(value);
+        arg0->pixels = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    size = GXGetTexBufferSize(M2C_FIELD(arg0, u16 *, 0x3E), M2C_FIELD(arg0, u16 *, 0x3C), M2C_FIELD(arg0, s32 *, 0x40), 0, 0);
-    M2C_FIELD(arg0, void **, 0x60) = Heap_Alloc(gMem1Heap, size, 0x20);
-    if (M2C_FIELD(arg0, void **, 0x60) != 0) {
-        memset(M2C_FIELD(arg0, void **, 0x60), 0, size);
-        DCFlushRange(M2C_FIELD(arg0, void **, 0x60), size);
-        M2C_FIELD(arg0, u32 *, 0x64) = size;
-        M2C_FIELD(arg0, void **, 0x44) = M2C_FIELD(arg0, void **, 0x60);
+    arg0->pixelsSize = 0;
+    size = GXGetTexBufferSize(arg0->image.width, arg0->image.height, arg0->image.format, 0, 0);
+    arg0->pixels = Heap_Alloc(gMem1Heap, size, 0x20);
+    if (arg0->pixels != 0) {
+        memset(arg0->pixels, 0, size);
+        DCFlushRange(arg0->pixels, size);
+        arg0->pixelsSize = size;
+        arg0->image.data = arg0->pixels;
     }
 }
 
-void CaptureTexture_SetTarget(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+void CaptureTexture_SetTarget(CaptureTexture *arg0, void *arg1) {
+    arg0->target = arg1;
 }
 
-void CaptureTexture_EditLists(void *arg0, void **arg1, s32 *arg2) {
-    typedef struct { u8 pad[0x38]; void *key; u8 data[4]; } Obj;
-    Obj *obj = arg0;
-    if (obj->key != NULL) {
-        for (; *arg1 != NULL; arg1 += 2, arg2 += 2) {
-            if (*arg1 == obj->key) {
-                *arg1 = obj->data;
-                *arg2 = 0;
+void CaptureTexture_EditLists(CaptureTexture *arg0, void **images, s32 *palettes) {
+    if (arg0->target != NULL) {
+        for (; *images != NULL; images += 2, palettes += 2) {
+            if (*images == arg0->target) {
+                *images = &arg0->image;
+                *palettes = 0;
             }
         }
     }
 }
 
 #pragma opt_common_subs off
-void CaptureTexture_AfterLoad(void *arg0, void **arg1) {
-    typedef struct { u8 pad[0x3C]; u16 w; u16 h; } Obj;
+void CaptureTexture_AfterLoad(CaptureTexture *arg0, void **images) {
     M2C_UNK GXPixModeSync();
     M2C_UNK GXSetTexCopySrc(u16, u16, u16, u16);
     M2C_UNK GXSetTexCopyDst(u16, u16, s32, M2C_UNK);
-    M2C_UNK GXCopyTex(s32, M2C_UNK);
-    Obj *obj = arg0;
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0 && M2C_FIELD(arg0, s32 *, 0x10) == 0) {
+    M2C_UNK GXCopyTex(void *, M2C_UNK);
+    if (arg0->target != 0 && arg0->moment == 0) {
         void *entry;
-        for (; (entry = *arg1) != NULL; arg1 += 2) {
-            if (entry == &obj->w) {
-                GXSetTexCopySrc((u16) M2C_FIELD(arg0, s32 *, 0x18), (u16) M2C_FIELD(arg0, s32 *, 0x1C), obj->h, obj->w);
-                GXSetTexCopyDst(obj->h, obj->w, M2C_FIELD(arg0, s32 *, 0x40), 0);
-                GXCopyTex(M2C_FIELD(arg0, s32 *, 0x60), 0);
+        for (; (entry = *images) != NULL; images += 2) {
+            if (entry == &arg0->image) {
+                GXSetTexCopySrc((u16) arg0->srcX, (u16) arg0->srcY, arg0->image.width, arg0->image.height);
+                GXSetTexCopyDst(arg0->image.width, arg0->image.height, arg0->image.format, 0);
+                GXCopyTex(arg0->pixels, 0);
                 GXPixModeSync();
             }
         }
     }
 }
 #pragma opt_common_subs reset
-void CaptureTexture_AfterDraw(void *arg0) {
+void CaptureTexture_AfterDraw(CaptureTexture *arg0) {
     M2C_UNK GXPixModeSync();
     M2C_UNK GXSetTexCopySrc(u16, u16, u16, u16);
     M2C_UNK GXSetTexCopyDst(u16, u16, s32, M2C_UNK);
-    M2C_UNK GXCopyTex(s32, M2C_UNK);
-    if (M2C_FIELD(arg0, s32 *, 0x10) != 1) {
+    M2C_UNK GXCopyTex(void *, M2C_UNK);
+    if (arg0->moment != 1) {
         return;
     }
     {
-        GXSetTexCopySrc((u16) M2C_FIELD(arg0, s32 *, 0x18), (u16) M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, u16 *, 0x3E), M2C_FIELD(arg0, u16 *, 0x3C));
-        GXSetTexCopyDst(M2C_FIELD(arg0, u16 *, 0x3E), M2C_FIELD(arg0, u16 *, 0x3C), M2C_FIELD(arg0, s32 *, 0x40), 0);
-        GXCopyTex(M2C_FIELD(arg0, s32 *, 0x60), 0);
+        GXSetTexCopySrc((u16) arg0->srcX, (u16) arg0->srcY, arg0->image.width, arg0->image.height);
+        GXSetTexCopyDst(arg0->image.width, arg0->image.height, arg0->image.format, 0);
+        GXCopyTex(arg0->pixels, 0);
         GXPixModeSync();
     }
 }
 
-void TextureReplace_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_80146860);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+void TextureReplace_Init(TextureReplace *arg0) {
+    arg0->hook.next = 0;
+    arg0->hook.prevLink = 0;
+    arg0->hook.set = 0;
+    arg0->hook.vtbl = lbl_80146860;
+    arg0->source = 0;
+    arg0->target = 0;
 }
 
-void *TextureReplace_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
-    s32 value;
-    void *next;
-    void **prev;
+void *TextureReplace_Destroy(TextureReplace *arg0, s32 arg1) {
+    void TextureSet_RemoveHook(void *, void *);
+    void *value;
+    TextureSetHook *next;
+    TextureSetHook **prev;
     if (arg0 != NULL) {
-        if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = lbl_80145FF0;
+        if (arg0 != NULL) {
+            value = arg0->hook.set;
+            arg0->hook.vtbl = lbl_80145FF0;
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
-            if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = lbl_80146008;
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
-                if ((s32)prev != 0) { *prev = next; }
-                if ((s32)next != 0) { M2C_FIELD(next, void ***, 4) = prev; }
+            if (arg0 != NULL) {
+                prev = arg0->hook.prevLink;
+                next = arg0->hook.next;
+                arg0->hook.vtbl = lbl_80146008;
+                arg0->hook.prevLink = NULL;
+                arg0->hook.next = NULL;
+                if (prev != NULL) { *prev = next; }
+                if (next != NULL) { next->prevLink = prev; }
             }
         }
         if (arg1 > 0) { Memory_Delete(arg0); }
@@ -210,32 +195,30 @@ void *TextureReplace_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void TextureReplace_SetSource(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+void TextureReplace_SetSource(TextureReplace *arg0, TextureSource *arg1) {
+    arg0->source = arg1;
 }
 
-void TextureReplace_SetTarget(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+void TextureReplace_SetTarget(TextureReplace *arg0, void *arg1) {
+    arg0->target = arg1;
 }
 
-void TextureReplace_Apply(void *arg0, void **arg1, void **arg2) {
+void TextureReplace_Apply(TextureReplace *arg0, void **images, void **palettes) {
     void **p;
-    if (M2C_FIELD(arg0, void **, 0x10) == NULL) {
+    if (arg0->source == NULL) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0xC) != 0) {
-        for (p = arg1; *p != NULL; p += 2, arg2 += 2) {
-            if (*p == M2C_FIELD(arg0, void **, 0x14)) {
-                *arg2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0xC);
+    if (arg0->source->palette != 0) {
+        for (p = images; *p != NULL; p += 2, palettes += 2) {
+            if (*p == arg0->target) {
+                *palettes = arg0->source->palette;
             }
         }
     }
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 8) != 0) {
-        for (; *arg1 != NULL; arg1 += 2) {
-            if (*arg1 == M2C_FIELD(arg0, void **, 0x14)) {
-                *arg1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 8);
+    if (arg0->source->image != 0) {
+        for (; *images != NULL; images += 2) {
+            if (*images == arg0->target) {
+                *images = arg0->source->image;
             }
         }
     }

@@ -625,8 +625,8 @@ void CpuPitch_PrepareWait(void) {
 
 #pragma dont_inline on
 
-/* Gets the machine's pitch ready in a quickly played at-bat. */
-void CpuPitch_PrepareQuickPlay(void) {
+/* First step of the machine's pitch, in a match and in quick play: chooses the pitch and how long to wait. */
+void CpuPitch_Prepare(void) {
     *(((u8 **)gAtBat)[0] + 0x37854) = 0;
     *(((u8 **)gAtBat)[0] + 0x378B7) = 0;
     CpuPitch_PlanPitch();
@@ -694,7 +694,7 @@ const s8 pickoffSteal_47530[3][4] = { { 3, 2, 1, -1 }, { 0, 1, 2, 0 }, { 2, 3, 3
 /* Decides whether the machine's pitcher throws to a base, and to which one. */
 s32 CpuPitch_PickPickoffBase(void) {
     s32 diff;
-    s32 outs, strikes, balls;
+    s32 outs, balls, strikes;
     void *r;
     s32 sum;
     if (Rand_TestChance(pickoffSkip_47510[gMatch->cpuPitchLevel])) {
@@ -708,8 +708,8 @@ s32 CpuPitch_PickPickoffBase(void) {
         return 0;
     }
     outs = gMatch->outs;
-    strikes = gMatch->balls;
-    balls = gMatch->strikes;
+    balls = gMatch->balls;
+    strikes = gMatch->strikes;
     switch (Bases_GetOccupiedMask()) {
     case 6:
         if ((diff >= -2 && diff <= 2) && outs < 2 && (Player_GetBuntTrait((void *)gMatch->batter.who) > 0 || *(u16 *)((u8 *)gAtBat[0] + 0x3768C) < 70) && CpuPitch_TestPickoffChance(10)) {
@@ -725,7 +725,7 @@ s32 CpuPitch_PickPickoffBase(void) {
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
         sum += Player_GetBuntTacticTrait(r);
-        sum += pickoffFirst_47524[balls][strikes];
+        sum += pickoffFirst_47524[strikes][balls];
         if (CpuPitch_TestPickoffChance(sum * 2)) {
             return 1;
         }
@@ -761,7 +761,7 @@ s32 CpuPitch_PickPickoffBase(void) {
         sum += Player_GetStealingTrait(r) * 2;
         sum += Player_GetStealTacticTrait(r);
         sum += Player_GetBuntTacticTrait(r);
-        sum += pickoffSteal_47530[balls][strikes];
+        sum += pickoffSteal_47530[strikes][balls];
         if (CpuPitch_TestPickoffChance(sum * 2)) {
             return 1;
         }
@@ -1930,7 +1930,7 @@ static inline void swap_731940(Rgba8 *a, Rgba8 *b) {
 }
 #pragma fp_contract off
 #pragma use_lmw_stmw on
-void fn_1_731940(void) {
+void CpuPitch_WeighBatterHits(void) {
     extern const u8 lbl_1_rodata_20A30[][13];
     Rgba8 e[14];
     s32 i, j;
@@ -1970,7 +1970,7 @@ void CpuPitch_PickEasyTarget(void);
 u8 CpuPitch_TryIntentionalWalk(void);
 u8 CpuPitch_TryPitchout(void);
 u8 CpuPitch_TrySqueezePitchout(void);
-void fn_1_731940(void);
+void CpuPitch_WeighBatterHits(void);
 void CpuPitch_VaryFastball(void);
 void CpuPitch_AvoidRecentPitches(void);
 void CpuPitch_PickZones(void);
@@ -2484,11 +2484,11 @@ u8 CpuPitch_TrySqueezePitchout(void) {
     *((u8 *)gAtBat[0] + 0x37859) = 0;
     if (*((u8 *)gAtBat[0] + 0x37772) != 0) {
         s32 n = 0;
-        u8 strikes;
-        if (Match_GetBattingDeficit() <= 1 && (strikes = gMatch->balls) < 3 && gMatch->outs < 2) {
+        u8 balls;
+        if (Match_GetBattingDeficit() <= 1 && (balls = gMatch->balls) < 3 && gMatch->outs < 2) {
             s32 v = ((MatchTeam *)lbl_1_bss_12068[0])->hits;
             n = v < 25 ? 25 - v : 0;
-            n -= strikes * 4;
+            n -= balls * 4;
         }
         if (n > Rand_Range(100)) {
             *((u8 *)gAtBat[0] + 0x37854) = 0;
@@ -2559,7 +2559,7 @@ void CpuPitch_PlanPitch(void) {
         return;
     }
     CpuPitch_LoadSlotWeights();
-    fn_1_731940();
+    CpuPitch_WeighBatterHits();
     CpuPitch_VaryFastball();
     CpuPitch_AvoidRecentPitches();
     CpuPitch_PickZones();

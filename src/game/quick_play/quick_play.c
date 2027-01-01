@@ -627,7 +627,7 @@ extern s32 abs(s32);
 #pragma ppc_iro_level 1
 /* quick play: chooses the pitch and where it goes */
 void QuickPlay_ChoosePitch(void) {
-    CpuPitch_PrepareQuickPlay();
+    CpuPitch_Prepare();
     quickPlay->pitchSlot = quickPlay->wantedType;
     quickPlay->pitchKind = Player_GetPitchType(quickMatch->pitcher, quickPlay->pitchSlot);
     if (quickPlay->course == 0xFF) {

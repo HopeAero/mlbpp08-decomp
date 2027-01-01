@@ -1337,7 +1337,7 @@ u8 Bat_HasSwung(void) {
 }
 
 /* Angle for a ball hit right at contact range: picked at random by the batter's rating. */
-void Bat_RollPowerSwingAngle(f32 *angle, f32 *direction, f32 offset) {
+void Bat_RollPowerSwingAngle(f32 *angle, f32 *speed, f32 offset) {
     f32 value = *angle;
     if (offset / Math_Sqrt(playState->reachPower * playState->reachPower / 0.7f) < 0.25f) {
         if (Trait_IsPowerHitterActive() || Trait_IsGrandSlamActive() || Trait_IsWalkOffHomeRunActive()) {
@@ -1880,7 +1880,7 @@ extern s32 Bat_RollCatchUpHelp(void);
 extern void Bat_SteerToGaps(f32 *, f32 *, f32 *);
 #pragma inline_depth(0)
 #pragma fp_contract off
-/* Power by timing (columns, early to late) for each reaction of the batter. */
+/* Power by timing (columns, early to late) and place of the pitch (rows, inside to outside). */
 const f32 timingTable_46884[5][19] = {
     { 0.72f, 0.89f, 0.95f, 1.0f, 1.03f, 1.05f, 1.06f, 1.04f, 1.03f, 1.0f, 0.92f, 0.85f, 0.82f, 0.79f, 0.75f, 0.7f, 0.65f, 0.63f, 0.5f },
     { 0.7f, 0.86f, 0.92f, 0.99f, 1.02f, 1.04f, 1.05f, 1.06f, 1.05f, 1.02f, 0.95f, 0.91f, 0.85f, 0.83f, 0.8f, 0.76f, 0.72f, 0.7f, 0.6f },

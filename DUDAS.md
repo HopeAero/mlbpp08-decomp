@@ -283,7 +283,7 @@ Archivos `src/engine/system/module.c` a `text_80055620.c`.
 
 ## Sin nombre por falta de prueba
 
-- fn_80051E74/fn_80052628, fn_80051F34/fn_80052740 y fn_8005282C: pasos 3, 4 y 5 de `RemoteData`. Llaman a fn_8011559C(canal, &p), fn_8011563C(búfer de 32 bytes, sin canal) y fn_80115500(canal, +24). Si son WPADGetGameTitleUtf16 / WPADSetGameTitleUtf16 / WPADGetGameDataTimeStamp serían leer título, poner título y leer fecha; no lo pude comprobar porque text_80114A60.c no tiene esas funciones en C. Lo mismo vale para el prefijo `RemoteData`: lo puse porque fn_80114D80/fn_80115130 están entre los archivos de WPADMem y reciben (canal, búfer, tamaño, desplazamiento, callback).
+- RESUELTO: los pasos 3, 4 y 5 de `RemoteData` (`RemoteData_StartGetTitle`/`RemoteData_UpdateGetTitle`, `RemoteData_StartSetTitle`/`RemoteData_UpdateSetTitle`, `RemoteData_UpdateGetTimeStamp`) llaman a `WPADGetGameTitleUtf16`, `WPADSetGameTitleUtf16` y `WPADGetGameDataTimeStamp`: leer el título, ponerlo y leer la fecha de los datos del mando.
 - (Resuelto en la pasada B: son copias de `TexSet_InvalidateAll` y llevan su dirección.) fn_80053914 y fn_80053918: las dos solo llaman a GXInvalidateTexAll; se les pasa la imagen o sus píxeles después de pintarla o copiarla. No hay nada que las distinga para darles nombre.
 - fn_80053ADC/fn_80053B2C/fn_80053ABC/fn_80053B90/fn_80053C98 y fn_80053CA4: constructor, destructor, TryCast y otros métodos de la clase base de `PolygonList` (cuenta instancias en lbl_8031AE74). No sé qué clase es.
 - (Resuelto en la pasada B: `BootScreenTask_SetVisible`, con `OpeningScreen_SetVisible`.) fn_80052D34: pasa su segundo argumento a fn_800630C0 (pantalla de arranque); con 0 la deja a oscuras. Sin nombre claro.

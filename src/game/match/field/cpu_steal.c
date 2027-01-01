@@ -553,9 +553,9 @@ static inline s32 startForcedRunners(void) {
 #pragma dont_inline off
 
 #pragma pop
-const s8 lbl_1_rodata_47900[16] = { -50, -50, -50, -50, -50, -40, -28, -20, -16, -8, -6, 0, 8, 14, 18, 22 };
-const s8 lbl_1_rodata_47910[16] = { 4, 4, 4, 3, 3, 2, 2, 1, 1, 0, -1, -1, -2, -3, -4, -4 };
-const s8 lbl_1_rodata_47920[16] = { 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, -1, -2, -3, -3 };
+const s8 gStealBySpeed[16] = { -50, -50, -50, -50, -50, -40, -28, -20, -16, -8, -6, 0, 8, 14, 18, 22 };
+const s8 gStealByCatcherArm[16] = { 4, 4, 4, 3, 3, 2, 2, 1, 1, 0, -1, -1, -2, -3, -4, -4 };
+const s8 gStealByCatcherFielding[16] = { 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, -1, -2, -3, -3 };
 const s8 lbl_1_rodata_47930[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -2, -3, -4, -5, -5 };
 const s8 lbl_1_rodata_47940[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -3, -4, -4 };
 #define P (*(u8 **)gAtBat)
@@ -665,7 +665,7 @@ u8 CpuRun_DecideSteal(void) {
         half = (0xF - v) * 4 / 2;
         b = half + Rand_Range(half);
         }
-        a += lbl_1_rodata_47900[s29[0x74]];
+        a += gStealBySpeed[s29[0x74]];
         a += (s8)Traits_GetStealing(s29 + 0x7C) * 6;
         a += -((s8)Traits_GetBuntTactic(s29 + 0x7C) * 2);
         a += (s8)Traits_GetStealTactic(s29 + 0x7C) * 8;
@@ -677,8 +677,8 @@ u8 CpuRun_DecideSteal(void) {
         } else if (f > 150.0f) {
             a--;
         }
-        a += lbl_1_rodata_47910[s27[0x75]];
-        a += lbl_1_rodata_47920[s27[0x76]];
+        a += gStealByCatcherArm[s27[0x75]];
+        a += gStealByCatcherFielding[s27[0x76]];
         if ((*(u8 **)(G + 0x19EF0))[0x88C] == 1) {
             a += 3;
         } else if ((*(u8 **)(G + 0x19EF0))[0x88C] == 2) {

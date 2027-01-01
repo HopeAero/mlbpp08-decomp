@@ -1,5 +1,6 @@
 /* Functions from 0x80054350 to 0x80055614. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
@@ -30,33 +31,26 @@ struct VObj800546E4 {
 };
 #pragma cplusplus reset
 
-typedef struct Unk80054350 {
-    void *vtbl;
-    u8 pad4[0x10];
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    u8 unk20_0 : 3;
-    u8 unk20_3 : 5;
-} Unk80054350;
 
 extern u8 lbl_801567A8[64];
-void *PolygonList_Create(Unk80054350 *arg0) {
+void *PolygonList_Create(PolygonList *arg0) {
     PolygonRender_Init(arg0);
     arg0->vtbl = lbl_801567A8;
-    arg0->unk14 = 0;
-    arg0->unk18 = 0;
-    arg0->unk1C = 0;
-    arg0->unk20_0 = 0;
+    arg0->count = 0;
+    arg0->capacity = 0;
+    arg0->polygons = 0;
+    arg0->unk20 = 0;
+    arg0->enabled = 0;
+    arg0->unk20_2 = 0;
     return arg0;
 }
 
 extern u8 gCameraTypeTag[8];
 int Node_QueryType(int, void*, int*);
 
-void PolygonList_DrawPolygons(void *);
-void PolygonList_Draw(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x14) > 0) {
+void PolygonList_DrawPolygons(PolygonList *);
+void PolygonList_Draw(PolygonList *arg0) {
+    if (arg0->count > 0) {
         PolygonList_DrawPolygons(arg0);
         Gfx_SetVertexColor(Engine_GetGraphics(), 0);
     }
@@ -149,7 +143,7 @@ extern "C" void PolygonList_DrawPolygon(void *self, void *arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void PolygonList_DrawPolygons(void *arg0) {
+extern "C" void PolygonList_DrawPolygons(PolygonList *arg0) {
     u32 size;
     u32 count;
     u8 *entry;
@@ -159,13 +153,13 @@ extern "C" void PolygonList_DrawPolygons(void *arg0) {
     ((VObj800546E4 *)arg0)->vf28(0x13);
     fn_80053C98(arg0);
     Gfx_SetVertexFormat(arg0, 0x13);
-    entry = (u8 *)M2C_FIELD(arg0, void **, 0x1c);
-    size = (M2C_FIELD(arg0, u32 *, 0x14) * 0x78 + 0x5e) & ~31U;
+    entry = (u8 *)arg0->polygons;
+    size = (arg0->count * 0x78 + 0x5e) & ~31U;
     buffer = (void *)FrameHeap_Alloc((u32)size);
     if (buffer) {
         DCInvalidateRange(buffer, size);
         GXBeginDisplayList(buffer, size);
-        count = M2C_FIELD(arg0, u32 *, 0x14);
+        count = arg0->count;
         for (i = 0; i < count; i++) {
             void *p = entry;
             entry += 0xe0;
@@ -507,8 +501,8 @@ static inline void SetPlace_80054DEC(Camera_80054810 *camera, const Vec4_8005481
     Vec4Copy_80054DEC(&camera->rotation, rotation);
 }
 
-static inline s32 ViewWidth_80054DEC(void *renderer) { return M2C_FIELD(renderer, s32 *, 0x1ECC); }
-static inline s32 ViewHeight_80054DEC(void *renderer) { return M2C_FIELD(renderer, s32 *, 0x1ED0); }
+static inline s32 ViewWidth_80054DEC(GfxState *gfx) { return gfx->width; }
+static inline s32 ViewHeight_80054DEC(GfxState *gfx) { return gfx->height; }
 /*
  * Changes how the camera is computed: 0 and default look along its own axis, 1 and 6 by rotation, 2 and 3 flat screen.
  * The default case keeps the camera where it is (SetPlace with its own eye and rotation): those stores vanish, but the
@@ -644,8 +638,8 @@ void Camera_SetChanged(Unk80055244 *arg0, s32 arg1) {
     arg0->changed = arg1;
 }
 
-s32 Camera_IsChanged(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x80) >> 1U) & 1;
+s32 Camera_IsChanged(Unk80055244 *arg0) {
+    return arg0->changed;
 }
 /* the camera of the renderer (object at least 0x2BC long) */
 typedef struct Vec4_80055300 {

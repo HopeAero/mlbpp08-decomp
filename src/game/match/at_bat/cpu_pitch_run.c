@@ -562,7 +562,7 @@ void CpuPitch_Run(void) {
 }
 
 void (*gCpuPitchSteps[6])(void) = {
-    (void (*)(void))CpuPitch_PrepareQuickPlay, (void (*)(void))CpuPitch_WaitToThrow,
+    (void (*)(void))CpuPitch_Prepare, (void (*)(void))CpuPitch_WaitToThrow,
     (void (*)(void))CpuPitch_PressButtons, (void (*)(void))CpuPitch_ChoosePitch, (void (*)(void))CpuPitch_UpdateAim,
     (void (*)(void))fn_1_72EFB4
 };

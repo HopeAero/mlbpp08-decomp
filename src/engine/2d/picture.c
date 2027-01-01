@@ -12,18 +12,10 @@
 #include "engine/math/math.h"
 
 #pragma cplusplus on
-typedef struct Unk8001E254Flags {
-    u8 bit7 : 1;
-    u8 bit6 : 1;
-    u8 bit5 : 1;
-    u8 bit4 : 1;
-    u8 rest : 4;
-} Unk8001E254Flags;
 #pragma cplusplus reset
 
 typedef struct EAE0_Tex { u16 h; u16 w; } EAE0_Tex;
 typedef struct EAE0_Tlut { u16 fmt; u8 b2; u8 b3; u32 unk4; u32 data; u16 unkC; u16 padE; } EAE0_Tlut;
-typedef struct EAE0_Bits { int a : 14; int mode : 2; int rest : 16; } EAE0_Bits;
 
 static inline s32 EAE0_IsBusy(void *p)
 {
@@ -39,7 +31,7 @@ static inline void EAE0_SetVec(f32 *v, f32 x, f32 y, f32 z, f32 w)
     v[3] = w;
 }
 
-static inline void EAE0_CalcUV3(void *self, PicturePart *e, f32 *uv, u16 tw, u16 th)
+static inline void EAE0_CalcUV3(Picture *self, PicturePart *e, f32 *uv, u16 tw, u16 th)
 {
     f32 hy;
     f32 hx;
@@ -52,20 +44,20 @@ static inline void EAE0_CalcUV3(void *self, PicturePart *e, f32 *uv, u16 tw, u16
     hy = 0.001f * (1.0f / h);
 
     if (e->flags & 1) {
-        f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
+        f32 ofs = self->inset;
         uv[2] = ((f32)e->u0 + ofs) / w - hx;
         uv[0] = hx + ((f32)e->u1 - ofs) / w;
     } else {
-        f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
+        f32 ofs = self->inset;
         uv[2] = ((f32)e->u1 - ofs) / w - hx;
         uv[0] = hx + ((f32)e->u0 + ofs) / w;
     }
     if (e->flags & 2) {
-        f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
+        f32 ofs = self->inset;
         uv[1] = ((f32)e->v1 - ofs) / h - hy;
         uv[3] = hy + ((f32)e->v0 + ofs) / h;
     } else {
-        f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
+        f32 ofs = self->inset;
         uv[1] = ((f32)e->v0 + ofs) / h - hy;
         uv[3] = hy + ((f32)e->v1 - ofs) / h;
     }
@@ -121,12 +113,12 @@ void *Pane_Destroy(void *, s32);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
 void *Picture_ResolveData(s32 file, u32 offset) {
-    u8 *obj = FileData_GetAddress(file, offset);
+    PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     if (obj != NULL) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = LoadTexList(file, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = LoadPalList(file, M2C_FIELD(obj, s32 *, 0x20));
+        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
+        obj->textures = (PictureList *)LoadTexList(file, (s32)obj->textures);
+        obj->palettes = (PictureList *)LoadPalList(file, (s32)obj->palettes);
     }
     return obj;
 }
@@ -268,68 +260,61 @@ int Picture_TryCast(int arg0, void *arg1, int *arg2) {
     return Pane_TryCast(arg0, arg1, arg2);
 }
 
-void Picture_SetFlipX(void *arg0, s32 arg1) {
-    typedef struct { u8 a : 4; u8 b : 1; u8 c : 3; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
+void Picture_SetFlipX(Picture *arg0, s32 arg1) {
+    arg0->f.b.flipX = arg1;
 }
 
-void Picture_SetFlipY(void *arg0, void *arg1_) {
+void Picture_SetFlipY(Picture *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    typedef struct { u8 a : 5; u8 b : 1; u8 c : 2; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
+    arg0->f.b.flipY = arg1;
 }
 
-void Picture_SetPaletteOffset(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0xF0) = arg1;
+void Picture_SetPaletteOffset(Picture *arg0, u8 arg1) {
+    arg0->f.b.paletteOffset = arg1;
 }
 
-u8 Picture_GetPaletteOffset(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xF0);
+u8 Picture_GetPaletteOffset(Picture *arg0) {
+    return arg0->f.b.paletteOffset;
 }
 
 /* When set (and useOffset is not), setting the data copies its place and scale (percent) into the pane. */
-void Picture_SetAutoPos(void *arg0, s32 arg1) {
-    typedef struct { u8 b7 : 1; u8 rest : 7; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b7 = arg1;
+void Picture_SetAutoPos(Picture *arg0, s32 arg1) {
+    arg0->f.b.autoPos = arg1;
 }
 
-s32 Picture_IsAutoPos(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0xF1) >> 7U) & 1;
+s32 Picture_IsAutoPos(Picture *arg0) {
+    return arg0->f.b.autoPos;
 }
 
 /* When set, setting the data also takes its texture list. */
-void Picture_SetOwnTextures(void *arg0, s32 arg1) {
-    typedef struct { u8 a : 1; u8 b : 1; u8 c : 6; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
+void Picture_SetOwnTextures(Picture *arg0, s32 arg1) {
+    arg0->f.b.ownTextures = arg1;
 }
 
 /* When set, setting the data also takes its palette list. */
-void Picture_SetOwnPalettes(void *arg0, s32 arg1) {
-    typedef struct { u8 a : 2; u8 b : 1; u8 c : 5; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
+void Picture_SetOwnPalettes(Picture *arg0, s32 arg1) {
+    arg0->f.b.ownPalettes = arg1;
 }
 
-void Picture_SetLinearFilter(void *arg0, s32 arg1) {
-    typedef struct { int a : 14; int b : 2; int c : 16; } F0;
+void Picture_SetLinearFilter(Picture *arg0, s32 arg1) {
     if (arg1 != 0) {
-        M2C_FIELD(arg0, F0 *, 0xF0).b = 1;
+        arg0->f.w.filter = 1;
     } else {
-        M2C_FIELD(arg0, F0 *, 0xF0).b = 0;
+        arg0->f.w.filter = 0;
     }
 }
 
-void Picture_SetInset(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0xEC) = farg0;
+void Picture_SetInset(Picture *arg0, f32 farg0) {
+    arg0->inset = farg0;
 }
 
 /* When set, the parts are drawn moved by the offset written in the data instead. */
-void Picture_SetUseOffset(void *arg0, s32 arg1) {
-    typedef struct { u8 a : 3; u8 b : 1; u8 c : 4; } F1;
-    M2C_FIELD(arg0, F1 *, 0xF1).b = arg1;
+void Picture_SetUseOffset(Picture *arg0, s32 arg1) {
+    arg0->f.b.useOffset = arg1;
 }
 
-s32 Picture_IsUseOffset(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0xF1) >> 4U) & 1;
+s32 Picture_IsUseOffset(Picture *arg0) {
+    return arg0->f.b.useOffset;
 }
 
 #pragma cplusplus on
@@ -364,32 +349,30 @@ static inline void *Palettes_8001DFB8(s32 heap, s32 data) {
     }
     return list;
 }
-extern "C" void Picture_Load(void *self, s32 file, s32 offset)
+extern "C" void Picture_Load(Picture *self, s32 file, s32 offset)
 {
     Unk8001CA24Owner *owner = (Unk8001CA24Owner *)self;
-    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
+    PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     Unk8001CA24Ref *ref;
-    Unk8001E254Flags *flags;
     if (obj) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = Textures_8001DFB8(file, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = Palettes_8001DFB8(file, M2C_FIELD(obj, s32 *, 0x20));
+        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
+        obj->textures = (PictureList *)Textures_8001DFB8(file, (s32)obj->textures);
+        obj->palettes = (PictureList *)Palettes_8001DFB8(file, (s32)obj->palettes);
     }
-    M2C_FIELD(self, void **, 0xDC) = obj;
+    self->data = obj;
     if (obj) {
-        flags = (Unk8001E254Flags *)((u8 *)self + 0xF1);
-        if (!flags->bit4 && flags->bit7) {
-            M2C_FIELD(self, f32 *, 0x40) = (f32)M2C_FIELD(obj, s16 *, 0xC);
-            M2C_FIELD(self, f32 *, 0x44) = (f32)M2C_FIELD(obj, s16 *, 0xE);
-            M2C_FIELD(self, f32 *, 0x60) = 0.01f * (f32)M2C_FIELD(obj, s16 *, 0x10);
-            M2C_FIELD(self, f32 *, 0x64) = 0.01f * (f32)M2C_FIELD(obj, s16 *, 0x12);
+        if (!self->f.b.useOffset && self->f.b.autoPos) {
+            self->pane.position.x = (f32)obj->x;
+            self->pane.position.y = (f32)obj->y;
+            self->pane.scale.x = 0.01f * (f32)obj->scaleX;
+            self->pane.scale.y = 0.01f * (f32)obj->scaleY;
         }
-        if ((M2C_FIELD(self, u8 *, 0xF1) >> 6) & 1) {
-            M2C_FIELD(self, s32 *, 0xE0) = M2C_FIELD(M2C_FIELD(self, void **, 0xDC), s32 *, 0x1C);
+        if (self->f.b.ownTextures) {
+            self->textures = self->data->textures;
         }
-        if ((M2C_FIELD(self, u8 *, 0xF1) >> 5) & 1) {
-            M2C_FIELD(self, s32 *, 0xE4) = M2C_FIELD(M2C_FIELD(self, void **, 0xDC), s32 *, 0x20);
+        if (self->f.b.ownPalettes) {
+            self->palettes = self->data->palettes;
         }
         ref = owner->slot;
         if (ref) {
@@ -409,24 +392,22 @@ extern "C" void Picture_Load(void *self, s32 file, s32 offset)
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void Picture_SetData(void *arg0, void *arg1) {
+extern "C" void Picture_SetData(Picture *arg0, PictureData *arg1) {
     Unk8001CA24Owner *owner = (Unk8001CA24Owner *)arg0;
     Unk8001CA24Ref *ref;
-    Unk8001E254Flags *flags;
-    M2C_FIELD(arg0, void **, 0xDC) = arg1;
+    arg0->data = arg1;
     if (arg1 != NULL) {
-        flags = (Unk8001E254Flags *)((u8 *)arg0 + 0xF1);
-        if (!flags->bit4 && flags->bit7) {
-            M2C_FIELD(arg0, f32 *, 0x40) = (f32)M2C_FIELD(arg1, s16 *, 0xC);
-            M2C_FIELD(arg0, f32 *, 0x44) = (f32)M2C_FIELD(arg1, s16 *, 0xE);
-            M2C_FIELD(arg0, f32 *, 0x60) = 0.01f * (f32)M2C_FIELD(arg1, s16 *, 0x10);
-            M2C_FIELD(arg0, f32 *, 0x64) = 0.01f * (f32)M2C_FIELD(arg1, s16 *, 0x12);
+        if (!arg0->f.b.useOffset && arg0->f.b.autoPos) {
+            arg0->pane.position.x = (f32)arg1->x;
+            arg0->pane.position.y = (f32)arg1->y;
+            arg0->pane.scale.x = 0.01f * (f32)arg1->scaleX;
+            arg0->pane.scale.y = 0.01f * (f32)arg1->scaleY;
         }
-        if ((M2C_FIELD(arg0, u8 *, 0xF1) >> 6U) & 1) {
-            M2C_FIELD(arg0, s32 *, 0xE0) = M2C_FIELD(M2C_FIELD(arg0, void **, 0xDC), s32 *, 0x1C);
+        if (arg0->f.b.ownTextures) {
+            arg0->textures = arg0->data->textures;
         }
-        if ((M2C_FIELD(arg0, u8 *, 0xF1) >> 5U) & 1) {
-            M2C_FIELD(arg0, s32 *, 0xE4) = M2C_FIELD(M2C_FIELD(arg0, void **, 0xDC), s32 *, 0x20);
+        if (arg0->f.b.ownPalettes) {
+            arg0->palettes = arg0->data->palettes;
         }
         ref = owner->slot;
         if (ref != NULL) {
@@ -474,26 +455,24 @@ static inline void *Palettes_8001E3A0(s32 heap, s32 data) {
     return list;
 }
 /* Like Picture_Load, but keeps the texture and palette lists already set. */
-extern "C" void Picture_LoadKeepTextures(void *self, s32 file, s32 offset)
+extern "C" void Picture_LoadKeepTextures(Picture *self, s32 file, s32 offset)
 {
     Unk8001CA24Owner *owner = (Unk8001CA24Owner *)self;
-    u8 *obj = (u8 *)FileData_GetAddress(file, offset);
+    PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     Unk8001CA24Ref *ref;
-    Unk8001E254Flags *flags;
     if (obj) {
-        M2C_FIELD(obj, void **, 0x8) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x8));
-        M2C_FIELD(obj, void **, 0x18) = FileData_GetAddress(file, M2C_FIELD(obj, s32 *, 0x18));
-        M2C_FIELD(obj, void **, 0x1C) = Textures_8001E3A0(file, M2C_FIELD(obj, s32 *, 0x1C));
-        M2C_FIELD(obj, void **, 0x20) = Palettes_8001E3A0(file, M2C_FIELD(obj, s32 *, 0x20));
+        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
+        obj->textures = (PictureList *)Textures_8001E3A0(file, (s32)obj->textures);
+        obj->palettes = (PictureList *)Palettes_8001E3A0(file, (s32)obj->palettes);
     }
-    M2C_FIELD(self, void **, 0xDC) = obj;
+    self->data = obj;
     if (obj) {
-        flags = (Unk8001E254Flags *)((u8 *)self + 0xF1);
-        if (!flags->bit4 && flags->bit7) {
-            M2C_FIELD(self, f32 *, 0x40) = (f32)M2C_FIELD(obj, s16 *, 0xC);
-            M2C_FIELD(self, f32 *, 0x44) = (f32)M2C_FIELD(obj, s16 *, 0xE);
-            M2C_FIELD(self, f32 *, 0x60) = 0.01f * (f32)M2C_FIELD(obj, s16 *, 0x10);
-            M2C_FIELD(self, f32 *, 0x64) = 0.01f * (f32)M2C_FIELD(obj, s16 *, 0x12);
+        if (!self->f.b.useOffset && self->f.b.autoPos) {
+            self->pane.position.x = (f32)obj->x;
+            self->pane.position.y = (f32)obj->y;
+            self->pane.scale.x = 0.01f * (f32)obj->scaleX;
+            self->pane.scale.y = 0.01f * (f32)obj->scaleY;
         }
         ref = owner->slot;
         if (ref) {
@@ -513,29 +492,28 @@ extern "C" void Picture_LoadKeepTextures(void *self, s32 file, s32 offset)
 
 #pragma cplusplus reset
 
-s32 Picture_GetData(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+PictureData *Picture_GetData(Picture *arg0) {
+    return arg0->data;
 }
 
-void Picture_SetTextures(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
+void Picture_SetTextures(Picture *arg0, PictureList *arg1) {
+    arg0->textures = arg1;
 }
 
-void Picture_SetPalettes(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+void Picture_SetPalettes(Picture *arg0, PictureList *arg1) {
+    arg0->palettes = arg1;
 }
 
 #pragma push
 #pragma use_lmw_stmw on
-void Picture_LoadPalettes(void *arg0, s32 file, void *arg2_) {
+void Picture_LoadPalettes(Picture *arg0, s32 file, void *arg2_) {
     s32 arg2 = (s32)arg2_;
-    M2C_FIELD(arg0, void **, 0xE4) = LoadPalList(file, arg2);
+    arg0->palettes = (PictureList *)LoadPalList(file, arg2);
 }
 #pragma pop
 
-s32 Picture_GetPalettes(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+PictureList *Picture_GetPalettes(Picture *arg0) {
+    return arg0->palettes;
 }
 #pragma push
 #pragma cplusplus on
@@ -629,30 +607,20 @@ extern "C" void Picture_SetRenderState(Unk8001CA24Owner *arg0, Unk8001CA24Ref *a
 }
 #pragma cplusplus reset
 
-struct Sprite_8001E9BC {
-    void *vtable;
-    u8 pad4[0xD8];
-    void *data, *textures, *palettes, *renderState;
-    f32 texelOffset;
-    union {
-        struct { u8 paletteOffset; u8 autoPos : 1; u8 ownTex : 1; u8 ownPal : 1; u8 useOffset : 1; u8 flipX : 1; u8 flipY : 1; u8 low : 2; } b;
-        struct { u32 pad : 14; u32 mode : 2; u32 rest : 16; } w;
-    } f;
-};
 #pragma push
 void *Picture_Create(void *arg0) {
-    struct Sprite_8001E9BC *self = (struct Sprite_8001E9BC *)arg0;
+    Picture *self = (Picture *)arg0;
     Pane_Create(self);
-    self->vtable = ((u8 *)lbl_80146A88);
+    self->pane.node.vtbl = lbl_80146A88;
     gPictureCount++;
-    self->texelOffset = 0.0f;
+    self->inset = 0.0f;
     self->f.b.autoPos = 1;
-    self->f.b.ownTex = 1;
-    self->f.b.ownPal = 1;
+    self->f.b.ownTextures = 1;
+    self->f.b.ownPalettes = 1;
     self->f.b.useOffset = 0;
     self->f.b.flipX = 0;
     self->f.b.flipY = 0;
-    self->f.w.mode = 2;
+    self->f.w.filter = 2;
     self->f.b.paletteOffset = 0;
     self->renderState = 0;
     self->data = 0;
@@ -689,7 +657,7 @@ void TexSet_LoadImage(void *, void *, s32);
 s32 Node_GetColor(void *);
 void Mtx_MultVec(f32 *, void *, f32 *);
 /* Draws every part of the picture with its own texture, palette, UVs and colour. */
-void Picture_Draw(void *self)
+void Picture_Draw(Picture *self)
 {
     GfxMtx44 savedProjection;
     GfxMtx34 savedView;
@@ -725,18 +693,18 @@ void Picture_Draw(void *self)
     EAE0_Tlut *pal;
     u16 w, h;
 
-    dc = M2C_FIELD(self, PictureData **, 0xDC);
+    dc = self->data;
     if (dc && dc->partCount) {
-        depth = -(M2C_FIELD(self, f32 *, 0xA4) + Layout_GetDepthOffset(self));
-        RenderState_Use(M2C_FIELD(self, void **, 0xE8));
+        depth = -(self->pane.depth + Layout_GetDepthOffset(self));
+        RenderState_Use(self->renderState);
         savedMode = Gfx_GetLinearFilter(gGraphics);
         mode = 0;
-        switch (M2C_FIELD(self, EAE0_Bits *, 0xF0).mode) {
+        switch (self->f.w.filter) {
         case 1:
             mode = 1;
             break;
         case 2:
-            if (M2C_FIELD(self, PictureData **, 0xDC)->flags & 4) {
+            if (self->data->flags & 4) {
                 mode = 1;
             }
             break;
@@ -750,12 +718,12 @@ void Picture_Draw(void *self)
         Gfx_SetVirtualScreenCamera(gGraphics);
         Pane_SetScissor(self);
         notIdentity = 0;
-        Mtx_GetRotationOnly(model, (u8 *)self + 0xAC);
+        Mtx_GetRotationOnly(model, self->pane.matrix);
         if (memcmp(model, gMtxIdentity, 0x30) != 0) {
             notIdentity = 1;
         }
-        count = M2C_FIELD(self, PictureData **, 0xDC)->partCount;
-        e = M2C_FIELD(self, PictureData **, 0xDC)->parts;
+        count = self->data->partCount;
+        e = self->data->parts;
         lastTex = -1;
         lastPal = -1;
         lastHi = -1;
@@ -765,8 +733,8 @@ void Picture_Draw(void *self)
             if (lastTex - e->texture != 0) {
                 changed = 1;
             }
-            if (M2C_FIELD(self, PictureData **, 0xDC)->flags & 1) {
-                item = (EAE0_Tlut *)M2C_FIELD(self, PictureList **, 0xE4)->items[0];
+            if (self->data->flags & 1) {
+                item = (EAE0_Tlut *)self->palettes->items[0];
                 if (item) {
                     Gfx_GetTextures(gGraphics);
                     if (EAE0_IsBusy(item) == 0) {
@@ -776,7 +744,7 @@ void Picture_Draw(void *self)
                         lbl_802366C0.unk4 = item->unk4;
                         lbl_802366C0.data = item->data;
                         lbl_802366C0.unkC = 0;
-                        sum = M2C_FIELD(self, u8 *, 0xF0) + e->palette;
+                        sum = self->f.b.paletteOffset + e->palette;
                         hi = sum >> 4;
                         lo = sum & 0xF;
                         addr = item->data + hi * 0x200;
@@ -801,9 +769,9 @@ void Picture_Draw(void *self)
                     tlut_done:;
                     }
                 }
-            } else if (M2C_FIELD(self, PictureList **, 0xE4)) {
+            } else if (self->palettes) {
                 if (changed || (lastLo | lastHi | (lastPal - e->palette)) != 0) {
-                    pal = (EAE0_Tlut *)M2C_FIELD(self, PictureList **, 0xE4)->items[e->palette];
+                    pal = (EAE0_Tlut *)self->palettes->items[e->palette];
                     if (pal) {
                         Gfx_GetTextures(gGraphics);
                         if (EAE0_IsBusy(pal) == 0) {
@@ -817,7 +785,7 @@ void Picture_Draw(void *self)
                     }
                 }
             }
-            tex = (EAE0_Tex *)M2C_FIELD(self, PictureList **, 0xE0)->items[e->texture];
+            tex = (EAE0_Tex *)self->textures->items[e->texture];
             if (changed) {
                 TexSet_LoadImage(Gfx_GetTextures(gGraphics), tex, 0);
                 lastTex = e->texture;
@@ -833,11 +801,11 @@ void Picture_Draw(void *self)
             if (notIdentity) {
                 EAE0_SetVec(p0, e->left, e->top, 0.0f, 1.0f);
                 EAE0_SetVec(p1, e->right, e->bottom, 0.0f, 1.0f);
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 3) & 1) {
+                if (self->f.b.flipX) {
                     p0[0] *= -1.0f;
                     p1[0] *= -1.0f;
                 }
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 2) & 1) {
+                if (self->f.b.flipY) {
                     p0[1] *= -1.0f;
                     p1[1] *= -1.0f;
                 }
@@ -849,8 +817,8 @@ void Picture_Draw(void *self)
                     p0[1] *= -1.0f;
                     p1[1] *= -1.0f;
                 }
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 4) & 1) {
-                    dc = M2C_FIELD(self, PictureData **, 0xDC);
+                if (self->f.b.useOffset) {
+                    dc = self->data;
                     p0[0] += dc->x;
                     p1[0] += dc->x;
                     p0[1] += dc->y;
@@ -860,19 +828,19 @@ void Picture_Draw(void *self)
                 EAE0_SetVec(q1, p0[0], p0[1], 0.0f, 1.0f);
                 EAE0_SetVec(q2, p1[0], p1[1], 0.0f, 1.0f);
                 EAE0_SetVec(q3, p1[0], p0[1], 0.0f, 1.0f);
-                Mtx_MultVec(q0, (u8 *)self + 0xAC, q0);
-                Mtx_MultVec(q1, (u8 *)self + 0xAC, q1);
-                Mtx_MultVec(q2, (u8 *)self + 0xAC, q2);
-                Mtx_MultVec(q3, (u8 *)self + 0xAC, q3);
+                Mtx_MultVec(q0, self->pane.matrix, q0);
+                Mtx_MultVec(q1, self->pane.matrix, q1);
+                Mtx_MultVec(q2, self->pane.matrix, q2);
+                Mtx_MultVec(q3, self->pane.matrix, q3);
                 Gfx_DrawTexturedQuad(gGraphics, q0, q1, q2, q3, uv, color, 1, depth);
             } else {
                 EAE0_SetVec(r0, e->left, e->top, 0.0f, 1.0f);
                 EAE0_SetVec(r1, e->right, e->bottom, 0.0f, 1.0f);
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 3) & 1) {
+                if (self->f.b.flipX) {
                     r0[0] *= -1.0f;
                     r1[0] *= -1.0f;
                 }
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 2) & 1) {
+                if (self->f.b.flipY) {
                     r0[1] *= -1.0f;
                     r1[1] *= -1.0f;
                 }
@@ -884,14 +852,14 @@ void Picture_Draw(void *self)
                     r0[1] *= -1.0f;
                     r1[1] *= -1.0f;
                 }
-                if ((M2C_FIELD(self, u8 *, 0xF1) >> 4) & 1) {
-                    r0[0] += M2C_FIELD(self, PictureData **, 0xDC)->x;
-                    r1[0] += M2C_FIELD(self, PictureData **, 0xDC)->x;
-                    r0[1] += M2C_FIELD(self, PictureData **, 0xDC)->y;
-                    r1[1] += M2C_FIELD(self, PictureData **, 0xDC)->y;
+                if (self->f.b.useOffset) {
+                    r0[0] += self->data->x;
+                    r1[0] += self->data->x;
+                    r0[1] += self->data->y;
+                    r1[1] += self->data->y;
                 }
-                Mtx_MultVec(r0, (u8 *)self + 0xAC, r0);
-                Mtx_MultVec(r1, (u8 *)self + 0xAC, r1);
+                Mtx_MultVec(r0, self->pane.matrix, r0);
+                Mtx_MultVec(r1, self->pane.matrix, r1);
                 pos[0] = r0[0];
                 pos[1] = r0[1];
                 pos[2] = r1[0];
