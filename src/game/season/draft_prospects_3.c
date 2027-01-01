@@ -15,7 +15,6 @@
 #include "game/ui/text_window.h"
 #include "game/season/player_generator.h"
 #include "game/ui/talk_log.h"
-
 #include "unk8003E330.h"
 #include "pair.h"
 /* Layout ids (file 0x714) of the gauge set up by BracketSegment_PlaceFirst and BracketSegment_Place: start/end pairs, then positions per kind. */
@@ -1733,3 +1732,15 @@ void *lbl_1_data_1527F0[18] = {
     0, 0, (void *)SpeechWindow_Build, (void *)Script_RunCommand, (void *)Script_UpdateCommand, (void *)Script_NextCommand, (void *)fn_1_458588,
     (void *)fn_1_5E44A8, (void *)fn_1_5E4E94, (void *)fn_1_5E4E98, (void *)SpeechWindow_GetValue
 };
+
+// Code of ovl_main that had no source file yet: decompdecomp gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern const f32 lbl_1_rodata_3D830;
+extern const f32 lbl_1_rodata_3D834;
+extern u8 lbl_1_bss_206C0[];
+void fn_1_5E5DE0(void) {
+    Math_SetFourFloats(lbl_1_bss_206C0, lbl_1_rodata_3D834, lbl_1_rodata_3D834, lbl_1_rodata_3D834, lbl_1_rodata_3D834);
+    Math_SetFourFloats(lbl_1_bss_206C0 + 0x10, lbl_1_rodata_3D830, lbl_1_rodata_3D830, lbl_1_rodata_3D830, lbl_1_rodata_3D834);
+}
+__declspec(section ".ctors") static void (*const fn_1_5E5DE0_ctor)(void) = fn_1_5E5DE0;
