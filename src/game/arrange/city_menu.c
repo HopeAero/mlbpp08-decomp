@@ -172,7 +172,7 @@ void CityList_Release(void *);
 void MenuScreen_Refresh(void *);
 void Screen_SetState(void *, s32);
 
-static const s32 list3F000[7] = { 0x1F, 0x687, 0xBDD, 0x93B, 0x93F, 0x219, 0 };
+const s32 lbl_1_rodata_2B78[7] = { 0x1F, 0x687, 0xBDD, 0x93B, 0x93F, 0x219, 0 };
 
 #pragma dont_inline on
 
@@ -211,13 +211,15 @@ void *CityList_Create(void *);
 s32 CityMenu_GetTab(void *);
 void CityMenu_DrawCursor(void *);
 s32 CityMenu_GetCell(void *);
-extern u8 lbl_1_rodata_2B78[68];
+
 
 /* Asks for the files of the city screen. */
+#pragma pool_data off
 void CityMenu_LoadFiles(void *arg0) {
-    Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_2B78, 1);
+    Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_2B78), 1);
     Screen_SetState(arg0, 2);
 }
+#pragma pool_data reset
 #pragma cplusplus on
 struct Obj40AD8;
 extern "C" void CityMenu_SkipPages(Obj40AD8 *arg0, u16 arg1);

@@ -17,12 +17,12 @@ typedef struct {
     s32 unk1C;
 } Unk134630;
 
-static s32 lbl_1_data_134618 = 0xF97;
+s32 lbl_1_data_134618 = 0xF97;
 static s32 lbl_1_data_13461C = 0xF94;
 static s32 lbl_1_data_134620 = 0xF95;
 static s32 lbl_1_data_134624 = 0x687;
 static s32 lbl_1_data_134628 = 0xBDD;
-static Unk134630 lbl_1_data_134630 = { 0x1F, 0x647, { 0 }, 0 };
+Unk134630 lbl_1_data_134630 = { 0x1F, 0x647, { 0 }, 0 };
 
 void LifeRealPlayerMenu_InitStatics(void) {
     lbl_1_data_134630.w[0] = lbl_1_data_134618;

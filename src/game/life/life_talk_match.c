@@ -187,7 +187,7 @@ void LifeTalk_QueueUnderTitle(s32 idx, s32 a, s32 b) {
     LifeTalk_QueueLine(a, b);
 }
 
-static const u16 cardTextList2[10] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212 };
+const u16 lbl_1_rodata_2B5F8[10] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212 };
 
 #pragma cplusplus on
 /* Queues a line of dialogue. */
@@ -256,11 +256,12 @@ extern "C" void LifeTalk_SetText(s32 a, s32 arg1) {
 typedef struct { u16 code[40]; } __attribute__((aligned(8))) Text464AD4;
 #pragma legacy_struct_alignment on
 typedef struct { u16 d[10]; } Digits464AD4;
-extern "C" Digits464AD4 lbl_1_rodata_2B5F8;
+
 /* writes a number of up to three digits as 16-bit game text; the low ten bits are the number and the two above say how many digits */
+#pragma pool_data off
 extern "C" void LifeTalk_SetUniformNumber(s32 pos, u16 value) {
     Text464AD4 text = { { 0 } };
-    Digits464AD4 digits = lbl_1_rodata_2B5F8;
+    Digits464AD4 digits = (*(Digits464AD4 *)lbl_1_rodata_2B5F8);
     s32 width = (value >> 10) & 3;
     s32 n = value & 0x3FF;
     s32 len = 0;
@@ -274,6 +275,7 @@ extern "C" void LifeTalk_SetUniformNumber(s32 pos, u16 value) {
     text.code[len] = 0xFFFF;
     LifeTalk_SetText(pos, (s32)text.code);
 }
+#pragma pool_data reset
 #pragma legacy_struct_alignment reset
 #pragma function_align reset
 #pragma auto_inline reset

@@ -13,7 +13,7 @@ extern const struct Pool408BA8 {
     f32 two;
     f32 four;
 } lbl_1_rodata_29288;
-static f32 lbl_1_bss_136A0;
+f32 lbl_1_bss_136A0;
 static f32 lbl_1_bss_136A4;
 static f32 lbl_1_bss_136A8;
 void LifePracticePanel_InitStatics(void) {

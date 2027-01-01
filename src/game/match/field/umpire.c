@@ -1160,11 +1160,11 @@ void Umpire_UpdateSign(void);
 void fn_1_3B6674(void);
 void fn_1_3B6678(void);
 static f32 umpireReplayX[4] = { -0.3f, 0.9f, 0.3f, -0.9f };
-static f32 umpireStartA[4][2] = { { 0.0f, 4.5f }, { 24.0f, -24.0f }, { 6.0f, -46.0f }, { -24.0f, -24.0f } };
-static f32 umpireStartB[4][2] = { { 0.0f, 4.5f }, { 24.0f, -24.0f }, { -6.0f, -46.0f }, { -24.0f, -24.0f } };
+f32 umpireStartA[4][2] = { { 0.0f, 4.5f }, { 24.0f, -24.0f }, { 6.0f, -46.0f }, { -24.0f, -24.0f } };
+f32 umpireStartB[4][2] = { { 0.0f, 4.5f }, { 24.0f, -24.0f }, { -6.0f, -46.0f }, { -24.0f, -24.0f } };
 static f32 umpireGoalA[4][2] = { { 0.0f, 4.0f }, { 20.0f, -24.0f }, { 2.6f, -42.0f }, { -20.0f, -24.0f } };
 static f32 umpireGoalB[4][2] = { { 0.0f, 4.0f }, { 20.0f, -24.0f }, { -2.6f, -42.0f }, { -20.0f, -24.0f } };
-static u16 umpireAngle[4] = { 180, 315, 0, 45 };
+u16 umpireAngle[4] = { 180, 315, 0, 45 };
 static void (*umpireStates[5])(void) = { Umpire_UpdateStand, Umpire_UpdateRun, Umpire_UpdateSign, fn_1_3B6674, fn_1_3B6678 };
 /* Moves the four umpires one frame. */
 void Umpire_Update(void) {

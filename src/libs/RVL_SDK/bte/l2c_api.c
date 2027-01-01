@@ -430,7 +430,7 @@ void L2CA_SetCompression(UINT16 local_cid, UINT8 pe_type, UINT8 mem_level, UINT8
     }
 }
 
-void L2CA_RegisterCompression(tL2CA_COMPRESS_CB* param_1, unk_t param_2) {
+__declspec(weak) void L2CA_RegisterCompression(tL2CA_COMPRESS_CB* param_1, unk_t param_2) {
 #if 0
 	/* ... */
 #endif

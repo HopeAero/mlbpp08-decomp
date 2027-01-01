@@ -86,7 +86,7 @@ struct Vec4A16 {
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
-extern s32 gSeasonCharacterPlaces[5];
+
 typedef struct { u8 pad[0x24]; u8 b0 : 1; u8 b1 : 1; u8 flag : 1; u8 rest : 5; } Flag540;
 
 #pragma use_lmw_stmw on
@@ -617,7 +617,7 @@ static const E53D t430_53D[5] = {
     { lbl_1_rodata_36ED0, totals_53D[4], 0, 0 },
 };
 s32 gSeasonCharacterBlinks[8] = { titles_53D[15], titles_53D[15], titles_53D[15], records_53D[5], records_53D[5], records_53D[5], records_53D[5], totals_53D[5] };
-static s32 d2_53D[5] = { 0x40000030, 0x40000038, 0x40000034, 0x4000003C, 0x40000040 };
+s32 gSeasonCharacterPlaces[5] = { 0x40000030, 0x40000038, 0x40000034, 0x4000003C, 0x40000040 };
 static P53D p494_53D = { 0x00000000, 0xFFFFFFFF, (void *)fn_1_53FACC };
 static P53D p4A0_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
 static P53D p4AC_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_EndBlink };
@@ -799,21 +799,25 @@ extern "C" void SeasonCharacter_ShowManager(void *arg0) {
 #pragma dont_inline reset
 
 extern void Pane_SetPos(void *, void *);
+#pragma pool_data off
 void SeasonCharacter_SetPlace(void *arg0, s32 arg1) {
     u8 buf[0x10] __attribute__((aligned(16)));
     ((SeasonCharacter *)arg0)->unk100 = arg1;
-    SeasonLayout_GetPicturePosition(buf, 0xD49, gSeasonCharacterPlaces[arg1]);
+    SeasonLayout_GetPicturePosition(buf, 0xD49, ((s32 *)gSeasonCharacterPlaces)[arg1]);
     Pane_SetPos(((SeasonCharacter *)arg0)->unkDC, buf);
 }
+#pragma pool_data reset
 
+#pragma pool_data off
 void SeasonCharacter_GetPlacePosition(void *arg0, f32 *arg1, s32 arg2) {
     f32 v[4] __attribute__((aligned(16)));
-    SeasonLayout_GetPicturePosition(v, 0xD49, gSeasonCharacterPlaces[arg2]);
+    SeasonLayout_GetPicturePosition(v, 0xD49, ((s32 *)gSeasonCharacterPlaces)[arg2]);
     arg1[0] = v[0];
     arg1[1] = v[1];
     arg1[2] = v[2];
     arg1[3] = v[3];
 }
+#pragma pool_data reset
 extern void Pane_Update(void *);
 extern void Pane_UpdateMatrix(void *);
 const s32 gSeasonCharacterFileList[7] = { 3396, 3397, 3398, 3395, 3399, 3401, 0 };

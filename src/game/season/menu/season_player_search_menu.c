@@ -302,7 +302,7 @@ void SeasonPlayerSearchMenu_FinishSearchMessage(u8 *);
 void SeasonPlayerSearchMenu_StartFilterChoiceSlide(void *);
 void SeasonPlayerSearchMenu_FinishFilterChoiceSlide(u8 *);
 void SeasonPlayerSearchMenu_HandleFilterChoices(struct Obj55BE7C *);
-static const s32 k37A00[18] = {
+const s32 lbl_1_rodata_37A00[18] = {
     0, -1, (s32)SeasonPlayerSearchMenu_HandleSearchHeader,
     0, -1, (s32)SeasonPlayerSearchMenu_HandleFilterRows,
     0, -1, (s32)SeasonPlayerSearchMenu_FinishSearchMessage,
@@ -377,17 +377,19 @@ extern "C" void SeasonPlayerSearchMenu_Update(Ptmf444AF4 *arg0) {
 
 #pragma cplusplus reset
 
-extern Unk556F1C_Table lbl_1_rodata_37A00;
+
 void SeasonPlayerSearchMenu_InstallStepMethod(void *, void *);
 /* Selects the active step for the Season player search. */
+#pragma pool_data off
 void SeasonPlayerSearchMenu_SetStep(void *arg0, s32 arg1) {
     Unk556F1C_Table tbl;
     Unk556F1C_Entry sel;
     M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
-    tbl = lbl_1_rodata_37A00;
+    tbl = (*(Unk556F1C_Table *)lbl_1_rodata_37A00);
     sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BA4)];
     SeasonPlayerSearchMenu_InstallStepMethod(arg0, &sel);
 }
+#pragma pool_data reset
 
 /* Installs the behavior for the active step of the Season player search. */
 void SeasonPlayerSearchMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {

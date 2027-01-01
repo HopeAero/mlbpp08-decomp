@@ -57,7 +57,7 @@ static inline s32 get49C420(s32 *p) { return p[3]; }
 extern s32 CharacterViews_WaitFiles(void *);
 extern void LifePortraitSteps_Next(void *);
 extern void LifePortraitSteps_Run(void *, void *, s32);
-extern u8 lbl_1_data_13CDA0[];
+
 extern void *Pane_Destroy(void *, s32);
 #pragma cplusplus on
 class Obj49B1F0 {
@@ -74,7 +74,7 @@ extern s32 Pane_SetPos();
 
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
-static u32 sSeqData49B4A4[12] = {
+u32 lbl_1_data_13CDA0[12] = {
     0x1052, 0x1053, 0x105E, 0,
     0x400000FC, 0x40000144, 0x40000040, 0x4000004C,
     0x40000044, 0x40000048, 0x4000006C, 0x40000040
@@ -273,12 +273,13 @@ s32 LifePortrait_GetGroup(s32 arg0) {
 #pragma cplusplus on
 #pragma dont_inline on
 /* Builds the portrait: frame and plate with the name in the colour of his positions. */
+#pragma pool_data off
 extern "C" void LifePortrait_Build(void *p) {
     extern void *PlayerPlate_New(s32, s32);
     extern void PlayerPlate_SetName(void *, s32);
     extern void LifePortraitSteps_SetOwner(int *, int);
     s32 *tbl;
-    s32 *d = (s32 *)lbl_1_data_13CDA0;
+    s32 *d = (s32 *)((u8 *)lbl_1_data_13CDA0);
     void *mgr;
     u32 i;
     u8 *arg0 = (u8 *)p;
@@ -307,6 +308,7 @@ extern "C" void LifePortrait_Build(void *p) {
     ((VObj49D7B0 *)*(void **)(arg0 + 0x154))->vf10(1);
     LifePortraitSteps_SetOwner((int *)(arg0 + 0x38), (int)arg0);
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 
@@ -380,8 +382,9 @@ extern void Player_SetRecordTeam(void *, u8);
 extern void *Player_Destroy(void *, int);
 #pragma dont_inline on
 /* Dresses the 3D character as the player and shows him in the portrait. */
+#pragma pool_data off
 void LifePortrait_StepPlaceFace(void *arg0) {
-    s32 *d = (s32 *)lbl_1_data_13CDA0;
+    s32 *d = (s32 *)((u8 *)lbl_1_data_13CDA0);
     u8 temp[0xE4];
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -412,6 +415,7 @@ void LifePortrait_StepPlaceFace(void *arg0) {
     ((u8 *)arg0)[0x150] = 1;
     LifePortraitSteps_Next((u8 *)arg0 + 0x38);
 }
+#pragma pool_data reset
 #pragma dont_inline reset
 void fn_1_49B840(void) {}
 

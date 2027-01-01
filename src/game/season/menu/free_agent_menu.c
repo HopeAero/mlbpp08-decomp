@@ -1407,7 +1407,7 @@ class A64E { public: virtual void v0(); virtual void v1(); virtual void v2(); vi
 static u32 a64E[2] = {0x400003DC, 0x40000060};
 u32 lbl_1_data_157F70[2] = {0x4000068C, 0x40000828};
 u32 lbl_1_data_157F78[3] = {0x40000094, 0x40000098, 0x4000009C};
-static u32 d64Ev[2] = {0x40000094, 0x40000098};
+u32 lbl_1_data_157F88[2] = {0x40000094, 0x40000098};
 u32 lbl_1_data_157F90 = 0x40000070;
 u32 lbl_1_data_157F94 = 0x40000068;
 u32 lbl_1_data_157F98 = 0x40000064;
@@ -1638,8 +1638,9 @@ extern "C" void FreeAgentMenu_CopySavedOfferRows(void *, void *);
 extern "C" s32 PlayerSearch_GetMode(void);
 extern "C" void FreeAgentMenu_ShowHighlightedPlayer(u8 *);
 extern "C" void FreeAgentMenu_SetStep(u8 *, s32);
-extern "C" u8 lbl_1_data_157F88[];
+
 /* Sets up the signing list tabs and loads the roster rows. */
+#pragma pool_data off
 void FreeAgentMenu_BuildRosterTabs(void * self_) {
     u8 * self = (u8 *)self_;
     s32 count;
@@ -1650,7 +1651,7 @@ void FreeAgentMenu_BuildRosterTabs(void * self_) {
     FreeAgentMenu_CopyOriginalRosterRows(SeasonTradeState_Get(), self + 0x2B98);
     *(s32 *)(self + 0x10000 - 0x3FE0) = FreeAgentMenu_GetSessionRowCount((u8 *)SeasonTradeState_Get());
     v = PlayerSearch_GetChosenPlayer((u8 *)SeasonTradeState_GetSearch());
-    TabbedScrollList_InitHeaderByIds(*(s32 *)(self + 0x20000 + 0x61C), *(s32 *)(self + 0x20000 + 0x614), 0x2A0, lbl_1_data_157F88, 3, 0, v != 0);
+    TabbedScrollList_InitHeaderByIds(*(s32 *)(self + 0x20000 + 0x61C), *(s32 *)(self + 0x20000 + 0x614), 0x2A0, ((u8 *)lbl_1_data_157F88), 3, 0, v != 0);
     FreeAgentMenu_RefreshTotals(self);
     count = 0;
     FreeAgentMenu_CopySavedOfferRows(SeasonTradeState_Get(), self + 0x10000 - 0x303C);
@@ -1669,6 +1670,7 @@ void FreeAgentMenu_BuildRosterTabs(void * self_) {
     FreeAgentMenu_ShowHighlightedPlayer(self);
     FreeAgentMenu_SetStep(self, 0);
 }
+#pragma pool_data reset
 #pragma cplusplus reset
 #pragma dont_inline reset
 

@@ -173,7 +173,7 @@ extern "C" void *LifePastPlayerOptions_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* The panel of eight slots: its texture file, the files that the page loads, the texts and the places. */
-static u32 slotFile40D = 0xF98;
+u32 slotFile40D = 0xF98;
 /* also read by LifePastPlayerOptions_InitStatics */
 u32 lbl_1_data_1336F8[4] = { 0x1F, 0x647, 0, 0 };
 static u32 slotTexts40D[8] = { 0x40000224, 0x4000026C, 0x400002B4, 0x400002FC, 0x40000344, 0x4000038C, 0x400003D4, 0x4000041C };

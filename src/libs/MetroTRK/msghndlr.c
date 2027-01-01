@@ -14,7 +14,7 @@ extern void __TRKreset();
 extern bool IsTRKConnected;
 extern ui32 g_CurrentSequence;
 
-bool GetTRKConnected(){
+__declspec(weak) bool GetTRKConnected(){
     return IsTRKConnected;
 }
 

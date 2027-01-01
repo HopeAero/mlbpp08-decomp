@@ -412,7 +412,7 @@ static s32 s_75AEF4_cursorAlt[3] = {0x400001F8, 0x400001FC, 0x40000200};
 static s32 s_75AEF4_cursor[4] = {0x4000022C, 0x40000230, 0, 0};
 static s32 s_75AEF4_sideCursor[2][4] = {{0x40000204, 0x40000208, 0x4000020C, 0x40000210}, {0x40000214, 0x40000218, 0x4000021C, 0x40000220}};
 static s32 s_75AEF4_rowPos[2][2] = {{0x40000248, 0x4000024C}, {0x40000254, 0x40000258}};
-static s32 s_759A08_order[4] = {3, 2, 1, 0};
+s32 lbl_1_data_169250[4] = {3, 2, 1, 0};
 static u16 s_75AEF4_empty[8] = {0x00E9, 0x010A, 0, 0x00E1, 0x0104, 0x0107, 0x0100, 0xFFFF};
 /* Packs this screen loads (0 ends the list). */
 const s32 lbl_1_rodata_4D3E8[3] = { 0xD6, 0xD96, 0 };
@@ -900,11 +900,12 @@ void VersusMenu_HideCursors(void *arg0) {
     VersusMenu_PlaceCursor(arg0, 1, 0, 0);
 }
 
+#pragma pool_data off
 void VersusMenu_StartSlideIn(Obj758954 *self) {
     extern void Screen_StartSlideIn(void);
     extern void SlideGroup_Clear(void *);
     extern void SlideGroup_Add(void *, void *);
-    extern s32 lbl_1_data_169250[];
+    
     s32 i;
 
     Screen_StartSlideIn();
@@ -920,15 +921,17 @@ void VersusMenu_StartSlideIn(Obj758954 *self) {
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(&self->f2A70[i], 0.0f, 0.0f);
         }
         SlideGroup_Add(Screen_GetTransitions(self), &self->f2A70[i]);
-        SlideGroup_Start(Screen_GetTransitions(self), &self->f2A70[i], 1, lbl_1_data_169250[i], 0, 5);
+        SlideGroup_Start(Screen_GetTransitions(self), &self->f2A70[i], 1, ((s32 *)lbl_1_data_169250)[i], 0, 5);
     }
 }
+#pragma pool_data reset
 
+#pragma pool_data off
 void VersusMenu_StartSlideOut(Obj758954 *self) {
     extern void Screen_StartSlideOut(void);
     extern void SlideGroup_Clear(void *);
     extern void SlideGroup_Add(void *, void *);
-    extern s32 lbl_1_data_169250[];
+    
     s32 i;
 
     Screen_StartSlideOut();
@@ -939,9 +942,10 @@ void VersusMenu_StartSlideOut(Obj758954 *self) {
     SlideGroup_Start(Screen_GetTransitions(self), (void *)Screen_GetLayer(self, 7), 2, 0, 0, 5);
     for (i = 0; i < 3; i++) {
         SlideGroup_Add(Screen_GetTransitions(self), &self->f2A70[i]);
-        SlideGroup_Start(Screen_GetTransitions(self), &self->f2A70[i], 2, lbl_1_data_169250[i], 0, 5);
+        SlideGroup_Start(Screen_GetTransitions(self), &self->f2A70[i], 2, ((s32 *)lbl_1_data_169250)[i], 0, 5);
     }
 }
+#pragma pool_data reset
 
 void VersusMenu_WaitModeSlide(void *self) {
     char *arg0 = (char *)self;

@@ -1010,7 +1010,7 @@ void CharacterView_WaitThrowMotion(u8 *);
 void fn_1_14DE24(void);
 }
 #pragma explicit_zero_data on
-static f32 lbl_1_data_1DC18[][7] = {
+f32 lbl_1_data_1DC18[][7] = {
     { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
     { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
     { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },

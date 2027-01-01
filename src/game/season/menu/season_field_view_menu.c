@@ -475,7 +475,7 @@ extern void SeasonScreen_OpenHelpOverlay(void *);
 extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
-void (OfficeMenu_HandleOfficeInput)(u8 *p) {
+__declspec(weak) void (OfficeMenu_HandleOfficeInput)(u8 *p) {
     extern int OfficeActions_MoveActionUp(void *);
     extern int OfficeActions_MoveActionDown(void *);
     extern int OfficeActions_MoveActionLeft(void *);
