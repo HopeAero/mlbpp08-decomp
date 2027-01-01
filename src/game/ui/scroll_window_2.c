@@ -362,6 +362,7 @@ extern "C" void Window_AddPanelByIds(u8 *self, s32 a, s32 b, s32 c, s32 d, void 
 
 extern void Window_CommitDrawList(void *, void *);
 /* Appends a panel pointer to a window's panel list. */
+#pragma force_active on
 void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
     s32 *n;
     ((s32 *) arg0[6])[arg0[3] + 3] = arg1[0];
@@ -384,6 +385,7 @@ void WindowPanelList_Push(s32 *arg0, const s32 *arg1) {
         }
     }
 }
+#pragma force_active reset
 
 #pragma use_lmw_stmw on
 /* Adds several layout pictures to a window in one call. */
@@ -652,11 +654,14 @@ extern "C" void Window_CommitDrawList(void *self, void *obj) {
 #pragma inline_depth(smart)
 
 /* Checks whether a window has no pending draw lists. */
+#pragma force_active on
 int WindowDrawList_IsEmpty(int* arg0) {
     return arg0[1] == 0;
 }
+#pragma force_active reset
 
 /* Appends a draw list pointer to a window's draw-list container. */
+#pragma force_active on
 void WindowDrawList_Push(s32 *arg0, const s32 *arg1) {
     s32 *n;
     ((s32 *) arg0[6])[arg0[3] + 3] = arg1[0];
@@ -679,6 +684,7 @@ void WindowDrawList_Push(s32 *arg0, const s32 *arg1) {
         }
     }
 }
+#pragma force_active reset
 
 #pragma cplusplus on
 #pragma cplusplus on
@@ -700,6 +706,7 @@ extern "C" s32 *WindowDrawList_GetAt(void *arg0, u32 arg1) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 /* Points a draw-list iterator to the last entry in the list. */
+#pragma force_active on
 void WindowDrawListIter_InitLast(s32 *arg0, s32 *arg1) {
     s32 n = arg1[1];
     if (n == 0) {
@@ -710,6 +717,7 @@ void WindowDrawListIter_InitLast(s32 *arg0, s32 *arg1) {
     arg0[0] = n - 1;
     arg0[1] = (s32)arg1;
 }
+#pragma force_active reset
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
 /* Switches a window between batching graphics together and drawing each one right away. */

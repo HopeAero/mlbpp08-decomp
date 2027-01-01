@@ -977,7 +977,9 @@ void * lbl_1_data_13BFE4[15] = {
 s32 lbl_1_data_13C020[10] = {
     0x401b8a7c, 0x401b8ac4, 0x401b8b0c, 0x401b8b54, 0x401b8b9c, 0x401b8be4, 0x401b8c2c, 0x401b8c74, 0x401b8cbc, 0
 };
+#pragma force_active on
 u32 gap_05_0001D8D4_bss[23];
+#pragma force_active reset
 u16 lbl_1_bss_1D878[46];
 
 extern s32 LifeInputPanel_GetPoint(void *);

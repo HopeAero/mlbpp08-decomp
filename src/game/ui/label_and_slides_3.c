@@ -938,7 +938,9 @@ s32 SlideList_GetNodeEntry(s32 arg0);
 s32 lbl_1_data_44FF8 = 1;
 s32 lbl_1_data_44FFC = 4;
 /* not read by the code of the file */
+#pragma force_active on
 f32 lbl_1_data_45000 = 0.9f;
+#pragma force_active reset
 MessageCode lbl_1_data_45004[51] = {
     { { 0, 52, 0 }, 0, 0, 0xd000 },
     { { 0, 52, 0 }, 0, 0, 0xd001 },

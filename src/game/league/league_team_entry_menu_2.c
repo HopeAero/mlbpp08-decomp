@@ -1587,9 +1587,13 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 
 u32 lbl_1_data_12CE88 = 0x40000044;
 s32 lbl_1_data_12CE8C = 0x40000048;
+#pragma force_active on
 s32 lbl_1_data_12CE90 = 0x400000d0;
+
 s32 lbl_1_data_12CE94 = 0x40022c84;
+
 s32 lbl_1_data_12CE98 = 0x400007f0;
+#pragma force_active reset
 s32 lbl_1_data_12CE9C = 0x40000040;
 void *lbl_1_data_12CEA0[60] = {
     0, 0, (void *)LeagueTeamEntryMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,

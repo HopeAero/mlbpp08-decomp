@@ -113,11 +113,13 @@ game/arrange/arrange_search_mode.c
 game/arrange/arrange_teams_menu_2.c
 game/arrange/city_menu.c
 game/arrange/fielder_role_menu.c
+game/arrange/fielder_select_menu.c
 game/arrange/home_stadium_menu.c
 game/arrange/home_stadium_menu_2.c
 game/arrange/initial_menu.c
 game/arrange/logo_letters.c
 game/arrange/logo_text_menu.c
+game/arrange/original_team_menu.c
 game/arrange/pitcher_role_menu.c
 game/arrange/player_pick_menu.c
 game/arrange/strategy_menu.c
@@ -161,6 +163,7 @@ game/league/league_table_header.c
 game/league/league_tables_menu.c
 game/league/league_tables_menu_2.c
 game/league/league_team_entry_menu.c
+game/league/league_team_entry_menu_2.c
 game/league/league_team_entry_menu_3.c
 game/league/league_team_entry_menu_4.c
 game/league/league_team_entry_menu_5.c
@@ -200,6 +203,7 @@ game/life/life_goals_menu.c
 game/life/life_growth.c
 game/life/life_growth_chart.c
 game/life/life_growth_extra.c
+game/life/life_history.c
 game/life/life_history_menu.c
 game/life/life_hobby.c
 game/life/life_item.c
@@ -236,6 +240,7 @@ game/life/life_position_panel_2.c
 game/life/life_practice.c
 game/life/life_practice_gains.c
 game/life/life_practice_list.c
+game/life/life_practice_panel.c
 game/life/life_practice_panel_init.c
 game/life/life_prize_row.c
 game/life/life_profile_frame.c
@@ -303,6 +308,7 @@ game/match/at_bat/pitch_delivery.c
 game/match/at_bat/pitch_flight.c
 game/match/at_bat/strike_zone.c
 game/match/batting_box_score_2.c
+game/match/box_score.c
 game/match/box_score_table.c
 game/match/celebration.c
 game/match/celebration_cast.c
@@ -399,6 +405,7 @@ game/match/play_camera.c
 game/match/player_change_list.c
 game/match/player_change_scene.c
 game/match/practice_task.c
+game/match/record_scene.c
 game/match/remote_shake.c
 game/match/result_scene.c
 game/match/scene_man.c
@@ -414,6 +421,7 @@ game/menu/album_card.c
 game/menu/card_collection.c
 game/menu/card_player_menu.c
 game/menu/control_menu.c
+game/menu/display_style_menu.c
 game/menu/exhibition_options_menu.c
 game/menu/fielder_menu.c
 game/menu/head_to_head_menu_init.c
@@ -500,6 +508,7 @@ game/save/file_save_block_init.c
 game/save/life_save_layout.c
 game/save/life_save_layout_init.c
 game/save/password_input_menu.c
+game/save/password_players_menu.c
 game/save/player_move_menu.c
 game/save/save_block.c
 game/save/save_block_2.c
@@ -683,8 +692,10 @@ game/season/ui/season_register_page.c
 game/season/ui/season_register_panel.c
 game/season/ui/season_release_list.c
 game/season/ui/season_screen_4.c
+game/season/ui/season_shop_list.c
 game/season/ui/season_slide_effect.c
 game/season/ui/season_spin_effect.c
+game/season/ui/season_spin_effect_constants.c
 game/season/ui/season_stretch_effect_constants.c
 game/season/ui/season_team_cell.c
 game/season/ui/season_text_roll_panels.c
@@ -711,6 +722,7 @@ game/stadium/cellular_field.c
 game/stadium/citizens_bank_park.c
 game/stadium/collision_geometry.c
 game/stadium/coors_field.c
+game/stadium/firework_burst.c
 game/stadium/fireworks.c
 game/stadium/great_american_park.c
 game/stadium/kauffman_stadium.c
@@ -732,6 +744,7 @@ game/stadium/stadium.c
 game/stadium/stadium_board.c
 game/stadium/stadium_map_picture.c
 game/stadium/stadium_mesh.c
+game/stadium/stadium_mesh_place.c
 game/stadium/stadium_view.c
 game/stadium/tropicana_field.c
 game/stadium/wrigley_field.c
@@ -758,6 +771,7 @@ game/success/success_love_page.c
 game/success/success_main.c
 game/success/success_match_review.c
 game/success/success_match_review_2.c
+game/success/success_mates.c
 game/success/success_place_menu.c
 game/success/success_place_menu_2.c
 game/success/success_place_steps.c
@@ -770,6 +784,8 @@ game/success/success_state.c
 game/success/success_state_init.c
 game/success/training_card.c
 game/success/training_cards.c
+game/system/file_set.c
+game/system/mode_checks_and_memory.c
 game/system/mode_checks_and_memory_2.c
 game/system/mode_loader.c
 game/system/popup.c
@@ -786,6 +802,7 @@ game/ui/credits_screen.c
 game/ui/form_icon.c
 game/ui/glyph_text.c
 game/ui/label_and_slides.c
+game/ui/label_and_slides_3.c
 game/ui/label_and_slides_4.c
 game/ui/levels_menu.c
 game/ui/message_window.c

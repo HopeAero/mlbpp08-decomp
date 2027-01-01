@@ -456,6 +456,7 @@ void *Window_Create(void *arg0) {
 }
 
 /* Sets up an empty list of batched draw groups for a window. */
+#pragma force_active on
 void WindowDrawList_Init(s32 *arg0) {
     arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146408);
     arg0[0] = (s32) lbl_1_data_15A78;
@@ -466,8 +467,10 @@ void WindowDrawList_Init(s32 *arg0) {
     arg0[6] = (s32) (arg0 + 4);
     arg0[5] = (s32) (arg0 + 4);
 }
+#pragma force_active reset
 
 /* Sets up an empty list of background panels for a window. */
+#pragma force_active on
 void WindowPanelList_Init(s32 *arg0) {
     arg0[0x11C / 4] = (s32) ((s32 *)lbl_1_data_146414);
     arg0[0] = (s32) lbl_1_data_15AA8;
@@ -478,6 +481,7 @@ void WindowPanelList_Init(s32 *arg0) {
     arg0[6] = (s32) (arg0 + 4);
     arg0[5] = (s32) (arg0 + 4);
 }
+#pragma force_active reset
 #pragma cplusplus on
 extern "C" void Window_Clear(void *);
 static inline void Dtor541364(List541364 *p, s32 *vt, s32 *headVt) {
@@ -630,34 +634,46 @@ void Window_Clear(void *self_) {
 #pragma cplusplus reset
 
 /* Points a draw-list iterator to the start of the list. */
+#pragma force_active on
 void WindowDrawListIter_InitBegin(s32 *arg0, s32 arg1) {
     arg0[0] = 0;
     arg0[1] = arg1;
 }
+#pragma force_active reset
 
 /* Points a draw-list iterator to the end of the list. */
+#pragma force_active on
 void WindowDrawListIter_InitEnd(s32 *arg0, s32 *arg1) {
     arg0[0] = arg1[1];
     arg0[1] = (s32) arg1;
 }
+#pragma force_active reset
 
 /* Gets the number of draw lists stored in a window. */
+#pragma force_active on
 int WindowDrawList_GetCount(int* arg0) { return arg0[1]; }
+#pragma force_active reset
 
 /* Points a panel-list iterator to the start of the list. */
+#pragma force_active on
 void WindowPanelListIter_InitBegin(s32 *arg0, s32 arg1) {
     arg0[0] = 0;
     arg0[1] = arg1;
 }
+#pragma force_active reset
 
 /* Points a panel-list iterator to the end of the list. */
+#pragma force_active on
 void WindowPanelListIter_InitEnd(s32 *arg0, s32 *arg1) {
     arg0[0] = arg1[1];
     arg0[1] = (s32) arg1;
 }
+#pragma force_active reset
 
 /* Gets the number of background panels stored in a window. */
+#pragma force_active on
 int WindowPanelList_GetCount(int* arg0) { return arg0[1]; }
+#pragma force_active reset
 
 #pragma cplusplus on
 class Obj541B {

@@ -14,5 +14,7 @@ void SeasonSpinEffect_InitScales(void) {
 __declspec(section ".ctors") static void (*const fn_1_594014_ctor)(void) = SeasonSpinEffect_InitScales;
 
 const f32 lbl_1_rodata_3BF78[1] = { 1.0f };
+#pragma force_active on
 const char lbl_1_rodata_3BF7C[3] = "A`";
+#pragma force_active reset
 const f32 lbl_1_rodata_3BF80[2] = { 0.3f, 0.0f };

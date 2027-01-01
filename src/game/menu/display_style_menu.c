@@ -1299,9 +1299,13 @@ u32 lbl_1_bss_11F30[2];
 u32 lbl_1_bss_11F1C[5];
 u32 lbl_1_bss_11F18;
 u32 lbl_1_bss_11F14;
+#pragma force_active on
 u32 lbl_1_bss_11F10;
+#pragma force_active reset
 u32 lbl_1_bss_11F0C;
+#pragma force_active on
 u32 lbl_1_bss_11F08;
+#pragma force_active reset
 u32 lbl_1_bss_11F04;
 s32 lbl_1_bss_11F00;
 u32 lbl_1_bss_11EF8[2];

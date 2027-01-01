@@ -127,29 +127,35 @@ void fn_1_2E088(void *arg0) {
     ((s32 *)arg0)[0] = 0;
 }
 
+#pragma force_active on
 void fn_1_2E098(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 4);
     ((u8 *)arg0)[4] = arg2;
 }
+#pragma force_active reset
 
 void fn_1_2E0D8(void *arg0, s32 arg1, u8 arg2) {
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg2;
 }
 
+#pragma force_active on
 void fn_1_2E0E4(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     ((s32 *)arg0)[1] = arg2;
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg3;
 }
+#pragma force_active reset
 
 s32 fn_1_2E0F4(s32 *arg0, s32 arg1) {
     return arg0[arg1];
 }
 
+#pragma force_active on
 void fn_1_2E100(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 4);
 }
+#pragma force_active reset
 
 u8 fn_1_2E114(void *arg0) {
     return ((u8 *)arg0)[4];
@@ -162,10 +168,12 @@ void PositionFilter_Clear(void *arg0) {
 }
 
 /* Sets the position a filter of the player search asks for, from a copy. */
+#pragma force_active on
 void PositionFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 4);
     ((u8 *)arg0)[4] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the position a filter of the player search asks for, with one number. */
 void PositionFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
@@ -174,11 +182,13 @@ void PositionFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
 }
 
 /* Sets the position a filter of the player search asks for, with two numbers. */
+#pragma force_active on
 void PositionFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     ((s32 *)arg0)[1] = arg2;
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg3;
 }
+#pragma force_active reset
 
 /* Gives one of the numbers of the position a filter asks for. */
 s32 PositionFilter_GetValue(s32 *arg0, s32 arg1) {
@@ -186,9 +196,11 @@ s32 PositionFilter_GetValue(s32 *arg0, s32 arg1) {
 }
 
 /* Copies the position a filter asks for to another place. */
+#pragma force_active on
 void PositionFilter_CopyTo(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 4);
 }
+#pragma force_active reset
 
 /* Tells whether a filter of the player search asks for a position. */
 u8 PositionFilter_IsUsed(void *arg0) {
@@ -203,16 +215,20 @@ void RangeFilter_Clear(void *arg0) {
 }
 
 /* Sets the range of numbers, such as age a filter of the player search asks for, from a copy. */
+#pragma force_active on
 void RangeFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 8);
     ((u8 *)arg0)[8] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the range of numbers, such as age a filter of the player search asks for, with one number. */
+#pragma force_active on
 void RangeFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[8] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the range of numbers, such as age a filter of the player search asks for, with two numbers. */
 void RangeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -227,9 +243,11 @@ s32 RangeFilter_GetValue(s32 *arg0, s32 arg1) {
 }
 
 /* Copies the range of numbers, such as age a filter asks for to another place. */
+#pragma force_active on
 void RangeFilter_CopyTo(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 8);
 }
+#pragma force_active reset
 
 /* Tells whether a filter of the player search asks for a range of numbers, such as age. */
 s32 RangeFilter_IsUsed(u8 *arg0) {
@@ -252,22 +270,28 @@ void ShortNameFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
 }
 
 /* Sets the short name a filter of the player search asks for, with one number. */
+#pragma force_active on
 void ShortNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
     *(u16 *)arg0 = arg1;
     *((u8 *)arg0 + 0x14) = arg2;
 }
+#pragma force_active reset
 
 /* Sets the short name a filter of the player search asks for, with two numbers. */
+#pragma force_active on
 void ShortNameFilter_SetPair(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
     *(u16 *)arg0 = arg1;
     *((u16 *)arg0 + 1) = arg2;
     *((u8 *)arg0 + 0x14) = arg3;
 }
+#pragma force_active reset
 
 /* Gives one of the numbers of the short name a filter asks for. */
+#pragma force_active on
 u16 ShortNameFilter_GetValue(u16 *arg0, s32 arg1) {
     return arg0[arg1];
 }
+#pragma force_active reset
 
 /* Copies the short name a filter asks for to another place. */
 void ShortNameFilter_CopyTo(void *arg0, void *arg1) {
@@ -299,22 +323,28 @@ void LongNameFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
 }
 
 /* Sets the last or first name a filter of the player search asks for, with one number. */
+#pragma force_active on
 void LongNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
     *(u16 *)arg0 = arg1;
     *((u8 *)arg0 + 0x1c) = arg2;
 }
+#pragma force_active reset
 
 /* Sets the last or first name a filter of the player search asks for, with two numbers. */
+#pragma force_active on
 void LongNameFilter_SetPair(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
     *(u16 *)arg0 = arg1;
     *((u16 *)arg0 + 1) = arg2;
     *((u8 *)arg0 + 0x1c) = arg3;
 }
+#pragma force_active reset
 
 /* Gives one of the numbers of the last or first name a filter asks for. */
+#pragma force_active on
 u16 LongNameFilter_GetValue(u16 *arg0, s32 arg1) {
     return arg0[arg1];
 }
+#pragma force_active reset
 
 /* Copies the last or first name a filter asks for to another place. */
 void LongNameFilter_CopyTo(void *arg0, void *arg1) {
@@ -334,16 +364,20 @@ void GradeFilter_Clear(void *arg0) {
 }
 
 /* Sets the range of letters of an ability a filter of the player search asks for, from a copy. */
+#pragma force_active on
 void GradeFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 8);
     ((u8 *)arg0)[8] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the range of letters of an ability a filter of the player search asks for, with one number. */
+#pragma force_active on
 void GradeFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[8] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the range of letters of an ability a filter of the player search asks for, with two numbers. */
 void GradeFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -358,9 +392,11 @@ s32 GradeFilter_GetValue(s32 *arg0, s32 arg1) {
 }
 
 /* Copies the range of letters of an ability a filter asks for to another place. */
+#pragma force_active on
 void GradeFilter_CopyTo(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 8);
 }
+#pragma force_active reset
 
 /* Tells whether a filter of the player search asks for a range of letters of an ability. */
 s32 GradeFilter_IsUsed(u8 *arg0) {
@@ -372,28 +408,34 @@ void fn_1_2E460(void *arg0) {
     ((u8 *)arg0)[0] = 0;
 }
 
+#pragma force_active on
 void fn_1_2E470(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 1);
     ((u8 *)arg0)[1] = arg2;
 }
+#pragma force_active reset
 
 void fn_1_2E4B0(void *arg0, s32 arg1, u8 arg2) {
     ((u8 *)arg0)[0] = arg1;
     ((u8 *)arg0)[1] = arg2;
 }
 
+#pragma force_active on
 void fn_1_2E4BC(u8 *arg0, u8 arg1, s32 arg2, u8 arg3) {
     arg0[0] = arg1;
     arg0[1] = arg3;
 }
+#pragma force_active reset
 
 u8 fn_1_2E4C8(u8 *arg0, s32 arg1) {
     return arg0[arg1];
 }
 
+#pragma force_active on
 void fn_1_2E4D0(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 1);
 }
+#pragma force_active reset
 
 s32 fn_1_2E4E4(u8 *arg0) {
     return arg0[1];
@@ -404,29 +446,35 @@ void fn_1_2E4EC(void *arg0) {
     ((s32 *)arg0)[0] = 0;
 }
 
+#pragma force_active on
 void fn_1_2E4FC(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 4);
     ((u8 *)arg0)[4] = arg2;
 }
+#pragma force_active reset
 
 void fn_1_2E53C(void *arg0, s32 arg1, u8 arg2) {
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg2;
 }
 
+#pragma force_active on
 void fn_1_2E548(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     ((s32 *)arg0)[1] = arg2;
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg3;
 }
+#pragma force_active reset
 
 s32 fn_1_2E558(s32 *arg0, s32 arg1) {
     return arg0[arg1];
 }
 
+#pragma force_active on
 void fn_1_2E564(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 4);
 }
+#pragma force_active reset
 
 u8 fn_1_2E578(void *arg0) {
     return ((u8 *)arg0)[4];
@@ -439,10 +487,12 @@ void AbilityFilter_Clear(void *arg0) {
 }
 
 /* Sets the special ability a filter of the player search asks for, from a copy. */
+#pragma force_active on
 void AbilityFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
     memcpy(arg0, arg1, 4);
     ((u8 *)arg0)[4] = arg2;
 }
+#pragma force_active reset
 
 /* Sets the special ability a filter of the player search asks for, with one number. */
 void AbilityFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
@@ -451,11 +501,13 @@ void AbilityFilter_SetValue(void *arg0, s32 arg1, u8 arg2) {
 }
 
 /* Sets the special ability a filter of the player search asks for, with two numbers. */
+#pragma force_active on
 void AbilityFilter_SetPair(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     ((s32 *)arg0)[1] = arg2;
     ((s32 *)arg0)[0] = arg1;
     ((u8 *)arg0)[4] = arg3;
 }
+#pragma force_active reset
 
 /* Gives one of the numbers of the special ability a filter asks for. */
 s32 AbilityFilter_GetValue(s32 *arg0, s32 arg1) {
@@ -463,9 +515,11 @@ s32 AbilityFilter_GetValue(s32 *arg0, s32 arg1) {
 }
 
 /* Copies the special ability a filter asks for to another place. */
+#pragma force_active on
 void AbilityFilter_CopyTo(void *arg0, void *arg1) {
     memcpy(arg1, arg0, 4);
 }
+#pragma force_active reset
 
 void *ArrangeSave_Create(void *);
 extern void* lbl_1_bss_4B38[];

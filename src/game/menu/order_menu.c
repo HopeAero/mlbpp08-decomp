@@ -1072,7 +1072,9 @@ extern "C" s32 OrderMenu_IsCpuSide(UnkF668C *arg0) {
 }
 #pragma cplusplus reset
 
+#pragma force_active on
 const f32 lbl_1_rodata_EBF0[4] = { 214.0f, 139.0f, 465.0f, 390.0f };
+#pragma force_active reset
 
 extern void Screen_ForgetChild(void *, void *);
 extern void Screen_RunState(void *);

@@ -206,9 +206,13 @@ extern u8 fn_1_291B40();
 #pragma opt_unroll_loops off
 
 const s16 lbl_1_rodata_23500[8] = { -4, -3, -2, -1, 0, 1, 2, 3 };
+#pragma force_active on
 const f32 lbl_1_rodata_23510[8] = { 0.05f, 0.1f, 0.01f, 0.15f, 0.05f, 1.02f, 0.98f, 1.0f };
+
 const s16 lbl_1_rodata_23530[2] = { 6, 0 };
+
 const f32 lbl_1_rodata_23534[3] = { 1.02f, 0.98f, 0.0f };
+#pragma force_active reset
 s16 fn_1_294DC0(s32 arg0, u8 arg1, s32 arg2) {
     u8 a = fn_1_291B40();
     s16 v = a + lbl_1_rodata_23500[arg1];

@@ -41,8 +41,11 @@ void MatchResult_Release(u8 *);
 #endif
 
 /* No function reads these numbers. */
+#pragma force_active on
 const s32 lbl_1_rodata_145A0[3] = { 359, 5, 59 };
+
 const f32 lbl_1_rodata_145AC[9] = { 107.0f, 0.0f, 141.0f, -3.0f, 199.0f, 25.0f, 190.0f, 2.0f, 0.0f };
+#pragma force_active reset
 #pragma cplusplus on
 extern "C" void MatchResult_DrawExtraNumber(void *, s32 = 0);
 #pragma cplusplus reset
