@@ -149,24 +149,14 @@ struct Model8001CBD4 {
     Parts8001CBD4 *mesh;
     Material8001CBD4 *material;
 };
-struct Mtx34_8001CBD4 { f32 m[3][4]; };
-struct Mtx44_8001CBD4 { f32 m[4][4]; };
-struct Renderer8001CBD4 {
-    u8 pad0[0x1F5C];
-    Mtx34_8001CBD4 modelView;
-    Mtx44_8001CBD4 projection;
-    Mtx34_8001CBD4 view;
-};
-static inline Mtx44_8001CBD4 *Projection_8001CBD4(Renderer8001CBD4 *r) { return &r->projection; }
+static inline GfxMtx44 *Projection_8001CBD4(GfxState *gfx) { return &gfx->projection; }
 extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
-    extern s32 gGraphics;
     extern s32 Model_GetMatrixCount(void *);
-    extern void Gfx_SetMatrixArray(s32, void *, s32);
     extern s32 Node_GetColor(void *);
     extern void *memcpy(void *, const void *, u32);
-    Mtx34_8001CBD4 modelView;
-    Mtx44_8001CBD4 projection;
-    Mtx34_8001CBD4 view;
+    GfxMtx34 modelView;
+    GfxMtx44 projection;
+    GfxMtx34 view;
     s32 texture = 0;
     u32 n;
     u32 i;
@@ -176,17 +166,17 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
         texture = (s32)self->texture->image;
     }
     Pane_StartClip(self);
-    modelView = ((Renderer8001CBD4 *)gGraphics)->modelView;
-    memcpy(&projection, Projection_8001CBD4((Renderer8001CBD4 *)gGraphics), 0x40);
-    view = ((Renderer8001CBD4 *)gGraphics)->view;
-    Gfx_SetVirtualScreenCamera((void *)gGraphics);
-    Gfx_SetModelMatrix((void *)gGraphics, self->matrix);
+    modelView = gGraphics->viewMatrix;
+    memcpy(&projection, Projection_8001CBD4(gGraphics), 0x40);
+    view = gGraphics->modelMatrix;
+    Gfx_SetVirtualScreenCamera(gGraphics);
+    Gfx_SetModelMatrix(gGraphics, (GfxMtx34 *)self->matrix);
     handle = 0;
     if (self->texture != 0 && self->texture->image != 0) {
         handle = Model_GetMatrixCount(self->texture->image);
     }
     Gfx_SetMatrixArray(gGraphics, 0, handle);
-    Gfx_SetTevColor((void *)Engine_GetGraphics(), (f32 *)((void *)Node_GetColor(self)));
+    Gfx_SetTevColor(Engine_GetGraphics(), (f32 *)((void *)Node_GetColor(self)));
     RenderState_Use((void * *)self->renderState);
     self->material->begin(texture);
     self->material->setMatrix(self->matrix);
@@ -197,9 +187,9 @@ extern "C" void MeshPane_Draw(Model8001CBD4 *self) {
         self->mesh->draw();
     }
     self->material->end();
-    Gfx_SetModelMatrix((void *)gGraphics, &view);
-    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
-    Gfx_SetProjection((void *)gGraphics, &projection);
+    Gfx_SetModelMatrix(gGraphics, &view);
+    Gfx_SetViewMatrix(gGraphics, &modelView);
+    Gfx_SetProjection(gGraphics, &projection);
 }
 #pragma pop
 

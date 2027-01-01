@@ -207,7 +207,6 @@ void GXSetCullMode(s32);
 
 
 
-void Gfx_SetAlphaCompare(void *self, s32 compare0, s32 reference0, s32 operation, s32 compare1, s32 reference1);
 
 
 
@@ -451,7 +450,7 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
         s32 state;
         HomeMenu_SetupData(p, p + 0x2C);
         HBMCreate(p + 0x2C);
-        *(s32 *)(p + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
+        *(s32 *)(p + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
         *(s32 *)(p + 0x42EC) = 5;
         *(s32 *)(p + 0xE8) = 0x3C0;
         gHomeMenuSpeakerOn[0] = 0;
@@ -520,7 +519,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
             GXSetProjection(matrix, 1);
             HBMSetAdjustFlag(1);
             HBMInit();
-            self->renderMode = (s32)Engine_GetGraphics() + 0x1E2C;
+            self->renderMode = (s32)&Engine_GetGraphics()->renderMode;
             if (self->kind == 1) {
                 self->frame = 0;
                 gHomeMenuIconShown = 1;
@@ -648,7 +647,7 @@ extern "C" void HomeMenu_CheckBlockedPress(void *arg0) {
                     C_MTXOrtho(matrix, 228.0f, (-228.0f), (-416.0f), 416.0f, 0.0f, 500.0f);
                 }
                 GXSetProjection(matrix, 1);
-                *(s32 *)(self + 0x20) = (s32)Engine_GetGraphics() + 0x1E2C;
+                *(s32 *)(self + 0x20) = (s32)&Engine_GetGraphics()->renderMode;
                 zero = 0;
                 *(s32 *)(self + 0xB0) = zero;
                 gHomeMenuIconShown = 1;
@@ -801,14 +800,14 @@ void HomeMenu_Draw(void *arg0) {
     void GXSetScissor(s32, s32, s32, s32);
     void HomeMenu_PrepareDraw(void *);
     HomeMenu_8004D48C *self = arg0;
-    s32 gfx;
+    GfxState *gfx;
     GfxMtx44 *proj;
     s32 h;
 
     if (gHomeMenuOpen != 0) {
         f32 matrix[4][4];
 
-        Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
+        Gfx_ClearBuffers(Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
         PSMTXIdentity(&self->view);
         if (self->wideScreen == 0) {
             C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -818,10 +817,10 @@ void HomeMenu_Draw(void *arg0) {
         GXSetProjection(matrix, 1);
         GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
         GXLoadPosMtxImm(&self->view, 3);
-        gfx = (s32)Engine_GetGraphics();
-        h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-        gfx = (s32)Engine_GetGraphics();
-        GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
+        gfx = Engine_GetGraphics();
+        h = (s32)((f32)gfx->height / gfx->orthoScale[1]);
+        gfx = Engine_GetGraphics();
+        GXSetScissor(0, 0, (s32)((f32)gfx->width / gfx->orthoScale[0]), h);
         GXSetCullMode(0);
         HomeMenu_PrepareDraw(self);
         HBMDraw();
@@ -857,7 +856,7 @@ void HomeMenu_Draw(void *arg0) {
         {
             f32 matrix[4][4];
 
-            Gfx_ClearBuffers((GfxState *)Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor((s32)Engine_GetGraphics()), 1, 1.0f);
+            Gfx_ClearBuffers(Engine_GetGraphics(), 0, 0, (f32 *)Gfx_GetTevColor(Engine_GetGraphics()), 1, 1.0f);
             PSMTXIdentity(&self->view);
             if (self->wideScreen == 0) {
                 C_MTXOrtho(matrix, 228.0f, -228.0f, -304.0f, 304.0f, 0.0f, 500.0f);
@@ -867,23 +866,23 @@ void HomeMenu_Draw(void *arg0) {
             GXSetProjection(matrix, 1);
             GXSetViewport(0.0f, 0.0f, 512.0f, 456.0f, 0.0f, 1.0f);
             GXLoadPosMtxImm(&self->view, 3);
-            gfx = (s32)Engine_GetGraphics();
-            h = (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ED0) / M2C_FIELD(gfx, f32 *, 0x1EF4));
-            gfx = (s32)Engine_GetGraphics();
-            GXSetScissor(0, 0, (s32)((f32)M2C_FIELD(gfx, s32 *, 0x1ECC) / M2C_FIELD(gfx, f32 *, 0x1EF0)), h);
+            gfx = Engine_GetGraphics();
+            h = (s32)((f32)gfx->height / gfx->orthoScale[1]);
+            gfx = Engine_GetGraphics();
+            GXSetScissor(0, 0, (s32)((f32)gfx->width / gfx->orthoScale[0]), h);
             GXSetCullMode(0);
             HomeMenu_PrepareDraw(self);
         }
         HomeMenu_DrawBlockedIcon(self, self->iconAlpha);
-        Gfx_ApplyViewport((void *)Engine_GetGraphics());
-        Gfx_ApplyScissor((void *)Engine_GetGraphics());
-        proj = &((GfxState *)Engine_GetGraphics())->projection;
-        Gfx_SetProjection((GfxState *)Engine_GetGraphics(), proj);
-        Gfx_DisableColorChannels((void *)Engine_GetGraphics());
-        Gfx_ResetTevStages((GfxState *)Engine_GetGraphics());
-        Gfx_ResetTexMaps((void *)Engine_GetGraphics());
-        Gfx_ResetTexCoords((GfxState *)Engine_GetGraphics());
-        Gfx_SetLighting((void *)Engine_GetGraphics(), self->savedZCompLoc);
+        Gfx_ApplyViewport(Engine_GetGraphics());
+        Gfx_ApplyScissor(Engine_GetGraphics());
+        proj = &(Engine_GetGraphics())->projection;
+        Gfx_SetProjection(Engine_GetGraphics(), proj);
+        Gfx_DisableColorChannels(Engine_GetGraphics());
+        Gfx_ResetTevStages(Engine_GetGraphics());
+        Gfx_ResetTexMaps(Engine_GetGraphics());
+        Gfx_ResetTexCoords(Engine_GetGraphics());
+        Gfx_SetLighting(Engine_GetGraphics(), self->savedZCompLoc);
     }
 }
 #pragma pop
@@ -1094,8 +1093,8 @@ void HomeMenu_PrepareDraw(void *arg0) {
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xB, 1);
     if (gHomeMenuIconShown != 0) {
-        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn((void *)Engine_GetGraphics());
-        Gfx_SetLighting((void *)Engine_GetGraphics(), 0);
+        M2C_FIELD(arg0, u8 *, 0x4330) = Gfx_IsLightingOn(Engine_GetGraphics());
+        Gfx_SetLighting(Engine_GetGraphics(), 0);
     }
     GXSetNumChans(1);
     GXSetNumTexGens(0);
@@ -1114,7 +1113,6 @@ typedef struct GXColor_8004DD84 { u8 r, g, b, a; } GXColor_8004DD84;
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
-    void Gfx_SetAlphaCompare(void *, s32, s32, s32, s32, s32);
     void PSMTXIdentity(GfxMtx34 *);
     M2C_UNK GXSetTexCoordGen2(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
@@ -1123,12 +1121,12 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     extern const u8 lbl_8031BEC0;
     extern const u8 lbl_8031BEC1;
     extern const u8 lbl_8031BEC2;
-#define GFX ((void *)Engine_GetGraphics())
+#define GFX (Engine_GetGraphics())
     GfxMtx34 view;
     u8 texObj[32];
     GXColor_8004DD84 tevColor;
     GXColor_8004DD84 color;
-    f32 *material = (f32 *)Gfx_GetAmbientColor((s32)GFX);
+    f32 *material = (f32 *)Gfx_GetAmbientColor(GFX);
     s32 cullMode = Gfx_GetCullMode(GFX);
     u8 colorUpdate = Gfx_GetColorUpdate(GFX);
     u8 alphaUpdate = Gfx_GetAlphaUpdate(GFX);

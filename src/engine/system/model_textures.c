@@ -105,7 +105,6 @@ void ModelTextures_Apply(s32 arg0, void *arg1) {
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
     void TextureSource_AddImages(void *, s32, s32);
-    extern s32 gGraphics;
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();

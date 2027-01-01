@@ -14,7 +14,6 @@
 
 extern void** gCurrentModelRender;
 extern void* gModelRenderPassArgs;
-extern s32 gGraphics;
 extern s32 gToonTevMode;
 typedef struct {
     u16 unk0;
@@ -98,15 +97,15 @@ extern "C" void ToonShader_DrawPass(VObj80060B68 *arg0, const Arg8000E2B4 &arg1)
 
     gCurrentModelRender = (void **)arg0;
     gModelRenderPassArgs = (void *)&arg1;
-    previous = Gfx_IsLightingOn((void *)gGraphics);
-    Gfx_SetLighting((void *)gGraphics, 0);
+    previous = Gfx_IsLightingOn(gGraphics);
+    Gfx_SetLighting(gGraphics, 0);
     GXInitTexObj(texObj, gToonRampTexture[0].unk8, gToonRampTexture[0].unk2, gToonRampTexture[0].unk0, gToonRampTexture[0].unk4, 0, 0, 0);
     Texture_SetCacheRegion(1, texObj);
     GXLoadTexObj(texObj, 1);
     ToonShader_LoadLightMatrices((void **)arg0);
     gToonTevMode = -1;
     arg0->vf24(arg1.b);
-    Gfx_SetLighting((void *)gGraphics, previous);
+    Gfx_SetLighting(gGraphics, previous);
     gCurrentModelRender = 0;
 }
 #pragma cplusplus reset
@@ -136,54 +135,49 @@ extern "C" void ToonShader_SetSurface(void* self, const Unk8000E3E8Item* item) {
         if (entry->unk1E > 1) {
             second = 1;
         }
-        Gfx_SetTextureWrap((void *)gGraphics, first, second);
-        Gfx_ResetTexCoords((void *)gGraphics);
-        Gfx_ResetTexMaps((void *)gGraphics);
+        Gfx_SetTextureWrap(gGraphics, first, second);
+        Gfx_ResetTexCoords(gGraphics);
+        Gfx_ResetTexMaps(gGraphics);
         TexSet_Reload((void *)Gfx_GetTextures(gGraphics), id);
-        Gfx_AddTexMap((void *)gGraphics);
-        Gfx_SetTextured((void *)gGraphics, 1);
+        Gfx_AddTexMap(gGraphics);
+        Gfx_SetTextured(gGraphics, 1);
         if (gToonTevMode != 0) {
-            Gfx_ClearTevMode((void *)gGraphics);
-            Gfx_ResetTevStages((void *)gGraphics);
-            Gfx_AddTextureStage((void *)gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord((void *)gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
-            stage = Gfx_AddTevStage((void *)gGraphics);
+            Gfx_ClearTevMode(gGraphics);
+            Gfx_ResetTevStages(gGraphics);
+            Gfx_AddTextureStage(gGraphics);
+            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            stage = Gfx_AddTevStage(gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 8, 0xC, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 7, 7, 0);
-            Gfx_AddTevColorStage((void *)gGraphics);
+            Gfx_AddTevColorStage(gGraphics);
             gToonTevMode = 0;
         }
     } else {
-        Gfx_SetTextured((void *)gGraphics, 0);
+        Gfx_SetTextured(gGraphics, 0);
         if (gToonTevMode != 1) {
             s32 stage;
 
-            Gfx_ClearTevMode((void *)gGraphics);
-            Gfx_ResetTevStages((void *)gGraphics);
-            Gfx_AddVertexColorStage((void *)gGraphics);
-            GXSetTexCoordGen2(Gfx_AddTexCoord((void *)gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
-            stage = Gfx_AddTevStage((void *)gGraphics);
+            Gfx_ClearTevMode(gGraphics);
+            Gfx_ResetTevStages(gGraphics);
+            Gfx_AddVertexColorStage(gGraphics);
+            GXSetTexCoordGen2(Gfx_AddTexCoord(gGraphics), 1, 1, lbl_8031A064, 0, 0x7D);
+            stage = Gfx_AddTevStage(gGraphics);
             GXSetTevOrder(stage, 1, 1, 0xFF);
             GXSetTevColorOp(stage, 1, 0, 0, 1, 0);
             GXSetTevColorIn(stage, 0xF, 8, 0xC, 0);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 7, 7, 0);
-            Gfx_AddTevColorStage((void *)gGraphics);
+            Gfx_AddTevColorStage(gGraphics);
             gToonTevMode = 1;
         }
     }
 }
 #pragma cplusplus reset
 typedef struct Vec4_8000E650 { f32 x, y, z, w; } Vec4_8000E650;
-typedef struct Mtx34_8000E650 { f32 m[3][4]; } Mtx34_8000E650;
 typedef struct Mtx24_8000E650 { f32 m[2][4]; } Mtx24_8000E650;
-typedef struct Renderer_8000E650 {
-    u8 pad0[0x1F5C];
-    Mtx34_8000E650 modelView;
-} Renderer_8000E650;
 /* handler that shades a model with a light ramp texture looked up by the angle to the light */
 typedef struct ToonHandler_8000E650 {
     void *vtbl;
@@ -191,8 +185,8 @@ typedef struct ToonHandler_8000E650 {
     Vec4_8000E650 lightDir;
 } ToonHandler_8000E650;
 extern Vec4_8000E650 gColorBlack;
-extern void Mtx_Concat3(Mtx34_8000E650 *, Mtx34_8000E650 *, Mtx34_8000E650 *);
-extern void Mtx_Invert(Mtx34_8000E650 *, Mtx34_8000E650 *);
+extern void Mtx_Concat3(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
+extern void Mtx_Invert(GfxMtx34 *, GfxMtx34 *);
 extern void *Mtx_MakeRotationY(void *, f32);
 extern void Vec_Scale(void *, void *, f32);
 extern void Vec_Subtract(void *, void *, void *);
@@ -202,25 +196,25 @@ extern void DCFlushRange(void *, u32);
 
 void ToonShader_LoadLightMatrices(void **arg0) {
     ToonHandler_8000E650 *self = (ToonHandler_8000E650 *)arg0;
-    Mtx34_8000E650 texture __attribute__((aligned(16)));
-    Mtx34_8000E650 bone __attribute__((aligned(16)));
-    Mtx34_8000E650 view __attribute__((aligned(16)));
-    Mtx34_8000E650 light __attribute__((aligned(16)));
-    Mtx34_8000E650 turn __attribute__((aligned(16)));
-    Mtx34_8000E650 viewInverse __attribute__((aligned(16)));
-    Mtx34_8000E650 lightInverse __attribute__((aligned(16)));
-    Mtx34_8000E650 product __attribute__((aligned(16)));
-    Mtx34_8000E650 turned __attribute__((aligned(16)));
-    Mtx34_8000E650 boneProduct __attribute__((aligned(16)));
+    GfxMtx34 texture __attribute__((aligned(16)));
+    GfxMtx34 bone __attribute__((aligned(16)));
+    GfxMtx34 view __attribute__((aligned(16)));
+    GfxMtx34 light __attribute__((aligned(16)));
+    GfxMtx34 turn __attribute__((aligned(16)));
+    GfxMtx34 viewInverse __attribute__((aligned(16)));
+    GfxMtx34 lightInverse __attribute__((aligned(16)));
+    GfxMtx34 product __attribute__((aligned(16)));
+    GfxMtx34 turned __attribute__((aligned(16)));
+    GfxMtx34 boneProduct __attribute__((aligned(16)));
     Mtx24_8000E650 single __attribute__((aligned(16)));
     Vec4_8000E650 dir __attribute__((aligned(16)));
     Vec4_8000E650 unit __attribute__((aligned(16)));
     Vec4_8000E650 back __attribute__((aligned(16)));
-    Mtx34_8000E650 *palette;
+    GfxMtx34 *palette;
     s32 bones;
     s32 i;
 
-    Vec_Subtract(&dir, &gColorBlack, Gfx_GetLightDir((u8 *)gGraphics, 0));
+    Vec_Subtract(&dir, &gColorBlack, Gfx_GetLightDir(gGraphics, 0));
     self->lightDir.x = dir.x;
     self->lightDir.y = dir.y;
     self->lightDir.z = dir.z;
@@ -230,8 +224,8 @@ void ToonShader_LoadLightMatrices(void **arg0) {
     self->lightDir.y = unit.y;
     self->lightDir.z = unit.z;
     self->lightDir.w = unit.w;
-    Gfx_GetBoneMatrices((void *)gGraphics, &palette, &bones);
-    view = ((Renderer_8000E650 *)gGraphics)->modelView;
+    Gfx_GetBoneMatrices(gGraphics, &palette, &bones);
+    view = gGraphics->viewMatrix;
     Mtx_Invert(&viewInverse, &view);
     view = viewInverse;
     Vec_Scale(&back, &self->lightDir, -1.0f);

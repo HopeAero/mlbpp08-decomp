@@ -1,4 +1,5 @@
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/system/engine.h"
 
 /* The movie player: opening a THP file, its buffers, the play control run on every retrace, the audio mixer.
@@ -132,7 +133,6 @@ void AIStartDMA(void);
 u32 AIGetDMAStartAddr(void);
 s32 THPInit(void);
 void LCEnable(void);
-void Gfx_WaitDrawDone(void);
 void VIWaitForRetrace(void);
 
 void THPPlayer_InitAllMessageQueue(void);
@@ -598,8 +598,7 @@ s32 THPPlayer_GetState(void) {
 void THPPlayer_EndDraw(void) {
     void *texture;
 
-    Engine_GetGraphics();
-    Gfx_WaitDrawDone();
+    Gfx_WaitDrawDone(Engine_GetGraphics());
     if (gTHPPlayerInitialized) {
         for (;;) {
             texture = PopUsedTextureSet();

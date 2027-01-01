@@ -28,7 +28,6 @@ int ModelTextures_QueryType(int, void*, int*);
 void *ModelTextures_Init(void *);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
-extern s32 gGraphics;
 
 typedef struct Unk80015FD4Desc {
     u16 count;
@@ -487,7 +486,6 @@ void TextureSet_RemoveHook(void *arg0, void *arg1) {
 extern "C" {
 s32 TextureSet_SetTextures(void *, s32);
 s32 TextureSet_SetPalettes(void *, s32);
-void Gfx_SetLinearFilter(void *, s32);
 void TextureSource_Apply(void *);
 void TextureSource_AddImages(void *, s32, s32);
 void ModelTextures_AfterDraw(void *);
@@ -505,7 +503,7 @@ extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
             for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
                 node->vf0C(first, second);
             }
-            Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+            Gfx_SetLinearFilter(gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
             TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
             for (Node80016780 *node = M2C_FIELD(arg0, Node80016780 **, 0x1C); node != 0; node = (Node80016780 *)node->next) {
                 node->vf10(first, second);

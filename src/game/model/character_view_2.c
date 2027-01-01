@@ -1,5 +1,6 @@
 /* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
@@ -1182,7 +1183,6 @@ char lbl_1_data_1EB3C[4] = "";
 static V3_11AA64 s_14D270_step0 = STEP(CharacterView_WaitMotion), s_14D270_step1 = STEP(CharacterView_StartThrow), s_14D270_step2 = STEP(CharacterView_ThrowBat);
 static V3_11AA64 s_14D270_step3 = STEP(CharacterView_UpdateFlyingBat), s_14D270_step4 = STEP(CharacterView_WaitThrowMotion), s_14D270_step5 = STEP(fn_1_14DE24);
 #pragma explicit_zero_data reset
-extern "C" u8 *gGraphics;
 extern "C" void Pane_SetRect(void *, void *);
 /* Fits the scene to its frame on screen: clips to it and moves the camera so the character stays in its middle. */
 extern "C" void CharacterView_FitFrame(void *arg0) {
@@ -1211,11 +1211,11 @@ extern "C" void CharacterView_FitFrame(void *arg0) {
     high = rect[1] + high / 2.0f - Layout_GetHeight() / 2;
     Vec4_Set(at, rect[0] + wide / 2.0f - Layout_GetWidth() / 2, high, 0.0f, 1.0f);
     {
-        s32 n = *(s32 *)(gGraphics + 0x1ECC);
+        s32 n = gGraphics->width;
         at[0] *= (f32)Layout_GetWidth() / (f32)n;
     }
     {
-        s32 n = *(s32 *)(gGraphics + 0x1ED0);
+        s32 n = gGraphics->height;
         at[1] *= (f32)Layout_GetHeight() / (f32)n;
     }
     Camera_SetOffsetPoint(p + 0x140, at);

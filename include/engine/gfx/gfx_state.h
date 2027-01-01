@@ -70,13 +70,13 @@ typedef struct GfxState {
     s32 fifoSize;
     void *frameEnd;                   /* where the commands of the last frame end */
     void *previousFrameEnd;
-    s32 baseWidth;                    /* only the constructor writes these two */
+    s32 baseWidth;                    /* 640 x 480; only the constructor writes these two */
     s32 baseHeight;
     s32 width;                        /* size of the picture in pixels */
     s32 height;
     s32 pixelFormat;                  /* format of the GPU's own frame buffer (GXSetPixelFmt) */
     s32 unk1ED8[6];
-    f32 layoutScale[2];               /* size of the picture / size of the 2D layout */
+    f32 orthoScale[2];                /* size of the picture / size an orthographic camera sees */
     u8 pad1EF8[8];
     f32 pixelAspect[2];               /* shape of a pixel: the cameras take width and height from here */
     u8 pad1F08[0x1F1C - 0x1F08];
@@ -91,7 +91,7 @@ typedef struct GfxState {
     GfxMtx34 modelView;               /* viewMatrix * modelMatrix: matrix 0 of the GPU */
     u8 *matrixList;                   /* last list given to Gfx_LoadMatrixList */
     u8 hasBones;
-    void *boneMatrices;               /* modelView first, then one matrix per bone */
+    GfxMtx34 *boneMatrices;           /* modelView first, then one matrix per bone */
     s32 boneCount;
     u8 pad203C[4];
     f32 tevColor[4];                  /* colour that tints everything: register 0 of the TEV (Gfx_SetTevColor) */

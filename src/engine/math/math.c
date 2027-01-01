@@ -212,10 +212,9 @@ f64 tan(f64);
 u8 SCGetAspectRatio(void);
 void C_MTXOrtho(f32 (*)[4], f32, f32, f32, f32, f32, f32);
 void C_MTXFrustum(f32 (*)[4], f32, f32, f32, f32, f32, f32);
-extern u8 *gGraphics;
 }
 
-static inline s32 Full_80055928(const u8 *r) { s32 full = 1; if (*(s32 *)(r + 0x1E40) != 1 && *(s32 *)(r + 0x1E2C) != 2) full = 0; return full; }
+static inline s32 Full_80055928(const GfxState *gfx) { s32 full = 1; if ((s32)gfx->renderMode.xFBmode != 1 && (s32)gfx->renderMode.viTVmode != 2) full = 0; return full; }
 #define IsFullHeight_80055928() Full_80055928(gGraphics)
 
 /* recomputes the matrices of a camera that changed: view, its inverse and projection */
@@ -319,9 +318,6 @@ void fn_80055DEC(void) {
 }
 #pragma push
 #pragma cplusplus on
-struct Rect_80055DF0 {
-    s32 x, y, w, h;
-};
 
 class Camera_80055DF0 {
 public:
@@ -366,28 +362,28 @@ extern void *gCurrentCamera;
 
 /* Sets the renderer up for this camera (scissor, projection, offset, viewport, view matrix) and clears what the camera asks. */
 extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
-    Rect_80055DF0 rect;
+    GfxRect rect;
     f32 scale;
     s32 w;
 
     gCurrentCamera = camera;
-    rect.x = 0;
-    rect.y = 0;
-    rect.w = 0;
-    rect.h = 0;
-    rect.x = Gfx_LayoutToScreenX((s32)camera->scissor[0]);
-    rect.y = Gfx_LayoutToScreenY((s32)camera->scissor[1]);
-    rect.w = Gfx_LayoutToScreenX((s32)camera->scissor[2]);
-    rect.h = Gfx_LayoutToScreenY((s32)camera->scissor[3]);
+    rect.x0 = 0;
+    rect.y0 = 0;
+    rect.x1 = 0;
+    rect.y1 = 0;
+    rect.x0 = Gfx_LayoutToScreenX((s32)camera->scissor[0]);
+    rect.y0 = Gfx_LayoutToScreenY((s32)camera->scissor[1]);
+    rect.x1 = Gfx_LayoutToScreenX((s32)camera->scissor[2]);
+    rect.y1 = Gfx_LayoutToScreenY((s32)camera->scissor[3]);
     Gfx_SetScissor(gGraphics, &rect);
-    Gfx_SetProjection(gGraphics, camera->projection);
-    w = *(s32 *)(gGraphics + 0x1ECC);
+    Gfx_SetProjection(gGraphics, (GfxMtx44 *)camera->projection);
+    w = gGraphics->width;
     scale = (f32)w / (f32)Layout_GetWidth();
-    w = *(s32 *)(gGraphics + 0x1ED0);
+    w = gGraphics->height;
     Gfx_SetViewportOffset(gGraphics, camera->offsetX * scale,
                 camera->offsetY * ((f32)w / (f32)Layout_GetHeight()));
-    Gfx_SetViewport(gGraphics, camera->viewport);
-    Gfx_SetViewMatrix(gGraphics, camera->view);
+    Gfx_SetViewport(gGraphics, (GfxViewport *)camera->viewport);
+    Gfx_SetViewMatrix(gGraphics, (GfxMtx34 *)camera->view);
     Gfx_ClearBuffers(gGraphics, camera->clearsColor, camera->clearsColor, camera->clearColor, camera->clearsDepth, 1.0f - camera->unk200);
     camera->vf38();
 }

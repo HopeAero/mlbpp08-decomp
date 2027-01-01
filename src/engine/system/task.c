@@ -189,7 +189,7 @@ void ModelRender_SetSurface(void *arg0, void *arg1) {
             C80061220 light;
             set80061220(&light, (1.0f/255.0f) * mesh->light[0].r, (1.0f/255.0f) * mesh->light[0].g, (1.0f/255.0f) * mesh->light[0].b, (1.0f/255.0f) * mesh->light[0].a);
             Math_MultiplyVec4InPlace((f32 *)&light, &lbl_802B5920[i]);
-            Gfx_SetLightColor(Engine_GetGraphics(), i, &light);
+            Gfx_SetLightColor(Engine_GetGraphics(), i, (f32 *)&light);
         }
     }
 }
@@ -211,7 +211,7 @@ void ModelRender_SetTexture(void *arg0, const s16 *arg1) {
     Gfx_SetTextureWrap(Engine_GetGraphics(), a, b);
     Gfx_ResetTexCoords(Engine_GetGraphics());
     Gfx_ResetTexMaps(Engine_GetGraphics());
-    TexSet_Reload((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), slot);
+    TexSet_Reload((void *)Gfx_GetTextures(Engine_GetGraphics()), slot);
 }
 
 void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {

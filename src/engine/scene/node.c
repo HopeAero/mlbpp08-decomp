@@ -1,5 +1,6 @@
 /* Functions from 0x80011CE8 to 0x800123B0. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/scene/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -99,20 +100,8 @@ s32 FrameEffect_Destroy(s32 arg0, int arg1) {
     }
     return arg0;
 }
-typedef struct Mtx34_80011F00 { f32 m[3][4]; } Mtx34_80011F00;
-typedef struct Mtx44_80011F00 { f32 m[4][4]; } Mtx44_80011F00;
-typedef struct Viewport_80011F00 { f32 x, y, width, height, nearZ, farZ; } Viewport_80011F00;
 typedef struct Rect_80011F00 { f32 left, top, right, bottom; } Rect_80011F00;
 typedef struct TexObj_80011F00 { u32 dummy[8]; } TexObj_80011F00;
-typedef struct Renderer_80011F00 {
-    u8 pad0[0x1EC4];
-    s32 frameWidth;
-    s32 frameHeight;
-    u8 pad1ECC[0x90];
-    Mtx34_80011F00 modelView;
-    Mtx44_80011F00 projection;
-    Mtx34_80011F00 view;
-} Renderer_80011F00;
 /* effect that draws the captured frame again over the whole screen */
 typedef struct ScreenEffect_80011F00 {
     u8 pad0[0x10];
@@ -120,27 +109,6 @@ typedef struct ScreenEffect_80011F00 {
 } ScreenEffect_80011F00;
 
 void FrameEffect_Apply(void *arg0) {
-    extern s32 gGraphics;
-    extern s32 Gfx_GetTextures(s32);
-    extern u8 *Gfx_GetFrameBuffer(s32);
-    extern void Gfx_ResetTevStages(void *);
-    extern void Gfx_ResetTexMaps(void *);
-    extern s32 Gfx_AddTexMap(void *);
-    extern void Gfx_ResetTexCoords(void *);
-    extern void Gfx_SetMovieTev(s32);
-    extern void Gfx_SetLighting(void *, s32);
-    extern void Gfx_SetViewport(void *, void *);
-    extern s32 Gfx_GetViewport(s32);
-    extern void Gfx_SetViewMatrix(void *, void *);
-    extern void Gfx_SetProjection(void *, void *);
-    extern void Gfx_SetModelMatrix(void *, void *);
-    extern void Gfx_SetScreenCamera(void *);
-    extern void Gfx_DrawTexturedRect(s32, Rect_80011F00 *, Rect_80011F00 *, f32 *, f32, s32);
-    extern void Gfx_SetZMode(void *, u8, s32, u8);
-    extern void Gfx_SetZCompare(void *, u8);
-    extern u8 Gfx_GetZCompare(void *);
-    extern void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
-    extern void Gfx_AddTevColorStage(void *);
     extern void TexSet_SetTexObj(void *, s32, TexObj_80011F00 *, s32);
     extern void TexSet_SetCurrent(void *, s32);
     extern void GXInitTexObj(TexObj_80011F00 *, void *, u16, u16, s32, s32, s32, s32);
@@ -153,12 +121,12 @@ void FrameEffect_Apply(void *arg0) {
     extern void GXSetTevSwapModeTable(s32, s32, s32, s32, s32);
     extern void *memcpy(void *, const void *, u32);
     ScreenEffect_80011F00 *self = arg0;
-    Mtx44_80011F00 projection;
-    Mtx34_80011F00 modelView;
-    Mtx34_80011F00 view;
+    GfxMtx44 projection;
+    GfxMtx34 modelView;
+    GfxMtx34 view;
     TexObj_80011F00 colorTexture;
     TexObj_80011F00 lumaTexture;
-    Viewport_80011F00 viewport;
+    GfxViewport viewport;
     Rect_80011F00 screen;
     Rect_80011F00 uv;
     f32 zero;
@@ -170,21 +138,21 @@ void FrameEffect_Apply(void *arg0) {
     s32 lumaMap;
 
     RenderState_Use(0);
-    zEnable = Gfx_GetZCompare((void *)gGraphics) != 0;
-    Gfx_SetZMode((void *)gGraphics, 1, 3, 0);
-    Gfx_SetBlendMode((void *)gGraphics, 1, 4, 5, 0);
+    zEnable = Gfx_GetZCompare(gGraphics) != 0;
+    Gfx_SetZMode(gGraphics, 1, 3, 0);
+    Gfx_SetBlendMode(gGraphics, 1, 4, 5, 0);
     frame = Gfx_GetFrameBuffer(gGraphics);
-    width = ((Renderer_80011F00 *)gGraphics)->frameWidth;
-    height = ((Renderer_80011F00 *)gGraphics)->frameHeight;
-    Gfx_ResetTevStages((void *)gGraphics);
-    Gfx_ResetTexMaps((void *)gGraphics);
-    Gfx_ResetTexCoords((void *)gGraphics);
+    width = gGraphics->baseWidth;
+    height = gGraphics->baseHeight;
+    Gfx_ResetTevStages(gGraphics);
+    Gfx_ResetTexMaps(gGraphics);
+    Gfx_ResetTexCoords(gGraphics);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
-    Gfx_SetLighting((void *)gGraphics, 0);
+    Gfx_SetLighting(gGraphics, 0);
     Gfx_SetMovieTev(gGraphics);
-    Gfx_AddTevColorStage((void *)gGraphics);
-    colorMap = Gfx_AddTexMap((void *)gGraphics);
-    lumaMap = Gfx_AddTexMap((void *)gGraphics);
+    Gfx_AddTevColorStage(gGraphics);
+    colorMap = Gfx_AddTexMap(gGraphics);
+    lumaMap = Gfx_AddTexMap(gGraphics);
     GXInvalidateTexAll();
     GXInitTexObj(&lumaTexture, frame, width, height, 1, 0, 0, 0);
     GXInitTexObjLOD(&lumaTexture, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
@@ -204,17 +172,17 @@ void FrameEffect_Apply(void *arg0) {
     uv.right = 1.0f;
     uv.top = zero;
     uv.bottom = 1.0f;
-    memcpy(&projection, &((Renderer_80011F00 *)gGraphics)->projection, sizeof(projection));
-    modelView = ((Renderer_80011F00 *)gGraphics)->modelView;
-    view = ((Renderer_80011F00 *)gGraphics)->view;
-    viewport = *(Viewport_80011F00 *)Gfx_GetViewport(gGraphics);
-    Gfx_SetScreenCamera((void *)gGraphics);
-    Gfx_DrawTexturedRect(gGraphics, &screen, &uv, self->color, zero, 0);
-    Gfx_SetProjection((void *)gGraphics, &projection);
-    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
-    Gfx_SetModelMatrix((void *)gGraphics, &view);
-    Gfx_SetViewport((void *)gGraphics, &viewport);
-    Gfx_SetZCompare((void *)gGraphics, (s32)zEnable);
+    memcpy(&projection, &gGraphics->projection, sizeof(projection));
+    modelView = gGraphics->viewMatrix;
+    view = gGraphics->modelMatrix;
+    viewport = *Gfx_GetViewport(gGraphics);
+    Gfx_SetScreenCamera(gGraphics);
+    Gfx_DrawTexturedRect(gGraphics, &screen.left, &uv.left, self->color, 0, zero);
+    Gfx_SetProjection(gGraphics, &projection);
+    Gfx_SetViewMatrix(gGraphics, &modelView);
+    Gfx_SetModelMatrix(gGraphics, &view);
+    Gfx_SetViewport(gGraphics, &viewport);
+    Gfx_SetZCompare(gGraphics, (s32)zEnable);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetTevSwapModeTable(1, 0, 1, 2, 3);
     GXSetTevSwapModeTable(2, 0, 1, 2, 3);

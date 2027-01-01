@@ -374,7 +374,7 @@ s32 TexSet_Init(void *arg0, s32 arg1) {
     }
     *(s32 *)((u8 *)arg0 + 4) = 0;
     *(s32 *)((u8 *)arg0 + 0x1E08) = -1;
-    r = (void *)Engine_GetGraphics();
+    r = Engine_GetGraphics();
     Gfx_ResetTexCoords(r);
     Gfx_ResetTexMaps(r);
     GXTexModeSync();
@@ -438,7 +438,7 @@ void TexSet_Reset(void *arg0) {
     }
     *(s32 *)((u8 *)arg0 + 4) = 0;
     *(s32 *)((u8 *)arg0 + 0x1E08) = -1;
-    r = (void *)Engine_GetGraphics();
+    r = Engine_GetGraphics();
     Gfx_ResetTexCoords(r);
     Gfx_ResetTexMaps(r);
 }
@@ -598,7 +598,7 @@ void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg
     }
     GXInitTexObjUserData(entry->obj, gTexRegions + 0xC0);
     GXLoadTexObj(entry->obj, entry->map);
-    coord = ((s32 (*)(void *))Gfx_AddTexCoord)((void *)Engine_GetGraphics());
+    coord = ((s32 (*)(void *))Gfx_AddTexCoord)(Engine_GetGraphics());
     if (entry->hasMatrix != 0) {
         GXLoadTexMtxImm(entry->matrix, 30, 0);
         GXSetTexCoordGen2(coord, 0, 4, 30, 0, 125);

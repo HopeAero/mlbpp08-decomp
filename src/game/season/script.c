@@ -316,7 +316,7 @@ void fn_1_5E6984(void *arg0) {}
 #pragma cplusplus on
 extern "C" void Script_Update(Obj5E6988 *arg0) {
     (arg0->*((Obj5E6988Fn *)lbl_1_data_1528F8)[arg0->state])();
-    arg0->f58 += *(f32 *)((u8 *)Engine_GetGraphics() + 0x2054);
+    arg0->f58 += Engine_GetGraphics()->frameTime;
 }
 #pragma cplusplus reset
 

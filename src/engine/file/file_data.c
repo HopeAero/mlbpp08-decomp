@@ -1,5 +1,6 @@
 /* Functions from 0x8000BBFC to 0x8000DC78. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/file/types.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -66,28 +67,12 @@ extern "C" {
 #pragma fp_contract off
 #pragma cplusplus on
 extern "C" {
-void Gfx_ClearTevMode(void *);
-s32 Gfx_GetTevColor(s32);
-u8 Gfx_GetZUpdate(void *);
-void Gfx_SetZCompLoc(void *, u8);
-void Gfx_SetBlendMode(void *, s32, s32, s32, s32);
-s32 Gfx_GetBlendType(void *);
-s32 Gfx_GetBlendSrc(void *);
-s32 Gfx_GetBlendDst(void *);
-s32 Gfx_GetBlendOp(void *);
-void Gfx_SetAlphaCompare(s32, s32, u8, s32, s32, u8);
-s32 Gfx_GetAlphaComp0(void *);
-u8 Gfx_GetAlphaRef0(void *);
-s32 Gfx_GetAlphaOp(void *);
-s32 Gfx_GetAlphaComp1(void *);
-u8 Gfx_GetAlphaRef1(void *);
 void GXSetTevColorIn(s32, s32, s32, s32, s32);
 void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
 void GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
 void GXSetTevColor(s32, const Color_8000B5D8 &);
 void GXSetTevOrder(s32, s32, s32, s32);
-extern s32 gGraphics;
 }
 static inline void SetTevColor_8000B5D8(s32 reg, Color_8000B5D8 color) {
     GXSetTevColor(reg, color);
@@ -671,11 +656,9 @@ extern "C" s32 AdditiveShader_SetModel(void *arg0, void *arg1) {
 
 extern void *DefaultRender_Destroy(void *, s32);
 extern u8 gModelRenderSurfaceLighting;
-extern s32 gGraphics;
 extern f32 gReflectionColor[4];
 extern f32 lbl_802B5940[4];
 extern void ModelRender_SetSurface(void *, void *);
-extern void Gfx_SetTevColor(void *, f32 *);
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -727,7 +710,7 @@ extern "C" void AdditiveShader_SetSurface(void *arg0, u8 *arg1) {
             color[0] = r;
             Math_MultiplyVec4InPlace(color, lbl_802B5940);
             Math_MultiplyVec4(result, gReflectionColor, color);
-            Gfx_SetTevColor((void *)gGraphics, result);
+            Gfx_SetTevColor(gGraphics, result);
         }
     }
 }
@@ -786,16 +769,6 @@ void AdditiveShader_SetupTev(void *);
 extern s32 gReflectionTexCoord;
 extern Model_8000CD0C *gModelRenderModel;
 extern f32 gReflectionColor[4];
-void Gfx_SetLighting(s32, bool);
-bool Gfx_IsLightingOn(s32);
-void Gfx_SetTextured(void *, s32);
-void Gfx_SetTevColor(void *, f32 *);
-void Gfx_SetLinearFilter(void *, s32);
-s32 Gfx_GetLinearFilter(void *);
-void Gfx_SetTextureWrap(void *, s32, s32);
-s32 Gfx_GetTextureWrapS(void *);
-s32 Gfx_GetTextureWrapT(void *);
-void Gfx_SetZUpdate(void *, u8);
 void ModelRender_DrawMesh(void *, void *);
 void GXSetTexCoordScaleManually(s32, s32, s32, s32);
 void GXSetTexCoordBias(s32, s32, s32);
@@ -821,7 +794,7 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     AdditiveShader_SetupTev(self);
     model = (Model_8000CD0C *)(self->shape->models + self->shape->current * self->shape->modelSize);
     gModelRenderModel = model;
-    lighting = Gfx_IsLightingOn(gGraphics);
+    lighting = ((bool (*)(GfxState *))Gfx_IsLightingOn)(gGraphics); /* the original returned a bool */
     Gfx_SetLighting(gGraphics, 0);
     {
         Color_8000CD0C *color = (Color_8000CD0C *)Gfx_GetTevColor(gGraphics);
@@ -830,25 +803,25 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
         gReflectionColor[2] = color->b;
         gReflectionColor[3] = color->a;
     }
-    zUpdate = Gfx_GetZUpdate((void *)gGraphics);
-    Gfx_SetZUpdate((void *)gGraphics, 0);
-    alphaComp0 = Gfx_GetAlphaComp0((void *)gGraphics);
-    alphaRef0 = Gfx_GetAlphaRef0((void *)gGraphics);
-    alphaOp = Gfx_GetAlphaOp((void *)gGraphics);
-    alphaComp1 = Gfx_GetAlphaComp1((void *)gGraphics);
-    alphaRef1 = Gfx_GetAlphaRef1((void *)gGraphics);
+    zUpdate = Gfx_GetZUpdate(gGraphics);
+    Gfx_SetZUpdate(gGraphics, 0);
+    alphaComp0 = Gfx_GetAlphaComp0(gGraphics);
+    alphaRef0 = Gfx_GetAlphaRef0(gGraphics);
+    alphaOp = Gfx_GetAlphaOp(gGraphics);
+    alphaComp1 = Gfx_GetAlphaComp1(gGraphics);
+    alphaRef1 = Gfx_GetAlphaRef1(gGraphics);
     Gfx_SetAlphaCompare(gGraphics, 4, 0, 1, 0, 0xFF);
-    Gfx_SetZCompLoc((void *)gGraphics, 0);
-    blendMode = Gfx_GetBlendType((void *)gGraphics);
-    blendSrc = Gfx_GetBlendSrc((void *)gGraphics);
-    blendDst = Gfx_GetBlendDst((void *)gGraphics);
-    blendLogic = Gfx_GetBlendOp((void *)gGraphics);
-    Gfx_SetBlendMode((void *)gGraphics, 1, 4, 1, 0);
-    flag205B = Gfx_GetLinearFilter((void *)gGraphics);
-    wrapS = Gfx_GetTextureWrapS((void *)gGraphics);
-    wrapT = Gfx_GetTextureWrapT((void *)gGraphics);
-    Gfx_SetLinearFilter((void *)gGraphics, 1);
-    Gfx_SetTextureWrap((void *)gGraphics, 0, 0);
+    Gfx_SetZCompLoc(gGraphics, 0);
+    blendMode = Gfx_GetBlendType(gGraphics);
+    blendSrc = Gfx_GetBlendSrc(gGraphics);
+    blendDst = Gfx_GetBlendDst(gGraphics);
+    blendLogic = Gfx_GetBlendOp(gGraphics);
+    Gfx_SetBlendMode(gGraphics, 1, 4, 1, 0);
+    flag205B = Gfx_GetLinearFilter(gGraphics);
+    wrapS = Gfx_GetTextureWrapS(gGraphics);
+    wrapT = Gfx_GetTextureWrapT(gGraphics);
+    Gfx_SetLinearFilter(gGraphics, 1);
+    Gfx_SetTextureWrap(gGraphics, 0, 0);
 
     state = model->state;
     self->vf28(state);
@@ -871,11 +844,11 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
                     Texture_8000CD0C *texture = &model->textures[material->texture];
                     if (lastTexture != texture) {
                         self->vf34(texture);
-                        Gfx_SetTextured((void *)gGraphics, 1);
+                        Gfx_SetTextured(gGraphics, 1);
                         lastTexture = texture;
                     }
                 } else {
-                    Gfx_SetTextured((void *)gGraphics, 0);
+                    Gfx_SetTextured(gGraphics, 0);
                 }
                 lastMaterial = material;
             }
@@ -884,13 +857,13 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     }
     self->vf38();
 
-    Gfx_SetTevColor((void *)gGraphics, gReflectionColor);
+    Gfx_SetTevColor(gGraphics, gReflectionColor);
     Gfx_SetLighting(gGraphics, lighting);
-    Gfx_SetZUpdate((void *)gGraphics, zUpdate);
+    Gfx_SetZUpdate(gGraphics, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, alphaComp0, alphaRef0, alphaOp, alphaComp1, alphaRef1);
-    Gfx_SetBlendMode((void *)gGraphics, blendMode, blendSrc, blendDst, blendLogic);
-    Gfx_SetLinearFilter((void *)gGraphics, flag205B);
-    Gfx_SetTextureWrap((void *)gGraphics, wrapS, wrapT);
+    Gfx_SetBlendMode(gGraphics, blendMode, blendSrc, blendDst, blendLogic);
+    Gfx_SetLinearFilter(gGraphics, flag205B);
+    Gfx_SetTextureWrap(gGraphics, wrapS, wrapT);
     GXSetTexCoordScaleManually(gReflectionTexCoord, 0, 0, 0);
     GXSetTexCoordBias(gReflectionTexCoord, 0, 0);
 }
@@ -916,11 +889,6 @@ typedef struct Handler_8000D0B8 {
 #pragma cplusplus on
 extern "C" {
 extern s32 gReflectionTevStage;
-s32 Gfx_GetTextures(s32);
-void Gfx_ResetTevStages(void *);
-s32 Gfx_AddTevStage(void *);
-s32 Gfx_GetLastTexMap(void *);
-s32 Gfx_GetLastTexCoord(void *);
 void TexSet_LoadImage(void *, void *, s32);
 void GXSetBlendMode(s32, s32, s32, s32);
 }
@@ -932,18 +900,18 @@ extern "C" void AdditiveShader_SetupTev(void *arg0) {
     ColorF_8000D0B8 color __attribute__((aligned(16)));
     Color_8000B5D8 tev;
 
-    Gfx_ClearTevMode((void *)gGraphics);
-    Gfx_ResetTevStages((void *)gGraphics);
+    Gfx_ClearTevMode(gGraphics);
+    Gfx_ResetTevStages(gGraphics);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
     if (self->palette != 0 && Texture_IsBadPalette(self->palette) == 0) {
         TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), self->palette, 0);
     }
     TexSet_LoadImage((void *)Gfx_GetTextures(gGraphics), self->texture, 0);
-    stage = Gfx_AddTevStage((void *)gGraphics);
+    stage = Gfx_AddTevStage(gGraphics);
     gReflectionTevStage = stage;
-    texCoord = Gfx_GetLastTexCoord((void *)gGraphics);
+    texCoord = Gfx_GetLastTexCoord(gGraphics);
     gReflectionTexCoord = texCoord;
-    GXSetTevOrder(stage, texCoord, Gfx_GetLastTexMap((void *)gGraphics), 0xFF);
+    GXSetTevOrder(stage, texCoord, Gfx_GetLastTexMap(gGraphics), 0xFF);
     source = (ColorF_8000D0B8 *)Gfx_GetTevColor(gGraphics);
     color.r = source->r;
     color.g = source->g;
@@ -1018,14 +986,7 @@ extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
 #pragma cplusplus reset
 typedef struct Vec3_8000D770 { f32 x, y, z; } Vec3_8000D770;
 typedef struct Uv_8000D770 { f32 u, v; } Uv_8000D770;
-typedef struct Mtx34_8000D770 { f32 m[3][4]; } Mtx34_8000D770;
 typedef struct Scale_8000D770 { f32 x, y, z, w; } __attribute__((aligned(16))) Scale_8000D770;
-typedef struct Renderer_8000D770 {
-    u8 pad0[0x1F5C];
-    Mtx34_8000D770 modelView;
-    u8 pad1F8C[0x40];
-    Mtx34_8000D770 view;
-} Renderer_8000D770;
 /* handler object that draws a model with a reflection pass */
 struct ReflectModel_8000D770 {
     void *vtbl;
@@ -1125,40 +1086,38 @@ extern "C" void AdditiveShader_ReadBoneIndices(void *self, u8 **out, const Displ
 #pragma use_lmw_stmw on
 
 void AdditiveShader_UpdateReflection(struct ReflectModel_8000D770 *self) {
-    extern s32 gGraphics;
-    extern s32 Gfx_GetBoneMatrices(void *, void *, s32 *);
     extern void Shape_SelectNextBuffer(void *);
     extern Uv_8000D770 *Shape_GetUVs(void *, s32);
     extern Vec3_8000D770 *Shape_GetPositions(void *, s32);
     extern Vec3_8000D770 *Shape_GetNormals(void *, s32);
     extern s32 Shape_GetVertexCount(void *, s32);
     extern void Shape_FlushMeshes(void *);
-    extern void Mtx_Concat3(Mtx34_8000D770 *, Mtx34_8000D770 *, Mtx34_8000D770 *);
+    extern void Mtx_Concat3(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
     extern void Vec_Normalize(Vec3_8000D770 *, Vec3_8000D770 *);
-    extern void PSMTXMultVec(Mtx34_8000D770 *, Vec3_8000D770 *, Vec3_8000D770 *);
-    extern void PSMTXMultVecSR(Mtx34_8000D770 *, Vec3_8000D770 *, Vec3_8000D770 *);
+    extern void PSMTXMultVec(GfxMtx34 *, Vec3_8000D770 *, Vec3_8000D770 *);
+    extern void PSMTXMultVecSR(GfxMtx34 *, Vec3_8000D770 *, Vec3_8000D770 *);
     extern void GXInvalidateVtxCache(void);
     extern f64 sqrt(f64);
     if (self->shape != 0) {
         Scale_8000D770 scale;
-        Mtx34_8000D770 view __attribute__((aligned(16)));
-        Mtx34_8000D770 modelView __attribute__((aligned(16)));
-        Mtx34_8000D770 rotation __attribute__((aligned(16)));
+        GfxMtx34 view __attribute__((aligned(16)));
+        GfxMtx34 modelView __attribute__((aligned(16)));
+        GfxMtx34 rotation __attribute__((aligned(16)));
         s32 paletteCount;
-        Mtx34_8000D770 *palette;
+        GfxMtx34 *palette;
 
         scale.x = 1.0f;
         scale.y = 1.0f;
         scale.z = 1.0f;
         scale.w = 1.0f;
         Shape_SelectNextBuffer(self->shape);
-        view = ((Renderer_8000D770 *)gGraphics)->view;
-        Mtx_Concat3(&modelView, &((Renderer_8000D770 *)gGraphics)->modelView, &view);
+        view = gGraphics->modelMatrix;
+        Mtx_Concat3(&modelView, &gGraphics->viewMatrix, &view);
         rotation = modelView;
         rotation.m[0][3] = 0.0f;
         rotation.m[1][3] = 0.0f;
         rotation.m[2][3] = 0.0f;
-        Gfx_GetBoneMatrices((void *)gGraphics, &palette, &paletteCount);
+        Gfx_GetBoneMatrices(gGraphics, &palette, &paletteCount);
         if (palette == 0) {
             Vec3_8000D770 *pos;
             s32 meshes;
@@ -1222,7 +1181,7 @@ void AdditiveShader_UpdateReflection(struct ReflectModel_8000D770 *self) {
                     Vec3_8000D770 r;
                     f32 d;
                     f32 m;
-                    Mtx34_8000D770 *bone = &palette[*index];
+                    GfxMtx34 *bone = &palette[*index];
                     PSMTXMultVec(bone, pos, &eye);
                     PSMTXMultVecSR(bone, nrm, &n);
                     Vec_Normalize(&eye, &eye);

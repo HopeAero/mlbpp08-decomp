@@ -564,7 +564,7 @@ extern "C" void BigText_PaintLetters(u8 *arg0, u16 *text, s32 length) {
     row = 0;
     column = 0;
     for (page = 0; page < self->pages; page++) {
-        TexSet_InvalidateImage((void *)Gfx_GetTextures((s32)Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
+        TexSet_InvalidateImage((void *)Gfx_GetTextures(Engine_GetGraphics()), (self->buffers[self->current].image + page * 0x2000));
         self->pageList[page] = &self->pageData[page];
         self->pageData[page].image = (self->buffers[self->current].image + page * 0x2000);
         for (i = 0; i < 16; i++) {

@@ -155,15 +155,6 @@ void Quad_GetCornerColor(f32 *__restrict arg0, u8 *__restrict arg1, int arg2) {
 }
 typedef struct Vec4_8001C4BC { f32 x, y, z, w; } Vec4_8001C4BC;
 typedef struct Rect_8001C4BC { f32 left, top, right, bottom; } Rect_8001C4BC;
-typedef struct Mtx34_8001C4BC { f32 m[3][4]; } Mtx34_8001C4BC;
-typedef struct Mtx44_8001C4BC { f32 m[4][4]; } Mtx44_8001C4BC;
-typedef struct Viewport_8001C4BC { f32 x, y, width, height, nearZ, farZ; } Viewport_8001C4BC;
-typedef struct Renderer_8001C4BC {
-    u8 pad0[0x1F5C];
-    Mtx34_8001C4BC modelView;
-    Mtx44_8001C4BC projection;
-    Mtx34_8001C4BC view;
-} Renderer_8001C4BC;
 /* flat rectangle with one colour per corner, placed by a matrix */
 typedef struct ColorRect_8001C4BC {
     u8 pad0[0x30];
@@ -171,7 +162,7 @@ typedef struct ColorRect_8001C4BC {
     u8 pad40[0x64];
     f32 depth;
     u8 padA8[4];
-    Mtx34_8001C4BC placement;
+    GfxMtx34 placement;
     Rect_8001C4BC rect;
     Color8001C414 color[4];
     void *renderState;
@@ -193,9 +184,8 @@ static inline void Color_8001C4BC(u8 r, u8 g, u8 b, u8 a) {
     *(volatile u8 *)0xCC008000 = b;
     *(volatile u8 *)0xCC008000 = a;
 }
-static inline Mtx44_8001C4BC *Projection_8001C4BC(void *r) { return &((Renderer_8001C4BC *)r)->projection; }
+static inline GfxMtx44 *Projection_8001C4BC(void *r) { return &((GfxState *)r)->projection; }
 void Quad_Draw(void *arg0) {
-    extern s32 gGraphics;
     extern const f32 lbl_8031BDE8;
     extern void Mtx_MultVec4(f32 *, void *, void *);
     extern void GXSetVtxDesc(s32, s32);
@@ -204,10 +194,10 @@ void Quad_Draw(void *arg0) {
     extern void GXBegin(s32, s32, s32);
     extern void *memcpy(void *, const void *, u32);
     ColorRect_8001C4BC *self = arg0;
-    Mtx44_8001C4BC projection;
-    Mtx34_8001C4BC modelView;
-    Mtx34_8001C4BC view;
-    Viewport_8001C4BC viewport;
+    GfxMtx44 projection;
+    GfxMtx34 modelView;
+    GfxMtx34 view;
+    GfxViewport viewport;
     Vec4_8001C4BC corners __attribute__((aligned(16)));
     Vec4_8001C4BC unused __attribute__((aligned(16)));
     Vec4_8001C4BC first __attribute__((aligned(16)));
@@ -218,9 +208,9 @@ void Quad_Draw(void *arg0) {
 
     RenderState_Use(self->renderState);
     TexSet_Reset((void *)Gfx_GetTextures(gGraphics));
-    Gfx_SetTevColor((void *)gGraphics, self->tint);
-    Gfx_SetVertexColor((void *)gGraphics, 1);
-    Gfx_SetTextured((void *)gGraphics, 0);
+    Gfx_SetTevColor(gGraphics, self->tint);
+    Gfx_SetVertexColor(gGraphics, 1);
+    Gfx_SetTextured(gGraphics, 0);
     SetVec4_8001C4BC(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001C4BC(&unused, 0.0f, 0.0f, 0.0f, 0.0f);
     SetVec4_8001C4BC(&first, self->rect.left, self->rect.top, 0.0f, 1.0f);
@@ -240,11 +230,11 @@ void Quad_Draw(void *arg0) {
     corners.z = second.x;
     corners.w = second.y;
     z = lbl_8031BDE8 + self->depth;
-    viewport = *(Viewport_8001C4BC *)Gfx_GetViewport(gGraphics);
-    memcpy(&projection, Projection_8001C4BC((void *)gGraphics), 0x40);
-    modelView = ((Renderer_8001C4BC *)gGraphics)->modelView;
-    view = ((Renderer_8001C4BC *)gGraphics)->view;
-    Gfx_SetVirtualScreenCamera((void *)gGraphics);
+    viewport = *(GfxViewport *)Gfx_GetViewport(gGraphics);
+    memcpy(&projection, Projection_8001C4BC(gGraphics), 0x40);
+    modelView = gGraphics->viewMatrix;
+    view = gGraphics->modelMatrix;
+    Gfx_SetVirtualScreenCamera(gGraphics);
     Pane_SetScissor(self);
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
@@ -260,11 +250,11 @@ void Quad_Draw(void *arg0) {
     Color_8001C4BC(self->color[2].r, self->color[2].g, self->color[2].b, self->color[2].a);
     Vertex_8001C4BC(corners.z, corners.w, z);
     Color_8001C4BC(self->color[3].r, self->color[3].g, self->color[3].b, self->color[3].a);
-    Gfx_SetProjection((void *)gGraphics, &projection);
-    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
-    Gfx_SetModelMatrix((void *)gGraphics, &view);
-    Gfx_SetViewport((void *)gGraphics, &viewport);
-    Gfx_SetVertexColor((void *)gGraphics, 0);
+    Gfx_SetProjection(gGraphics, &projection);
+    Gfx_SetViewMatrix(gGraphics, &modelView);
+    Gfx_SetModelMatrix(gGraphics, &view);
+    Gfx_SetViewport(gGraphics, &viewport);
+    Gfx_SetVertexColor(gGraphics, 0);
 }
 
 #pragma cplusplus on

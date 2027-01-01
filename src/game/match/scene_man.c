@@ -1591,8 +1591,8 @@ extern "C" void SceneMan_TurnTo(void *arg0, const Vec_317E8C *__restrict goal) {
 /* Shows a model only if it falls inside the picture, with a margin. */
 extern "C" void SceneMan_ClipModel(void *arg0, void *arg1) {
     Model_317E8C *model = (Model_317E8C *)arg1;
-    f32 width = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ECC);
-    f32 height = *(s32 *)((u8 *)Engine_GetGraphics() + 0x1ED0);
+    f32 width = Engine_GetGraphics()->width;
+    f32 height = Engine_GetGraphics()->height;
     Vec_317E8C pos;
     Vec_317E8C screen;
     pos = *(Vec_317E8C *)Model_GetPosition(model);

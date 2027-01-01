@@ -199,15 +199,6 @@ s32 Sprite_GetRect(s32 arg0) {
 }
 typedef struct Vec4_8001D4CC { f32 x, y, z, w; } Vec4_8001D4CC;
 typedef struct Rect_8001D4CC { f32 left, top, right, bottom; } Rect_8001D4CC;
-typedef struct Mtx34_8001D4CC { f32 m[3][4]; } Mtx34_8001D4CC;
-typedef struct Mtx44_8001D4CC { f32 m[4][4]; } Mtx44_8001D4CC;
-typedef struct Viewport_8001D4CC { f32 x, y, width, height, nearZ, farZ; } Viewport_8001D4CC;
-typedef struct Renderer_8001D4CC {
-    u8 pad0[0x1F5C];
-    Mtx34_8001D4CC modelView;
-    Mtx44_8001D4CC projection;
-    Mtx34_8001D4CC view;
-} Renderer_8001D4CC;
 typedef struct Image_8001D4CC { u16 height, width; } Image_8001D4CC;
 typedef struct Picture_8001D4CC { u8 pad0[8]; Image_8001D4CC *image; void *palette; } Picture_8001D4CC;
 /* a picture drawn on a rectangle that a matrix places on the screen */
@@ -217,7 +208,7 @@ typedef struct PictureRect_8001D4CC {
     u8 pad40[0x64];
     f32 depth;
     u8 padA8[4];
-    Mtx34_8001D4CC placement;
+    GfxMtx34 placement;
     u8 padDC[4];
     f32 inset;              /* texels left out at each edge */
     void *renderState;
@@ -231,19 +222,18 @@ static inline void SetVec4_8001D4CC(Vec4_8001D4CC *v, f32 x, f32 y, f32 z, f32 w
     v->z = z;
     v->w = w;
 }
-static inline Mtx44_8001D4CC *Projection_8001D4CC(void *r) { return &((Renderer_8001D4CC *)r)->projection; }
+static inline GfxMtx44 *Projection_8001D4CC(void *r) { return &((GfxState *)r)->projection; }
 #pragma push
 #pragma fp_contract off
 void Sprite_Draw(void *arg0) {
-    extern s32 gGraphics;
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void Mtx_MultVec4(f32 *, void *, void *);
     extern void *memcpy(void *, const void *, u32);
     PictureRect_8001D4CC *self = arg0;
-    Mtx44_8001D4CC projection;
-    Mtx34_8001D4CC modelView;
-    Mtx34_8001D4CC view;
-    Viewport_8001D4CC viewport;
+    GfxMtx44 projection;
+    GfxMtx34 modelView;
+    GfxMtx34 view;
+    GfxViewport viewport;
     Vec4_8001D4CC corners __attribute__((aligned(16)));
     Vec4_8001D4CC unused __attribute__((aligned(16)));
     Vec4_8001D4CC first __attribute__((aligned(16)));
@@ -267,9 +257,9 @@ void Sprite_Draw(void *arg0) {
                 TexSet_LoadPalette((void *)Gfx_GetTextures(gGraphics), self->picture->palette, 0);
             }
         }
-        Gfx_SetTextured((void *)gGraphics, 1);
+        Gfx_SetTextured(gGraphics, 1);
     } else {
-        Gfx_SetTextured((void *)gGraphics, 0);
+        Gfx_SetTextured(gGraphics, 0);
     }
     Pane_SetScissor(self);
     SetVec4_8001D4CC(&corners, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -291,11 +281,11 @@ void Sprite_Draw(void *arg0) {
     corners.z = second.x;
     corners.w = second.y;
     z = -(self->depth + Layout_GetDepthOffset());
-    memcpy(&projection, Projection_8001D4CC((void *)gGraphics), 0x40);
-    modelView = ((Renderer_8001D4CC *)gGraphics)->modelView;
-    view = ((Renderer_8001D4CC *)gGraphics)->view;
-    viewport = *(Viewport_8001D4CC *)Gfx_GetViewport(gGraphics);
-    Gfx_SetVirtualScreenCamera((void *)gGraphics);
+    memcpy(&projection, Projection_8001D4CC(gGraphics), 0x40);
+    modelView = gGraphics->viewMatrix;
+    view = gGraphics->modelMatrix;
+    viewport = *(GfxViewport *)Gfx_GetViewport(gGraphics);
+    Gfx_SetVirtualScreenCamera(gGraphics);
     uv.x = self->uv.left;
     uv.y = self->uv.top;
     uv.z = self->uv.right;
@@ -317,11 +307,11 @@ void Sprite_Draw(void *arg0) {
         uv.z = texelWidth * (uv.z * (f32)image->width - self->inset);
         uv.w = texelHeight * (uv.w * (f32)self->picture->image->height - self->inset);
     }
-    Gfx_DrawTexturedRect((void *)gGraphics, (f32 *)&corners, (f32 *)&uv, self->tint, 1, z);
-    Gfx_SetProjection((void *)gGraphics, &projection);
-    Gfx_SetViewMatrix((void *)gGraphics, &modelView);
-    Gfx_SetModelMatrix((void *)gGraphics, &view);
-    Gfx_SetViewport((void *)gGraphics, &viewport);
+    Gfx_DrawTexturedRect(gGraphics, (f32 *)&corners, (f32 *)&uv, self->tint, 1, z);
+    Gfx_SetProjection(gGraphics, &projection);
+    Gfx_SetViewMatrix(gGraphics, &modelView);
+    Gfx_SetModelMatrix(gGraphics, &view);
+    Gfx_SetViewport(gGraphics, &viewport);
 }
 #pragma pop
 

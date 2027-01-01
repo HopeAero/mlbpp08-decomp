@@ -253,7 +253,6 @@ extern Method_80054810 lbl_801567F8[11];
 extern Method_80054810 __ptmf_null; /* no method */
 extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
 extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
-extern signed long gGraphics;
 void fn_80054B1C(void);
 void Node_SetDrawPass(void *, s32);
 void Mtx44_SetIdentity(f32 (*)[4]);
@@ -274,15 +273,15 @@ static inline void Vec4Copy_80054810(Vec4_80054810 *v, Vec4_80054810 *s) {
     v->w = s->w;
 }
 static inline void SetSize_80054810(Camera_80054810 *camera) {
-    f32 height = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F04);
-    camera->width = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F00);
+    f32 height = Engine_GetGraphics()->pixelAspect[1];
+    camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
 static inline void SetScreenSize_80054810(Camera_80054810 *camera) {
-    f32 height = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1EF4);
-    camera->width = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1EF0);
+    f32 height = Engine_GetGraphics()->orthoScale[1];
+    camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
@@ -291,7 +290,7 @@ static inline void SetFov_80054810(Camera_80054810 *camera, f32 fov) {
     f32 t = tan(0.5f * fov);
     if (0.0f != t) {
         camera->fov = fov;
-        camera->distance = 0.5f * (f32)M2C_FIELD(gGraphics, s32 *, 0x1ED0) / t;
+        camera->distance = 0.5f * (f32)gGraphics->height / t;
         camera->changed = 1;
     }
 }
@@ -348,7 +347,6 @@ extern void DrawList_SetAddFunc(void (*)(void));
 extern void DrawList_AddByDepth(void);
 extern void DrawList_AddByDistance(void);
 extern void *MtxStack_Push(void *, void *);
-extern signed long gGraphics;
 #pragma cplusplus on
 #pragma cplusplus on
 static inline int IsActive_80054B20(const Flags80054B20 &f) { return f.b1; }
@@ -389,13 +387,12 @@ typedef struct Unk80054BEC {
     f32 fov;
 } Unk80054BEC;
 
-extern s32 gGraphics;
 #pragma scheduling on
 void Camera_SetFov(Unk80054BEC *arg0, f32 arg1) {
     f32 t = tan(0.5f * arg1);
     if (0.0f != t) {
         arg0->fov = arg1;
-        arg0->distance = 0.5f * (f32)M2C_FIELD(gGraphics, s32 *, 0x1ED0) / t;
+        arg0->distance = 0.5f * (f32)gGraphics->height / t;
         arg0->changed = 1;
     }
 }
@@ -475,22 +472,21 @@ static Method_80054810 updateMethod9 = {0, -1, Camera_UpdateFlat};
 static Method_80054810 updateMethod10 = {0, -1, Camera_UpdateByTarget};
 extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
 extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
-extern signed long gGraphics;
 
 #pragma push
 #pragma ppc_iro_level 0
 #pragma opt_propagation on
 
 static inline void SetSize_80054DEC(Camera_80054810 *camera) {
-    f32 height = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F04);
-    camera->width = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F00);
+    f32 height = Engine_GetGraphics()->pixelAspect[1];
+    camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
 static inline void SetScreenSize_80054DEC(Camera_80054810 *camera) {
-    f32 height = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1EF4);
-    camera->width = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1EF0);
+    f32 height = Engine_GetGraphics()->orthoScale[1];
+    camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
@@ -549,8 +545,8 @@ void Camera_SetMode(Camera_80054810 *camera, s32 mode) {
         camera->mode = 3;
         camera->update = updateMethod9;
         camera->eye.z = camera->farPlane;
-        width = (f32)ViewWidth_80054DEC((void *)gGraphics) / 512.0f;
-        height = (f32)ViewHeight_80054DEC((void *)gGraphics) / 448.0f;
+        width = (f32)ViewWidth_80054DEC(gGraphics) / 512.0f;
+        height = (f32)ViewHeight_80054DEC(gGraphics) / 448.0f;
         camera->width = width;
         camera->height = height;
         camera->changed = 1;
@@ -586,8 +582,8 @@ void Camera_SetLookAt(Camera_80054810 *camera, const Vec4_80054810 *eye, const V
     camera->rotation.y = gColorBlack.y;
     camera->rotation.z = gColorBlack.z;
     camera->rotation.w = gColorBlack.w;
-    height = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F04);
-    camera->width = *(f32 *)((u8 *)Engine_GetGraphics() + 0x1F00);
+    height = Engine_GetGraphics()->pixelAspect[1];
+    camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
     camera->mode = 1;

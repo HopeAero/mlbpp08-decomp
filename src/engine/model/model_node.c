@@ -265,7 +265,6 @@ extern "C" s32 ModelNode_FillDefaults(Unk800157E0Owner *arg0) {
 extern "C" void Node3D_TurnToCamera(void *);
 extern "C" s32 Node_GetColor(void *);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" s32 gGraphics;
 extern "C" void ModelNode_Draw(void *arg0) {
     s32 arg = 0;
     void *info = M2C_FIELD(arg0, void **, 0xF0);
@@ -276,7 +275,7 @@ extern "C" void ModelNode_Draw(void *arg0) {
         arg = M2C_FIELD(info, s32 *, 0xC);
     }
     Node3D_TurnToCamera(arg0);
-    Gfx_SetTevColor((void *)gGraphics, (f32 *)Node_GetColor(arg0));
+    Gfx_SetTevColor(gGraphics, (f32 *)Node_GetColor(arg0));
     RenderState_Use((void * *)((ModelNode *)arg0)->unkF4);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
     M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
@@ -297,8 +296,6 @@ extern "C" void ModelNode_Draw(void *arg0) {
 void ModelNode_LoadMatrix(void *arg0) {
     s32 Model_GetMatrixCount(s32);
     void Node3D_LoadMatrix(void *);
-    M2C_UNK Gfx_SetMatrixArray(s32, s32, s32);
-    extern s32 gGraphics;
     s32 var_r5;
     void *temp_r3;
     s32 value;

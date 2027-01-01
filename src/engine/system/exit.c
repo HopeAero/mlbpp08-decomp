@@ -1,5 +1,6 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/system/engine.h"
 #include "unk8003E330.h"
@@ -422,8 +423,8 @@ void Exit_Finish(void) {
         i++;
     } while (i < 10);
     Sound_GetStopFlags();
-    Gfx_FinishAndCopy((void *)Engine_GetGraphics());
-    Gfx_FinishAndCopy((void *)Engine_GetGraphics());
+    Gfx_FinishAndCopy(Engine_GetGraphics());
+    Gfx_FinishAndCopy(Engine_GetGraphics());
     VISetBlack(1);
     VIFlush();
     VIWaitForRetrace();

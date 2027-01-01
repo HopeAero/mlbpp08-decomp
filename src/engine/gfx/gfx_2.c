@@ -7,59 +7,11 @@
 #include "engine/gfx/file_loader.h"
 #include "engine/system/tex_set.h"
 #include "engine/gfx/camera.h"
+#include "engine/gfx/gfx.h"
 #include "engine/math/vec.h"
 #include "engine/memory.h"
 #include "engine/model/skin_model.h"
 #include "engine/system/frame_heap.h"
-/* not from their header: this file has another function of it with other types */
-#ifdef __cplusplus
-extern "C" {
-#endif
-void Gfx_ApplyScissor(GfxState *);
-void Gfx_ApplyViewport(GfxState *);
-void Gfx_CheckFrameLate(GfxState *);
-void Gfx_ClearFrameLate(GfxState *);
-u8 Gfx_GetAlphaUpdate(GfxState *);
-s32 Gfx_GetAmbientColor(GfxState *);
-s32 Gfx_GetBlendDst(GfxState *);
-s32 Gfx_GetBlendOp(GfxState *);
-s32 Gfx_GetBlendSrc(GfxState *);
-s32 Gfx_GetBlendType(GfxState *);
-u8 Gfx_GetColorUpdate(GfxState *);
-u32 Gfx_GetCullMode(GfxState *);
-s32 Gfx_GetMtxStack(GfxState *);
-s32 Gfx_GetScissor(GfxState *);
-s32 Gfx_GetTevColor(GfxState *);
-s32 Gfx_GetTextures(s32);
-s32 Gfx_GetViewport(GfxState *);
-u8 Gfx_GetZCompLoc(GfxState *);
-u8 Gfx_GetZCompare(GfxState *);
-s32 Gfx_GetZFunc(GfxState *);
-void Gfx_InitDisplayCopy(GfxState *);
-u8 Gfx_IsFogEnabled(GfxState *);
-u8 Gfx_IsFrameLate(GfxState *);
-s32 Gfx_IsLightingOn(GfxState *);
-u8 Gfx_IsVertexColorOn(GfxState *);
-s32 Gfx_LayoutToScreenX(s32);
-s32 Gfx_LayoutToScreenY(s32);
-void Gfx_ResetLights(void *);
-void Gfx_ResetTexMaps(GfxState *);
-void Gfx_SetColorUpdate(GfxState *, u8);
-void Gfx_SetCullMode(GfxState *, s32);
-void Gfx_SetVertexColor(void *, s32);
-void Gfx_SetViewportOffset(GfxState *, f32, f32);
-s32 Gfx_UpdateRetraceCount(GfxState *);
-void Gfx_WaitDrawDone(s32);
-void Gfx_WaitRetrace(GfxState *);
-void Gfx_SetFrameMode(GfxState *, s32);
-s32 Gfx_GetFrameMode(GfxState *);
-s32 Gfx_GetKeyLightColor(GfxState *);
-void fn_80046854(void);
-void Gfx_FinishDrawing(GfxState *);
-void Gfx_WaitRetraceIfBusy(void);
-#ifdef __cplusplus
-}
-#endif
 
 const f32 lbl_8031BDE8 = -10.0f;
 #include "unk8003E330.h"
@@ -451,7 +403,6 @@ static inline void GfxResetLights_800443E0(GfxState *p) {
 }
 
 static inline void GfxResetState_800443E0(GfxState *p) {
-    void Gfx_ResetState(GfxState *);
     s32 Gfx_CreateClearQuads(GfxState *);
     Gfx_ResetState(p);
     p->cacheValid = 0;
@@ -460,7 +411,6 @@ static inline void GfxResetState_800443E0(GfxState *p) {
 }
 
 static inline void GfxClear_800443E0(GfxState *p) {
-    void Gfx_ClearBuffers(GfxState *, s32, s32, f32 *, s32, f32);
     GfxVec4 color;
     color.x = 0.0f;
     color.y = 0.0f;
@@ -475,8 +425,8 @@ static inline void GfxSetPixelScale_800443E0(GfxState *__restrict p, Vec2_800443
 }
 
 static inline void GfxSetViewScale_800443E0(GfxState *__restrict p, Vec2_800443E0 *__restrict scale) {
-    p->layoutScale[0] = scale->x;
-    p->layoutScale[1] = scale->y;
+    p->orthoScale[0] = scale->x;
+    p->orthoScale[1] = scale->y;
 }
 
 static inline void GfxAllocFrameBuffers_800443E0(GfxState *p) {
@@ -590,8 +540,8 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
 }
 #pragma pop
 
-s32 Gfx_GetTextures(s32 arg0) {
-    return arg0 + 4;
+void *Gfx_GetTextures(GfxState *gfx) {
+    return gfx->textures;
 }
 
 void Gfx_SetFrameMode(GfxState *gfx, s32 arg1) {
@@ -602,13 +552,13 @@ s32 Gfx_GetFrameMode(GfxState *gfx) {
     return gfx->frameSkip;
 }
 
-s32 Gfx_GetMtxStack(GfxState *gfx) {
-    return (s32)gfx->mtxStack;
+void *Gfx_GetMtxStack(GfxState *gfx) {
+    return gfx->mtxStack;
 }
 
 void Gfx_SetOrthoScale(GfxState *__restrict gfx, f32 *__restrict arg1) {
- gfx->layoutScale[0]=arg1[0];
- gfx->layoutScale[1]=arg1[1];
+ gfx->orthoScale[0]=arg1[0];
+ gfx->orthoScale[1]=arg1[1];
 }
 
 void Gfx_SetPixelAspect(GfxState *__restrict gfx, f32 *__restrict arg1) {
@@ -616,8 +566,8 @@ void Gfx_SetPixelAspect(GfxState *__restrict gfx, f32 *__restrict arg1) {
     gfx->pixelAspect[1] = arg1[1];
 }
 
-s32 Gfx_GetFrameBuffer(GfxState *gfx) {
-    return *(s32 *)&gfx->frameBuffer[0];
+void *Gfx_GetFrameBuffer(GfxState *gfx) {
+    return gfx->frameBuffer[0];
 }
 
 /* Another short function was here and nobody calls it: the linker removed it. FAKEMATCH: it is not in the game. Only the order of the
@@ -626,7 +576,7 @@ f32 Unused_80044A50(GfxState *gfx) {
     return (f32)gfx->retraceCount;
 }
 
-f32 Gfx_GetMaxDepth(s32 arg0) { return 16777215.0f; }
+f32 Gfx_GetMaxDepth(GfxState *gfx) { return 16777215.0f; }
 
 M2C_UNK Gfx_DisableColorChannels(GfxState *gfx) {
     M2C_UNK GXSetNumChans(M2C_UNK);
@@ -1161,14 +1111,14 @@ void Gfx_SetAmbientColor(GfxState *gfx, f32 *arg1) {
 #pragma schedule twice
 #pragma scheduling reset
 
-s32 Gfx_GetAmbientColor(GfxState *gfx) {
-    return (s32)&gfx->ambient;
+GfxVec4 *Gfx_GetAmbientColor(GfxState *gfx) {
+    return &gfx->ambient;
 }
 #pragma push
 #pragma ppc_iro_level 1
 /* Moves one of the two diffuse lights and changes its colour. */
-void Gfx_SetLight(void *arg0, s32 i, f32 *dir, f32 *color) {
-    GfxSetLight_800443E0((GfxState *)arg0, i, (GfxVec4 *)dir, (GfxVec4 *)color);
+void Gfx_SetLight(GfxState *gfx, s32 i, f32 *dir, f32 *color) {
+    GfxSetLight_800443E0(gfx, i, (GfxVec4 *)dir, (GfxVec4 *)color);
 }
 #pragma pop
 #pragma push
@@ -1196,12 +1146,12 @@ void Gfx_SetLightColor(GfxState *gfx, u32 i, f32 *arg2) {
 }
 #pragma pop
 
-u8 *Gfx_GetLightDir(GfxState *gfx, s32 arg1) {
-    return (u8 *)&gfx->lightDir[arg1];
+GfxVec4 *Gfx_GetLightDir(GfxState *gfx, s32 arg1) {
+    return &gfx->lightDir[arg1];
 }
 
-u8 *Gfx_GetLightColor(GfxState *gfx, u32 arg1) {
-    return (u8 *)&gfx->lightColor[arg1];
+GfxVec4 *Gfx_GetLightColor(GfxState *gfx, u32 arg1) {
+    return &gfx->lightColor[arg1];
 }
 
 void Gfx_SetKeyLightColor(GfxState *__restrict gfx, f32 *__restrict arg1) {
@@ -1211,14 +1161,13 @@ void Gfx_SetKeyLightColor(GfxState *__restrict gfx, f32 *__restrict arg1) {
     gfx->keyColor.w = arg1[3];
 }
 
-s32 Gfx_GetKeyLightColor(GfxState *gfx) {
-    return (s32)&gfx->keyColor;
+GfxVec4 *Gfx_GetKeyLightColor(GfxState *gfx) {
+    return &gfx->keyColor;
 }
 
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
 void GXSetViewportJitter(s32, f32, f32, f32, f32, f32, f32);
 s32 VIGetNextField(void);
-M2C_UNK Gfx_CopyDisplay(void *);
 
 static inline void GfxSetViewportRaw(GfxState *p, f32 x, f32 y, f32 w, f32 h, f32 nearZ, f32 farZ) {
     p->viewportRaw[0] = x;
@@ -1249,8 +1198,8 @@ void Gfx_SetViewport(GfxState *p, GfxViewport *__restrict vp) {
     }
 }
 
-s32 Gfx_GetViewport(GfxState *gfx) {
-    return (s32)&gfx->viewport;
+GfxViewport *Gfx_GetViewport(GfxState *gfx) {
+    return &gfx->viewport;
 }
 
 GfxMtx34 Mtx_Concat3(GfxMtx34 *, GfxMtx34 *);
@@ -1394,9 +1343,9 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     p->hasBones = 1;
 }
 
-s32 Gfx_GetBoneMatrices(GfxState *gfx, void **arg1, void **arg2) {
+s32 Gfx_GetBoneMatrices(GfxState *gfx, GfxMtx34 **arg1, s32 *arg2) {
     if ((s32)gfx->hasBones != 0) {
-        *arg2 = *(void* *)&gfx->boneCount;
+        *arg2 = gfx->boneCount;
         *arg1 = gfx->boneMatrices;
         return 1;
     }
@@ -1469,8 +1418,8 @@ void Gfx_SetScissor(GfxState *p, const GfxRect *rect) {
     ScissorRaw_800466D8(p, s[0], s[1], W_466D8((GfxRect *)s), H_466D8((GfxRect *)s));
 }
 
-s32 Gfx_GetScissor(GfxState *gfx) {
-    return (s32)&gfx->scissor;
+GfxRect *Gfx_GetScissor(GfxState *gfx) {
+    return &gfx->scissor;
 }
 
 void Gfx_CheckFrameLate(GfxState *gfx) {
@@ -1483,7 +1432,8 @@ void Gfx_ClearFrameLate(GfxState *gfx) {
     *(s8 *)&gfx->frameLate = 0;
 }
 
-void fn_80046854(void) {
+/* Empty in the released game. */
+void fn_80046854(GfxState *gfx) {
 
 }
 
@@ -1621,13 +1571,12 @@ void Gfx_EndFrame(GfxState *p) {
 
 #pragma use_lmw_stmw reset
 void Gfx_FinishDrawing(GfxState *gfx) {
-    M2C_UNK Gfx_RedrawScreenCopy();
     M2C_UNK Thread_Yield();
     M2C_UNK GXFlush();
     M2C_UNK GXSetDrawSync(u16);
     M2C_UNK VIWaitForRetrace();
     u16 GXReadDrawSync();
-    Gfx_RedrawScreenCopy();
+    Gfx_RedrawScreenCopy(gfx);
     while (GXReadDrawSync() == 0xB00B) {
         Thread_Yield();
     }
@@ -1662,10 +1611,9 @@ static inline void SetZMode_80047328(GfxState *p, u8 enable, s32 func, u8 update
         GXSetZMode(enable, func, update);
     }
 }
-M2C_UNK Gfx_CopyDisplay(void *arg0) {
+void Gfx_CopyDisplay(GfxState *p) {
     M2C_UNK GXFlush();
     M2C_UNK GXSetDrawSync(u16);
-    GfxState *p = arg0;
     u32 OSDisableInterrupts(void);
     void OSEnableInterrupts(void);
     void GXGetCPUFifo(Fifo_80047328 *);
@@ -1777,7 +1725,7 @@ void Gfx_OnPreRetrace(void) {
 }
 
 /* Waits until the GPU has finished the frame (draw sync token 0xB00B gone). */
-void Gfx_WaitDrawDone(s32 arg0) {
+void Gfx_WaitDrawDone(GfxState *gfx) {
  M2C_UNK Thread_Yield();
  u16 GXReadDrawSync();
  while (GXReadDrawSync() == 0xB00B) Thread_Yield();
@@ -1883,14 +1831,12 @@ void Gfx_WaitRetraceIfBusy(void) {
 }
 
 void Gfx_FinishAndCopy(GfxState *gfx) {
-    M2C_UNK Gfx_CopyDisplay(void *);
-    M2C_UNK Gfx_RedrawScreenCopy();
     M2C_UNK Thread_Yield();
     M2C_UNK GXFlush();
     M2C_UNK GXSetDrawSync(u16);
     M2C_UNK VIWaitForRetrace();
     u16 GXReadDrawSync();
-    Gfx_RedrawScreenCopy();
+    Gfx_RedrawScreenCopy(gfx);
     while (GXReadDrawSync() == 0xB00B) {
         Thread_Yield();
     }
@@ -1904,7 +1850,6 @@ void Gfx_FinishAndCopy(GfxState *gfx) {
 }
 
 extern GfxMtx34 gMtxIdentity;
-void Gfx_SetMatrixArray(GfxState *, GfxMtx34 *, s32);
 void GXSetArray(s32, s32, s32);
 void GXBegin(s32, s32, s32);
 void GXCallDisplayList(s32, s32);
@@ -2343,8 +2288,8 @@ void Gfx_SetTevColor(GfxState *gfx, f32 *arg1) {
 }
 #pragma scheduling reset
 #pragma scheduling reset
-s32 Gfx_GetTevColor(GfxState *gfx) {
-    return (s32)gfx->tevColor;
+f32 *Gfx_GetTevColor(GfxState *gfx) {
+    return gfx->tevColor;
 }
 
 #pragma push
@@ -2921,8 +2866,7 @@ static inline void GfxSetVtxColor_8004ABA4(GfxState *p, f32 *color) {
 }
 
 /* Rectangle of the loaded texture in one colour; uv is given in texels and divided by the size of the texture. */
-void Gfx_DrawTexelRect(void *self, f32 *__restrict rect, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
-    GfxState *p = self;
+void Gfx_DrawTexelRect(GfxState *p, f32 *__restrict rect, f32 *__restrict uv, f32 *color, s32 snap, f32 z) {
     extern f32 lbl_8031ADFC;
     extern s8 lbl_8031AE00;
     extern s8 lbl_8031AE01;
@@ -3472,7 +3416,7 @@ static inline void GfxInitTev(GfxState *p, u8 mode) {
 }
 
 /* Copies the 512x480 picture into a texture and draws it back over the whole screen. */
-M2C_UNK Gfx_RedrawScreenCopy(GfxState *p) {
+void Gfx_RedrawScreenCopy(GfxState *p) {
     M2C_UNK GXFlush();
     void GXSetTexCopySrc(s32, s32, s32, s32);
     void GXSetTexCopyDst(s32, s32, s32, s32);
@@ -3481,7 +3425,6 @@ M2C_UNK Gfx_RedrawScreenCopy(GfxState *p) {
     void GXSetScissor(s32, s32, s32, s32);
     void TexSet_InvalidateImage(void *, void *);
     void TexSet_LoadImage(void *, void *, s32);
-    void Gfx_DrawTexelRect(void *, f32 *, f32 *, f32 *, s32, f32);
     f32 pos[4] __attribute__((aligned(16)));
     f32 uv[4] __attribute__((aligned(16)));
     f32 color[4] __attribute__((aligned(16)));

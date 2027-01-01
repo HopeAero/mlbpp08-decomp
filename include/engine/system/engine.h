@@ -3,6 +3,7 @@
 #define ENGINE_SYSTEM_ENGINE_H
 
 #include "common.h"
+#include "engine/gfx/gfx_state.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -11,7 +12,7 @@ extern "C" {
 void *Engine_GetSound(void);
 void *Engine_GetFiles(void);
 void *Engine_GetPad(void);
-void *Engine_GetGraphics(void);
+GfxState *Engine_GetGraphics(void);
 void *Engine_GetRootNode(void);
 
 #ifdef __cplusplus

@@ -1,5 +1,6 @@
 /* Functions from 0x80053924 to 0x80053CA4. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/memory.h"
 #include "unk8003E330.h"
@@ -36,7 +37,6 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 extern struct { u8 unk0[32]; } gMem2Heap;
 
-extern s32 gGraphics;
 extern s32 gModelRenderTexCoordCount;
 extern s32 gModelRenderVertexFlags;
 extern s32 lbl_8031AFE0;
@@ -381,7 +381,7 @@ void Gfx_SetVertexFormat(void *arg0, s32 arg1) {
     if (flags & 0x10) {
         GXSetVtxDesc(0xB, 1);
         GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-        Gfx_SetVertexColor((void *)gGraphics, 1);
+        Gfx_SetVertexColor(gGraphics, 1);
     }
     if (flags & 0x20) {
         gModelRenderTexCoordCount = 1;

@@ -42,7 +42,6 @@ typedef struct Unk80013E34 {
 
 extern void *Node_Destroy(void *, s32);
 
-extern s32 gGraphics;
 
 
 extern void *lbl_80146738[];
@@ -651,7 +650,6 @@ extern "C" void Mtx_GetTranslation3(void *, f32 *);
 extern "C" void *MtxStack_Push(void *, void *);
 #pragma cplusplus reset
 typedef struct Vec4_80014BE8 { f32 x, y, z, w; } Vec4_80014BE8;
-typedef struct Mtx34_80014BE8 { f32 m[3][4]; } Mtx34_80014BE8;
 /* node of the scene tree: position, rotation and scale, and the matrices made from them */
 typedef struct Node_80014BE8 {
     void *vtbl;
@@ -669,14 +667,14 @@ typedef struct Node_80014BE8 {
     u32 pad72 : 16;
     u8 pad74[0xC];
     Vec4_80014BE8 inverseScale;
-    Mtx34_80014BE8 local;
-    Mtx34_80014BE8 world;
+    GfxMtx34 local;
+    GfxMtx34 world;
 } Node_80014BE8;
 void *Node3D_Init(void *arg0) {
     extern void *lbl_80146758[];
     extern Vec4_80014BE8 gColorBlack;
     extern Vec4_80014BE8 gColorWhite;
-    extern Mtx34_80014BE8 gMtxIdentity;
+    extern GfxMtx34 gMtxIdentity;
     void *Node_Init(void *);
     void Node_SetDrawPass(void *, s32);
     Node_80014BE8 *self = arg0;
@@ -747,7 +745,6 @@ extern "C" void Node3D_Draw(Obj80014E38 *self) {
 }
 #pragma cplusplus reset
 typedef struct Vec4_80014F30 { f32 x, y, z, w; } Vec4_80014F30;
-typedef struct Mtx34_80014F30 { f32 m[3][4]; } Mtx34_80014F30;
 /* node of the scene tree: position, rotation and scale, and the matrices made from them */
 typedef struct Node_80014F30 {
     void *vtbl;
@@ -765,8 +762,8 @@ typedef struct Node_80014F30 {
     u32 pad72 : 16;
     u8 pad74[0xC];
     Vec4_80014F30 inverseScale;
-    Mtx34_80014F30 local;
-    Mtx34_80014F30 world;
+    GfxMtx34 local;
+    GfxMtx34 world;
 } Node_80014F30;
 static inline void InverseScale_80014F30(Node_80014F30 *self) {
     extern f64 sqrt(f64);
@@ -787,11 +784,11 @@ static inline void InverseScale_80014F30(Node_80014F30 *self) {
 #pragma use_lmw_stmw on
 #pragma ppc_iro_level 0
 void Node3D_CalcMatrix(void *arg0) {
-    Mtx34_80014F30 *MtxStack_GetTop(void *);
-    void Mtx_Concat2(Mtx34_80014F30 *, Mtx34_80014F30 *, Mtx34_80014F30 *);
-    void Mtx_RotateZYX(Mtx34_80014F30 *, f32, f32, f32);
-    void Mtx_RotateXYZ(Mtx34_80014F30 *, f32, f32, f32);
-    void Mtx_TranslateXYZ(Mtx34_80014F30 *, f32, f32, f32);
+    GfxMtx34 *MtxStack_GetTop(void *);
+    void Mtx_Concat2(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
+    void Mtx_RotateZYX(GfxMtx34 *, f32, f32, f32);
+    void Mtx_RotateXYZ(GfxMtx34 *, f32, f32, f32);
+    void Mtx_TranslateXYZ(GfxMtx34 *, f32, f32, f32);
     void Mtx_ScaleColumnsXYZ(void *, f32, f32, f32);
     Node_80014F30 *self = arg0;
     s32 scaled;   /* set in every case but never read: the original keeps the jumps of an empty else */
@@ -902,7 +899,6 @@ void Node3D_ClearChanged(void *arg0) {
 }
 #pragma cplusplus on
 typedef struct Vec4_8001537C { f32 x, y, z, w; } Vec4_8001537C;
-typedef struct Mtx34_8001537C { f32 m[3][4]; } Mtx34_8001537C;
 /* node of the scene tree: position, rotation and scale, and the matrices made from them */
 struct Node_8001537C {
     virtual void vf08();
@@ -932,8 +928,8 @@ struct Node_8001537C {
     u32 pad72 : 16;
     u8 pad74[0xC];
     Vec4_8001537C inverseScale;
-    Mtx34_8001537C local;
-    Mtx34_8001537C world;
+    GfxMtx34 local;
+    GfxMtx34 world;
 };
 extern "C" {
 extern void *gCurrentCamera;
@@ -943,7 +939,7 @@ f32 *Mtx_RotateY(void *, f32);
 f32 *Mtx_RotateZ(void *, f32);
 void Mtx_Translate(void *, void *);
 void Mtx_ScaleColumns(void *, f32 *);
-void Mtx_GetScale(Mtx34_8001537C *, Vec4_8001537C *);
+void Mtx_GetScale(GfxMtx34 *, Vec4_8001537C *);
 void Vec_Subtract(void *, void *, void *);
 f64 sqrt(f64);
 }
@@ -972,7 +968,7 @@ static inline void InverseScale_8001537C(Node_8001537C *self) {
 extern "C" void Node3D_TurnToCamera(void *arg0) {
     Node_8001537C *self = (Node_8001537C *)arg0;
     if (self->mode & 0xE0) {
-        Mtx34_8001537C turn __attribute__((aligned(16)));
+        GfxMtx34 turn __attribute__((aligned(16)));
         Vec4_8001537C position __attribute__((aligned(16)));
         Vec4_8001537C scale __attribute__((aligned(16)));
         Vec4_8001537C angles __attribute__((aligned(16)));
@@ -1016,7 +1012,7 @@ extern "C" void Node3D_TurnToCamera(void *arg0) {
 #pragma cplusplus reset
 
 void Node3D_LoadMatrix(void *arg0) {
-    Gfx_SetModelMatrix((void *)gGraphics, (u8 *)arg0 + 0xC0);
+    Gfx_SetModelMatrix(gGraphics, (GfxMtx34 *)((u8 *)arg0 + 0xC0));
 }
 
 extern void Node_SetVisible(void *, s32);

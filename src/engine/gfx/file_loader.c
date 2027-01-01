@@ -887,7 +887,7 @@ static inline void FreeBuffer_80043AA4(Request_80043AA4 *n) {
 void FileLoader_Release(s32 arg0, s32 arg1) {
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
-    void TexSet_InvalidateBuffer(s32, void *, u32);
+    void TexSet_InvalidateBuffer(void *, void *, u32);
     Loader_80043AA4 *p = (Loader_80043AA4 *)arg0;
     u32 id = arg1;
     Request_80043AA4 *n;
@@ -899,7 +899,7 @@ void FileLoader_Release(s32 arg0, s32 arg1) {
             n->refs--;
         } else {
             n->refs = 0;
-            TexSet_InvalidateBuffer(Gfx_GetTextures((s32)Engine_GetGraphics()), n->buffer, n->bufferSize);
+            TexSet_InvalidateBuffer(Gfx_GetTextures(Engine_GetGraphics()), n->buffer, n->bufferSize);
             if (p->queued == n) {
                 Unlink_80043AA4(p, n);
                 Cancel_80043AA4(p, n);

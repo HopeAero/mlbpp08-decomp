@@ -73,7 +73,6 @@ struct Sprite80013418 {
 };
 #pragma cplusplus reset
 
-extern s32 gGraphics;
 void TexSet_Reset(void);
 void ScreenEffect_Apply(void *);
 void EffectNode_DrawSelf(void *arg0) {
@@ -237,7 +236,7 @@ void FadeScreen_End(void) {
 #pragma cplusplus on
 struct V13744 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); u8 pad4[0x20]; u8 b0 : 1; u8 shown : 1; u8 rest : 6; };
 extern "C" s32 HomeMenu_IsOpen(void *);
-static inline f32 Dt13744() { return *(f32 *)((u8 *)gGraphics + 0x2054); }
+static inline f32 Dt13744() { return gGraphics->frameTime; }
 extern "C" void FadeScreen_Update(u8 *self) {
     switch (((FadeScreen *)self)->unk150) {
     case 0: {

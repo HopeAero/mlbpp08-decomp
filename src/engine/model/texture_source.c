@@ -71,10 +71,8 @@ void fn_8005F454(void *arg0, f32 farg0) {
 }
 
 void TextureSource_AddImages(void *arg0, s32 arg1, s32 arg2) {
-    void Gfx_SetLinearFilter(void *, s32);
-    extern s32 gGraphics;
     if (arg1 > 0U) {
-        Gfx_SetLinearFilter((void *)gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
+        Gfx_SetLinearFilter(gGraphics, (M2C_FIELD(arg0, u8 *, 0x10) >> 7) & 1);
         TexSet_AddImages((void *)Gfx_GetTextures(gGraphics), (void *)arg1, (void *)arg2);
     }
 }

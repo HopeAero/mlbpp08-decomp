@@ -1,5 +1,6 @@
 /* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/gfx/gfx.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
 #include "engine/scene/node.h"
@@ -1104,7 +1105,6 @@ typedef struct { f32 x, y, z, w; } V_BA67C __attribute__((aligned(16)));
 static V_BA67C lightFrom_BA67C[3];
 static V_BA67C lightTo_BA67C[3];
 static f32 cardSize_BA67C[2];
-extern void *gGraphics;
 extern "C" s32 Screen_GetPixelWidth(void *);
 extern "C" s32 Screen_GetPixelHeight(void *);
 extern "C" void *Math_SetVec4(void *, f32, f32, f32);
