@@ -660,7 +660,7 @@ extern void (S6F7C8::*const __ptmf_null)();
 extern void Pane_Draw(void *);
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void *StretchFrame_New(void *, s32);
 
 #pragma cplusplus reset
@@ -696,7 +696,7 @@ typedef struct Vec2f {
 } Vec2f;
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_depth(smart)
@@ -704,7 +704,7 @@ extern "C" void *Picture_ResolveData(s32, u32);
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-void *Picture_ResolveData(s32, u32);
+void *Picture_ResolveData(s32, uptr);
 /* Changes the picture of a frame for that of another kind. */
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -923,7 +923,7 @@ void CursorFrame_SetSizeVector(u8 *arg0, Vec2f pos) {
     *(f32 *)(arg0 + 0xE8) = y;
 }
 
-void *Picture_ResolveData(s32, u32);
+void *Picture_ResolveData(s32, uptr);
 typedef struct D742A0 { u8 pad0[0xC]; s16 x, y; u8 pad1[6]; u16 n; } D742A0;
 void CursorFrame_FitPicture(void *, D742A0 *, s32);
 /* Changes the size of the cursor to that of the option it marks. */

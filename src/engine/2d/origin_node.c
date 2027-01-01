@@ -30,7 +30,7 @@ void *OriginNode_Create(void *arg0) {
     return p;
 }
 
-s32 OriginNode_Destroy(void *arg0, int arg1) {
+sptr OriginNode_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

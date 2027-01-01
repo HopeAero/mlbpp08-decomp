@@ -621,7 +621,7 @@ typedef struct Mark53BCC {
     f32 pos[4];     /* 0x40 */
 } Mark53BCC;
 extern "C" void SurfBuilder_AddSurfAt(void *, void *, s16, s16);
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void CursorFrame_SetKind(void *, s32);
 extern "C" void Picture_CopyDrawInfo(Fn53FC0Struct *, Fn53FC0Struct *__restrict);
 /* Builds the colour window: 32 colours, the number and the cursor. */

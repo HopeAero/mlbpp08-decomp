@@ -79,7 +79,7 @@ void Mtx44_MakePerspective(f32 *m, f32 w, f32 h, f32 d, f32 n, f32 f) {
 void *FrameHeap_Init(FrameHeap *self, s32 size) {
     
     s32 i;
-    *(s32 *)self = gFrameHeap;
+    self->next = (FrameHeap *)gFrameHeap;
     gFrameHeap = (sptr)self;
     if (size == 0) {
         size = 0x30000;
@@ -100,11 +100,11 @@ extern sptr gFrameHeap;
 void *FrameHeap_Init(FrameHeap *, s32);
 extern u8 gMem2Heap[];
 void *memset(void *, int, u32);
-void DCStoreRange(s32, s32);
+void DCStoreRange(sptr, s32);
 void FrameHeap_Create(s32 arg0) {
     FrameHeap *result;
     if (gFrameHeap == 0) {
-        result = Memory_New(0x2C);
+        result = Memory_New(sizeof(FrameHeap));
         if (result != 0) FrameHeap_Init(result, arg0);
     }
 }
@@ -113,7 +113,7 @@ void FrameHeap_Create(s32 arg0) {
 void FrameHeap_Swap(void) {
     sptr mgr = gFrameHeap;
     sptr buf = mgr + ((FrameHeap *)mgr)->index * 0xC;
-    DCStoreRange((s32)((FrameHeap *)buf)->sides[0].start, (s32)((FrameHeap *)buf)->sides[0].cur - (s32)((FrameHeap *)buf)->sides[0].start);
+    DCStoreRange((sptr)((FrameHeap *)buf)->sides[0].start, (sptr)((FrameHeap *)buf)->sides[0].cur - (sptr)((FrameHeap *)buf)->sides[0].start);
     if (++((FrameHeap *)mgr)->index >= 2) {
         ((FrameHeap *)mgr)->index = 0;
     }
@@ -124,31 +124,31 @@ void FrameHeap_Swap(void) {
 /* Memory that only lasts until the next FrameHeap_Swap of the same half; 0 when the half is full. */
 uptr FrameHeap_Alloc(s32 size) {
     sptr buf;
-    u32 ptr;
+    uptr ptr;
     uptr end;
 
     if (size == 0) {
         return 0;
     }
     buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
-    ptr = (u32)((FrameHeap *)buf)->sides[0].cur;
+    ptr = (uptr)((FrameHeap *)buf)->sides[0].cur;
     end = (ptr + size + 0x1F) & ~0x1F;
-    if (end > (u32)((FrameHeap *)buf)->sides[0].end) {
+    if (end > (uptr)((FrameHeap *)buf)->sides[0].end) {
         return 0;
     }
     ((FrameHeap *)buf)->sides[0].cur = (u8 *)end;
     return ptr;
 }
 
-s32 FrameHeap_Contains(u32 addr) {
+s32 FrameHeap_Contains(uptr addr) {
     sptr buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
-    if (addr >= (u32)((FrameHeap *)buf)->sides[0].start && addr < (u32)((FrameHeap *)buf)->sides[0].end) {
+    if (addr >= (uptr)((FrameHeap *)buf)->sides[0].start && addr < (uptr)((FrameHeap *)buf)->sides[0].end) {
         return 1;
     }
     return 0;
 }
 
-int TaskStartMessage_Destroy(sptr arg0, int arg1) {
+sptr TaskStartMessage_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -157,7 +157,7 @@ int TaskStartMessage_Destroy(sptr arg0, int arg1) {
     return arg0;
 }
 
-int TaskUpdateMessage_Destroy(sptr arg0, int arg1) {
+sptr TaskUpdateMessage_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

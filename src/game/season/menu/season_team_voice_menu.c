@@ -605,7 +605,7 @@ void *SeasonLayout_CreateNumberAtMarker(void *arg0, s32 file, s32 offset, s32 ar
     return p;
 }
 #pragma dont_inline reset
-void *Picture_ResolveData(s32, u32);
+void *Picture_ResolveData(s32, uptr);
 /* Measures a source picture’s width and height in pixels. */
 void SeasonLayout_GetPicturePixelSize(void *arg0, s32 file, s32 offset) {
     s16 *r = *(s16 **)((u8 *)Picture_ResolveData(file, offset) + 0x18);

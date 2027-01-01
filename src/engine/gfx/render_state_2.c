@@ -98,7 +98,7 @@ RenderState *RenderState_Init(RenderState *);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma function_align 4
-extern "C" int fn_80019660(sptr arg0, int arg1);
+extern "C" sptr fn_80019660(sptr arg0, int arg1);
 extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1);
 extern "C" void RenderState_Begin(RenderState *self);
 extern "C" void RenderState_End(RenderState *self);
@@ -109,7 +109,7 @@ extern "C" s32 RenderState_QueryType(void);
 #pragma pop
 
 
-int fn_80019660(sptr arg0, int arg1) {
+sptr fn_80019660(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -125,11 +125,11 @@ extern "C" void RenderState_Use(void **arg0) {
         gRenderStateReuseCount += 1;
         return;
     }
-    if ((s32)gCurrentRenderState != 0) {
+    if ((sptr)gCurrentRenderState != 0) {
         ((RenderStateMethods *)gCurrentRenderState)->End();
     }
     gCurrentRenderState = arg0;
-    if ((s32)arg0 != 0) {
+    if ((sptr)arg0 != 0) {
         ((RenderStateMethods *)arg0)->Begin();
     }
 }
@@ -541,7 +541,7 @@ RenderState *RenderState_Init(RenderState *arg0) {
 
 #pragma cplusplus on
 extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1) {
-    if ((s32)arg0 != 0) {
+    if ((sptr)arg0 != 0) {
         arg0->vtbl = gRenderStateVtable;
         if (gLitRenderState == arg0) {
             gLitRenderState = 0;

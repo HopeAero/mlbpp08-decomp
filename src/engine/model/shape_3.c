@@ -9,13 +9,13 @@
 #include "game/match/match_task.h"
 
 /* The start of a heap: where its memory is. */
-typedef struct HeapRange { u32 start; s32 size; } HeapRange;
+typedef struct HeapRange { uptr start; s32 size; } HeapRange;
 
 
 extern uptr OSGetArenaHi(void);
 extern uptr OSGetArenaLo(void);
-extern void OSSetArenaLo(u32); /* OSSetArenaLo */
-extern u32 OSAllocFromMEM2ArenaLo(u32, u32); /* allocate from the MEM2 arena: size, align */
+extern void OSSetArenaLo(uptr); /* OSSetArenaLo */
+extern uptr OSAllocFromMEM2ArenaLo(u32, u32); /* allocate from the MEM2 arena: size, align */
 
 /* The start of a block of a heap. The memory comes after it, at 0x20. The blocks are in the order of the memory. */
 typedef struct HeapBlock {
@@ -50,13 +50,13 @@ extern u8 gMem2Heap[16];
 extern void Heap_Free(void *, void *);
 
 typedef struct GameHeap {
-    u32 start;
+    uptr start;
     u32 size;
     void *handle;
     u8 unkC[0x14];
 } GameHeap;
 
-static inline s32 GameHeap_Contains(GameHeap *heap, u32 ptr) {
+static inline s32 GameHeap_Contains(GameHeap *heap, uptr ptr) {
     if (heap->start <= ptr && ptr < heap->start + heap->size) {
         return 1;
     }
@@ -147,11 +147,11 @@ extern "C" {
 extern u8 gMem1Heap[16];
 
 void *fn_8005A698(void *allocation, s32 deleteFlag) {
-    if ((s32)allocation != 0) {
-        if (deleteFlag > 0 && (s32)allocation != 0) {
-            if (GameHeap_Contains((GameHeap *)gMem1Heap, (u32)allocation)) {
+    if ((sptr)allocation != 0) {
+        if (deleteFlag > 0 && (sptr)allocation != 0) {
+            if (GameHeap_Contains((GameHeap *)gMem1Heap, (uptr)allocation)) {
                 Heap_Free(gMem1Heap, allocation);
-            } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (u32)allocation)) {
+            } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (uptr)allocation)) {
                 Heap_Free(gMem2Heap, allocation);
             }
         }
@@ -161,9 +161,9 @@ void *fn_8005A698(void *allocation, s32 deleteFlag) {
 
 void Memory_Free(void *arg0) {
     if (arg0 != NULL) {
-        if (GameHeap_Contains((GameHeap *)gMem1Heap, (u32)arg0)) {
+        if (GameHeap_Contains((GameHeap *)gMem1Heap, (uptr)arg0)) {
             Heap_Free(gMem1Heap, arg0);
-        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (u32)arg0)) {
+        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (uptr)arg0)) {
             Heap_Free(gMem2Heap, arg0);
         }
     }
@@ -221,7 +221,7 @@ void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     u32 need;
     uptr aligned;
     HeapBlock *next;
-    u32 data;
+    uptr data;
     u32 gap;
     u32 rsize;
     HeapBlock *b;
@@ -237,7 +237,7 @@ void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     size = (size + 31) & ~31;
     need = ((u32)align + size - 1) & ~((u32)align - 1);
     for (b = ((Heap *)heapArg)->head->nextFree; b->isFree; b = b->nextFree) {
-        data = (u32)b + 32;
+        data = (uptr)b + 32;
         aligned = (uptr)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= need + gap) {
@@ -279,7 +279,7 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     u32 need;
     HeapBlock *next;
     uptr aligned;
-    u32 data;
+    uptr data;
     u32 gap;
     HeapBlock *prev;
     HeapBlock *prevFree;
@@ -298,7 +298,7 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     align = (align + 31) & ~31;
     need = ~((u32)align - 1) & ((u32)align + ((size + 31) & ~31) - 1);
     for (b = ((Heap *)heapArg)->tail->prevFree; b->isFree; b = b->prevFree) {
-        data = (u32)b + 32;
+        data = (uptr)b + 32;
         aligned = (uptr)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= gap + need) {
@@ -321,10 +321,10 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
                 b = nb;
             }
             next2 = b->next;
-            addr = ~((u32)align - 1) & ((u32)next2 - need);
+            addr = ~((u32)align - 1) & ((uptr)next2 - need);
             nb2 = (HeapBlock *)(addr - 32);
             if ((u8 *)b + 32 < (u8 *)nb2) {
-                rsize2 = (u32)next2 - addr;
+                rsize2 = (uptr)next2 - addr;
                 HeapBlock_Init(nb2, b, next2, rsize2);
                 b->next->prev = nb2;
                 b->next = nb2;
@@ -434,7 +434,7 @@ s32 *GameHeap_Destroy(s32 *arg0, s32 arg1) {
         OSFreeToHeap(__OSCurrHeap, *arg0);
         *arg0 = 0;
         if ((arg1 > 0) && (arg0 != NULL)) {
-            if (((u32) ((HeapRange *)&gMem1Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem1Heap)->start + ((HeapRange *)&gMem1Heap)->size))) {
+            if (((uptr) ((HeapRange *)&gMem1Heap)->start <= (uptr) arg0) && ((uptr) arg0 < (uptr) (((HeapRange *)&gMem1Heap)->start + ((HeapRange *)&gMem1Heap)->size))) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
@@ -442,7 +442,7 @@ s32 *GameHeap_Destroy(s32 *arg0, s32 arg1) {
             if (var_r0 != 0) {
                 Heap_Free(&gMem1Heap, arg0);
             } else {
-                if (((u32) ((HeapRange *)&gMem2Heap)->start <= (u32) arg0) && ((u32) arg0 < (u32) (((HeapRange *)&gMem2Heap)->start + ((HeapRange *)&gMem2Heap)->size))) {
+                if (((uptr) ((HeapRange *)&gMem2Heap)->start <= (uptr) arg0) && ((uptr) arg0 < (uptr) (((HeapRange *)&gMem2Heap)->start + ((HeapRange *)&gMem2Heap)->size))) {
                     var_r0_2 = 1;
                 } else {
                     var_r0_2 = 0;
@@ -462,7 +462,7 @@ s32 Heap_Init(Heap *heap, u8 *start, u32 length) {
     HeapBlock *tail = (HeapBlock *)(((uptr)start + length - 32) & ~31);
     u32 size = (u8 *)tail - (u8 *)first - 32;
 
-    heap->start = (u32)start;
+    heap->start = (uptr)start;
     heap->size = length;
     heap->head = (HeapBlock *)start;
     heap->tail = tail;
@@ -487,8 +487,8 @@ s32 Memory_InitHeaps(void) {
     u32 size;
     uptr start;
     OSGetArenaHi();
-    if (OSGetArenaLo() <= (u32)__ArenaLo) {
-        OSSetArenaLo((u32)__ArenaLo);
+    if (OSGetArenaLo() <= (uptr)__ArenaLo) {
+        OSSetArenaLo((uptr)__ArenaLo);
     }
     gOSHeap = Memory_CreateOSHeap(0xA1A60);
     hi = (u8 *)OSGetArenaHi();
@@ -522,9 +522,9 @@ void *Memory_NewArray(u32 arg0) {
 
 void Memory_Delete(void *arg0) {
     if (arg0 != 0) {
-        if (GameHeap_Contains((GameHeap *)gMem1Heap, (u32)arg0)) {
+        if (GameHeap_Contains((GameHeap *)gMem1Heap, (uptr)arg0)) {
             Heap_Free(gMem1Heap, (void *)arg0);
-        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (u32)arg0)) {
+        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (uptr)arg0)) {
             Heap_Free(gMem2Heap, (void *)arg0);
         }
     }
@@ -532,9 +532,9 @@ void Memory_Delete(void *arg0) {
 
 void Memory_DeleteArray(void *arg0) {
     if (arg0 != NULL) {
-        if (GameHeap_Contains((GameHeap *)gMem1Heap, (u32)arg0)) {
+        if (GameHeap_Contains((GameHeap *)gMem1Heap, (uptr)arg0)) {
             Heap_Free(gMem1Heap, arg0);
-        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (u32)arg0)) {
+        } else if (GameHeap_Contains((GameHeap *)gMem2Heap, (uptr)arg0)) {
             Heap_Free(gMem2Heap, arg0);
         }
     }

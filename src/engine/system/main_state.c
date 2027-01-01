@@ -20,14 +20,14 @@
 #include "engine/system/task.h"
 
 
-typedef s32 (*MainStateFunc)(s32, s32);
+typedef s32 (*MainStateFunc)(s32, sptr);
 typedef struct MainStateTable {
     MainStateFunc states[6];
 } MainStateTable;
 extern MainStateTable gMainStates;
 extern MainStateFunc gMainState;
 extern sptr gRootTask;
-extern s32 gMainDisplay;
+extern sptr gMainDisplay;
 extern sptr gDiscErrorScreen;
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
@@ -56,7 +56,7 @@ extern MainObject *gMainModuleThread;
 #pragma optimization_level 4
 
 
-s32 MainState_Boot(s32 arg0, s32 arg1);
+s32 MainState_Boot(s32 arg0, sptr arg1);
 
 #pragma push
 #pragma dont_inline off
@@ -131,21 +131,21 @@ extern "C" void main(void) {
     if (p != 0) {
         p = Display_Init(p);
     }
-    gMainDisplay = (s32)p;
+    gMainDisplay = (sptr)p;
     DeferredFree_Init(lbl_8031BA78);
     Engine_InitManagers();
     MotionCache_InitAll();
     Skin_Get();
     Task_Update((void *)gRootTask);
     gMainState = (MainStateFunc)MainState_Boot;
-    gMainState(0, (s32)app);
+    gMainState(0, (sptr)app);
     Exit_SetResetIgnored(1);
     running = 1;
     while (running) {
         while (Exit_IsExiting() == 1) {
             Exit_SetLoopWaiting();
         }
-        if (!gMainState(1, (s32)app)) {
+        if (!gMainState(1, (sptr)app)) {
             running = 0;
         }
     }
@@ -163,10 +163,10 @@ s32 Memory_CreateOSHeap(s32 size) {
     sptr OSGetArenaLo(void);
     void OSGetArenaHi(void);
     void OSSetCurrentHeap(void);
-    s32 OSInitAlloc(s32, s32, s32);
-    s32 OSCreateHeap(s32, s32);
-    void OSSetArenaLo(s32);
-    s32 start; s32 heap; s32 lo; s32 hi;
+    sptr OSInitAlloc(sptr, sptr, s32);
+    s32 OSCreateHeap(sptr, sptr);
+    void OSSetArenaLo(sptr);
+    sptr start; s32 heap; sptr lo; sptr hi;
     lo = OSGetArenaLo(); OSGetArenaHi();
     hi = lo + size; start = OSInitAlloc(lo, hi, 1); OSSetArenaLo(start);
     lo = (start + 0x1F) & ~0x1F; start = hi & ~0x1F; heap = OSCreateHeap(lo, start);
@@ -175,7 +175,7 @@ s32 Memory_CreateOSHeap(s32 size) {
 }
 
 #pragma opt_propagation off
-s32 MainState_Boot(s32 arg0, s32 arg1) {
+s32 MainState_Boot(s32 arg0, sptr arg1) {
     switch (arg0) {
     case 0: {
         void *p = Memory_New(0x180);
@@ -237,10 +237,10 @@ s32 MainState_Boot(s32 arg0, s32 arg1) {
 }
 #pragma opt_propagation reset
 
-s32 MainState_StartLoadingSign(s32 arg0, s32 arg1) {
+s32 MainState_StartLoadingSign(s32 arg0, sptr arg1) {
     if (arg0 != 0 && arg0 != 2) {
         if (arg0 == 1) {
-            LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (s32)Engine_GetRootNode()));
+            LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (sptr)Engine_GetRootNode()));
             {
                 MainStateTable table = gMainStates;
                 gMainState(2, arg1);
@@ -397,7 +397,7 @@ extern "C" s32 MainState_LoadModule(s32 arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-extern s32 gMainDisplay;
+extern sptr gMainDisplay;
 extern sptr gDiscErrorScreen;
 void DiscErrorScreen_SetMessage(u8 *, s32);
 extern s32 gDiscErrorKind;
@@ -482,4 +482,4 @@ struct MainObject *gMainArchiveThread;
 sptr gBootScreenTask;
 sptr gDiscErrorScreen;
 sptr gRootTask;
-s32 gMainDisplay;
+sptr gMainDisplay;

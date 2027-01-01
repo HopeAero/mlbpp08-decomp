@@ -283,4 +283,21 @@ typedef struct TextureSource {
     /* 18 */ struct ShapeData *shape; /* only while it is drawn */
 } TextureSource;
 
+/* Each request of the pool is in one of the four lists. */
+typedef struct FileLoader {
+    /* 00 */ void *vtbl;
+    /* 04 */ struct FileRequest *pool;  /* 0x100 */
+    /* 08 */ struct FileRequest *done;
+    /* 0C */ struct FileRequest *queued; /* the first one is being read */
+    /* 10 */ struct FileRequest *free;
+    /* 14 */ struct FileRequest *cancelled; /* they were being read when nobody needed them any more */
+    /* 18 */ u8 unk18;
+    /* 19 */ u8 running;
+    /* 1A */ u8 reading;
+    /* 1B */ u8 failed;
+    /* 1C */ s32 status;         /* 0 nothing to do, 1 reading, 2 fatal error, 3 no disc, 4 cover open, 5 wrong disc, 6 retry */
+    /* 20 */ s32 bytesDone;
+    /* 24 */ s32 offset;
+} FileLoader;
+
 #endif

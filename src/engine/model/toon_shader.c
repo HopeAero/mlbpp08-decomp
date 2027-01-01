@@ -100,7 +100,7 @@ extern "C" void ToonShader_DrawPass(ModelShader *arg0, const ShapeData &arg1) {
     GXLoadTexObj(texObj, 1);
     ToonShader_LoadLightMatrices((void **)arg0);
     gToonTevMode = -1;
-    arg0->drawModel((s32)arg1.geometry);
+    arg0->drawModel((sptr)arg1.geometry);
     Gfx_SetLighting(gGraphics, previous);
     gCurrentModelRender = 0;
 }

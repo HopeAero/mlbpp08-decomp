@@ -103,7 +103,7 @@ void* Remote_Create(void* arg0) {
 }
 
 extern void Pad_Destroy(void*, int);
-s32 Remote_Destroy(sptr arg0, int arg1) {
+sptr Remote_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Pad_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -523,16 +523,16 @@ sptr DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
         arg0->entries[arg0->index].used = 0;
         arg0->entries[arg0->index].length = 0;
     }
-    return (s32)arg0->cursor;
+    return (sptr)arg0->cursor;
 }
 
 void DisplayListBuffer_EndWrite(DisplayListBuffer *arg0, void *arg1_) {
     uptr arg1 = (uptr)arg1_;
     DisplayListEntry *entry = &arg0->entries[arg0->index];
-    u32 start = (u32)entry->data;
+    uptr start = (uptr)entry->data;
     if (start > arg1 || arg1 >= arg0->size + start) return;
-    if ((u32)arg0->cursor == arg1) return;
-    entry->length = arg1 - (u32)arg0->cursor;
+    if ((uptr)arg0->cursor == arg1) return;
+    entry->length = arg1 - (uptr)arg0->cursor;
     arg0->cursor = (void *)arg1;
     arg0->entries[arg0->index].ready = 1;
 }
@@ -560,7 +560,7 @@ void DisplayListBuffer_Reset(DisplayListBuffer *arg0) {
 sptr DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
     if (arg0->entries[arg0->index].ready != 0) {
         arg0->entries[arg0->index].used = 1;
-        return (s32)arg0->entries[arg0->index].data;
+        return (sptr)arg0->entries[arg0->index].data;
     }
     return 0;
 }

@@ -270,7 +270,7 @@ extern "C" s32 PinchRunnerMenu_SelectOption(VObj251F60 *arg0, s32 arg1) {
 
 extern "C" u32 lbl_1_data_64BA0[22];
 extern "C" void *PlayerPlate_New(void *, s32);
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 /* Builds the bench list, base diamond graphics, and three base runner slots for the pinch runner screen. */
 extern "C" void PinchRunnerMenu_BuildParts(void *arg0) {
     SlotMenu252E54 *self = (SlotMenu252E54 *)arg0;

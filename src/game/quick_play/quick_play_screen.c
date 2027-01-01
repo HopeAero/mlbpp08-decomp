@@ -3500,7 +3500,7 @@ u8 QuickPlayScreen_GetController(void) {
     return gGameState[0x2B8];
 }
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" u8 QuickPlayScreen_GetController(void);
 extern "C" void QuickPlayScreen_SetStopButton(u8 *, s32);
 extern "C" void QuickPlayScreen_ResetButtons(u8 *);
@@ -3733,7 +3733,7 @@ extern "C" void QuickPlayScreen_RefreshOrders(Hud_5065C8 *self, s32 first) {
 }
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern u8 QuickPlayScreen_GetController(void);
 /* Lights or turns off the drawing of the button that stops the match. */
 void QuickPlayScreen_SetStopButton(u8 *arg0, s32 arg1) {

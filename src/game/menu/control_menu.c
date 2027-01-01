@@ -80,7 +80,7 @@ extern s32 SuccessMatch_GetOccasion(void);
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
-VObjF *PadManager_GetMergedPad(s32, s32);
+VObjF *PadManager_GetMergedPad(sptr, s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on

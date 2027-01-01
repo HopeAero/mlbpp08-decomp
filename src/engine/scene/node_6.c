@@ -74,7 +74,7 @@ void Node_SetColor(Node *__restrict arg0, f32 *__restrict arg1) {
 
 sptr Node_GetColor(void *arg0_) {
     Node *arg0 = arg0_;
-    return (s32)&arg0->color;
+    return (sptr)&arg0->color;
 }
 
 void Node_SetAlpha(Node *arg0, f32 farg0) {

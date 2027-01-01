@@ -157,7 +157,7 @@ extern "C" {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-M2C_UNK memcpy(u8 *, s32, M2C_UNK);
+M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma push
@@ -256,7 +256,7 @@ extern u8 gSoundHeapBuffer[];
 
 #pragma dont_inline reset
 
-s32 SoundWork_GetBase(void) {
+sptr SoundWork_GetBase(void) {
     extern sptr gSoundWorkBase;
     return gSoundWorkBase;
 }
@@ -264,7 +264,7 @@ s32 SoundWork_GetBase(void) {
 
 #pragma push
 #pragma inline_depth(4)
-static inline s32 takeWork(s32 size) {
+static inline sptr takeWork(s32 size) {
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
     extern sptr gSoundWorkBase;
@@ -290,12 +290,12 @@ void SoundWork_Init(void) {
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
     extern sptr gSoundWorkBase;
-    extern s32 gSoundReadBuffer;
-    extern s32 gSoundWaveMemory;
+    extern sptr gSoundReadBuffer;
+    extern sptr gSoundWaveMemory;
 
     gSoundWorkBase = (sptr)Heap_AllocFromTail(gMem2Heap, 0x100000, 0x40);
     gSoundWorkSize = 0x100000;
-    gSoundWaveMemory = (s32)Heap_AllocFromTail(gMem2Heap, 0x200000, 0x40);
+    gSoundWaveMemory = (sptr)Heap_AllocFromTail(gMem2Heap, 0x200000, 0x40);
     if (gSoundWorkBase != 0) {
         gSoundWorkUsed = 0;
         memset((void *)gSoundWorkBase, 0, gSoundWorkSize);
@@ -338,13 +338,13 @@ void *SoundWork_GetTail(u32 size) {
     return (u8 *)gSoundWorkBase + end - size;
 }
 #pragma global_optimizer reset
-s32 SoundWork_GetReadBuffer(void) {
-    extern s32 gSoundReadBuffer;
+sptr SoundWork_GetReadBuffer(void) {
+    extern sptr gSoundReadBuffer;
     return gSoundReadBuffer;
 }
 
-s32 Sound_GetWaveMemory(void) {
-    extern s32 gSoundWaveMemory;
+sptr Sound_GetWaveMemory(void) {
+    extern sptr gSoundWaveMemory;
     return gSoundWaveMemory;
 }
 
@@ -381,8 +381,8 @@ static inline SndHeapBlock &head8002B2C8(void) {
 
 s32 gSoundHeapMemory;
 u32 lbl_8031AD10;
-s32 gSoundWaveMemory;
-s32 gSoundReadBuffer;
+sptr gSoundWaveMemory;
+sptr gSoundReadBuffer;
 sptr gSoundWorkBase;
 u32 gSoundWorkSize;
 u32 gSoundWorkUsed;

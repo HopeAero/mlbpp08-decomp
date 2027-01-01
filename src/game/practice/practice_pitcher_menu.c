@@ -161,7 +161,7 @@ static inline void ClearWork_29509C(void) {
 extern u8 *gGameState;
 #pragma cplusplus on
 extern "C" {
-VObjF *PadManager_GetMergedPad(s32, s32);
+VObjF *PadManager_GetMergedPad(sptr, s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on

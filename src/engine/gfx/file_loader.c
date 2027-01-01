@@ -149,22 +149,6 @@ typedef struct FileRequest {
     /* 70 */ s32 length;
 } FileRequest;
 
-/* Each request of the pool is in one of the four lists. */
-typedef struct FileLoader {
-    /* 00 */ void *vtbl;
-    /* 04 */ FileRequest *pool;  /* 0x100 */
-    /* 08 */ FileRequest *done;
-    /* 0C */ FileRequest *queued; /* the first one is being read */
-    /* 10 */ FileRequest *free;
-    /* 14 */ FileRequest *cancelled; /* they were being read when nobody needed them any more */
-    /* 18 */ u8 unk18;
-    /* 19 */ u8 running;
-    /* 1A */ u8 reading;
-    /* 1B */ u8 failed;
-    /* 1C */ s32 status;         /* 0 nothing to do, 1 reading, 2 fatal error, 3 no disc, 4 cover open, 5 wrong disc, 6 retry */
-    /* 20 */ s32 bytesDone;
-    /* 24 */ s32 offset;
-} FileLoader;
 
 static inline void FileLoader_Unlink(FileLoader *p, FileRequest *n) {
     if (p->done == n) p->done = n->next;
@@ -412,7 +396,7 @@ void FileLoader_Update(void *arg0) {
                 FileLoader_AddProgress(p, n);
                 if (n->bytesDone == n->length) {
                     n->bytesDone = n->length;
-                    n->entry->unk14 = (s32)n->buffer;
+                    n->entry->unk14 = (sptr)n->buffer;
                     p->queued = n->next;
                     FileLoader_Unlink(p, n);
                     FileLoader_AppendDone(p, n);
@@ -473,10 +457,10 @@ s32 FileLoader_Start(void *arg0) {
     FileLoader *p = arg0;
     if (p->running != 0) {
         while (p->queued != 0) {
-            FileLoader_Release((s32)p, p->queued->id);
+            FileLoader_Release((sptr)p, p->queued->id);
         }
         while (p->done != 0) {
-            FileLoader_Release((s32)p, p->done->id);
+            FileLoader_Release((sptr)p, p->done->id);
         }
         p->running = 0;
     }
@@ -493,7 +477,7 @@ s32 FileLoader_IsBusy(FileLoader *arg0) {
 }
 
 s32 FileLoader_Request(void *arg0_, s32 file) {
-    s32 arg0 = (s32)arg0_;
+    sptr arg0 = (sptr)arg0_;
     extern s32 FileLoader_RequestOnHeap(sptr, s32, s32);
     return FileLoader_RequestOnHeap(arg0, file, 0);
 }
@@ -566,7 +550,7 @@ s32 FileLoader_RequestOnHeap(sptr arg0, s32 id, s32 heap) {
 #pragma function_align 4
 /* Asks for a file by id, to be read into the caller's buffer. */
 s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
-    u32 size = (u32)size_;
+    uptr size = (uptr)size_;
     ProjectEntry *Project_GetEntry(u32);
     s32 Project_IsPacked(void);
     char *Project_GetPath(void);
@@ -660,7 +644,7 @@ s32 FileLoader_IsLoaded(void *arg0, s32 file) {
     return 0;
 }
 
-s32 FileLoader_RequestList(s32 arg0, s32 *arg1) {
+s32 FileLoader_RequestList(sptr arg0, s32 *arg1) {
     s32 FileLoader_RequestOnHeap(sptr, s32, s32);
     void FileLoader_Release(sptr, s32);
     register s32 i;
@@ -708,7 +692,7 @@ checked:
 }
 
 #pragma dont_inline on
-void FileLoader_ReleaseList(s32 arg0, s32 *arg1) {
+void FileLoader_ReleaseList(sptr arg0, s32 *arg1) {
     extern void FileLoader_Release(sptr, s32);
     s32 item;
     while ((item = *arg1) != 0) {
@@ -722,7 +706,7 @@ sptr FileLoader_GetBuffer(void *arg0, u32 file) {
     FileRequest *node = ((FileLoader *)arg0)->done;
     while (node != 0) {
         if (node->id == file) {
-            return (s32)node->buffer;
+            return (sptr)node->buffer;
         }
         node = node->next;
     }

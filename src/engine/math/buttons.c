@@ -27,7 +27,7 @@ struct PadMethods {
     virtual s32 isPressed(s32 button);
 };
 
-extern "C" void **PadManager_GetMergedPad(s32, s32);
+extern "C" void **PadManager_GetMergedPad(sptr, s32);
 extern "C" s32 Buttons_GetPadButton(u32);
 #pragma cplusplus reset
 
@@ -44,7 +44,7 @@ extern "C" {
 
 #pragma pop
 
-extern s32 Buttons_Destroy(sptr, int);
+extern sptr Buttons_Destroy(sptr, int);
 
 #pragma fp_contract off
 
@@ -74,7 +74,7 @@ s32 Buttons_GetPadButton(u32 arg0) {
     return 0;
 }
 
-s32 Buttons_Destroy(sptr, int);
+sptr Buttons_Destroy(sptr, int);
 void **Buttons_Get(void) {
     extern void *gButtonsVtable[];
     extern u32 lbl_802B5730[];
@@ -90,7 +90,7 @@ void **Buttons_Get(void) {
 }
 
 #pragma dont_inline on
-s32 Buttons_Destroy(sptr arg0, int arg1) {
+sptr Buttons_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Buttons_DestroyBase(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -104,7 +104,7 @@ extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     PadMethods *object;
     s32 index;
-    object = (PadMethods *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((sptr)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->isHeld(key);
@@ -116,7 +116,7 @@ extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     PadMethods *object;
     s32 index;
-    object = (PadMethods *)PadManager_GetMergedPad((s32)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((sptr)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->isPressed(key);
@@ -135,7 +135,7 @@ void Blowfish_Create(void *arg0) {
     ((Blowfish *)arg0)->unk1048 = 1;
 }
 
-s32 Blowfish_Destroy(void *arg0_, s32 arg1) {
+sptr Blowfish_Destroy(void *arg0_, s32 arg1) {
     void *arg0 = arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete(arg0);

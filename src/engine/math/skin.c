@@ -11,12 +11,12 @@
 
 
 extern void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t);
-extern s32 AnimTrack2C_Destroy(sptr arg0, s32 arg1);
-extern s32 AnimTrack14_Destroy(sptr arg0, s32 arg1);
-extern s32 AnimTrack30_Destroy(sptr arg0, s32 arg1);
-extern s32 AnimTrack18_Destroy(sptr arg0, s32 arg1);
-extern s32 SkinBase_Destroy(sptr arg0, s32 arg1);
-extern s32 Skin_Destroy(sptr arg0, s32 arg1);
+extern sptr AnimTrack2C_Destroy(sptr arg0, s32 arg1);
+extern sptr AnimTrack14_Destroy(sptr arg0, s32 arg1);
+extern sptr AnimTrack30_Destroy(sptr arg0, s32 arg1);
+extern sptr AnimTrack18_Destroy(sptr arg0, s32 arg1);
+extern sptr SkinBase_Destroy(sptr arg0, s32 arg1);
+extern sptr Skin_Destroy(sptr arg0, s32 arg1);
 
 #pragma fp_contract off
 
@@ -143,35 +143,35 @@ void AnimChannels_Create(AnimChannels *arg0) {
     arg0->unk14C = 0;
 }
 
-s32 AnimTrack2C_Destroy(sptr arg0, s32 arg1) {
+sptr AnimTrack2C_Destroy(sptr arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 AnimTrack14_Destroy(sptr arg0, s32 arg1) {
+sptr AnimTrack14_Destroy(sptr arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 AnimTrack30_Destroy(sptr arg0, s32 arg1) {
+sptr AnimTrack30_Destroy(sptr arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 AnimTrack18_Destroy(sptr arg0, s32 arg1) {
+sptr AnimTrack18_Destroy(sptr arg0, s32 arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
 }
 
-s32 AnimChannels_Destroy(sptr arg0, s32 arg1) {
+sptr AnimChannels_Destroy(sptr arg0, s32 arg1) {
     void fn_8005B294(sptr, s32);
     if (arg0 != 0) {
         s32 *p = &((AnimChannels *)arg0)->unk14C;
@@ -186,10 +186,10 @@ s32 AnimChannels_Destroy(sptr arg0, s32 arg1) {
     return arg0;
 }
 
-s32 SkinBase_Destroy(sptr arg0, s32 arg1) {
-    void __destroy_arr(s32, s32 (*)(s32, s32), s32, s32);
+sptr SkinBase_Destroy(sptr arg0, s32 arg1) {
+    void __destroy_arr(sptr, s32 (*)(s32, s32), s32, s32);
     if (arg0 != 0) {
-        __destroy_arr((s32)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
+        __destroy_arr((sptr)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
     return arg0;
@@ -222,7 +222,7 @@ static inline void Mtx_AddScaled(f32 *dst, const f32 *src, f32 scale) {
 }
 
 /* mixes the matrices of several bones into matrix `index`; returns the influences that follow */
-s32 Skin_BlendMatrix(void *self, sptr data, s32 index) {
+sptr Skin_BlendMatrix(void *self, sptr data, s32 index) {
     Skin *skin = (Skin *)self;
     const Influence *influence = (const Influence *)data;
 f32 *out; f32 weight; f32 rest;
@@ -246,7 +246,7 @@ f32 *out; f32 weight; f32 rest;
     out[0] += rest;
     out[5] += rest;
     out[10] += rest;
-    return (s32)influence;
+    return (sptr)influence;
 }
 #pragma pop
 void Mtx_Concat(f32 *, f32 (*)[4], f32 *);
@@ -264,7 +264,7 @@ static inline void Mtx_AddScaledRest(f32 *dst, const f32 *src, f32 scale) {
     }
 }
 /* the same, taking each bone back to its rest position first (matrix * inverse) */
-s32 Skin_BlendRestMatrix(void *self, sptr data, s32 index) {
+sptr Skin_BlendRestMatrix(void *self, sptr data, s32 index) {
     Skin *skin = (Skin *)self;
     f32 *out;  f32 weight; f32 rest;
     f32 product[3][4];
@@ -297,11 +297,11 @@ Mtx_PutScaled(out, &product[0][0], 0.01f * a);
 #pragma pop
 
 void Skin_BlendMatrices(Skin *arg0) {
-    s32 Skin_BlendMatrix(void *, sptr, s32);
-    s32 Skin_BlendRestMatrix(void *, sptr, s32);
+    sptr Skin_BlendMatrix(void *, sptr, s32);
+    sptr Skin_BlendRestMatrix(void *, sptr, s32);
     ShapeData *info = arg0->shape;
     s32 idx = info->boneCount;
-    s32 val = (s32)info->influences;
+    sptr val = (sptr)info->influences;
     s32 n = info->blendCount;
 
     if (arg0->unk0 != 0) {
@@ -386,9 +386,9 @@ void *Skin_Get(void) {
     return gSkin;
 }
 
-s32 Skin_Destroy(sptr arg0, s32 arg1) {
+sptr Skin_Destroy(sptr arg0, s32 arg1) {
     void fn_8005B294(sptr, s32);
-    void __destroy_arr(s32, s32 (*)(s32, s32), s32, s32);
+    void __destroy_arr(sptr, s32 (*)(s32, s32), s32, s32);
     AnimChannels *sub;
 
     if (arg0 != 0) {
@@ -400,7 +400,7 @@ s32 Skin_Destroy(sptr arg0, s32 arg1) {
             }
         }
         if (arg0 != 0) {
-            __destroy_arr((s32)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
+            __destroy_arr((sptr)((Skin *)arg0)->channels, AnimChannels_Destroy, sizeof(AnimChannels), 2);
         }
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }

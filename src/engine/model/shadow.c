@@ -208,7 +208,7 @@ s32 Shadow_FillDefaults(Shadow *arg0) {
     if (ModelNode_FillDefaults() == 0) {
         return 0;
     }
-    if ((Model_GetMaxMatrixCount((s32)arg0->skin.model.model->shape, &gShadowShapeChoice) > 0) && (SkinModel_CreateBones(arg0) == 0)) {
+    if ((Model_GetMaxMatrixCount((sptr)arg0->skin.model.model->shape, &gShadowShapeChoice) > 0) && (SkinModel_CreateBones(arg0) == 0)) {
         return 0;
     }
     return 1;
@@ -261,7 +261,7 @@ void Shadow_ClearChanged(Shadow *arg0) {
 extern "C" sptr Node_GetColor(void *);
 extern "C" sptr Node3D_GetWorldMatrix(void *);
 extern "C" void Shadow_DrawSelf(Shadow *arg0) {
-    s32 arg;
+    sptr arg;
     ModelData *info;
     u32 i;
     u32 count;
@@ -273,7 +273,7 @@ extern "C" void Shadow_DrawSelf(Shadow *arg0) {
     info = arg0->skin.model.model;
     arg = 0;
     if (info != 0) {
-        arg = (s32)info->shape;
+        arg = (sptr)info->shape;
     }
     ((Node3DMethods *)arg0)->loadMatrix();
     Gfx_SetTevColor(gGraphics, (f32 *)Node_GetColor(arg0));
@@ -307,7 +307,7 @@ void Shadow_LoadMatrix(Shadow *arg0) {
         SkinModel_LoadBones(arg0);
         return;
     }
-    Gfx_SetMatrixArray(gGraphics, 0, Model_GetMatrixCount((s32)arg0->skin.model.model->shape));
+    Gfx_SetMatrixArray(gGraphics, 0, Model_GetMatrixCount((sptr)arg0->skin.model.model->shape));
 }
 
 s32 Shadow_CreateRenderStates(void) {
@@ -330,7 +330,7 @@ s32 Shadow_CreateRenderStates(void) {
 
 #pragma cplusplus on
 extern "C" void Shadow_LoadModel(Node3DMethods *arg0, s32 file, s32 offset) {
-    arg0->attachModel((s32)FileData_LoadModel(file, offset));
+    arg0->attachModel((sptr)FileData_LoadModel(file, offset));
 }
 #pragma cplusplus reset
 

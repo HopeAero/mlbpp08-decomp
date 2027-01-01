@@ -215,7 +215,7 @@ extern struct { u8 unk0[32]; } gMem2Heap;
 
 #pragma dont_inline reset
 
-s32 BootScreenTask_Destroy(void *arg0, int arg1) {
+sptr BootScreenTask_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -247,8 +247,8 @@ s32 BootScreenTask_IsDone(void *arg0) {
 }
 
 void BootScreenTask_SetVisible(void *arg0, s32 arg1) {
-    extern void OpeningScreen_SetVisible(s32);
-    OpeningScreen_SetVisible((s32)((BootScreenTask *)arg0)->screen);
+    extern void OpeningScreen_SetVisible(sptr);
+    OpeningScreen_SetVisible((sptr)((BootScreenTask *)arg0)->screen);
 }
 
 void *OpeningScreen_Create(void);

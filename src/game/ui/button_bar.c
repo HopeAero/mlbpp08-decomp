@@ -24,7 +24,7 @@ void ButtonBar_SetPos(u8 *, f32, f32);
 #endif
 
 extern u32 lbl_1_data_6538[21];
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern void ButtonBar_AddImage(void *, void *);
 #pragma cplusplus on
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
@@ -530,7 +530,7 @@ void *lbl_1_data_658C[15] = {
     (void *)Pane_Update, (void *)Node_DrawEntry, (void *)Screen_AttachNodeAt, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix,
     (void *)Pane_ClearChanged, (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect
 };
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 
 #pragma scheduling reset
 #pragma opt_common_subs off

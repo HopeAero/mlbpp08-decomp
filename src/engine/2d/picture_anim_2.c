@@ -32,7 +32,7 @@ extern void PictureAnim_Update(PictureAnim *arg0);
 
 sptr PictureAnim_New(sptr arg0) {
     extern void *gPictureAnimVtable[];
-    void *p = Memory_New(0x4C);
+    void *p = Memory_New(sizeof(PictureAnim));
     if (p != 0) {
         UpdateTask_Create(p);
         ((PictureAnim *)p)->task.vtbl = gPictureAnimVtable;
@@ -55,21 +55,21 @@ sptr PictureAnim_New(sptr arg0) {
 #pragma use_lmw_stmw on
 void PictureAnim_Load(PictureAnim *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
-    extern void *Picture_ResolveData(s32, u32);
+    extern void *Picture_ResolveData(s32, uptr);
     extern M2C_UNK PictureAnim_Step();
     PictureAnimData *data = (PictureAnimData *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
     if (data != NULL) {
-        data->name = (char *)FileData_GetAddress(file, (s32)data->name);
-        data->pictures = (PictureData **)FileData_GetAddress(file, (s32)data->pictures);
+        data->name = (char *)FileData_GetAddress(file, (sptr)data->name);
+        data->pictures = (PictureData **)FileData_GetAddress(file, (sptr)data->pictures);
         i = 0;
         off = 0; /* i * 4 */
         for (; i < data->pictureCount; i++) {
             *(s32 *)((u8 *)data->pictures + off) = (s32)Picture_ResolveData(file, *(s32 *)((u8 *)data->pictures + off));
             off += 4;
         }
-        data->keys = (PictureAnimKey *)FileData_GetAddress(file, (s32)data->keys);
+        data->keys = (PictureAnimKey *)FileData_GetAddress(file, (sptr)data->keys);
     }
     arg0->data = data;
     if (data != NULL) {
@@ -92,10 +92,10 @@ void PictureAnim_SetData(void *arg0, void *arg1_) {
 
 /* The animated picture is drawn with useOffset on; the old one gets back its own setting. */
 void PictureAnim_SetPicture(PictureAnim *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
+    sptr arg1 = (sptr)arg1_;
     M2C_UNK Picture_SetUseOffset(sptr, s32);
     s32 Picture_IsUseOffset(sptr);
-    s32 old = arg0->picture;
+    sptr old = arg0->picture;
     if (old != 0) {
         Picture_SetUseOffset(old, arg0->savedUseOffset);
     }
@@ -193,7 +193,7 @@ s32 PictureAnim_Step(void *arg0) {
     if (self->picture == 0) return;
     track = self->data;
     picture = GetPictureAt(track, self);
-    if ((void *)Picture_GetData((s32)self->picture) != picture) {
+    if ((void *)Picture_GetData((sptr)self->picture) != picture) {
         Picture_SetData((void *)self->picture, picture);
     }
 }

@@ -56,7 +56,7 @@ void FlipSprite_Restart(void *arg0) {
 }
 
 sptr FlipSprite_GetModelNode(sptr arg0) {
-    return (s32)((FlipSprite *)arg0)->model;
+    return (sptr)((FlipSprite *)arg0)->model;
 }
 
 void FlipSprite_SetUpdateFunc(void *arg0, sptr arg1) {
@@ -68,7 +68,7 @@ void FlipSprite_SetEndFunc(void *arg0, sptr arg1) {
 }
 
 sptr FlipSprite_GetWork(sptr arg0) {
-    return (s32)((FlipSprite *)arg0)->work;
+    return (sptr)((FlipSprite *)arg0)->work;
 }
 
 #pragma push
@@ -85,7 +85,7 @@ void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 ar
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (s32)FileData_LoadTexture(file, v);
+                *q = (sptr)FileData_LoadTexture(file, v);
                 q += 2;
             }
         }
@@ -96,7 +96,7 @@ void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 ar
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (s32)FileData_LoadPalette(file, v);
+                *q = (sptr)FileData_LoadPalette(file, v);
                 q += 2;
             }
         }

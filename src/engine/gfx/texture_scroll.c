@@ -96,7 +96,7 @@ extern "C" void TextureScroll_Apply(void *arg0, void *arg1) {
     TextureScroll *self = (TextureScroll *)arg0;
     s32 i = 0;
     TextureSizeRef *slot = (TextureSizeRef *)arg1;
-    for (; *(u32 *)slot != 0; slot++, i++) {
+    for (; *(uptr *)slot != 0; slot++, i++) {
         if (slot->texture == (TextureSize *)self->texture) {
             u32 w = slot->texture->W();
             u32 h = slot->texture->H();
@@ -246,8 +246,8 @@ void PieceMesh_Draw(PieceMesh *self) {
         s32 wrapT = Gfx_GetTextureWrapT(gGraphics);
         s32 i;
         for (i = 0; i < self->count; i++) {
-            void *list = DisplayListBuffer_GetReadyList(MeshPiece_GetDisplayList((s32)&self->pieces[i]));
-            u32 size = DisplayListBuffer_GetReadySize(MeshPiece_GetDisplayList((s32)&self->pieces[i]));
+            void *list = DisplayListBuffer_GetReadyList(MeshPiece_GetDisplayList((sptr)&self->pieces[i]));
+            u32 size = DisplayListBuffer_GetReadySize(MeshPiece_GetDisplayList((sptr)&self->pieces[i]));
             if (list != 0) {
                 s32 hasTexture;
                 s32 flags;
@@ -439,7 +439,7 @@ s32 PackFile_Open(PackFile *arg0, PackHeader *pack, s32 id) {
 
 #pragma push
 #pragma optimize_for_size on
-s32 PackFile_FindOffset(PackFile *arg0, s32 id) {
+s32 PackFile_FindOffset(PackFile *arg0, sptr id) {
     u32 count;
     PackName *p;
     PackHeader *pack;

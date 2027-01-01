@@ -779,7 +779,7 @@ extern void TeamWordmark_Show(u8 *, s32, s32, s32, u8 *);
 struct V23ED6C { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct B23ED6C { u8 b[0x100]; };
 struct S23ED6C { void *vt; u8 p0[0xDC - 4]; s32 xdc; u8 xe0; u8 p1[3]; s32 xe4; s32 xe8; s32 xec; u8 xf0; u8 p2[3]; s32 xf4; u8 p3[8]; u8 x100[0xE0]; u8 x1e0[0xE0]; u8 x2c0[0x100]; void *x3c0[4]; B23ED6C x3d0[4]; s32 x7d0; s32 x7d4; };
-extern "C" void *Surf_Create(s32, s32, s32, s32, s32);
+extern "C" void *Surf_Create(s32, sptr, s32, sptr, s32);
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_63FD8[];
 void *fn_1_23ED6C(void *self_, s32 a, u8 b) {

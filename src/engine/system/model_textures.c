@@ -50,7 +50,7 @@ void *NullTextures_Get(void) {
         ((RefObject *)gNullTextures)->refCount += 1;
         return (void *)gNullTextures;
     }
-    p = Memory_New(0x1C);
+    p = Memory_New(sizeof(TextureSource));
     if (p != 0) {
         TextureSource_Init(p);
         ((RefObject *)p)->vtbl = (void *)gModelTexturesVtable;
@@ -76,7 +76,7 @@ void *DefaultTextures_Get(void) {
         ((RefObject *)gDefaultTextures)->refCount += 1;
         return (void *)gDefaultTextures;
     }
-    p = Memory_New(0x1C);
+    p = Memory_New(sizeof(TextureSource));
     if (p != 0) {
         TextureSource_Init(p);
         ((RefObject *)p)->vtbl = ((u8 *)gModelTexturesVtable);
@@ -109,7 +109,7 @@ void ModelTextures_Apply(void *arg0, void *arg1) {
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages(arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
+    TextureSource_AddImages(arg0, (sptr)((ShapeData *)arg1)->textures, (sptr)((ShapeData *)arg1)->palettes);
 }
 
 void TextureSource_AfterDraw(void *);
@@ -128,11 +128,11 @@ void *ModelTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern uptr gNullTextures;
     extern uptr gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr lbl_8031AF8C;
     if (arg0 != 0) {
-        if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-        if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-        else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+        if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+        if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+        else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
         --gModelTexturesCount;
         TextureSource_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -144,13 +144,13 @@ void *NullTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern uptr gNullTextures;
     extern uptr gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr lbl_8031AF8C;
 
     if (arg0 != 0) {
         if (arg0 != 0) {
-            if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-            if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-            else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+            if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+            if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+            else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
             --gModelTexturesCount;
             TextureSource_Destroy(arg0, 0);
         }
@@ -170,13 +170,13 @@ void *DefaultTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
     extern uptr gNullTextures;
     extern uptr gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr lbl_8031AF8C;
 
     if (arg0 != 0) {
         if (arg0 != 0) {
-            if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-            if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-            else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+            if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+            if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+            else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
             --gModelTexturesCount;
             TextureSource_Destroy(arg0, 0);
         }
@@ -198,8 +198,8 @@ void DefaultTextures_SetLinearFilter(void) {
 
 
 extern s32 TextureSource_GetCount(void *);
-extern s32 TextureSource_GetTexture(void *, s32);
-extern s32 TextureSource_GetPalette(void *, s32);
+extern sptr TextureSource_GetTexture(void *, s32);
+extern sptr TextureSource_GetPalette(void *, s32);
 extern void TextureSource_SetLinearFilter(void *, s32);
 extern void fn_8005F444(void *, s32);
 extern void fn_8005F454(void *, f32);
@@ -220,7 +220,7 @@ void *gModelTexturesVtable[14] = {
 };
 
 s32 gModelTexturesCount;
-u32 lbl_8031AF8C;
+uptr lbl_8031AF8C;
 uptr gDefaultTextures;
 uptr gNullTextures;
 u8 gModelTexturesTypeTag[4];

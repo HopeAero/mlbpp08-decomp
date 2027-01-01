@@ -26,7 +26,7 @@ extern sptr gBoneTreeMatrices;
 extern s32 *gBoneTreePose;
 extern sptr gBoneTreeRemap;
 extern u8 lbl_8031AF2C;
-extern s32 gBoneTreeRestMatrices;
+extern sptr gBoneTreeRestMatrices;
 extern sptr gBoneTreeRotations;
 extern sptr gBoneTreeTranslations;
 extern sptr gBoneTreeScales;
@@ -65,10 +65,10 @@ void *MotionCache_Init(void *arg0) {
     ((MotionCache *)arg0)->unk10 = 0;
     ((MotionCache *)arg0)->unk11 = 0;
     ((MotionCache *)arg0)->locked = 0;
-    ((MotionCache *)arg0)->pose = Memory_New(0xC);
-    ((MotionCache *)arg0)->pose->rotations = Memory_NewArray(0x460);
-    ((MotionCache *)arg0)->pose->translations = Memory_NewArray(0x460);
-    ((MotionCache *)arg0)->pose->scales = Memory_NewArray(0x460);
+    ((MotionCache *)arg0)->pose = Memory_New(sizeof(BonePose));
+    ((MotionCache *)arg0)->pose->rotations = Memory_NewArray(70 * sizeof(NodeVec));
+    ((MotionCache *)arg0)->pose->translations = Memory_NewArray(70 * sizeof(NodeVec));
+    ((MotionCache *)arg0)->pose->scales = Memory_NewArray(70 * sizeof(NodeVec));
     Vec4_FillZero(((MotionCache *)arg0)->pose->rotations, 0x46);
     Vec4_FillZero(((MotionCache *)arg0)->pose->translations, 0x46);
     Vec4_FillOnes(((MotionCache *)arg0)->pose->scales, 0x46);
@@ -76,17 +76,17 @@ void *MotionCache_Init(void *arg0) {
 }
 
 void *MotionCache_Destroy(void *arg0, s32 arg1) {
-    if ((s32)arg0 != 0) {
-        if ((s32)((MotionCache *)arg0)->pose->rotations != 0) {
+    if ((sptr)arg0 != 0) {
+        if ((sptr)((MotionCache *)arg0)->pose->rotations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->rotations);
         }
-        if ((s32)((MotionCache *)arg0)->pose->translations != 0) {
+        if ((sptr)((MotionCache *)arg0)->pose->translations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->translations);
         }
-        if ((s32)((MotionCache *)arg0)->pose->translations != 0) {
+        if ((sptr)((MotionCache *)arg0)->pose->translations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->scales);
         }
-        if ((s32)((MotionCache *)arg0)->pose != 0) {
+        if ((sptr)((MotionCache *)arg0)->pose != 0) {
             Memory_Delete(((MotionCache *)arg0)->pose);
         }
         if (arg1 > 0) {
@@ -97,7 +97,7 @@ void *MotionCache_Destroy(void *arg0, s32 arg1) {
 }
 
 void *fn_8005B46C(void *arg0, s32 arg1) {
-    if ((s32)arg0 != 0) {
+    if ((sptr)arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -110,8 +110,8 @@ void MotionCache_InitAll(void) {
     extern u8 gMotionCachesReady;
     extern void *gMotionCaches;
     if ((s32)gMotionCachesReady == 0) {
-        if ((s32)gMotionCaches == 0) {
-            gMotionCaches = __construct_new_array(Memory_NewArray(0x48), MotionCache_Init, MotionCache_Destroy, 0x1C, 2);
+        if ((sptr)gMotionCaches == 0) {
+            gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
     }
@@ -126,8 +126,8 @@ MotionCache *MotionCache_Pick(void) {
     s32 oldest;
     s32 i;
     if ((s32)gMotionCachesReady == 0) {
-        if ((s32)gMotionCaches == 0) {
-            gMotionCaches = __construct_new_array(Memory_NewArray(0x48), MotionCache_Init, MotionCache_Destroy, 0x1C, 2);
+        if ((sptr)gMotionCaches == 0) {
+            gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
     }
@@ -149,7 +149,7 @@ MotionCache *MotionCache_Pick(void) {
 }
 
 void *BoneTable_Destroy(void *arg0, s32 arg1) {
-    if ((s32)arg0 != 0) {
+    if ((sptr)arg0 != 0) {
         if (--gBoneTableCount <= 0) gBoneTableCount = 0;
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -157,8 +157,8 @@ void *BoneTable_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Sets what BoneTree_CalcMatrices walks: skeleton links, matrices to fill, pose and bone remap table. */
-void BoneTree_Start(const ShapeData *shape, const MotionData *motion, s32 arg2, s32 *arg3, s32 arg4) {
-    s32 links;
+void BoneTree_Start(const ShapeData *shape, const MotionData *motion, sptr arg2, s32 *arg3, sptr arg4) {
+    sptr links;
     
     gBoneTreeSkeleton = (void *)shape;
     gBoneTreeGroup = (void *)motion;
@@ -169,10 +169,10 @@ void BoneTree_Start(const ShapeData *shape, const MotionData *motion, s32 arg2, 
     gBoneTreeTranslations = arg3[1];
     gBoneTreeScales = arg3[2];
     if (motion != NULL) {
-        links = motion->boneLinks != 0 ? (s32)motion->boneLinks : (s32)shape->boneLinks;
+        links = motion->boneLinks != 0 ? (sptr)motion->boneLinks : (sptr)shape->boneLinks;
         gBoneTreeLinks = links;
         gBoneTreeFirstBone = *motion->bones;
-        if ((motion->scaleCount | (s32)motion->scaleKeys) != 0) {
+        if ((motion->scaleCount | (sptr)motion->scaleKeys) != 0) {
             gBoneTreeHasScale = 1;
         } else {
             gBoneTreeHasScale = 0;
@@ -182,7 +182,7 @@ void BoneTree_Start(const ShapeData *shape, const MotionData *motion, s32 arg2, 
         gBoneTreeHasScale = 0;
     }
     lbl_8031AF2C = (shape->flags >> 4) & 1;
-    gBoneTreeRestMatrices = (s32)shape->restMatrices;
+    gBoneTreeRestMatrices = (sptr)shape->restMatrices;
 }
 typedef struct AlignedMtx44 {
     f32 m[4][4];
@@ -345,8 +345,8 @@ static inline MotionCache *GetCaches(void) {
     extern u8 gMotionCachesReady;
     extern void *gMotionCaches;
     if ((s32)gMotionCachesReady == 0) {
-        if ((s32)gMotionCaches == 0) {
-            gMotionCaches = __construct_new_array(Memory_NewArray(0x48), MotionCache_Init, MotionCache_Destroy, 0x1C, 2);
+        if ((sptr)gMotionCaches == 0) {
+            gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
     }
@@ -1044,7 +1044,7 @@ sptr gBoneTreeLinks;
 sptr gBoneTreeScales;
 sptr gBoneTreeTranslations;
 sptr gBoneTreeRotations;
-s32 gBoneTreeRestMatrices;
+sptr gBoneTreeRestMatrices;
 u8 lbl_8031AF2C;
 sptr gBoneTreeRemap;
 s32 * gBoneTreePose;

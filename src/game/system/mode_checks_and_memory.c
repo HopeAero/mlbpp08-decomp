@@ -13,7 +13,7 @@ extern MSortState I296;
 #define MS_B (I296.b)
 extern u8 *gMiniMatch;
 /* Work area of this module: freed, reallocated and cleared section by section. */
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern u8 lbl_1_data_6E3E8[];
 extern u8 fn_1_291B40();
 

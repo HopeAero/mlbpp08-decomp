@@ -16,18 +16,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 DiscCheck_Start(void);
+sptr DiscCheck_Start(void);
 sptr Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
 s32 Shape_GetMeshCount(void *);
-s32 AnimTrack18_UseKey(AnimTrack *, u8 *);
-s32 AnimTrack18_GetKey(AnimTrack *, s32);
-s32 AnimTrack30_UseKey(AnimTrack *, s32);
-s32 AnimTrack30_GetKey(AnimTrack *, s32);
-s32 AnimTrack14_UseKey(AnimTrack *, s32 *);
-s32 AnimTrack14_GetKey(AnimTrack *, s32);
-s32 AnimTrack2C_UseKey(AnimTrack *, s32);
-s32 AnimTrack2C_GetKey(AnimTrack *, s32);
+sptr AnimTrack18_UseKey(AnimTrack *, u8 *);
+sptr AnimTrack18_GetKey(AnimTrack *, s32);
+sptr AnimTrack30_UseKey(AnimTrack *, sptr);
+sptr AnimTrack30_GetKey(AnimTrack *, s32);
+sptr AnimTrack14_UseKey(AnimTrack *, s32 *);
+sptr AnimTrack14_GetKey(AnimTrack *, s32);
+sptr AnimTrack2C_UseKey(AnimTrack *, sptr);
+sptr AnimTrack2C_GetKey(AnimTrack *, s32);
 #ifdef __cplusplus
 }
 #endif
@@ -143,7 +143,7 @@ typedef struct AnimKey18 {
     /* 17 */ u8 unk17;
 } AnimKey18;
 
-s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
+sptr AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
     extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
     extern void *gAnimKeysRead;
     extern void *gAnimKeysTrack;
@@ -158,7 +158,7 @@ s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
     arg0->key.unk4[1] = ((AnimKey *)arg1)->unk4[1];
     arg0->key.unk4[2] = ((AnimKey *)arg1)->unk4[2];
     arg0->key.unk4[3] = ((AnimKey *)arg1)->unk4[3];
-    arg0->current = (s32)&arg0->key;
+    arg0->current = (sptr)&arg0->key;
     if (*flags & 8) {
         gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
@@ -169,11 +169,11 @@ s32 AnimTrack18_UseKey(AnimTrack *arg0, u8 *arg1) {
     return arg0->current;
 }
 
-s32 AnimTrack18_GetKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack18_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x18);
 }
 
-s32 AnimTrack30_UseKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack30_UseKey(AnimTrack *arg0, sptr arg1) {
     extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
     extern void *gAnimKeysRead;
     extern void *gAnimKeysTrack;
@@ -191,11 +191,11 @@ s32 AnimTrack30_UseKey(AnimTrack *arg0, s32 arg1) {
     return arg0->current;
 }
 
-s32 AnimTrack30_GetKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack30_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x30);
 }
 
-s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
+sptr AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
     extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
     extern void *gAnimKeysRead;
     extern void *gAnimKeysTrack;
@@ -207,7 +207,7 @@ s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
     arg0->key.unk4[1] = ((f32 *)arg1)[2];
     arg0->key.unk4[2] = ((f32 *)arg1)[3];
     arg0->key.unk4[3] = ((f32 *)arg1)[4];
-    arg0->current = (s32)&arg0->key;
+    arg0->current = (sptr)&arg0->key;
     if (*flags & 8) {
         gAnimKeysRead = (void *)AnimKeys_ReadColors;
     } else {
@@ -218,11 +218,11 @@ s32 AnimTrack14_UseKey(AnimTrack *arg0, s32 *arg1) {
     return arg0->current;
 }
 
-s32 AnimTrack14_GetKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack14_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x14);
 }
 
-s32 AnimTrack2C_UseKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack2C_UseKey(AnimTrack *arg0, sptr arg1) {
     extern void (*gAnimKeysReadRaw)(s32, s32, s32, s16 *, s16 *);
     extern void *gAnimKeysRead;
     extern void *gAnimKeysTrack;
@@ -281,18 +281,18 @@ static inline void FreeShapeGroups(Shape *shape) {
     }
 }
 
-s32 AnimTrack2C_GetKey(AnimTrack *arg0, s32 arg1) {
+sptr AnimTrack2C_GetKey(AnimTrack *arg0, s32 arg1) {
     return ((AnimTrackData *)arg0->data)->items + (arg1 * 0x2C);
 }
 
 #pragma cplusplus on
 extern "C" sptr Shape_CopyGroups(void *, sptr, s32);
 extern "C" void *gShapeVtable[];
-extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
+extern "C" void *Shape_Create(sptr arg0, s32 arg1) {
     ShapeMethods *object;
     GeometryData *result;
 
-    object = (ShapeMethods *)Memory_New(0x2C);
+    object = (ShapeMethods *)Memory_New(sizeof(Shape));
     if (object != 0) {
         ListNode_Init(object);
         ((Shape *)object)->vtbl = gShapeVtable;
@@ -435,7 +435,7 @@ sptr Shape_CopyGroups(void *self, sptr source, s32 bufferCount) {
         mesh++;
     }
     }
-    return (s32)shape->geometry;
+    return (sptr)shape->geometry;
 }
 #pragma pop
 
@@ -560,11 +560,11 @@ s32 Shape_CreateMeshes(void *self) {
                 part = mesh->parts;
                 for (; partCount > 0; partCount--) {
                     shape->meshes[n].part = part;
-                    shape->meshes[n].list = (u32)part->list;
-                    shape->meshes[n].positions = (u32)part->positions;
-                    shape->meshes[n].normals = (u32)part->normals;
-                    shape->meshes[n].colors = (u32)part->colors;
-                    shape->meshes[n].texCoords = (u32)part->texCoords;
+                    shape->meshes[n].list = (uptr)part->list;
+                    shape->meshes[n].positions = (uptr)part->positions;
+                    shape->meshes[n].normals = (uptr)part->normals;
+                    shape->meshes[n].colors = (uptr)part->colors;
+                    shape->meshes[n].texCoords = (uptr)part->texCoords;
                     n++;
                     part++;
                 }
@@ -623,22 +623,22 @@ s32 Shape_GetMeshCount(void *arg0) {
 }
 
 sptr Shape_GetMesh(void *arg0, s32 arg1) {
-    return (s32)&((Shape *)arg0)->meshes[arg1];
+    return (sptr)&((Shape *)arg0)->meshes[arg1];
 }
 
 sptr Shape_GetUVs(void *arg0, s32 arg1) {
     ShapeMesh *mesh = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
     if (mesh->ownsTexCoords) {
-        return (s32)mesh->part->texCoords;
+        return (sptr)mesh->part->texCoords;
     }
     return 0;
 }
 
-s32 Shape_GetPositions(void *arg0, s32 arg1) {
+sptr Shape_GetPositions(void *arg0, s32 arg1) {
     return ((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount].positions;
 }
 
-s32 Shape_GetNormals(void *arg0, s32 arg1) {
+sptr Shape_GetNormals(void *arg0, s32 arg1) {
     ShapeMesh *meshes;
     s32 index;
     index = ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount;
@@ -682,15 +682,15 @@ void Shape_FlushMeshes(void *arg0) {
 #pragma use_lmw_stmw reset
 
 /* Starts the thread that watches the drive status every retrace and reports disc errors. */
-s32 DiscCheck_Start(void) {
-    void OSCancelThread(s32);
+sptr DiscCheck_Start(void) {
+    void OSCancelThread(sptr);
     s32 DiscCheck_CreateThread(sptr);
-    void OSDetachThread(s32);
+    void OSDetachThread(sptr);
     extern sptr gDiscCheckThread;
-    s32 temp_r3;
+    sptr temp_r3;
 
     if (gDiscCheckThread != 0) return gDiscCheckThread;
-    temp_r3 = (s32)Memory_New(0x8318);
+    temp_r3 = (sptr)Memory_New(0x8318);
     if (temp_r3 != 0) gDiscCheckThread = temp_r3;
     if (temp_r3 == 0) return 0;
     if (DiscCheck_CreateThread(temp_r3) == 0) {
@@ -711,7 +711,7 @@ s32 Project_LoadWithRetry(Project *);
 
 static inline Project *GetArchiveManager(void) {
     if (gProject == NULL) {
-        Project *mgr = Memory_New(0x44);
+        Project *mgr = Memory_New(sizeof(Project));
         if (mgr != NULL) {
             mgr->firstSector = 0;
             memset(mgr, 0, 0x38);
@@ -772,7 +772,7 @@ s32 DiscCheck_CreateThread(sptr handle) {
     extern u8 lbl_8031AED0;
 
     lbl_8031AEC8 = 1;
-    lbl_802B5770.frameBuffer = (s32)Gfx_GetFrameBuffer(Engine_GetGraphics());
+    lbl_802B5770.frameBuffer = (sptr)Gfx_GetFrameBuffer(Engine_GetGraphics());
     lbl_802B5770.unk4 = 0;
     lbl_802B5770.unk8 = 0;
     lbl_802B5770.unkC = 0;
@@ -911,7 +911,7 @@ u32 Project_FindSector(u32 id, u32 t) {
     u32 lo = 0;
 
     if (gProject == 0) {
-        o = (Project *)Memory_New(0x44);
+        o = (Project *)Memory_New(sizeof(Project));
         if (o != 0) {
             o->firstSector = 0;
             memset(o, 0, 0x38);
@@ -1047,7 +1047,7 @@ extern u8 gMem1Heap[32];
 extern void DCFlushRange(void *, u32);
 extern void Thread_Yield(void);
 extern s32 Project_Relocate(Project *, void *);
-extern s32 DVDOpen(s32, void *);
+extern s32 DVDOpen(sptr, void *);
 extern void DVDClose(void *);
 extern s32 DVDReadAsyncPrio(void *, void *, u32, s32, void *, s32);
 extern s32 DVDGetCommandBlockStatus(void *);
@@ -1063,11 +1063,11 @@ s32 Project_ReadFile(Project *project, char *path) {
     void *allocationResult;
     s32 result;
     u32 size;
-    if (DVDOpen((s32)path, sp8) == 0) {
+    if (DVDOpen((sptr)path, sp8) == 0) {
         return 0;
     }
     buffer = Memory_NewArray(0x800);
-    if ((s32)buffer == 0) {
+    if ((sptr)buffer == 0) {
         DVDClose(sp8);
         return 0;
     }
@@ -1112,7 +1112,7 @@ s32 Project_ReadFile(Project *project, char *path) {
     project->names = ((Project *)buffer)->names;
     project->nameSectors = ((Project *)buffer)->nameSectors;
     project->headerSize = ((Project *)buffer)->headerSize;
-    if ((s32)buffer != 0) {
+    if ((sptr)buffer != 0) {
         Memory_DeleteArray(buffer);
     }
     size = project->entryTableSectors;
@@ -1122,16 +1122,16 @@ s32 Project_ReadFile(Project *project, char *path) {
     size += project->nameSectors;
     size = ((size << 11) + 31) & ~31;
     if (gProjectDataSize < size) {
-        if ((s32)gProjectData != 0) {
+        if ((sptr)gProjectData != 0) {
             Memory_Free(gProjectData);
             gProjectData = NULL;
         }
         gProjectDataSize = 0;
     }
-    if ((s32)(allocated = gProjectData) == 0) {
+    if ((sptr)(allocated = gProjectData) == 0) {
         allocated = Heap_AllocFromTail(gMem1Heap, size, 32);
         gProjectData = allocated;
-        if ((s32)allocated == 0) {
+        if ((sptr)allocated == 0) {
             allocationResult = NULL;
         } else {
             gProjectDataSize = size;
@@ -1141,7 +1141,7 @@ s32 Project_ReadFile(Project *project, char *path) {
 allocation_ready:
         allocationResult = allocated;
     }
-    if ((s32)allocationResult == 0) {
+    if ((sptr)allocationResult == 0) {
         DVDClose(sp8);
         return 0;
     }
@@ -1185,7 +1185,7 @@ allocation_ready:
         break;
     }
     if (result == 0) {
-        if ((s32)gProjectData != 0) {
+        if ((sptr)gProjectData != 0) {
             Memory_Free(gProjectData);
             gProjectData = NULL;
         }
@@ -1236,7 +1236,7 @@ sptr Display_Init(Display *arg0) {
     return (sptr)arg0;
 }
 
-s32 Display_Destroy(Display *arg0, s32 arg1) {
+sptr Display_Destroy(Display *arg0, s32 arg1) {
     extern sptr gDisplay;
     if (arg0 != 0) {
         gDisplay = 0;
@@ -1246,7 +1246,7 @@ s32 Display_Destroy(Display *arg0, s32 arg1) {
     return (sptr)arg0;
 }
 
-void Display_Update(s32 arg0) {
+void Display_Update(sptr arg0) {
     M2C_UNK DeferredFree_Flush();
     s32 Display_DrawFrame();
     if (Display_DrawFrame() != 0) {
@@ -1256,7 +1256,7 @@ void Display_Update(s32 arg0) {
 
 sptr Display_GetNode(void) {
     extern sptr gDisplay;
-    return (s32)&((Display *)gDisplay)->node;
+    return (sptr)&((Display *)gDisplay)->node;
 }
 
 s32 Display_DrawFrame(char *arg0);

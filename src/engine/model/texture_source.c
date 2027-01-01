@@ -8,8 +8,8 @@
 #include "engine/gfx/gfx.h"
 #include "engine/system/tex_set.h"
 
-s32 TextureSource_GetCurrent(void) {
-    extern s32 gCurrentTextureSource;
+sptr TextureSource_GetCurrent(void) {
+    extern sptr gCurrentTextureSource;
     return gCurrentTextureSource;
 }
 
@@ -23,15 +23,15 @@ s32 TextureSource_QueryType(s32 arg0, void *arg1, s32 *arg2) {
 }
 
 void TextureSource_Apply(void *arg0, sptr arg1) {
-    extern s32 gCurrentTextureSource;
-    gCurrentTextureSource = (s32)arg0;
+    extern sptr gCurrentTextureSource;
+    gCurrentTextureSource = (sptr)arg0;
     ((TextureSource *)arg0)->shape = (ShapeData *)arg1;
 }
 
 void TextureSource_AfterDraw(void *arg0) {
-    extern s32 gCurrentTextureSource;
+    extern sptr gCurrentTextureSource;
     ((TextureSource *)arg0)->shape = 0;
-    if ((u32)gCurrentTextureSource == (u32)arg0) {
+    if ((uptr)gCurrentTextureSource == (uptr)arg0) {
         gCurrentTextureSource = 0;
     }
 }
@@ -43,19 +43,19 @@ s32 TextureSource_GetCount(void *arg0) {
     s32 PairList_Count(sptr);
     ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return PairList_Count((s32)object->textures);
+    return PairList_Count((sptr)object->textures);
 }
 
-s32 TextureSource_GetTexture(void *arg0, s32 arg1) {
+sptr TextureSource_GetTexture(void *arg0, s32 arg1) {
     ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return (s32)object->textures + arg1 * 8;
+    return (sptr)object->textures + arg1 * 8;
 }
 
-s32 TextureSource_GetPalette(void *arg0, s32 arg1) {
+sptr TextureSource_GetPalette(void *arg0, s32 arg1) {
     ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return (s32)object->palettes + arg1 * 8;
+    return (sptr)object->palettes + arg1 * 8;
 }
 
 void TextureSource_SetLinearFilter(void *arg0, s32 arg1) {
@@ -116,6 +116,6 @@ void *gTextureSourceVtable[14] = {
     (void *)fn_8005F454, (void *)TextureSource_SetMatrix
 };
 u32 gap_10_8031AFA4_sbss;
-s32 gCurrentTextureSource;
+sptr gCurrentTextureSource;
 s32 gTextureSourceCount;
 u8 gTextureSourceTypeTag[4];

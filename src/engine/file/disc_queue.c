@@ -77,9 +77,9 @@ struct CountedObject {
 };
 #pragma cplusplus reset
 
-sptr Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+sptr Surf_Create(s32 arg0, sptr arg1, s32 arg2, sptr arg3, s32 arg4);
 typedef u16 SurfQuadCount;
-void Surf_SetQuadCount(s16 *p, SurfQuadCount value);
+void Surf_SetQuadCount(void *p, SurfQuadCount value);
 void Surf_SetQuadRect(Surf *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
 #pragma cplusplus on
@@ -659,7 +659,7 @@ void Node_InsertAt(void *arg0_, void *arg1_, s32 arg2) {
 }
 
 void *SurfBuilder_Create(s32 arg0) {
-    SurfBuilder *result = Memory_NewInHeap(0x1DC, 1);
+    SurfBuilder *result = Memory_NewInHeap(sizeof(SurfBuilder), 1);
     if (result != 0) result = SurfBuilder_Init(result, arg0);
     if (result == 0) result = 0;
     return result;
@@ -905,7 +905,7 @@ extern "C" void SurfBuilder_AddSurfAtPos(SurfBuilder *self, PictureData *picture
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 #pragma push
 #pragma always_inline on
 extern "C" void SurfBuilder_AddFromFile(SurfBuilder *self, s32 file, s32 offset) {
@@ -1077,15 +1077,15 @@ extern "C" void *SurfBuilder_Build(SurfBuilder *self, s32 useOffset) {
                 self->surf = 0;
             }
         }
-        self->surf = (Surf *)Surf_Create(self->textureCount, (s32)self->textures, self->paletteCount, (s32)self->palettes, total);
+        self->surf = (Surf *)Surf_Create(self->textureCount, (sptr)self->textures, self->paletteCount, (sptr)self->palettes, total);
     } else {
-        Surf_SetTextures((u32 *)self->surf, self->textureCount, (u32)self->textures);
-        Surf_SetPalettes((u32 *)self->surf, self->paletteCount, (u32)self->palettes);
-        Surf_SetQuadCount((s16 *)self->surf, total);
+        Surf_SetTextures(self->surf, self->textureCount, (uptr)self->textures);
+        Surf_SetPalettes(self->surf, self->paletteCount, (uptr)self->palettes);
+        Surf_SetQuadCount(self->surf, total);
     }
     self->partCapacity = total;
     if (self->onePalette == 1) {
-        Surf_SetFlags((s16 *)self->surf, 1);
+        Surf_SetFlags(self->surf, 1);
     }
     it.i = 0;
     layerNo = 0;
@@ -1233,8 +1233,8 @@ extern "C" void *SurfOffsetBlock_Destroy(SurfOffsetBlock *self, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw on
-sptr Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *result = Memory_NewInHeap(0x58, 1);
+sptr Surf_Create(s32 arg0, sptr arg1, s32 arg2, sptr arg3, s32 arg4) {
+    void *result = Memory_NewInHeap(sizeof(Surf), 1);
     if (result != 0) result = Surf_Init((Surf *)result, arg0, arg1, arg2, arg3, arg4);
     return (sptr)result;
 }

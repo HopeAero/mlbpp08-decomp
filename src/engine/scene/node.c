@@ -13,14 +13,14 @@
 /* A model that uses the bones of another one. */
 typedef struct SharedSkin {
     /* 000 */ SkinModel model;
-    /* 148 */ s32 source;
+    /* 148 */ sptr source;
 } SharedSkin;
 
 
 void *ScreenEffect_Destroy(void *, int);
 
 void SharedSkin_SetSource(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
+    sptr arg1 = (sptr)arg1_;
     ((SharedSkin *)arg0)->source = arg1;
 }
 
@@ -34,7 +34,7 @@ void *SharedSkin_Init(void *arg0) {
 }
 
 extern void *SkinModel_Destroy(void **, s32);
-s32 SharedSkin_Destroy(sptr arg0, int arg1) {
+sptr SharedSkin_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         SkinModel_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -42,7 +42,7 @@ s32 SharedSkin_Destroy(sptr arg0, int arg1) {
     return arg0;
 }
 
-void SharedSkin_DrawSelf(void *arg0) { int x=((SharedSkin *)arg0)->source; if (x) goto L; return; L: ModelNode_Draw(); }
+void SharedSkin_DrawSelf(void *arg0) { sptr x=((SharedSkin *)arg0)->source; if (x) goto L; return; L: ModelNode_Draw(); }
 
 void SharedSkin_LoadMatrix(void *arg0) {
     M2C_UNK SkinModel_LoadBones(sptr);
@@ -114,7 +114,7 @@ void *FrameEffect_Init(void *arg0) {
 #pragma dont_inline reset
 #pragma dont_inline reset
 void *ScreenEffect_Destroy(void *, int);
-s32 FrameEffect_Destroy(sptr arg0, int arg1) {
+sptr FrameEffect_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         ScreenEffect_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);

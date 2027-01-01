@@ -82,15 +82,15 @@ extern "C" void *Sprite_Destroy(Sprite *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
-void Sprite_LoadImage(s32 arg0, s32 file, s32 offset) {
+void Sprite_LoadImage(sptr arg0, s32 file, s32 offset) {
     void Sprite_SetImage(sptr, SpriteData *);
     SpriteData *data;
     s32 present;
     data = FileData_GetAddress(file, offset);
     present = data != NULL;
     if (present) {
-        data->texture = FileData_LoadTexture(file, (s32)data->texture);
-        data->palette = FileData_LoadPalette(file, (s32)data->palette);
+        data->texture = FileData_LoadTexture(file, (sptr)data->texture);
+        data->palette = FileData_LoadPalette(file, (sptr)data->palette);
     }
     Sprite_SetImage(arg0, data);
 }
@@ -175,7 +175,7 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
 #pragma cplusplus reset
 
 sptr Sprite_GetRect(sptr arg0) {
-    return (s32)&((Sprite *)arg0)->rect;
+    return (sptr)&((Sprite *)arg0)->rect;
 }
 static inline void PaneVec_Set(PaneVec *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;

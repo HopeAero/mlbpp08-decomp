@@ -181,7 +181,7 @@ u8 *SoundDirector_GetMatchSetup(void) {
 }
 
 void SoundDirector_SetMatchSetup(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
+    sptr arg0 = (sptr)arg0_;
     M2C_UNK memcpy(u8 *, s32, M2C_UNK);
     extern SoundMatchSetup gSoundMatchSetup;
     memcpy((u8 *)&gSoundMatchSetup, arg0, sizeof(gSoundMatchSetup));
@@ -201,9 +201,9 @@ u8 *SoundDirector_GetSituation(void) {
 
 void SoundDirector_SetSituation(void *arg0) {
     extern SoundSituation gSoundSituationOld;
-    M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-    memcpy((u8 *)&gSoundSituationOld, (s32)gSoundSituation, 0x50);
-    memcpy((u8 *)gSoundSituation, (s32)arg0, 0x50);
+    M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
+    memcpy((u8 *)&gSoundSituationOld, (sptr)gSoundSituation, 0x50);
+    memcpy((u8 *)gSoundSituation, (sptr)arg0, 0x50);
     gSoundSituation[0].batterVoice = (u16)gSoundSituation[0].batterVoice;
     if (gSoundSituation[0].strikes != gSoundSituationOld.strikes || gSoundSituation[0].balls != gSoundSituationOld.balls) {
         SoundEngine_QueueEvent(0x838, 0, 0, 0);
@@ -2685,7 +2685,7 @@ s32 SoundDirector_GetWaveReadSize(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 SoundLoad_ClampToWaveMemory(s32 arg0, s32 arg1) {
+s32 SoundLoad_ClampToWaveMemory(sptr arg0, s32 arg1) {
     if (arg0 + arg1 >= Sound_GetWaveMemory() + 0x200000) {
         Sound_GetWaveMemory();
         arg1 = Sound_GetWaveMemory() + 0x200000 - arg0;
@@ -2796,7 +2796,7 @@ void SoundLoad_LoadModeSet(s32 mode, s32 file) {
         break;
     }
 }
-M2C_UNK memcpy(u8 *, s32, M2C_UNK);
+M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
 
 M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c);
 extern s32 gSoundRandomSeed;

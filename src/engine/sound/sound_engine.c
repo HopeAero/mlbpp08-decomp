@@ -68,7 +68,7 @@ s32 PhraseStream_GetPhraseAt(s32);
 #pragma cplusplus on
 extern "C" {
 SndChannel gSoundChannels[55];
-u8 gWaveBankAddresses[720];
+sptr gWaveBankAddresses[180];
 u8 gDrumSet[16];
 u8 gWaveBanks[2880];
 u8 gWaveHeaders[1440];
@@ -640,7 +640,7 @@ void SoundEngine_RunChanges(void) {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-M2C_UNK memcpy(u8 *, s32, M2C_UNK);
+M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
 #pragma cplusplus on
 extern "C" void SoundEngine_FillChannels(SndRequest *, SndSound *, s32);
 #pragma cplusplus reset
@@ -657,7 +657,7 @@ static inline s32 holdMusic(SndRequest *req, u32 flags) {
     if (((s32 (*)(SndRequest *, s32))SoundDirector_MustHoldMusic)(req, found) == 0) {
         return 1;
     }
-    memcpy((u8 *)&gSoundPendingMusic, (s32)req, sizeof(gSoundPendingMusic));
+    memcpy((u8 *)&gSoundPendingMusic, (sptr)req, sizeof(gSoundPendingMusic));
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
@@ -817,13 +817,13 @@ static inline s32 findPlaying(s32 id, s32 count) {
 s32 SoundEngine_StartGroupSound(void *arg0) {
     s32 index;
     u32 number;
-    u32 start;
+    uptr start;
     SndChannel *p;
     u32 flags;
     s32 id;
     SndSound *records;
     s32 priority;
-    u32 end;
+    uptr end;
     s32 found;
     s32 channel;
     s32 i;
@@ -852,9 +852,9 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
     if (records == NULL) {
         return 1;
     }
-    start = (u32)((u8 *)gSoundHeapBuffer);
+    start = (uptr)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (u32)records->tracks || end < (u32)records->tracks) {
+    if (start > (uptr)records->tracks || end < (uptr)records->tracks) {
         return 1;
     }
     if (gSoundGroups[found].count <= index) {
@@ -942,18 +942,18 @@ struct SndKept {
     s32 unk0[3];
 };
 static inline s32 isOutsideSoundMemory(s32 *data) {
-    u32 start;
-    u32 end;
+    uptr start;
+    uptr end;
 
     if (data == NULL) {
         return 1;
     }
-    start = (u32)((u8 *)gSoundHeapBuffer);
+    start = (uptr)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (u32)data || end < (u32)data) {
+    if (start > (uptr)data || end < (uptr)data) {
         start = SoundWork_GetBase();
         end = start + 0x100000;
-        if (start > (u32)data || end < (u32)data) {
+        if (start > (uptr)data || end < (uptr)data) {
             return 1;
         }
     }

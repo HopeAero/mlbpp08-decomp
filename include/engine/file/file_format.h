@@ -12,7 +12,7 @@ typedef struct ProjectEntry {
     u32 sectors;
     u32 sectorSize;
     s32 unk10;
-    s32 unk14;
+    sptr unk14;
     u32 size;
 } ProjectEntry;
 

@@ -44,7 +44,7 @@ extern void (*gDrawListPassFuncs[32])(void *);
 extern s32 gDrawListNodeCount;
 extern DrawListNode *gDrawListNodes;
 void DrawListNode_Init(void *);
-int DrawListNode_Destroy(sptr, int);
+sptr DrawListNode_Destroy(sptr, int);
 static inline void ClearNodes(void) {
     s32 n;
     DrawListNode *p;
@@ -488,7 +488,7 @@ void DrawListNode_Init(void *arg0) {
     ((DrawListNode *)arg0)->item = 0;
 }
 
-int DrawListNode_Destroy(sptr arg0, int arg1) {
+sptr DrawListNode_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

@@ -31,14 +31,6 @@ void *RemoteData_Destroy(void *, s32);
 
 /* A module of the game and whether it is in memory. */
 
-/* A thread of its own for one thing of the start: loading the module, or the table of files. */
-typedef struct LoadThread {
-    /* 0000 */ void *vtbl;
-    /* 0004 */ u8 running;
-    /* 0005 */ u8 pad5[3];
-    /* 0008 */ u8 thread[0x318]; /* OSThread */
-    /* 0320 */ u8 stack[0x2000]; /* it grows down: the thread gets its end */
-} LoadThread;
 
 extern ModuleEntry gModuleTable[];
 extern void *gModuleThreadVtable[];
@@ -307,7 +299,7 @@ s32 Module_Load(void *arg0, s32 index) {
     OSReport("relOffset         %08xh\n", module->relOffset);
     OSReport("impOffset         %08xh\n", module->impOffset);
     OSReport("impSize           %08xh\n", module->impSize);
-    OSReport("prolog            %08xh\n", (u32)module->prolog);
+    OSReport("prolog            %08xh\n", (uptr)module->prolog);
     OSReport("epilog            %08xh\n", module->epilog);
     OSReport("unresolved        %08xh\n", module->unresolved);
     if (module->version >= 2) {
@@ -1002,7 +994,7 @@ void RemoteData_SetResult(RemoteData *arg0, s32 arg1) {
 }
 
 void RemoteData_OnDone(void *arg0, s32 arg1) {
-    if ((s32)gRemoteData != 0) {
+    if ((sptr)gRemoteData != 0) {
         ((RemoteData *)gRemoteData)->ioResult = arg1;
         ((RemoteData *)gRemoteData)->ioDone = 1;
     }

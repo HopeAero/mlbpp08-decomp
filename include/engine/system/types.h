@@ -77,4 +77,13 @@ typedef struct ModuleEntry {
     /* 24 */ u8 unk24[4];
 } ModuleEntry;
 
+/* A thread of its own for one thing of the start: loading the module, or the table of files. */
+typedef struct LoadThread {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 running;
+    /* 0005 */ u8 pad5[3];
+    /* 0008 */ u8 thread[0x318]; /* OSThread */
+    /* 0320 */ u8 stack[0x2000]; /* it grows down: the thread gets its end */
+} LoadThread;
+
 #endif

@@ -277,7 +277,7 @@ inline SndHeapBlock &head8002B2C8(void) {
     return head;
 }
 extern "C" void SoundHeap_Init(void) {
-    gSoundHeapMemory = (s32)gSoundHeapBuffer;
+    gSoundHeapMemory = (sptr)gSoundHeapBuffer;
     memset((void *)gSoundHeapMemory, 0, 0x5003F);
     gSoundHeapFirst = ((u32)gSoundHeapMemory + 0x3F) & ~0x3F;
     new ((void *)gSoundHeapFirst) SndHeapBlock(&head8002B2C8(), &head8002B2C8(), 0, 0x50000);

@@ -68,7 +68,7 @@ extern const f32 lbl_1_rodata_E770;
 
 extern void NumberText_SetFloat(void *, s32, f32, s32, s32);
 extern void NumberText_SetDecimal(void *, s16, s32, s32, s32, s32);
-void *Picture_ResolveData(s32, u32);
+void *Picture_ResolveData(s32, uptr);
 
 #pragma scheduling off
 
@@ -498,7 +498,7 @@ M2C_UNK fn_1_E4FC8(s32 arg0, s32 arg1, f32 farg0, f32 farg1) {
 #pragma dont_inline on
 /* Puts the title picture of a screen, from a file, at a given place. */
 void Screen_AddTitleAt(s32 arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
-    void *Picture_ResolveData(s32, u32);
+    void *Picture_ResolveData(s32, uptr);
     M2C_UNK fn_1_E4FC8(s32, s32, f32, f32);
     fn_1_E4FC8(arg0, (s32)Picture_ResolveData(file, (s32)offset), farg0, farg1);
 }

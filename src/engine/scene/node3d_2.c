@@ -44,7 +44,7 @@ extern s32 gNode3DCount;
 extern void *memset(void *, int, u32);
 
 void *FileList_New(sptr arg0) {
-    FileList *p = Memory_New(0xDC);
+    FileList *p = Memory_New(sizeof(FileList));
     if (p != 0) {
         UpdateTask_Create(p);
         p->vtbl = (void *)gFileListVtable;
@@ -100,7 +100,7 @@ void FileList_FreeAll(void *arg0) {
     ((FileList *)arg0)->f.b.loading = 0;
     for (; i < ((FileList *)arg0)->count; p++, i++) {
         if (p->requested) {
-            FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
+            FileLoader_Release((sptr)Engine_GetFiles(), p->fileId);
             p->requested = 0;
         }
     }
@@ -123,7 +123,7 @@ void *FileList_Delete(void *arg0, s32 arg1) {
         for (i = 0, off = 0; i < ((FileList *)arg0)->count; off += sizeof(FileListSlot), i++) {
             at = (FileList *)((u8 *)arg0 + off);
             if (at->slots[0].requested) {
-                FileLoader_Release((s32)Engine_GetFiles(), at->slots[0].fileId);
+                FileLoader_Release((sptr)Engine_GetFiles(), at->slots[0].fileId);
                 at->slots[0].requested = 0;
             }
         }
@@ -145,7 +145,7 @@ void FileList_End(void *arg0) {
     ((FileList *)arg0)->f.b.loading = 0;
     for (; i < ((FileList *)arg0)->count; p++, i++) {
         if (p->requested) {
-            FileLoader_Release((s32)Engine_GetFiles(), p->fileId);
+            FileLoader_Release((sptr)Engine_GetFiles(), p->fileId);
             p->requested = 0;
         }
     }
@@ -225,7 +225,7 @@ void Node3D_SetPosition(Node3D *__restrict arg0, f32 *arg1) {
 }
 
 sptr Node3D_GetPosition(Node3D *arg0) {
-    return (s32)&arg0->position;
+    return (sptr)&arg0->position;
 }
 
 void Node3D_SetX(Node3D *arg0, f32 farg0) {
@@ -308,7 +308,7 @@ void Node3D_SetRotation(Node3D *__restrict arg0, f32 *arg1) {
 }
 
 sptr Node3D_GetRotation(Node3D *arg0) {
-    return (s32)&arg0->rotation;
+    return (sptr)&arg0->rotation;
 }
 
 void Node3D_SetRotationX(Node3D *arg0, f32 farg0) {
@@ -429,7 +429,7 @@ void Node3D_SetScale(Node3D *__restrict arg0, const f32 *arg1) {
 }
 
 sptr Node3D_GetScale(Node3D *arg0) {
-    return (s32)&arg0->scale;
+    return (sptr)&arg0->scale;
 }
 
 void Node3D_SetUniformScale(Node3D *arg0, f32 scale) {
@@ -488,12 +488,12 @@ void Node3D_SetLocalMatrix(Node3D *self, const GfxMtx34 *m) {
 }
 
 sptr Node3D_GetLocalMatrix(Node3D *arg0) {
-    return (s32)&arg0->local;
+    return (sptr)&arg0->local;
 }
 
 sptr Node3D_GetWorldMatrix(void *arg0_) {
     Node3D *arg0 = arg0_;
-    return (s32)&arg0->world;
+    return (sptr)&arg0->world;
 }
 
 #pragma cplusplus on

@@ -775,7 +775,7 @@ void VersusMenu_Update(u8 *arg0) {
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
-extern "C" void **PadManager_GetMergedPad(s32, s32);
+extern "C" void **PadManager_GetMergedPad(sptr, s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" s32 MergedPad_GetDeviceKind(void *);
 extern "C" void Input_SetControllerType(s32, s32);

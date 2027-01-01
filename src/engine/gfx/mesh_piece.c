@@ -240,7 +240,7 @@ s32 MeshPiece_GetTexture(MeshPiece *arg0) {
 }
 
 sptr MeshPiece_GetDisplayList(MeshPiece *arg0) {
-    return (s32)&arg0->list;
+    return (sptr)&arg0->list;
 }
 
 s32 MeshPiece_CalcListSize(const MeshPiece *p, s32 n) {

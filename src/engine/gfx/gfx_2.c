@@ -231,7 +231,7 @@ void *Gfx_Create(GfxState *p) {
     p->wrapT = 1;
     p->cullMode = 0;
     p->fog = 0;
-    memset(&p->scissorArea, 0, (u32)&((GfxState *)0)->cacheValid - (u32)&((GfxState *)0)->scissorArea);
+    memset(&p->scissorArea, 0, (uptr)&((GfxState *)0)->cacheValid - (uptr)&((GfxState *)0)->scissorArea);
     p->unk21A4 = 0;
     p->unk21A8 = 0;
     p->unk21AC = 0;
@@ -509,7 +509,7 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     }
     MtxStack_Alloc(p->mtxStack, 0x100);
     GfxInitScale(p);
-    TexSet_Init(p->textures, (s32)p);
+    TexSet_Init(p->textures, (sptr)p);
     GXSetCurrentMtx(0);
     GfxSetMaterial(4, 1.0f, 1.0f, 1.0f, 1.0f);
     GfxSetMaterial(5, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1256,7 +1256,7 @@ static inline void GfxFillSlots(GfxState *p, s32 n) {
 void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     void DCFlushRange(void *, u32);
     s32 FrameHeap_Contains(void *);
-    void GXSetArray(s32, s32, s32);
+    void GXSetArray(s32, sptr, s32);
     s32 nrmSize;
     GfxMtx34 *pos;
     f32 (*nrm)[3][3];
@@ -1322,8 +1322,8 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     }
     DCFlushRange(pos, (n + 1) * sizeof(GfxMtx34));
     DCFlushRange(nrm, nrmSize);
-    GXSetArray(0x15, (s32)pos, sizeof(GfxMtx34));
-    GXSetArray(0x16, (s32)nrm, sizeof(f32[3][3]));
+    GXSetArray(0x15, (sptr)pos, sizeof(GfxMtx34));
+    GXSetArray(0x16, (sptr)nrm, sizeof(f32[3][3]));
     p->matrixList = 0;
     p->boneMatrices = pos;
     p->boneCount = n + 1;
@@ -1651,9 +1651,9 @@ int Gfx_InitFifo(GfxState *gfx) {
     M2C_UNK GXSetDrawSync(u16);
     void *memset(void *, int, unsigned long);
     void DCFlushRange(void *, unsigned long);
-    void GXInitFifoBase(s32, s32, unsigned long);
-    void GXSetCPUFifo(s32);
-    void GXSetGPFifo(s32);
+    void GXInitFifoBase(sptr, sptr, unsigned long);
+    void GXSetCPUFifo(sptr);
+    void GXSetGPFifo(sptr);
     sptr fifo;
     void *buf;
     GXSetDrawDone();
@@ -1850,9 +1850,9 @@ void Gfx_FinishAndCopy(GfxState *gfx) {
 }
 
 extern GfxMtx34 gMtxIdentity;
-void GXSetArray(s32, s32, s32);
+void GXSetArray(s32, sptr, s32);
 void GXBegin(s32, s32, s32);
-void GXCallDisplayList(s32, s32);
+void GXCallDisplayList(sptr, s32);
 
 static inline void GfxUpdateViewNR(GfxState *p) {
     GfxMtx34 mtx;
@@ -2159,8 +2159,8 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
             GXClearVtxDesc();
             GXSetVtxDesc(9, 3);
             GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-            GXSetArray(9, (s32)p->clearVertices, 0xC);
-            GXCallDisplayList((s32)p->clearList, p->clearListSize);
+            GXSetArray(9, (sptr)p->clearVertices, 0xC);
+            GXCallDisplayList((sptr)p->clearList, p->clearListSize);
         } else {
             GfxMtx44 ortho;
             f32 z;
@@ -3422,7 +3422,7 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     M2C_UNK GXFlush();
     void GXSetTexCopySrc(s32, s32, s32, s32);
     void GXSetTexCopyDst(s32, s32, s32, s32);
-    void GXCopyTex(s32, s32);
+    void GXCopyTex(sptr, s32);
     void GXPixModeSync(void);
     void GXSetScissor(s32, s32, s32, s32);
     void TexSet_InvalidateImage(void *, void *);
@@ -3430,7 +3430,7 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     f32 pos[4] __attribute__((aligned(16)));
     f32 uv[4] __attribute__((aligned(16)));
     f32 color[4] __attribute__((aligned(16)));
-    s16 desc[18];
+    TextureImage desc;
     s32 w;
     s32 h;
     f32 *pc;
@@ -3440,7 +3440,7 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     GXFlush();
     GXSetTexCopySrc(0, 0, 0x200, 0x1E0);
     GXSetTexCopyDst(0x200, 0x1E0, 6, 0);
-    GXCopyTex((s32)p->screenCopy, 1);
+    GXCopyTex((sptr)p->screenCopy, 1);
     GXPixModeSync();
     GfxSetScreenSpaceNR(p);
     h = p->height;
@@ -3455,14 +3455,14 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     GfxSetAlphaCompare(p, 7, 0, 1, 7, 0);
     GfxSetAlphaUpdate(p, 1);
     Gfx_SetBlendType(p, 0);
-    memset(desc, 0, 0x24);
-    desc[1] = 0x200;
-    desc[0] = 0x200;
-    *(s32 *)&desc[2] = 6;
-    *(s32 *)&desc[4] = (s32)p->screenCopy;
-    TexSet_InvalidateImage(p->textures, desc);
+    memset(&desc, 0, sizeof(desc));
+    desc.width = 0x200;
+    desc.height = 0x200;
+    desc.format = 6;
+    desc.data = p->screenCopy;
+    TexSet_InvalidateImage(p->textures, &desc);
     TexSet_Reset(p->textures);
-    TexSet_LoadImage(p->textures, desc, 0);
+    TexSet_LoadImage(p->textures, &desc, 0);
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = lbl_8031BE00[0];

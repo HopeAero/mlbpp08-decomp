@@ -16,7 +16,7 @@ void Camera_UpdateNone(void);
 void Camera_SetWideAspect(void *);
 s32 Math_AreVec4Equal(void *, void *);
 void Buttons_CreateBase(void **);
-s32 Buttons_DestroyBase(sptr, s32);
+sptr Buttons_DestroyBase(sptr, s32);
 void Camera_GetViewport(void *, void *);
 void Camera_GetProjection(void *, void *);
 void Math_AddVec4(void *, void *, void *);

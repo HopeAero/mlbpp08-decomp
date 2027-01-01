@@ -7,8 +7,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
+#ifdef __MWERKS__
 typedef signed long s32;
 typedef unsigned long u32;
+#else /* long has 64 bits on 64-bit Linux and macOS */
+typedef signed int s32;
+typedef unsigned int u32;
+#endif
 typedef signed long long s64;
 typedef unsigned long long u64;
 /* Integers that hold an address: 32 bits on the Wii, 64 on a 64-bit machine. Use them, not s32 and u32, when an

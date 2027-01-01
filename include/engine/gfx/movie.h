@@ -15,7 +15,7 @@ void Movie_SetPlay(void *, s32);
 s32 Movie_IsAnyPlaying(void);
 void *MovieView_Create(void *);
 void Modules_Create(s32 *);
-s32 Modules_Init(s32 *, s32);
+s32 Modules_Init(sptr *, sptr);
 
 #ifdef __cplusplus
 }
