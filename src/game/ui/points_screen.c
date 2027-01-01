@@ -152,7 +152,7 @@ static inline int fn_1_E740C_valid(u32 idx) {
 #pragma use_lmw_stmw reset
 
 extern u8 *gGameState;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma use_lmw_stmw on
 
@@ -1252,7 +1252,7 @@ s32 PointsScreen_CalcMatchPoints(void) {
     if (Match_IsExhibitionMode() != 0) {
         u8 mode = gGameState[0xE];
         if (mode == 0) {
-            u8 *p = gMatch;
+            u8 *p = ((u8 *)gMatch);
             if (p[0xEDB] > p[0x1777]) {
                 u8 v = p[0];
                 f32 base = (f32)(v * 200);
@@ -1265,7 +1265,7 @@ s32 PointsScreen_CalcMatchPoints(void) {
             return p[0] * 200;
         }
         if (mode == 1) {
-            return ((MatchState *)gMatch)->inning * 200;
+            return gMatch->inning * 200;
         }
     }
     return 0;

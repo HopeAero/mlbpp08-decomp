@@ -15,7 +15,7 @@
 extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -215,7 +215,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -239,7 +239,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -395,7 +395,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 
 #pragma pop
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasDefensiveLiability(void *);
 extern const u8 lbl_1_rodata_1F578[8];
 extern const u8 lbl_1_rodata_1F580[];
@@ -495,7 +495,7 @@ void CpuSub_PickFielders(void) {
         CpuSub_RearrangeFielders();
     }
     if (hasFieldersLeft()) {
-        level = (u32)((MatchState *)gMatch)->unk1 / 3;
+        level = (u32)gMatch->unk1 / 3;
         misplaced = CpuSub_HasMovedFielder();
         {
             u32 positions[8] = { 0 };
@@ -539,7 +539,7 @@ void CpuSub_PickFielders(void) {
 
                 position = positions[i];
                 CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(position));
-                inning = ((MatchState *)gMatch)->inning;
+                inning = gMatch->inning;
                 lead = Match_GetBattingLead() + 100;
                 for (rule = sFielderChangeRules[level]; rule->positions != 0; rule++) {
                     if ((rule->positions & (1 << position)) == 0) {
@@ -828,7 +828,7 @@ s32 CpuSub_HasBackupForPosition(u32 arg0, u32 arg1) {
 s32 CpuSub_AcceptAlways_2386DC(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_2386E4(void) {
-    return ((MatchState *)gMatch)->unk1E == 0;
+    return gMatch->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_2386FC(void) { return 1; }

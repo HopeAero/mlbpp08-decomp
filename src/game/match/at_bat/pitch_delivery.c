@@ -20,7 +20,7 @@
 
 extern u8 Player_GetOwnPitchType(void *);
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 
@@ -65,9 +65,9 @@ extern void* gRemoteShake[];
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -98,12 +98,12 @@ void Pitch_RollDelivery(void) {
     gAtBat[0x37730] = 0;
     gAtBat[0x37731] = 0;
     if (gAtBat[0x37732] == 0) {
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0 && ((MatchState *)gMatch)->fielder[0].unk3 < 4) {
+        if (gAtBat[0x37711] == 1 && (s8)Player_HasGyroballTrait((void *)gMatch->fielder[0].who) != 0 && gMatch->fielder[0].unk3 < 4) {
             gAtBat[0x37730] = 1;
             gAtBat[0x37711] = 0x1B;
         }
-        if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait((void *)((MatchState *)gMatch)->fielder[0].who) != 0) {
-            if (((MatchState *)gMatch)->fielder[0].unk3 < 2) {
+        if (gAtBat[0x37711] == 1 && (s8)Player_HasNaturalCutTrait((void *)gMatch->fielder[0].who) != 0) {
+            if (gMatch->fielder[0].unk3 < 2) {
                 gAtBat[0x37731] = Rand_TestChance(0.15f);
             } else {
                 gAtBat[0x37731] = Rand_TestChance(0.3f);
@@ -116,7 +116,7 @@ void Pitch_RollDelivery(void) {
 }
 #pragma fp_contract off
 #define PITCH_F32(off) (*(f32 *)(gAtBat + (off)))
-#define PITCHER (*(void **)(gMatch + 0x19FA0))
+#define PITCHER (*(void **)(((u8 *)gMatch) + 0x19FA0))
 extern u8 Player_GetPitchSpeed(void *);
 extern u32 Trait_IsPoorCloserActive(void);
 extern u32 Trait_IsPoorSetPositionActive(void);
@@ -189,18 +189,18 @@ void Pitch_ScatterTarget(f32 control) {
     miss = 0.75f - 0.25f * PITCH_F32(0x37700) + (3.0f + PITCH_F32(0x376FC)) * PITCH_F32(0x37708);
     miss *= 1.5f;
     spread += 0.75f * (1.0f - control);
-    if (Player_HasWildTrait(PITCHER) != 0 && ((MatchState *)gMatch)->balls == 3) {
+    if (Player_HasWildTrait(PITCHER) != 0 && gMatch->balls == 3) {
         spread += 0.75f;
     }
-    if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || ((MatchState *)gMatch)->fielder[0].unk3 >= 4)) {
+    if (PITCH_F32(0x376D4) < 10.26739f && (Player_HasLowPitchTrait(PITCHER) == 0 || gMatch->fielder[0].unk3 >= 4)) {
         spread += 0.75f;
     }
     dx = Math_GetAbsoluteFloat(PITCH_F32(0x376D0));
     dy = Math_GetAbsoluteFloat(PITCH_F32(0x376D4) - 10.26739f);
     spread += 0.1f * Math_Sqrt(Math_Square(dx) + Math_Square(dy) / (Math_Square(10.5f) + Math_Square(11.9f)));
     tired = (255.0f - PITCH_F32(0x376F8)) / 255.0f;
-    if (((MatchState *)gMatch)->unk6C8 != 0) {
-        spread += tired * (0.8f * (u32)(4 - (((MatchState *)gMatch)->unk6CF <= 4 ? ((MatchState *)gMatch)->unk6CF : 4)));
+    if (gMatch->unk6C8 != 0) {
+        spread += tired * (0.8f * (u32)(4 - (gMatch->unk6CF <= 4 ? gMatch->unk6CF : 4)));
     } else {
         spread += 3.0f * tired;
     }
@@ -222,7 +222,7 @@ extern s32 Trait_CalcFieldingMorale(void);
 static const f32 s_formBonus[5] = { -0.03f, -0.005f, 0.0f, 0.005f, 0.015f };
 f32 Pitch_CalcControlChance(void) {
     f32 chance = 1.0f;
-    s32 lead = **(s16 **)(gMatch + 0x19FA4);
+    s32 lead = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
     s32 stamina = (s32)PITCH_F32(0x376F8);
     u32 kind = gAtBat[0x37711];
     if (kind == 0x1C) {
@@ -249,7 +249,7 @@ f32 Pitch_CalcControlChance(void) {
             chance -= 0.02f;
             break;
     }
-    chance += s_formBonus[Player_GetCatcherTrait((void *)((MatchState *)gMatch)->fielder[1].who)];
+    chance += s_formBonus[Player_GetCatcherTrait((void *)gMatch->fielder[1].who)];
     chance += 0.002f * Trait_CalcFieldingMorale();
     chance -= 0.01f * Trait_IsPoorCloserActive();
     chance -= 0.01f * Trait_IsPoorSetPositionActive();
@@ -314,7 +314,7 @@ void Pitch_RollArrivalPoint(void) {
         PITCH_F32(0x37754) = PITCH_F32(0x376D4);
     } else if (Practice_IsPitching() != 0) {
         Pitch_ScatterTarget(chance);
-    } else if (((MatchState *)gMatch)->unk26 == 0 || Rand_TestChance(chance) != 0 || gAtBat[0x37732] != 0) {
+    } else if (gMatch->unk26 == 0 || Rand_TestChance(chance) != 0 || gAtBat[0x37732] != 0) {
         Pitch_ScatterTarget(chance);
     } else {
         gAtBat[0x37712] = gAtBat[0x37711];

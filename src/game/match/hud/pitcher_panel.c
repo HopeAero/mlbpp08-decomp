@@ -112,7 +112,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -396,7 +396,7 @@ void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 extern "C" {
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -421,7 +421,7 @@ extern u8 *gMatch;
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gAtBat;
 #pragma cplusplus on
 static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
@@ -603,8 +603,8 @@ void *PitcherPanel_Create(void *self_, void *a, void *b) {
     for (i = 0; i < 10; i++) {
         self->x510[i] = 0xFFFF;
     }
-    if (((MatchState *)gMatch)->unk30 == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0 &&
-        ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
+    if (gMatch->unk30 == 0 && gMatch->inning == 1 && gMatch->strikes == 0 &&
+        gMatch->balls == 0 && gMatch->outs == 0) {
         lbl_1_bss_78E0 = 0;
     }
     return self;
@@ -645,7 +645,7 @@ extern "C" {
 void PitcherPanel_Update(u8 *self) {
     s32 v = Input_GetControllerType(0);
     if (((PitcherPanel *)self)->unk780 != 0 && v != 0) {
-        u8 flag = ((MatchState *)gMatch)->leftBatter == 0;
+        u8 flag = gMatch->leftBatter == 0;
         s16 *p;
         ((V9183CObj *)(self + 0x580))->vf10(1);
         if (*(s32 *)(gAtBat + 0x37720) <= 1) {
@@ -686,7 +686,7 @@ void PitcherPanel_Update(u8 *self) {
     case 4: PitcherPanel_UpdatePaused(self); break;
     case 5:
         ((V9183CObj *)(self + 0x40))->vf10(0);
-        if (((MatchState *)gMatch)->unk25 != 0) return;
+        if (gMatch->unk25 != 0) return;
         ((V9183CObj *)(self + 0x40))->vf10(1);
         StepState_Set(self + 0x54C, 2);
         break;
@@ -705,7 +705,7 @@ extern "C" void PitcherPanel_UpdateHidden(void *arg0) {
     if (flags->b) {
         s32 changed = 0;
         ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(0);
-        self->unk57C = *(u32 *)(gMatch + 0x19FA0);
+        self->unk57C = *(u32 *)(((u8 *)gMatch) + 0x19FA0);
         if (lbl_1_bss_78E0 != self->unk57C) {
             changed = 1;
         }
@@ -715,7 +715,7 @@ extern "C" void PitcherPanel_UpdateHidden(void *arg0) {
             StepState_Set((char *)self + 0x54C, 2);
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
+    if (gMatch->unk22 != 0 && gMatch->unk25 == 0) {
         SlideGroup_Reset((char *)self + 0x55C);
         StepState_Set((char *)self + 0x54C, 1);
     }
@@ -769,7 +769,7 @@ extern "C" void PitcherPanel_UpdateShown(void *arg0) {
             StepState_Set(self->x54C, 3);
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0) {
+    if (gMatch->unk22 != 0) {
         SlideGroup_Reset(self->x55C);
         StepState_Set(self->x54C, 4);
     }
@@ -810,7 +810,7 @@ extern "C" void PitcherPanel_UpdatePaused(void *arg0) {
     u8 started;
     u8 *pad;
     ((VCallObjA3C48 *)self->x40)->vf10(1);
-    pad = gMatch;
+    pad = ((u8 *)gMatch);
     started = pad[0x22];
     changed = pad[3] ^ pad[2];
     if (started != 0 && pad[0x25] != 0 && changed != 0) {
@@ -851,8 +851,8 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
     PitcherPanel_SetVisible(self, 1);
     o = *(VA6578 **)(self + 0x3F4);
     if (o != 0) {
-        if (arr == 0 && ((PitcherPanel *)self)->unk528 != *(u32 *)(gMatch + 0x19FA0)) {
-            u32 v = *(u32 *)(gMatch + 0x19FA0);
+        if (arr == 0 && ((PitcherPanel *)self)->unk528 != *(u32 *)(((u8 *)gMatch) + 0x19FA0)) {
+            u32 v = *(u32 *)(((u8 *)gMatch) + 0x19FA0);
             ((PitcherPanel *)self)->unk528 = v;
             o->v44(v);
         } else if (arr != 0) {
@@ -864,11 +864,11 @@ extern "C" void PitcherPanel_SetData(u8 *self, s32 a, u16 *arr, s32 b, u16 c, u1
         }
     }
     if (((PitcherPanel *)self)->unk50A == 0xFFFF) {
-        ((PitcherPanel *)self)->unk50A = Match_GetPlayerEra((void *)((MatchState *)gMatch)->teams[1], ((MatchState *)gMatch)->fielder[0].player);
+        ((PitcherPanel *)self)->unk50A = Match_GetPlayerEra((void *)gMatch->teams[1], gMatch->fielder[0].player);
     }
     NumberText_SetEra(((PitcherPanel *)self)->unk500, ((PitcherPanel *)self)->unk50A, 0);
     if (((PitcherPanel *)self)->unk50C == 0xFFFF) {
-        ((PitcherPanel *)self)->unk50C = (((MatchState *)gMatch)->fielder[0].record)[0x10];
+        ((PitcherPanel *)self)->unk50C = (gMatch->fielder[0].record)[0x10];
     }
     NumberText_SetValue(((PitcherPanel *)self)->unk504, ((PitcherPanel *)self)->unk50C, 1, 0);
     if (((s32 (*)(u32))MatchLoad_IsInQuickPlay)(MatchLoad_Get()) != 0) {

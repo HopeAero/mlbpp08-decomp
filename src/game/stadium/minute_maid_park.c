@@ -73,7 +73,7 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 #pragma cplusplus reset
 extern u32 __ptmf_null[4];
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 struct FieldVec {
     f32 x, y, z, w;
@@ -506,7 +506,7 @@ extern "C" void MinuteMaidPark_SetAtBatView(O6FDBDC *arg0) {
 /* Tells whether the home run just hit gets the show of Minute Maid Park (Houston): the train that runs on the
    left, with smoke and fireworks. */
 s32 MinuteMaidPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x16) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x16) {
         return 1;
     }
     return 0;

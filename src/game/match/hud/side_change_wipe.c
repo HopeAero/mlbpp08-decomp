@@ -36,7 +36,7 @@ typedef struct SideChangeWipe {
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_10920[];
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
@@ -615,9 +615,9 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     Node3D_SetIgnoreParent(&self->emblem, 0);
     u8 *side;
     if (self->side == 0) {
-        side = *(u8 **)(gMatch + 0x20000 - 0x6108);
+        side = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
     } else {
-        side = *(u8 **)(gMatch + 0x20000 - 0x6104);
+        side = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
     }
     u8 *team = *(u8 **)(side + 0x894);
     if (team != 0) {
@@ -631,7 +631,7 @@ extern "C" void SideChangeWipe_Build(void *arg0, void *parent) {
     }
     { Color_BB0DC scale; Node3D_SetScale(&self->emblem, Math_SetVec4(&scale, 1.0f, 0.8571f, 1.0f)); }
     if (Team_IsMii(emblem) != 0) {
-        u8 away = (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) != 0;
+        u8 away = (gMatch->unk3 ^ gMatch->bottom) != 0;
         image = FileData_LoadTexture(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].image);
         palette = FileData_LoadPalette(madeEmblems_BB0DC[12].file, madeEmblems_BB0DC[12].palette[away]);
             {

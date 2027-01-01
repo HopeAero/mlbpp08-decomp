@@ -38,7 +38,7 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern s32 Success_GetTeamFaceSet(void *);
 
@@ -753,7 +753,7 @@ extern u8 lbl_1_bss_BA58[];
 /* Puts the face of one's own player, with an expression, in a drawing. */
 void SuccessFace_SetPlayerPicture(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern s32 Success_GetTeamFaceSet(void *);
-    s32 i = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC);
+    s32 i = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC);
     s32 r;
     i--;
     Picture_Load(arg1, ((s32 *)lbl_1_data_4B2F8)[i], ((s32 *)(lbl_1_data_4B3F0 + i * 0x140))[arg2 + arg3 * 2]);

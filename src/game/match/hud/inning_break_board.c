@@ -75,7 +75,7 @@ extern "C" s32 Match_GetPlayerForm(void *, s32);
 extern "C" void FormIcon_SetPicture(void *, u8);
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void InningBreakBoard_SetVisible(void *, s32);
 extern void InningBreakBoard_RefreshTeam(void *);
 extern void InningBreakBoard_RefreshBatters(void *);
@@ -361,7 +361,7 @@ static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus on
 extern "C" {
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma push
 #pragma opt_optimizecontrolflow off
 
@@ -386,7 +386,7 @@ extern u8 *gMatch;
 #pragma push
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
@@ -821,7 +821,7 @@ public:
 };
 /* Puts the logo of the team that is going to bat. */
 extern "C" void InningBreakBoard_RefreshTeam(void *arg0) {
-    u8 *p = ((MatchState *)gMatch)->teams[1];
+    u8 *p = gMatch->teams[1];
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
         SeasonTeamCell_SetMatchTeam(((InningBreakBoard *)arg0)->unk314, p);
@@ -844,7 +844,7 @@ extern "C" void InningBreakBoard_RefreshBatters(void *a0) {
     s32 i = 0;
     u8 *p = buf;
     u8 idx;
-    u8 *rec = ((MatchState *)gMatch)->teams[1];
+    u8 *rec = gMatch->teams[1];
     for (; i < 3; i++) {
         *p = rec[5] + i;
         if (*p > 8) {

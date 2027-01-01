@@ -103,7 +103,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 #pragma cplusplus on
 extern "C" {
 /* Message and texture ids of the two result windows (LeagueMatchCard_SetState to LeagueScheduleMatchCard_BuildParts): they start
@@ -124,15 +124,15 @@ static inline u8 conv_28DD8(u32 x) {
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 

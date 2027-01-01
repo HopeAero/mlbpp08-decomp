@@ -70,7 +70,7 @@ extern const f32 lbl_1_rodata_14D08;
 extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 struct fn_1_1C50C8_cls {
     char pad[0x3C];
@@ -626,7 +626,7 @@ u8 lbl_1_data_46A80[68] = { 0x03, 0x3C, 0x00, 0x04, 0x03, 0x00, 0x05, 0x03, 0x00
 /* Tells where on the map a command is done. */
 s32 SuccessMain_GetCommandPlace(u8 *arg0, s32 idx) {
     u16 r = *(u16 *)&((u8 *)gSuccessCommandTable + 0x10)[(idx - 1) * 0x14];
-    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+    if ((u32)(idx - 12) <= 9 && Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
         switch (r) {
         case 1: r = 4; break;
         case 2: r = 5; break;
@@ -1268,7 +1268,7 @@ extern "C" void SuccessMain_UpdateFigure(void *arg0) {
             return;
         }
     }
-    k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
+    k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
     p->tm--;
     if (p->tm <= 0) {
         p->st++;
@@ -1399,7 +1399,7 @@ extern "C" void SuccessMain_UpdateWaitingSign(void *arg0) {
                     p->spr = 0;
                 }
                 p->spr = (V *)SurfBuilder_Create(0x40);
-                k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
+                k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
                 Picture_Load(p->w2, 0x1049, ((s32 *)lbl_1_data_46690)[27]);
                 Pane_SetPosXY(p->w2, 160.0f, 192.0f);
                 p->w2->v10(1);
@@ -2087,7 +2087,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
     extern s32 SuccessMain_HasPlaceEvent(u8 *, s32);
     extern s16 *SuccessMain_GetMiniMapPos(void *, s32);
     extern const f32 lbl_1_rodata_17840;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(arg0 + 0x168);
     s32 idx;
     s32 kind;
@@ -2103,7 +2103,7 @@ extern "C" void SuccessMain_DrawMiniMap(u8 *arg0) {
         if (SuccessMain_IsPlaceOffered(arg0, i)) {
             s16 *pos;
             idx = i;
-            if (i == 12 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+            if (i == 12 && Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
                 idx = 13;
             }
             if (idx != 0) {
@@ -2572,7 +2572,7 @@ extern "C" s32 Success_GetTeamFaceSet(void *);
 /* Starts the picture that announces the next week. */
 extern "C" void SuccessMain_StartWeekPicture(u8 *arg0) {
     arg0[0x33C] = 1;
-    if (Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+    if (Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
         arg0[0x33D] = 1;
     } else {
         arg0[0x33D] = 0;

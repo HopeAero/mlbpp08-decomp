@@ -78,7 +78,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *memset(void *, int, u32);
 extern void *lbl_1_data_1440B0[];
 extern int Match_IsSuccessMode(void);
@@ -248,7 +248,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma cplusplus reset
 
-/* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
+/* The two sides' 40-entry tables in the state at ((u8 *)gMatch), and the entry in use. */
 
 #pragma dont_inline on
 
@@ -631,14 +631,14 @@ extern "C" s32 Match_IsSeasonMode(void);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define P50E6CC (*(u8 **)(gMatch + 0x19ef4))
+#define P50E6CC (*(u8 **)(((u8 *)gMatch) + 0x19ef4))
 
 #undef P50E6CC
 #pragma use_lmw_stmw reset
 
 extern f32 lbl_1_rodata_35918[8];
 
-#define G50E gMatch
+#define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
 #pragma use_lmw_stmw on
 
@@ -952,7 +952,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
     for (i = 0; i < 2; i++) {
         SurfBuilder_AddGroup(self->fieldImages, 0x1040, fieldIds_512624[i]);
     }
-    switch (((MatchState *)gMatch)->outs) {
+    switch (gMatch->outs) {
     case 0:
         place = Layout_GetPlace(0x1040, outPlaceIds_512624[0]);
         SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, outIds_512624[0], place[0], place[1]);
@@ -974,7 +974,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
         break;
     }
     for (base = 1; base < 4; base++) {
-        if ((gMatch + 0x20000 + base * 0x18)[-0x60C8] != 0xFF) {
+        if ((((u8 *)gMatch) + 0x20000 + base * 0x18)[-0x60C8] != 0xFF) {
             place = Layout_GetPlace(0x1040, basePlaceIds_512624[base - 1]);
             SurfBuilder_AddFromFileAt(self->fieldImages, 0x1040, runnerId_512624, place[0], place[1]);
         }
@@ -1066,7 +1066,7 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
                         text[length++] = 3;
                         text[length++] = 0;
                     }
-                    result = (*(Record_512624 **)(gMatch + 0x20000 - 0x60E8))->pieces[n];
+                    result = (*(Record_512624 **)(((u8 *)gMatch) + 0x20000 - 0x60E8))->pieces[n];
                     piece = Text_GetPlateResultWord(record->pieces[n]);
                     for (s32 j = 0; (lbl_1_rodata_14CF4 & piece[j]) != lbl_1_rodata_14CF4; j++) {
                         if (j >= 7) {
@@ -1276,13 +1276,13 @@ s32 MiniMan_HasPinstripes(void *a, s32 x, s32 a3, s32 a4) {
         return 1;
     }
     {
-        u8 *q = (*(O513904 **)(gMatch + 0x20000 - 0x6110))->p894;
+        u8 *q = (*(O513904 **)(((u8 *)gMatch) + 0x20000 - 0x6110))->p894;
         u8 *r;
         if (q == 0) return 0;
         {
             u8 idx = a4 == 0;
             if (a3 != 0) r = q + idx * 10 + 0x1c;
-            else r = (*(O513904 **)(gMatch + 0x20000 - 0x610c))->p894 + idx * 10 + 0x1c;
+            else r = (*(O513904 **)(((u8 *)gMatch) + 0x20000 - 0x610c))->p894 + idx * 10 + 0x1c;
         }
         if (r[4] == 2) return 1;
         return 0;
@@ -1316,9 +1316,9 @@ void QuickPlayScreen_FillPitcherPanel(void *panel, s32 kind) {
         state = ((Match_513AD0 *)gAtBat)->state;
         pitcher = ((Match_513AD0 *)gAtBat)->pitcher;
     } else {
-        batter = *(void **)(gMatch + 0x20000 - 0x6060);
-        state = gMatch + 0x20000 - 0x6068;
-        pitcher = *(void **)(gMatch + 0x20000 - 0x610C);
+        batter = *(void **)(((u8 *)gMatch) + 0x20000 - 0x6060);
+        state = ((u8 *)gMatch) + 0x20000 - 0x6068;
+        pitcher = *(void **)(((u8 *)gMatch) + 0x20000 - 0x610C);
     }
     hand = state[0];
     if (batter != 0 && state != 0 && pitcher != 0) {

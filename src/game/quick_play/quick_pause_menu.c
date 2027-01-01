@@ -67,7 +67,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *memset(void *, int, u32);
 extern void *ListCursor_Destroy(void *, s32);
 extern void *PictureGroup_New(void *);
@@ -235,7 +235,7 @@ extern void *memset(void *, int, unsigned long);
 
 #pragma cplusplus reset
 
-/* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
+/* The two sides' 40-entry tables in the state at ((u8 *)gMatch), and the entry in use. */
 
 #pragma dont_inline on
 
@@ -624,14 +624,14 @@ static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define P50E6CC (*(u8 **)(gMatch + 0x19ef4))
+#define P50E6CC (*(u8 **)(((u8 *)gMatch) + 0x19ef4))
 
 #undef P50E6CC
 #pragma use_lmw_stmw reset
 
 extern f32 lbl_1_rodata_35918[8];
 
-#define G50E gMatch
+#define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
 #pragma use_lmw_stmw on
 
@@ -1267,9 +1267,9 @@ extern "C" void QuickPauseMenu_Open(void *self) {
         }
     }
     InningBoard_Refresh(BOARD_514D30->count);
-    CountPanel_SetStrikes((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->strikes);
-    CountPanel_SetBalls((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->balls);
-    CountPanel_SetOuts((u8 *)BOARD_514D30->balls, (s32)((MatchState *)gMatch)->outs);
+    CountPanel_SetStrikes((u8 *)BOARD_514D30->balls, (s32)gMatch->strikes);
+    CountPanel_SetBalls((u8 *)BOARD_514D30->balls, (s32)gMatch->balls);
+    CountPanel_SetOuts((u8 *)BOARD_514D30->balls, (s32)gMatch->outs);
     CountPanel_SetTime((u8 *)BOARD_514D30->balls, (void *)Match_EstimateLength());
     ListCursor_SetIndex(BOARD_514D30->list, BOARD_514D30->players);
     CursorFrame_SetStill(BOARD_514D30->cursor, 0);

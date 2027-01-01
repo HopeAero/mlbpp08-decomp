@@ -162,17 +162,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -273,7 +273,7 @@ extern s16 Player_GetHomeRuns(void *);
 extern u16 Player_GetBattingAverage(void *);
 extern s16 Player_GetEarnedRunAverage(void *);
 extern void *lbl_1_data_73C80[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PlayerStats_Copy(u16 *__restrict arg0, u16 *__restrict arg1);
 }
 extern "C" void *StatsEditSelectMenu_Create(void *arg0) {
@@ -297,8 +297,8 @@ extern "C" void *StatsEditSelectMenu_Create(void *arg0) {
     }
     self->count = 0;
     for (i = 0; i < 200; i++) {
-        if (Player_IsValidSaved(gMatch + 0xECD0 + i * 0xE4) != 0) {
-            self->players[self->count] = (s32)(gMatch + 0xECD0 + i * 0xE4);
+        if (Player_IsValidSaved(((u8 *)gMatch) + 0xECD0 + i * 0xE4) != 0) {
+            self->players[self->count] = (s32)(((u8 *)gMatch) + 0xECD0 + i * 0xE4);
             self->stats[self->count][0] = Player_GetRunsBattedIn((void *)self->players[self->count]);
             self->stats[self->count][1] = Player_GetHomeRuns((void *)self->players[self->count]);
             self->stats[self->count][2] = Player_GetBattingAverage((void *)self->players[self->count]);

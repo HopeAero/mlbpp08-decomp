@@ -798,7 +798,7 @@ void fn_1_23483C(void) {
     Sound_PostOrder(0x411, 3, 0, 0);
 }
 
-extern u8 *gField;
+extern FieldPlay *gField;
 void Announcer_PlayTrainStart(void *arg0_) {
     s32 arg0 = (s32)arg0_;
     Announcer_Play(arg0, 0x825);
@@ -815,7 +815,7 @@ void Announcer_PlayFireworks(s32 arg0) {
 
 void Announcer_CallHitSign(void *arg0_) {
     s32 arg0 = (s32)arg0_;
-    if (((FieldPlay *)gField)->unkE8 == 0) {
+    if (gField->unkE8 == 0) {
         Announcer_Play(arg0, 0x806);
     } else {
         Announcer_Play(arg0, 0x80C);

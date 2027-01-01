@@ -121,9 +121,9 @@ extern void PlayerCard_SetPlayer(void *, void *);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -312,7 +312,7 @@ static inline f32 mirrorForSide(u8 side, f32 value) {
 
 /* The batter (0) and the runners on each base (1-3). */
 static inline MatchSlot *getBaseSlot(s32 base) {
-    return &((MatchState *)gMatch)->runner[base];
+    return &gMatch->runner[base];
 }
 
 #pragma dont_inline on

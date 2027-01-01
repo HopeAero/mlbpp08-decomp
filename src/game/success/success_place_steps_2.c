@@ -71,7 +71,7 @@ struct V21558C {
 extern u8 lbl_1_bss_BA58[];
 extern u16 lbl_1_bss_93F0;
 extern s16 lbl_1_bss_93F2;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma dont_inline on
 
@@ -271,9 +271,9 @@ void SuccessSaveTask_Update(u8 *p) {
         if (((s32 (*)())fn_1_B8908)(((s32 (*)())Popup_Get)()) == 0) {
             if (((s32 (*)())Popup_IsAccepted)(((s32 (*)())Popup_Get)()) != 0) {
                 ((F *)(lbl_1_bss_BA58 + 0x139))->a = 0;
-                memcpy(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
-                memcpy(*(u8 **)(((MatchState *)gMatch)->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
-                ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8), 8, *(void **)(((MatchState *)gMatch)->unk1A0AC + 0x160), 0x2D68);
+                memcpy(*(void **)(gMatch->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
+                memcpy(*(u8 **)(gMatch->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
+                ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(gMatch->unk1A0AC + 0x9F8), 8, *(void **)(gMatch->unk1A0AC + 0x160), 0x2D68);
                 *(s32 *)(p + 0x38) = 2;
             } else {
                 *(u8 *)&lbl_1_bss_B9B4 = 1;
@@ -282,8 +282,8 @@ void SuccessSaveTask_Update(u8 *p) {
         }
         break;
     case 2:
-        if (((s32 (*)())SavePort_IsBusy)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 0) {
-            if (((s32 (*)())SavePort_GetResult)(*(void **)(((MatchState *)gMatch)->unk1A0AC + 0x9F8)) == 1) {
+        if (((s32 (*)())SavePort_IsBusy)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 0) {
+            if (((s32 (*)())SavePort_GetResult)(*(void **)(gMatch->unk1A0AC + 0x9F8)) == 1) {
                 *(u8 *)&lbl_1_bss_B9B4 = 0;
                 fn_800224D4(p, 1);
             } else {

@@ -32,7 +32,7 @@ void PauseStats_Build(void *, void *);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern s32 Input_GetButtonPicture(s32, s32);
 extern s32 Input_GetControllerType(s32);
@@ -151,7 +151,7 @@ extern "C" void *PauseStats_Create(void *arg0) {
     s32 pitcher;
     UpdateTask_Create(self);
     self->vt = lbl_1_data_10AF8;
-    self->pitching = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    self->pitching = gMatch->unk3 ^ gMatch->bottom;
     StepState_Create(self->chooser);
     self->hand = 0;
     self->pageCount = 0;
@@ -366,23 +366,23 @@ extern "C" void NumberText_SetSymbol(void *, s32);
 void PauseStats_UpdateHidden(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
-    if (((MatchState *)gMatch)->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && ((MatchState *)gMatch)->unk4E == 0) {
+    if (gMatch->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch->unk4E == 0) {
         ((ABD28C *)(self + 0xB80))->v2(1);
         PauseStats_UpdatePlace(self);
-        if (((MatchState *)gMatch)->unk25 == 1) {
+        if (gMatch->unk25 == 1) {
             if (self[0x35] == 0) {
-                NumberText_SetValue((void *)(*(s32 *)(self + 0x250)), (*(u8 **)(gMatch + 0x20000 - 0x6110))[5] + 1, 1, 0);
-                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(gMatch + 0x20000 - 0x60F0));
-                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(gMatch + 0x20000 - 0x60F5));
+                NumberText_SetValue((void *)(*(s32 *)(self + 0x250)), (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110))[5] + 1, 1, 0);
+                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x60F0));
+                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60F5));
                 v = 2;
-                if (((MatchState *)gMatch)->leftBatter == 1) {
+                if (gMatch->leftBatter == 1) {
                     v = 1;
                 }
                 *(s32 *)(self + 0x48) = v;
             } else {
                 NumberText_SetSymbol(*(void **)(self + 0x250), 10);
-                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(gMatch + 0x20000 - 0x6060));
-                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(gMatch + 0x20000 - 0x6065));
+                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6060));
+                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6065));
                 v = 2;
                 if ((*(u8 **)gAtBat)[0x375D8] == 1) {
                     v = 1;
@@ -470,7 +470,7 @@ extern "C" void PauseStats_UpdateShown(void *arg0) {
         self->sliding = 2;
     }
     PauseStats_UpdatePlace(self);
-    if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2 || (((MatchState *)gMatch)->unk22 == 1 && ((MatchState *)gMatch)->unk25 == 0)) {
+    if (gMatch->unk22 == 0 || gMatch->unk22 == 2 || (gMatch->unk22 == 1 && gMatch->unk25 == 0)) {
         self->body.show(0);
         StepState_Set(self->chooser, 0);
     }
@@ -695,7 +695,7 @@ s32 pageNames_BCCAC[20] = {
 /* Writes average, at-bats, hits, home runs and runs batted in of the page in sight. */
 extern "C" void PauseStats_RefreshBatter(void *arg0) {
     Panel_BCCAC *self = (Panel_BCCAC *)arg0;
-    u8 *team = *(u8 **)(gMatch + 0x20000 - 0x6110);
+    u8 *team = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110);
     u8 player = (team + team[5] * 6)[8];
     u32 average = 0;
     u32 second = 0;
@@ -825,7 +825,7 @@ extern "C" void Player_GetSeasonEra(void);
 /* Writes earned run average, strikeouts, wins, losses and saves of the page in sight. */
 extern "C" void PauseStats_RefreshPitcher(void *arg0) {
     Panel_BCCAC *self = (Panel_BCCAC *)arg0;
-    u8 *game = gMatch + 0x20000;
+    u8 *game = ((u8 *)gMatch) + 0x20000;
     u8 *team = *(u8 **)(game - 0x610C);
     u8 player = *(u8 *)(game - 0x6068);
     u32 average = 0;
@@ -998,7 +998,7 @@ void PauseStats_UpdatePlace(void * self_) {
     s32 i;
 
     if (self[0x35] == 0) {
-        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000184);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000184);
         else p = Layout_GetPlace(0x1117, 0x40000174);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000194);
@@ -1006,7 +1006,7 @@ void PauseStats_UpdatePlace(void * self_) {
     }
     Pane_SetPosXY(self + 0x60, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x4000018C);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x4000018C);
         else p = Layout_GetPlace(0x1117, 0x4000017C);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x40000198);
@@ -1014,7 +1014,7 @@ void PauseStats_UpdatePlace(void * self_) {
     }
     Pane_SetPosXY(self + 0x350, p[0], p[1]);
     if (self[0x35] == 0) {
-        if (((MatchState *)gMatch)->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000188);
+        if (gMatch->leftBatter == 1) p = Layout_GetPlace(0x1117, 0x40000188);
         else p = Layout_GetPlace(0x1117, 0x40000178);
     } else {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(0x1117, 0x4000019C);
@@ -1033,10 +1033,10 @@ void PauseStats_UpdatePlace(void * self_) {
     if ((*(u8 **)gAtBat)[0x375D8] == 1) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD78));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD84));
-    } else if (((MatchState *)gMatch)->leftBatter == 1) {
+    } else if (gMatch->leftBatter == 1) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD70));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD7C));
-    } else if (((MatchState *)gMatch)->leftBatter == 0) {
+    } else if (gMatch->leftBatter == 0) {
         Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD74));
         Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD80));
     }
@@ -1109,9 +1109,9 @@ s32 PauseStats_IsAllowed(void) {
             if (((s32 (*)(void))Life_IsPitcher)() != 0 && ((s32 (*)(void *))Season_IsAllStarDay)(((void *(*)(void))Season_GetCalendar)()) != 0) {
                 return 0;
             }
-            if (*(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(gMatch + 0x20000 - 0x60B0) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
-                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(gMatch + 0x20000 - 0x6098) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
-                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(gMatch + 0x20000 - 0x6080) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()) {
+            if (*(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60B0) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
+                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6098) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()
+                && *(u16 *)(*(u8 **)*(u8 **)lbl_1_bss_12068 + *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6080) * 0x2C + 0xF8) != (u16)((s32 (*)(void))Life_GetPlayerId)()) {
                 return 1;
             }
         }

@@ -72,7 +72,7 @@ static inline int Q57C96C_EqVal(const Q57C96C_It *a, u8 *cont, u32 idx) {
 }
 extern void Picture_LoadPalettes(void *, s32, void *);
 void **ModeMatch_InitBase(void **arg0);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 extern s32 lbl_1_bss_12060;
 extern s32 lbl_1_bss_12064;
@@ -416,11 +416,11 @@ void ModeMatch_StoreMatchResult(u8 *arg0) {
     u8 *base;
 
     ModeMatch_GetTeamsBySide(ModeMatch_Get(), &a, &b);
-    p = (u8 *)((MatchState *)gMatch)->unk78;
+    p = (u8 *)gMatch->unk78;
     if (Q57CC68_IsSpecial(arg0, p)) {
         ModeMatch_StoreResult(arg0, (void *)lbl_1_bss_12060, (void *)lbl_1_bss_12064, 2);
     } else {
-        base = gMatch;
+        base = ((u8 *)gMatch);
         q = *(u8 **)(base + 0x7C);
         if (p == 0) {
             p = base + 0x6D8;
@@ -480,11 +480,11 @@ void ModeMatch_GetTeamsBySide(void *arg0, s32 *arg1, s32 *arg2) {
     extern u8 *gGameState;
     u16 v = *(u16 *)(gGameState + 4);
     if (v == 0) {
-        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0x6D8));
-        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0xF74));
+        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + 0x6D8));
+        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + 0xF74));
     } else if (v == 1) {
-        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0x6D8));
-        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(gMatch + 0xF74));
+        *arg1 = MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + 0x6D8));
+        *arg2 = MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + 0xF74));
     }
 }
 #pragma cplusplus on
@@ -568,35 +568,35 @@ extern "C" void ModeMatch_SetupTeams(VObj57D1D8 *self, void *arg1, void *arg2) {
 #pragma cplusplus reset
 
 s32 Match_IsExtraInnings(void) {
-    return ((MatchState *)gMatch)->unk1 < ((MatchState *)gMatch)->inning;
+    return gMatch->unk1 < gMatch->inning;
 }
 
 s32 Match_IsWalkOff(void) {
-    return ((MatchState *)gMatch)->unk59 != 0;
+    return gMatch->unk59 != 0;
 }
 
 s32 Match_GetFirstScoringTeam(void) {
-    u8 idx = ((MatchState *)gMatch)->unk1A122;
+    u8 idx = gMatch->unk1A122;
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
+    return MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + idx * 0x89C + 0x6D8));
 }
 
 s32 Match_GetGoAheadTeam(void) {
-    u8 idx = ((MatchState *)gMatch)->unk1A123;
+    u8 idx = gMatch->unk1A123;
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
+    return MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + idx * 0x89C + 0x6D8));
 }
 
 s32 Match_GetOvertakenTeam(void) {
-    u8 idx = ((MatchState *)gMatch)->unk1A124;
+    u8 idx = gMatch->unk1A124;
     if (idx > 1) {
         return 0x2C;
     }
-    return MatchTeam_GetSeasonTeam((u8 *)(gMatch + idx * 0x89C + 0x6D8));
+    return MatchTeam_GetSeasonTeam((u8 *)(((u8 *)gMatch) + idx * 0x89C + 0x6D8));
 }
 
 u8 fn_1_57D320(void *arg0, s32 arg1) { return 0; }

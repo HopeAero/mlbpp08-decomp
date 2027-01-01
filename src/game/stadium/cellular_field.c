@@ -31,7 +31,7 @@ static inline void RaisePart6F6068(u8 *part, f32 step, f32 limit) {
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_165698[3];
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 #pragma cplusplus on
@@ -106,7 +106,7 @@ void fn_1_6FAD90(void *arg0) {
     Stadium_Build(arg0);
 }
 
-#define G6F (*(G_6FAD94 **)&gMatch)
+#define G6F (*(G_6FAD94 **)&((u8 *)gMatch))
 /* Changes the wind of U.S. Cellular Field (Chicago): any direction, never calm and stronger than elsewhere. */
 void CellularField_ChangeWind(u8 *arg0, s32 arg1) {
     if (G6F->x11 == 0 || arg0[0x794] != 0) {
@@ -195,7 +195,7 @@ extern "C" void CellularField_RunHomeRunShow(VC702330 *self, s32 arg1) {
    field. */
 s32 CellularField_GetHomeRunShow(void *arg0) {
     void *p;
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 6) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 6) {
         p = M2C_FIELD(arg0, void **, 0x6AC);
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;

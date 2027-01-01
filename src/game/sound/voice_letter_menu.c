@@ -50,7 +50,7 @@ __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
     v[3] = 1.0f;
 }
 u16 VoiceLetterMenu_GetKeyAt(void *arg0, int arg1, int arg2);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern void *VoiceLetterMenu_Create(void *, s32, s32);
 #pragma cplusplus on
@@ -97,9 +97,9 @@ extern "C" void *Label_Add(void *, void *, void *);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }

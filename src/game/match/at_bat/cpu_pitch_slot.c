@@ -6,7 +6,7 @@
 #include "engine/gfx/random.h"
 
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 
@@ -47,9 +47,9 @@ extern u32 Player_GetPitchType(void *, u8);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -116,8 +116,8 @@ void CpuPitch_BalanceFastballs(void) {
     u32 away;
     u32 k;
     u8 *obj;
-    obj = ((MatchState *)gMatch)->fielder[0].who;
-    type = ((MatchState *)gMatch)->unk6CF;
+    obj = gMatch->fielder[0].who;
+    type = gMatch->unk6CF;
     home = 0;
     away = 0;
     for (i = 1; i < 13; i++) {
@@ -177,7 +177,7 @@ void CpuPitch_PickSlotByWeight(void) {
     s16 v;
     s32 total = 0;
     s32 k;
-    team = *(u8 **)(gMatch + 0x20000 - 0x6060);
+    team = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6060);
     for (i = 1; i < 0xD; i++) {
         v = ((S262EFC *)gAtBat)->v[i];
         if (!(u8)Player_GetPitchType(team, i)) {

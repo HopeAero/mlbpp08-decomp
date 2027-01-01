@@ -89,7 +89,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *gScoreCard[2];
 extern void __destroy_arr(void *, void *, s32, s32);
 
@@ -259,11 +259,11 @@ void ScoreCard_Start(u8 *self, s32 a, s32 b) {
     *(s32 *)(self + 0xE3C) = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
     *(u8 **)(self + 0xE40) = *(u8 **)((u8 *)lbl_1_bss_12068 + 8);
     *(u8 **)(self + 0xE44) = *(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
-    if (((MatchState *)gMatch)->bottom != 0) {
+    if (gMatch->bottom != 0) {
         *(u16 *)(self + 0xE48) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
         *(u16 *)(self + 0xE4A) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
         *(s32 *)(self + 0xE50) = 1;
-        if (((MatchState *)gMatch)->unk59 != 0) {
+        if (gMatch->unk59 != 0) {
             *(u16 *)(self + 0xE4A) = *(u16 *)(self + 0xE4A) - b;
         }
     } else {
@@ -285,7 +285,7 @@ void ScoreCard_Start(u8 *self, s32 a, s32 b) {
     *(void **)(self + 0x414) = FileData_LoadPalette(0x66F, 0x40040260);
     ((void (*)(u8 *))ScoreCard_BuildLogos)(self);
     ((void (*)(u8 *))ScoreCard_BuildEffects)(self);
-    if (((MatchState *)gMatch)->unk3C8 == 6) {
+    if (gMatch->unk3C8 == 6) {
         ScoreCard_SetOldScore(self, *(u16 *)(self + 0xE48), *(u16 *)(self + 0xE4A));
         ScoreCard_SetNewScore(self, *(u16 *)(self + 0xE48), *(u16 *)(self + 0xE4A));
     }

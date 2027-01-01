@@ -16,7 +16,7 @@ extern const u8 lbl_1_rodata_1EF90[];
 extern u8 *gGameState;
 extern u32 Traits_GetPitcherRole(void *);
 extern s32 CpuSub_IsPitcherOverworked(void *);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 
 
@@ -97,7 +97,7 @@ s32 Match_GetBattingLead(void);
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern s32 Match_GetBattingLead(void);
 
@@ -319,10 +319,10 @@ void CpuSub_PickPitcher(void) {
         CpuSub_RearrangeDefence();
     }
     if (hasPitchersLeft()) {
-        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
+        u32 level = (u32)gMatch->unk1 / 3;
         u8 *team = (u8 *)CpuSub_GetTeam();
         u8 *info = (u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)CpuSub_GetEntryAtPosition(1));
-        s32 inning = ((MatchState *)gMatch)->inning;
+        s32 inning = gMatch->inning;
         s32 lead = Match_GetBattingLead() + 100;
         s32 stat0B;
         s32 stat1F;
@@ -331,7 +331,7 @@ void CpuSub_PickPitcher(void) {
 
         Bases_GetMask();
         stat0B = (*(u8 **)(info + 0x18))[0xB];
-        stat1F = ((MatchState *)gMatch)->unk1F;
+        stat1F = gMatch->unk1F;
         stat04 = *(u16 *)(*(u8 **)(info + 0x18) + 4);
         for (rule = sPitcherChangeRules[level]; rule->positions != 0; rule++) {
             if ((rule->positions & (1 << team[0x887])) == 0) {
@@ -427,7 +427,7 @@ s32 CpuSub_PickReliever(u32 arg0, s32 arg1) {
 #pragma opt_lifetimes off
 #include "common.h"
 //PRAGMA
-extern u32 Traits_GetPitcherRole(void *); extern const u8 lbl_1_rodata_1EFA0[][8]; extern const u8 lbl_1_rodata_1EF90[]; extern s32 CpuSub_IsPitcherOverworked(void *); extern u8 *gGameState; extern u8 *gMatch;
+extern u32 Traits_GetPitcherRole(void *); extern const u8 lbl_1_rodata_1EFA0[][8]; extern const u8 lbl_1_rodata_1EF90[]; extern s32 CpuSub_IsPitcherOverworked(void *); extern u8 *gGameState; extern MatchState *gMatch;
 static inline s32 Apt239(u8 t, u32 j) { return lbl_1_rodata_1EFA0[t][j]; }
 static inline s32 Cond239(void *i) { return lbl_1_rodata_1EF90[((u8 *)i)[3]]; }
 #pragma fp_contract off
@@ -483,7 +483,7 @@ s32 CpuSub_RateReliever(void *info, u32 job, s32 current) {
         }
     } else {
         u32 state = *(u32 *)((u8 *)info + 0x24);
-        if (((state >> 10) & 7) == 2 && ((state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
+        if (((state >> 10) & 7) == 2 && ((state >> 5) & 0x1F) <= gMatch->inning) {
             rating = 0xFFFF;
         }
     }
@@ -574,7 +574,7 @@ s32 CpuSub_IsPitcherOverworked(void *arg) {
 s32 CpuSub_AcceptAlways_23A328(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_23A330(void) {
-    return ((MatchState *)gMatch)->unk1E == 0;
+    return gMatch->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_23A348(void) { return 1; }
@@ -679,7 +679,7 @@ s32 fn_1_23A64C(void) {
         if (!(*entry & 1)) {
             u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
             if (((val >> 10) & 7) == 2) {
-                if (((val >> 5) & 0x1F) + 2 <= ((MatchState *)gMatch)->inning) {
+                if (((val >> 5) & 0x1F) + 2 <= gMatch->inning) {
                     ret = 1;
                     break;
                 }

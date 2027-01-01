@@ -86,7 +86,7 @@ extern s32 lbl_1_data_5A7CC[];
 extern u8 lbl_1_bss_BA58[];
 typedef struct Unk5A510 { s32 unk0; s32 unk4; s32 unk8; const u16 *unkC; } Unk5A510;
 extern Unk5A510 lbl_1_data_5A510[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern const s32 lbl_1_rodata_1A3D0[];
 extern s32 FileLoader_RequestList(void *, void *);
@@ -437,7 +437,7 @@ extern "C" void SuccessPlaceMenu_UpdatePlayer(void *arg0) {
             return;
         }
     }
-    k = Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36;
+    k = Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36;
     p->tm--;
     if (p->tm <= 0) {
         p->st++;
@@ -878,7 +878,7 @@ extern "C" void SuccessPlaceMenu_DrawMap(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         s32 kind;
         idx = i;
-        if (i == 7 && Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
+        if (i == 7 && Success_GetTeamFaceSet((void *)gMatch->unk1A0AC) == 0x36) {
             idx = 8;
         }
         kind = idx != 0 ? 1 : 4;

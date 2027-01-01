@@ -224,17 +224,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1057,7 +1057,7 @@ void *MatchCrew_GetFirstUmpire(void *);
 void *MatchCrew_GetSecondUmpire(void *);
 void *MatchCrew_GetThirdUmpire(void *);
 f32 *FieldScene_GetSpot(s32);
-extern u8 *gField;
+extern FieldPlay *gField;
 }
 /* Starts a motion of the common set from its first frame. */
 inline void startMotion_317E8C(Man_317E8C *self, s32 motion) {
@@ -1074,18 +1074,18 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
     s32 team = 0;
     u8 i;
     if (0 <= index && index <= 8) {
-        team = *(s32 *)(gMatch + 0x19EF4);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF4);
         for (i = 0; i < 40; i++) {
-            if (index == (*(Lineup_317E8C **)(gMatch + 0x19EF4))->e[i].num - 1) {
-                player = (*(Lineup_317E8C **)(gMatch + 0x19EF4))->men[(*(Lineup_317E8C **)(gMatch + 0x19EF4))->e[i].id].player;
+            if (index == (*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->e[i].num - 1) {
+                player = (*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->men[(*(Lineup_317E8C **)(((u8 *)gMatch) + 0x19EF4))->e[i].id].player;
                 break;
             }
         }
     } else if (15 <= index && index <= 18) {
         s32 base = index - 15;
-        if (((FieldPlay *)gField)->runner[base].from == 0) return 0;
-        team = *(s32 *)(gMatch + 0x19EF0);
-        player = *(void **)(gMatch + 0x19F40 + base * 0x18);
+        if (gField->runner[base].from == 0) return 0;
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
+        player = *(void **)(((u8 *)gMatch) + 0x19F40 + base * 0x18);
     }
     s32 kind;
     switch (index) {
@@ -1104,12 +1104,12 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
     case 9:
         kind = 8;
         player = MatchCrew_GetFirstCoach(mgr);
-        team = *(s32 *)(gMatch + 0x19EF0);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
         break;
     case 10:
         kind = 8;
         player = MatchCrew_GetThirdCoach(mgr);
-        team = *(s32 *)(gMatch + 0x19EF0);
+        team = *(s32 *)(((u8 *)gMatch) + 0x19EF0);
         break;
     case 11:
         kind = 6;
@@ -1135,12 +1135,12 @@ extern "C" s32 SceneMan_SetupMember(Man_317E8C *self, s32 index, void *mgr, s32 
         Vec_317E8C pos;
         if (index <= 8) {
             SceneMan_IsWayToDugoutClear(self, index);
-            pos = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.0f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
+            pos = Vec_317E8C(10.26739f * gField->fielder[index].x, 0.0f, 10.26739f * gField->fielder[index].z, 1.0f);
         } else if (index <= 14) {
             Spot_317E8C spot = *(Spot_317E8C *)FieldScene_GetSpot(index);
             pos = Vec_317E8C(*(f32 *)&spot.a, 0.0f, *(f32 *)&spot.b, 1.0f);
         } else if (index <= 18) {
-            pos = Vec_317E8C(10.26739f * *(f32 *)(gField + (index - 15) * 0xAC + 0x2234), 0.0f, 10.26739f * *(f32 *)(gField + (index - 15) * 0xAC + 0x2238), 1.0f);
+            pos = Vec_317E8C(10.26739f * *(f32 *)(((u8 *)gField) + (index - 15) * 0xAC + 0x2234), 0.0f, 10.26739f * *(f32 *)(((u8 *)gField) + (index - 15) * 0xAC + 0x2238), 1.0f);
         }
         Model_SetPosition(self->model, &pos);
     }
@@ -1194,7 +1194,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
         Vec_317E8C from(target.x, 0.5f, 0.0f, 1.0f);
         Vec_317E8C to;
         if (index >= 0) {
-            to = Vec_317E8C(10.26739f * ((FieldPlay *)gField)->fielder[index].x, 0.5f, 10.26739f * ((FieldPlay *)gField)->fielder[index].z, 1.0f);
+            to = Vec_317E8C(10.26739f * gField->fielder[index].x, 0.5f, 10.26739f * gField->fielder[index].z, 1.0f);
         } else {
             to = Vec_317E8C(*(Vec_317E8C *)Model_GetPosition(self->model));
             to.y += 0.5f;
@@ -1207,7 +1207,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
             Plane_MakeFromPoints(&left, &Vec_317E8C(0.0f, 0.0f, 0.0f, 1.0f), &Vec_317E8C(0.0f, 10.0f, 0.0f, 1.0f), &Vec_317E8C(-199.13625f, 0.0f, -199.13625f, 1.0f));
             if (Plane_GetDistance(&to, &right) < 0.0f && Plane_GetDistance(&to, &left) < 0.0f) inside = 1;
             if (!inside && index >= 0) {
-                f32 *at = (f32 *)(gField + index * 0x150 + 0x2C8);
+                f32 *at = (f32 *)(((u8 *)gField) + index * 0x150 + 0x2C8);
                 if (at[0] < 0.0f) {
                     at[0] = at[1];
                 } else {

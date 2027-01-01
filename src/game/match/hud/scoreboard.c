@@ -68,7 +68,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -1088,7 +1088,7 @@ extern "C" void Scoreboard_Build(void *arg0) {
     Picture_SetData(&self->back, SurfBuilder_Build(self->image, 1));
     Screen_AttachNode(&self->ordinal, (void *)&self->back);
     Pane_SetRoot(&self->ordinal, 0);
-    u8 *team[2] = { ((MatchState *)gMatch)->away, ((MatchState *)gMatch)->home };
+    u8 *team[2] = { gMatch->away, gMatch->home };
     if (Match_IsSeasonMode() || Match_IsLeagueMode() || Match_IsLifeMode()) {
         for (i = 0; i < 2; i++) {
             self->teamMark[i] = (Object_AE61C *)TeamLogo_CreateOtherIn(&self->board);

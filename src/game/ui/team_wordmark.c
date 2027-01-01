@@ -22,7 +22,7 @@ extern const u8 lbl_1_rodata_1EFA0[8][8];
 extern const u8 lbl_1_rodata_1EF90[];
 extern u32 Traits_GetPitcherRole(void *);
 extern void *lbl_1_data_63FD8[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_bss_E970[12];
@@ -227,7 +227,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -251,7 +251,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -407,7 +407,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 
 #pragma pop
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 
@@ -645,7 +645,7 @@ typedef struct PinchRunRule {
 /* The runner on a base (slots 1-3; 0xFF when it is empty). */
 static inline u8 runnerIn(s32 base) {
     s32 slot = base + 1;
-    return gMatch[0x19F38 + slot * 0x18];
+    return ((u8 *)gMatch)[0x19F38 + slot * 0x18];
 }
 
 /* CpuSub_IsRunnerSubstitute, for the functions that have it inlined. */

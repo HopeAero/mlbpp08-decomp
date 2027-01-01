@@ -53,7 +53,7 @@ static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern void *PlateGroup_GetPitcher(void *);
 extern void *PlateGroup_GetBatter();
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
@@ -270,7 +270,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -420,7 +420,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -563,7 +563,7 @@ void AtBat_NotifyCatcher(void *arg0);
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
+    if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -835,7 +835,7 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
     v = ((f32 (*)(s32))Anim_GetControllerFrame)(((s32 (*)(s32))PlateGroup_GetPitcherAnim)(((s32 (*)(void *))AtBatScene_GetPlateGroup)(AtBatScene_Get())));
     t = *(u8 *)((u8 *)gAtBat[0] + 0x37584);
     if (t == 1) {
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             return v >= 8.0f;
         }
         return v >= 9.5f;
@@ -844,7 +844,7 @@ u8 Pitcher_HasReachedPickoffFrame(void) {
         return v >= 24.0f;
     }
     if (t == 3) {
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             return v >= 9.5f;
         }
         return v >= 8.0f;
@@ -888,12 +888,12 @@ void AtBat_NotifyPitcher(void *arg0) {
 /* Tells the pitcher how the at-bat ended, so that he celebrates, is annoyed or goes on. */
 void AtBat_NotifyPitcherOfResult(void) {
     if (AtBatScene_Get() != 0) {
-        if (((MatchState *)gMatch)->strikes > 2 && ((MatchState *)gMatch)->outs == 2) {
+        if (gMatch->strikes > 2 && gMatch->outs == 2) {
             if (Match_GetBattingDeficit() >= 0) {
-                u8 *g = gMatch;
+                u8 *g = ((u8 *)gMatch);
                 u8 *h = g + 0x20000;
                 if ((*(u8 **)(h - 0x6110) + g[0])[0x806] == 0 || (*(u8 **)(h - 0x60fc))[0xb] == 0) {
-                    if (Match_GetBattingDeficit() > 0 && ((MatchState *)gMatch)->inning >= ((MatchState *)gMatch)->unk1) {
+                    if (Match_GetBattingDeficit() > 0 && gMatch->inning >= gMatch->unk1) {
                         AtBat_NotifyPitcher((void *)0x16);
                     } else {
                         AtBat_NotifyPitcher((void *)0xa);
@@ -902,7 +902,7 @@ void AtBat_NotifyPitcherOfResult(void) {
                 }
                 return;
             }
-        } else if (((MatchState *)gMatch)->balls == 4
+        } else if (gMatch->balls == 4
                    && ((u8 *)gAtBat[0])[0x37857] == 0
                    && ((u8 *)gAtBat[0])[0x375d7] == 0
                    && ((u8 *)gAtBat[0])[0x37713] != 3) {
@@ -1047,7 +1047,7 @@ void Fielder_PlayIdleGesture(void) {
     (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4))--;
     if (*(s32 *)(P + P[0x75d5] * 0x24 + 0x79c4) == 0) {
         s32 x = Random_GetBelow_8005F600(5);
-        if (((MatchState *)gMatch)->rain != 0) {
+        if (gMatch->rain != 0) {
             if (x < 2) {
                 ((s32 (*)())Fielder_PlayMotionBeforePitch)(P[0x75d5], 0x1ac);
             } else if (x == 2) {

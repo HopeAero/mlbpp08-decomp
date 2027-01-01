@@ -63,7 +63,7 @@ s32 Plane_CrossLine(void *, void *, void *, void *);
 s32 Triangle_CrossSegmentFront(void *, void *, void *, void *);
 void StadiumMesh_MovePlayer(FieldMesh *mesh, FieldBall *ball);
 void StadiumMesh_MoveBall(FieldMesh *mesh, FieldBall *ball, u32 mask);
-extern u8 *gField;
+extern FieldPlay *gField;
 void printf(const char *, ...);
 void Vec_SubtractSelf(FieldVec *, const FieldVec &);
 f32 Vec_Dot2(const FieldVec &, const FieldVec &);
@@ -462,7 +462,7 @@ extern "C" void StadiumMesh_MoveBall(FieldMesh *mesh, FieldBall *ball, u32 mask)
                 tri[2] = Vec4_SetFromVec3(mesh->points[face->c], 1.0f);
                 if (Triangle_CrossSegment(&hit, &here, &end, tri)) {
                     if ((1 << face->group) & mesh->ballSolidMask) {
-                        if (((FieldPlay *)gField)->outOfField == 0 && !Triangle_CrossSegmentFront(&hit, &here, &end, tri)) {
+                        if (gField->outOfField == 0 && !Triangle_CrossSegmentFront(&hit, &here, &end, tri)) {
                             printf("Infield And SameDir!!\n");
                         } else {
                             FieldVec diff = Vec_Subtract(hit, here);
@@ -485,7 +485,7 @@ extern "C" void StadiumMesh_MoveBall(FieldMesh *mesh, FieldBall *ball, u32 mask)
             *near = 0;
         }
     }
-    if (((FieldPlay *)gField)->outOfField != 0 && ball->y + ball->vy < 0.05f && !(hits & 0x40000)) {
+    if (gField->outOfField != 0 && ball->y + ball->vy < 0.05f && !(hits & 0x40000)) {
         FieldVec floor(0.0f, 1.0f, 0.0f, 0.0f);
         if (Plane_CrossSegment(&hit, &here, &end, &floor)) {
             FieldVec diff = Vec_Subtract(hit, here);
@@ -514,7 +514,7 @@ extern "C" void StadiumMesh_MoveBall(FieldMesh *mesh, FieldBall *ball, u32 mask)
             velocity.y *= 0.95f;
             velocity.z *= 0.5f;
             hits = 0x40;
-            ((FieldPlay *)gField)->bounces++;
+            gField->bounces++;
         } else {
             Plane_MakeFromPoints(&normal, newVec(mesh->points[mesh->faces[index].a], 1.0f), newVec(mesh->points[mesh->faces[index].b], 1.0f), newVec(mesh->points[mesh->faces[index].c], 1.0f));
         }
@@ -532,7 +532,7 @@ extern "C" void StadiumMesh_MoveBall(FieldMesh *mesh, FieldBall *ball, u32 mask)
         mesh->tries--;
         StadiumMesh_MoveBall(mesh, ball, all);
     } else {
-        if (((FieldPlay *)gField)->outOfField != 0 && ball->y + ball->vy < 0.05f) {
+        if (gField->outOfField != 0 && ball->y + ball->vy < 0.05f) {
             ground = 1;
         }
         ball->x += ball->vx;

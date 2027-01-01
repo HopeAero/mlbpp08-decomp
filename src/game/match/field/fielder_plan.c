@@ -100,8 +100,8 @@ static inline u8 conv_28DD8(u32 x) {
 extern f32 lbl_1_data_126950[][2];
 extern f32 lbl_1_data_12D9B0;
 extern f32 lbl_1_data_12D9B4;
-extern u8 *gCurrentFielder;
-extern u8 *gMatch;
+extern FieldFielder *gCurrentFielder;
+extern MatchState *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -962,7 +962,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {
@@ -1034,8 +1034,8 @@ typedef struct Match_3B7A7C {
     u16 secondTime;             /* 0x3A6 */
 } Match_3B7A7C;
 #define FIELD_3B7A7C ((FieldPlay *)gField)
-#define MAN_3B7A7C ((FieldFielder *)gCurrentFielder)
-#define MATCH_3B7A7C ((Match_3B7A7C *)gMatch)
+#define MAN_3B7A7C gCurrentFielder
+#define MATCH_3B7A7C ((Match_3B7A7C *)((u8 *)gMatch))
 extern f32 gLegSpeeds[];
 
 #pragma fp_contract off
@@ -1177,8 +1177,8 @@ f32 Fielder_CalcMarginToPath(u32 i) {
 s32 Defense_PickOutfielder(void) {
     V3B820C a, b, d, v, z, o;
     f32 best;
-    Set3B820C(&a, ((MatchState *)gMatch)->path[0].x, 0.0f, ((MatchState *)gMatch)->path[0].z, 1.0f);
-    Set3B820C(&b, ((MatchState *)gMatch)->fallX, 0.0f, ((MatchState *)gMatch)->fallZ, 1.0f);
+    Set3B820C(&a, gMatch->path[0].x, 0.0f, gMatch->path[0].z, 1.0f);
+    Set3B820C(&b, gMatch->fallX, 0.0f, gMatch->fallZ, 1.0f);
     Vec_Subtract(&d, &b, &a);
     Set3B820C(&v, ((FieldPlay *)gField)->fielder[7].x, 0.0f, ((FieldPlay *)gField)->fielder[7].z, 1.0f);
     z.z = 0.0f; z.y = 0.0f; z.x = 0.0f; z.w = 1.0f;
@@ -1355,9 +1355,9 @@ s32 Defense_PickBallChaser(void) {
                 if (MATCH_3B7A7C->path[last].nearest == 5) {
                     first = 5;
                 }
-                if (((MatchState *)gMatch)->runner[2].player != 0xFF) {
+                if (gMatch->runner[2].player != 0xFF) {
                     line = 27;
-                } else if (((MatchState *)gMatch)->runner[1].player == 0xFF && *(u16 *)(gAtBat + 0x3768C) < 7) {
+                } else if (gMatch->runner[1].player == 0xFF && *(u16 *)(gAtBat + 0x3768C) < 7) {
                     line = 25;
                 }
                 if (ANGLE_3B8424 <= -line) {
@@ -1407,7 +1407,7 @@ s32 Defense_PickBallChaser(void) {
             }
         }
     }
-    if (first == 2 && second == 1 && ((MatchState *)gMatch)->runner[3].player != 0xFF) {
+    if (first == 2 && second == 1 && gMatch->runner[3].player != 0xFF) {
         between = 1;
         first = 1;
     }
@@ -1648,9 +1648,9 @@ void Defense_SetBallChaser(s32 who) {
 void Defense_PrepareForHit(void) {
     u32 i;
     for (i = 0; i < 31; i++) {
-        gMatch[i * 0x10 + 0xBC] = Near3B8F40(((MatchState *)gMatch)->path[i].x, ((MatchState *)gMatch)->path[i].z);
+        ((u8 *)gMatch)[i * 0x10 + 0xBC] = Near3B8F40(gMatch->path[i].x, gMatch->path[i].z);
     }
-    ((FieldPlay *)gField)->nearNumber = Near3B8F40(((MatchState *)gMatch)->fallX, ((MatchState *)gMatch)->fallZ);
+    ((FieldPlay *)gField)->nearNumber = Near3B8F40(gMatch->fallX, gMatch->fallZ);
     *(s32 *)(gField + 0x4C) = Defense_PickBallChaser();
 }
 
@@ -1702,7 +1702,7 @@ void Defense_GiveIdleOrders(void) {
     s32 i;
     if (((FieldPlay *)gField)->inningOver == 0) {
         ((FieldPlay *)gField)->nearGap = 0.0f;
-        ((FieldPlay *)gField)->nearNumber = ((FieldFielder *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->nearNumber = gCurrentFielder->number;
         for (i = 0; i < 9; i++) {
             Fielder_ReturnToPosition(i);
         }
@@ -1715,7 +1715,7 @@ void Defense_GiveIdleOrders(void) {
 void Defense_GiveStealOrders(void) {
     u32 i;
     Defense_SetBallChaser(1);
-    if (((MatchState *)gMatch)->runner[2].player != 0xFF) {
+    if (gMatch->runner[2].player != 0xFF) {
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_popRunnerOn_3B7A7C);
         }
@@ -1730,7 +1730,7 @@ void Defense_GiveStealOrders(void) {
 void Defense_GivePickoffOrders(void) {
     u32 i;
     Defense_SetBallChaser(0);
-    if (((MatchState *)gMatch)->unk60 != 0) {
+    if (gMatch->unk60 != 0) {
         for (i = 0; i < 9; i++) {
             Fielder_SetOrder(i, s_popNoRunner_3B7A7C);
         }
@@ -1930,7 +1930,7 @@ void Defense_ReleaseSpareFielders(void) {
     s32 i;
     if (((FieldPlay *)gField)->inningOver == 0) {
         ((FieldPlay *)gField)->nearGap = 0.0f;
-        ((FieldPlay *)gField)->nearNumber = ((FieldFielder *)gCurrentFielder)->number;
+        ((FieldPlay *)gField)->nearNumber = gCurrentFielder->number;
         for (i = 0; i < 9; i++) {
             Fielder_ReturnToPosition(i);
         }

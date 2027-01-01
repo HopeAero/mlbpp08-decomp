@@ -77,7 +77,7 @@ extern void *PlayerRankingsMenu_Create(void *, s32, s32);
 class Obj3A1D74 { public: virtual void vf08(s32); };
 #pragma cplusplus reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 
 extern void Pane_SetPos(void *, void *);
@@ -749,7 +749,7 @@ s32 League_GetMatchClincher(void) {
     void *TeamIdList_Destroy(register void *arg0, register int arg1);
     void *TeamIdList_Create(void *arg0);
     s32 LeagueTeam_GetGamesLeft();
-    MatchState *g = (MatchState *)gMatch;
+    MatchState *g = (MatchState *)((u8 *)gMatch);
     s32 n;
     Ent3A1620 *p;
 
@@ -794,7 +794,7 @@ s32 League_GetMatchClincher(void) {
             s32 k;
 
             for (k = 0; k < 2; k++) {
-                if (*(s32 *)TeamIdListIter_GetItem(&it) == ((MatchState *)gMatch)->teamData[k].seasonTeam) {
+                if (*(s32 *)TeamIdListIter_GetItem(&it) == gMatch->teamData[k].seasonTeam) {
                     n++;
                     break;
                 }

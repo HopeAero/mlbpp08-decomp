@@ -50,7 +50,7 @@ extern const f32 lbl_1_rodata_51D8[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *lbl_1_data_9420[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PitchChart_AttachTo(void *, void *);
 void PitchCount_Build(void *, void *);
 void PitchCount_Show(void *, s32);
@@ -169,7 +169,7 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     s32 pitch;
     u16 u;
     Surf_SetQuadCount(self->quads, 0);
-    if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 0xF) != 1 && ((MatchState *)gMatch)->unk21 == 0) {
+    if (*(s8 *)(*(u8 **)(gMatch->teams[1] + 0x890) + 0xF) != 1 && gMatch->unk21 == 0) {
         if (*(s32 *)(gAtBat + 0x377F8) & 0xF800) {
             return;
         }
@@ -178,7 +178,7 @@ void PitchName_Refresh(NameLabel_8930C *self) {
     if (gAtBat[0x37732] != 0) {
         name = s_defaultName_8930C;
     } else if ((u8)pitch == 0x1C || (u8)pitch == 0x1A) {
-        name = (s8 *)(*(u8 **)(*(u8 **)&gMatch + 0x19FA0) + 0xB5);
+        name = (s8 *)(*(u8 **)(*(u8 **)&((u8 *)gMatch) + 0x19FA0) + 0xB5);
     } else if ((u8)pitch == 1 || (u8)pitch == 0x1B) {
         if (*(s8 *)Text_GetLanguage() == 0) {
             name = (s8 *)fn_1_295A28(1);
@@ -345,8 +345,8 @@ void PitchCount_UpdatePlace(u8 *arg0) {
         Pane_SetX(arg0 + 0x40, ((PitchCount *)arg0)->unk14C);
         Pane_SetY(arg0 + 0x40, ((PitchCount *)arg0)->unk154);
     } else {
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x14C));
-        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + ((MatchState *)gMatch)->leftBatter * 4 + 0x154));
+        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x14C));
+        Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x154));
     }
 }
 
@@ -357,16 +357,16 @@ extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
     ((VCallObj96324 *)(self + 0x40))->vf10();
     if (arg1 != 0) {
         {
-            u32 v = *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4);
+            u32 v = *(u16 *)(gMatch->fielder[0].record + 4);
             NumberText_SetValue(*(void **)(self + 0x140), v > 999 ? 999 : v, 1, 0);
         }
         {
-            u8 *p = ((MatchState *)gMatch)->fielder[0].record;
+            u8 *p = gMatch->fielder[0].record;
             u32 v = *(u16 *)(p + 4) >= *(u16 *)(p + 6) ? (u32)(*(u16 *)(p + 4) - *(u16 *)(p + 6)) : (u32)*(u16 *)(p + 4);
             NumberText_SetValue(*(void **)(self + 0x144), v > 999 ? 999 : v, 1, 0);
         }
         {
-            u32 v = *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 6);
+            u32 v = *(u16 *)(gMatch->fielder[0].record + 6);
             NumberText_SetValue(*(void **)(self + 0x148), v > 999 ? 999 : v, 1, 0);
         }
     }
@@ -393,7 +393,7 @@ void PitchCount_Build(void * self_, void * arg1_) {
     f32 c[4] __attribute__((aligned(16)));
     s16 *v;
     if (Match_IsPracticeMode() || SuccessMatch_IsSpecialNow() || Match_IsHomeRunMode()) return;
-    if (*(s32 *)(gMatch + 0x19FAC) == 0) return;
+    if (*(s32 *)(((u8 *)gMatch) + 0x19FAC) == 0) return;
     Math_SetFourOnes(c);
     self->res = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->res, 0x78, 0x4000A3A0);
@@ -410,8 +410,8 @@ void PitchCount_Build(void * self_, void * arg1_) {
     v = Layout_GetPlace(0x78, 0x40006608);
     self->x[1] = v[0];
     self->y[1] = v[1];
-    Pane_SetX(self->obj, self->x[((MatchState *)gMatch)->leftBatter]);
-    Pane_SetY(self->obj, self->y[((MatchState *)gMatch)->leftBatter]);
+    Pane_SetX(self->obj, self->x[gMatch->leftBatter]);
+    Pane_SetY(self->obj, self->y[gMatch->leftBatter]);
     self->p140 = NumberText_Create(self->obj, 2, 3);
     Pane_SetRoot(self->p140, 0);
     ((s32 (*)())NumberText_SetAlign)(self->p140, 1);
