@@ -3416,7 +3416,7 @@ u16 fn_1_2B8F9C(int arg0) {
     } else {
         p = (void *)((MatchState *)gMatch)->teams[1];
     }
-    return Lineup_GetRelieverCount(fn_1_2B8F7C(p)) + Lineup_GetFirstReliever(fn_1_2B8F7C(p));
+    return Lineup_GetFirstReliever(fn_1_2B8F7C(p)) + Lineup_GetRelieverCount(fn_1_2B8F7C(p));
 }
 
 u8 fn_1_2B9024(int arg0) {

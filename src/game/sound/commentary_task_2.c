@@ -988,7 +988,7 @@ s32 CommentaryFacts_WonTitle(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
-void CommentaryFacts_WonWinsTitle(void *arg0, void *arg1) { CommentaryFacts_WonTitle(arg0, arg1, 4); }
+void CommentaryFacts_WonWinsTitle(void *arg0, void *arg1) { CommentaryFacts_WonAward(arg0, arg1, 4); }
 
 void CommentaryFacts_WonWinsTitle_269218(void *arg0, void *arg1) { CommentaryFacts_WonTitle(arg0, arg1, 4); }
 

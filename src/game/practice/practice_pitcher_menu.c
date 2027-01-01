@@ -1950,7 +1950,7 @@ extern "C" void PracticePitcherMenu_FillPitchers(Screen2980 *self, s32 team, s32
         ListCursor_SetScrollByLine(self->menus[0], 1);
         if (self->scrollBar != 0) {
             ScrollBar_SetCount(self->scrollBar, ListCursor_CountRows(self->menus[0], 0));
-            ScrollBar_SetPosition(self->scrollBar, ListCursor_GetVisibleRows(self->menus[0]) + ListCursor_GetFirstRow(self->menus[0]) - 1, 0);
+            ScrollBar_SetPosition(self->scrollBar, ListCursor_GetFirstRow(self->menus[0]) + ListCursor_GetVisibleRows(self->menus[0]) - 1, 0);
         }
     } else {
         ListCursor_SetScrollByLine(self->menus[0], 0);

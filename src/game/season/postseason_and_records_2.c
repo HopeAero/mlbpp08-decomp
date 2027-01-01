@@ -3345,7 +3345,7 @@ void Roster_ClearFreeIds(void);
 void Roster_ResetFreeIds(void) { Roster_ClearFreeIds(); }
 void Roster_ClearFreeIds(void) {
     extern void fn_1_130B8(void);
-    fn_1_130B8();
+    fn_1_4C36EC();
 }
 
 #pragma use_lmw_stmw on

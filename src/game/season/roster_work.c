@@ -791,7 +791,7 @@ void RosterWork_StepChooseMajors(void *arg0) {
         *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_15099C);
     } else {
         MajorsPicker_Create(buf);
-        MajorsPicker_Run(buf);
+        MajorsPicker_ChooseMajors(buf);
         *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1509A8);
         MajorsPicker_Destroy(buf, -1);
     }

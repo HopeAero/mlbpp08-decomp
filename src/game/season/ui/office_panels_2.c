@@ -323,8 +323,9 @@ void OfficeActions_MoveActionLeft(void *arg0) {
 }
 
 /* Opens a secondary list for office actions that have more choices. */
+extern s32 *OfficeActionList_GetStoredAction(void *, u32);
 void OfficeActions_OpenActionSubmenu(u8 *arg0) {
-    s32 v = *OfficeActionList_GetMainAction(arg0 + 0x120, ListCursor_GetIndex(arg0 + 0x48));
+    s32 v = *OfficeActionList_GetStoredAction(arg0 + 0x120, ListCursor_GetIndex(arg0 + 0x48));
     if (lbl_1_bss_22A88[0] == 0 && (v == 5 || v == 10 || v == 18 || v == 27)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1007);
         OfficeActions_SetSubmenuOpen(arg0, 1);

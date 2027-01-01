@@ -995,7 +995,7 @@ extern "C" void CardAlbumMenu_Update(Album_4E62E4 *self) {
 
 extern s32 *CardEntryList_FindEntry(void *, u32);
 s32 *CardEntryList_GetAt(void *arg0, s32 arg1) {
-    return CardEntryList_FindEntry(arg0, arg1);
+    return CardEntryList_GetAt(arg0, arg1);
 }
 
 int CardEntryList_ReadCount(int *);

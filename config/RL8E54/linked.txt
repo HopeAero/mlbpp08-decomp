@@ -473,6 +473,7 @@ game/practice/practice_batter_menu.c
 game/practice/practice_defense_menu.c
 game/practice/practice_menu.c
 game/practice/practice_order_menu.c
+game/practice/practice_pitcher_menu.c
 game/practice/practice_pitching_menu.c
 game/practice/practice_rules_menu.c
 game/practice/practice_team_menu.c
@@ -599,6 +600,7 @@ game/season/performance_score.c
 game/season/player_pool_shared.c
 game/season/player_search.c
 game/season/roster_and_period_stats.c
+game/season/roster_work.c
 game/season/roster_work_2.c
 game/season/salary_by_performance_init.c
 game/season/salary_by_value_init.c
@@ -657,6 +659,7 @@ game/season/ui/match_display_counter.c
 game/season/ui/offer_dialog.c
 game/season/ui/office_balloon_init.c
 game/season/ui/office_panels.c
+game/season/ui/office_panels_2.c
 game/season/ui/office_panels_3.c
 game/season/ui/passing_picture.c
 game/season/ui/passing_picture_2.c
@@ -736,6 +739,7 @@ game/season/ui/trade_report_list.c
 game/season/ui/travel_map.c
 game/season/ui/unsigned_players_panel.c
 game/sound/commentary_task.c
+game/sound/commentary_task_2.c
 game/sound/voice_letter_menu.c
 game/sound/voice_search_menu.c
 game/stadium/cellular_field.c
