@@ -1,4 +1,4 @@
-/* Functions from 0x006912E8 to 0x006996F8 of ovl_main, found by decomp-toolkit. */
+/* The graph of the money of a team: two bands, one for each colour. */
 #include "common.h"
 #include "game/season/types.h"
 #include "game/screen.h"
@@ -18,204 +18,6 @@
 #include "game/ui/label_and_slides.h"
 #include "game/season/season_dates.h"
 
-#pragma cplusplus on
-inline void operator delete(void *p) { Memory_Delete(p); }
-#pragma cplusplus reset
-
-extern void* lbl_1_bss_22AB8[];
-extern void *ArrangeExportTask_New(void);
-static inline void *Slot_GetOrCreate(void **slot) {
-    if (*slot == 0) {
-        return ArrangeExportTask_New();
-    }
-    return *slot;
-}
-#pragma optimize_for_size on
-
-#pragma dont_inline on
-
-#pragma optimize_for_size off
-
-#pragma optimize_for_size reset
-
-#pragma dont_inline reset
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma fp_contract off
-
-#pragma fp_contract reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma push
-#pragma optimization_level 2
-#pragma opt_propagation off
-
-#pragma pop
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline off
-#pragma inline_depth(8)
-typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
-#pragma cplusplus on
-static inline void v2_6952B0(void *o, s32 a) { ((A6952B0 *)o)->m2(a); }
-static inline void v13_6952B0(void *o, f32 *v) { ((A6952B0 *)o)->m13(v[0], v[1]); }
-#pragma cplusplus reset
-
-#pragma inline_depth(smart)
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#define RET628 void *
-#define RETURN628 return arg0;
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-static void fn_1_6972D8_old(void) {
-    if (lbl_1_bss_22AB8[0] != 0) {
-        goto done;
-    }
-    {
-        void *p = Memory_New(0x1C);
-        if (p != 0) {
-            p = SeasonSceneQueue_Create(p);
-        }
-        lbl_1_bss_22AB8[0] = p;
-    }
-done:
-    return;
-}
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-/* what the week talk is about: depends on the day and on the kind of season */
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma opt_strength_reduction reset
-#pragma opt_common_subs reset
-#pragma optimize_for_size reset
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
 extern void *lbl_1_data_15F590[];
 #pragma cplusplus on
 class VObj6993A8 { public:
@@ -224,45 +26,24 @@ class VObj6993A8 { public:
     virtual void vf38(); virtual void vf3C();
 };
 #pragma cplusplus reset
-extern s32 Season_IsSpringTraining(void *);
-
-/* Half price or one and a half times the price, depending on the current mode. */
-static inline s32 ScalePriceByMode(s32 price) {
-    s32 percent = 100;
-    if (Season_IsSpringTraining(Season_GetCalendar()) != 0) {
-        percent = 50;
-    } else if (Season_IsPostseason(Season_GetCalendar()) != 0) {
-        percent = 150;
+#pragma cplusplus on
+/* A colour. Its constructor reads the 50 and does not use it: written like this, as a template, the compiler leaves the
+   number where the original has it, after the ones of the start-up. What it was for is not known. */
+template <class T>
+struct ColorOf {
+    static const T unusedHalf;
+    T v[4];
+    ColorOf(T r, T g, T b, T a) {
+        T half = unusedHalf;
+        v[0] = r;
+        v[1] = g;
+        v[2] = b;
+        v[3] = a;
     }
-    if (percent == 100) {
-        return price;
-    }
-    return price * percent / 100;
-}
+};
 
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma optimize_for_size on
-#pragma cplusplus on
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma cplusplus reset
-#pragma optimize_for_size reset
-#pragma opt_strength_reduction reset
-#pragma opt_common_subs reset
-
-#pragma cplusplus on
+template <class T>
+const T ColorOf<T>::unusedHalf = (T)50.0f;
 
 extern "C" void *fn_1_6993A8(void *arg0) {
     void *p = Memory_New(0x100);
@@ -294,9 +75,7 @@ extern "C" void *fn_1_6993A8(void *arg0) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma inline_max_size(2000)
-extern "C" {
-}
-extern "C" u8 lbl_1_bss_22AC0[];
+extern "C" ColorOf<f32> lbl_1_bss_22AC0[2];
 extern "C" f32 lbl_1_data_15F588[2];
 struct Vec699454 {
     f32 x, y, z, w;
@@ -329,7 +108,7 @@ extern "C" void fn_1_699454(Self699454 *self) {
         tex = PolygonList_New(1, 0);
         self->tex[i] = tex;
         Obj699454 obj;
-        u8 *p = lbl_1_bss_22AC0 + i * 16;
+        f32 *p = lbl_1_bss_22AC0[i].v;
         Polygon_SetColors(&obj, p, p, p, p);
         Polygon_CalcNormal(&obj);
         Polygon_SetCorners(&obj, &Vec699454(-50.0f, 50.0f, 0.0f, 1.0f), &Vec699454(-50.0f, -50.0f, 0.0f, 1.0f),
@@ -356,10 +135,21 @@ extern "C" void fn_1_699454(Self699454 *self) {
 #pragma opt_common_subs reset
 #pragma ppc_iro_level reset
 
+#pragma cplusplus on
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-const f32 lbl_1_rodata_421B8[6] = { 0.5f, 100.0f, 0.101960786f, 0.5411765f, 0.1882353f, 50.0f };
+
+/* Nothing reads these two numbers. */
+#pragma force_active on
+extern "C" const f32 lbl_1_rodata_421B8[2] = { 0.5f, 100.0f };
+#pragma force_active reset
+
+/* The colours of the two bands. */
+ColorOf<f32> lbl_1_bss_22AC0[2] = {
+    ColorOf<f32>(0.101960786f, 0.5411765f, 0.0f, 1.0f), ColorOf<f32>(0.1882353f, 1.0f, 0.0f, 1.0f)
+};
+
 f32 lbl_1_data_15F588[2] = { 2.0f, 4.0f };
 void *lbl_1_data_15F590[16] = {
     0, 0, (void *)fn_1_6992A8, (void *)Pane_TryCast, (void *)Node_SetVisible, (void *)Pane_Draw, (void *)Pane_Update,

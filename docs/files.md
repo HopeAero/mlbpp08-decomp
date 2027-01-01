@@ -39,7 +39,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`league`](#league) | League mode: setup, schedule, tables, records and playoffs | 27 |
 | [`season`](#season) | Season mode: calendar, trades, contracts, growth | 81 |
 | [`season/menu`](#seasonmenu) | Season mode: screens | 73 |
-| [`season/ui`](#seasonui) | Season mode: panels and lists | 128 |
+| [`season/ui`](#seasonui) | Season mode: panels and lists | 127 |
 
 ## match
 
@@ -1400,7 +1400,6 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`office_panels_3.c`](../src/game/season/ui/office_panels_3.c) | `0x694114` | `OfficeCalendarActionMap`, `OfficeCalendarActionIcons` |
 | [`office_panels_4.c`](../src/game/season/ui/office_panels_4.c) | `0x694E90` | `OfficeStandingsWidgetList`, `OfficeStandingsValueList`, `OfficeDivisionStandings` |
 | [`finance_graph_2.c`](../src/game/season/ui/finance_graph_2.c) | `0x6993A8` | - |
-| [`finance_graph_3.c`](../src/game/season/ui/finance_graph_3.c) | `0x6996F8` | - |
 | [`finance_graph.c`](../src/game/season/ui/finance_graph.c) | `0x699740` | - |
 | [`growth_panel.c`](../src/game/season/ui/growth_panel.c) | `0x6A0CD8` | `SeasonPostseasonCheck`, `GrowthPanel`, `PlayerRatingDisplayHolder`, `SeasonPlayerTables`, `SeasonBracket` |
 | [`bonus_mark_effect.c`](../src/game/season/ui/bonus_mark_effect.c) | `0x6A2024` | `BonusMarkEffect`, `BonusMarkList`, `Math`, `MatchBonusList` |

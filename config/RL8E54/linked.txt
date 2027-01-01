@@ -699,6 +699,7 @@ game/season/club_setup.c
 game/season/condition_and_rotation.c
 game/season/condition_and_rotation_2.c
 game/season/condition_pool.c
+game/season/condition_pool_init.c
 game/season/contract.c
 game/season/contract_offers.c
 game/season/day_simulator.c
@@ -864,7 +865,7 @@ game/season/ui/dream_draft_window.c
 game/season/ui/dream_draft_window_2.c
 game/season/ui/drifting_team_mark.c
 game/season/ui/finance_graph.c
-game/season/ui/finance_graph_3.c
+game/season/ui/finance_graph_2.c
 game/season/ui/game_score_line.c
 game/season/ui/growth_panel.c
 game/season/ui/growth_row_group.c
