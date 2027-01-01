@@ -51,7 +51,7 @@ static inline void E592C_Free(void **slot) {
     }
     *slot = 0;
 }
-extern void FileLoader_ReleaseList(void *, s32);
+extern void FileLoader_ReleaseList(void *, sptr);
 const u32 lbl_1_rodata_E3D0[] = { FILE_env_common, FILE_env_menu_common, FILE_env_mlb_pointget, 0 };
 void *PointsScreen_Create(void *);
 typedef struct E3564_Entry {
@@ -1292,7 +1292,7 @@ s32 *File_DestroyRequest(s32 *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void FileLoader_RequestList(void *, s32);
+extern void FileLoader_RequestList(void *, sptr);
 /* Asks for a list of files to be loaded and remembers which list it was. */
 void File_RequestList(s32 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;

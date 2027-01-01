@@ -8,20 +8,20 @@
 extern "C" {
 #endif
 
-s32 AnimTrack18_UseKey(void *, u8 *);
-s32 AnimTrack18_GetKey(void *, s32);
-s32 AnimTrack30_UseKey(void *, s32);
-s32 AnimTrack30_GetKey(void *, s32);
-s32 AnimTrack14_UseKey(void *, s32 *);
-s32 AnimTrack14_GetKey(void *, s32);
-s32 AnimTrack2C_UseKey(void *, s32);
-s32 AnimTrack2C_GetKey(void *, s32);
+sptr AnimTrack18_UseKey(void *, u8 *);
+sptr AnimTrack18_GetKey(void *, s32);
+sptr AnimTrack30_UseKey(void *, sptr);
+sptr AnimTrack30_GetKey(void *, s32);
+sptr AnimTrack14_UseKey(void *, s32 *);
+sptr AnimTrack14_GetKey(void *, s32);
+sptr AnimTrack2C_UseKey(void *, sptr);
+sptr AnimTrack2C_GetKey(void *, s32);
 s32 Shape_GetMeshCount(void *);
-s32 DiscCheck_Start(void);
-s32 Display_GetNode(void);
+sptr DiscCheck_Start(void);
+sptr Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
 s32 Shape_CopyUVs(void *);
-void Display_Update(s32);
+void Display_Update(sptr);
 
 #ifdef __cplusplus
 }

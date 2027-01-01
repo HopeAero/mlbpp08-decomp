@@ -366,7 +366,7 @@ extern "C" void SeasonHelpRow_SetTitle(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-s32 Picture_GetData(void *arg0);
+sptr Picture_GetData(void *arg0);
 s32 SeasonHelpRow_GetPicture(void *arg0) {
     return Picture_GetData(M2C_FIELD(arg0, void **, 0x100));
 }

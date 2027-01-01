@@ -2856,7 +2856,7 @@ s32 League_IsSetupScene(void) {
 #pragma cplusplus on
 struct V39158C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 vf14(s32); };
 extern "C" s32 Input_IsAcceptPressed(s32);
-extern "C" void **PadManager_GetMergedPad(s32, s32);
+extern "C" void **PadManager_GetMergedPad(sptr, s32);
 extern "C" void **PadManager_GetGcPad(s32, s32);
 extern "C" s32 MergedPad_IsGcPadConnected(void *);
 extern "C" s32 MergedPad_GetDeviceKind(void *);

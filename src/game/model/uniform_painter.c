@@ -103,15 +103,15 @@ void UniformCanvas_Reset(void *);
 extern s32 gGraphics;
 extern void *sCanvas;
 extern const f32 lbl_8031BDE8;
-s32 Gfx_GetTextures(s32);
+s32 Gfx_GetTextures(sptr);
 void TexSet_LoadImage(void *, void *, s32);
 void TexSet_InvalidateImage(void *, void *);
 u8 Gfx_GetAlphaUpdate(void *);
 void Gfx_SetAlphaUpdate(void *, u8);
 void Gfx_SetBlendType(void *, s32);
-void Gfx_SetAlphaCompare(s32, s32, s32, s32, s32, s32);
+void Gfx_SetAlphaCompare(sptr, s32, s32, s32, s32, s32);
 /* place, depth, part of the picture, colour */
-void Gfx_DrawTexelRect(s32, f32 *, f32, f32 *, f32 *, s32);
+void Gfx_DrawTexelRect(sptr, f32 *, f32, f32 *, f32 *, s32);
 void *memset(void *, int, unsigned long);
 
 static inline void DrawQuad158110(f32 *pos, f32 *uv)
@@ -224,7 +224,7 @@ struct View156C98 { u32 v[6]; };
 struct Color156C98 { f32 x, y, z, w; Color156C98(const Color156C98 &o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
 struct Rect156C98 { s32 x, y, w, h; Rect156C98() {} Rect156C98(const Rect156C98 &o) { x = o.x; y = o.y; w = o.w; h = o.h; } };
 extern "C" {
-s32 Gfx_GetViewport(s32);
+s32 Gfx_GetViewport(sptr);
 u8 Gfx_GetZCompare(void *);
 u8 Gfx_GetZUpdate(void *);
 s32 Gfx_GetAlphaComp0(void *);
@@ -233,11 +233,11 @@ s32 Gfx_GetAlphaOp(void *);
 s32 Gfx_GetAlphaComp1(void *);
 u8 Gfx_GetAlphaRef1(void *);
 s32 Gfx_IsLightingOn(void *);
-s32 Gfx_IsFogEnabled(s32);
-s32 Gfx_GetTevColor(s32);
+s32 Gfx_IsFogEnabled(sptr);
+s32 Gfx_GetTevColor(sptr);
 u8 Gfx_GetCopyAntiAlias(void *);
 u8 Gfx_GetCopyVertFilter(void *);
-s32 Gfx_GetScissor(s32);
+s32 Gfx_GetScissor(sptr);
 void Gfx_SetScreenCamera(void *);
 void Gfx_SetZCompare(void *, u8);
 void Gfx_SetLighting(void *, s32);

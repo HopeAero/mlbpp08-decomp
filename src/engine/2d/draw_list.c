@@ -44,7 +44,7 @@ extern void (*gDrawListPassFuncs[32])(void *);
 extern s32 gDrawListNodeCount;
 extern DrawListNode *gDrawListNodes;
 void DrawListNode_Init(void *);
-int DrawListNode_Destroy(int, int);
+sptr DrawListNode_Destroy(sptr, int);
 static inline void ClearNodes(void) {
     s32 n;
     DrawListNode *p;
@@ -219,7 +219,7 @@ void DrawList_SetDepthRange(f32 farg0, f32 farg1) {
 const f32 lbl_8031BC60[1] = { 2.0f };
 const f32 lbl_8031BC64[1] = { 0.001f };
 
-void DrawList_SetAddFunc(s32 arg0) {
+void DrawList_SetAddFunc(sptr arg0) {
     extern void (*gDrawListAddFunc)(void *, void *);
     gDrawListAddFunc = (void (*)(void *, void *))arg0;
 }
@@ -488,7 +488,7 @@ void DrawListNode_Init(void *arg0) {
     ((DrawListNode *)arg0)->item = 0;
 }
 
-int DrawListNode_Destroy(int arg0, int arg1) {
+sptr DrawListNode_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

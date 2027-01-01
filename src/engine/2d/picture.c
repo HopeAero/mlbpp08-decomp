@@ -70,7 +70,7 @@ static inline int IsCompressed(void *data)
 }
 
 
-static inline void *LoadTexList(s32 heap, s32 data)
+static inline void *LoadTexList(s32 heap, sptr data)
 {
     u32 *obj = FileData_GetAddress(heap, data);
     u32 n;
@@ -89,7 +89,7 @@ static inline void *LoadTexList(s32 heap, s32 data)
     return obj;
 }
 
-static inline void *LoadPalList(s32 heap, s32 data)
+static inline void *LoadPalList(s32 heap, sptr data)
 {
     u32 *obj = FileData_GetAddress(heap, data);
     u32 n;
@@ -112,13 +112,13 @@ void *Pane_Create(void *);
 void *Pane_Destroy(void *, s32);
 int Pane_TryCast(int, void *, int *);
 #pragma use_lmw_stmw on
-void *Picture_ResolveData(s32 file, u32 offset) {
+void *Picture_ResolveData(s32 file, uptr offset) {
     PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     if (obj != NULL) {
-        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
-        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
-        obj->textures = (PictureList *)LoadTexList(file, (s32)obj->textures);
-        obj->palettes = (PictureList *)LoadPalList(file, (s32)obj->palettes);
+        obj->name = (char *)FileData_GetAddress(file, (sptr)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (sptr)obj->parts);
+        obj->textures = (PictureList *)LoadTexList(file, (sptr)obj->textures);
+        obj->palettes = (PictureList *)LoadPalList(file, (sptr)obj->palettes);
     }
     return obj;
 }
@@ -169,27 +169,27 @@ s16 *Layout_GetArea(s32 file, s32 offset) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-static inline void *LoadPartTextures(s32 heap, s32 data) {
+static inline void *LoadPartTextures(s32 heap, sptr data) {
     PictureList *list = (PictureList *)FileData_GetAddress(heap, data);
     if (list) {
-        list->items = (void **)FileData_GetAddress(heap, (s32)list->items);
+        list->items = (void **)FileData_GetAddress(heap, (sptr)list->items);
         u32 n = list->count;
         for (u32 i = 0; i < n; i++) {
-            list->items[i] = FileData_GetAddress(heap, (s32)list->items[i]);
+            list->items[i] = FileData_GetAddress(heap, (sptr)list->items[i]);
             if (!IsCompressed(list->items[i])) {
-                list->items[i] = FileData_LoadTexture(heap, (s32)list->items[i]);
+                list->items[i] = FileData_LoadTexture(heap, (sptr)list->items[i]);
             }
         }
     }
     return list;
 }
-static inline void *LoadPartPalettes(s32 heap, s32 data) {
+static inline void *LoadPartPalettes(s32 heap, sptr data) {
     PictureList *list = (PictureList *)FileData_GetAddress(heap, data);
     if (list) {
-        list->items = (void **)FileData_GetAddress(heap, (s32)list->items);
+        list->items = (void **)FileData_GetAddress(heap, (sptr)list->items);
         u32 n = list->count;
         for (u32 i = 0; i < n; i++) {
-            list->items[i] = FileData_LoadPalette(heap, (s32)list->items[i]);
+            list->items[i] = FileData_LoadPalette(heap, (sptr)list->items[i]);
         }
     }
     return list;
@@ -212,10 +212,10 @@ static inline PartArea CalcPartArea(const PictureData *data, u32 index) {
 static inline PictureData *LoadPartData(s32 heap, s32 offset) {
     PictureData *data = (PictureData *)FileData_GetAddress(heap, offset);
     if (data) {
-        data->name = (char *)FileData_GetAddress(heap, (s32)data->name);
-        data->parts = (PicturePart *)FileData_GetAddress(heap, (s32)data->parts);
-        data->textures = (PictureList *)LoadPartTextures(heap, (s32)data->textures);
-        data->palettes = (PictureList *)LoadPartPalettes(heap, (s32)data->palettes);
+        data->name = (char *)FileData_GetAddress(heap, (sptr)data->name);
+        data->parts = (PicturePart *)FileData_GetAddress(heap, (sptr)data->parts);
+        data->textures = (PictureList *)LoadPartTextures(heap, (sptr)data->textures);
+        data->palettes = (PictureList *)LoadPartPalettes(heap, (sptr)data->palettes);
     }
     return data;
 }
@@ -253,7 +253,7 @@ void Picture_SetFlipX(Picture *arg0, s32 arg1) {
 }
 
 void Picture_SetFlipY(Picture *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
+    sptr arg1 = (sptr)arg1_;
     arg0->f.b.flipY = arg1;
 }
 
@@ -311,27 +311,27 @@ s32 Picture_IsUseOffset(Picture *arg0) {
 #pragma ppc_iro_level 1
 #pragma cplusplus on
 static inline int IsCompressedFile(void *d) { int r; *(u32 *)d != 'COMP' ? r = 0 : r = 1; return r; }
-static inline void *LoadTextures(s32 heap, s32 data) {
+static inline void *LoadTextures(s32 heap, sptr data) {
     PictureList *list = (PictureList *)FileData_GetAddress(heap, data);
     if (list) {
-        list->items = (void **)FileData_GetAddress(heap, (s32)list->items);
+        list->items = (void **)FileData_GetAddress(heap, (sptr)list->items);
         u32 n = list->count;
         for (u32 i = 0; i < n; i++) {
-            list->items[i] = FileData_GetAddress(heap, (s32)list->items[i]);
+            list->items[i] = FileData_GetAddress(heap, (sptr)list->items[i]);
             if (!IsCompressedFile(list->items[i])) {
-                list->items[i] = FileData_LoadTexture(heap, (s32)list->items[i]);
+                list->items[i] = FileData_LoadTexture(heap, (sptr)list->items[i]);
             }
         }
     }
     return list;
 }
-static inline void *LoadPalettes(s32 heap, s32 data) {
+static inline void *LoadPalettes(s32 heap, sptr data) {
     PictureList *list = (PictureList *)FileData_GetAddress(heap, data);
     if (list) {
-        list->items = (void **)FileData_GetAddress(heap, (s32)list->items);
+        list->items = (void **)FileData_GetAddress(heap, (sptr)list->items);
         u32 n = list->count;
         for (u32 i = 0; i < n; i++) {
-            list->items[i] = FileData_LoadPalette(heap, (s32)list->items[i]);
+            list->items[i] = FileData_LoadPalette(heap, (sptr)list->items[i]);
         }
     }
     return list;
@@ -341,10 +341,10 @@ extern "C" void Picture_Load(Picture *self, s32 file, s32 offset)
     PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     RefCounted *ref;
     if (obj) {
-        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
-        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
-        obj->textures = (PictureList *)LoadTextures(file, (s32)obj->textures);
-        obj->palettes = (PictureList *)LoadPalettes(file, (s32)obj->palettes);
+        obj->name = (char *)FileData_GetAddress(file, (sptr)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (sptr)obj->parts);
+        obj->textures = (PictureList *)LoadTextures(file, (sptr)obj->textures);
+        obj->palettes = (PictureList *)LoadPalettes(file, (sptr)obj->palettes);
     }
     self->data = obj;
     if (obj) {
@@ -418,10 +418,10 @@ extern "C" void Picture_LoadKeepTextures(Picture *self, s32 file, s32 offset)
     PictureData *obj = (PictureData *)FileData_GetAddress(file, offset);
     RefCounted *ref;
     if (obj) {
-        obj->name = (char *)FileData_GetAddress(file, (s32)obj->name);
-        obj->parts = (PicturePart *)FileData_GetAddress(file, (s32)obj->parts);
-        obj->textures = (PictureList *)LoadTextures(file, (s32)obj->textures);
-        obj->palettes = (PictureList *)LoadPalettes(file, (s32)obj->palettes);
+        obj->name = (char *)FileData_GetAddress(file, (sptr)obj->name);
+        obj->parts = (PicturePart *)FileData_GetAddress(file, (sptr)obj->parts);
+        obj->textures = (PictureList *)LoadTextures(file, (sptr)obj->textures);
+        obj->palettes = (PictureList *)LoadPalettes(file, (sptr)obj->palettes);
     }
     self->data = obj;
     if (obj) {
@@ -464,7 +464,7 @@ void Picture_SetPalettes(Picture *arg0, PictureList *arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 void Picture_LoadPalettes(Picture *arg0, s32 file, void *arg2_) {
-    s32 arg2 = (s32)arg2_;
+    sptr arg2 = (sptr)arg2_;
     arg0->palettes = (PictureList *)LoadPalList(file, arg2);
 }
 #pragma pop
@@ -601,7 +601,7 @@ void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
 void TexSet_LoadImage(void *, void *, s32);
-s32 Node_GetColor(void *);
+sptr Node_GetColor(void *);
 void Mtx_MultVec(f32 *, void *, f32 *);
 /* Draws every part of the picture with its own texture, palette, UVs and colour. */
 void Picture_Draw(Picture *self)

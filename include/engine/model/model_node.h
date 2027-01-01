@@ -10,9 +10,9 @@ extern "C" {
 
 void *FileData_LoadModel(s32, s32);
 s32 ModelNode_QueryType(s32, void *, s32 *);
-s32 ModelNode_GetModel(void *);
-s32 ModelNode_GetRenderState(void *);
-s32 ModelNode_GetTextureSet(void *);
+sptr ModelNode_GetModel(void *);
+sptr ModelNode_GetRenderState(void *);
+sptr ModelNode_GetTextureSet(void *);
 void *ModelNode_Destroy(void *, s32);
 void ModelNode_Draw(void *);
 void ModelNode_LoadMatrix(void *);

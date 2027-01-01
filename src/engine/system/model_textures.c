@@ -41,7 +41,7 @@ extern s32 gModelTexturesCount;
 #pragma opt_propagation reset
 void *NullTextures_Get(void) {
     void TextureSource_Init(void *);
-    extern u32 gNullTextures;
+    extern uptr gNullTextures;
     extern s32 gModelTexturesCount;
     extern void *gNullTexturesVtable[];
     void *p;
@@ -50,7 +50,7 @@ void *NullTextures_Get(void) {
         ((RefObject *)gNullTextures)->refCount += 1;
         return (void *)gNullTextures;
     }
-    p = Memory_New(0x1C);
+    p = Memory_New(sizeof(TextureSource));
     if (p != 0) {
         TextureSource_Init(p);
         ((RefObject *)p)->vtbl = (void *)gModelTexturesVtable;
@@ -61,13 +61,13 @@ void *NullTextures_Get(void) {
         ((RefObject *)p)->counted = 1;
         ((RefObject *)p)->refCount += 1;
     }
-    gNullTextures = (u32)p;
+    gNullTextures = (uptr)p;
     return p;
 }
 
 void *DefaultTextures_Get(void) {
     void TextureSource_Init(void *);
-    extern u32 gDefaultTextures;
+    extern uptr gDefaultTextures;
     extern s32 gModelTexturesCount;
     extern void *gDefaultTexturesVtable[];
     void *p;
@@ -76,7 +76,7 @@ void *DefaultTextures_Get(void) {
         ((RefObject *)gDefaultTextures)->refCount += 1;
         return (void *)gDefaultTextures;
     }
-    p = Memory_New(0x1C);
+    p = Memory_New(sizeof(TextureSource));
     if (p != 0) {
         TextureSource_Init(p);
         ((RefObject *)p)->vtbl = ((u8 *)gModelTexturesVtable);
@@ -87,7 +87,7 @@ void *DefaultTextures_Get(void) {
         ((RefObject *)p)->counted = 1;
         ((RefObject *)p)->refCount += 1;
     }
-    gDefaultTextures = (u32)p;
+    gDefaultTextures = (uptr)p;
     if (p != 0) {
         ((TextureSource *)p)->linearFilter = 1;
     }
@@ -102,14 +102,14 @@ int ModelTextures_QueryType(int arg0, void *arg1, int *arg2) {
     return TextureSource_QueryType(arg0, arg1, arg2);
 }
 
-void ModelTextures_Apply(s32 arg0, void *arg1) {
+void ModelTextures_Apply(void *arg0, void *arg1) {
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
-    void TextureSource_AddImages(void *, s32, s32);
+    void TextureSource_AddImages(void *, sptr, sptr);
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages((void *)arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
+    TextureSource_AddImages(arg0, (sptr)((ShapeData *)arg1)->textures, (sptr)((ShapeData *)arg1)->palettes);
 }
 
 void TextureSource_AfterDraw(void *);
@@ -126,13 +126,13 @@ void* ModelTextures_Init(void** arg0) {
 
 void *ModelTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
-    extern u32 gNullTextures;
-    extern u32 gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr gNullTextures;
+    extern uptr gDefaultTextures;
+    extern uptr lbl_8031AF8C;
     if (arg0 != 0) {
-        if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-        if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-        else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+        if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+        if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+        else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
         --gModelTexturesCount;
         TextureSource_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -142,15 +142,15 @@ void *ModelTextures_Destroy(register void *arg0, s32 arg1) {
 
 void *NullTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
-    extern u32 gNullTextures;
-    extern u32 gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr gNullTextures;
+    extern uptr gDefaultTextures;
+    extern uptr lbl_8031AF8C;
 
     if (arg0 != 0) {
         if (arg0 != 0) {
-            if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-            if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-            else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+            if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+            if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+            else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
             --gModelTexturesCount;
             TextureSource_Destroy(arg0, 0);
         }
@@ -168,15 +168,15 @@ void NullTextures_Apply(void) {
 
 void *DefaultTextures_Destroy(register void *arg0, s32 arg1) {
     M2C_UNK TextureSource_Destroy(void *, s32);
-    extern u32 gNullTextures;
-    extern u32 gDefaultTextures;
-    extern u32 lbl_8031AF8C;
+    extern uptr gNullTextures;
+    extern uptr gDefaultTextures;
+    extern uptr lbl_8031AF8C;
 
     if (arg0 != 0) {
         if (arg0 != 0) {
-            if (gNullTextures == (u32)arg0) gNullTextures = 0U;
-            if (gDefaultTextures == (u32)arg0) gDefaultTextures = 0U;
-            else if (lbl_8031AF8C == (u32)arg0) lbl_8031AF8C = 0U;
+            if (gNullTextures == (uptr)arg0) gNullTextures = 0U;
+            if (gDefaultTextures == (uptr)arg0) gDefaultTextures = 0U;
+            else if (lbl_8031AF8C == (uptr)arg0) lbl_8031AF8C = 0U;
             --gModelTexturesCount;
             TextureSource_Destroy(arg0, 0);
         }
@@ -198,8 +198,8 @@ void DefaultTextures_SetLinearFilter(void) {
 
 
 extern s32 TextureSource_GetCount(void *);
-extern s32 TextureSource_GetTexture(void *, s32);
-extern s32 TextureSource_GetPalette(void *, s32);
+extern sptr TextureSource_GetTexture(void *, s32);
+extern sptr TextureSource_GetPalette(void *, s32);
 extern void TextureSource_SetLinearFilter(void *, s32);
 extern void fn_8005F444(void *, s32);
 extern void fn_8005F454(void *, f32);
@@ -220,7 +220,7 @@ void *gModelTexturesVtable[14] = {
 };
 
 s32 gModelTexturesCount;
-u32 lbl_8031AF8C;
-u32 gDefaultTextures;
-u32 gNullTextures;
+uptr lbl_8031AF8C;
+uptr gDefaultTextures;
+uptr gNullTextures;
 u8 gModelTexturesTypeTag[4];

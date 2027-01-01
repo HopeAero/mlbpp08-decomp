@@ -75,7 +75,7 @@ s32 PairList_Count2(s32 *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void *OpeningScreen_Create(s32 arg0) {
+void *OpeningScreen_Create(sptr arg0) {
     OpeningScreen *p = Memory_New(sizeof(OpeningScreen));
     if (p != 0) {
         UpdateTask_Create(p);
@@ -103,7 +103,7 @@ void *OpeningScreen_Create(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 struct PadMethods { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual s32 isHeld(s32 button); };
-extern "C" PadMethods *PadManager_GetMergedPad(s32, s32);
+extern "C" PadMethods *PadManager_GetMergedPad(sptr, s32);
 /* Fades in, waits for a button (after 1 s) or 20 s while two sprite groups switch on/off every 5 s (three times), fades out; state 3 = done. */
 extern "C" void OpeningScreen_Update(void *arg0) {
     OpeningScreen *self = (OpeningScreen *)arg0;
@@ -128,7 +128,7 @@ extern "C" void OpeningScreen_Update(void *arg0) {
             ((PaneMethods *)&self->groupC)->setVisible((bool)(self->groupC.node.visible ^ 1));
         }
         if (gOpeningScreenTimer > 60) {
-            if (PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(4) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(5) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(6) || PadManager_GetMergedPad((s32)Engine_GetPad(), 0)->isHeld(7)) {
+            if (PadManager_GetMergedPad((sptr)Engine_GetPad(), 0)->isHeld(4) || PadManager_GetMergedPad((sptr)Engine_GetPad(), 0)->isHeld(5) || PadManager_GetMergedPad((sptr)Engine_GetPad(), 0)->isHeld(6) || PadManager_GetMergedPad((sptr)Engine_GetPad(), 0)->isHeld(7)) {
                 gOpeningScreenTimer = 0;
                 self->state = 2;
             }

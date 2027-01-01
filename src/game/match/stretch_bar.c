@@ -70,7 +70,7 @@ typedef struct {
     u8 dirty;
 } Surf2354D4Obj;
 
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 
 void Pane_Draw(void *);
 #pragma cplusplus on

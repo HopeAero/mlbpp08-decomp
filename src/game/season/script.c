@@ -274,7 +274,7 @@ extern "C" void FilledRosterPanel_ShowPage(Unk5E61F4 *arg0) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-extern s32 *FileData_GetAddress(s32, s32);
+extern s32 *FileData_GetAddress(s32, sptr);
 void fn_1_5E6810(s32 *arg0, s32 arg1) {
     FileData_GetAddress(arg0[0], FileData_GetAddress(arg0[0], arg0[3])[arg1]);
 }

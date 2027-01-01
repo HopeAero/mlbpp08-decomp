@@ -110,18 +110,18 @@ extern "C" void *MeshPane_Destroy(void *arg0, s32 arg1) {
 static inline GfxMtx44 *GetProjection(GfxState *gfx) { return &gfx->projection; }
 extern "C" void MeshPane_Draw(MeshPane *self) {
     extern s32 Model_GetMatrixCount(void *);
-    extern s32 Node_GetColor(void *);
+    extern sptr Node_GetColor(void *);
     extern void *memcpy(void *, const void *, u32);
     GfxMtx34 modelView;
     GfxMtx44 projection;
     GfxMtx34 view;
-    s32 shape = 0;
+    sptr shape = 0;
     u32 n;
     u32 i;
     s32 handle;
 
     if (self->model != 0) {
-        shape = (s32)self->model->shape;
+        shape = (sptr)self->model->shape;
     }
     Pane_StartClip(self);
     modelView = gGraphics->viewMatrix;
@@ -137,7 +137,7 @@ extern "C" void MeshPane_Draw(MeshPane *self) {
     Gfx_SetTevColor(Engine_GetGraphics(), (f32 *)((void *)Node_GetColor(self)));
     RenderState_Use((void * *)self->renderState);
     self->textures->apply(shape);
-    self->textures->setMatrix((s32)self->pane.matrix);
+    self->textures->setMatrix((sptr)self->pane.matrix);
     n = self->shader->getPassCount();
     for (i = 0; i < n; i++) {
         self->shader->beginPass(i);

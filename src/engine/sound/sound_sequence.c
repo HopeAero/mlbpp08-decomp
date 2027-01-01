@@ -1,5 +1,6 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/sound/types.h"
 #include "engine/file/disc_queue.h"
 #include "engine/sound/sound_director.h"
@@ -18,7 +19,7 @@ extern s32 gSoundEnvelopeTimes[];
 extern s16 gSoundEnvelopeDb[256];
 extern WaveBank gWaveBanks[180];
 extern WaveBank gDrumSet[1];
-extern volatile s32 gWaveBankAddresses[180];
+extern volatile sptr gWaveBankAddresses[180];
 extern SndBank gSoundBanks[16];
 extern s32 WPADControlSpeaker(u32, s32, void*);
 extern void RemoteSpeaker_StartPlay(u32, s32);
@@ -137,7 +138,7 @@ void RemoteSpeaker_Resume(void) {
     if (gRemoteSpeakerOn != 0) {
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();
@@ -173,7 +174,7 @@ void RemoteSpeaker_Init(void) {
     if (gRemoteSpeakerOn != 0) {
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();
@@ -196,7 +197,7 @@ void RemoteSpeaker_Open(void) {
         gRemoteSpeakerOn = 1;
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();
@@ -824,7 +825,7 @@ s32 SoundSeq_IsCodeValid(void *arg0) {
     u8 *start;
     u8 *end;
 
-    if ((s32)obj->code == 0) {
+    if ((sptr)obj->code == 0) {
         return 0;
     }
     switch (SoundEngine_GetSoundType(obj->id)) {

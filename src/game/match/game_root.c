@@ -314,7 +314,7 @@ extern int FileLoader_IsLoaded(void *, int);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-void FileLoader_ReleaseList(void *, s32);
+void FileLoader_ReleaseList(void *, sptr);
 
 extern s32 FileLoader_RequestList(void *, const s32 *);
 extern s32 FileLoader_AreLoaded(void *, const s32 *);
@@ -751,7 +751,7 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
     s32 FrontLayer_New();
     s32 MainFlowTask_New();
     s32 fn_1_A3CB8();
-    s32 FileLoader_GetBuffer();
+    sptr FileLoader_GetBuffer();
     s32 FileLoader_Request(void *, s32);
     extern const s32 lbl_1_rodata_9B08[];
     extern void *gGameData;

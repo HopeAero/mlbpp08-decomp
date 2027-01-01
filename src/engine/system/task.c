@@ -163,8 +163,8 @@ void ModelRender_SetTexture(void *arg0, const TextureUse *use) {
     TexSet_Reload(Gfx_GetTextures(Engine_GetGraphics()), slot);
 }
 
-void ModelRender_LoadMatrixList(s32 arg0, s32 arg1) {
-    Gfx_LoadMatrixList(Engine_GetGraphics(), (u8 *)arg1);
+void ModelRender_LoadMatrixList(s32 arg0, u8 *arg1) {
+    Gfx_LoadMatrixList(Engine_GetGraphics(), arg1);
 }
 
 void ModelRender_EndModel(void) {

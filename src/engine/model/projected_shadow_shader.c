@@ -99,7 +99,7 @@ extern "C" void ProjectedShadowShader_DrawPass(ModelShader *arg0, void *arg1) {
     GXSetTevColorIn(stage, 0xF, 0xF, 0xF, 2);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 7, 7, 1);
-    arg0->drawModel((s32)((ShapeData *)arg1)->geometry);
+    arg0->drawModel((sptr)((ShapeData *)arg1)->geometry);
     Gfx_SetZTexture(gGraphics, zTextureOp, zTextureFormat, zTextureBias);
     Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, comp0, ref0, alphaOp, comp1, ref1);
@@ -116,8 +116,8 @@ extern "C" void ProjectedShadowShader_DrawModel(ModelShader *arg0, const Geometr
     TextureUse *lastTexture;
 
     gModelRenderModel = (GeometryData *)model;
-    arg0->beginModel((void *)format);
-    arg0->setVertexFormat((void *)format);
+    arg0->beginModel(format);
+    arg0->setVertexFormat(format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
@@ -129,7 +129,7 @@ extern "C" void ProjectedShadowShader_DrawModel(ModelShader *arg0, const Geometr
             if (lastMaterial != material) {
                 arg0->setSurface(material);
                 if (format != material->vertexFormat) {
-                    arg0->setVertexFormat((void *)format);
+                    arg0->setVertexFormat(format);
                     format = material->vertexFormat;
                 }
                 if (material->textureUse >= 0) {

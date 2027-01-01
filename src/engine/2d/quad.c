@@ -1,5 +1,6 @@
 /* Functions from 0x8001C1E0 to 0x8001C918. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/2d/types.h"
 #include "engine/scene/node.h"
 #include "engine/memory.h"
@@ -156,15 +157,15 @@ static inline void PaneVec_Set(PaneVec *v, f32 x, f32 y, f32 z, f32 w) {
     v->w = w;
 }
 static inline void WriteVertex(f32 x, f32 y, f32 z) {
-    *(volatile f32 *)0xCC008000 = x;
-    *(volatile f32 *)0xCC008000 = y;
-    *(volatile f32 *)0xCC008000 = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
 static inline void WriteColor(u8 r, u8 g, u8 b, u8 a) {
-    *(volatile u8 *)0xCC008000 = r;
-    *(volatile u8 *)0xCC008000 = g;
-    *(volatile u8 *)0xCC008000 = b;
-    *(volatile u8 *)0xCC008000 = a;
+    GX_FIFO->b = r;
+    GX_FIFO->b = g;
+    GX_FIFO->b = b;
+    GX_FIFO->b = a;
 }
 static inline GfxMtx44 *GetProjection(void *r) { return &((GfxState *)r)->projection; }
 void Quad_Draw(void *arg0) {

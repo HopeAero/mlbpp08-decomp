@@ -26,7 +26,7 @@ typedef struct {
 } Data60AB0;
 extern Data60AB0 lbl_1_data_60AB0[40];
 extern MenuCallback lbl_1_data_61218[];
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 
 void Pane_Draw(void *);
 #pragma cplusplus on

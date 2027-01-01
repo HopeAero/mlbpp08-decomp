@@ -277,7 +277,7 @@ u32 s_digits_86874[10] = {
 u32 s_kinds_86874[3] = { 0x400C85FC, 0x400C8644, 0x400C868C };
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void *ScrollBar_Add(void *, void *, s32, s32, s32, s32, s32, s32, f32);
 extern "C" void LookPreview_Attach(void *, void *, void *, s32);
 extern "C" void LookPreview_SetClip(void *, s32, s32, s32, s32);

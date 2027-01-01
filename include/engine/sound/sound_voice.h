@@ -21,7 +21,7 @@ void SoundEnvelope_SetAttackDecaySustain(s32, s32, s32, s32);
 void SoundEnvelope_SetHold(s32, s32);
 void SoundEnvelope_SetRelease(s32, s32);
 void SoundChannel_SetWave(s32, s32, s32);
-void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
+void SoundChannel_SetStreamPiece(s32, sptr, u8 *, s32);
 void SoundChannel_SetType(s32, s32);
 void SoundChannel_SetAdpcmLoop(s32, s32);
 u32 SoundChannel_GetPosition(s32);

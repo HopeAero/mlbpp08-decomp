@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 TexSet_Init(void *, s32);
+s32 TexSet_Init(void *, sptr);
 void TexSet_InvalidateAll(void);
 void TexSet_Reload(void *, s32);
 void TexSet_Reset(void *);
@@ -268,7 +268,7 @@ s32 Texture_IsPaletteFormat(void *arg0) {
 }
 
 s32 Texture_IsBadPalette(void *arg0) {
-    if ((s32)arg0 == 0) {
+    if ((sptr)arg0 == 0) {
         return 1;
     }
     if (((PaletteData *)arg0)->format > 2U) {
@@ -305,7 +305,7 @@ extern void GXTexModeSync(void);
 extern void TexSet_SetupRegions(TexSet *, s32);
 extern void GXInvalidateTexAll(void);
 #pragma dont_inline on
-s32 TexSet_Init(void *arg0, s32 arg1) {
+s32 TexSet_Init(void *arg0, sptr arg1) {
     s32 i;
     void *r;
     ((TexSet *)arg0)->renderer = (void *)arg1;
@@ -552,7 +552,7 @@ void TexSet_LoadPalette(TexSet *arg0, const PaletteData *arg1, s32 arg2) {
     TexSlot *entry = &arg0->slots[arg2];
     entry->palette = arg1;
     entry->tlut = 0;
-    GXInitTlutObj(entry->tlutObj, (s32)arg1->colors, arg1->format, arg1->count);
+    GXInitTlutObj(entry->tlutObj, (sptr)arg1->colors, arg1->format, arg1->count);
     GXLoadTlut(entry->tlutObj, entry->tlut);
 }
 
@@ -593,7 +593,7 @@ void TexSet_Reload(void *arg0, s32 arg1) {
     if (d != 0) {
         entry->palette = d;
         entry->tlut = 0;
-        GXInitTlutObj(entry->tlutObj, (s32)d->colors, d->format, d->count);
+        GXInitTlutObj(entry->tlutObj, (sptr)d->colors, d->format, d->count);
         GXLoadTlut(entry->tlutObj, entry->tlut);
     }
     slot = entry->preload;

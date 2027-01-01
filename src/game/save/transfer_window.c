@@ -170,7 +170,7 @@ struct Outer2ED15C {
 #pragma always_inline reset
 #pragma cplusplus reset
 extern const u32 lbl_1_rodata_2585C[];
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern void *TransferPanel_Create(void *);
 extern void TransferPanel_SetMode(void *, void *);
 extern MatchState *gMatch;

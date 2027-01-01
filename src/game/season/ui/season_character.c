@@ -254,7 +254,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma ppc_iro_level 1
 #pragma function_align 4
 struct R53AB10;
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
 

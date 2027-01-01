@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-s32 HomeMenuFiles_Start(s32);
-s32 HomeMenuFiles_Get(void);
+sptr HomeMenuFiles_Start(sptr);
+sptr HomeMenuFiles_Get(void);
 s32 HomeMenuFiles_IsLoaded(void *);
 s32 *MtxStack_Create(s32 *);
 void *MtxStack_Destroy(void *, s32);

@@ -29,7 +29,7 @@ typedef struct DividerLine {
 extern void DividerLine_Build();
 extern void DividerPieceList_FreeLink(void *);
 
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 #pragma cplusplus on
 class V5C510_Obj {
 public:

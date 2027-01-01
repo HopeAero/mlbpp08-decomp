@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void *FileList_New(s32);
+void *FileList_New(sptr);
 void FileList_SetIgnoreBusy(void *, s32);
 void FileList_SetLoading(void *, s32);
 s32 FileList_IsLoading(void *);
@@ -26,7 +26,7 @@ void Node3D_ClearChanged(void *);
 void Node3D_TurnToCamera(void *);
 void Node3D_LoadMatrix(void *);
 void Node3D_SetZ(void *, f32);
-s32 Node3D_GetWorldMatrix(void *);
+sptr Node3D_GetWorldMatrix(void *);
 
 #ifdef __cplusplus
 }

@@ -57,7 +57,7 @@ static inline void h2A0138(int a, u8 *p) {
     Match_SetOptionPreset(a, p[0xE]);
 }
 extern u8 *gMiniMatch;
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Node3D_SetPosition(void *, void *);
 extern void Node3D_SetRotation(void *, void *);
@@ -744,7 +744,7 @@ extern "C" {
 extern u32 lbl_1_data_72800[];
 extern u32 lbl_1_data_7284C[];
 extern void Node3D_SetScale(void *, void *);
-extern void *TexQuad_New(void *, u32, s32, s32, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4);
+extern void *TexQuad_New(void *, uptr, sptr, s32, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4, Vec4_2B9FB4);
 extern void TexQuad_SetIgnoreParent(void *, s32);
 extern void TexQuad_SetSize(void *, f32, f32);
 extern void TexQuad_SetTexelRect(void *, s32, s32, s32, s32);
@@ -843,7 +843,7 @@ struct IconSheet_2BA534 {
 };
 extern "C" {
 extern IconFile_2BA534 lbl_1_data_72588[];
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern void *TexQuad_GetRenderState(void *);
 extern void *TexQuad_GetModel(void *);
 }

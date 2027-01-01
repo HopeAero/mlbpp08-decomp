@@ -985,7 +985,7 @@ extern "C" void MatchBattedBallMenu_RefreshCursor(void *arg0) {
 #pragma function_align 4
 struct R53AB10;
 struct P53A37C { u8 pad[0xC]; s16 x; s16 y; };
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 struct F53A37C { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void Math_SetPoint(void *, f32, f32);
 extern "C" s32 Layout_LoadPoint(void *, s32, s32);

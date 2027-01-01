@@ -1,5 +1,6 @@
 /* Functions from 0x80051474 to 0x80053924. */
 #include "common.h"
+#include "engine/system/types.h"
 #include "engine/types.h"
 #include "engine/gfx/types.h"
 #include "engine/file/types.h"
@@ -27,48 +28,9 @@ void *RemoteData_Destroy(void *, s32);
 #pragma cplusplus reset
 
 
-/* OSModuleHeader of the SDK: the start of a .rel file. */
-typedef struct ModuleHeader {
-    /* 00 */ u32 id;
-    /* 04 */ u32 next, prev;
-    /* 0C */ u32 sectionCount;
-    /* 10 */ u32 sectionInfoOffset;
-    /* 14 */ u32 nameOffset;
-    /* 18 */ u32 nameSize;
-    /* 1C */ u32 version;
-    /* 20 */ u32 bssSize;
-    /* 24 */ u32 relOffset;
-    /* 28 */ u32 impOffset;
-    /* 2C */ u32 impSize;
-    /* 30 */ u8 sections[4];
-    /* 34 */ void (*prolog)(void);
-    /* 38 */ void (*epilog)(void);
-    /* 3C */ u32 unresolved;
-    /* 40 */ u32 align;
-    /* 44 */ u32 bssAlign;
-    /* 48 */ u32 fixSize;
-} ModuleHeader;
 
 /* A module of the game and whether it is in memory. */
-typedef struct ModuleEntry {
-    /* 00 */ u8 unk0[0xC];
-    /* 0C */ char *path;
-    /* 10 */ s32 useCount;
-    /* 14 */ ModuleHeader *module;
-    /* 18 */ u32 size;
-    /* 1C */ void *bss;
-    /* 20 */ u32 bssSize;
-    /* 24 */ u8 unk24[4];
-} ModuleEntry;
 
-/* A thread of its own for one thing of the start: loading the module, or the table of files. */
-typedef struct LoadThread {
-    /* 0000 */ void *vtbl;
-    /* 0004 */ u8 running;
-    /* 0005 */ u8 pad5[3];
-    /* 0008 */ u8 thread[0x318]; /* OSThread */
-    /* 0320 */ u8 stack[0x2000]; /* it grows down: the thread gets its end */
-} LoadThread;
 
 extern ModuleEntry gModuleTable[];
 extern void *gModuleThreadVtable[];
@@ -337,7 +299,7 @@ s32 Module_Load(void *arg0, s32 index) {
     OSReport("relOffset         %08xh\n", module->relOffset);
     OSReport("impOffset         %08xh\n", module->impOffset);
     OSReport("impSize           %08xh\n", module->impSize);
-    OSReport("prolog            %08xh\n", (u32)module->prolog);
+    OSReport("prolog            %08xh\n", (uptr)module->prolog);
     OSReport("epilog            %08xh\n", module->epilog);
     OSReport("unresolved        %08xh\n", module->unresolved);
     if (module->version >= 2) {
@@ -587,7 +549,7 @@ s32 RemoteData_SetChannel(RemoteData *arg0, s32 arg1) {
 
 #pragma optimize_for_size on
 /* Starts reading arg2 bytes at offset arg3 into the buffer arg1; offset and end must stay below 0xF30. */
-s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
+s32 RemoteData_StartRead(RemoteData *arg0, void *arg1, u16 arg2, s16 arg3) {
     RemoteDataSteps table;
     s32 var_r0;
     u32 sum;
@@ -602,7 +564,7 @@ s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
     }
     if (var_r0 != 0) {
         arg0->retries = 0;
-        arg0->data = (void *)arg1;
+        arg0->data = arg1;
         arg0->size = arg2;
         arg0->offset = arg3;
         table = gRemoteDataSteps;
@@ -629,7 +591,7 @@ s32 RemoteData_StartRead(RemoteData *arg0, s32 arg1, u16 arg2, s16 arg3) {
 }
 
 /* Starts writing arg2 bytes of arg1 at offset arg3; a second buffer of the same size is taken to read them back. */
-s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
+s32 RemoteData_StartWrite(RemoteData *arg0, void *arg1, u32 arg2, s16 arg3) {
     RemoteDataSteps table;
     s32 var_r0;
     u32 sum;
@@ -643,7 +605,7 @@ s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
         var_r0 = 0;
     }
     if (var_r0 != 0) {
-        arg0->data = (void *)arg1;
+        arg0->data = arg1;
         arg0->size = arg2;
         arg0->retries = 0;
         arg0->offset = arg3;
@@ -675,7 +637,7 @@ s32 RemoteData_StartWrite(RemoteData *arg0, s32 arg1, u32 arg2, s16 arg3) {
     return 0;
 }
 
-s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
+s32 RemoteData_StartGetTitle(RemoteData *arg0, void *arg1, u32 arg2) {
     RemoteDataSteps table;
     if (arg0->busy == 1) {
         return 0;
@@ -683,7 +645,7 @@ s32 RemoteData_StartGetTitle(RemoteData *arg0, s32 arg1, u32 arg2) {
     if (arg2 != 0x10) {
         return 0;
     }
-    arg0->titleOut = (void *)arg1;
+    arg0->titleOut = arg1;
     table = gRemoteDataSteps;
     arg0->request = 3;
     arg0->method = table.entries[arg0->request];
@@ -826,8 +788,8 @@ extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
 #pragma function_align 4
 #pragma cplusplus on
 /* Write step: writes the buffer, reads it back into a second buffer and compares both; up to 3 retries. */
-extern "C" s32 memcmp(void *, s32, s32);
-static inline bool RemoteData_IsSame(void *a, void *b, u32 n) { return memcmp(a, (s32)b, n) == 0; }
+extern "C" s32 memcmp(void *, sptr, s32);
+static inline bool RemoteData_IsSame(void *a, void *b, u32 n) { return memcmp(a, (sptr)b, n) == 0; }
 extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
     s32 WPADWriteGameData(s32, void *, u16, u16, void (*)(void *, s32));
     s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
@@ -1032,7 +994,7 @@ void RemoteData_SetResult(RemoteData *arg0, s32 arg1) {
 }
 
 void RemoteData_OnDone(void *arg0, s32 arg1) {
-    if ((s32)gRemoteData != 0) {
+    if ((sptr)gRemoteData != 0) {
         ((RemoteData *)gRemoteData)->ioResult = arg1;
         ((RemoteData *)gRemoteData)->ioDone = 1;
     }

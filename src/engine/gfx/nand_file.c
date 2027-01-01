@@ -1325,7 +1325,7 @@ extern "C" s32 NandFile_CheckResult(NandFile *arg0, s32 result) {
 void NandFile_OnCreateDone(s32 arg0) {
     extern NandFile *gNandFile;
 
-    if ((s32)gNandFile != 0) {
+    if ((sptr)gNandFile != 0) {
         gNandFile->ioResult = arg0;
         if (arg0 == 0) {
             if (gNandFile->checkAnswer & 1) {
@@ -1353,7 +1353,7 @@ void NandFile_OnCreateDone(s32 arg0) {
 
 void NandFile_OnIoDone(s32 arg0) {
     extern NandFile *gNandFile;
-    if ((s32)gNandFile != 0) {
+    if ((sptr)gNandFile != 0) {
         gNandFile->ioDone = 1;
         gNandFile->ioResult = arg0;
     }

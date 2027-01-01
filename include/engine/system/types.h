@@ -41,4 +41,49 @@ typedef struct DirectionalLight {
     /* 58 */ u8 pad58[8];
 } DirectionalLight;
 
+/* OSModuleHeader of the SDK: the start of a .rel file. */
+typedef struct ModuleHeader {
+    /* 00 */ u32 id;
+    /* 04 */ u32 next, prev;
+    /* 0C */ u32 sectionCount;
+    /* 10 */ u32 sectionInfoOffset;
+    /* 14 */ u32 nameOffset;
+    /* 18 */ u32 nameSize;
+    /* 1C */ u32 version;
+    /* 20 */ u32 bssSize;
+    /* 24 */ u32 relOffset;
+    /* 28 */ u32 impOffset;
+    /* 2C */ u32 impSize;
+    /* 30 */ u8 sections[4];
+    /* 34 */ void (*prolog)(void);
+    /* 38 */ void (*epilog)(void);
+    /* 3C */ u32 unresolved;
+    /* 40 */ u32 align;
+    /* 44 */ u32 bssAlign;
+    /* 48 */ u32 fixSize;
+} ModuleHeader;
+
+/* A module (.rel) of the disc: gModuleTable. */
+typedef struct ModuleEntry {
+    /* 00 */ s32 unk0;             /* 1 in the one entry in use */
+    /* 04 */ char *name;
+    /* 08 */ s32 unk8;
+    /* 0C */ char *path;
+    /* 10 */ s32 useCount;
+    /* 14 */ ModuleHeader *module;
+    /* 18 */ u32 size;
+    /* 1C */ void *bss;
+    /* 20 */ u32 bssSize;
+    /* 24 */ u8 unk24[4];
+} ModuleEntry;
+
+/* A thread of its own for one thing of the start: loading the module, or the table of files. */
+typedef struct LoadThread {
+    /* 0000 */ void *vtbl;
+    /* 0004 */ u8 running;
+    /* 0005 */ u8 pad5[3];
+    /* 0008 */ u8 thread[0x318]; /* OSThread */
+    /* 0320 */ u8 stack[0x2000]; /* it grows down: the thread gets its end */
+} LoadThread;
+
 #endif

@@ -13,7 +13,7 @@ void *PaletteCopy_Destroy(void *, s32);
 void PaletteCopy_Free(void *);
 void PaletteCopy_SetColor(void *, s32, const u8 *);
 void PaletteCopy_Upload(void *);
-s32 PaletteCopy_GetPalette(s32);
+sptr PaletteCopy_GetPalette(sptr);
 void *TextureSet_Create(void);
 void Palette_GetFileColor(void *, s32, s32);
 s32 PaletteCopy_Load(void *, void *);

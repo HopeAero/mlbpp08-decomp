@@ -370,7 +370,7 @@ extern "C" void MatchResult_ShowScore(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void Picture_SetPalettes(void *, void *);
 struct BadgeDigits {
     static const s32 offsetX = 30;

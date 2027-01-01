@@ -38,7 +38,7 @@ static inline void Light_DestroyBase(void *p) {
     }
 }
 
-s32 Light_Destroy(s32 arg0, int arg1) {
+sptr Light_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -59,7 +59,7 @@ void *AmbientLight_Init(void *arg0) {
 extern Camera *gCurrentCamera;
 extern void *gLightVtable[];
 extern void *gAmbientLightVtable[];
-s32 AmbientLight_Destroy(s32 arg0, int arg1) {
+sptr AmbientLight_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Light_DestroyBase((void *)arg0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -112,7 +112,7 @@ void *DirectionalLight_Init(void *arg0) {
     return arg0;
 }
 
-s32 DirectionalLight_Destroy(s32 arg0, int arg1) {
+sptr DirectionalLight_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Light_DestroyBase((void *)arg0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -204,12 +204,12 @@ void *LightSlots_Init(void *arg0) {
     return arg0;
 }
 
-s32 LightSlots_Destroy(s32 arg0, int arg1) {
+sptr LightSlots_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Light_DestroyBase((void *)arg0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
+        Light_DestroyBase(arg0);
+        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return (sptr)arg0;
 }
 
 void LightSlots_Reset(LightSlots *arg0) {

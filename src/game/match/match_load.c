@@ -51,7 +51,7 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern void FileLoader_RequestList(void *, s32);
+extern void FileLoader_RequestList(void *, sptr);
 #pragma cplusplus on
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
@@ -1060,7 +1060,7 @@ void MatchLoad_WaitEffects(u8 *arg0) {
 /* Asks for the files of the match's panels and of both teams' emblems. */
 void MatchLoad_RequestHudFiles(u8 *arg0) {
     extern void *Match_GetTeamEmblemFile(s32);
-    extern void FileLoader_RequestList(void *, s32);
+    extern void FileLoader_RequestList(void *, sptr);
     extern void MatchLoad_NextStep(void *);
     if (Match_IsHomeRunMode() == 0) {
         void *a = Match_GetTeamEmblemFile(0);

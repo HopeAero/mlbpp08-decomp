@@ -55,7 +55,7 @@ extern double cos(double);
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
-extern s32 *FileData_GetAddress(s32, s32);
+extern s32 *FileData_GetAddress(s32, sptr);
 extern s32 Input_IsCancelPressed(s32);
 extern s32 Input_IsHelpPressed(void);
 extern void SeasonScreen_OpenHelpOverlay(void *);

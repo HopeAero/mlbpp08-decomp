@@ -2063,7 +2063,7 @@ extern "C" void PlayerMoveMenu_ShowBlankPage(void *unused, s32 mode, u8 *arr, s3
 }
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void PlayerMoveMenu_SetListState(void *self, s32 idx, void *type) {
     if ((u32)type - 4 <= 1) {
         ((S2D5E28 *)self)->e[idx].obj.vf10(0);

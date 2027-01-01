@@ -116,7 +116,7 @@ extern void Node3D_SetLocalMatrix(void *, void *);
 extern void Node3D_SetChanged(void *, int);
 extern void *ModelNode_Init(void *);
 extern u32 lbl_1_data_26410[14];
-extern void *FileData_LoadPalette(s32, s32);
+extern void *FileData_LoadPalette(s32, sptr);
 extern void Model_SetSide(void *, s32);
 extern void Model_SetDetail(void *, s32);
 extern void Model_SetShadowMode(void *, s32);
@@ -5005,7 +5005,7 @@ s32 BatModel_GetState(BatModel *self) {
 }
 
 extern u32 lbl_1_data_267F8[14];
-extern void *FileData_LoadTexture(s32, s32);
+extern void *FileData_LoadTexture(s32, sptr);
 extern void AdditiveShader_SetTexture(void *, void *);
 extern void AdditiveShader_SetPalette(void *, void *);
 void BatModel_SetType(arg0, arg1)

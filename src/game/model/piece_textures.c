@@ -27,7 +27,7 @@ void PieceTextures_Create(void *arg0) {
 
 /* Takes away what gives a piece its pictures, letting go of the piece's texture set first. */
 void *PieceTextures_Delete(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
+    void TextureSet_RemoveHook(sptr, void *);
     s32 value;
     void **prev;
     void *next;
@@ -59,7 +59,7 @@ void *PieceTextures_Delete(void *arg0, s32 arg1) {
 
 /* Takes away what gives a piece of a character its pictures and colours. */
 void *PieceTextures_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
+    void TextureSet_RemoveHook(sptr, void *);
     s32 value;
     void *next;
     void **prev;
@@ -340,7 +340,7 @@ void TextureSwap_Create(void *arg0) {
 extern void* TextureSwap_Destroy(void*, s32);
 /* Takes away the change of pictures and colours of a simple object. */
 void *TextureSwap_Destroy(void *arg0, s32 arg1) {
-    void TextureSet_RemoveHook(s32, void *);
+    void TextureSet_RemoveHook(sptr, void *);
     s32 value;
     void *next;
     void **prev;

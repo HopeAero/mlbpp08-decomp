@@ -16,23 +16,23 @@ extern u8 gDefaultRenderTypeTag[4];
 int ModelRender_QueryType(int, void*, int*);
 void *DefaultRender_Get(void) {
     extern void *gDefaultRender;
-    s32 temp_r3;
+    RefObject *temp_r3;
 
-    if ((s32)gDefaultRender != 0) {
+    if ((sptr)gDefaultRender != 0) {
         ((RefObject *)gDefaultRender)->refCount += 1;
         return gDefaultRender;
     }
-    temp_r3 = (s32)Memory_New(0x10);
+    temp_r3 = Memory_New(0x10);
     if (temp_r3 != 0) {
-        ModelRender_Init((void *)temp_r3);
-        ((RefObject *)temp_r3)->vtbl = (void *)gDefaultRenderVtable;
+        ModelRender_Init(temp_r3);
+        temp_r3->vtbl = (void *)gDefaultRenderVtable;
     }
     if (temp_r3 != 0) {
-        ((RefObject *)temp_r3)->counted = 1;
-        ((RefObject *)temp_r3)->refCount += 1;
+        temp_r3->counted = 1;
+        temp_r3->refCount += 1;
     }
-    gDefaultRender = (void *)temp_r3;
-    return (void *)temp_r3;
+    gDefaultRender = temp_r3;
+    return temp_r3;
 }
 
 int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
@@ -45,9 +45,9 @@ int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
 
 #pragma cplusplus on
 extern "C" void DefaultRender_DrawPass(ModelShader *arg0, void *arg1) {
-    s32 value;
+    sptr value;
     gModelRenderShape = arg1;
-    value = (s32)((ShapeData *)arg1)->geometry;
+    value = (sptr)((ShapeData *)arg1)->geometry;
     gCurrentModelRender = (void **)arg0;
     arg0->drawModel(value);
     gCurrentModelRender = 0;

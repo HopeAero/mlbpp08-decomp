@@ -23,7 +23,7 @@ u8 Picture_GetPaletteOffset(void *);
 void Picture_SetOwnTextures(void *, s32);
 void Picture_SetOwnPalettes(void *, s32);
 void Picture_SetInset(void *, f32);
-void Picture_SetTextures(void *, s32);
+void Picture_SetTextures(void *, sptr);
 void Picture_SetRenderState(void *, void *);
 void Picture_SetPaletteOffset(void *, u8);
 void *Picture_ResolveTextures(s32, u32);

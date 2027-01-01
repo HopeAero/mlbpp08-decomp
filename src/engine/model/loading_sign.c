@@ -55,7 +55,7 @@ typedef struct LoadingSign {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *LoadingSign_Create(void *, s32);
+void *LoadingSign_Create(void *, sptr);
 void LoadingSign_Hide(void *);
 void Node_Detach_80010AEC(void *);
 #ifdef __cplusplus
@@ -71,8 +71,8 @@ extern void LoadingSign_End(void);
 class DeletableQuad { public: virtual ~DeletableQuad(); }; /* a TexQuad, for delete */
 #pragma cplusplus reset
 
-void *LoadingSign_Init(void *p, s32 arg1);
-void *LoadingSign_Create(void *arg0, s32 arg1) {
+void *LoadingSign_Init(void *p, sptr arg1);
+void *LoadingSign_Create(void *arg0, sptr arg1) {
     void Node_Attach(void *);
     void Node_Attach_80010A64(void *, void *);
     void LoadingSign_Build(void *);
@@ -88,7 +88,7 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
     if (arg0 == NULL) {
         p = NULL;
     } else {
-        p = Memory_NewInHeap(0xAC0, 1);
+        p = Memory_NewInHeap(sizeof(LoadingSign), 1);
         if (p != NULL) {
             p = LoadingSign_Init(p, arg1);
         }
@@ -102,7 +102,7 @@ void *LoadingSign_Create(void *arg0, s32 arg1) {
     return p;
 }
 
-void *LoadingSign_Init(void *p, s32 arg1) {
+void *LoadingSign_Init(void *p, sptr arg1) {
     extern void Node_Init(void *, void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *gLoadingSignVtable[];
@@ -151,7 +151,7 @@ extern "C" void *LoadingSign_Destroy(u8 *arg0, s32 arg1) {
         LoadingSign *q;    /* its letters[0] is the letter i */
         DeletableQuad *p;
         ((LoadingSign *)arg0)->vtbl = gLoadingSignVtable;
-        for (i = 0, off = 0; i < 10; i++, off += 4) {
+        for (i = 0, off = 0; i < 10; i++, off += sizeof(void *)) {
             q = (LoadingSign *)(arg0 + off);
             p = (DeletableQuad *)q->letters[0];
             if (p != 0) {
@@ -244,8 +244,8 @@ extern "C" void LoadingSign_Build(void *arg0) {
     ((NodeMethods *)&self->camera)->update();
     Node_Attach(&self->pictures, &self->scene);
     Node_Attach(&self->origin, &self->scene);
-    self->texture = FileData_LoadTexture(0, (s32)gLoadingSignTexture);
-    self->palette = FileData_LoadPalette(0, (s32)gLoadingSignPalette);
+    self->texture = FileData_LoadTexture(0, (sptr)gLoadingSignTexture);
+    self->palette = FileData_LoadPalette(0, (sptr)gLoadingSignPalette);
     Node_Attach(&self->lettersNode, &self->origin);
     Node3D_SetX(&self->lettersNode, -296.0f);
     Node3D_SetY(&self->lettersNode, 224.0f);
@@ -266,7 +266,7 @@ extern "C" void LoadingSign_Build(void *arg0) {
 #pragma pop
 extern "C" {
 void Node3D_SetChanged(void *, s32);
-s32 TexQuad_GetRenderState(void *);
+sptr TexQuad_GetRenderState(void *);
 extern struct TexelRect gLoadingSignLetterRects[];
 extern f32 gLoadingSignLetterPlaces[10];
 }
@@ -522,14 +522,14 @@ void Node_Detach_80010AEC(void *arg0) {
     temp_r5 = ((Node *)arg0)->prev;
     temp_r4 = ((Node *)arg0)->next;
     temp_r6 = ((Node *)arg0)->parent;
-    if ((s32)temp_r5 != 0) {
+    if ((sptr)temp_r5 != 0) {
         ((Node *)temp_r5)->next = temp_r4;
-        if ((s32)temp_r4 != 0) {
+        if ((sptr)temp_r4 != 0) {
             ((Node *)temp_r4)->prev = temp_r5;
         }
-    } else if ((s32)temp_r6 != 0) {
+    } else if ((sptr)temp_r6 != 0) {
         ((Node *)temp_r6)->child = temp_r4;
-        if ((s32)temp_r4 != 0) {
+        if ((sptr)temp_r4 != 0) {
             ((Node *)temp_r4)->prev = temp_r5;
         }
     }

@@ -662,7 +662,7 @@ static inline s32 PhraseStream_ReadRest(PhraseStream *s, s32 offset, s32 size) {
     Phrase_GetCategory(s->phrase, &cat);
     base = SoundFile_GetDir();
     SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, s->readOffset, size, (void *)(offset + (s32)s->blockData[slot]), path, size, entry, 0, 0) != 0;
+    return DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, s->readOffset, size, (void *)(offset + (sptr)s->blockData[slot]), path, size, entry, 0, 0) != 0;
 }
 
 /* Ratio of the voices for a pitch, once the phrase and the pause have had their say. */
@@ -1004,15 +1004,15 @@ s32 PhraseStream_UpdatePlay(PhraseStream *s) {
     s32 rest;
     s32 handle;
     s32 blocks;
-    s32 start;
+    sptr start;
     s32 size;
     s32 pos;
-    s32 end;
+    sptr end;
     s32 ahead;
 
     pos = SoundChannel_GetPosition(s->voiceL);
-    ahead = pos - (s32)s->bufR[0];
-    start = (s32)s->bufL[s->halfCount & 1] & 0x1FFFFFFF;
+    ahead = pos - (sptr)s->bufR[0];
+    start = (sptr)s->bufL[s->halfCount & 1] & 0x1FFFFFFF;
     end = start + 0x800;
     blocks = PhraseStream_BlockCount(s);
     if ((s->holdFlags & 1) && s->piecesLeft >= (blocks - 1) * 16 && s->readState == 0) s->holdFlags &= ~1;
@@ -1151,8 +1151,8 @@ void PhraseStream_StartVoices(PhraseStream *arg0) {
     SoundChannel_SetAdpcmLoop(arg0->voiceR, *arg0->bufR[0]);
     SoundChannel_SetType(arg0->voiceL, 1);
     SoundChannel_SetType(arg0->voiceR, 1);
-    SoundChannel_SetStreamPiece(arg0->voiceL, (s32)arg0->coefL, (u8 *)arg0->bufL[0], 0x1000);
-    SoundChannel_SetStreamPiece(arg0->voiceR, (s32)arg0->coefR, (u8 *)arg0->bufR[0], 0x1000);
+    SoundChannel_SetStreamPiece(arg0->voiceL, (sptr)arg0->coefL, (u8 *)arg0->bufL[0], 0x1000);
+    SoundChannel_SetStreamPiece(arg0->voiceR, (sptr)arg0->coefR, (u8 *)arg0->bufR[0], 0x1000);
     sp8 = arg0->playRate;
     if (gSoundPaused != 0) {
         sp8 = 0;

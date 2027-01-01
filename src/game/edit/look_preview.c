@@ -178,7 +178,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
 extern void *ModelFiles_Get(void);
 extern u32 lbl_1_data_19B60[][3];
 extern void *lbl_1_data_19B78[];
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 unk18; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *unk4; u8 pad8[0xC]; S115E10Sub *unk14; u8 pad18[0x20]; u8 unk38; u8 pad39[3]; void *unk3C; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -1021,7 +1021,7 @@ extern "C" void LookPreview_Update(u8 *arg0) {
 typedef struct V106EF4 { f32 x, y, z, w; } V106EF4;
 /* Puts the centre of the window of the player on a point of the page. */
 extern "C" void LookPreview_SetCenter(u8 *self, s32 x, s32 y) {
-    s32 Camera_GetScissor();
+    sptr Camera_GetScissor();
     V106EF4 v;
     v.x = 0.0f;
     v.y = 0.0f;

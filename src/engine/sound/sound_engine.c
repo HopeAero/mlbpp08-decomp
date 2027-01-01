@@ -1,5 +1,6 @@
 /* Functions from 0x8002755C to 0x8002B184. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/sound/types.h"
 #include "engine/sound/kss_stream.h"
 #include "engine/sound/phrase_stream.h"
@@ -30,7 +31,9 @@ s32 Sound_IsSurroundMode(void);
 #ifdef __cplusplus
 }
 #endif
-extern void *gSoundAngleRanges[];
+/* 0x10000 is a whole turn */
+typedef struct AngleRange { u16 middle, width; } AngleRange;
+extern AngleRange gSoundAngleRanges[];
 extern s32 gSoundQueuedSoundCount;
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
 extern s32 gSoundThreadsRunning[2];
@@ -65,7 +68,7 @@ s32 PhraseStream_GetPhraseAt(s32);
 #pragma cplusplus on
 extern "C" {
 SndChannel gSoundChannels[55];
-u8 gWaveBankAddresses[720];
+sptr gWaveBankAddresses[180];
 u8 gDrumSet[16];
 u8 gWaveBanks[2880];
 u8 gWaveHeaders[1440];
@@ -374,7 +377,7 @@ void SoundEngine_AxCallback(void) {
 s32 SoundEngine_TimerMain(void) {
     while (gSoundThreadsRunning[0] != 0) {
         fn_8002F65C();
-        OSSleepTicks((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
+        OSSleepTicks((s64)5 * ((BUS_CLOCK / 4) / 1000));
         OSWakeupThread(gSoundThreadQueue);
     }
     OSWakeupThread(gSoundThreadQueue);
@@ -637,7 +640,7 @@ void SoundEngine_RunChanges(void) {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-M2C_UNK memcpy(u8 *, s32, M2C_UNK);
+M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
 #pragma cplusplus on
 extern "C" void SoundEngine_FillChannels(SndRequest *, SndSound *, s32);
 #pragma cplusplus reset
@@ -654,7 +657,7 @@ static inline s32 holdMusic(SndRequest *req, u32 flags) {
     if (((s32 (*)(SndRequest *, s32))SoundDirector_MustHoldMusic)(req, found) == 0) {
         return 1;
     }
-    memcpy((u8 *)&gSoundPendingMusic, (s32)req, sizeof(gSoundPendingMusic));
+    memcpy((u8 *)&gSoundPendingMusic, (sptr)req, sizeof(gSoundPendingMusic));
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
@@ -814,13 +817,13 @@ static inline s32 findPlaying(s32 id, s32 count) {
 s32 SoundEngine_StartGroupSound(void *arg0) {
     s32 index;
     u32 number;
-    u32 start;
+    uptr start;
     SndChannel *p;
     u32 flags;
     s32 id;
     SndSound *records;
     s32 priority;
-    u32 end;
+    uptr end;
     s32 found;
     s32 channel;
     s32 i;
@@ -849,9 +852,9 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
     if (records == NULL) {
         return 1;
     }
-    start = (u32)((u8 *)gSoundHeapBuffer);
+    start = (uptr)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (u32)records->tracks || end < (u32)records->tracks) {
+    if (start > (uptr)records->tracks || end < (uptr)records->tracks) {
         return 1;
     }
     if (gSoundGroups[found].count <= index) {
@@ -939,18 +942,18 @@ struct SndKept {
     s32 unk0[3];
 };
 static inline s32 isOutsideSoundMemory(s32 *data) {
-    u32 start;
-    u32 end;
+    uptr start;
+    uptr end;
 
     if (data == NULL) {
         return 1;
     }
-    start = (u32)((u8 *)gSoundHeapBuffer);
+    start = (uptr)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (u32)data || end < (u32)data) {
+    if (start > (uptr)data || end < (uptr)data) {
         start = SoundWork_GetBase();
         end = start + 0x100000;
-        if (start > (u32)data || end < (u32)data) {
+        if (start > (uptr)data || end < (uptr)data) {
             return 1;
         }
     }
@@ -1918,7 +1921,7 @@ void SoundEngine_RampChannelParam(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         for (i = 0; i < 55; i++) {
             record = &gSoundChannels[i];
             if (Sound_GetChannelOwner(record) == 0 && record->id != 0 && record->id == arg1) {
-                at = (SndChannel *)(offset + (s32)record);
+                at = (SndChannel *)(offset + (sptr)record);
                 current = at->slides[0].value;
                 if (arg3 != current) {
                     at->slides[0].step = (arg3 - current) / arg2;
@@ -2359,7 +2362,6 @@ inline void *operator new(unsigned long, void *p) { return p; }
 #pragma cplusplus reset
 #pragma pop
 
-extern void __check_pad3(void);
 extern SndRandomSound gSoundRandomList00[];
 extern SndRandomSound gSoundRandomList01[];
 extern SndRandomSound gSoundRandomList02[];
@@ -2426,10 +2428,9 @@ u16 gSoundSeqSoundIds[108] = {
     0x2088, 0x2089, 0x208A, 0x208B, 0x20C6, 0x20C7, 0x20C9, 0x3C01, 0, 0x3C4F, 0x3C51, 0x20C6, 0x20C7, 0, 0x0409,
     0x207A, 0x20CD, 0x209D, 0x20B8, 0x209E, 0x20B9, 0x3C07, 0, 0, 0, 0x23C5, 0x23C4, 0x23C3, 0x23C2, 0, 0, 0
 };
-/* Pairs of 16 bits: the middle and the width of each range of angles (0x10000 is a whole turn). The fourth one is the range
-   0x8000, 0x4000, which the linker took for the address of __check_pad3. */
-void *gSoundAngleRanges[6] = {
-    0, (void *)0x4000, (void *)0x8000, (void *)__check_pad3, (void *)0xc0008000, (void *)0x6000
+/* Ranges of angles for each angleSpread. */
+AngleRange gSoundAngleRanges[6] = {
+    { 0, 0 }, { 0, 0x4000 }, { 0, 0x8000 }, { 0x8000, 0x4000 }, { 0xC000, 0x8000 }, { 0, 0x6000 }
 };
 void (*gSoundCommands[32])(u16, s32) = {
     (void (*)(u16, s32))SoundCmd_StopAll, (void (*)(u16, s32))SoundCmd_Stop, (void (*)(u16, s32))SoundCmd_Pause,

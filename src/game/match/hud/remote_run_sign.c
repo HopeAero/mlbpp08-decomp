@@ -505,7 +505,7 @@ typedef struct { u8 b[0x100]; } GB4204;
 typedef struct { u8 p0[0x38]; f32 t[2]; EB4204 a[2]; EB4204 b[2]; u8 p1[0x7C0 - 0x3C0]; GB4204 c[2]; } SB4204;
 extern "C" u8 *gRemoteShake;
 extern "C" void Picture_SetPalettes(void *, void *);
-extern "C" void Picture_LoadPalettes(void *, s32, s32);
+extern "C" void Picture_LoadPalettes(void *, s32, sptr);
 /* Shows the sign of each player with the Remote at the start of a play, and makes it tremble while he shakes it. */
 extern "C" void RemoteRunSign_Update(u8 *self)
 {

@@ -27,7 +27,7 @@ void SoundChannel_SetAuxC(s32, s32);
 void SoundChannel_SetItd(s32, s32, s32);
 void SoundChannel_SetLowPass(s32, s32, s32);
 void SoundChannel_SetPan(s32, s32);
-void SoundChannel_SetStreamPiece(s32, s32, u8 *, s32);
+void SoundChannel_SetStreamPiece(s32, sptr, u8 *, s32);
 void SoundChannel_SetSurroundPan(s32, s32);
 void SoundChannel_SetType(s32, s32);
 void SoundChannel_SetVolume(s32, s32);
@@ -107,7 +107,7 @@ FxReverb gSoundReverb;
 FxChorus gSoundChorus;
 FxDelay gSoundDelay;
 FxReverbWide gSoundReverbWide;
-s32 gSoundFxMemory[3];
+sptr gSoundFxMemory[3];
 }
 #pragma cplusplus reset
 extern SndChannel gSoundChannels[55];
@@ -117,10 +117,10 @@ extern u8 gRemoteSpeakerAlarm[];
 
 extern u8 gSoundPanVolumes[44];
 extern s16 gSoundVolumeDb[];
-void MIXSetAuxA(s32, s32);
+void MIXSetAuxA(sptr, s32);
 void MIXUpdateSettings(void);
-void MIXSetSPan(s32, s32);
-void MIXSetPan(s32, s32);
+void MIXSetSPan(sptr, s32);
+void MIXSetPan(sptr, s32);
 
 extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern s32 gSoundFadeAllStep, gSoundPhraseLevel, gSoundPhraseLevelStep;
@@ -136,12 +136,12 @@ void MIXInitSpecifyMem(void);
 u32 AXGetMaxDspCycles(void);
 void fn_800BBF58(u32);
 void SoundFx_Init(void);
-extern s32 gSoundZeroBuffer;
+extern sptr gSoundZeroBuffer;
 /* Starts the sound library of the console and clears the tables of the 55 voices. */
 void Sound_InitLibrary(void) {
     s32 i;
 
-    gSoundZeroBuffer = (s32)SoundWork_Alloc(0x1000);
+    gSoundZeroBuffer = (sptr)SoundWork_Alloc(0x1000);
     memset((void *)gSoundZeroBuffer, 0, 0x1000);
     DCFlushRange((void *)gSoundZeroBuffer, 0x1000);
     if (AICheckInit() == 0) {
@@ -196,9 +196,9 @@ void fn_8002BEB0(void) {
 }
 #pragma dont_inline reset
 
-s32 SoundFx_Alloc(s32 size) {
-    s32 base = gSoundFxMemory[gSoundFxCurrent];
-    s32 addr;
+sptr SoundFx_Alloc(s32 size) {
+    sptr base = gSoundFxMemory[gSoundFxCurrent];
+    sptr addr;
     if (size & 0x1F) {
         size = (size & ~0x1F) + 0x20;
     }
@@ -310,15 +310,15 @@ void SoundFx_Init(void) {
     }
     memory = Heap_AllocFromTail(gMem2Heap, size, 0x80);
     if (gSoundFxMask & 1) {
-        gSoundFxMemory[0] = (s32)memory;
+        gSoundFxMemory[0] = (sptr)memory;
         offset += 0x80000;
     }
     if (gSoundFxMask & 2) {
-        gSoundFxMemory[1] = (s32)(memory + offset);
+        gSoundFxMemory[1] = (sptr)(memory + offset);
         offset += 0x10000;
     }
     if (gSoundFxMask & 4) {
-        gSoundFxMemory[2] = (s32)(memory + offset);
+        gSoundFxMemory[2] = (sptr)(memory + offset);
     }
     if (gSoundFxMask & 1) {
         gSoundFxCurrent = 0;
@@ -365,13 +365,13 @@ void SoundChannel_ResetVoice(s32 index) {
     extern u16 gSoundLowPassCoefs[];
     u32 OSDisableInterrupts(void);
     void OSRestoreInterrupts(u32);
-    void AXSetVoiceLpf(s32, Src *);
-    void AXSetVoiceType(s32, s32);
-    void AXSetVoiceItdOn(s32);
-    void AXSetVoiceItdTarget(s32, s32, s32);
-    void MIXInitChannel(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-    void MIXRmtSetVolumes(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-    void AXSetVoiceRmtOn(s32, s32);
+    void AXSetVoiceLpf(sptr, Src *);
+    void AXSetVoiceType(sptr, s32);
+    void AXSetVoiceItdOn(sptr);
+    void AXSetVoiceItdTarget(sptr, s32, s32);
+    void MIXInitChannel(sptr, s32, s32, s32, s32, s32, s32, s32, s32);
+    void MIXRmtSetVolumes(sptr, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    void AXSetVoiceRmtOn(sptr, s32);
     SndChannel *ch;
     u32 level;
     Src src;
@@ -388,19 +388,19 @@ void SoundChannel_ResetVoice(s32 index) {
     src.b = 0;
     src.c = gSoundLowPassCoefs[0];
     src.d = gSoundLowPassCoefs[1];
-    AXSetVoiceLpf((s32)ch->voice, &src);
-    AXSetVoiceType((s32)ch->voice, 0);
-    AXSetVoiceItdOn((s32)ch->voice);
-    AXSetVoiceItdTarget((s32)ch->voice, 0, 0);
-    MIXInitChannel((s32)ch->voice, 0, -904, -904, -904, -904, 64, 127, -904);
+    AXSetVoiceLpf((sptr)ch->voice, &src);
+    AXSetVoiceType((sptr)ch->voice, 0);
+    AXSetVoiceItdOn((sptr)ch->voice);
+    AXSetVoiceItdTarget((sptr)ch->voice, 0, 0);
+    MIXInitChannel((sptr)ch->voice, 0, -904, -904, -904, -904, 64, 127, -904);
     flags = ch->options;
     if (flags & 0x3C000000) {
         if (!(flags & 0x02000000)) {
-            MIXRmtSetVolumes((s32)ch->voice, 0, -960, -960, -960, -960, -960, -960, -960, -960);
+            MIXRmtSetVolumes((sptr)ch->voice, 0, -960, -960, -960, -960, -960, -960, -960, -960);
         }
-        AXSetVoiceRmtOn((s32)ch->voice, 1);
+        AXSetVoiceRmtOn((sptr)ch->voice, 1);
     } else {
-        AXSetVoiceRmtOn((s32)ch->voice, 0);
+        AXSetVoiceRmtOn((sptr)ch->voice, 0);
     }
 }
 #pragma dont_inline reset
@@ -415,34 +415,34 @@ void SoundChannel_ClearVoice(SndVoice *voice) {
 #pragma dont_inline on
 /* Mode 0 asks whether the channel holds a voice, 1 acquires one, 2 frees it. */
 s32 SoundChannel_HandleVoice(s32 index, s32 mode) {
-    s32 AXAcquireVoice(u32, void (*)(SndVoice *), s32);
-    void AXSetVoicePriority(s32, u32);
-    void MIXReleaseChannel(s32);
-    void AXFreeVoice(s32);
+    sptr AXAcquireVoice(u32, void (*)(SndVoice *), s32);
+    void AXSetVoicePriority(sptr, u32);
+    void MIXReleaseChannel(sptr);
+    void AXFreeVoice(sptr);
     u32 prio = 0x10;
     SndChannel *ch;
 
     if (index >= 0x37) return 0;
     switch (mode) {
     case 0:
-        if ((s32)gSoundChannels[index].voice == 0) return 0;
+        if ((sptr)gSoundChannels[index].voice == 0) return 0;
         break;
     case 1:
         ch = &gSoundChannels[index];
-        if ((s32)ch->voice == 0) {
+        if ((sptr)ch->voice == 0) {
             if ((ch->voice = (SndVoice *)AXAcquireVoice(0x10, SoundChannel_ClearVoice, index)) == 0) return 0;
             SoundChannel_ResetVoice(index);
             SoundChannel_AdjustPriority(index, &prio);
             if (prio < 1) prio = 1;
             if (prio > 0x1F) prio = 0x1F;
-            AXSetVoicePriority((s32)ch->voice, prio);
+            AXSetVoicePriority((sptr)ch->voice, prio);
         }
         break;
     case 2:
         ch = &gSoundChannels[index];
-        if ((s32)ch->voice != 0) {
-            MIXReleaseChannel((s32)ch->voice);
-            AXFreeVoice((s32)ch->voice);
+        if ((sptr)ch->voice != 0) {
+            MIXReleaseChannel((sptr)ch->voice);
+            AXFreeVoice((sptr)ch->voice);
             ch->voice = (SndVoice *)0;
         }
         break;
@@ -475,8 +475,8 @@ void SoundVoice_UpdateFrame(void) {
     void SoundFx_ApplyChanges(void);
     void SoundEnvelope_StartAttack(s32);
     void Sound_UpdateStop(void);
-    void AXSetVoiceState(s32, s32);
-    void AXSetVoiceRmtOn(s32, s32);
+    void AXSetVoiceState(sptr, s32);
+    void AXSetVoiceRmtOn(sptr, s32);
     s32 index;
     SndChannel *records;
     u8 *flags;
@@ -490,8 +490,8 @@ void SoundVoice_UpdateFrame(void) {
     records = gSoundChannels;
     do {
         if ((*flags != 0) && (SoundChannel_HandleVoice(index, 0) != 0)) {
-            AXSetVoiceState((s32)records->voice, 0);
-            AXSetVoiceRmtOn((s32)records->voice, 0);
+            AXSetVoiceState((sptr)records->voice, 0);
+            AXSetVoiceRmtOn((sptr)records->voice, 0);
             *flags = 0;
         }
         index += 1;
@@ -504,8 +504,8 @@ void SoundVoice_UpdateFrame(void) {
     do {
         if ((*flags2 != 0) && (SoundChannel_HandleVoice(index, 0) != 0)) {
             SoundEnvelope_StartAttack(index);
-            AXSetVoiceState((s32)records2->voice, 1);
-            AXSetVoiceRmtOn((s32)records2->voice, 1);
+            AXSetVoiceState((sptr)records2->voice, 1);
+            AXSetVoiceRmtOn((sptr)records2->voice, 1);
             *flags2 = 0;
         }
         index += 1;
@@ -715,10 +715,10 @@ void SoundChannel_SetWave(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void SoundChannel_SetStreamPiece(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
+void SoundChannel_SetStreamPiece(s32 arg0, sptr arg1, u8 *arg2, s32 arg3) {
     s32 buf[2];
     if (arg0 < 0x37) {
-        buf[0] = (s32)arg2 + 0x80000000;
+        buf[0] = (sptr)arg2 + 0x80000000;
         buf[1] = arg3;
         if (gSoundVoiceOrderCount < 0x200) {
             VoiceOrder *e = (VoiceOrder *)gSoundVoiceOrders + gSoundVoiceOrderCount;
@@ -872,19 +872,19 @@ void SoundChannel_ApplyOrders(void) {
     extern s32 gSoundVoiceOrderCount;
     extern u16 gSoundLowPassCoefs[];
     void SoundChannel_ApplyWave(s32, s32);
-    void SoundChannel_ApplyStreamPiece(s32, s32, u32 *);
-    void AXSetVoiceType(s32, s32);
-    void AXSetVoiceAdpcmLoop(s32, void *);
-    void AXSetVoiceAddr(s32, Addr *);
-    void AXSetVoiceEndAddr(s32, s32);
-    void AXSetVoiceLoop(s32, s32);
-    void AXSetVoiceSrcType(s32, s32);
-    void AXSetVoiceSrc(s32, Src *);
-    void AXSetVoiceSrcRatio(s32, f32);
-    void AXSetVoiceItdTarget(s32, s32, s32);
-    void AXSetVoiceState(s32, s32);
-    void MIXSetFader(s32, s32);
-    void AXSetVoiceLpfCoefs(s32, s32, s32);
+    void SoundChannel_ApplyStreamPiece(s32, sptr, u32 *);
+    void AXSetVoiceType(sptr, s32);
+    void AXSetVoiceAdpcmLoop(sptr, void *);
+    void AXSetVoiceAddr(sptr, Addr *);
+    void AXSetVoiceEndAddr(sptr, s32);
+    void AXSetVoiceLoop(sptr, s32);
+    void AXSetVoiceSrcType(sptr, s32);
+    void AXSetVoiceSrc(sptr, Src *);
+    void AXSetVoiceSrcRatio(sptr, f32);
+    void AXSetVoiceItdTarget(sptr, s32, s32);
+    void AXSetVoiceState(sptr, s32);
+    void MIXSetFader(sptr, s32);
+    void AXSetVoiceLpfCoefs(sptr, s32, s32);
     void AXSetVoiceLpf();
     VoiceOrder *cmd;
     s32 i;
@@ -900,15 +900,15 @@ void SoundChannel_ApplyOrders(void) {
             break;
         case 2: {
             s32 ch;
-            s32 val;
+            sptr val;
             val = cmd->value;
             ch = cmd->channel;
-            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceType((s32)gSoundChannels[ch].voice, (u16)val);
+            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceType((sptr)gSoundChannels[ch].voice, (u16)val);
             break;
         }
         case 3: {
             s32 ch;
-            s32 val;
+            sptr val;
             Type3 type3;
             ch = cmd->channel;
             val = cmd->value;
@@ -916,13 +916,13 @@ void SoundChannel_ApplyOrders(void) {
                 type3.a = (u8)val;
                 type3.b = 0;
                 type3.c = 0;
-                AXSetVoiceAdpcmLoop((s32)gSoundChannels[ch].voice, &type3);
+                AXSetVoiceAdpcmLoop((sptr)gSoundChannels[ch].voice, &type3);
             }
             break;
         }
         case 4: {
             s32 ch;
-            s32 val;
+            sptr val;
             u32 pos;
             SndChannel *p;
             Addr cur;
@@ -936,13 +936,13 @@ void SoundChannel_ApplyOrders(void) {
                 memcpy(&cur, &p->voice->address, 0x10);
                 cur.curHi = pos >> 16;
                 cur.curLo = pos;
-                AXSetVoiceAddr((s32)p->voice, &cur);
+                AXSetVoiceAddr((sptr)p->voice, &cur);
             }
             break;
         }
         case 5: {
             s32 ch;
-            s32 val;
+            sptr val;
             SndChannel *p;
             Addr loop;
             ch = cmd->channel;
@@ -954,13 +954,13 @@ void SoundChannel_ApplyOrders(void) {
                 if ((val & 0xF) == 1) val += 1;
                 loop.loopHi = val >> 16;
                 loop.loopLo = val;
-                AXSetVoiceAddr((s32)p->voice, &loop);
+                AXSetVoiceAddr((sptr)p->voice, &loop);
             }
             break;
         }
         case 6: {
             s32 ch;
-            s32 val;
+            sptr val;
             SndChannel *p;
             ch = cmd->channel;
             val = cmd->value;
@@ -968,21 +968,21 @@ void SoundChannel_ApplyOrders(void) {
                 p = &gSoundChannels[ch];
                 if ((val & 0xF) == 0) val -= 1;
                 if ((val & 0xF) == 1) val -= 2;
-                AXSetVoiceEndAddr((s32)p->voice, val);
+                AXSetVoiceEndAddr((sptr)p->voice, val);
             }
             break;
         }
         case 7: {
             s32 ch;
-            s32 val;
+            sptr val;
             ch = cmd->channel;
             val = cmd->value;
-            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceLoop((s32)gSoundChannels[ch].voice, val & 1);
+            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceLoop((sptr)gSoundChannels[ch].voice, val & 1);
             break;
         }
         case 8: {
             s32 ch;
-            s32 val;
+            sptr val;
             SndChannel *p;
             Src src;
             ch = cmd->channel;
@@ -996,8 +996,8 @@ void SoundChannel_ApplyOrders(void) {
                 src.last1 = 0;
                 src.last2 = 0;
                 src.last3 = 0;
-                AXSetVoiceSrcType((s32)p->voice, 1);
-                AXSetVoiceSrc((s32)p->voice, &src);
+                AXSetVoiceSrcType((sptr)p->voice, 1);
+                AXSetVoiceSrc((sptr)p->voice, &src);
             }
             break;
         }
@@ -1006,20 +1006,20 @@ void SoundChannel_ApplyOrders(void) {
             f32 ratio;
             ch = cmd->channel;
             ratio = cmd->ratio;
-            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceSrcRatio((s32)gSoundChannels[ch].voice, ratio);
+            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceSrcRatio((sptr)gSoundChannels[ch].voice, ratio);
             break;
         }
         case 10: {
             s32 ch;
-            s32 val;
+            sptr val;
             ch = cmd->channel;
             val = cmd->value;
-            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceItdTarget((s32)gSoundChannels[ch].voice, (u32)val >> 16, (u16)val);
+            if (SoundChannel_HandleVoice(ch, 0) != 0) AXSetVoiceItdTarget((sptr)gSoundChannels[ch].voice, (u32)val >> 16, (u16)val);
             break;
         }
         case 11: {
             s32 ch;
-            s32 val;
+            sptr val;
             SndChannel *p;
             ch = cmd->channel;
             val = cmd->value;
@@ -1027,12 +1027,12 @@ void SoundChannel_ApplyOrders(void) {
                 p = &gSoundChannels[ch];
                 switch (val) {
                 case 0:
-                    AXSetVoiceState((s32)p->voice, 1);
+                    AXSetVoiceState((sptr)p->voice, 1);
                     break;
                 case 1:
-                    MIXSetFader((s32)p->voice, -904);
+                    MIXSetFader((sptr)p->voice, -904);
                     MIXUpdateSettings();
-                    AXSetVoiceState((s32)p->voice, 0);
+                    AXSetVoiceState((sptr)p->voice, 0);
                     break;
                 }
             }
@@ -1040,22 +1040,22 @@ void SoundChannel_ApplyOrders(void) {
         }
         case 12: {
             s32 ch;
-            s32 val;
+            sptr val;
             u8 *voice;
             u16 state;
             Adpcm adpcm;
             ch = cmd->channel;
             val = cmd->value;
             if (SoundChannel_HandleVoice(ch, 0) != 0) {
-                voice = (u8 *)(s32)gSoundChannels[ch].voice;
+                voice = (u8 *)gSoundChannels[ch].voice;
                 adpcm.a = val >> 8;
                 adpcm.b = ((SndVoice *)voice)->lowPassHistory;
                 adpcm.c = gSoundLowPassCoefs[(val & 0xFF) * 2];
                 adpcm.d = gSoundLowPassCoefs[(val & 0xFF) * 2 + 1];
                 if (voice == NULL) state = 0;
                 else state = ((SndVoice *)voice)->state;
-                if (state != 0) AXSetVoiceLpfCoefs((s32)voice, adpcm.c, adpcm.d);
-                else AXSetVoiceLpf((s32)voice, &adpcm);
+                if (state != 0) AXSetVoiceLpfCoefs((sptr)voice, adpcm.c, adpcm.d);
+                else AXSetVoiceLpf((sptr)voice, &adpcm);
             }
             break;
         }
@@ -1064,19 +1064,19 @@ void SoundChannel_ApplyOrders(void) {
     gSoundVoiceOrderCount = 0;
 }
 #pragma dont_inline reset
-void AXSetVoiceAddr(s32, Addr *);
-void AXSetVoiceAdpcm(s32, void *);
-void AXSetVoiceAdpcmLoop(s32, void *);
-extern s32 gSoundZeroBuffer;
+void AXSetVoiceAddr(sptr, Addr *);
+void AXSetVoiceAdpcm(sptr, void *);
+void AXSetVoiceAdpcmLoop(sptr, void *);
+extern sptr gSoundZeroBuffer;
 /* Points the voice of a channel at a wave (bank in the high half); every address steps over the header of its ADPCM frame. */
-void SoundChannel_ApplyWave(s32 index, s32 code) {
+void SoundChannel_ApplyWave(s32 index, sptr code) {
     Addr address;
     SndChannel *p;
     WaveHeader *wave;
     s32 bank;
     s32 number;
     u32 start;
-    u32 at;
+    uptr at;
 
     if (SoundChannel_HandleVoice(index, 0) != 0) {
         p = &gSoundChannels[index];
@@ -1118,13 +1118,13 @@ void SoundChannel_ApplyWave(s32 index, s32 code) {
         }
         address.curHi = at >> 16;
         address.curLo = at;
-        AXSetVoiceAddr((s32)p->voice, &address);
-        AXSetVoiceAdpcm((s32)p->voice, wave->adpcm);
-        AXSetVoiceAdpcmLoop((s32)p->voice, wave->loop);
+        AXSetVoiceAddr((sptr)p->voice, &address);
+        AXSetVoiceAdpcm((sptr)p->voice, wave->adpcm);
+        AXSetVoiceAdpcmLoop((sptr)p->voice, wave->loop);
     }
 }
 /* Points the voice of a channel at a piece of a stream, stepping over the header of each ADPCM frame. */
-void SoundChannel_ApplyStreamPiece(s32 index, s32 address, u32 *piece) {
+void SoundChannel_ApplyStreamPiece(s32 index, sptr address, u32 *piece) {
     SndChannel *p;
     u32 start;
     u32 size;
@@ -1162,18 +1162,18 @@ void SoundChannel_ApplyStreamPiece(s32 index, s32 address, u32 *piece) {
         }
         ((Addr *)address)->curHi = at >> 16;
         ((Addr *)address)->curLo = at;
-        AXSetVoiceAddr((s32)p->voice, (Addr *)address);
-        AXSetVoiceAdpcm((s32)p->voice, (Addr *)address + 1);
+        AXSetVoiceAddr((sptr)p->voice, (Addr *)address);
+        AXSetVoiceAdpcm((sptr)p->voice, (Addr *)address + 1);
     }
 }
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void SoundEnvelope_UpdateAll(void) {
-    void AXSetVoiceRmtOn(s32, s32);
-    void MIXSetInput(s32, s32);
-    void MIXSetFader(s32, s32);
-    void AXSetVoiceDpop(s32, void *);
+    void AXSetVoiceRmtOn(sptr, s32);
+    void MIXSetInput(sptr, s32);
+    void MIXSetFader(sptr, s32);
+    void AXSetVoiceDpop(sptr, void *);
     void SoundEnvelope_UpdateAttack(s32);
     void SoundEnvelope_UpdateHold(s32);
     void SoundEnvelope_UpdateRelease(s32);
@@ -1196,9 +1196,9 @@ void SoundEnvelope_UpdateAll(void) {
             switch (st->state) {
             case 0:
                 if (i < 0x37 && SoundChannel_HandleVoice(i, 0) != 0) {
-                    AXSetVoiceRmtOn((s32)ch->voice, 0);
-                    MIXSetInput((s32)ch->voice, gSoundEnvelopeDb[0]);
-                    MIXSetFader((s32)ch->voice, gSoundEnvelopeDb[0]);
+                    AXSetVoiceRmtOn((sptr)ch->voice, 0);
+                    MIXSetInput((sptr)ch->voice, gSoundEnvelopeDb[0]);
+                    MIXSetFader((sptr)ch->voice, gSoundEnvelopeDb[0]);
                     MIXUpdateSettings();
                 }
                 break;
@@ -1212,7 +1212,7 @@ void SoundEnvelope_UpdateAll(void) {
                     if (SoundChannel_HandleVoice(i, 0) != 0) {
                         vol = gSoundMasterVolume + gSoundEnvelopeDb[(s32)st->level];
                         if (vol < -0x3C0) vol = -0x3C0;
-                        MIXSetInput((s32)ch->voice, vol);
+                        MIXSetInput((sptr)ch->voice, vol);
                     }
                     SoundChannel_UpdatePadVolume(i);
                     MIXUpdateSettings();
@@ -1235,7 +1235,7 @@ void SoundEnvelope_UpdateAll(void) {
                 if (SoundChannel_HandleVoice(i, 0) != 0) {
                     if (SoundChannel_HandleVoice(i, 0) != 0) {
                         memset(params, 0, 0x18);
-                        AXSetVoiceDpop((s32)ch->voice, params);
+                        AXSetVoiceDpop((sptr)ch->voice, params);
                     }
                     *done = 1;
                     if (i < 0x37) st->state = 0;
@@ -1391,7 +1391,7 @@ void SoundFx_ApplyChanges(void) {
     }
 }
 #pragma pop
-void MIXSetFader(s32, s32);
+void MIXSetFader(sptr, s32);
 static inline s32 voiceState(SndVoice *voice) {
     if (voice == NULL) {
         return 0;
@@ -1425,12 +1425,12 @@ void SoundChannel_SetVolume(s32 index, s32 value) {
         }
         p->volume = volume;
         if ((!(p->options & 0x3C000000) || (p->options & 0x02000000)) && (p->id != 0 || Sound_GetChannelOwner(p) != 0)) {
-            MIXSetFader((s32)p->voice, volume);
+            MIXSetFader((sptr)p->voice, volume);
         } else {
-            MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
+            MIXSetFader((sptr)p->voice, gSoundVolumeDb[0]);
         }
     } else {
-        MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
+        MIXSetFader((sptr)p->voice, gSoundVolumeDb[0]);
     }
     MIXUpdateSettings();
 }
@@ -1448,14 +1448,14 @@ void SoundChannel_SetPan(s32 index, s32 value) {
         if (level > 0x7F) {
             level = 0x7F;
         }
-        MIXSetPan((s32)gSoundChannels[index].voice, level);
+        MIXSetPan((sptr)gSoundChannels[index].voice, level);
         MIXUpdateSettings();
     }
 }
 
 void SoundChannel_SetSurroundPan(s32 index, s32 value) {
     if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
-        MIXSetSPan((s32)gSoundChannels[index].voice, value);
+        MIXSetSPan((sptr)gSoundChannels[index].voice, value);
         MIXUpdateSettings();
     }
 }
@@ -1467,12 +1467,12 @@ void SoundChannel_SetAuxA(s32 index, s32 value) {
         } else if (value < 0) {
             value = 0;
         }
-        MIXSetAuxA((s32)gSoundChannels[index].voice, gSoundVolumeDb[value]);
+        MIXSetAuxA((sptr)gSoundChannels[index].voice, gSoundVolumeDb[value]);
         MIXUpdateSettings();
     }
 }
 
-void MIXSetAuxB(s32, s32);
+void MIXSetAuxB(sptr, s32);
 void SoundChannel_SetAuxB(s32 index, s32 value) {
     if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
         if (value > 0xFF) {
@@ -1480,13 +1480,13 @@ void SoundChannel_SetAuxB(s32 index, s32 value) {
         } else if (value < 0) {
             value = 0;
         }
-        MIXSetAuxB((s32)gSoundChannels[index].voice, gSoundVolumeDb[value]);
+        MIXSetAuxB((sptr)gSoundChannels[index].voice, gSoundVolumeDb[value]);
         MIXUpdateSettings();
     }
 }
 #pragma dont_inline reset
 
-void MIXSetAuxC(s32, s32);
+void MIXSetAuxC(sptr, s32);
 void SoundChannel_SetAuxC(s32 index, s32 value) {
     if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
         if (value > 0xFF) {
@@ -1494,21 +1494,21 @@ void SoundChannel_SetAuxC(s32 index, s32 value) {
         } else if (value < 0) {
             value = 0;
         }
-        MIXSetAuxC((s32)gSoundChannels[index].voice, gSoundVolumeDb[value]);
+        MIXSetAuxC((sptr)gSoundChannels[index].voice, gSoundVolumeDb[value]);
         MIXUpdateSettings();
     }
 }
-s32 MIXGetInput(s32);
-s32 MIXGetAuxA(s32);
-s32 MIXGetAuxB(s32);
-s32 MIXGetAuxC(s32);
-s32 MIXGetPan(s32);
-s32 MIXGetSPan(s32);
-s32 MIXGetFader(s32);
-void MIXInitChannel(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void MIXRmtSetVolumes(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void AXSetVoiceRmtOn(s32, s32);
-void MIXSetInput(s32, s32);
+s32 MIXGetInput(sptr);
+s32 MIXGetAuxA(sptr);
+s32 MIXGetAuxB(sptr);
+s32 MIXGetAuxC(sptr);
+s32 MIXGetPan(sptr);
+s32 MIXGetSPan(sptr);
+s32 MIXGetFader(sptr);
+void MIXInitChannel(sptr, s32, s32, s32, s32, s32, s32, s32, s32);
+void MIXRmtSetVolumes(sptr, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void AXSetVoiceRmtOn(sptr, s32);
+void MIXSetInput(sptr, s32);
 void SoundChannel_UpdatePadVolume(s32);
 /* Sends the level of the envelope, in tenths of a decibel and with the general volume, to the voice. */
 static inline void sendLevel(s32 index) {
@@ -1521,7 +1521,7 @@ static inline void sendLevel(s32 index) {
         if (volume < -960) {
             volume = -960;
         }
-        MIXSetInput((s32)p->voice, volume);
+        MIXSetInput((sptr)p->voice, volume);
     }
 }
 static inline void setState(s32 index, s32 state) {
@@ -1585,32 +1585,32 @@ void SoundEnvelope_StartAttack(s32 index) {
         }
         gSoundEnvelopes[index].level = gSoundEnvelopes[index].step = 255.0 / gSoundEnvelopes[index].count;
         setState(index, 1);
-        if (gSoundEnvelopes[index].count == 1 && (p->voice->state == 0 || MIXGetInput((s32)p->voice) == -904)) {
-            a = MIXGetAuxA((s32)p->voice);
-            b = MIXGetAuxB((s32)p->voice);
-            c = MIXGetAuxC((s32)p->voice);
-            d = MIXGetPan((s32)p->voice);
-            e = MIXGetSPan((s32)p->voice);
-            f = MIXGetFader((s32)p->voice);
+        if (gSoundEnvelopes[index].count == 1 && (p->voice->state == 0 || MIXGetInput((sptr)p->voice) == -904)) {
+            a = MIXGetAuxA((sptr)p->voice);
+            b = MIXGetAuxB((sptr)p->voice);
+            c = MIXGetAuxC((sptr)p->voice);
+            d = MIXGetPan((sptr)p->voice);
+            e = MIXGetSPan((sptr)p->voice);
+            f = MIXGetFader((sptr)p->voice);
             volume = gSoundMasterVolume + gSoundEnvelopeDb[(s32)gSoundEnvelopes[index].level];
             if (volume < -960) {
                 volume = -960;
             }
-            MIXInitChannel((s32)p->voice, 0, volume, a, b, c, d, e, f);
+            MIXInitChannel((sptr)p->voice, 0, volume, a, b, c, d, e, f);
             if (p->options & 0x3C000000) {
                 if (!(p->options & 0x02000000)) {
-                    MIXRmtSetVolumes((s32)p->voice, 0, -960, -960, -960, -960, -960, -960, -960, -960);
+                    MIXRmtSetVolumes((sptr)p->voice, 0, -960, -960, -960, -960, -960, -960, -960, -960);
                 }
-                AXSetVoiceRmtOn((s32)p->voice, 1);
+                AXSetVoiceRmtOn((sptr)p->voice, 1);
             } else {
-                AXSetVoiceRmtOn((s32)p->voice, 0);
+                AXSetVoiceRmtOn((sptr)p->voice, 0);
             }
         } else {
             sendLevel(index);
             if (p->options & 0x3C000000) {
-                AXSetVoiceRmtOn((s32)p->voice, 1);
+                AXSetVoiceRmtOn((sptr)p->voice, 1);
             } else {
-                AXSetVoiceRmtOn((s32)p->voice, 0);
+                AXSetVoiceRmtOn((sptr)p->voice, 0);
             }
             SoundChannel_UpdatePadVolume(index);
         }
@@ -1618,7 +1618,7 @@ void SoundEnvelope_StartAttack(s32 index) {
     }
 }
 #pragma pop
-void MIXSetInput(s32, s32);
+void MIXSetInput(sptr, s32);
 void SoundChannel_UpdatePadVolume(s32);
 /* One turn of the attack; at its end begins the decay towards the sustained level. */
 void SoundEnvelope_UpdateAttack(s32 index) {
@@ -1731,7 +1731,7 @@ void SoundEnvelope_UpdateRelease(s32 index) {
     }
 }
 
-void MIXRmtSetFader(s32, s32, s32);
+void MIXRmtSetFader(sptr, s32, s32);
 /* Sends the volume of a channel to the speakers of the pads that it uses. */
 void SoundChannel_UpdatePadVolume(s32 index) {
     SndChannel *p;
@@ -1752,25 +1752,25 @@ void SoundChannel_UpdatePadVolume(s32 index) {
             gSoundPadSpeakers |= pads;
         }
         if (p->options & 0x20000000) {
-            MIXRmtSetFader((s32)p->voice, 0, volume);
+            MIXRmtSetFader((sptr)p->voice, 0, volume);
         }
         if (p->options & 0x10000000) {
-            MIXRmtSetFader((s32)p->voice, 1, volume);
+            MIXRmtSetFader((sptr)p->voice, 1, volume);
         }
         if (p->options & 0x08000000) {
-            MIXRmtSetFader((s32)p->voice, 2, volume);
+            MIXRmtSetFader((sptr)p->voice, 2, volume);
         }
         if (p->options & 0x04000000) {
-            MIXRmtSetFader((s32)p->voice, 3, volume);
+            MIXRmtSetFader((sptr)p->voice, 3, volume);
         }
     }
 }
 
 extern s16 gSoundVolumeDb[];
-void MIXSetAuxA(s32, s32);
+void MIXSetAuxA(sptr, s32);
 void MIXUpdateSettings(void);
-void MIXSetSPan(s32, s32);
-void MIXSetPan(s32, s32);
+void MIXSetSPan(sptr, s32);
+void MIXSetPan(sptr, s32);
 /* Used before the console shuts down or goes back to the menu. */
 void Sound_StopAll(void) {
     extern s32 gSoundStopFlags;
@@ -2084,7 +2084,7 @@ u16 gSoundVolumeCurve[258] = {
 };
 s32 gSoundPadSpeakers;
 s32 gSoundMasterVolume;
-s32 gSoundZeroBuffer;
+sptr gSoundZeroBuffer;
 s32 gSoundFxUsed;
 s32 gSoundFxCurrent;
 s32 gSoundFxMask;

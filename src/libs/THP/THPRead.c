@@ -19,7 +19,7 @@ s32 SoundEnvelope_SetAttackDecaySustain(s32, s32, s32, s32);
 void PhraseStream_StartFadeOut(u32, s32, s32);
 extern void SoundChannel_ResetVoice(s32);
 typedef struct Ent1C { s16 kind; s16 idx; u32 val; f32 t; u8 pad[12]; } Ent1C;
-extern s32 gSoundFxMemory[];
+extern sptr gSoundFxMemory[];
 extern s32 gSoundFxCurrent;
 extern s32 gSoundFxUsed;
 extern s32 gSoundVoiceOrderCount;

@@ -13,8 +13,8 @@ extern "C" {
 #endif
 void SoundBank_ForgetWaveBanks(void);
 void SoundBank_FreeAllSamples(void);
-s32 SoundBank_GetWaveAddress(s32, s32);
-s32 SoundBank_GetWaveBankData(s32);
+sptr SoundBank_GetWaveAddress(s32, s32);
+sptr SoundBank_GetWaveBankData(s32);
 s32 SoundBank_GetWaveBankSize(s32);
 void SoundFile_FindAll(void);
 s32 SoundFile_GetDataSize(s32);
@@ -29,7 +29,7 @@ s32 SoundLoad_IsBusy(void);
 void SoundLoad_LoadResident(s32);
 void SoundLoad_RequestMode(s32, s32);
 s32 SoundLoad_RequestSampleBank(s32, s32);
-s32 SoundLoad_RequestWaveBank(s32, s32, s32);
+s32 SoundLoad_RequestWaveBank(s32, s32, sptr);
 #ifdef __cplusplus
 }
 #endif
@@ -53,7 +53,7 @@ extern WaveBank gDrumSet[1];
 extern void *gWaveTableData;
 extern void *gSoundBankData;
 extern SndBank gSoundBanks[16];
-extern s32 gWaveBankAddresses[180];
+extern sptr gWaveBankAddresses[180];
 extern u8 gRemoteSpeakerAlarm[];
 
 extern u8 gSoundHeapBuffer[];
@@ -170,7 +170,7 @@ typedef struct SndGroupLoad {
 } SndGroupLoad;
 /* Request to load the waves of a bank, in pieces. */
 typedef struct WaveBankLoad {
-    s32 mode; s32 index; s32 left; s32 piece; s32 dest; s32 cursor; s32 wait; s32 offset;
+    s32 mode; s32 index; s32 left; s32 piece; sptr dest; sptr cursor; sptr wait; s32 offset;
     s32 handle; s32 f24; s32 errors; s32 state; s32 f30;
     char path[0x100];
 } WaveBankLoad;
@@ -845,7 +845,7 @@ s32 SoundBank_GetWaveBankSize(s32 arg0) {
     return 0;
 }
 
-s32 SoundBank_GetWaveBankData(s32 arg0) {
+sptr SoundBank_GetWaveBankData(s32 arg0) {
     WaveBank *e;
     if (arg0 >= 0xB4) {
         return 0;
@@ -857,7 +857,7 @@ s32 SoundBank_GetWaveBankData(s32 arg0) {
     return 0;
 }
 
-s32 SoundBank_GetWaveAddress(s32 arg0, s32 arg1) {
+sptr SoundBank_GetWaveAddress(s32 arg0, s32 arg1) {
     WaveBank *e;
     if (arg0 >= 0xB4) {
         return 0;
@@ -882,7 +882,7 @@ void SoundBank_ForgetWaveBanks(void) {
 }
 #pragma optimize_for_size reset
 extern WaveBank gWaveBanks[0xB4];
-extern s32 gWaveBankAddresses[180];
+extern sptr gWaveBankAddresses[180];
 #pragma push
 extern SndGroup gSoundGroups[0xB4];
 
@@ -991,8 +991,8 @@ void SoundLoad_UpdateSampleBank(SndGroupLoad *load) {
             if (samples != NULL) {
                 pool = gSoundHeapBuffer;
                 for (i = 0; i < gSoundGroups[load->index].count; i++) {
-                    *(s32 *)&samples[i].tracks += (s32)samples;
-                    end = pool + 0x50040; if ((u32)pool > (u32)samples[i].tracks || (u32)end < (u32)samples[i].tracks) {
+                    *(s32 *)&samples[i].tracks += (sptr)samples;
+                    end = pool + 0x50040; if ((uptr)pool > (uptr)samples[i].tracks || (uptr)end < (uptr)samples[i].tracks) {
                         SndBank_Free(load->index);
                         break;
                     }
@@ -1007,7 +1007,7 @@ void SoundLoad_UpdateSampleBank(SndGroupLoad *load) {
 #pragma pop
 #pragma push
 #pragma use_lmw_stmw on
-s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, s32 dest) {
+s32 SoundLoad_RequestWaveBank(s32 mode, s32 index, sptr dest) {
     WaveBankLoad *load;
     s32 size;
     s32 slot;
@@ -1178,7 +1178,7 @@ void SoundBank_ReadEffectTable(void *arg0) {
         total += gSoundBanks[i].count;
     }
     for (i = 0; i < total; i++) {
-        ((SndSound *)gSoundBankData)[i].tracks = (s32 *)((u8 *)gSoundBankData + (s32)((SndSound *)gSoundBankData)[i].tracks);
+        ((SndSound *)gSoundBankData)[i].tracks = (s32 *)((u8 *)gSoundBankData + (sptr)((SndSound *)gSoundBankData)[i].tracks);
     }
 }
 

@@ -43,7 +43,7 @@ struct VDelObj { virtual ~VDelObj(); };
 
 extern void FileLoader_ReleaseList(void *, void *);
 extern void ScreenBase_Release(void *);
-extern void *Picture_ResolveData(s32, u32);
+extern void *Picture_ResolveData(s32, uptr);
 extern u8 *gAtBat;
 extern MatchState *gMatch;
 
@@ -631,7 +631,7 @@ typedef struct {
     u8 p4[0x780 - 0x775];
     Vc27A2C4 *x780;
 } S27A2C4;
-extern "C" void *Picture_ResolveData(s32, u32);
+extern "C" void *Picture_ResolveData(s32, uptr);
 extern "C" void ScreenBase_Build(void *);
 extern "C" void Popup_Build(S27A2C4 *self)
 {

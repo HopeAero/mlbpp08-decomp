@@ -1,5 +1,6 @@
 /* Functions from 0x8000B4E0 to 0x8000BBFC. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/scene/types.h"
 #include "engine/file/types.h"
 #include "engine/scene/node.h"
@@ -89,9 +90,9 @@ static inline void DepthClear_SetTevPacked(s32 reg, u32 packed) {
     GXSetTevColor(reg, color);
 }
 static inline void DepthClear_PutVertex(f32 x, f32 y, f32 z) {
-    *(volatile f32 *)0xCC008000 = x;
-    *(volatile f32 *)0xCC008000 = y;
-    *(volatile f32 *)0xCC008000 = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
 extern "C" void DepthClear_Draw(void *arg0) {
     DepthClear *self = (DepthClear *)arg0;
@@ -180,12 +181,12 @@ extern "C" void DepthClear_Draw(void *arg0) {
 #pragma pop
 
 s32 DepthClear_CreateRenderState(void *arg0) {
-    s32 value;
+    void *value;
     if (((DepthClear *)arg0)->renderState == 0) {
-        value = (s32)RenderState_Create();
-        ((DepthClear *)arg0)->renderState = (void *)value;
+        value = RenderState_Create();
+        ((DepthClear *)arg0)->renderState = value;
         if (value == 0) return 0;
-        RenderState_SetDepthTest((void *)value, 1);
+        RenderState_SetDepthTest(value, 1);
         RenderState_SetDepthCompare((void *)((DepthClear *)arg0)->renderState, 3);
         RenderState_SetDepthWrite((void *)((DepthClear *)arg0)->renderState, 1);
         RenderState_SetBlend((void *)((DepthClear *)arg0)->renderState, 0);

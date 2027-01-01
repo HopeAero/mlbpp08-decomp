@@ -10,7 +10,7 @@ typedef struct AnimTrackData {
     /* 00 */ u32 flags;          /* 4: shorts; 8: colours; 0x100: split; bits 4 to 7: how much the numbers are scaled, in powers of 2 */
     /* 04 */ s32 frames;
     /* 08 */ u32 blockFrames;    /* frames of each part, if it is split */
-    /* 0C */ s32 items;          /* address of the keys, or of the list of parts */
+    /* 0C */ sptr items;          /* address of the keys, or of the list of parts */
 } AnimTrackData;
 
 /* The key of a track that is in use. */
@@ -35,7 +35,7 @@ typedef struct AnimTrack {
     /* 46 */ u8 unk46;
     /* 47 */ u8 unk47;
     /* 48 */ f32 scale;          /* of the keys that are shorts */
-    /* 4C */ s32 current;        /* address of the key in use: in the data, or key */
+    /* 4C */ sptr current;        /* address of the key in use: in the data, or key */
 } AnimTrack;
 
 typedef struct AnimChannels {
