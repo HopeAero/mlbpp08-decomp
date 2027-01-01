@@ -790,7 +790,7 @@ s32 LifeContact_GetPersonName(s32 arg0) {
 s32 LifeContact_GetAge(s32 *arg0) {
     switch (*arg0) {
     case 1:
-        return Season_GetTeamOfPlayer(((u16 *)arg0)[4]);
+        return Season_GetPlayerAge(((u16 *)arg0)[4]);
     case 2:
         return LifePerson_GetAge(((u16 *)arg0)[4]);
     default:

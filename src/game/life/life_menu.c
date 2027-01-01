@@ -321,7 +321,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
             s32 params[12] = {0};
             params[0] = PlayerTable_GetById(Life_GetPlayerId());
             params[1] = ((VObj434248 *)Season_GetMode())->vf28();
-            *(u8 *)&params[2] = Season_GetTeamOfPlayer(Life_GetPlayerId());
+            *(u8 *)&params[2] = Season_GetPlayerAge(Life_GetPlayerId());
             params[3] = Life_GetShownCondition();
             *(u8 *)&params[4] = Life_GetConditionTrend();
             ((u8 *)&params[4])[1] = Roster_IsPlayerInMajors(Life_GetPlayerId());

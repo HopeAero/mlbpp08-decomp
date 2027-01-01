@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x80056074. */
 #include "common.h"
+#include "engine/gfx/types.h"
 #include "engine/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/pane.h"
@@ -81,43 +82,43 @@ void *Camera_Create(void *camera) {
     Node_Init(camera);
     zero = 0.0f;
     one = 1.0f;
-    M2C_FIELD(camera, void **, 0) = ((u8 *)lbl_801568AC);
-    M2C_FIELD(camera, f32 *, 0x48) = zero;
-    M2C_FIELD(camera, f32 *, 0x44) = zero;
-    M2C_FIELD(camera, f32 *, 0x40) = zero;
-    M2C_FIELD(camera, f32 *, 0x4c) = one;
-    M2C_FIELD(camera, f32 *, 0x58) = zero;
-    M2C_FIELD(camera, f32 *, 0x54) = zero;
-    M2C_FIELD(camera, f32 *, 0x50) = zero;
-    M2C_FIELD(camera, f32 *, 0x5c) = one;
-    M2C_FIELD(camera, f32 *, 0x68) = zero;
-    M2C_FIELD(camera, f32 *, 0x64) = zero;
-    M2C_FIELD(camera, f32 *, 0x60) = zero;
-    M2C_FIELD(camera, f32 *, 0x6c) = one;
-    M2C_FIELD(camera, f32 *, 0x78) = zero;
-    M2C_FIELD(camera, f32 *, 0x74) = zero;
-    M2C_FIELD(camera, f32 *, 0x70) = zero;
-    M2C_FIELD(camera, f32 *, 0x7c) = one;
-    M2C_FIELD(camera, f32 *, 0x1b4) = zero;
-    M2C_FIELD(camera, f32 *, 0x1b8) = zero;
-    M2C_FIELD(camera, f32 *, 0x1bc) = zero;
-    M2C_FIELD(camera, f32 *, 0x1c0) = zero;
-    M2C_FIELD(camera, f32 *, 0x1fc) = one;
-    M2C_FIELD(camera, f32 *, 0x1f8) = one;
-    M2C_FIELD(camera, f32 *, 0x1f4) = one;
-    M2C_FIELD(camera, f32 *, 0x1f0) = one;
-    M2C_FIELD(camera, f32 *, 0x248) = zero;
-    M2C_FIELD(camera, f32 *, 0x244) = zero;
-    M2C_FIELD(camera, f32 *, 0x240) = zero;
-    M2C_FIELD(camera, f32 *, 0x24c) = one;
-    M2C_FIELD(camera, f32 *, 0x258) = zero;
-    M2C_FIELD(camera, f32 *, 0x254) = zero;
-    M2C_FIELD(camera, f32 *, 0x250) = zero;
-    M2C_FIELD(camera, f32 *, 0x25c) = one;
-    M2C_FIELD(camera, f32 *, 0x268) = zero;
-    M2C_FIELD(camera, f32 *, 0x264) = zero;
-    M2C_FIELD(camera, f32 *, 0x260) = zero;
-    M2C_FIELD(camera, f32 *, 0x26c) = one;
+    ((Camera *)camera)->vtable = lbl_801568AC;
+    ((Camera *)camera)->eye.z = zero;
+    ((Camera *)camera)->eye.y = zero;
+    ((Camera *)camera)->eye.x = zero;
+    ((Camera *)camera)->eye.w = one;
+    ((Camera *)camera)->rotation.z = zero;
+    ((Camera *)camera)->rotation.y = zero;
+    ((Camera *)camera)->rotation.x = zero;
+    ((Camera *)camera)->rotation.w = one;
+    ((Camera *)camera)->target.z = zero;
+    ((Camera *)camera)->target.y = zero;
+    ((Camera *)camera)->target.x = zero;
+    ((Camera *)camera)->target.w = one;
+    ((Camera *)camera)->up.z = zero;
+    ((Camera *)camera)->up.y = zero;
+    ((Camera *)camera)->up.x = zero;
+    ((Camera *)camera)->up.w = one;
+    ((Camera *)camera)->scissor.x = zero;
+    ((Camera *)camera)->scissor.y = zero;
+    ((Camera *)camera)->scissor.z = zero;
+    ((Camera *)camera)->scissor.w = zero;
+    ((Camera *)camera)->clearColor.w = one;
+    ((Camera *)camera)->clearColor.z = one;
+    ((Camera *)camera)->clearColor.y = one;
+    ((Camera *)camera)->clearColor.x = one;
+    ((Camera *)camera)->unk240.z = zero;
+    ((Camera *)camera)->unk240.y = zero;
+    ((Camera *)camera)->unk240.x = zero;
+    ((Camera *)camera)->unk240.w = one;
+    ((Camera *)camera)->unk258 = zero;
+    ((Camera *)camera)->height = zero;
+    ((Camera *)camera)->width = zero;
+    ((Camera *)camera)->unk25C = one;
+    ((Camera *)camera)->unk268 = zero;
+    ((Camera *)camera)->offsetY = zero;
+    ((Camera *)camera)->offsetX = zero;
+    ((Camera *)camera)->unk26C = one;
     Camera_Init(camera);
     {
     f32 one, field2AC, field2A8, field2A4, zero, field244, field240;
@@ -128,14 +129,14 @@ void *Camera_Create(void *camera) {
     field2A8 = 512.0f;
     field2AC = 448.0f;
     one = 1.0f;
-    M2C_FIELD(camera, f32 *, 0x240) = field240;
-    M2C_FIELD(camera, f32 *, 0x244) = field244;
-    M2C_FIELD(camera, f32 *, 0x2A0) = zero;
-    M2C_FIELD(camera, f32 *, 0x2A4) = field2A4;
-    M2C_FIELD(camera, f32 *, 0x2A8) = field2A8;
-    M2C_FIELD(camera, f32 *, 0x2AC) = field2AC;
-    M2C_FIELD(camera, f32 *, 0x2B0) = zero;
-    M2C_FIELD(camera, f32 *, 0x2B4) = one;
+    ((Camera *)camera)->unk240.x = field240;
+    ((Camera *)camera)->unk240.y = field244;
+    ((Camera *)camera)->viewport[0] = zero;
+    ((Camera *)camera)->viewport[1] = field2A4;
+    ((Camera *)camera)->viewport[2] = field2A8;
+    ((Camera *)camera)->viewport[3] = field2AC;
+    ((Camera *)camera)->viewport[4] = zero;
+    ((Camera *)camera)->viewport[5] = one;
     }
     height = (f32)Layout_GetHeight();
     viewport[2] = (f32)Layout_GetWidth();
@@ -143,67 +144,15 @@ void *Camera_Create(void *camera) {
     viewport[1] = 0.0f;
     viewport[3] = height;
     Camera_SetScissor(camera, viewport);
-    M2C_FIELD(camera, u8 *, 0x2B8) = 0;
+    ((Camera *)camera)->wideAspect = 0;
     return camera;
 }
 #pragma push
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
-/* the camera of the renderer (object at least 0x2BC long) */
-
-struct Camera_80055928;
-typedef void (Camera_80055928::*Method_80055928)();
-
-struct Camera_80055928 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055928 eye;
-    Vec4_80055928 rotation;
-    Vec4_80055928 target;
-    Vec4_80055928 up;
-    s32 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055928 update;
-    void (*callback)(void);
-    f32 projection[4][4];
-    f32 unkD4[4][4];
-    f32 matrix114[4][4];
-    Mtx34_80055928 view;
-    f32 matrix184[3][4];
-    Vec4_80055928 scissor;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 fov;
-    f32 sortNear;
-    f32 sortFar;
-    u8 unk1E4[0xC];
-    Vec4_80055928 clearColor;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055928 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk268;
-    f32 unk26C;
-    Mtx34_80055928 viewInverse;
-    u8 viewport[0x18];
-    u8 wideAspect;
-};
+struct CameraObject;
+typedef void (CameraObject::*CameraMethod)(); /* what update holds */
 
 extern "C" {
 Mtx34_80055928 Mtx_Invert(Mtx34_80055928 *);
@@ -217,14 +166,14 @@ static inline s32 Full_80055928(const GfxState *gfx) { s32 full = 1; if ((s32)gf
 #define IsFullHeight_80055928() Full_80055928(gGraphics)
 
 /* recomputes the matrices of a camera that changed: view, its inverse and projection */
-extern "C" void Camera_UpdateMatrices(Camera_80055928 *camera) {
+extern "C" void Camera_UpdateMatrices(Camera *camera) {
     f32 height;
     f32 width;
     if (Camera_IsChanged(camera)) {
         Camera_SetChanged(camera, 0);
         camera->callback();
-        (camera->*camera->update)();
-        camera->viewInverse = Mtx_Invert(&camera->view);
+        ((CameraObject *)camera->**(CameraMethod *)&camera->update)();
+        *(Mtx34_80055928 *)camera->viewInverse = Mtx_Invert((Mtx34_80055928 *)camera->view);
         switch (camera->mode) {
         case 2:
         case 3:
@@ -264,7 +213,7 @@ extern f64 sin(f64);
 extern f64 cos(f64);
 extern void Vec_Add(void *, void *, void *);
 #pragma fp_contract off
-void Camera_UpdateByRotation(u8 *arg0) {
+void Camera_UpdateByRotation(Camera *arg0) {
     f32 v2[4] __attribute__((aligned(16)));
     f32 v1[4] __attribute__((aligned(16)));
     f32 sx;
@@ -274,42 +223,42 @@ void Camera_UpdateByRotation(u8 *arg0) {
     f32 cy;
     f32 cz;
 
-    sx = sinf_55B84(*(f32 *)(arg0 + 0x50));
-    sy = sinf_55B84(*(f32 *)(arg0 + 0x54));
-    sz = sinf_55B84(*(f32 *)(arg0 + 0x58));
-    cx = cosf_55B84(*(f32 *)(arg0 + 0x50));
-    cy = cosf_55B84(*(f32 *)(arg0 + 0x54));
-    cz = cosf_55B84(*(f32 *)(arg0 + 0x58));
+    sx = sinf_55B84(arg0->rotation.x);
+    sy = sinf_55B84(arg0->rotation.y);
+    sz = sinf_55B84(arg0->rotation.z);
+    cx = cosf_55B84(arg0->rotation.x);
+    cy = cosf_55B84(arg0->rotation.y);
+    cz = cosf_55B84(arg0->rotation.z);
 
     v2[0] = cx * sy;
     v2[1] = -sx;
     v2[2] = cx * cy;
     v2[3] = 1.0f;
 
-    Vec4_Set(arg0 + 0x70, (-cy * sz) + (cz * (sx * sy)), cx * cz, (sy * sz) + (cz * (sx * cy)), 1.0f);
-    Vec_Add(v1, v2, arg0 + 0x40);
-    *(f32 *)(arg0 + 0x60) = v1[0];
-    *(f32 *)(arg0 + 0x64) = v1[1];
-    *(f32 *)(arg0 + 0x68) = v1[2];
-    *(f32 *)(arg0 + 0x6C) = v1[3];
-    Math_CalcLookAt(arg0 + 0x154, arg0 + 0x40, arg0 + 0x70, arg0 + 0x60);
-    Mtx_MakeFromDir(arg0 + 0x184, v2[0], v2[1], v2[2]);
+    Vec4_Set(&arg0->up, (-cy * sz) + (cz * (sx * sy)), cx * cz, (sy * sz) + (cz * (sx * cy)), 1.0f);
+    Vec_Add(v1, v2, &arg0->eye);
+    arg0->target.x = v1[0];
+    arg0->target.y = v1[1];
+    arg0->target.z = v1[2];
+    arg0->target.w = v1[3];
+    Math_CalcLookAt(arg0->view, &arg0->eye, &arg0->up, &arg0->target);
+    Mtx_MakeFromDir(arg0->matrix184, v2[0], v2[1], v2[2]);
 }
 #pragma fp_contract reset
 
-void Camera_UpdateByTarget(void *arg0) {
+void Camera_UpdateByTarget(Camera *arg0) {
     f32 v[3] __attribute__((aligned(16)));
-    Math_CalcLookAt((u8 *)arg0 + 0x154, (u8 *)arg0 + 0x40, (u8 *)arg0 + 0x70, (u8 *)arg0 + 0x60);
-    Vec_Subtract(v, (u8 *)arg0 + 0x40, (u8 *)arg0 + 0x60);
-    Mtx_MakeFromDir((u8 *)arg0 + 0x184, v[0], v[1], v[2]);
+    Math_CalcLookAt(arg0->view, &arg0->eye, &arg0->up, &arg0->target);
+    Vec_Subtract(v, &arg0->eye, &arg0->target);
+    Mtx_MakeFromDir(arg0->matrix184, v[0], v[1], v[2]);
 }
 
 #pragma fp_contract off
 /* View of the flat modes: almost identity, pushed back to the middle between the near and far planes. */
-void Camera_UpdateFlat(u8 *arg0) {
-    Mtx_SetIdentity(arg0 + 0x154);
-    *(f32 *)(arg0 + 0x168) = (-1.0f);
-    *(f32 *)(arg0 + 0x180) = -(*(f32 *)(arg0 + 0x1D0) + (*(f32 *)(arg0 + 0x1D4) - *(f32 *)(arg0 + 0x1D0)) / 2.0f);
+void Camera_UpdateFlat(Camera *arg0) {
+    Mtx_SetIdentity(arg0->view);
+    arg0->view[1][1] = (-1.0f);
+    arg0->view[2][3] = -(arg0->nearPlane + (arg0->farPlane - arg0->nearPlane) / 2.0f);
 }
 #pragma fp_contract reset
 void fn_80055DEC(void) {
@@ -390,12 +339,12 @@ extern "C" void Camera_Apply(Camera_80055DF0 *camera) {
 
 void Camera_GetViewport(void *__restrict object, f32 *__restrict out) {
     if (out != NULL) {
-        out[0] = M2C_FIELD(object, f32 *, 0x2A0);
-        out[1] = M2C_FIELD(object, f32 *, 0x2A4);
-        out[2] = M2C_FIELD(object, f32 *, 0x2A8);
-        out[3] = M2C_FIELD(object, f32 *, 0x2AC);
-        out[4] = M2C_FIELD(object, f32 *, 0x2B0);
-        out[5] = M2C_FIELD(object, f32 *, 0x2B4);
+        out[0] = ((Camera *)object)->viewport[0];
+        out[1] = ((Camera *)object)->viewport[1];
+        out[2] = ((Camera *)object)->viewport[2];
+        out[3] = ((Camera *)object)->viewport[3];
+        out[4] = ((Camera *)object)->viewport[4];
+        out[5] = ((Camera *)object)->viewport[5];
     }
 }
 
@@ -403,16 +352,16 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
     f32 projectionType;
     f32 value1, value2, value3, value4, value5, value6, kind;
     if (projection != NULL) {
-        projectionType = M2C_FIELD(camera, f32 *, 0xD0);
+        projectionType = ((Camera *)camera)->projection[3][3];
         if (1.0f == projectionType) {
             f32 value1, value2, value3, value4, value5, value6;
             kind = 1.0f;
-            value1 = M2C_FIELD(camera, f32 *, 0x94);
-            value2 = M2C_FIELD(camera, f32 *, 0xA0);
-            value3 = M2C_FIELD(camera, f32 *, 0xA8);
-            value4 = M2C_FIELD(camera, f32 *, 0xB0);
-            value5 = M2C_FIELD(camera, f32 *, 0xBC);
-            value6 = M2C_FIELD(camera, f32 *, 0xC0);
+            value1 = ((Camera *)camera)->projection[0][0];
+            value2 = ((Camera *)camera)->projection[0][3];
+            value3 = ((Camera *)camera)->projection[1][1];
+            value4 = ((Camera *)camera)->projection[1][3];
+            value5 = ((Camera *)camera)->projection[2][2];
+            value6 = ((Camera *)camera)->projection[2][3];
             projection[0] = kind;
             projection[1] = value1;
             projection[2] = value2;
@@ -423,12 +372,12 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
             return;
         }
         kind = 0.0f;
-        value1 = M2C_FIELD(camera, f32 *, 0x94);
-        value2 = M2C_FIELD(camera, f32 *, 0x9C);
-        value3 = M2C_FIELD(camera, f32 *, 0xA8);
-        value4 = M2C_FIELD(camera, f32 *, 0xAC);
-        value5 = M2C_FIELD(camera, f32 *, 0xBC);
-        value6 = M2C_FIELD(camera, f32 *, 0xC0);
+        value1 = ((Camera *)camera)->projection[0][0];
+        value2 = ((Camera *)camera)->projection[0][2];
+        value3 = ((Camera *)camera)->projection[1][1];
+        value4 = ((Camera *)camera)->projection[1][2];
+        value5 = ((Camera *)camera)->projection[2][2];
+        value6 = ((Camera *)camera)->projection[2][3];
         projection[0] = kind;
         projection[1] = value1;
         projection[2] = value2;
@@ -440,7 +389,7 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
 }
 
 void Camera_SetWideAspect(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x2B8) = 1;
+    ((Camera *)arg0)->wideAspect = 1;
 }
 
 #pragma fp_contract off

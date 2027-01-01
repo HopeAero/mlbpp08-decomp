@@ -29,13 +29,8 @@ Un archivo que acaba en `_init` es la función de arranque del que lleva el mism
 | [`quick_play`](#quick_play) | Juego rápido, partido en campo pequeño y partido simulado | 11 |
 | [`practice`](#practice) | Modo práctica | 13 |
 | [`home_run`](#home_run) | Modo de jonrones | 7 |
-<<<<<<< HEAD
 | [`success`](#success) | Modo Success | 59 |
 | [`life`](#life) | Modo MLB Life | 152 |
-=======
-| [`success`](#success) | Modo Success | 59 |
-| [`life`](#life) | Modo MLB Life | 152 |
->>>>>>> ded64079
 | [`league`](#league) | Modo Liga: preparación, calendario, tablas, récords y playoffs | 27 |
 | [`season`](#season) | Modo Temporada: calendario, cambios, contratos y crecimiento | 81 |
 | [`season/menu`](#seasonmenu) | Modo Temporada: pantallas | 73 |

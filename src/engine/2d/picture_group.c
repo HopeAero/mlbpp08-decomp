@@ -87,12 +87,12 @@ void *PictureGroup_ResolveData(s32 file, s32 offset) {
     void *Picture_ResolveData(s32, u32);
     s32 off;
     u32 i;
-    void *p = (void *)FileData_GetAddress(file, offset);
+    PictureGroupData *p = (PictureGroupData *)FileData_GetAddress(file, offset);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = FileData_GetAddress(file, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0x10) = FileData_GetAddress(file, M2C_FIELD(p, s32 *, 0x10));
-        for (i = 0, off = 0; i < M2C_FIELD(p, u8 *, 0xC); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
+        p->name = (void *)FileData_GetAddress(file, (s32)p->name);
+        p->pictures = (void *)FileData_GetAddress(file, (s32)p->pictures);
+        for (i = 0, off = 0; i < p->count; i++, off += 4) {
+            *(s32 *)((s32)p->pictures + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)((s32)p->pictures + off)));
         }
     }
     return p;

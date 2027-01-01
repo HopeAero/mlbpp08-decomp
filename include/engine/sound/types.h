@@ -237,7 +237,9 @@ typedef struct SndChannel {
     /* 130 */ SndSlide slides[5];    /* 2 pan, 4 low pass */
     /* 180 */ SndFade fades[5];      /* 2 pan, 3 surround, 4 low pass */
     /* 1BC */ s32 parent;
-    /* 1C0 */ u8 unk1C0[0xC];
+    /* 1C0 */ s32 unk1C0;
+    /* 1C4 */ s32 unk1C4;
+    /* 1C8 */ u8 unk1C8[4];
     /* 1CC */ s32 surround;
     /* 1D0 */ s32 surroundTime;
     /* 1D4 */ s32 surroundStep;
@@ -247,14 +249,18 @@ typedef struct SndChannel {
     /* 1E8 */ s32 distance;
     /* 1EC */ u32 angleTarget;
     /* 1F0 */ s32 angleStep;
-    /* 1F4 */ u8 unk1F4[0x18];
+    /* 1F4 */ s32 unk1F4;
+    /* 1F8 */ f32 unk1F8;
+    /* 1FC */ f32 unk1FC;
+    /* 200 */ s32 unk200;
+    /* 204 */ u8 unk204[8];
     /* 20C */ s32 unk20C;
     /* 210 */ s32 pitchOffset;
     /* 214 */ s32 volumeOffset;
     /* 218 */ s32 panOffset;
     /* 21C */ s32 surroundOffset;
     /* 220 */ s32 lowPassOffset;
-    /* 224 */ u8 unk224[4];
+    /* 224 */ s32 requestFlags;
     /* 228 */ s32 unk228;
     /* 22C */ u32 options;
     /* 230 */ s32 owner;             /* 0 the sequencer, 1 a stereo stream, 2 a KSS stream */
@@ -351,19 +357,63 @@ typedef struct SndSpeech80029E58 {
     u8 waitStream;
 } SndSpeech80029E58;
 
-typedef struct Unk800283FCPacket {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-    u8 unk10[0x24];
-    s32 unk34;
-    u8 unk38[0x14];
-    s32 unk4C;
-    u8 unk50[0x14];
-} Unk800283FCPacket;
+/* Asks the sound engine for a sound (SoundEngine_RunRequest). */
+typedef struct SndRequest {
+    /* 00 */ s32 id;
+    /* 04 */ s16 pan;
+    /* 06 */ s16 volume;
+    /* 08 */ s16 flags;
+    /* 0A */ s16 unkA;
+    /* 0C */ s32 unkC;
+    /* 10 */ u8 unk10[8];
+    /* 18 */ s32 angle;
+    /* 1C */ s32 distance;
+    /* 20 */ s32 angleTarget;
+    /* 24 */ s32 angleStep;
+    /* 28 */ s32 unk28;
+    /* 2C */ f32 unk2C;
+    /* 30 */ f32 unk30;
+    /* 34 */ s32 unk34;
+    /* 38 */ s32 fade;
+    /* 3C */ s32 fadeStep;
+    /* 40 */ u16 unk40;
+    /* 42 */ s16 pitchShift;     /* at random */
+    /* 44 */ s16 volumeShift;
+    /* 46 */ s16 panShift;
+    /* 48 */ s16 unk48;
+    /* 4C */ s32 parent;         /* sound that asked for it */
+    /* 50 */ s32 unk50;
+    /* 54 */ s32 unk54;
+    /* 58 */ s32 unk58;
+    /* 5C */ u8 unk5C[8];
+} SndRequest;
+
+/* A request of a sequence that waits for the end of the frame (SoundSeq_QueueGroupSound). */
+typedef struct QueuedSound {
+    /* 00 */ s16 unk0;
+    /* 02 */ u16 id;
+    /* 04 */ s16 pan;
+    /* 06 */ s16 flags;
+    /* 08 */ s16 volume;
+    /* 0A */ s16 pitchShift;
+    /* 0C */ s16 volumeShift;
+    /* 0E */ s16 panShift;
+    /* 10 */ s16 unk10;
+    /* 14 */ s32 parent;
+    /* 18 */ s32 unk18;
+    /* 1C */ s32 unk1C;
+    /* 20 */ s32 unk20;
+    /* 24 */ s32 fade;
+    /* 28 */ s32 fadeStep;
+    /* 2C */ s32 angle;
+    /* 30 */ s32 distance;
+    /* 34 */ s32 angleTarget;
+    /* 38 */ s32 angleStep;
+    /* 3C */ s32 unk3C;
+    /* 40 */ f32 unk40;
+    /* 44 */ f32 unk44;
+    /* 48 */ s32 unk48;
+} QueuedSound;
 
 typedef struct Unk80236890 {
     u8 unk0[0x17];

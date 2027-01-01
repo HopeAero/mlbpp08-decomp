@@ -2672,9 +2672,9 @@ s32 SeasonMode_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-extern void* Season_GetTeamOfPlayer(void*);
+extern void* Season_GetPlayerAge(void*);
 void* SeasonMode_GetTeamOfPlayer(void* arg0, void* arg1) {
-    return Season_GetTeamOfPlayer(arg1);
+    return Season_GetPlayerAge(arg1);
 }
 
 #pragma use_lmw_stmw on

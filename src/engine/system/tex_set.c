@@ -45,6 +45,30 @@ extern "C" void (PtmfHolder::*lbl_80155F9C)(s32);
 
 void *memset(void *, int, unsigned long);
 
+typedef struct TexImage { u16 height; u16 width; u32 format; void *data; } TexImage;
+
+/* One of the texture units: what is loaded in it. */
+typedef struct TexSlot {
+    /* 00 */ s32 map;
+    /* 04 */ u32 palette;
+    /* 08 */ u8 hasMatrix;
+    /* 0C */ u32 obj[11];        /* GXTexObj */
+    /* 38 */ u32 mips;
+    /* 3C */ const TexImage *image;
+    /* 40 */ u32 paletteData;
+    /* 44 */ f32 matrix[3][4];
+    /* 74 */ s32 preset;
+} TexSlot;
+
+/* The textures loaded in the GPU. */
+typedef struct TexSet {
+    /* 0000 */ void *renderer;
+    /* 0004 */ s32 used;
+    /* 0008 */ TexSlot slots[64];
+    /* 1E08 */ s32 current;
+    /* 1E0C */ void *regionCallback; /* the one GX had before TexSet_SetupRegions */
+} TexSet;
+
 typedef struct Unk80053698Desc {
     u16 count;
     s32 format;
@@ -329,10 +353,10 @@ s32 Texture_IsBadPalette(void *arg0) {
     if ((s32)arg0 == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) > 2U) {
+    if (((Unk80053698Desc *)arg0)->format > 2U) {
         return 1;
     }
-    return M2C_FIELD(arg0, s32 *, 8) == 0;
+    return ((Unk80053698Desc *)arg0)->data == 0;
 }
 
 /* Gives the texture object one of the two cache regions (12 or 13), chosen by the parity of the texture map. */
@@ -342,12 +366,12 @@ void Texture_SetCacheRegion(s32 arg0, void *arg1) {
     GXInitTexObjUserData(arg1, gTexRegions + (arg0 % 2 + 12) * 16);
 }
 
-void *TexSet_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    memset((u8 *)arg0 + 8, 0, 0x1E00);
-    M2C_FIELD(arg0, s32 *, 0x1E08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1E0C) = 0;
+void *TexSet_Create(TexSet *arg0) {
+    arg0->renderer = 0;
+    arg0->used = 0;
+    memset(arg0->slots, 0, sizeof(arg0->slots));
+    arg0->current = 0;
+    arg0->regionCallback = 0;
     return arg0;
 }
 
@@ -360,7 +384,7 @@ s32 *TexSet_Destroy(s32 *arg0, s32 arg1) {
 }
 
 extern void GXTexModeSync(void);
-extern void TexSet_SetupRegions(void *, s32);
+extern void TexSet_SetupRegions(TexSet *, s32);
 extern void GXInvalidateTexAll(void);
 #pragma dont_inline on
 s32 TexSet_Init(void *arg0, s32 arg1) {
@@ -385,7 +409,7 @@ s32 TexSet_Init(void *arg0, s32 arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 /* 1: twelve preloaded 128x128 regions, two cache regions and the region callback; 0: puts the previous callback back. */
-void TexSet_SetupRegions(void *arg0, s32 arg1) {
+void TexSet_SetupRegions(TexSet *arg0, s32 arg1) {
     void GXInitTexCacheRegion(void *, u8, u32, s32, u32, s32);
     u32 GXGetTexBufferSize(u16, u16, s32, u8, u8);
     void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
@@ -402,7 +426,7 @@ void TexSet_SetupRegions(void *arg0, s32 arg1) {
 
     switch (arg1) {
     case 1:
-        M2C_FIELD(arg0, void **, 0x1E0C) = GXSetTexRegionCallback(TexSet_GetTexRegion);
+        arg0->regionCallback = GXSetTexRegionCallback(TexSet_GetTexRegion);
         tmem = 0x20000;
         size = GXGetTexBufferSize(0x80, 0x80, 4, 0, 0);
         for (i = 0; i < 14; i++) {
@@ -415,13 +439,13 @@ void TexSet_SetupRegions(void *arg0, s32 arg1) {
             }
         }
         for (j = 0; j < 64; j++) {
-            GXInitTexObjUserData((u8 *)arg0 + 0x14 + j * 0x78, gTexRegions + 0xC0);
+            GXInitTexObjUserData(arg0->slots[j].obj, gTexRegions + 0xC0);
         }
         break;
     case 0:
-        if (M2C_FIELD(arg0, void **, 0x1E0C) != 0) {
-            GXSetTexRegionCallback(M2C_FIELD(arg0, void **, 0x1E0C));
-            M2C_FIELD(arg0, void **, 0x1E0C) = 0;
+        if (arg0->regionCallback != 0) {
+            GXSetTexRegionCallback(arg0->regionCallback);
+            arg0->regionCallback = 0;
         }
         break;
     }
@@ -443,9 +467,6 @@ void TexSet_Reset(void *arg0) {
     Gfx_ResetTexMaps(r);
 }
 #pragma dont_inline reset
-typedef struct Image_80053464 { u16 height; u16 width; u32 format; void *data; } Image_80053464;
-typedef struct Slot_80053464 { s32 map; u32 palette; u8 hasMatrix; u32 obj[11]; u32 mips; const Image_80053464 *image; u32 paletteData; f32 matrix[3][4]; s32 preset; } Slot_80053464;
-typedef struct TexSet_80053464 { void *renderer; s32 used; Slot_80053464 slots[64]; s32 current; } TexSet_80053464;
 #pragma push
 #pragma dont_inline off
 static inline s32 IsIndexed_80053464(u32 format) {
@@ -545,7 +566,7 @@ s32 TexSet_AddImages(Set_8005326C *set, Item_8005326C *items, Palette_8005326C *
 }
 #pragma pop
 
-void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg2) {
+void TexSet_LoadImage(TexSet *arg0, const TexImage *arg1, s32 arg2) {
     void GXInitTexObjCI(void *, void *, u16, u16, s32, s32, s32, u8, u32);
     void GXInitTexObj(void *, void *, u16, u16, s32, s32, s32, u8);
     void GXInitTexObjLOD(void *, s32, s32, f32, f32, f32, u8, u8, s32);
@@ -558,7 +579,7 @@ void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg
     extern u8 lbl_8031AE68;
     extern u8 lbl_8031AE69;
     extern s32 lbl_8031AE6C;
-    Slot_80053464 *entry = &arg0->slots[arg2];
+    TexSlot *entry = &arg0->slots[arg2];
     s32 wrapS;
     s32 wrapT;
     u8 mip;
@@ -612,7 +633,7 @@ void TexSet_LoadImage(TexSet_80053464 *arg0, const Image_80053464 *arg1, s32 arg
 extern u8 gTexRegions[224];
 extern u32 gPreloadTexObjs[];
 void GXLoadTexObjPreLoaded(void *, void *, s32);
-struct TexSet_80053464; struct Image_80053464; void TexSet_LoadImage(struct TexSet_80053464 *, const struct Image_80053464 *, s32);
+struct TexSet; struct TexImage; void TexSet_LoadImage(struct TexSet *, const struct TexImage *, s32);
 void TexSet_LoadPalette(Unk80053698Entry *arg0, const Unk80053698Desc *arg1, s32 arg2) {
     Unk80053698Entry *entry = &arg0[arg2];
     entry->paletteData = (Unk80053698Desc *)arg1;
@@ -622,33 +643,33 @@ void TexSet_LoadPalette(Unk80053698Entry *arg0, const Unk80053698Desc *arg1, s32
 }
 
 void TexSet_SetTexObj(void *arg0, s32 arg1, s32 *__restrict arg2, s32 arg3) {
-    u8 *entry = (u8 *)arg0 + arg1 * 0x78;
-    M2C_FIELD(entry, s32 *, 0x8) = arg3;
-    M2C_FIELD(entry, s32 *, 0x14) = arg2[0];
-    M2C_FIELD(entry, s32 *, 0x18) = arg2[1];
-    M2C_FIELD(entry, s32 *, 0x1C) = arg2[2];
-    M2C_FIELD(entry, s32 *, 0x20) = arg2[3];
-    M2C_FIELD(entry, s32 *, 0x24) = arg2[4];
-    M2C_FIELD(entry, s32 *, 0x28) = arg2[5];
-    M2C_FIELD(entry, s32 *, 0x2C) = arg2[6];
-    M2C_FIELD(entry, s32 *, 0x30) = arg2[7];
+    TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
+    entry->map = arg3;
+    entry->obj[0] = arg2[0];
+    entry->obj[1] = arg2[1];
+    entry->obj[2] = arg2[2];
+    entry->obj[3] = arg2[3];
+    entry->obj[4] = arg2[4];
+    entry->obj[5] = arg2[5];
+    entry->obj[6] = arg2[6];
+    entry->obj[7] = arg2[7];
 }
 
 void TexSet_SetMatrix(void *arg0, s32 arg1, s32 *__restrict arg2) {
-    u8 *entry = (u8 *)arg0 + arg1 * 0x78;
-    M2C_FIELD(entry, u8 *, 0x10) = 1;
-    M2C_FIELD(entry, s32 *, 0x4C) = arg2[0];
-    M2C_FIELD(entry, s32 *, 0x50) = arg2[1];
-    M2C_FIELD(entry, s32 *, 0x54) = arg2[2];
-    M2C_FIELD(entry, s32 *, 0x58) = arg2[3];
-    M2C_FIELD(entry, s32 *, 0x5C) = arg2[4];
-    M2C_FIELD(entry, s32 *, 0x60) = arg2[5];
-    M2C_FIELD(entry, s32 *, 0x64) = arg2[6];
-    M2C_FIELD(entry, s32 *, 0x68) = arg2[7];
-    M2C_FIELD(entry, s32 *, 0x6C) = arg2[8];
-    M2C_FIELD(entry, s32 *, 0x70) = arg2[9];
-    M2C_FIELD(entry, s32 *, 0x74) = arg2[10];
-    M2C_FIELD(entry, s32 *, 0x78) = arg2[11];
+    TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
+    entry->hasMatrix = 1;
+    ((s32 *)entry->matrix)[0] = arg2[0];
+    ((s32 *)entry->matrix)[1] = arg2[1];
+    ((s32 *)entry->matrix)[2] = arg2[2];
+    ((s32 *)entry->matrix)[3] = arg2[3];
+    ((s32 *)entry->matrix)[4] = arg2[4];
+    ((s32 *)entry->matrix)[5] = arg2[5];
+    ((s32 *)entry->matrix)[6] = arg2[6];
+    ((s32 *)entry->matrix)[7] = arg2[7];
+    ((s32 *)entry->matrix)[8] = arg2[8];
+    ((s32 *)entry->matrix)[9] = arg2[9];
+    ((s32 *)entry->matrix)[10] = arg2[10];
+    ((s32 *)entry->matrix)[11] = arg2[11];
 }
 
 void TexSet_Reload(void *arg0, s32 arg1) {
@@ -665,37 +686,37 @@ void TexSet_Reload(void *arg0, s32 arg1) {
     if (slot >= 0) {
         GXLoadTexObjPreLoaded(((u8 *)gPreloadTexObjs) + slot * 0x20, gTexRegions + slot * 0x10, 0);
     } else {
-        TexSet_LoadImage((struct TexSet_80053464 *)arg0, *(struct Image_80053464 **)((u8 *)entry + 0x44), arg1);
+        TexSet_LoadImage((struct TexSet *)arg0, *(struct TexImage **)((u8 *)entry + 0x44), arg1);
     }
 }
 
-void TexSet_SetCurrent(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1E08) = arg1;
+void TexSet_SetCurrent(TexSet *arg0, s32 arg1) {
+    arg0->current = arg1;
 }
 
-s32 TexSet_GetCurrent(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1E08);
+s32 TexSet_GetCurrent(TexSet *arg0) {
+    return arg0->current;
 }
 
 u16 TexSet_GetWidth(void *arg0, s32 arg1) {
     s32 GXGetTexObjWidth(void *);
-    u8 *entry = (u8 *)arg0 + arg1 * 0x78;
-    u16 *desc = M2C_FIELD(entry, u16 **, 0x44);
+    TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
+    const TexImage *desc = entry->image;
     if (desc != 0) {
-        return desc[1];
+        return desc->width;
     }
-    return GXGetTexObjWidth(entry + 0x14);
+    return GXGetTexObjWidth(entry->obj);
 }
 
 u16 TexSet_GetHeight(void *arg0, s32 arg1) {
     s32 GXGetTexObjHeight(void *);
-    u8 *entry = (u8 *)arg0 + arg1 * 0x78;
-    u16 *desc = M2C_FIELD(entry, u16 **, 0x44);
+    TexSlot *entry = &((TexSet *)arg0)->slots[arg1];
+    const TexImage *desc = entry->image;
     u16 result;
     if (desc != 0) {
-        result = desc[0];
+        result = desc->height;
     } else {
-        result = GXGetTexObjHeight(entry + 0x14);
+        result = GXGetTexObjHeight(entry->obj);
     }
     return result;
 }

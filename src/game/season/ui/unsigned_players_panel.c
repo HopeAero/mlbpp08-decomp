@@ -19,7 +19,7 @@
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
 #pragma cplusplus reset
-extern s32 lbl_1_bss_2096C[3]; /* [0]: the number of seasons (10) */
+extern s32 gSeasonMaxYears[3]; /* [0]: the number of seasons (10) */
 extern const s32 lbl_1_rodata_3D918[11]; /* events 1-10, 12: news of the first kind */
 extern const s32 lbl_1_rodata_3D944[5];  /* events 13-17: news of the second kind */
 s32 Season_IsStartOfMonth(void *, s32, void *);

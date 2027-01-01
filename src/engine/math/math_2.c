@@ -19,61 +19,6 @@ s32 Math_AreVec4Equal(void *, void *);
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
-/* the camera of the renderer (object at least 0x2BC long) */
-
-struct Camera_80055928;
-typedef void (Camera_80055928::*Method_80055928)();
-
-
-struct Camera_80055928 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055928 eye;
-    Vec4_80055928 rotation;
-    Vec4_80055928 target;
-    Vec4_80055928 up;
-    s32 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055928 update;
-    void (*callback)(void);
-    f32 projection[4][4];
-    f32 unkD4[4][4];
-    f32 matrix114[4][4];
-    Mtx34_80055928 view;
-    f32 matrix184[3][4];
-    Vec4_80055928 scissor;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 fov;
-    f32 sortNear;
-    f32 sortFar;
-    u8 unk1E4[0xC];
-    Vec4_80055928 clearColor;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055928 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk268;
-    f32 unk26C;
-    Mtx34_80055928 viewInverse;
-    u8 viewport[0x18];
-    u8 wideAspect;
-};
 
 extern "C" {
 }

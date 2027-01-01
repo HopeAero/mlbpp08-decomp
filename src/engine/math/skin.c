@@ -13,61 +13,6 @@
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
-/* the camera of the renderer (object at least 0x2BC long) */
-
-struct Camera_80055928;
-typedef void (Camera_80055928::*Method_80055928)();
-
-
-struct Camera_80055928 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055928 eye;
-    Vec4_80055928 rotation;
-    Vec4_80055928 target;
-    Vec4_80055928 up;
-    s32 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055928 update;
-    void (*callback)(void);
-    f32 projection[4][4];
-    f32 unkD4[4][4];
-    f32 matrix114[4][4];
-    Mtx34_80055928 view;
-    f32 matrix184[3][4];
-    Vec4_80055928 scissor;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 fov;
-    f32 sortNear;
-    f32 sortFar;
-    u8 unk1E4[0xC];
-    Vec4_80055928 clearColor;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055928 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk268;
-    f32 unk26C;
-    Mtx34_80055928 viewInverse;
-    u8 viewport[0x18];
-    u8 wideAspect;
-};
 
 extern "C" {
 }
@@ -108,6 +53,61 @@ extern s32 Skin_Destroy(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
 #pragma dont_inline reset
+
+/* One track of an animation (turn, place, size...): the two keys around the time, and what the reader needs. */
+typedef struct AnimTrack {
+    /* 00 */ s32 frame0;
+    /* 04 */ s32 frame1;
+    /* 08 */ void *data;
+    /* 0C */ f32 rate;           /* how far the time is from one to the other */
+    /* 10 */ s32 user;
+    /* 14 */ u8 unk14[4];
+    /* 18 */ void **vtbl;
+    /* 1C */ s32 unk1C;
+    /* 20 */ u8 unk20[0x10];
+    /* 30 */ f32 unk30[3];
+    /* 3C */ f32 unk3C[3];
+    /* 48 */ f32 scale;          /* of the keys that are shorts */
+    /* 4C */ u8 unk4C[4];
+} AnimTrack;
+
+typedef struct AnimChannels {
+    /* 000 */ AnimTrack tracks[4];
+    /* 140 */ u8 unk140[4];
+    /* 144 */ f32 unk144;
+    /* 148 */ s32 unk148;
+    /* 14C */ s32 unk14C;
+} AnimChannels;
+
+typedef struct BoneLinks { s8 left, right; } BoneLinks; /* distance to the next bone, 0 = none */
+
+typedef struct Skeleton {
+    /* 00 */ u8 unk0[0x20];
+    /* 20 */ s32 influences;     /* list of Influence, for the matrices that mix bones */
+    /* 24 */ u8 unk24[4];
+    /* 28 */ u32 rootBone;
+    /* 2C */ s32 firstBlend;     /* number of the first matrix that mixes bones */
+    /* 30 */ s32 blendCount;
+} Skeleton;
+
+/* Works out the matrices of a model with bones. There is one (gSkin). */
+typedef struct Skin {
+    /* 000 */ s32 unk0;
+    /* 004 */ u32 flags;
+    /* 008 */ void *unk8;
+    /* 00C */ s32 unkC;
+    /* 010 */ Skeleton *skeleton;
+    /* 014 */ u8 unk14[0x30];
+    /* 044 */ BoneLinks *links;
+    /* 048 */ f32 (*matrices)[3][4];
+    /* 04C */ f32 (*rest)[3][4]; /* inverse of the rest position of each bone */
+    /* 050 */ AnimChannels channels[2];
+    /* 2F0 */ u8 unk2F0[4];
+    /* 2F4 */ void **vtbl;
+    /* 2F8 */ u16 *boneFlags;
+    /* 2FC */ u8 unk2FC[8];
+    /* 304 */ AnimChannels blend;
+} Skin;
 
 void AnimKeys_ReadScaled(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 scale) {
     extern void (*lbl_8031AEA0)(s32, s32, s32, s16 *, s16 *);
@@ -192,49 +192,49 @@ void AnimKeys_FindScaledPair(void *arg0, s32 *arg1, s32 user, f32 t) {
     register f32 scale;
     AnimKeys_FindPair(arg0, arg1, user, t);
     scale = (f32)(1 << (((u32)(*arg1 + 0x20) >> 4) & 0xF));
-    M2C_FIELD(arg0, f32 *, 0x48) = 1.0f / scale;
+    ((AnimTrack *)arg0)->scale = 1.0f / scale;
 }
 
-void AnimChannels_Create(void *arg0) {
+void AnimChannels_Create(AnimChannels *arg0) {
     extern void *lbl_80156958[];
     extern void *lbl_80156970[];
     extern void *lbl_80156988[];
     extern void *lbl_801569A0[];
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x44) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x40) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
-    M2C_FIELD(arg0, u8 **, 0x18) = ((u8 *)lbl_801569A0);
-    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x88) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x84) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x80) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x94) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x90) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x8C) = 1.0f;
-    M2C_FIELD(arg0, u8 **, 0x68) = ((u8 *)lbl_80156988);
-    M2C_FIELD(arg0, s32 *, 0xBC) = 0;
-    M2C_FIELD(arg0, f32 *, 0xD8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xD4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xE4) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0xE0) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0xDC) = 1.0f;
-    M2C_FIELD(arg0, u8 **, 0xB8) = ((u8 *)lbl_80156970);
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x128) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x124) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x120) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x134) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x130) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x12C) = 1.0f;
-    M2C_FIELD(arg0, u8 **, 0x108) = ((u8 *)lbl_80156958);
-    M2C_FIELD(arg0, f32 *, 0x144) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0x148) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
+    arg0->tracks[0].unk1C = 0;
+    arg0->tracks[0].unk30[2] = 0.0f;
+    arg0->tracks[0].unk30[1] = 0.0f;
+    arg0->tracks[0].unk30[0] = 0.0f;
+    arg0->tracks[0].unk3C[2] = 1.0f;
+    arg0->tracks[0].unk3C[1] = 1.0f;
+    arg0->tracks[0].unk3C[0] = 1.0f;
+    arg0->tracks[0].vtbl = lbl_801569A0;
+    arg0->tracks[1].unk1C = 0;
+    arg0->tracks[1].unk30[2] = 0.0f;
+    arg0->tracks[1].unk30[1] = 0.0f;
+    arg0->tracks[1].unk30[0] = 0.0f;
+    arg0->tracks[1].unk3C[2] = 1.0f;
+    arg0->tracks[1].unk3C[1] = 1.0f;
+    arg0->tracks[1].unk3C[0] = 1.0f;
+    arg0->tracks[1].vtbl = lbl_80156988;
+    arg0->tracks[2].unk1C = 0;
+    arg0->tracks[2].unk30[2] = 0.0f;
+    arg0->tracks[2].unk30[1] = 0.0f;
+    arg0->tracks[2].unk30[0] = 0.0f;
+    arg0->tracks[2].unk3C[2] = 1.0f;
+    arg0->tracks[2].unk3C[1] = 1.0f;
+    arg0->tracks[2].unk3C[0] = 1.0f;
+    arg0->tracks[2].vtbl = lbl_80156970;
+    arg0->tracks[3].unk1C = 0;
+    arg0->tracks[3].unk30[2] = 0.0f;
+    arg0->tracks[3].unk30[1] = 0.0f;
+    arg0->tracks[3].unk30[0] = 0.0f;
+    arg0->tracks[3].unk3C[2] = 1.0f;
+    arg0->tracks[3].unk3C[1] = 1.0f;
+    arg0->tracks[3].unk3C[0] = 1.0f;
+    arg0->tracks[3].vtbl = lbl_80156958;
+    arg0->unk144 = 0.0f;
+    arg0->unk148 = 0;
+    arg0->unk14C = 0;
 }
 
 s32 fn_800570A0(s32 arg0, s32 arg1) {
@@ -294,10 +294,6 @@ typedef struct Influence_80057274 {
     s8 weight;
 } Influence_80057274;
 
-typedef struct Skin_80057274 {
-    u8 unk0[0x48];
-    f32 (*matrices)[12];
-} Skin_80057274;
 
 #pragma push
 #pragma fp_contract off
@@ -321,12 +317,12 @@ static inline void MtxAddScaled_80057274(f32 *dst, const f32 *src, f32 scale) {
 
 /* mixes the matrices of several bones into matrix `index`; returns the influences that follow */
 s32 Skin_BlendMatrix(void *self, s32 data, s32 index) {
-    Skin_80057274 *skin = (Skin_80057274 *)self;
+    Skin *skin = (Skin *)self;
     const Influence_80057274 *influence = (const Influence_80057274 *)data;
 f32 *out; f32 weight; f32 rest;
-    out = skin->matrices[index];
+    out = skin->matrices[index][0];
     {
-    const f32 *src = skin->matrices[influence->bone];
+    const f32 *src = skin->matrices[influence->bone][0];
     weight = influence->weight;
     influence++;
     rest = 100.0f; rest -= Abs_80057274(weight);
@@ -338,7 +334,7 @@ f32 *out; f32 weight; f32 rest;
         influence++;
         a = Abs_80057274(weight);
         rest -= a;
-        MtxAddScaled_80057274(out, skin->matrices[bone], 0.01f * a);
+        MtxAddScaled_80057274(out, skin->matrices[bone][0], 0.01f * a);
     }
     rest *= 0.01f;
     out[0] += rest;
@@ -353,11 +349,6 @@ typedef struct Influence_80057468 {
     s8 weight;
 } Influence_80057468;
 
-typedef struct Skin_80057468 {
-    u8 unk0[0x48];
-    f32 (*matrices)[3][4];
-    f32 (*inverses)[3][4];
-} Skin_80057468;
 
 void Mtx_Concat(f32 *, f32 (*)[4], f32 *);
 
@@ -383,7 +374,7 @@ static inline void MtxAddScaled_80057468(f32 *dst, const f32 *src, f32 scale) {
 }
 /* the same, taking each bone back to its rest position first (matrix * inverse) */
 s32 Skin_BlendRestMatrix(void *self, s32 data, s32 index) {
-    Skin_80057468 *skin = (Skin_80057468 *)self;
+    Skin *skin = (Skin *)self;
     f32 *out;  f32 weight; f32 rest;
     f32 product[3][4];
     
@@ -393,7 +384,7 @@ bone = ((const Influence_80057468 *)data)->bone;
 weight = ((const Influence_80057468 *)data)->weight;
 data += sizeof(Influence_80057468);
 a = Abs_80057468(weight); rest = 100.0f; rest -= a;
-Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->inverses[bone][0][0]);
+Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->rest[bone][0][0]);
 MtxScale_80057468(out, &product[0][0], 0.01f * a);
 }
     while (weight >= 0.0f) {
@@ -403,7 +394,7 @@ MtxScale_80057468(out, &product[0][0], 0.01f * a);
         data += sizeof(Influence_80057468);
         a = Abs_80057468(weight);
         rest -= a;
-        Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->inverses[bone][0][0]);
+        Mtx_Concat(&product[0][0], skin->matrices[bone], &skin->rest[bone][0][0]);
         MtxAddScaled_80057468(out, &product[0][0], 0.01f * a);
     }
     rest *= 0.01f;
@@ -414,15 +405,15 @@ MtxScale_80057468(out, &product[0][0], 0.01f * a);
 }
 #pragma pop
 
-void Skin_BlendMatrices(void *arg0) {
+void Skin_BlendMatrices(Skin *arg0) {
     s32 Skin_BlendMatrix(void *, s32, s32);
     s32 Skin_BlendRestMatrix(void *, s32, s32);
-    s32 *info = M2C_FIELD(arg0, s32 **, 0x10);
-    s32 idx = info[0x2C / 4];
-    s32 val = info[0x20 / 4];
-    s32 n = info[0x30 / 4];
+    Skeleton *info = arg0->skeleton;
+    s32 idx = info->firstBlend;
+    s32 val = info->influences;
+    s32 n = info->blendCount;
 
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+    if (arg0->unk0 != 0) {
         while (n--) {
             val = Skin_BlendRestMatrix(arg0, val, idx++);
         }
@@ -431,73 +422,73 @@ void Skin_BlendMatrices(void *arg0) {
             val = Skin_BlendMatrix(arg0, val, idx++);
         }
     }
-    M2C_FIELD(arg0, u32 *, 4) &= 0x7FFFFFFF;
+    arg0->flags &= 0x7FFFFFFF;
 }
-static inline void Ctor577B8(u8 *p) {
+static inline void Ctor577B8(AnimChannels *p) {
     extern void *lbl_80156958[];
     extern void *lbl_80156970[];
     extern void *lbl_80156988[];
     extern void *lbl_801569A0[];
-    M2C_FIELD(p, s32 *, 0x1C) = 0;
-    M2C_FIELD(p, f32 *, 0x38) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x34) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x30) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x44) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x40) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x3C) = 1.0f;
-    M2C_FIELD(p, u8 **, 0x18) = ((u8 *)lbl_801569A0);
-    M2C_FIELD(p, s32 *, 0x6C) = 0;
-    M2C_FIELD(p, f32 *, 0x88) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x84) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x80) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x94) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x90) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x8C) = 1.0f;
-    M2C_FIELD(p, u8 **, 0x68) = ((u8 *)lbl_80156988);
-    M2C_FIELD(p, s32 *, 0xBC) = 0;
-    M2C_FIELD(p, f32 *, 0xD8) = 0.0f;
-    M2C_FIELD(p, f32 *, 0xD4) = 0.0f;
-    M2C_FIELD(p, f32 *, 0xD0) = 0.0f;
-    M2C_FIELD(p, f32 *, 0xE4) = 1.0f;
-    M2C_FIELD(p, f32 *, 0xE0) = 1.0f;
-    M2C_FIELD(p, f32 *, 0xDC) = 1.0f;
-    M2C_FIELD(p, u8 **, 0xB8) = ((u8 *)lbl_80156970);
-    M2C_FIELD(p, s32 *, 0x10C) = 0;
-    M2C_FIELD(p, f32 *, 0x128) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x124) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x120) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x134) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x130) = 1.0f;
-    M2C_FIELD(p, f32 *, 0x12C) = 1.0f;
-    M2C_FIELD(p, u8 **, 0x108) = ((u8 *)lbl_80156958);
-    M2C_FIELD(p, f32 *, 0x144) = 0.0f;
-    M2C_FIELD(p, s32 *, 0x148) = 0;
-    M2C_FIELD(p, s32 *, 0x14C) = 0;
+    p->tracks[0].unk1C = 0;
+    p->tracks[0].unk30[2] = 0.0f;
+    p->tracks[0].unk30[1] = 0.0f;
+    p->tracks[0].unk30[0] = 0.0f;
+    p->tracks[0].unk3C[2] = 1.0f;
+    p->tracks[0].unk3C[1] = 1.0f;
+    p->tracks[0].unk3C[0] = 1.0f;
+    p->tracks[0].vtbl = lbl_801569A0;
+    p->tracks[1].unk1C = 0;
+    p->tracks[1].unk30[2] = 0.0f;
+    p->tracks[1].unk30[1] = 0.0f;
+    p->tracks[1].unk30[0] = 0.0f;
+    p->tracks[1].unk3C[2] = 1.0f;
+    p->tracks[1].unk3C[1] = 1.0f;
+    p->tracks[1].unk3C[0] = 1.0f;
+    p->tracks[1].vtbl = lbl_80156988;
+    p->tracks[2].unk1C = 0;
+    p->tracks[2].unk30[2] = 0.0f;
+    p->tracks[2].unk30[1] = 0.0f;
+    p->tracks[2].unk30[0] = 0.0f;
+    p->tracks[2].unk3C[2] = 1.0f;
+    p->tracks[2].unk3C[1] = 1.0f;
+    p->tracks[2].unk3C[0] = 1.0f;
+    p->tracks[2].vtbl = lbl_80156970;
+    p->tracks[3].unk1C = 0;
+    p->tracks[3].unk30[2] = 0.0f;
+    p->tracks[3].unk30[1] = 0.0f;
+    p->tracks[3].unk30[0] = 0.0f;
+    p->tracks[3].unk3C[2] = 1.0f;
+    p->tracks[3].unk3C[1] = 1.0f;
+    p->tracks[3].unk3C[0] = 1.0f;
+    p->tracks[3].vtbl = lbl_80156958;
+    p->unk144 = 0.0f;
+    p->unk148 = 0;
+    p->unk14C = 0;
 }
 void *gSkinSharedMatrix;
 void *gSkin;
 void *Skin_Get(void) {
-    void __construct_array(void *, void (*)(void *), s32 (*)(s32, s32), s32, s32);
+    void __construct_array(void *, void (*)(AnimChannels *), s32 (*)(s32, s32), s32, s32);
     extern void *lbl_8015694C[];
     extern void *lbl_80156940[];
     extern s8 lbl_8031AEAC;
     extern u32 lbl_802B5740[];
-    u8 *o;
+    Skin *o;
 
     if (gSkin == NULL) {
-        o = (u8 *)Memory_New(0x454);
+        o = (Skin *)Memory_New(sizeof(Skin));
         if (o != NULL) {
-            M2C_FIELD(o, u8 **, 0x2F4) = ((u8 *)lbl_8015694C);
-            __construct_array(o + 0x50, AnimChannels_Create, AnimChannels_Destroy, 0x150, 2);
+            o->vtbl = lbl_8015694C;
+            __construct_array(o->channels, AnimChannels_Create, AnimChannels_Destroy, sizeof(AnimChannels), 2);
             if (!lbl_8031AEAC) {
                 lbl_8031AEAC = 1;
             }
             Mtx_SetIdentity(((u8 *)lbl_802B5740));
-            M2C_FIELD(o, s32 *, 0xC) = 0;
-            M2C_FIELD(o, u8 **, 8) = ((u8 *)lbl_802B5740);
-            M2C_FIELD(o, u32 *, 4) &= 0x7FFFFFFF;
-            M2C_FIELD(o, u8 **, 0x2F4) = ((u8 *)lbl_80156940);
-            Ctor577B8(o + 0x304);
+            o->unkC = 0;
+            o->unk8 = lbl_802B5740;
+            o->flags &= 0x7FFFFFFF;
+            o->vtbl = lbl_80156940;
+            Ctor577B8(&o->blend);
         }
         gSkin = o;
     }
@@ -512,9 +503,9 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         sub = arg0 + 0x304;
         if (sub != 0) {
-            if (M2C_FIELD(sub, s32 *, 0x14C) != 0) {
-                fn_8005B294(M2C_FIELD(sub, s32 *, 0x14C), 1);
-                M2C_FIELD(sub, s32 *, 0x14C) = 0;
+            if (((AnimChannels *)sub)->unk14C != 0) {
+                fn_8005B294(((AnimChannels *)sub)->unk14C, 1);
+                ((AnimChannels *)sub)->unk14C = 0;
             }
         }
         if (arg0 != 0) {
@@ -527,31 +518,18 @@ s32 Skin_Destroy(s32 arg0, s32 arg1) {
 
 
 typedef struct Matrix_800579D0 { f32 m[3][4]; } Matrix_800579D0;
-typedef struct BoneLinks_800579D0 { s8 left, right; } BoneLinks_800579D0; /* distance to the next bone, 0 = none */
-typedef struct Skeleton_800579D0 { u8 unk0[0x28]; u32 rootBone; } Skeleton_800579D0;
-typedef struct Skin_800579D0 {
-    s32 unk0;
-    u8 unk4[0xC];
-    Skeleton_800579D0 *skeleton;
-    u8 unk14[0x30];
-    BoneLinks_800579D0 *links;
-    Matrix_800579D0 *out;
-    Matrix_800579D0 *rest;
-    u8 unk50[0x2A8];
-    u16 *boneFlags;
-} Skin_800579D0;
 
 #pragma push
 #pragma use_lmw_stmw on
 /* matrices of a bone and its children: world matrix times the rest matrix (bones marked as fixed keep the parent's) */
-void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579D0 *rest) {
+void Skin_CalcBoneTree(Skin *skin, Matrix_800579D0 *src, s32 bone, Matrix_800579D0 *rest) {
     void PSMTXConcat(void *, void *, void *);
     Matrix_800579D0 *m;
 
     if (skin->boneFlags == NULL || !(skin->boneFlags[bone] & 0x1000)) {
-        rest = &skin->rest[bone];
+        rest = (Matrix_800579D0 *)skin->rest[bone];
     }
-    m = &skin->out[bone];
+    m = (Matrix_800579D0 *)skin->matrices[bone];
     PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, rest);
     if (skin->links[bone].right != 0) {
@@ -563,9 +541,9 @@ void Skin_CalcBoneTree(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone, Matr
 }
 
 /* the same with one common matrix (gSkinSharedMatrix) for every bone */
-void Skin_CalcBoneTreeShared(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone) {
+void Skin_CalcBoneTreeShared(Skin *skin, Matrix_800579D0 *src, s32 bone) {
     void PSMTXConcat(void *, void *, void *);
-    Matrix_800579D0 *m = &skin->out[bone];
+    Matrix_800579D0 *m = (Matrix_800579D0 *)skin->matrices[bone];
 
     PSMTXConcat(&gGraphics->modelView, &src[bone], m);
     Mtx_ConcatSelf2(m, gSkinSharedMatrix);
@@ -577,16 +555,16 @@ void Skin_CalcBoneTreeShared(Skin_800579D0 *skin, Matrix_800579D0 *src, s32 bone
     }
 }
 
-void Skin_CalcBoneMatricesShared(Skin_800579D0 *skin, Matrix_800579D0 *src, void *common) {
+void Skin_CalcBoneMatricesShared(Skin *skin, Matrix_800579D0 *src, void *common) {
     if (skin->unk0 == 0) {
         gSkinSharedMatrix = common;
         Skin_CalcBoneTreeShared(skin, src, skin->skeleton->rootBone);
     }
 }
 
-void Skin_CalcBoneMatrices(Skin_800579D0 *skin, Matrix_800579D0 *src) {
+void Skin_CalcBoneMatrices(Skin *skin, Matrix_800579D0 *src) {
     if (skin->unk0 == 0) {
-        Skin_CalcBoneTree(skin, src, skin->skeleton->rootBone, &skin->rest[skin->skeleton->rootBone]);
+        Skin_CalcBoneTree(skin, src, skin->skeleton->rootBone, (Matrix_800579D0 *)skin->rest[skin->skeleton->rootBone]);
     }
 }
 #pragma pop

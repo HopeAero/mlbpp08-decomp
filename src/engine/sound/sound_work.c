@@ -432,7 +432,7 @@ static inline void startPending8002790C(void) {
             return;
         }
     }
-    SoundEngine_RunRequest(5, (Unk800283FCPacket *)lbl_8023FD00);
+    SoundEngine_RunRequest(5, (SndRequest *)lbl_8023FD00);
     memset(lbl_8023FD00, 0, 0x64);
 }
 #pragma push
@@ -524,7 +524,7 @@ static inline s32 findChannel800283FC(void) {
     }
     return 0;
 }
-static inline s32 hold800283FC(Unk800283FCPacket *req, u32 flags) {
+static inline s32 hold800283FC(SndRequest *req, u32 flags) {
     s32 found;
     s32 playing;
 
@@ -533,17 +533,17 @@ static inline s32 hold800283FC(Unk800283FCPacket *req, u32 flags) {
     if ((found == 0 && playing == 0) || (flags & 3) == 0) {
         return 1;
     }
-    if (((s32 (*)(Unk800283FCPacket *, s32))fn_80026238)(req, found) == 0) {
+    if (((s32 (*)(SndRequest *, s32))fn_80026238)(req, found) == 0) {
         return 1;
     }
     memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
+static inline s32 fadeTime800283FC(SndRequest *req) {
     s32 time = 800;
-    if (req->unk4 != 0) {
-        time = req->unk4;
+    if (req->pan != 0) {
+        time = req->pan;
     }
     return time;
 }

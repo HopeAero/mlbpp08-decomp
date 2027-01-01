@@ -1133,7 +1133,7 @@ void LifeTalk_ReviewCampStart(void) {
                     LifeTalk_QueueStory(EV_CAMP_ENCOUNT_OAKLEY_2, 0);
                 } else {
                     LifeTalk_QueueStory(EV_CAMP_ENCOUNT_OAKLEY_1, 0);
-                    LifeTalk_SetNumber(0, Season_GetTeamOfPlayer((u16)LifeSeason_GetOakley()));
+                    LifeTalk_SetNumber(0, Season_GetPlayerAge((u16)LifeSeason_GetOakley()));
                 }
                 if ((u8)r31 == 0) LifeTalk_QueueStory(EV_CAMP_FINAL_SUPERVISOR, 0);
                 if (!LifeSeason_GetStartKind()) {

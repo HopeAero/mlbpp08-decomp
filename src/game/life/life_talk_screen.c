@@ -362,7 +362,7 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     I41AF70 r = { 0 };
     r.a = (u32)PlayerTable_GetById(Life_GetPlayerId());
     r.b = ((W41AF70 *)Season_GetMode())->v28();
-    r.c = Season_GetTeamOfPlayer(Life_GetPlayerId());
+    r.c = Season_GetPlayerAge(Life_GetPlayerId());
     r.d = Life_GetShownCondition();
     r.e = Life_GetConditionTrend();
     r.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
@@ -1235,7 +1235,7 @@ extern "C" void LifeStatus_Keep(void) {
     S41CDF4 r = { 0 };
     r.a = (u32)PlayerTable_GetById(Life_GetPlayerId());
     r.b = ((V41CCEC *)Season_GetMode())->v8();
-    r.c = Season_GetTeamOfPlayer(Life_GetPlayerId());
+    r.c = Season_GetPlayerAge(Life_GetPlayerId());
     r.d = Life_GetShownCondition();
     r.e = Life_GetConditionTrend();
     r.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());

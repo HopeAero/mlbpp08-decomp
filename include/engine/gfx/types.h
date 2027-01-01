@@ -82,15 +82,15 @@ typedef struct CaptureTexture {
 } CaptureTexture;
 
 /* What TextureReplace puts in the place of a texture: the same two fields of any picture. */
-typedef struct TextureSource {
+typedef struct ReplacementTexture {
     /* 00 */ u8 pad0[8];
     /* 08 */ void *image;
     /* 0C */ void *palette;
-} TextureSource;
+} ReplacementTexture;
 
 typedef struct TextureReplace {
     /* 00 */ TextureSetHook hook;
-    /* 10 */ TextureSource *source;
+    /* 10 */ ReplacementTexture *source;
     /* 14 */ void *target;       /* the texture it replaces */
 } TextureReplace;
 
@@ -120,5 +120,58 @@ typedef struct PolygonList {
     u8 unk20_2 : 1;
     u8 unk20_3 : 5;
 } PolygonList;
+
+typedef struct Vec4f { f32 x, y, z, w; } Vec4f;
+
+/* A camera. Camera_SetMode chooses how it is computed. */
+typedef struct Camera {
+    /* 000 */ void *vtable;
+    /* 004 */ u8 unk4[8];
+    /* 00C */ u32 classId;
+    /* 010 */ u8 unk10[0x30];
+    /* 040 */ Vec4f eye;
+    /* 050 */ Vec4f rotation;
+    /* 060 */ Vec4f target;
+    /* 070 */ Vec4f up;
+    /* 080 */ s32 mode : 4;
+    u8 clearsDepth : 1;
+    u8 clearsColor : 1;
+    u8 changed : 1;
+    u8 unk80_7 : 1;
+    /* 084 */ MethodData update;
+    /* 090 */ void (*callback)(void);
+    /* 094 */ f32 projection[4][4];
+    /* 0D4 */ f32 unkD4[4][4];
+    /* 114 */ f32 matrix114[4][4];
+    /* 154 */ f32 view[3][4];
+    /* 184 */ f32 matrix184[3][4];
+    /* 1B4 */ Vec4f scissor;
+    /* 1C4 */ f32 distance;
+    /* 1C8 */ f32 unk1C8;
+    /* 1CC */ f32 unk1CC;
+    /* 1D0 */ f32 nearPlane;
+    /* 1D4 */ f32 farPlane;
+    /* 1D8 */ f32 fov;
+    /* 1DC */ f32 sortNear;
+    /* 1E0 */ f32 sortFar;
+    /* 1E4 */ u8 unk1E4[0xC];
+    /* 1F0 */ Vec4f clearColor;
+    /* 200 */ f32 unk200;
+    /* 204 */ f32 matrix204[3][4];
+    /* 234 */ f32 unk234;
+    /* 238 */ u8 unk238[8];
+    /* 240 */ Vec4f unk240;
+    /* 250 */ f32 width;
+    /* 254 */ f32 height;
+    /* 258 */ f32 unk258;
+    /* 25C */ f32 unk25C;
+    /* 260 */ f32 offsetX;
+    /* 264 */ f32 offsetY;
+    /* 268 */ f32 unk268;
+    /* 26C */ f32 unk26C;
+    /* 270 */ f32 viewInverse[3][4];
+    /* 2A0 */ f32 viewport[6];
+    /* 2B8 */ u8 wideAspect;
+} Camera;
 
 #endif

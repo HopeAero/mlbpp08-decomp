@@ -55,7 +55,7 @@ typedef struct KssStream {
     KssHeader head;
     u8 pad14[0x820 - 0x14];
     u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
-    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 f85c;
+    u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 phraseDuration;
     s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
     s32 f888; s32 f88c; s32 f890;
     s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
@@ -162,7 +162,7 @@ static inline void KssStream_SetPitch(KssStream *s, s32 freq) {
     fn_8002670C(s->phrase, s->voice, &pitch);
     if (KssStream_GetPaused(s->index) == 0) {
         pitch = (pitch << 12) / 2000;
-        if (pitch != 0) s->f85c -= 1;
+        if (pitch != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, pitch);
     }
 }
@@ -523,15 +523,15 @@ void fn_800378F0(s32 value) {
 void fn_800379E4(u32 arg0, s32 arg1) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     if (arg0 > 3U) return;
     if (arg1 != 0 && arg1 != 1) return;
     object = gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-    else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return;
-    M2C_FIELD(object, s32 *, 0x838) = arg1;
+    object->f838 = arg1;
 }
 #pragma push
 #pragma function_align 4
@@ -554,28 +554,28 @@ s32 KssStream_FindQueuedPhrase(u32 index, s32 id) {
 u32 KssStream_GetPlayingPhrase(s32 arg0) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     if (arg0 > 3U) return 0;
     object = gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-    else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return 0;
-    if (M2C_FIELD(object, s32 *, 0x828) == 0) return 0;
-    return M2C_FIELD(object, s32 *, 0x848);
+    if (object->state == 0) return 0;
+    return object->phrase;
 }
 
 s32 KssStream_IsActive(u32 arg0) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     if (arg0 > 3U) return 0;
     object = gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-    else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (valid) {
-        return M2C_FIELD(object, s32 *, 0x82C);
+        return object->f82c;
     }
     return 0;
 }
@@ -602,14 +602,14 @@ void KssStream_EmptyAllSecondRings(void) {
     u32 i;
     for (i = 0; (s32)i < 4; i++) {
         s32 valid;
-        void* object;
+        KssStream *object;
         if (i <= 3U) {
             object = gKssStreams[i];
             if (object == NULL) valid = 0;
-            else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-            else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+            else if (object->magic != 0x5A5A5A5AU) valid = 0;
+            else valid = object->magic2 == 0x8A8A8A8AU;
             if (valid) {
-                memset((u8*)object + 0x1138, 0, 0x808);
+                memset(&object->B, 0, 0x808);
             }
         }
     }
@@ -678,14 +678,14 @@ void KssStream_ClearQueues(s32 arg0, s32 arg1) {
 void KssStream_SetMixOnAt(u32 arg0, s16 arg1) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     if (arg0 <= 3U) {
         object = gKssStreams[arg0];
         if (object == NULL) valid = 0;
-        else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-        else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+        else if (object->magic != 0x5A5A5A5AU) valid = 0;
+        else valid = object->magic2 == 0x8A8A8A8AU;
         if (valid) {
-            M2C_FIELD(object, s16 *, 0x1954) = arg1;
+            object->mixOn = arg1;
         }
     }
 }
@@ -693,14 +693,14 @@ void KssStream_SetMixOnAt(u32 arg0, s16 arg1) {
 void KssStream_SetMixIndexAt(u32 arg0, s16 arg1) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     if (arg0 <= 3U) {
         object = gKssStreams[arg0];
         if (object == NULL) valid = 0;
-        else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-        else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+        else if (object->magic != 0x5A5A5A5AU) valid = 0;
+        else valid = object->magic2 == 0x8A8A8A8AU;
         if (valid) {
-            M2C_FIELD(object, s16 *, 0x1956) = arg1;
+            object->mixIndex = arg1;
         }
     }
 }
@@ -760,18 +760,18 @@ s32 KssStream_CalcTimeLeft(u32 arg0) {
 s32 KssStream_CalcPhraseTimeLeft(u32 arg0) {
     extern void* gKssStreams[4];
     s32 valid;
-    void* object;
+    KssStream *object;
     s32 left;
     if (arg0 > 3U) return 0;
     object = gKssStreams[arg0];
     if (object == NULL) valid = 0;
-    else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-    else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+    else if (object->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = object->magic2 == 0x8A8A8A8AU;
     if (!valid) return 0;
-    if (M2C_FIELD(object, s32 *, 0x848) == 0) return 0;
-    if (M2C_FIELD(object, s32 *, 0x8A4) == 0 || M2C_FIELD(object, s32 *, 0x854) == 0) return 0xFFFF;
-    if (M2C_FIELD(object, s32 *, 0x828) != 4) return 0xFFFF;
-    left = M2C_FIELD(object, s32 *, 0x874) - M2C_FIELD(object, s32 *, 0x858);
+    if (object->phrase == 0) return 0;
+    if (object->dataSize == 0 || object->sampleRate == 0) return 0xFFFF;
+    if ((s32)object->state != 4) return 0xFFFF;
+    left = object->duration - object->elapsed;
     return left < 0 ? 0 : left;
 }
 
@@ -785,7 +785,7 @@ s32 KssStream_GetPhraseDuration(s32 id) {
     s32 local;
     s32 i;
     s32 valid;
-    void *object;
+    KssStream *object;
     s16 *ms;
 
     if (id == 0) return 0;
@@ -800,10 +800,10 @@ s32 KssStream_GetPhraseDuration(s32 id) {
     for (i = 0; i < 4; i++) {
         object = gKssStreams[i];
         if (object == NULL) valid = 0;
-        else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-        else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+        else if (object->magic != 0x5A5A5A5AU) valid = 0;
+        else valid = object->magic2 == 0x8A8A8A8AU;
         if (!valid) return 0x7FFF;
-        if (M2C_FIELD(object, s32 *, 0x848) == id) return M2C_FIELD(object, s32 *, 0x85C);
+        if (object->phrase == id) return object->phraseDuration;
     }
     return 0x7FFF;
 }
@@ -952,14 +952,14 @@ void KssStream_UpdateAll(void) {
     extern void KssStream_Update(KssStream *);
     s32 i;
     for (i = 0; i < 4; i++) {
-        void* object = gKssStreams[i];
-        if (object != NULL && i == M2C_FIELD(object, s32 *, 0x820)) {
+        KssStream *object = gKssStreams[i];
+        if (object != NULL && i == (s32)object->index) {
             s32 valid;
             if (object == NULL) valid = 0;
-            else if (M2C_FIELD(object, u32 *, 0x824) != 0x5A5A5A5AU) valid = 0;
-            else valid = M2C_FIELD(object, u32 *, 0x1960) == 0x8A8A8A8AU;
+            else if (object->magic != 0x5A5A5A5AU) valid = 0;
+            else valid = object->magic2 == 0x8A8A8A8AU;
             if (!valid) {
-                M2C_FIELD(object, s32 *, 0x820) = i;
+                object->index = i;
             } else {
                 KssStream_Update(object);
             }
@@ -1215,7 +1215,7 @@ u32 KssStream_StartPhrase(void *arg0) {
     }
     if (paused == 0) {
         ms = (ms << 12) / 2000;
-        if (ms != 0) s->f85c -= 1;
+        if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
     s->timeout = 3200;
@@ -1257,7 +1257,7 @@ u32 KssStream_UpdateLoad(void *arg0) {
     }
     if (paused == 0) {
         ms = (ms << 12) / 2000;
-        if (ms != 0) s->f85c -= 1;
+        if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
     if (((KssStream *)s)->fade != 0) {
@@ -1323,7 +1323,7 @@ u32 KssStream_UpdateLoad(void *arg0) {
     if (s->nextPhrase != 0) next = s->blocks;
     s->f8a8 = s->dataSize;
     if (s->elapsed <= 0) s->elapsed = KssStream_GetPhraseDuration(s->phrase);
-    s->f85c = s->duration = s->elapsed;
+    s->phraseDuration = s->duration = s->elapsed;
     if (next != 0) {
         if ((s32)s->f878 == s->f86c) s->f878 = (s8 *)s->f870;
         else s->f878 = (s8 *)s->f86c;
@@ -1389,7 +1389,7 @@ u32 KssStream_StartVoice(void *arg0) {
     }
     if (paused == 0) {
         ms = (ms << 12) / 2000;
-        if (ms != 0) s->f85c -= 1;
+        if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
     SoundEnvelope_SetAttackDecaySustain(s->voice, 0x7F, 0, 0);
@@ -1474,7 +1474,7 @@ void KssStream_EndPhrase(KssStream *s) {
     fn_8002670C(s->phrase, s->voice, &ms);
     if (KssStream_GetPaused(s->index) == 0) {
         ms = (ms << 12) / 2000;
-        if (ms != 0) s->f85c -= 1;
+        if (ms != 0) s->phraseDuration -= 1;
         SoundChannel_SetPitch(s->voice, ms);
     }
     if (s->endReason == 1 && s->flags != 0) {
@@ -1583,7 +1583,7 @@ static inline s32 KssAbs(s32 value) {
 s32 KssStream_UpdateVolume(KssStream *s) {
     s32 fn_8002632C(s32);
     void SoundDirector_AdjustVoiceVolume(s32, s32, s32 *, s32 *);
-    s32 KssStream_StepFade(void *);
+    s32 KssStream_StepFade(KssStream *);
     extern s32 lbl_8031ACA8;
     s32 right = 0;
     s32 left = 0;
@@ -1664,26 +1664,26 @@ s32 KssStream_UpdateVolume(KssStream *s) {
     return result;
 }
 
-s32 KssStream_StepFade(void *arg0) {
-    s32 a = M2C_FIELD(arg0, s32*, 0x1958);
+s32 KssStream_StepFade(KssStream *arg0) {
+    s32 a = arg0->fade;
     s32 b;
     if (a == 0) {
         return 0;
     }
-    b = a + M2C_FIELD(arg0, s32*, 0x195C);
-    M2C_FIELD(arg0, s32*, 0x1958) = b;
+    b = a + arg0->fadeStep;
+    arg0->fade = b;
     if (b >= 0x10000) {
-        M2C_FIELD(arg0, s32*, 0x1958) = 0;
-        M2C_FIELD(arg0, s32*, 0x195C) = 0;
+        arg0->fade = 0;
+        arg0->fadeStep = 0;
         return 0;
     }
     if (b <= 0) {
-        M2C_FIELD(arg0, s32*, 0x1958) = 0;
-        M2C_FIELD(arg0, s32*, 0x195C) = 0;
-        M2C_FIELD(arg0, s32*, 0x844) = 0;
-        M2C_FIELD(arg0, s32*, 0x860) = 0;
-        M2C_FIELD(arg0, s32*, 0x864) = 0;
-        M2C_FIELD(arg0, s32*, 0x83C) = 1;
+        arg0->fade = 0;
+        arg0->fadeStep = 0;
+        arg0->useSecondRing = 0;
+        arg0->startDelay = 0;
+        arg0->nextDelay = 0;
+        arg0->endReason = 1;
         return 3;
     }
     return 0;
@@ -1718,8 +1718,8 @@ s32 KssStream_GetPhraseSector(s32 id) {
         return sector + (k << 16);
     }
     for (i = 0; i < 4; i++) {
-        if (gKssStreams[i] != NULL && id == M2C_FIELD(gKssStreams[i], s32 *, 0x8D0)) {
-            return M2C_FIELD(gKssStreams[i], s32 *, 0x8DC);
+        if (gKssStreams[i] != NULL && id == ((KssStream *)gKssStreams[i])->f8d0) {
+            return ((KssStream *)gKssStreams[i])->f8dc;
         }
     }
     return 0;

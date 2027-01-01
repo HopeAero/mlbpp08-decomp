@@ -410,7 +410,7 @@ extern "C" void SearchResultRow_PlaceGradeIcon(void *, void *, s32, void *, s32)
 extern "C" void SearchResultRow_PlaceColumns(u8 *);
 extern "C" void PlayerTable_GetById(u16);
 extern "C" u8 fn_1_2B5F14(void *);
-extern "C" s32 Season_GetTeamOfPlayer(s32);
+extern "C" s32 Season_GetPlayerAge(s32);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" s32 TeamPlayerStatsMenu_IsRosterPlayerRookie(s32);
 extern "C" u16 Contract_GetSalary(s32);
@@ -453,7 +453,7 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)0), FILE_season_search_result,
         firstPictures5A0E38[fn_1_2B5F14(p)]);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)2), FILE_season_search_result, labelPictures5A0E38[1]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)2), Season_GetTeamOfPlayer(arg1), 1, 0);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)2), Season_GetPlayerAge(arg1), 1, 0);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)3), FILE_season_search_result,
         handPictures5A0E38[TeamPlayerStatsMenu_IsRosterPlayerRookie(arg1)]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)4), Contract_GetSalary(arg1), 1, 0);

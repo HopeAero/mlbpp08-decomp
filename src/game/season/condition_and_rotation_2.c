@@ -3713,7 +3713,7 @@ Unk14BB40 gPlayerValueKeys[47] = {
     { (s32 (*)(s32))PlayerTable_GetProYears, 0, 1, 0, { 0, 0 }, 0, 0, 20 },
     { (s32 (*)(s32))fn_1_5838B4, 0, 1, 0, { 0, 0 }, 0, 0, 21 },
     { (s32 (*)(s32))TeamPlayerStatsMenu_IsRosterPlayerRookie, (void (*)(s32, u8))PlayerValue_SetRookie, 0, 0, { 0, 0 }, 0, 0, 22 },
-    { (s32 (*)(s32))Season_GetTeamOfPlayer, 0, 1, 0, { 0, 0 }, 0, 0, 23 },
+    { (s32 (*)(s32))Season_GetPlayerAge, 0, 1, 0, { 0, 0 }, 0, 0, 23 },
     { (s32 (*)(s32))fn_1_58386C, 0, 0, 0, { 0, 0 }, 0, 0, 24 },
     { (s32 (*)(s32))fn_1_583860, 0, 0, 0, { 0, 0 }, 0, 0, 25 },
     { (s32 (*)(s32))fn_1_583854, 0, 0, 0, { 0, 0 }, 0, 0, 26 },

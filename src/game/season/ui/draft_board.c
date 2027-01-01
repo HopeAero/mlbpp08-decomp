@@ -1649,7 +1649,7 @@ u8 DreamDraftTeam_CountFieldersInSummaryRange(u8 *arg0, u32 arg1, u32 arg2) {
     for (; i < arg0[0x56]; p++, i++) {
         u32 v;
         if ((u8)PlayerTable_GetMainPosition(p[2]) == 1) continue;
-        v = Season_GetTeamOfPlayer(p[2]);
+        v = Season_GetPlayerAge(p[2]);
         if (v < arg1 || v > arg2) continue;
         count++;
     }
@@ -1664,7 +1664,7 @@ u8 DreamDraftTeam_CountPitchersInSummaryRange(u8 *arg0, u32 arg1, u32 arg2) {
     for (; i < arg0[0x56]; p++, i++) {
         u32 v;
         if ((u8)PlayerTable_GetMainPosition(p[2]) != 1) continue;
-        v = Season_GetTeamOfPlayer(p[2]);
+        v = Season_GetPlayerAge(p[2]);
         if (v < arg1 || v > arg2) continue;
         count++;
     }

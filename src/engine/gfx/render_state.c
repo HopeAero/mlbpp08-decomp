@@ -195,7 +195,7 @@ void *TextureReplace_Destroy(TextureReplace *arg0, s32 arg1) {
     return arg0;
 }
 
-void TextureReplace_SetSource(TextureReplace *arg0, TextureSource *arg1) {
+void TextureReplace_SetSource(TextureReplace *arg0, ReplacementTexture *arg1) {
     arg0->source = arg1;
 }
 
