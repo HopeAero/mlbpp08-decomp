@@ -1,4 +1,4 @@
-/* Functions from 0x80054350 to 0x80055614, found by decomp-toolkit. */
+/* Functions from 0x80054350 to 0x80055614. */
 #include "common.h"
 #include "engine/system/engine.h"
 #include "engine/memory.h"
@@ -781,3 +781,17 @@ Method_80054810 lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
 Method_80054810 lbl_80156888 = { 0, -1, Camera_UpdateByRotation };
 Method_80054810 lbl_80156894 = { 0, -1, Camera_UpdateByTarget };
 Method_80054810 lbl_801568A0 = { 0, -1, fn_80055DEC };
+extern void Node_SetVisible(void);
+extern void Camera_UpdateMatrices(void);
+extern void Node_DrawEntry(void);
+extern void Node_Insert(void);
+extern void Node_DrawChildren(void);
+extern void Node_UpdateMatrix(void);
+extern void Node_ClearChanged(void);
+extern void Camera_Apply(void);
+extern void Node_EndDraw(void);
+void *lbl_801568AC[15] = {
+    0, 0, (void *)Camera_Destroy, (void *)Camera_TryCast, (void *)Node_SetVisible, (void *)Camera_AddToDrawList, (void *)Camera_UpdateMatrices,
+    (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
+    (void *)Camera_Apply, (void *)Node_EndDraw, (void *)fn_80055610
+};

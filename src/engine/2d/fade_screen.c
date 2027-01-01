@@ -1,4 +1,4 @@
-/* Functions from 0x80013324 to 0x800155DC, found by decomp-toolkit. */
+/* Functions from 0x80013324 to 0x80013940. */
 #include "common.h"
 #include "engine/scene/node.h"
 #include "engine/system/task.h"

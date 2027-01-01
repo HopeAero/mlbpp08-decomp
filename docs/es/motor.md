@@ -18,7 +18,7 @@ main, sus estados, módulos, tareas y salida
 | `main.c` | `8005DE5C` | `DirectionalLight`, `AmbientLight`, `LightSlots`, `ListNode`, `Light` |
 | `main_state.c` | `8005E4C4` | `MainState`, `Memory` |
 | `model_textures.c` | `8005EF40` | `ModelTextures`, `NullTextures`, `DefaultTextures` |
-| `task.c` | `80060EF8` | `ModelRender`, `Color` |
+| `task.c` | `80060F10` | `ModelRender` |
 | `sound.c` | `8006161C` | `Sound`, `QuatObj` |
 | `scene.c` | `80061914` | `Scene`, `KeyTable` |
 | `frame_heap.c` | `80061D8C` | `FrameHeap`, `Mtx44`, `TaskStartMessage`, `TaskUpdateMessage`, `TaskKillMessage` |
@@ -37,7 +37,6 @@ Lectura de disco y datos de archivo
 | `flip_sprite_2.c` | `8000AE4C` | `FlipSprite`, `DepthClear` |
 | `depth_clear.c` | `8000B4E0` | `DepthClear`, `Node` |
 | `file_data.c` | `8000BBFC` | `FileData`, `AdditiveShader`, `TextureSwap`, `TextureSetHook`, `Model` |
-| `disc_queue_init.c` | `8000DC78` | inicializador estático |
 
 ## `scene`
 
@@ -84,7 +83,6 @@ Modelos, pieles, sombras, texturas y clases de dibujo
 | `default_render.c` | `80060ABC` | `DefaultRender` |
 | `default_render_init.c` | `80060C54` | inicializador estático |
 | `model_render.c` | `80060C60` | `ModelRender` |
-| `model_render_init.c` | `80060E78` | inicializador estático |
 
 ## `anim`
 
@@ -126,7 +124,6 @@ Paneles 2D: rectángulos, sprites, imágenes, texto, fundidos y animaciones de i
 | --- | --- | --- |
 | `fade_screen.c` | `80013324` | `FadeScreen`, `EffectNode` |
 | `pane.c` | `8001A740` | `Pane`, `Layout` |
-| `pane_init.c` | `8001C1B4` | inicializador estático |
 | `quad.c` | `8001C1E0` | `Quad` |
 | `quad_init.c` | `8001C918` | inicializador estático |
 | `mesh_pane.c` | `8001C924` | `MeshPane` |
@@ -143,6 +140,8 @@ Paneles 2D: rectángulos, sprites, imágenes, texto, fundidos y animaciones de i
 | `picture_group.c` | `80020BF0` | `PictureGroup`, `PaletteAnim`, `Layout` |
 | `palette_anim.c` | `80021D74` | `PaletteAnim`, `UpdateTask` |
 | `update_task_init.c` | `80022500` | inicializador estático |
+| `draw_list.c` | `8002250C` | `DrawList`, `DrawListNode` |
+| `tex_quad.c` | `80023264` | `TexQuad` |
 
 ## `sound`
 
@@ -150,7 +149,7 @@ Sonido: voces, secuenciador, streams, carga y el director de sonido del partido
 
 | Archivo | Dirección | Funciones que tiene |
 | --- | --- | --- |
-| `sound_director.c` | `8002250C` | `TexQuad`, `SoundDirector`, `DrawList`, `SoundLevels`, `DrawListNode` |
+| `sound_director.c` | `80023FC8` | `SoundDirector`, `SoundLevels` |
 | `sound_engine.c` | `8002755C` | `SoundEngine`, `SoundCmd`, `SoundSeq`, `Commentary`, `Sound` |
 | `sound_work.c` | `8002B184` | `SoundWork`, `Sound` |
 | `sound_heap.c` | `8002B2B4` | `SoundHeap` |

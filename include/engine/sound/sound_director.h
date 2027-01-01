@@ -1,4 +1,4 @@
-/* Functions of src/engine/sound/sound_director.c that other files use. */
+/* Functions of src/engine/sound/sound_director.c, src/engine/2d/draw_list.c and src/engine/2d/tex_quad.c that other files use. */
 #ifndef ENGINE_SOUND_SOUND_DIRECTOR_H
 #define ENGINE_SOUND_SOUND_DIRECTOR_H
 

@@ -8,6 +8,16 @@
 #include "engine/gfx/gfx.h"
 
 #pragma cplusplus on
+static inline s32 Pane_MakeTypeId(void) { return 0x23D; }
+struct PaneOrigin {
+    f32 x, y, z, w;
+    PaneOrigin() { x = y = z = 0.0f; w = 1.0f; }
+} __attribute__((aligned(16)));
+extern "C" {
+s32 gPaneTypeId = Pane_MakeTypeId();
+/* Where the panes with no parent start. */
+PaneOrigin gPaneOrigin;
+}
 class Node8001B81C {
 public:
     virtual void vf08();
@@ -75,10 +85,9 @@ s32 Layout_GetHeight(void) {
 
 f32 Layout_GetDepthOffset(void) { return 1000.0f; }
 
-extern u32 gPaneTypeId[];
 int Node_QueryType(int, void*, int*);
 int Pane_TryCast(int arg0, void *arg1, int *arg2) {
-    if (arg1 == ((u8 *)gPaneTypeId)) {
+    if (arg1 == ((u8 *)&gPaneTypeId)) {
         *arg2 = arg0;
         return 1;
     }
@@ -378,7 +387,7 @@ static inline Rect8001AD98 Bounds_8001AD98(Node8001AD98 *obj) {
     Node8001AD98 *node;
     void *found;
     for (node = obj->children; node != 0; node = node->next) {
-        if (node->query(((u8 *)gPaneTypeId), &found)) {
+        if (node->query(((u8 *)&gPaneTypeId), &found)) {
             child = Pane_CalcTreeLocalRect((Node8001AD98 *)found);
             rect.x0 = rect.x0 > child.x0 ? child.x0 : rect.x0;
             rect.y0 = rect.y0 > child.y0 ? child.y0 : rect.y0;
@@ -398,7 +407,7 @@ extern "C" Rect8001AD98 Pane_CalcTreeLocalRect(Node8001AD98 *obj) {
     Node8001AD98 *node;
     void *found;
     for (node = obj->children; node != 0; node = node->next) {
-        if (node->query(((u8 *)gPaneTypeId), &found)) {
+        if (node->query(((u8 *)&gPaneTypeId), &found)) {
             child = Bounds_8001AD98((Node8001AD98 *)found);
             rect.x0 = rect.x0 > child.x0 ? child.x0 : rect.x0;
             rect.y0 = rect.y0 > child.y0 ? child.y0 : rect.y0;
@@ -448,7 +457,7 @@ static inline Rect8001AFC8 Bounds_8001AFC8(Node8001AFC8 *obj) {
     Node8001AFC8 *node;
     void *found;
     for (node = obj->children; node != 0; node = node->next) {
-        if (node->query(((u8 *)gPaneTypeId), &found)) {
+        if (node->query(((u8 *)&gPaneTypeId), &found)) {
             child = Pane_CalcTreeScreenRect((Node8001AFC8 *)found);
             rect.x0 = rect.x0 > child.x0 ? child.x0 : rect.x0;
             rect.y0 = rect.y0 > child.y0 ? child.y0 : rect.y0;
@@ -468,7 +477,7 @@ extern "C" Rect8001AFC8 Pane_CalcTreeScreenRect(Node8001AFC8 *obj) {
     Node8001AFC8 *node;
     void *found;
     for (node = obj->children; node != 0; node = node->next) {
-        if (node->query(((u8 *)gPaneTypeId), &found)) {
+        if (node->query(((u8 *)&gPaneTypeId), &found)) {
             child = Bounds_8001AFC8((Node8001AFC8 *)found);
             rect.x0 = rect.x0 > child.x0 ? child.x0 : rect.x0;
             rect.y0 = rect.y0 > child.y0 ? child.y0 : rect.y0;
@@ -567,7 +576,7 @@ static inline Rect8001AFC8 TotalBounds_8001B300(Node8001AFC8 *obj) {
     Node8001AFC8 *node;
     void *found;
     for (node = obj->children; node != 0; node = node->next) {
-        if (node->query(((u8 *)gPaneTypeId), &found)) {
+        if (node->query(((u8 *)&gPaneTypeId), &found)) {
             child = Bounds_8001AFC8((Node8001AFC8 *)found);
             rect.x0 = rect.x0 > child.x0 ? child.x0 : rect.x0;
             rect.y0 = rect.y0 > child.y0 ? child.y0 : rect.y0;
@@ -587,7 +596,7 @@ static inline s32 Outside_8001B300(Node8001B300 *self, f32 margin) {
     clip.y1 = renderer->height;
     for (Node8001B300 *node = self; node != 0; node = node->parent) {
         void *found;
-        if (node->query(((u8 *)gPaneTypeId), &found) && ((Node8001B300 *)found)->clips) {
+        if (node->query(((u8 *)&gPaneTypeId), &found) && ((Node8001B300 *)found)->clips) {
             clip = ((Node8001B300 *)found)->rect;
             break;
         }
@@ -622,28 +631,28 @@ extern "C" void Pane_SetChildrenRect(void *arg0, void *arg1) {
     void *d;
     void *a;
     for (a = M2C_FIELD(arg0, void **, 0x20); a; a = M2C_FIELD(a, void **, 0x18)) {
-        if (((Node8001B81C *)a)->query(((u8 *)gPaneTypeId), &sp14)) {
+        if (((Node8001B81C *)a)->query(((u8 *)&gPaneTypeId), &sp14)) {
             void *root = sp14;
             M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
             M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
             M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
             M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
             for (b = M2C_FIELD(root, void **, 0x20); b; b = M2C_FIELD(b, void **, 0x18)) {
-                if (((Node8001B81C *)b)->query(((u8 *)gPaneTypeId), &spC)) {
+                if (((Node8001B81C *)b)->query(((u8 *)&gPaneTypeId), &spC)) {
                     void *root = spC;
                     M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
                     M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
                     M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
                     M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
                     for (c = M2C_FIELD(root, void **, 0x20); c; c = M2C_FIELD(c, void **, 0x18)) {
-                        if (((Node8001B81C *)c)->query(((u8 *)gPaneTypeId), &sp10)) {
+                        if (((Node8001B81C *)c)->query(((u8 *)&gPaneTypeId), &sp10)) {
                             void *root = sp10;
                             M2C_FIELD(root, f32 *, 0x70) = M2C_FIELD(arg1, f32 *, 0);
                             M2C_FIELD(root, f32 *, 0x74) = M2C_FIELD(arg1, f32 *, 4);
                             M2C_FIELD(root, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
                             M2C_FIELD(root, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
                             for (d = M2C_FIELD(root, void **, 0x20); d; d = M2C_FIELD(d, void **, 0x18)) {
-                                if (((Node8001B81C *)d)->query(((u8 *)gPaneTypeId), &sp8)) {
+                                if (((Node8001B81C *)d)->query(((u8 *)&gPaneTypeId), &sp8)) {
                                     Pane_SetTreeRect(sp8, arg1);
                                 }
                             }
@@ -669,11 +678,11 @@ extern "C" void Pane_SetTreeRect(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x78) = M2C_FIELD(arg1, f32 *, 8);
     M2C_FIELD(arg0, f32 *, 0x7C) = M2C_FIELD(arg1, f32 *, 0xC);
     for (node = M2C_FIELD(arg0, void **, 0x20); node; node = M2C_FIELD(node, void **, 0x18)) {
-        if (((Node8001B81C *)node)->query(((u8 *)gPaneTypeId), &found)) {
+        if (((Node8001B81C *)node)->query(((u8 *)&gPaneTypeId), &found)) {
             below = found;
             Pane_SetRect(below, arg1);
             for (below = M2C_FIELD(below, void **, 0x20); below; below = M2C_FIELD(below, void **, 0x18)) {
-                if (((Node8001B81C *)below)->query(((u8 *)gPaneTypeId), &found2)) {
+                if (((Node8001B81C *)below)->query(((u8 *)&gPaneTypeId), &found2)) {
                     leaf = found2;
                     Pane_SetRect(leaf, arg1);
                     Pane_SetChildrenRect(leaf, arg1);
@@ -908,7 +917,6 @@ f32 *Mtx_RotateZYXVec(void *, void *);
 void Mtx_Translate(void *, void *);
 void Mtx_ScaleColumns(void *, f32 *);
 void Mtx_Concat2(void *, void *, void *);
-Vec_8001BD08 gPaneOrigin;
 }
 extern "C" void Pane_UpdateMatrix(Node8001BD08 *self) {
     extern void Mtx_MultVec(f32 *, void *, f32 *);
@@ -926,7 +934,7 @@ extern "C" void Pane_UpdateMatrix(Node8001BD08 *self) {
         node = self->parent;
         while (node != 0) {
             void *out;
-            if (!node->query(((u8 *)gPaneTypeId), &out)) {
+            if (!node->query(((u8 *)&gPaneTypeId), &out)) {
                 node = node->parent;
                 continue;
             }
@@ -1063,7 +1071,5 @@ void *lbl_80146950[16] = {
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Pane_UpdateMatrix, (void *)Pane_ClearChanged,
     (void *)Pane_StartClip, (void *)Pane_EndClip, (void *)Pane_GetLocalRect, 0
 };
-u32 gQuadTypeId[2];
 struct Node8001BB7C *gClipPane;
 s32 gPaneCount;
-u32 gPaneTypeId[1];

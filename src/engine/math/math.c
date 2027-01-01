@@ -155,7 +155,6 @@ void *Camera_Create(void *camera) {
 struct Camera_80055928;
 typedef void (Camera_80055928::*Method_80055928)();
 
-
 struct Camera_80055928 {
     void *vtable;
     u8 unk4[8];
@@ -443,7 +442,6 @@ void Camera_GetProjection(void *__restrict camera, f32 *__restrict projection) {
 void Camera_SetWideAspect(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x2B8) = 1;
 }
-extern void Camera_Destroy(void);
 
 #pragma fp_contract off
 
@@ -451,12 +449,6 @@ extern void Camera_Destroy(void);
 
 #pragma dont_inline on
 #pragma dont_inline reset
-
-void *lbl_801568AC[15] = {
-    0, 0, (void *)Camera_Destroy, (void *)Camera_TryCast, (void *)Node_SetVisible, (void *)Camera_AddToDrawList, (void *)Camera_UpdateMatrices,
-    (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node_UpdateMatrix, (void *)Node_ClearChanged,
-    (void *)Camera_Apply, (void *)Node_EndDraw, (void *)fn_80055610
-};
 
 #pragma dont_inline on
 #pragma dont_inline reset

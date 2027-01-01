@@ -1,74 +1,17 @@
-/* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
+/* Functions from 0x80023FC8 to 0x8002755C. */
 #include "common.h"
 #include "engine/sound/types.h"
-#include "engine/memory.h"
-#include "engine/file/disc_queue.h"
-#include "engine/gfx/render_state.h"
-#include "engine/model/texture_table.h"
-#include "engine/sound/phrase_stream.h"
 #include "engine/sound/sound_engine.h"
-#include "engine/sound/sound_load.h"
-#include "engine/sound/sound_sequence.h"
-#include "engine/sound/sound_work.h"
-#include "engine/scene/node.h"
-#include "engine/sound/sound_voice.h"
-#include "engine/file/file_data.h"
-#include "engine/gfx/texture_scroll.h"
-#include "engine/model/model_node.h"
 
-/* Tex Quad: 0x2E0 bytes. */
-typedef struct TexQuad {
-    /* 000 */ void *vtable;
-    /* 004 */ void *unk4;
-    /* 008 */ s32 unk8;
-    /* 00C */ s32 unkC;
-    /* 010 */ f32 unk10;
-    /* 014 */ f32 unk14;
-    u8 pad18[0x108];
-    /* 120 */ void *unk120;
-    u8 pad124[0xC];
-    /* 130 */ s32 unk130;
-    u8 pad134[0x24];
-    /* 158 */ void *textureTable;
-    u8 pad15C[0x114];
-    /* 270 */ void *renderState;
-    /* 274 */ s32 unk274;
-    u8 pad278[0x8];
-    /* 280 */ f32 unk280;
-    /* 284 */ f32 unk284;
-    /* 288 */ f32 unk288;
-    /* 28C */ f32 unk28C;
-    /* 290 */ f32 unk290;
-    /* 294 */ f32 unk294;
-    /* 298 */ f32 unk298;
-    /* 29C */ f32 unk29C;
-    /* 2A0 */ f32 unk2A0;
-    /* 2A4 */ f32 unk2A4;
-    /* 2A8 */ f32 unk2A8;
-    /* 2AC */ f32 unk2AC;
-    /* 2B0 */ f32 unk2B0;
-    /* 2B4 */ f32 unk2B4;
-    /* 2B8 */ f32 unk2B8;
-    /* 2BC */ f32 unk2BC;
-    /* 2C0 */ f32 unk2C0;
-    /* 2C4 */ f32 unk2C4;
-    /* 2C8 */ f32 unk2C8;
-    /* 2CC */ f32 unk2CC;
-    /* 2D0 */ f32 unk2D0;
-    /* 2D4 */ f32 unk2D4;
-    /* 2D8 */ f32 unk2D8;
-    /* 2DC */ f32 unk2DC;
-} TexQuad;
-extern const f32 lbl_8031BC50[1];
-extern const f32 lbl_8031BC60[1];
 extern const f32 lbl_8031BCB0[1], lbl_8031BCB4[1];
-extern const f32 lbl_8031BC64[1];
-const f32 lbl_8031BC50[1] = { 0.5f };
 
 extern void *lbl_80153950[];
 extern void *lbl_80153AC4[];
+
 static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
+
 static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
+
 static const u8 streamConfig2[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 void SoundFile_SetVoiceTable(void *, s32);
 void SoundFile_SetStreamTable(void *, s32);
@@ -94,7 +37,6 @@ s32 SoundDirector_PlayCheer(s32);
 M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
 extern s32 lbl_8031AC94;
-void *memset(void *, int, unsigned long);
 
 s32 SoundLevels_ApplyVolume(s32, s32 *);
 extern s32 gSoundVoicePanMode;
@@ -112,6 +54,7 @@ extern Unk80236930 lbl_80236930[];
 extern s32 lbl_8031ACB4;
 
 u8 gSoundLevels[28];
+
 u8 gSoundMatchSetup[36];
 
 typedef struct Unk8023686C {
@@ -127,926 +70,8 @@ typedef struct Vec4A8002 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec4A8002;
 
-extern UnkListNode *gDrawListBuckets;
-extern UnkListNode *lbl_8031ABE0;
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern s32 lbl_8031ABF0;
-extern s32 lbl_8031ABF4;
-extern UnkListNode lbl_80236750[32];
-extern f32 lbl_8031A08C;
-extern f32 lbl_8031A090;
-extern f32 lbl_8031A094;
-extern f32 lbl_8031A098;
-#pragma cplusplus on
-class VObj8031ABD8 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C();
-};
-#pragma cplusplus reset
-
-int fn_8002250C(void) { return 1; }
-
-extern u32 OSGetTick(void);
-u32 Engine_GetTick(void) {
-    return OSGetTick();
-}
-void *__construct_new_array(void *, void *, void *, u32, s32);
-extern void (*lbl_802366D0[32])(void *);
-extern s32 lbl_8031ABE8;
-extern UnkListNode *lbl_8031ABDC;
-void DrawListNode_Init(void *);
-int DrawListNode_Destroy(int, int);
-static inline void clear80022518(void) {
-    s32 n;
-    UnkListNode *p;
-
-    memset(gDrawListBuckets, 0, gDrawListBucketCount * sizeof(UnkListNode));
-    for (n = lbl_8031ABE8, p = lbl_8031ABDC; n != 0; n--, p++) {
-        p->unk4 = NULL;
-        p->next = p + 1;
-    }
-    p[-1].next = NULL;
-}
-#pragma push
-#pragma inline_depth(4)
-#pragma function_align 4
-void DrawList_Init(s32 lists, s32 nodes) {
-    s32 i;
-
-    gDrawListBucketCount = lists;
-    lbl_8031ABE8 = nodes;
-    gDrawListBuckets = Memory_NewArray(gDrawListBucketCount * sizeof(UnkListNode));
-    lbl_8031ABDC = __construct_new_array(Memory_NewArray(lbl_8031ABE8 * sizeof(UnkListNode) + 16), DrawListNode_Init, DrawListNode_Destroy, sizeof(UnkListNode), lbl_8031ABE8);
-    clear80022518();
-    lbl_8031ABE0 = lbl_8031ABDC;
-    lbl_8031ABEC = 0;
-    for (i = 0; i < 32; i++) {
-        lbl_80236750[i].next = NULL;
-    }
-    for (i = 0; i < 32; i++) {
-        lbl_802366D0[i] = NULL;
-    }
-}
-#pragma function_align reset
-#pragma pop
-
-extern UnkListNode *lbl_8031ABDC;
-extern s32 lbl_8031ABE8;
-#pragma function_align 4
-void DrawList_Clear(void) {
-    UnkListNode *p;
-    s32 n;
-
-    memset(gDrawListBuckets, 0, gDrawListBucketCount * sizeof(UnkListNode));
-    p = lbl_8031ABDC;
-    for (n = lbl_8031ABE8; n != 0; n--, p++) {
-        p->unk4 = NULL;
-        p->next = p + 1;
-    }
-    p[-1].next = NULL;
-    lbl_8031ABE0 = lbl_8031ABDC;
-}
-#pragma function_align reset
-void DrawList_Add(void *arg0, s32 arg1) {
-    UnkListNode *node;
-    UnkListNode *head;
-    UnkListNode *e;
-
-    node = lbl_8031ABE0;
-    if (node == NULL) {
-        return;
-    }
-    lbl_8031ABE0 = node->next;
-    head = &gDrawListBuckets[arg1];
-    node->unk4 = arg0;
-    node->next = head;
-    e = &lbl_80236750[lbl_8031ABEC];
-    e->next = node;
-    if (head->unk4 == NULL) {
-        e->unk4 = head;
-        head->next = node;
-        head->unk4 = node;
-    } else {
-        e->unk4 = head->unk4;
-        ((UnkListNode *)head->unk4)->next = node;
-        head->unk4 = node;
-    }
-}
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
-static inline void insert800228B0(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline void call800228B0(s32 i, void *obj) {
-    lbl_802366D0[i](obj);
-}
-static inline UnkListNode *entry800228B0(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
-static inline UnkListNode *next800228B0(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
-#pragma push
-#pragma inline_depth(4)
-void DrawList_AddNode(void *obj) {
-    switch (Node_GetDrawPass(obj)) {
-    case 1:
-        return;
-    case 3:
-        DrawList_Add(obj, 4);
-        break;
-    case 4:
-        DrawList_Add(obj, 5);
-        break;
-    case 5:
-        DrawList_Add(obj, 6);
-        break;
-    case 6:
-        DrawList_Add(obj, 7);
-        break;
-    case 9:
-        DrawList_Add(obj, gDrawListBucketCount - 1);
-        break;
-    case 10:
-        insert800228B0(obj, entry800228B0(lbl_8031ABEC - 1));
-        break;
-    case 11:
-        insert800228B0(obj, next800228B0(lbl_8031ABEC - 1));
-        break;
-    case 12:
-        insert800228B0(obj, next800228B0(lbl_8031ABEC));
-        break;
-    default:
-        if (Node_GetDrawPass(obj) >= 13) {
-            call800228B0(Node_GetDrawPass(obj) - 13, obj);
-        }
-        break;
-    }
-}
-#pragma pop
-
-void DrawList_SetDepthRange(f32 farg0, f32 farg1) {
-    f32 diff;
-    f32 t;
-    f32 v;
-    double d;
-
-    d = __fabs(farg1 - farg0);
-    diff = d;
-    t = (f32)gDrawListBucketCount * lbl_8031A090;
-    lbl_8031A094 = farg0;
-    lbl_8031A098 = farg1;
-    v = lbl_8031BC60[0] * (diff - t) / (f32)(gDrawListBucketCount * gDrawListBucketCount);
-    lbl_8031A08C = v;
-    if (v < lbl_8031BC64[0]) {
-        lbl_8031A08C = lbl_8031BC64[0];
-    }
-}
-const f32 lbl_8031BC60[1] = { 2.0f };
-const f32 lbl_8031BC64[1] = { 0.001f };
-
-void DrawList_SetAddFunc(s32 arg0) {
-    extern void (*gDrawListAddFunc)(void *, void *);
-    gDrawListAddFunc = (void (*)(void *, void *))arg0;
-}
-#pragma push
-#pragma inline_depth(4)
-#pragma fp_contract off
-extern void (*lbl_802366D0[32])(void *);
-extern s32 gDrawListBucketCount;
-extern s32 lbl_8031ABEC;
-extern UnkListNode lbl_80236750[32];
-static inline void insert_80022B98(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline UnkListNode *next_80022B98(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
-/* Puts a node in a bucket by its layer (+0x28); plain nodes go by their z (used with 2D cameras). */
-void DrawList_AddByDepth(void *obj, f32 *pos) {
-    switch (Node_GetDrawPass(obj)) {
-    case 1:
-        return;
-    case 3:
-        DrawList_Add(obj, 4);
-        break;
-    case 4:
-        DrawList_Add(obj, 5);
-        break;
-    case 5:
-        DrawList_Add(obj, 6);
-        break;
-    case 6:
-        DrawList_Add(obj, 7);
-        break;
-    default:
-        if (Node_GetDrawPass(obj) >= 13) {
-            u32 i = Node_GetDrawPass(obj) - 13;
-            lbl_802366D0[i](obj);
-        } else {
-            goto depth;
-        }
-        break;
-    case 9:
-        DrawList_Add(obj, gDrawListBucketCount - 1);
-        break;
-    case 12:
-        insert_80022B98(obj, next_80022B98(lbl_8031ABEC));
-        break;
-    case 8:
-    depth: {
-        s32 index = pos[2] + lbl_8031BC50[0] * gDrawListBucketCount;
-        if (index < 6) {
-            index = 6;
-        } else if (index > gDrawListBucketCount - 1) {
-            index = gDrawListBucketCount - 1;
-        }
-        DrawList_Add(obj, index);
-        break;
-    }
-    }
-}
-#pragma pop
-#pragma push
-#pragma inline_depth(4)
-#pragma fp_contract off
-static inline void insert_80022D64(void *obj, UnkListNode *pos) {
-    UnkListNode *node;
-    UnkListNode *e;
-    UnkListNode *after;
-
-    node = lbl_8031ABE0;
-    if (node != NULL) {
-        lbl_8031ABE0 = node->next;
-        node->unk4 = obj;
-        e = &lbl_80236750[lbl_8031ABEC];
-        e->next = node;
-        e->unk4 = pos;
-        after = pos->next;
-        if (after->unk4 == pos) {
-            after->unk4 = node;
-        }
-        node->next = pos->next;
-        pos->next = node;
-    }
-}
-static inline UnkListNode *entry_80022D64(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return (UnkListNode *)lbl_80236750[i].unk4;
-}
-static inline UnkListNode *next_80022D64(s32 i) {
-    if ((u16)i >= 32) {
-        return NULL;
-    }
-    return lbl_80236750[i].next;
-}
-/* Like DrawList_AddByDepth, but the bucket comes from the distance to the camera (3D cameras). */
-void DrawList_AddByDistance(void *obj, void *pos) {
-    void Mtx_MultVec(Vec4A8002 *, void *, void *);
-    double sqrt(double);
-    extern u8 *gCurrentCamera;
-    extern s32 lbl_8031A088;
-    extern f32 lbl_8031A08C;
-    extern f32 lbl_8031A094;
-    Vec4A8002 v;
-    f32 depth;
-    double d;
-
-    Mtx_MultVec(&v, gCurrentCamera + 0x154, pos);
-    d = __fabs(v.z);
-    depth = d;
-    switch (Node_GetDrawPass(obj)) {
-    case 2:
-        DrawList_Add(obj, 0);
-        break;
-    case 3:
-        DrawList_Add(obj, 4);
-        break;
-    case 4:
-        DrawList_Add(obj, 5);
-        break;
-    case 5:
-        DrawList_Add(obj, 6);
-        break;
-    case 6:
-        DrawList_Add(obj, 7);
-        break;
-    case 7:
-        return;
-    default:
-        if (Node_GetDrawPass(obj) >= 13) {
-            u32 i = Node_GetDrawPass(obj) - 13;
-            lbl_802366D0[i](obj);
-        } else {
-            goto depth;
-        }
-        break;
-    case 9:
-        DrawList_Add(obj, gDrawListBucketCount - 1);
-        break;
-    case 10:
-        insert_80022D64(obj, entry_80022D64(lbl_8031ABEC - 1));
-        break;
-    case 11:
-        insert_80022D64(obj, next_80022D64(lbl_8031ABEC - 1));
-        break;
-    case 12:
-        insert_80022D64(obj, next_80022D64(lbl_8031ABEC));
-        break;
-    case 8:
-    depth: {
-        f32 t = depth - lbl_8031A094;
-        s32 index;
-        if (t < 0.0f) {
-            t = 0.0f;
-        }
-        {
-            f32 v = lbl_8031BC60[0] * t;
-            t = sqrt(v * lbl_8031A08C + 1.0f);
-        }
-        index = (s32)((t - 1.0f) / lbl_8031A08C);
-        index = gDrawListBucketCount - 2 - index;
-        if (index < lbl_8031A088) {
-            index = lbl_8031A088;
-        } else if (index > gDrawListBucketCount - 2) {
-            index = gDrawListBucketCount - 2;
-        }
-        DrawList_Add(obj, index);
-        break;
-    }
-    }
-}
-#pragma explicit_zero_data on
-const f32 lbl_8031BC70 = 0.0f;
-const f32 lbl_8031BC74 = 1.0f;
-#pragma explicit_zero_data reset
-
-#pragma pop
-
-#pragma function_align 4
-/* Chains every bucket that has nodes, in order, into bucket arg0. */
-void DrawList_Merge(s32 arg0) {
-    s32 j;
-    UnkListNode *head;
-    UnkListNode *tail;
-    UnkListNode *q;
-    UnkListNode *first;
-    s32 n;
-    s32 i;
-    UnkListNode *p;
-
-    n = gDrawListBucketCount;
-    first = NULL;
-    p = gDrawListBuckets;
-    for (i = 0; i < n; i++, p++) {
-        if (p->next != NULL) {
-            first = p->next;
-            p->next = NULL;
-            break;
-        }
-    }
-    if (first == NULL) {
-        return;
-    }
-    for (;;) {
-        head = &gDrawListBuckets[i];
-        q = &gDrawListBuckets[i + 1];
-        for (j = i + 1; j < n; j++, q++) {
-            if (q->next != NULL) {
-                ((UnkListNode *)head->unk4)->next = q->next;
-                head->unk4 = NULL;
-                q->next = NULL;
-                goto next;
-            }
-        }
-        tail = head->unk4;
-        head->unk4 = NULL;
-        break;
-next:
-        i = j;
-    }
-    gDrawListBuckets[arg0].next = first;
-    gDrawListBuckets[arg0].unk4 = tail;
-    tail->next = &gDrawListBuckets[arg0];
-}
-#pragma function_align reset
-#pragma cplusplus on
-/* Draws every node of every bucket through its vtable (+0x1C). */
-extern "C" void DrawList_Draw(void) {
-    UnkListNode *node;
-    UnkListNode *head;
-    s32 n;
-
-    lbl_8031ABF0 = 0;
-    head = gDrawListBuckets;
-    lbl_8031ABF4 = 0;
-    for (n = gDrawListBucketCount; n != 0; n--, head++) {
-        node = head->next;
-        if (node != NULL) {
-            for (; node != head; node = node->next) {
-                ((VObj8031ABD8 *)node->unk4)->v1C();
-            }
-        }
-    }
-}
-#pragma cplusplus reset
-
-void DrawListNode_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-int DrawListNode_Destroy(int arg0, int arg1) {
-    if (arg0 != 0) {
-        if (arg1 > 0) {
-            Memory_Delete((void *)arg0);
-        }
-    }
-    return arg0;
-}
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-extern "C" void *TexQuad_Create(void *, s32, s32, s32, s32, const Vec4A8002 &, const Vec4A8002 &, const Vec4A8002 &, const Vec4A8002 &);
 /* A textured rectangle made as a small model, with one colour per corner; arg3 says which corner is the origin. */
-extern "C" void *TexQuad_New(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const Vec4A8002 *arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7) {
-    Vec4A8002 d;
-    Vec4A8002 c;
-    Vec4A8002 b;
-    Vec4A8002 a;
-    void *p;
-
-    p = Memory_NewInHeap(0x2E0, 1);
-    if (p != NULL) {
-        d = *arg7;
-        c = *arg6;
-        b = *arg5;
-        a = *arg4;
-        p = TexQuad_Create(p, arg0, arg1, arg2, arg3, a, b, c, d);
-    }
-    if (p == NULL) {
-        return NULL;
-    }
-    return p;
-}
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-extern "C" void *TexQuad_NewFromFile(s32 arg0, s32 file, s32 arg2, s32 arg3, s32 arg4, const Vec4A8002 *arg5, const Vec4A8002 *arg6, const Vec4A8002 *arg7, const Vec4A8002 *arg8) {
-    s32 a = (s32)FileData_LoadTexture(file, arg2);
-    s32 b = (s32)FileData_LoadPalette((s32)file, arg3);
-    Vec4A8002 d;
-    Vec4A8002 c;
-    Vec4A8002 b2;
-    Vec4A8002 a2;
-    void *p;
-
-    p = Memory_NewInHeap(0x2E0, 1);
-    if (p != NULL) {
-        d = *arg8;
-        c = *arg7;
-        b2 = *arg6;
-        a2 = *arg5;
-        p = TexQuad_Create(p, arg0, a, b, arg4, a2, b2, c, d);
-    }
-    if (p == NULL) {
-        return NULL;
-    }
-    return p;
-}
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma use_lmw_stmw off
-#pragma opt_unroll_loops off
-#pragma opt_common_subs off
-#pragma function_align 4
-extern "C" void *ModelNode_Init(void *);
-extern "C" void TexQuad_Build(void *);
-extern void *(*lbl_8014EC70[4])(void *, s32);
-extern "C" void *TexQuad_Create(void *self, s32 arg1, s32 tex, s32 arg3, s32 flags, const Vec4A8002 &a, const Vec4A8002 &b, const Vec4A8002 &c, const Vec4A8002 &d) {
-    f32 *color;
-    ((TexQuad *)self)->vtable = lbl_8014EC70;
-    M2C_FIELD(self, s32 *, 4) = arg1;
-    ((TexQuad *)self)->unk8 = tex;
-    ((TexQuad *)self)->unkC = arg3;
-    ((TexQuad *)self)->unk10 = M2C_FIELD(tex, u16 *, 2);
-    ((TexQuad *)self)->unk14 = M2C_FIELD(tex, u16 *, 0);
-    PieceMesh_Init((u8 *)self + 0x140);
-    M2C_FIELD(self, s32 *, 0x158) = 0;
-    ModelNode_Init((u8 *)self + 0x160);
-    M2C_FIELD(self, s32 *, 0x270) = 0;
-    ((TexQuad *)self)->unk274 = flags;
-    ((TexQuad *)self)->unk280 = ((TexQuad *)self)->unk284 = ((TexQuad *)self)->unk288 = 0.0f;
-    ((TexQuad *)self)->unk28C = 1.0f;
-    ((TexQuad *)self)->unk290 = ((TexQuad *)self)->unk294 = ((TexQuad *)self)->unk298 = 0.0f;
-    ((TexQuad *)self)->unk29C = 1.0f;
-    color = (f32 *)((u8 *)self + 0x2A0);
-    do {
-        color[0] = color[1] = color[2] = color[3] = 1.0f;
-        color += 4;
-    } while (color < (f32 *)((u8 *)self + 0x2E0));
-    ((TexQuad *)self)->unk2D0 = a.x; ((TexQuad *)self)->unk2D4 = a.y; ((TexQuad *)self)->unk2D8 = a.z; ((TexQuad *)self)->unk2DC = a.w;
-    ((TexQuad *)self)->unk2A0 = b.x; ((TexQuad *)self)->unk2A4 = b.y; ((TexQuad *)self)->unk2A8 = b.z; ((TexQuad *)self)->unk2AC = b.w;
-    ((TexQuad *)self)->unk2C0 = c.x; ((TexQuad *)self)->unk2C4 = c.y; ((TexQuad *)self)->unk2C8 = c.z; ((TexQuad *)self)->unk2CC = c.w;
-    ((TexQuad *)self)->unk2B0 = d.x; ((TexQuad *)self)->unk2B4 = d.y; ((TexQuad *)self)->unk2B8 = d.z; ((TexQuad *)self)->unk2BC = d.w;
-    TexQuad_Build(self);
-    return self;
-}
-#pragma opt_unroll_loops reset
-#pragma opt_common_subs reset
-#pragma function_align reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *TexQuad_Destroy(void *arg0, s32 arg1) {
-    extern void *(*lbl_8014EC70[4])(void *, s32);
-    VObj8031ABD8 *p;
-    if (arg0 != NULL) {
-        p = M2C_FIELD(arg0, VObj8031ABD8 **, 0x158);
-        ((TexQuad *)arg0)->vtable = lbl_8014EC70;
-        if (p != NULL) {
-            p->v08();
-            ((TexQuad *)arg0)->textureTable = NULL;
-        }
-        p = M2C_FIELD(arg0, VObj8031ABD8 **, 0x270);
-        if (p != NULL) {
-            p->v08();
-            ((TexQuad *)arg0)->renderState = NULL;
-        }
-        ModelNode_Destroy((void *)((s32)arg0 + 0x160), -1);
-        PieceMesh_Destroy((void *)((s32)arg0 + 0x140), -1);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-#pragma push
-#pragma cplusplus on
-#pragma inline_depth(4)
-class V8002370C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(s32);
-};
-extern "C" {
-s32 TextureTable_SetTextures(void *, void *);
-s32 TextureTable_SetPalettes(void *, void *);
-void TexQuad_CalcCorners(u8 *, s32, f32, f32);
-void MeshPiece_Reset(void);
-void MeshPiece_Build(void *);
-s32 MeshPiece_AddVertex(void *, void *);
-void Node3D_SetPosition(void *, void *);
-void ModelNode_SetShader(void *, void *);
-void ModelNode_SetTextureSet(void *, void *);
-void MeshPiece_SetTexture(void *, s32);
-s32 MeshPiece_AllocVertices(void *, s32, s32);
-void MeshVertex_Init(void *);
-void MeshVertex_SetColor(void *, void *);
-void Node3D_SetChanged(void *, s32);
-void ModelNode_SetRenderState(void *, void *);
-}
-extern const f32 lbl_8031BC70;
-extern const f32 lbl_8031BC74;
-static inline f32 *setVec8002370C(f32 *v, const f32 &x, const f32 &y, const f32 &z, const f32 &w) {
-    v[0] = x; v[1] = y; v[2] = z; v[3] = w;
-    return v;
-}
-static inline void setPos8002370C(f32 *v, const f32 &x, const f32 &y, const f32 &z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-static inline void setUv8002370C(f32 *v, f32 s, f32 t) {
-    v[12] = s;
-    v[13] = t;
-}
-extern "C" void TexQuad_Build(void *obj) {
-    f32 vec[4] __attribute__((aligned(16)));
-    void *r;
-
-    TexQuad_CalcCorners(((u8 *)obj), ((TexQuad *)obj)->unk274, ((TexQuad *)obj)->unk10, ((TexQuad *)obj)->unk14);
-    memset(((u8 *)obj) + 0x120, 0, 16);
-    memset(((u8 *)obj) + 0x130, 0, 16);
-    {
-    s32 a = ((TexQuad *)obj)->unk8;
-    s32 b = ((TexQuad *)obj)->unkC;
-    M2C_FIELD(((u8 *)obj), s32 *, 0x120) = a;
-    ((TexQuad *)obj)->unk130 = b;
-    }
-    ((TexQuad *)obj)->textureTable = TextureTable_Create(1);
-    TextureTable_SetTextures(((TexQuad *)obj)->textureTable, ((u8 *)obj) + 0x120);
-    TextureTable_SetPalettes(((TexQuad *)obj)->textureTable, ((u8 *)obj) + 0x130);
-    PieceMesh_SetPieceCount(((u8 *)obj) + 0x140, 1);
-    Node_Attach(((u8 *)obj) + 0x160, ((TexQuad *)obj)->unk4);
-    Node3D_SetPosition(((u8 *)obj) + 0x160, setVec8002370C(vec, lbl_8031BC70, lbl_8031BC70, lbl_8031BC70, lbl_8031BC74));
-    ModelNode_SetShader(((u8 *)obj) + 0x160, ((u8 *)obj) + 0x140);
-    ModelNode_SetTextureSet(((u8 *)obj) + 0x160, ((TexQuad *)obj)->textureTable);
-    r = (void *)PieceMesh_GetPiece(((u8 *)obj) + 0x140, 0);
-    MeshPiece_SetTexture(r, 0);
-    MeshPiece_AllocVertices(r, 0, 4);
-    ((void (*)(void *))MeshPiece_Reset)(r);
-    MeshVertex_Init(((u8 *)obj) + 0x20);
-    MeshVertex_SetColor(((u8 *)obj) + 0x20, ((u8 *)obj) + 0x2A0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0x20), ((TexQuad *)obj)->unk280, ((TexQuad *)obj)->unk284, ((TexQuad *)obj)->unk288);
-    setUv8002370C((f32 *)(((u8 *)obj) + 0x20), lbl_8031BC70, lbl_8031BC74);
-    MeshPiece_AddVertex(r, ((u8 *)obj) + 0x20);
-    MeshVertex_Init(((u8 *)obj) + 0x60);
-    MeshVertex_SetColor(((u8 *)obj) + 0x60, ((u8 *)obj) + 0x2B0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0x60), ((TexQuad *)obj)->unk290, ((TexQuad *)obj)->unk284, ((TexQuad *)obj)->unk288);
-    setUv8002370C((f32 *)(((u8 *)obj) + 0x60), lbl_8031BC74, lbl_8031BC74);
-    MeshPiece_AddVertex(r, ((u8 *)obj) + 0x60);
-    MeshVertex_Init(((u8 *)obj) + 0xA0);
-    MeshVertex_SetColor(((u8 *)obj) + 0xA0, ((u8 *)obj) + 0x2C0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0xA0), ((TexQuad *)obj)->unk290, ((TexQuad *)obj)->unk294, ((TexQuad *)obj)->unk288);
-    setUv8002370C((f32 *)(((u8 *)obj) + 0xA0), lbl_8031BC74, lbl_8031BC70);
-    MeshPiece_AddVertex(r, ((u8 *)obj) + 0xA0);
-    MeshVertex_Init(((u8 *)obj) + 0xE0);
-    MeshVertex_SetColor(((u8 *)obj) + 0xE0, ((u8 *)obj) + 0x2D0);
-    setPos8002370C((f32 *)(((u8 *)obj) + 0xE0), ((TexQuad *)obj)->unk280, ((TexQuad *)obj)->unk294, ((TexQuad *)obj)->unk288);
-    setUv8002370C((f32 *)(((u8 *)obj) + 0xE0), lbl_8031BC70, lbl_8031BC70);
-    MeshPiece_AddVertex(r, ((u8 *)obj) + 0xE0);
-    MeshPiece_Build(r);
-    Node3D_SetChanged(((u8 *)obj) + 0x160, 0);
-    ((V8002370C *)(((u8 *)obj) + 0x160))->v10(1);
-    ((TexQuad *)obj)->renderState = RenderState_Create();
-    RenderState_SetDepthWrite(((TexQuad *)obj)->renderState, 0);
-    RenderState_SetDepthCompare(((TexQuad *)obj)->renderState, 1);
-    RenderState_SetDepthTest(((TexQuad *)obj)->renderState, 0);
-    RenderState_SetLighting(((TexQuad *)obj)->renderState, 0);
-    RenderState_SetBlend(((TexQuad *)obj)->renderState, 1);
-    ModelNode_SetRenderState(((u8 *)obj) + 0x160, ((TexQuad *)obj)->renderState);
-}
-#pragma cplusplus reset
-#pragma pop
-
-extern const f32 lbl_8031BC70;
-extern const f32 lbl_8031BC74;
 /* Flags: 1 left edge at 0, 4 right edge at 0, else centred; 8 and 0x20 do the same for height. */
-extern "C" void TexQuad_CalcCorners(u8 *arg0, s32 flags, f32 w, f32 h) {
-    f32 a[4] __attribute__((aligned(16)));
-    f32 b[4] __attribute__((aligned(16)));
-    f32 l;
-    f32 t;
-
-    if (flags & 1) {
-        l = 0.0f;
-    } else if (flags & 4) {
-        l = -w;
-        w = 0.0f;
-    } else {
-        l = 0.5f * -w;
-        w = 0.5f * w;
-    }
-    if (flags & 8) {
-        t = -h;
-        h = 0.0f;
-    } else if (flags & 0x20) {
-        t = 0.0f;
-    } else {
-        t = 0.5f * -h;
-        h = 0.5f * h;
-    }
-    a[0] = l;
-    a[1] = t;
-    a[2] = 0.0f;
-    a[3] = 1.0f;
-    b[0] = w;
-    b[1] = h;
-    b[2] = 0.0f;
-    b[3] = 1.0f;
-    ((TexQuad *)arg0)->unk280 = a[0];
-    ((TexQuad *)arg0)->unk284 = a[1];
-    ((TexQuad *)arg0)->unk288 = a[2];
-    ((TexQuad *)arg0)->unk28C = a[3];
-    ((TexQuad *)arg0)->unk290 = b[0];
-    ((TexQuad *)arg0)->unk294 = b[1];
-    ((TexQuad *)arg0)->unk298 = b[2];
-    ((TexQuad *)arg0)->unk29C = b[3];
-}
-
-#pragma cplusplus reset
-void Node3D_SetIgnoreParent(s32);
-void Node_SetColor(void *, void *);
-extern void *(*lbl_8014EC70[4])(void *, s32);
-void TexQuad_SetIgnoreParent(void *arg0_, s32 arg1) {
-    s32 arg0 = (s32)arg0_;
-    Node3D_SetIgnoreParent(arg0 + 0x160);
-}
-
-void TexQuad_SetImage(void *arg0, void *arg1) {
-    u32 height;
-    u32 width;
-    M2C_FIELD(arg0, void **, 8) = arg1;
-    ((TexQuad *)arg0)->unk120 = arg1;
-    height = M2C_FIELD(arg1, u16 *, 2);
-    ((TexQuad *)arg0)->unk10 = height;
-    width = M2C_FIELD(arg1, u16 *, 0);
-    ((TexQuad *)arg0)->unk14 = width;
-}
-
-void TexQuad_LoadImage(void *arg0, s32 file, s32 offset) {
-    void *temp_r3;
-    f32 height;
-    f32 width;
-
-    temp_r3 = FileData_LoadTexture(file, offset);
-    M2C_FIELD(arg0, void **, 8) = temp_r3;
-    ((TexQuad *)arg0)->unk120 = temp_r3;
-    height = (u32) M2C_FIELD(temp_r3, u16 *, 2);
-    ((TexQuad *)arg0)->unk10 = height;
-    width = (u32) M2C_FIELD(temp_r3, u16 *, 0);
-    ((TexQuad *)arg0)->unk14 = width;
-}
-
-void TexQuad_SetPalette(void *arg0, s32 arg1) {
-    ((TexQuad *)arg0)->unkC = arg1;
-    ((TexQuad *)arg0)->unk130 = arg1;
-}
-
-void TexQuad_LoadPalette(void *arg0, s32 arg1_, s32 offset) {
-    void *arg1 = (void *)arg1_;
-    TexQuad_SetPalette(arg0, (s32)FileData_LoadPalette((s32)arg1, offset));
-}
-
-#pragma cplusplus on
-extern "C" void TexQuad_Show(void *arg0_, s32 arg1) {
-    s32 arg0 = (s32)arg0_;
-    ((VObj8031ABD8 *)(arg0 + 0x160))->v10();
-}
-#pragma cplusplus reset
-
-s32 TexQuad_IsVisible(void *arg0) {
-    return ((u8) M2C_FIELD(arg0, u8 *, 0x184) >> 6U) & 1;
-}
-
-/* A textured quad: one vertex per corner. */
-
-static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-    v[3] = 1.0f;
-    return v;
-}
-
-extern void MeshVertex_SetUV(u8 *, f32, f32);
-extern void MeshVertex_SetPosition(f32 *, f32 *);
-extern void MeshPiece_Reset(void);
-extern void MeshPiece_Build(void *);
-extern s32 MeshPiece_AddVertex(void *, void *);
-void TexQuad_SetColor(void *arg0_, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    s32 arg0 = (s32)arg0_;
-    f32 vec[4] __attribute__((aligned(16)));
-    vec[0] = farg0;
-    vec[1] = farg1;
-    vec[2] = farg2;
-    vec[3] = farg3;
-    Node_SetColor((void *)(arg0 + 0x160), vec);
-}
-
-#pragma cplusplus on
-extern "C" void TexQuad_SetSize(u8 *arg0, f32 w, f32 h) {
-    f32 topLeft[4] __attribute__((aligned(16)));
-    f32 topRight[4] __attribute__((aligned(16)));
-    f32 bottomRight[4] __attribute__((aligned(16)));
-    f32 bottomLeft[4] __attribute__((aligned(16)));
-    Quad80023C10 *quad = (Quad80023C10 *)arg0;
-    void *r;
-    s32 i;
-    TexQuad_CalcCorners(arg0, ((TexQuad *)arg0)->unk274, w, h);
-    MeshVertex_SetPosition(quad->vertices[0], Vec4_SetPoint(topLeft, ((TexQuad *)arg0)->unk280, ((TexQuad *)arg0)->unk284, ((TexQuad *)arg0)->unk288));
-    MeshVertex_SetPosition(quad->vertices[1], Vec4_SetPoint(topRight, ((TexQuad *)arg0)->unk290, ((TexQuad *)arg0)->unk284, ((TexQuad *)arg0)->unk288));
-    MeshVertex_SetPosition(quad->vertices[2], Vec4_SetPoint(bottomRight, ((TexQuad *)arg0)->unk290, ((TexQuad *)arg0)->unk294, ((TexQuad *)arg0)->unk288));
-    MeshVertex_SetPosition(quad->vertices[3], Vec4_SetPoint(bottomLeft, ((TexQuad *)arg0)->unk280, ((TexQuad *)arg0)->unk294, ((TexQuad *)arg0)->unk288));
-    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
-    MeshPiece_Reset();
-    for (i = 0; i < 4; i++) {
-        MeshPiece_AddVertex(r, (u8 *)quad->vertices[i]);
-    }
-    MeshPiece_Build(r);
-}
-#pragma cplusplus reset
-
-void TexQuad_SetUV(u8 *arg0, f32 a, f32 b, f32 c, f32 d) {
-    u8 *p;
-    void *r;
-    s32 i;
-    MeshVertex_SetUV(arg0 + 0x20, a, d);
-    MeshVertex_SetUV(arg0 + 0x60, c, d);
-    MeshVertex_SetUV(arg0 + 0xA0, c, b);
-    MeshVertex_SetUV(arg0 + 0xE0, a, b);
-    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
-    MeshPiece_Reset();
-    p = arg0 + 0x20;
-    for (i = 0; i < 4; i++) {
-        MeshPiece_AddVertex(r, p);
-        p += 0x40;
-    }
-    MeshPiece_Build(r);
-}
-
-void TexQuad_SetTexelRect(u8 *arg0, u32 a, u32 b, u32 c, u32 d) {
-    f32 x0 = a / ((TexQuad *)arg0)->unk10;
-    f32 y0 = b / ((TexQuad *)arg0)->unk14;
-    f32 x1 = c / ((TexQuad *)arg0)->unk10;
-    f32 y1 = d / ((TexQuad *)arg0)->unk14;
-    u8 *p;
-    void *r;
-    s32 i;
-    MeshVertex_SetUV(arg0 + 0x20, x0, y1);
-    MeshVertex_SetUV(arg0 + 0x60, x1, y1);
-    MeshVertex_SetUV(arg0 + 0xA0, x1, y0);
-    MeshVertex_SetUV(arg0 + 0xE0, x0, y0);
-    r = (void *)PieceMesh_GetPiece(arg0 + 0x140, 0);
-    MeshPiece_Reset();
-    p = arg0 + 0x20;
-    for (i = 0; i < 4; i++) {
-        MeshPiece_AddVertex(r, p);
-        p += 0x40;
-    }
-    MeshPiece_Build(r);
-}
-
-void TexQuad_GetRenderState(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
-    ModelNode_GetRenderState((void *)(arg0 + 0x160));
-}
-
-s32 TexQuad_GetModel(s32 arg0) {
-    return arg0 + 0x160;
-}
-
-f32 Angle_WrapOnce(f32 farg0) {
-    extern f32 lbl_8031BC84;
-    extern f32 lbl_8031BC88;
-    extern f32 lbl_8031BC8C;
-    if (farg0 >= 3.1415927f) {
-        farg0 -= 6.2831855f;
-    }
-    if (farg0 < (-3.1415927f)) {
-        farg0 += 6.2831855f;
-    }
-    return farg0;
-}
-
-void Node3D_SetMode(s32);
-void TexQuad_SetMode(void *arg0_, s32 arg1) {
-    s32 arg0 = (s32)arg0_;
-    Node3D_SetMode(arg0 + 0x160);
-}
-
 void SoundLevels_SetVoice(s32 arg0) {
     s32 value = arg0;
     if (lbl_8031AC30 != 0) {
@@ -1169,6 +194,7 @@ void SoundDirector_SetMatchSetup(void *arg0_) {
 }
 
 Unk80236890 gSoundSituation[1];
+
 u8 *SoundDirector_GetSituation(void) {
     return (u8 *)gSoundSituation;
 }
@@ -1191,10 +217,10 @@ void SoundDirector_SetSituation(void *arg0) {
         SoundEngine_QueueEvent(0x83A, 0, 0, 0);
     }
 }
-#pragma push
-#pragma opt_propagation off
 extern s32 lbl_8014EC80[];
 int printf(const char *, ...);
+
+#pragma opt_propagation off
 static inline s32 getRate80024414(s32 kind) {
     u8 *data = (u8 *)lbl_8014EC80;
     u32 level = 0;
@@ -1229,8 +255,9 @@ static inline s32 getRate80024414(s32 kind) {
         return *(u16 *)(t + row + level * 2);
     }
 }
-#pragma auto_inline off
+
 /* Scales a volume by the option level (0-3) of its kind: 0 and 1 voices, 3 crowd, 4 cheering songs. */
+#pragma auto_inline off
 s32 SoundLevels_ApplyVolume(s32 kind, s32 *volume) {
     s32 rate = getRate80024414(kind);
     if (rate < 0) {
@@ -1242,8 +269,8 @@ s32 SoundLevels_ApplyVolume(s32 kind, s32 *volume) {
     *volume = (*volume * rate) >> 8;
     return 1;
 }
-#pragma pop
 #pragma auto_inline reset
+#pragma opt_propagation reset
 
 #pragma dont_inline on
 s32 fn_80024544(void) {
@@ -1268,16 +295,15 @@ s32 SoundDirector_CanPlayCheer(void) {
 u32 fn_800245DC(void) {
     return (u32)(PhraseStream_FindCurrentPhrase() - 0x3C3B) <= 3;
 }
-#pragma dont_inline reset
-#pragma push
-#pragma inline_depth(4)
 typedef struct List80024618 {
     s32 *ids;
     s32 count;
 } List80024618;
 extern List80024618 *lbl_80153658[];
 extern s32 lbl_8031A190;
-extern s32 lbl_8031AC14;
+#pragma dont_inline reset
+
+#pragma inline_depth(4)
 static inline s32 allowed80024618(void) {
     s32 state = PhraseStream_FindCurrentPhrase();
     if ((u32)(state - 0x3C3B) <= 3 || state == 0x3C14 || state == 0x3C03 || state == 0x3C06 || state == 0x3C2C) {
@@ -1285,6 +311,7 @@ static inline s32 allowed80024618(void) {
     }
     return 1;
 }
+
 s32 SoundDirector_PlayCheer(s32 kind) {
 //D{
     s32 index;
@@ -1347,10 +374,10 @@ s32 SoundDirector_PlayCheer(s32 kind) {
     }
     return id;
 }
-#pragma pop
 
-extern s32 lbl_8031A190;
 extern s32 lbl_8031A194;
+#pragma inline_depth(smart)
+
 static inline s32 getFrameCounter(void) { return lbl_8031ACA0; }
 extern s32 lbl_8031AC00;
 extern s32 lbl_8031AC04;
@@ -1359,9 +386,6 @@ extern s32 lbl_8031AC18;
 extern s32 lbl_8031AC1C;
 extern s32 lbl_8031AC20;
 extern s32 lbl_80152A90[];
-#pragma push
-#pragma use_lmw_stmw on
-#pragma pool_data off
 extern s32 lbl_8031A0A0[2];
 extern s32 lbl_8031A0A8[2];
 extern s32 lbl_8031A0B0[2];
@@ -1392,12 +416,14 @@ extern s32 lbl_8031A170[2];
 extern s32 lbl_8031A178[2];
 extern s32 lbl_8031A180[2];
 extern s32 lbl_8031A188[2];
-void *(*lbl_8014EC70[4])(void *, s32) = { 0, 0, TexQuad_Destroy, 0 };
+
+#pragma pool_data off
 s32 lbl_8014EC80[] = {
     0x3c91, 0x3c87, 0x3c8a, 0x3c5c, 0x3c9f, 0x3da3, 0x3da4, 0x3da7, 0x3da8, 0x3db7,
     0x3dbd, 0x3dc4, 0x3dc9, 0x3dcc, 0x3dcd, 0x3dce, 0x3dcf, 0x3dd2, 0x3dd4, 0x3d70,
     0x3d7c, 0x3d84, 0x3d85, 0x3d8d, 0x3d8f, 0x0
 };
+
 List80024618 lbl_8014ECE8[] = {
     { 0, 0 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 },
     { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 },
@@ -1421,6 +447,7 @@ List80024618 lbl_8014ECE8[] = {
     { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 }, { lbl_8014EC80, 25 },
     { lbl_8014EC80, 25 }
 };
+
 s32 lbl_8014EF70[] = {
     0x3ca6, 0x3cda, 0x3d5f, 0x3d7b, 0x3d7c, 0x3d7d, 0x3d7e, 0x3d7f, 0x3d80, 0x3d81,
     0x3d82, 0x3d83, 0x3d84, 0x3cda, 0x3cdb, 0x3cdc, 0x3cde, 0x3cdf, 0x3ce3, 0x0,
@@ -1428,12 +455,14 @@ s32 lbl_8014EF70[] = {
     0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14,
     0x15, 0x16, 0x0, 0x0
 };
+
 s32 lbl_8014F020[] = {
     0x3cc2, 0x3ccc, 0x3ccd, 0x3d5f, 0x3d07, 0x3d0c, 0x3d6b, 0x3db3, 0x3db6, 0x3dbb,
     0x3dbc, 0x3dca, 0x3dd0, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6,
     0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10,
     0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x0
 };
+
 s32 lbl_8014F0C0[] = {
     0x3cdd, 0x3d69, 0x3cd5, 0x3cdb, 0x3cdc, 0x3cde, 0x3daa, 0x3dab, 0x3dac, 0x3dad,
     0x3dae, 0x3cdf, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
@@ -1441,6 +470,7 @@ s32 lbl_8014F0C0[] = {
     0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b,
     0x0
 };
+
 s32 lbl_8014F164[] = {
     0x3d6b, 0x3ce2, 0x3cd1, 0x3cce, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb,
     0x3cdf, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f,
@@ -1448,6 +478,7 @@ s32 lbl_8014F164[] = {
     0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13,
     0x0
 };
+
 s32 lbl_8014F208[] = {
     0x3d6e, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f,
     0x3daf, 0x3db0, 0x3db1, 0x3db2, 0x3db3, 0x3db4, 0x3db7, 0x0, 0x1, 0x2,
@@ -1455,6 +486,7 @@ s32 lbl_8014F208[] = {
     0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
     0x0
 };
+
 s32 lbl_8014F2AC[] = {
     0x3ce0, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73,
     0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1, 0x2,
@@ -1462,6 +494,7 @@ s32 lbl_8014F2AC[] = {
     0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
     0x0
 };
+
 s32 lbl_8014F350[] = {
     0x3ce3, 0x3d26, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d15,
     0x3d26, 0x3d2a, 0x3d2b, 0x3d2c, 0x3d2d, 0x3d35, 0x3d36, 0x3d3e, 0x3d3f, 0x3d40,
@@ -1469,6 +502,7 @@ s32 lbl_8014F350[] = {
     0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb,
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014F410[] = {
     0x3d2a, 0x3d2b, 0x3d2c, 0x3d2d, 0x3d26, 0x3d2a, 0x3d2b, 0x3d2c, 0x3d2d, 0x3d35,
     0x3d36, 0x3d3e, 0x3d3f, 0x3d40, 0x3d41, 0x3d42, 0x3d43, 0x3d46, 0x3d4f, 0x3d50,
@@ -1476,6 +510,7 @@ s32 lbl_8014F410[] = {
     0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11,
     0x12, 0x0
 };
+
 s32 lbl_8014F4B8[] = {
     0x3cd8, 0x3ce4, 0x3d64, 0x3d70, 0x3ce5, 0x3ce6, 0x3d05, 0x3ccb, 0x3ccf, 0x3d60,
     0x3da7, 0x3da8, 0x3da9, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3d73, 0x3d74,
@@ -1483,6 +518,7 @@ s32 lbl_8014F4B8[] = {
     0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa,
     0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014F57C[] = {
     0x3d73, 0x3ce7, 0x3d5d, 0x3d5f, 0x3d26, 0x3d2a, 0x3d2b, 0x3d2c, 0x3d2d, 0x3d35,
     0x3d36, 0x3d3e, 0x3d3f, 0x3d40, 0x3d41, 0x3d42, 0x3d43, 0x3d46, 0x3d4f, 0x3d50,
@@ -1490,6 +526,7 @@ s32 lbl_8014F57C[] = {
     0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa,
     0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014F640[] = {
     0x3ced, 0x3ce8, 0x3cec, 0x3d74, 0x3cea, 0x3ceb, 0x3d35, 0x3d36, 0x3daa, 0x3dab,
     0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84,
@@ -1497,6 +534,7 @@ s32 lbl_8014F640[] = {
     0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10,
     0x11, 0x12, 0x0
 };
+
 s32 lbl_8014F6EC[] = {
     0x3d75, 0x3d71, 0x3d08, 0x3d09, 0x3d74, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae,
     0x3cdb, 0x3cdf, 0x3d07, 0x3d0c, 0x3d6b, 0x3db3, 0x3db6, 0x3dbb, 0x3dbc, 0x3dca,
@@ -1504,6 +542,7 @@ s32 lbl_8014F6EC[] = {
     0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12,
     0x0
 };
+
 s32 lbl_8014F790[] = {
     0x3d06, 0x3cef, 0x3d76, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf,
     0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x0, 0x1,
@@ -1511,30 +550,35 @@ s32 lbl_8014F790[] = {
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
     0x0
 };
+
 s32 lbl_8014F834[] = {
     0x3cf0, 0x3cf1, 0x3d79, 0x3da6, 0x3cbe, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73, 0x3d74,
     0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x0, 0x1, 0x2, 0x3, 0x4,
     0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe,
     0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014F8C0[] = {
     0x3d63, 0x3d7a, 0x3d3e, 0x3d3f, 0x3d40, 0x3d41, 0x3d42, 0x3d43, 0x3cbe, 0x3d70,
     0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x0, 0x1, 0x2,
     0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc,
     0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0, 0x0
 };
+
 s32 lbl_8014F958[] = {
     0x3cf5, 0x3cf4, 0x3d66, 0x3cd9, 0x3d65, 0x3cdb, 0x3cdf, 0x3cbe, 0x3da7, 0x3da8,
     0x3da9, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8,
     0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12,
     0x13, 0x0
 };
+
 s32 lbl_8014F9D8[] = {
     0x3d7d, 0x3ccb, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70,
     0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1,
     0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb,
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x0
 };
+
 s32 lbl_8014FA78[] = {
     0x3ccb, 0x3d5f, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70,
     0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1,
@@ -1542,6 +586,7 @@ s32 lbl_8014FA78[] = {
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
     0x0
 };
+
 s32 lbl_8014FB1C[] = {
     0x3cc9, 0x3cd0, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70,
     0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1,
@@ -1549,6 +594,7 @@ s32 lbl_8014FB1C[] = {
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
     0x0
 };
+
 s32 lbl_8014FBC0[] = {
     0x3cf6, 0x3d0a, 0x3d0b, 0x3d6f, 0x3d7f, 0x3d80, 0x3d81, 0x3cce, 0x3d5f, 0x3daa,
     0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d07, 0x3d0c, 0x3d6b, 0x3db3,
@@ -1557,6 +603,7 @@ s32 lbl_8014FBC0[] = {
     0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc,
     0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014FCA4[] = {
     0x3d84, 0x3cf7, 0x3cf8, 0x3d75, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85,
     0x3d87, 0x3d8d, 0x3d8f, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf,
@@ -1564,6 +611,7 @@ s32 lbl_8014FCA4[] = {
     0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13,
     0x0
 };
+
 s32 lbl_8014FD48[] = {
     0x3d85, 0x3d86, 0x3ccb, 0x3d46, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85,
     0x3d87, 0x3d8d, 0x3d8f, 0x3cce, 0x3d18, 0x3d1a, 0x0, 0x1, 0x2, 0x3,
@@ -1571,6 +619,7 @@ s32 lbl_8014FD48[] = {
     0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
     0x0
 };
+
 s32 lbl_8014FDEC[] = {
     0x3d89, 0x3d8a, 0x3d8b, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87,
     0x3d8d, 0x3d8f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
@@ -1578,12 +627,14 @@ s32 lbl_8014FDEC[] = {
     0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b,
     0x0
 };
+
 s32 lbl_8014FE90[] = {
     0x3d67, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3cdf, 0x3d70, 0x3d73, 0x3d74,
     0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1, 0x2, 0x3,
     0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd,
     0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x0
 };
+
 s32 lbl_8014FF30[] = {
     0x3cf9, 0x3cfa, 0x3d0c, 0x3d8d, 0x3cbe, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae,
     0x3cdb, 0x3cdf, 0x3d07, 0x3d0c, 0x3d6b, 0x3db3, 0x3db6, 0x3dbb, 0x3dbc, 0x3dca,
@@ -1591,6 +642,7 @@ s32 lbl_8014FF30[] = {
     0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9,
     0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_8014FFF8[] = {
     0x3cc3, 0x3cc2, 0x3cc4, 0x3cc5, 0x3cc6, 0x3cc8, 0x3cc9, 0x3cca, 0x3d70, 0x3d73,
     0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87, 0x3d8d, 0x3d8f, 0x0, 0x1, 0x2,
@@ -1598,6 +650,7 @@ s32 lbl_8014FFF8[] = {
     0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16,
     0x0
 };
+
 s32 lbl_8015009C[] = {
     0x3cfb, 0x3cfc, 0x3cfd, 0x3d0d, 0x3d90, 0x3d91, 0x3daa, 0x3dab, 0x3dac, 0x3dad,
     0x3dae, 0x3cdb, 0x3cdf, 0x3d07, 0x3d0c, 0x3d6b, 0x3db3, 0x3db6, 0x3dbb, 0x3dbc,
@@ -1606,6 +659,7 @@ s32 lbl_8015009C[] = {
     0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12,
     0x13, 0x14, 0x0
 };
+
 s32 lbl_80150170[] = {
     0x3d00, 0x3d93, 0x3d4f, 0x3d50, 0x3d51, 0x3d52, 0x3daa, 0x3dab, 0x3dac, 0x3dad,
     0x3dae, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87,
@@ -1613,6 +667,7 @@ s32 lbl_80150170[] = {
     0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11,
     0x12, 0x0
 };
+
 s32 lbl_80150218[] = {
     0x3d63, 0x3d01, 0x3d96, 0x3d97, 0x3d98, 0x3d95, 0x3d75, 0x3cbe, 0x3daa, 0x3dab,
     0x3dac, 0x3dad, 0x3dae, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84,
@@ -1620,6 +675,7 @@ s32 lbl_80150218[] = {
     0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf,
     0x10, 0x11, 0x12, 0x0
 };
+
 s32 lbl_801502C8[] = {
     0x3d02, 0x3d03, 0x3d04, 0x3d9a, 0x3d9b, 0x3cbe, 0x3daa, 0x3dab, 0x3dac, 0x3dad,
     0x3dae, 0x3cdb, 0x3cdf, 0x3d70, 0x3d73, 0x3d74, 0x3d7c, 0x3d84, 0x3d85, 0x3d87,
@@ -1627,12 +683,14 @@ s32 lbl_801502C8[] = {
     0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11,
     0x12, 0x0
 };
+
 s32 lbl_80150370[] = {
     0x3ca6, 0x3cda, 0x3d5f, 0x3d7b, 0x3d7c, 0x3d7d, 0x3d7f, 0x3d80, 0x3d81, 0x3d82,
     0x3d83, 0x3d84, 0x3cda, 0x3cdb, 0x3cdc, 0x3cde, 0x3cdf, 0x3ce3, 0x0, 0x1,
     0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb,
     0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x0
 };
+
 List80024618 lbl_80150410[] = {
     { 0, 0 }, { lbl_8014FA78, 40 }, { lbl_8014FE90, 40 }, { lbl_801502C8, 41 },
     { lbl_8014F4B8, 48 }, { lbl_8014F2AC, 40 }, { lbl_80150218, 43 }, { lbl_8014F790, 40 },
@@ -1656,30 +714,38 @@ List80024618 lbl_80150410[] = {
     { lbl_80150370, 40 }, { lbl_80150370, 40 }, { lbl_80150370, 40 }, { lbl_80150370, 40 },
     { lbl_80150370, 40 }
 };
+
 s32 lbl_80150698[] = {
     0x3cd2, 0x3ccc, 0x3ccd, 0x3ccf, 0x3cd0, 0x3cd1, 0x0, 0x1, 0x2, 0x3,
     0x0
 };
+
 s32 lbl_801506C4[] = {
     0x3d62, 0x3d5e, 0x3d5f, 0x3d61, 0x0, 0x1, 0x2, 0x3, 0x0
 };
+
 s32 lbl_801506E8[] = {
     0x3cad, 0x3ca8, 0x0, 0x1, 0x2, 0x3, 0x0, 0x0
 };
+
 s32 lbl_80150708[] = {
     0x3cce, 0x3d5f, 0x3ccb, 0x3d62, 0x3d5e, 0x3d61, 0x0, 0x1, 0x2, 0x0
 };
+
 s32 lbl_80150730[] = {
     0x3d56, 0x3d5b, 0x0, 0x1, 0x2, 0x3, 0x0
 };
+
 s32 lbl_8015074C[] = {
     0x3ccb, 0x3cd1, 0x3d5f, 0x3ccd, 0x3cce, 0x3ccf, 0x3cd0, 0x3cd2, 0x3d62, 0x3d5e,
     0x3d61, 0x0, 0x1, 0x2, 0x0
 };
+
 s32 lbl_80150788[] = {
     0x3ccb, 0x3d5f, 0x3ccd, 0x3cce, 0x3ccf, 0x3cd0, 0x3cd2, 0x3d62, 0x3d5e, 0x3d61,
     0x0, 0x1, 0x2, 0x0
 };
+
 List80024618 lbl_801507C0[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { lbl_80150788, 13 },
     { 0, 0 }, { 0, 0 }, { lbl_8015074C, 14 }, { 0, 0 },
@@ -1703,28 +769,35 @@ List80024618 lbl_801507C0[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_80150A48[] = {
     0x3d5f, 0x3d5e, 0x3d61, 0x3d62, 0x0, 0x1, 0x2, 0x0
 };
+
 s32 lbl_80150A68[] = {
     0x3cc3, 0x3d5f, 0x3cc2, 0x3cca, 0x3d5e, 0x3d61, 0x3d62, 0x0, 0x1, 0x2,
     0x0
 };
+
 s32 lbl_80150A94[] = {
     0x3cc3, 0x3cc2, 0x3cca, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0
 };
+
 s32 lbl_80150AB8[] = {
     0x3ccb, 0x3cd1, 0x3ccc, 0x3ccd, 0x3cce, 0x3ccf, 0x3cd0, 0x3cd1, 0x0, 0x1,
     0x2, 0x3, 0x4, 0x5, 0x0, 0x0
 };
+
 s32 lbl_80150AF8[] = {
     0x3d54, 0x3d56, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x8, 0x0
 };
+
 s32 lbl_80150B28[] = {
     0x3cd4, 0x3ccc, 0x3ccd, 0x3cce, 0x3ccf, 0x3cd0, 0x3cd1, 0x0, 0x1, 0x2,
     0x3, 0x4, 0x5, 0x6, 0x0, 0x0
 };
+
 List80024618 lbl_80150B68[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { lbl_80150B28, 14 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -1748,20 +821,25 @@ List80024618 lbl_80150B68[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_80150DF0[] = {
     0x3cad, 0x3caf, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x0, 0x0
 };
+
 s32 lbl_80150E18[] = {
     0x3d5f, 0x3d5e, 0x3d61, 0x3d62, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0
 };
+
 s32 lbl_80150E40[] = {
     0x3cad, 0x3cac, 0x3d3d, 0x3ca6, 0x3ca7, 0x3ca9, 0x3caa, 0x3cab, 0x3d14, 0x3d1f,
     0x3d39, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x0
 };
+
 s32 lbl_80150E8C[] = {
     0x3d5f, 0x3d5e, 0x3d61, 0x3d62, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 List80024618 lbl_80150EB8[] = {
     { 0, 0 }, { lbl_80150DF0, 8 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -1785,17 +863,21 @@ List80024618 lbl_80150EB8[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_80151140[] = {
     0x3cd2, 0x3ccc, 0x3ccd, 0x3ccf, 0x3cd0, 0x3cd1, 0x0, 0x1, 0x2, 0x3,
     0x4, 0x0
 };
+
 s32 lbl_80151170[] = {
     0x3d5f, 0x3d5e, 0x3d61, 0x3d62, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x6, 0x0
 };
+
 s32 lbl_801511A0[] = {
     0x3d5c, 0x3ccb, 0x3cce, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x0
 };
+
 List80024618 lbl_801511C8[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -1819,114 +901,143 @@ List80024618 lbl_801511C8[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_80151450[] = {
     0x3ca6, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x0, 0x0
 };
+
 s32 lbl_80151480[] = {
     0x3cc3, 0x3ca6, 0x3cce, 0x3ca8, 0x3d14, 0x3d15, 0x3d16, 0x3d17, 0x3d5f, 0x0
 };
+
 s32 lbl_801514A8[] = {
     0x3cc4, 0x3d18, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7,
     0x0
 };
+
 s32 lbl_801514D4[] = {
     0x3ca9, 0x3d1f, 0x3d61, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6,
     0x0
 };
+
 s32 lbl_80151500[] = {
     0x3d19, 0x3d20, 0x3d22, 0x3d24, 0x3d5f, 0x3cc8, 0x0, 0x1, 0x2, 0x3,
     0x0
 };
+
 s32 lbl_8015152C[] = {
     0x3ccf, 0x3d19, 0x3d1a, 0x3d60, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_80151558[] = {
     0x3d27, 0x3d28, 0x3d29, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6,
     0x0
 };
+
 s32 lbl_80151584[] = {
     0x3d2e, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8,
     0x0
 };
+
 s32 lbl_801515B0[] = {
     0x3ca7, 0x3cc5, 0x3cae, 0x3d21, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_801515DC[] = {
     0x3cb2, 0x3ca6, 0x3cc3, 0x3d23, 0x3d33, 0x3d34, 0x3d5d, 0x0, 0x1, 0x2,
     0x3, 0x4, 0x0
 };
+
 s32 lbl_80151610[] = {
     0x3cce, 0x3caa, 0x3d35, 0x3d36, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4,
     0x0
 };
+
 s32 lbl_8015163C[] = {
     0x3ca7, 0x3cc3, 0x3ccd, 0x3cce, 0x3d18, 0x3d38, 0x3d3a, 0x3d3b, 0x0, 0x1,
     0x2, 0x3, 0x4, 0x5, 0x0
 };
+
 s32 lbl_80151678[] = {
     0x3cab, 0x3cac, 0x3ccb, 0x3d18, 0x3d37, 0x3d3c, 0x3d61, 0x0, 0x1, 0x2,
     0x3, 0x4, 0x5, 0x0
 };
+
 s32 lbl_801516B0[] = {
     0x3ccb, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8,
     0x0
 };
+
 s32 lbl_801516DC[] = {
     0x3cad, 0x3cc6, 0x3d34, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_80151708[] = {
     0x3cc3, 0x3ccb, 0x3ccf, 0x3d44, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4,
     0x0
 };
+
 s32 lbl_80151734[] = {
     0x3ca7, 0x3cc7, 0x3ccb, 0x3d19, 0x3d2b, 0x3d39, 0x3d44, 0x3d5f, 0x0, 0x1,
     0x2, 0x3, 0x4, 0x5, 0x0
 };
+
 s32 lbl_80151770[] = {
     0x3ca7, 0x3cad, 0x3cc3, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6,
     0x0
 };
+
 s32 lbl_8015179C[] = {
     0x3ccd, 0x3cad, 0x3cc2, 0x3cc3, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_801517C8[] = {
     0x3cc3, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x0
 };
+
 s32 lbl_801517E8[] = {
     0x3d13, 0x3d3d, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x0
 };
+
 s32 lbl_8015180C[] = {
     0x3cac, 0x3cad, 0x3d15, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_80151838[] = {
     0x3ca7, 0x3cc3, 0x3cce, 0x3d38, 0x3d3d, 0x3d45, 0x0, 0x1, 0x2, 0x3,
     0x0, 0x0
 };
+
 s32 lbl_80151868[] = {
     0x3ca7, 0x3cad, 0x3cc3, 0x3cca, 0x3d14, 0x3d3a, 0x3d46, 0x3d48, 0x3d49, 0x3d4a,
     0x3d4b, 0x3d4c, 0x3d4d, 0x3d4e, 0x3d5f, 0x0
 };
+
 s32 lbl_801518A8[] = {
     0x3cb0, 0x3d54, 0x3d55, 0x3d56, 0x3d57, 0x3d58, 0x3d59, 0x0, 0x1, 0x2,
     0x0
 };
+
 s32 lbl_801518D4[] = {
     0x3d9a, 0x3d75, 0x3cc9, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5,
     0x0
 };
+
 s32 lbl_80151900[] = {
     0x3cc7, 0x3d5f, 0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x0, 0x0
 };
+
 s32 lbl_80151928[] = {
     0x3ca7, 0x3cad, 0x3cc3, 0x3cca, 0x3d14, 0x3d3a, 0x3d46, 0x3d48, 0x3d49, 0x3d4a,
     0x3d4b, 0x3d4c, 0x3d4d, 0x3d4e, 0x3d5f, 0x0
 };
+
 List80024618 lbl_80151968[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { lbl_80151900, 8 },
     { lbl_801515B0, 10 }, { lbl_8015152C, 10 }, { lbl_801518D4, 10 }, { lbl_80151678, 13 },
@@ -1950,16 +1061,20 @@ List80024618 lbl_80151968[] = {
     { lbl_80151928, 15 }, { lbl_80151928, 15 }, { lbl_80151928, 15 }, { lbl_80151928, 15 },
     { lbl_80151928, 15 }
 };
+
 s32 lbl_80151BF0[] = {
     0x3cb1, 0x3cdf, 0x0
 };
+
 s32 lbl_80151BFC[] = {
     0x3cda, 0x3d67, 0x0
 };
+
 s32 lbl_80151C08[] = {
     0x3d67, 0x3d68, 0x3cb1, 0x3cdf, 0x3cb5, 0x3cb7, 0x3cf2, 0x3db0, 0x3db2, 0x3dbe,
     0x3dbf, 0x3dc3, 0x3dc7, 0x3dce, 0x3dd2, 0x3dd4, 0x3d8f, 0x0
 };
+
 List80024618 lbl_80151C50[] = {
     { 0, 0 }, { lbl_8031A0E8, 1 }, { lbl_8031A0F0, 1 }, { lbl_8031A100, 1 },
     { lbl_80151C08, 17 }, { lbl_80151C08, 17 }, { lbl_80151C08, 17 }, { lbl_8031A0C8, 1 },
@@ -1983,10 +1098,12 @@ List80024618 lbl_80151C50[] = {
     { lbl_80151C08, 17 }, { lbl_80151C08, 17 }, { lbl_80151C08, 17 }, { lbl_80151C08, 17 },
     { lbl_80151C08, 17 }
 };
+
 s32 lbl_80151ED8[] = {
     0x3c8c, 0x3c5e, 0x3c9b, 0x3c9c, 0x3c9d, 0x3c9e, 0x3dbd, 0x3d73, 0x3d7c, 0x3d85,
     0x3cdb, 0x3daa, 0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3dc5, 0x0
 };
+
 List80024618 lbl_80151F20[] = {
     { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 },
     { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 },
@@ -2010,9 +1127,11 @@ List80024618 lbl_80151F20[] = {
     { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 }, { lbl_80151ED8, 17 },
     { lbl_80151ED8, 17 }
 };
+
 s32 lbl_801521A8[] = {
     0x3d11, 0x0, 0x1, 0x0
 };
+
 List80024618 lbl_801521B8[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -2036,12 +1155,15 @@ List80024618 lbl_801521B8[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_80152440[] = {
     0x3d7e, 0x0, 0x1, 0x2, 0x0
 };
+
 s32 lbl_80152454[] = {
     0x3cb3, 0x0, 0x1, 0x2, 0x0
 };
+
 List80024618 lbl_80152468[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -2065,12 +1187,15 @@ List80024618 lbl_80152468[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_801526F0[] = {
     0x3cc3, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0
 };
+
 s32 lbl_8015270C[] = {
     0x3cd3, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0
 };
+
 List80024618 lbl_80152728[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
@@ -2094,6 +1219,7 @@ List80024618 lbl_80152728[] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
     { 0, 0 }
 };
+
 s32 lbl_801529B0[] = {
     0x3da1, 0x3da2, 0x3da3, 0x3da4, 0x3da5, 0x3da6, 0x3da7, 0x3da8, 0x3da9, 0x3daa,
     0x3dab, 0x3dac, 0x3dad, 0x3dae, 0x3daf, 0x3db0, 0x3db2, 0x3db3, 0x3db4, 0x3db7,
@@ -2101,18 +1227,22 @@ s32 lbl_801529B0[] = {
     0x3dc5, 0x3dc6, 0x3dc7, 0x3dc9, 0x3dca, 0x3dcc, 0x3dcd, 0x3dce, 0x3dcf, 0x3dd0,
     0x3dd1, 0x3dd2, 0x3dd4, 0x0
 };
+
 s32 lbl_80152A60[] = {
     0x3cd5, 0x3cd6, 0x3cd7, 0x3da8, 0x3da9, 0x0
 };
+
 s32 lbl_80152A78[] = {
     0x3ced, 0x3ce8, 0x3cd5, 0x3cd6, 0x3d74, 0x0
 };
+
 s32 lbl_80152A90[] = {
     0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98,
     0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98,
     0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98, 0x3c98,
     0x3c98, 0x3c98
 };
+
 List80024618 lbl_80152B10[] = {
     { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 },
     { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 },
@@ -2136,15 +1266,18 @@ List80024618 lbl_80152B10[] = {
     { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 }, { lbl_801529B0, 43 },
     { lbl_801529B0, 43 }
 };
+
 s32 lbl_80152D98[] = {
     0x3d0e, 0x3d0f, 0x0, 0x0
 };
+
 s32 lbl_80152DA8[] = {
     0x3da1, 0x3da2, 0x3da3, 0x3da4, 0x3da5, 0x3da6, 0x3daf, 0x3db0, 0x3db2, 0x3db3,
     0x3db4, 0x3db7, 0x3db8, 0x3dba, 0x3dbb, 0x3dbc, 0x3dbd, 0x3dbe, 0x3dbf, 0x3dc0,
     0x3dc1, 0x3dc3, 0x3dc4, 0x3dc5, 0x3dc6, 0x3dc7, 0x3dc9, 0x3dca, 0x3dcc, 0x3dcd,
     0x3dce, 0x3dcf, 0x3dd0, 0x3dd1, 0x3dd2, 0x3dd4, 0x3da7, 0x3da8, 0x3da9, 0x0
 };
+
 List80024618 lbl_80152E48[] = {
     { 0, 0 }, { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 }, { lbl_8031A188, 1 },
     { lbl_8031A118, 1 }, { lbl_80152DA8, 39 }, { lbl_8031A180, 1 }, { lbl_80152DA8, 39 },
@@ -2168,9 +1301,11 @@ List80024618 lbl_80152E48[] = {
     { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 },
     { lbl_80152DA8, 39 }
 };
+
 s32 lbl_801530D0[] = {
     0x3d73, 0x3d7c, 0x3dc6, 0x3dbc, 0x0, 0x0
 };
+
 List80024618 lbl_801530E8[] = {
     { 0, 0 }, { lbl_801530D0, 4 }, { lbl_801530D0, 4 }, { lbl_801530D0, 4 },
     { lbl_801530D0, 4 }, { lbl_801530D0, 4 }, { lbl_801530D0, 4 }, { lbl_801530D0, 4 },
@@ -2194,11 +1329,13 @@ List80024618 lbl_801530E8[] = {
     { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 }, { lbl_80152DA8, 39 },
     { lbl_80152DA8, 39 }
 };
+
 s32 lbl_80153370[] = {
     0x3d6b, 0x3d6e, 0x3d74, 0x3c90, 0x3c86, 0x3c89, 0x3c5b, 0x3da9, 0x3daf, 0x3db0,
     0x3db4, 0x3dbc, 0x3dbe, 0x3dbf, 0x3dc0, 0x3dc1, 0x3dc3, 0x3dc6, 0x3dca, 0x3dce,
     0x3dd0, 0x3dd1, 0x0, 0x0
 };
+
 List80024618 lbl_801533D0[] = {
     { 0, 0 }, { lbl_80153370, 22 }, { lbl_80153370, 22 }, { lbl_80153370, 22 },
     { lbl_80153370, 22 }, { lbl_80153370, 22 }, { lbl_80153370, 22 }, { lbl_80153370, 22 },
@@ -2222,12 +1359,16 @@ List80024618 lbl_801533D0[] = {
     { lbl_80153370, 24 }, { lbl_80153370, 22 }, { lbl_80153370, 22 }, { lbl_80153370, 22 },
     { lbl_80153370, 22 }
 };
+
 List80024618 *lbl_80153658[] = {
     lbl_8014ECE8, lbl_80150410, lbl_801507C0, lbl_80150B68,
     lbl_80150EB8, lbl_801511C8, lbl_80151968, lbl_80151C50,
     lbl_80151F20, lbl_801521B8, lbl_80152468, lbl_80152728,
     lbl_80152B10, lbl_80152E48, lbl_801530E8, lbl_801533D0
 };
+
+#pragma force_active on
+/* Nothing reads the correction and its messages any more, but they are in the game. */
 u16 volumeCorrection[][4] = {
     { 0, 160, 224, 256 },
     { 0, 144, 208, 256 },
@@ -2235,12 +1376,18 @@ u16 volumeCorrection[][4] = {
     { 0, 128, 208, 256 },
     { 0, 144, 192, 256 }
 };
+
 char volumeError0[] = "SdGetPawaVolCorrection Error: Mode Range Over = %d\n";
+
 char volumeError1[] = "SdGetPawaVolCorrection Error: No Range Over = %d\n";
+
 char volumeError2[] = "SdGetPawaVolCorrection Error: Mode Range Over = %d\n";
+
 char volumeError3[] = "SdGetPawaVolCorrection Error: No Range Over = %d\n";
+#pragma force_active reset
 #pragma pool_data reset
 
+#pragma use_lmw_stmw on
 void SoundDirector_RunEvent(s32 *arg0) {
     s32 notFlag;
     s32 flag;
@@ -2610,7 +1757,8 @@ void SoundDirector_RunEvent(s32 *arg0) {
     }
     *arg0 = 0;
 }
-#pragma pop
+#pragma use_lmw_stmw reset
+
 s32 SoundDirector_GetCrowdSwap(void) {
     extern s32 lbl_8031ABF8;
     return lbl_8031ABF8;
@@ -2635,9 +1783,6 @@ void SoundLevels_Reset(void) {
     M2C_FIELD(gSoundLevels, s32 *, 0x10) = 3;
     M2C_FIELD(gSoundLevels, s32 *, 0x14) = 3;
 }
-
-#pragma use_lmw_stmw on
-#pragma inline_depth(0)
 extern char lbl_80153878[12];
 extern char lbl_80153884[12];
 extern char lbl_80153890[12];
@@ -2657,24 +1802,43 @@ extern char lbl_8015392C[12];
 extern char lbl_80153938[12];
 extern char lbl_80153944[12];
 extern char lbl_80153AB8[12];
+
 __declspec(align(8)) char lbl_80153878[12] = "voice0.bin";
+
 char lbl_80153884[12] = "voice1.bin";
+
 char lbl_80153890[12] = "voice2.bin";
+
 char lbl_8015389C[12] = "voice3.bin";
+
 char lbl_801538A8[12] = "voice4.bin";
+
 char lbl_801538B4[12] = "voice5.bin";
+
 char lbl_801538C0[12] = "voice6.bin";
+
 char lbl_801538CC[12] = "voice7.bin";
+
 char lbl_801538D8[12] = "voice8.bin";
+
 char lbl_801538E4[12] = "voice9.bin";
+
 char lbl_801538F0[12] = "voice10.bin";
+
 char lbl_801538FC[12] = "voice11.bin";
+
 char lbl_80153908[12] = "voice12.bin";
+
 char lbl_80153914[12] = "voice13.bin";
+
 char lbl_80153920[12] = "voice14.bin";
+
 char lbl_8015392C[12] = "voice15.bin";
+
 char lbl_80153938[12] = "voice16.bin";
+
 char lbl_80153944[12] = "voice17.bin";
+
 void *lbl_80153950[90] = {
     (void *)&lbl_80153878, 0, 0, 0, 0, (void *)&lbl_80153884, 0, 0, 0, 0, (void *)&lbl_80153890, 0, 0, 0, 0,
     (void *)&lbl_8015389C, 0, 0, 0, 0, (void *)&lbl_801538A8, 0, 0, 0, 0, (void *)&lbl_801538B4, 0, 0, 0, 0,
@@ -2683,9 +1847,13 @@ void *lbl_80153950[90] = {
     (void *)&lbl_80153908, 0, 0, 0, 0, (void *)&lbl_80153914, 0, 0, 0, 0, (void *)&lbl_80153920, 0, 0, 0, 0,
     (void *)&lbl_8015392C, 0, 0, 0, 0, (void *)&lbl_80153938, 0, 0, 0, 0, (void *)&lbl_80153944, 0, 0, 0, 0
 };
+
 char lbl_80153AB8[12] = "strbgm.bin";
+
 void *lbl_80153AC4[5] = { (void *)&lbl_80153AB8, 0, 0, 0, 0 };
 
+#pragma inline_depth(0)
+#pragma use_lmw_stmw on
 void SoundDirector_FilterRequest(s32 a, s32 b, s32 *p) {
     s32 cur;
     s32 id;
@@ -2935,9 +2103,10 @@ void SoundDirector_FilterRequest(s32 a, s32 b, s32 *p) {
         }
     }
 }
-#pragma inline_depth(1024)
 #pragma use_lmw_stmw reset
 
+#pragma inline_depth(smart)
+#pragma inline_depth(1024)
 void SoundDirector_AfterRequest(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     PhraseStream_GetPhraseAt(0);
     if (arg2 == 5) {
@@ -3231,6 +2400,7 @@ void SoundDirector_EndPhrase(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma inline_depth(smart)
 #pragma inline_depth(0)
 void SoundDirector_Update(void) {
     s32 current;
@@ -3291,10 +2461,13 @@ void SoundDirector_Update(void) {
         }
     }
 }
-#pragma inline_depth reset
+
+#pragma inline_depth(smart)
+#pragma inline_depth(1024)
 static inline void lower80026D28(s32 *value) {
     *value = ((*value << 8) - *value) >> 8;
 }
+
 /* Adds to a side of the pan, whichever its sign. */
 static inline void add80026D28(s32 *value, s32 *extra) {
     if (*value != 0) {
@@ -3312,13 +2485,12 @@ static inline void add80026D28(s32 *value, s32 *extra) {
         }
     }
 }
-#pragma push
+
+/* Volumes of both sides of an effect: by its class, what the announcer is saying and the ball park. */
+#pragma inline_depth(smart)
 #pragma inline_depth(4)
 #pragma auto_inline off
 #pragma dont_inline off
-const f64 lbl_8031BC98[1] = { 4503601774854144.0 };
-
-/* Volumes of both sides of an effect: by its class, what the announcer is saying and the ball park. */
 void SoundDirector_AdjustEffectVolume(void *arg0, s32 *a, s32 *b) {
     s32 id = M2C_FIELD(arg0, s32 *, 8);
     s32 playing;
@@ -3421,8 +2593,11 @@ void SoundDirector_AdjustEffectVolume(void *arg0, s32 *a, s32 *b) {
     *a = (*a << 8) >> 8;
     *b = (*b << 8) >> 8;
 }
-#pragma pop
+#pragma auto_inline reset
+#pragma dont_inline reset
 
+#pragma inline_depth(smart)
+#pragma inline_depth(1024)
 void fn_80027124(void) {
 
 }
@@ -3523,9 +2698,9 @@ void fn_8002729C(void *arg0) {
 }
 extern s32 lbl_8031AC40;
 extern s32 lbl_8031AC50;
-#pragma push
-#pragma use_lmw_stmw on
+
 /* Loads the sound set of a mode (0 is the common one, loaded only once) and stops what the old set was playing. */
+#pragma use_lmw_stmw on
 void SoundLoad_LoadModeSet(s32 mode, s32 file) {
     s32 address;
 
@@ -3612,148 +2787,56 @@ void SoundLoad_LoadModeSet(s32 mode, s32 file) {
         break;
     }
 }
-#pragma pop
-
-#pragma use_lmw_stmw on
-#pragma push
-#pragma inline_depth(4)
-#pragma auto_inline off
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma pop
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma inline_depth(0)
-
-#pragma inline_depth reset
-#pragma use_lmw_stmw reset
-#pragma push
-#pragma inline_depth(4)
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 M2C_UNK memcpy(u8 *, s32, M2C_UNK);
-#pragma pop
-
-#pragma push
-#pragma use_lmw_stmw off
-#pragma inline_depth(4)
-#pragma cplusplus on
-class F800290C8 { public: f32 v; F800290C8() {} F800290C8 &operator=(const F800290C8 &o) { v = o.v; return *this; } };
-
-#pragma cplusplus reset
-#pragma pop
 
 M2C_UNK SoundEngine_QueueEvent(s32 id, s32 a, s32 b, s32 c);
-
-#pragma push
-#pragma inline_depth(4)
-#pragma opt_lifetimes off
-#pragma use_lmw_stmw on
 extern s32 lbl_8031AC90;
-#pragma pop
-
-#pragma optimize_for_size on
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma inline_depth(4)
-
-#pragma pop
-#pragma push
-#pragma function_align 4
-
-#pragma pop
-
-#pragma optimization_level 1
-#pragma scheduling off
-
-#pragma scheduling reset
-#pragma optimization_level reset
-
-#pragma push
-#pragma use_lmw_stmw on
-
-#pragma pop
-
-#pragma push
-#pragma use_lmw_stmw on
-
-#pragma pop
-
-#pragma dont_inline on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-#pragma push
-#pragma inline_depth(4)
-
-#pragma pop
-
-#pragma global_optimizer off
-
-#pragma global_optimizer reset
-
-#pragma push
-#pragma cplusplus on
-#pragma inline_depth(4)
-inline void *operator new(unsigned long, void *p) { return p; }
-
-#pragma cplusplus reset
-#pragma pop
-#pragma push
-#pragma cplusplus on
-#pragma inline_depth(4)
-#pragma function_align 4
-
-#pragma cplusplus reset
-#pragma function_align reset
-#pragma pop
 
 __declspec(align(8)) u8 lbl_80153B70[20] = { 32, 71, 5, 0, 0, 0, 32, 72, 5, 0, 0, 0, 32, 73, 5, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153B84[20] = { 32, 74, 5, 0, 0, 0, 32, 75, 5, 0, 0, 0, 32, 76, 5, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153B98[24] = { 32, 65, 5, 20, 20, 0, 32, 66, 5, 20, 20, 0, 32, 67, 5, 20, 20, 0, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153BB0[72] = {
     32, 221, 1, 10, 0, 1, 32, 222, 1, 10, 0, 1, 32, 223, 1, 10, 0, 1, 32, 224, 1, 10, 0, 1, 32, 225, 1, 10, 0, 1,
     32, 226, 1, 10, 0, 1, 32, 227, 1, 10, 0, 1, 32, 228, 1, 10, 0, 1, 32, 229, 1, 10, 0, 1, 32, 230, 1, 10, 0, 1,
     32, 231, 1, 10, 0, 1, 32, 232, 1, 10, 0, 1
 };
+
 u8 lbl_80153BF8[32] = {
     32, 233, 1, 10, 0, 1, 32, 234, 1, 10, 0, 1, 32, 242, 1, 10, 0, 1, 32, 243, 1, 10, 0, 1, 32, 244, 1, 10, 0, 1, 0,
     0
 };
+
 u8 lbl_80153C18[48] = {
     33, 125, 1, 10, 0, 1, 33, 126, 1, 10, 0, 1, 33, 127, 1, 10, 0, 1, 33, 128, 1, 10, 0, 1, 33, 129, 1, 10, 0, 1,
     33, 130, 1, 10, 0, 1, 33, 131, 1, 10, 0, 1, 33, 132, 1, 10, 0, 1
 };
+
 u8 lbl_80153C48[36] = {
     32, 245, 1, 10, 0, 1, 32, 246, 1, 10, 0, 1, 32, 247, 1, 10, 0, 1, 32, 248, 1, 10, 0, 1, 32, 249, 1, 10, 0, 1,
     32, 250, 1, 10, 0, 1
 };
+
 u8 lbl_80153C6C[84] = {
     33, 2, 1, 20, 0, 1, 33, 3, 1, 20, 0, 1, 33, 4, 1, 20, 0, 1, 33, 5, 1, 20, 0, 1, 33, 6, 1, 20, 0, 1, 33, 7, 1,
     20, 0, 1, 33, 8, 1, 20, 0, 1, 33, 9, 1, 20, 0, 1, 33, 10, 1, 20, 0, 1, 33, 11, 1, 20, 0, 1, 33, 12, 1, 20, 0, 1,
     33, 13, 1, 20, 0, 1, 33, 14, 1, 20, 0, 1, 33, 15, 1, 20, 0, 1
 };
+
 u8 lbl_80153CC0[56] = {
     33, 23, 1, 20, 0, 1, 33, 24, 1, 20, 0, 1, 33, 25, 1, 20, 0, 1, 33, 26, 1, 20, 0, 1, 33, 27, 1, 20, 0, 1, 33, 28,
     1, 20, 0, 1, 33, 29, 1, 20, 0, 1, 33, 30, 1, 20, 0, 1, 33, 31, 1, 20, 0, 1, 0, 0
 };
+
 u8 lbl_80153CF8[104] = {
     33, 39, 1, 10, 0, 3, 33, 40, 1, 10, 0, 3, 33, 41, 1, 10, 0, 3, 33, 42, 1, 10, 0, 3, 33, 43, 1, 10, 0, 3, 33, 44,
     1, 10, 0, 3, 33, 45, 1, 10, 0, 3, 33, 46, 1, 10, 0, 3, 33, 47, 1, 10, 0, 3, 33, 48, 1, 10, 0, 3, 33, 49, 1, 10,
     0, 3, 33, 50, 1, 10, 0, 3, 33, 51, 1, 10, 0, 3, 33, 52, 1, 10, 0, 3, 33, 53, 1, 10, 0, 3, 33, 54, 1, 10, 0, 3,
     33, 55, 1, 10, 0, 3, 0, 0
 };
+
 u8 lbl_80153D60[128] = {
     33, 104, 10, 20, 0, 1, 33, 105, 10, 20, 0, 1, 33, 106, 10, 20, 0, 1, 33, 107, 10, 20, 0, 1, 33, 108, 10, 20, 0,
     1, 33, 109, 10, 20, 0, 1, 33, 110, 10, 20, 0, 1, 33, 111, 10, 20, 0, 1, 33, 112, 10, 20, 0, 1, 33, 113, 10, 20,
@@ -3761,6 +2844,7 @@ u8 lbl_80153D60[128] = {
     20, 0, 1, 33, 119, 10, 20, 0, 1, 33, 120, 10, 20, 0, 1, 33, 121, 10, 20, 0, 1, 33, 122, 10, 20, 0, 1, 33, 123,
     10, 20, 0, 1, 33, 124, 10, 20, 0, 1, 0, 0
 };
+
 u8 lbl_80153DE0[128] = {
     33, 83, 10, 20, 0, 3, 33, 84, 10, 20, 0, 3, 33, 85, 10, 20, 0, 3, 33, 86, 10, 20, 0, 3, 33, 87, 10, 20, 0, 3,
     33, 88, 10, 20, 0, 3, 33, 89, 10, 20, 0, 3, 33, 90, 10, 20, 0, 3, 33, 91, 10, 20, 0, 3, 33, 92, 10, 20, 0, 3,
@@ -3768,102 +2852,161 @@ u8 lbl_80153DE0[128] = {
     33, 98, 10, 20, 0, 3, 33, 99, 10, 20, 0, 3, 33, 100, 10, 20, 0, 3, 33, 101, 10, 20, 0, 3, 33, 102, 10, 20, 0, 3,
     33, 103, 10, 20, 0, 3, 0, 0
 };
+
 u8 lbl_80153E60[96] = {
     33, 39, 1, 10, 0, 3, 33, 40, 1, 10, 0, 3, 33, 41, 1, 10, 0, 3, 33, 42, 1, 10, 0, 3, 33, 43, 1, 10, 0, 3, 33, 44,
     1, 10, 0, 3, 33, 45, 1, 10, 0, 3, 33, 46, 1, 10, 0, 3, 33, 47, 1, 10, 0, 3, 33, 48, 1, 10, 0, 3, 33, 49, 1, 10,
     0, 3, 33, 50, 1, 10, 0, 3, 33, 51, 1, 10, 0, 3, 33, 52, 1, 10, 0, 3, 33, 53, 1, 10, 0, 3, 33, 55, 1, 10, 0, 3
 };
+
 u8 lbl_80153EC0[20] = { 32, 51, 0, 0, 0, 0, 32, 58, 0, 0, 0, 0, 32, 59, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153ED4[20] = { 32, 53, 0, 0, 0, 0, 32, 58, 0, 0, 0, 0, 32, 59, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153EE8[20] = { 32, 55, 0, 0, 0, 0, 32, 58, 0, 0, 0, 0, 32, 59, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153EFC[20] = { 32, 50, 0, 0, 0, 0, 32, 56, 0, 0, 0, 0, 32, 57, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153F10[20] = { 32, 52, 0, 0, 0, 0, 32, 56, 0, 0, 0, 0, 32, 57, 0, 0, 0, 0, 0, 0 };
+
 u8 lbl_80153F24[20] = { 32, 54, 0, 0, 0, 0, 32, 56, 0, 0, 0, 0, 32, 57, 0, 0, 0, 0, 0, 0 };
-s32 lbl_8031A088 = 11;
-f32 lbl_8031A08C = 1.0f;
-f32 lbl_8031A090 = 1.0f;
-f32 lbl_8031A094 = 25.0f;
-f32 lbl_8031A098 = 100000.0f;
-void (*gDrawListAddFunc)(void *, void *) = DrawList_AddByDistance;
+
 s32 lbl_8031A0A0[2] = { 15719, 0 };
+
 s32 lbl_8031A0A8[2] = { 15720, 0 };
+
 s32 lbl_8031A0B0[2] = { 15719, 0 };
+
 s32 lbl_8031A0B8[2] = { 15663, 0 };
+
 s32 lbl_8031A0C0[2] = { 15539, 0 };
+
 s32 lbl_8031A0C8[2] = { 15539, 0 };
+
 s32 lbl_8031A0D0[2] = { 15541, 0 };
+
 s32 lbl_8031A0D8[2] = { 15543, 0 };
+
 s32 lbl_8031A0E0[2] = { 15602, 0 };
+
 s32 lbl_8031A0E8[2] = { 15547, 0 };
+
 s32 lbl_8031A0F0[2] = { 15539, 0 };
+
 s32 lbl_8031A0F8[2] = { 15699, 0 };
+
 s32 lbl_8031A100[2] = { 15634, 0 };
+
 s32 lbl_8031A108[2] = { 15575, 0 };
+
 s32 lbl_8031A110[2] = { 15719, 0 };
+
 s32 lbl_8031A118[2] = { 15730, 0 };
+
 s32 lbl_8031A120[2] = { 15540, 0 };
+
 s32 lbl_8031A128[2] = { 15539, 0 };
+
 s32 lbl_8031A130[2] = { 15739, 0 };
+
 s32 lbl_8031A138[2] = { 15740, 0 };
+
 s32 lbl_8031A140[2] = { 15742, 0 };
+
 s32 lbl_8031A148[2] = { 15746, 0 };
+
 s32 lbl_8031A150[2] = { 15748, 0 };
+
 s32 lbl_8031A158[2] = { 15748, 0 };
+
 s32 lbl_8031A160[2] = { 15759, 0 };
+
 s32 lbl_8031A168[2] = { 15759, 0 };
+
 s32 lbl_8031A170[2] = { 15762, 0 };
+
 s32 lbl_8031A178[2] = { 15764, 0 };
+
 s32 lbl_8031A180[2] = { 15769, 0 };
+
 s32 lbl_8031A188[2] = { 15631, 0 };
+
 s32 lbl_8031A190 = 573;
+
 s32 lbl_8031A194 = 765;
+
 s32 lbl_8031A198[2] = { 255 };
+
 u8 lbl_8031A1A0[8] = { 0, 0, 1, 10, 0, 3, 0, 0 };
+
 u8 gSoundSituationOld[0x50];
+
 s32 lbl_8031AC94;
+
 s32 lbl_8031AC90;
+
 u32 lbl_8031AC88[2];
+
 u32 lbl_8031AC80[2];
+
 u32 lbl_8031AC78[2];
+
 u32 lbl_8031AC70[2];
+
 u32 lbl_8031AC68[2];
+
 u32 lbl_8031AC60[2];
+
 u32 lbl_8031AC58[2];
+
 s32 lbl_8031AC50;
+
 s32 lbl_8031AC4C;
+
 s32 lbl_8031AC48;
+
 s32 lbl_8031AC44;
+
 s32 lbl_8031AC40;
+
 s32 lbl_8031AC3C;
+
 s32 lbl_8031AC38;
+
 s32 lbl_8031AC34;
+
 s32 lbl_8031AC30;
+
 s32 lbl_8031AC28[2];
+
 s32 lbl_8031AC24;
+
 s32 lbl_8031AC20;
+
 s32 lbl_8031AC1C;
+
 s32 lbl_8031AC18;
+
 s32 lbl_8031AC14;
+
 s32 lbl_8031AC10;
+
 s32 lbl_8031AC0C;
+
 s32 lbl_8031AC08;
 
-void (*lbl_802366D0[32])(void *);
-UnkListNode lbl_80236750[32];
 s32 lbl_8031AC04;
+
 s32 lbl_8031AC00;
+
 s32 gSoundVoicePanMode;
+
 s32 lbl_8031ABF8;
-s32 lbl_8031ABF4;
-s32 lbl_8031ABF0;
-s32 lbl_8031ABEC;
-s32 lbl_8031ABE8;
-s32 gDrawListBucketCount;
-UnkListNode * lbl_8031ABE0;
-UnkListNode * lbl_8031ABDC;
-UnkListNode * gDrawListBuckets;
 
 #pragma explicit_zero_data on
 const f32 lbl_8031BCB0[1] = { 0.0f };
+
 const f32 lbl_8031BCB4[1] = { 1.2f };
+#pragma inline_depth(smart)
+#pragma use_lmw_stmw reset
 #pragma explicit_zero_data reset

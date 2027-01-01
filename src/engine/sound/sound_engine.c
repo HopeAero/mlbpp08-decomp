@@ -1,4 +1,4 @@
-/* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
+/* Functions from 0x8002755C to 0x8002B184. */
 #include "common.h"
 #include "engine/sound/types.h"
 #include "engine/sound/kss_stream.h"
@@ -2729,7 +2729,6 @@ void (*lbl_80154108[32])(u16, s32) = {
 u8 lbl_8031A1A8[6] = { 0, 0, 1, 10, 0, 3 };
 u16 lbl_8031A1AE = 28;
 u16 lbl_8031A1B0[4] = { 105, 0, 0, 0 };
-u32 lbl_80244EB8[3];
 
 u32 lbl_8031ACF0[2];
 u32 lbl_8031ACE8[2];

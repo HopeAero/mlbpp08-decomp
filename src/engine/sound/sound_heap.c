@@ -1,4 +1,4 @@
-/* Functions from 0x8002250C to 0x8002BA38, found by decomp-toolkit. */
+/* Functions from 0x8002B2B4 to 0x8002BA38. */
 #include "common.h"
 #include "engine/sound/types.h"
 #include "engine/sound/phrase_stream.h"
@@ -7,9 +7,6 @@
 #include "engine/sound/sound_sequence.h"
 #include "engine/sound/sound_work.h"
 #include "engine/sound/kss_stream.h"
-static const u8 lbl_80129F88[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
-static const u8 streamConfig1[20] = { 0, 0, 64, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 };
-static const u8 streamConfig2[20] = { 0, 0, 64, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 1 };
 M2C_UNK fn_800379E4(M2C_UNK, M2C_UNK);
 /* Header of a heap block; the user's memory starts 0x40 bytes after it. */
 void SoundHeap_InsertFree(MemBlock *);
@@ -314,16 +311,18 @@ void SoundHeap_Destroy(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma inline_depth(4)
-extern u8 gSoundHeapBuffer[];
+extern "C" {
+u32 lbl_80244EB8[3];         /* the heap in the list of objects to destroy */
+/* The memory of the sound: SoundHeap_Init clears it and shares it out in blocks. */
+u8 gSoundHeapBuffer[0x5003F];
 extern s32 gSoundHeapMemory;
-extern s32 gSoundHeapFirst;
+s32 gSoundHeapFirst;
+}
 inline void *operator new(unsigned long, void *p) { return p; }
-static inline Blk8002B2C8 &head8002B2C8(void) {
+inline Blk8002B2C8 &head8002B2C8(void) {
     static Blk8002B2C8 head((Blk8002B2C8 *)gSoundHeapFirst, (Blk8002B2C8 *)gSoundHeapFirst, 1, 20);
     return head;
 }
-s32 gSoundHeapFirst;
-
 extern "C" void SoundHeap_Init(void) {
     gSoundHeapMemory = (s32)gSoundHeapBuffer;
     memset((void *)gSoundHeapMemory, 0, 0x5003F);
@@ -431,5 +430,3 @@ extern "C" void SoundHeap_InsertFree(MemBlock *block) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* The memory of the sound: SoundHeap_Init clears it and shares it out in blocks. */
-u8 gSoundHeapBuffer[0x5003F];
