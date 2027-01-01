@@ -35,7 +35,7 @@
 /* Life Ability Menu: 0x3020 bytes. */
 typedef struct LifeAbilityMenu {
     u8 pad0[0x2BA0];
-    /* 2BA0 */ void *unk2BA0;
+    /* 2BA0 */ void *playerRecord;
     u8 pad2BA4[0x47C];
 } LifeAbilityMenu;
 #pragma cplusplus on
@@ -536,7 +536,7 @@ void LifeAbilityMenu_RequestFiles(void *arg0) {
 void LifeAbilityMenu_BuildStep(LifeAbilityMenu *self) {
     SeasonScreen_Build(self);
     Screen_AddTitle(self, 0xF7D, background_40D8E8);
-    self->unk2BA0 = Life_GetPlayerRecord();
+    self->playerRecord = Life_GetPlayerRecord();
     LifeAbilityMenu_Build((Scene_40D8E8 *)self);
     Screen_SetState(self, 5);
 }

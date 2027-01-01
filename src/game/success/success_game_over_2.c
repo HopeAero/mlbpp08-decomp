@@ -712,8 +712,8 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
 void SuccessCharMake_ForgetChild(SuccessCharMake *self, void *arg1) {
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (Task_GetCaller() == self->unk60) {
-            self->unk60 = 0;
+        if (Task_GetCaller() == self->successModel) {
+            self->successModel = 0;
         }
     }
     UpdateTask_OnMessage(self, arg1);
@@ -769,7 +769,7 @@ s32 SuccessCharMake_StartEntry(void *arg0) {
         return 0;
     }
     SuccessCharMake_Build(self);
-    self->unk60 = SuccessModel_Open(self, self->unk6C, 0, lbl_1_bss_BA58);
+    self->successModel = SuccessModel_Open(self, self->unk6C, 0, lbl_1_bss_BA58);
     SuccessCharMake_Slide(self, 1);
     return 1;
 }
@@ -779,7 +779,7 @@ s32 SuccessCharMake_WaitEntry(void *arg0) {
     SuccessCharMake *self = (SuccessCharMake *)arg0;
     extern s32 SuccessModel_IsReady(void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
-    if (self->unk60 != 0 && SuccessModel_IsReady(self->unk60) == 0) {
+    if (self->successModel != 0 && SuccessModel_IsReady(self->successModel) == 0) {
         return 0;
     }
     if (SuccessCharMake_Slide(self, 0) == 1) {

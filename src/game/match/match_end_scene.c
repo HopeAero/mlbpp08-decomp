@@ -28,12 +28,12 @@ typedef struct MatchEndScene {
     u8 pad0[0x48];
     /* 0048 */ s32 unk48;
     u8 pad4C[0x19B8];
-    /* 1A04 */ void *unk1A04;
+    /* 1A04 */ void *fileList;
     u8 pad1A08[0x4];
     /* 1A0C */ s32 unk1A0C;
     /* 1A10 */ s32 unk1A10;
     u8 pad1A14[0xDC];
-    /* 1AF0 */ void *unk1AF0;
+    /* 1AF0 */ void *sceneParty;
     u8 pad1AF4[0x80];
     /* 1B74 */ u8 unk1B74;
     u8 pad1B75[0xB];
@@ -1087,9 +1087,9 @@ void MatchEndScene_Release(MatchEndScene *self) {
         }
         p += 4;
     }
-    if (self->unk1AF0 != 0) {
-        SceneParty_Destroy(self->unk1AF0, 1);
-        self->unk1AF0 = 0;
+    if (self->sceneParty != 0) {
+        SceneParty_Destroy(self->sceneParty, 1);
+        self->sceneParty = 0;
     }
     if (gScoreCard[0] != 0) ScoreCard_FreeParts(gScoreCard[0]);
     FieldScene_Release((u8 *)self);
@@ -1108,18 +1108,18 @@ void MatchEndScene_RequestFiles(MatchEndScene *self) {
     switch (self->unk1A0C) {
     case 0:
     case 1:
-        FileList_AddFile(self->unk1A04, 0xB6E);
+        FileList_AddFile(self->fileList, 0xB6E);
         self->unk1B74 = 1;
         break;
     case 2:
     case 4:
-        FileList_AddFile(self->unk1A04, 0xB6F);
+        FileList_AddFile(self->fileList, 0xB6F);
         break;
     case 3:
-        FileList_AddFile(self->unk1A04, 0xB8E);
+        FileList_AddFile(self->fileList, 0xB8E);
         break;
     }
-    FileList_SetLoading(self->unk1A04, 1);
+    FileList_SetLoading(self->fileList, 1);
 }
 
 extern s32 MatchLooks_IsSceneDone(void *);
@@ -1166,12 +1166,12 @@ void MatchEndScene_Build(u8 *p) {
     } else {
         x = Memory_New(0x710);
         if (x != 0) x = (void *)SceneParty_Create(x);
-        ((MatchEndScene *)p)->unk1AF0 = x;
+        ((MatchEndScene *)p)->sceneParty = x;
         SceneParty_Setup(x, p + 0x70, ((MatchEndScene *)p)->unk1A0C, *(s32 *)(((u8 *)gMatch) + 0x19EF0), *(s32 *)(((u8 *)gMatch) + 0x19EF4));
     }
     MatchEndCamera_Setup(p + 0x1a20, ((MatchEndScene *)p)->unk1A0C);
     if (((MatchEndScene *)p)->unk1A0C == 3) MatchEndScene_PlaceMeeting((struct Scene31D *)p);
-    x = ((MatchEndScene *)p)->unk1AF0;
+    x = ((MatchEndScene *)p)->sceneParty;
     ((MatchEndScene *)p)->unk1A10 = 0;
     if (x != 0) ((void (*)(void *, s32))SceneParty_StartPart)(x, 0);
     MatchEndCamera_StartShot(p + 0x1a20, ((MatchEndScene *)p)->unk1A10);

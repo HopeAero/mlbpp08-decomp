@@ -39,11 +39,11 @@ typedef struct PasswordInputMenu {
     u8 pad2940[0x10A8];
     /* 39E8 */ s32 unk39E8;
     u8 pad39EC[0x1C];
-    /* 3A08 */ void *unk3A08;
+    /* 3A08 */ void *playerSaveList;
     u8 pad3A0C[0x4B0];
-    /* 3EBC */ void *unk3EBC;
+    /* 3EBC */ void *yesNoWindow;
     u8 pad3EC0[0x4];
-    /* 3EC4 */ void *unk3EC4;
+    /* 3EC4 */ void *playerSheet;
     u8 pad3EC8[0xE8];
     /* 3FB0 */ s32 unk3FB0;
     /* 3FB4 */ s32 unk3FB4;
@@ -1008,16 +1008,16 @@ extern "C" void PasswordInputMenu_CheckNeedsName(void *arg0) {
 /* Opens the confirmation dialog asking whether to leave the password entry screen. */
 extern "C" void PasswordInputMenu_OpenQuitYesNo(void *arg0) {
     PasswordInputMenu *self = (PasswordInputMenu *)arg0;
-    YesNoWindow_SetText(self->unk3EBC, DataMenu_GetText(0x36), 1, 1, 0x19);
+    YesNoWindow_SetText(self->yesNoWindow, DataMenu_GetText(0x36), 1, 1, 0x19);
     (*(VCls2D4A68 **)((u8 *)self + 0x3EBC))->vf10(1);
-    YesNoWindow_Open(self->unk3EBC, 1, 1);
+    YesNoWindow_Open(self->yesNoWindow, 1, 1);
     self->unk2938 = 4;
 }
 
 /* Waits for the player's answer to the quit confirmation dialog on the password entry screen. */
 extern "C" void PasswordInputMenu_WaitQuitYesNo(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(((PasswordInputMenu *)arg0)->unk3EBC) == 0) {
-        if (YesNoWindow_ReadAnswer(((PasswordInputMenu *)arg0)->unk3EBC) != 0) {
+    if (YesNoWindow_IsWaiting(((PasswordInputMenu *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((PasswordInputMenu *)arg0)->yesNoWindow) != 0) {
             ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
             ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);
@@ -1052,11 +1052,11 @@ extern "C" void PasswordInputMenu_WaitCardSlideIn(u8 *arg0) {
     if (SlideGroup_IsOver(Screen_GetTransitions((u8 *)self)) != 0) {
         SlideGroup_Clear(Screen_GetTransitions((u8 *)self));
         self->unk2938 = 7;
-        PlayerSheet_SetVisible(self->unk3EC4, 1);
-        PlayerSheet_SetAllowPageSwitch(self->unk3EC4, 1);
-        PlayerSheet_SetInputLocked(self->unk3EC4, 0);
-        PlayerSheet_ShowPlayer(self->unk3EC4, (void *)(((u8 *)self + 0x437C)));
-        PlayerSheet_SetFilled(self->unk3EC4, 1);
+        PlayerSheet_SetVisible(self->playerSheet, 1);
+        PlayerSheet_SetAllowPageSwitch(self->playerSheet, 1);
+        PlayerSheet_SetInputLocked(self->playerSheet, 0);
+        PlayerSheet_ShowPlayer(self->playerSheet, (void *)(((u8 *)self + 0x437C)));
+        PlayerSheet_SetFilled(self->playerSheet, 1);
         self->unk3FB0 = 0;
     }
 }
@@ -1069,8 +1069,8 @@ extern "C" void PasswordInputMenu_UpdatePreview(u8 *arg0) {
     } else if (Input_IsCancelPressed(0) != 0) {
         self->unk2938 = 8;
     } else if (Input_IsNextTabPressed(0) != 0) {
-        PlayerSheet_ShowPlayer(self->unk3EC4, (void *)(((u8 *)self + 0x437C)));
-        PlayerSheet_SetFilled(self->unk3EC4, 1);
+        PlayerSheet_ShowPlayer(self->playerSheet, (void *)(((u8 *)self + 0x437C)));
+        PlayerSheet_SetFilled(self->playerSheet, 1);
     }
 }
 
@@ -1098,8 +1098,8 @@ extern "C" void PasswordInputMenu_SlideCardOut(u8 *arg0) {
 /* Locks the preview sheet and starts saving the decoded password player to storage. */
 void PasswordInputMenu_StartSave(u8 *arg0) {
     PasswordInputMenu *self = (PasswordInputMenu *)arg0;
-    PlayerSheet_SetInputLocked(self->unk3EC4, 1);
-    PlayerSaveList_StartSave(self->unk3A08, (s32)((u8 *)self + 0x437C));
+    PlayerSheet_SetInputLocked(self->playerSheet, 1);
+    PlayerSaveList_StartSave(self->playerSaveList, (s32)((u8 *)self + 0x437C));
     self->unk2938 = 0xA;
 }
 #pragma cplusplus on
@@ -1108,8 +1108,8 @@ void PasswordInputMenu_StartSave(u8 *arg0) {
 #pragma dont_inline reset
 /* Waits for the decoded password player to finish saving and exits on success. */
 extern "C" void PasswordInputMenu_WaitSave(u8 *arg0) {
-    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
-        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->unk3A08) != 0) {
+    if (PlayerSaveList_IsDone(((PasswordInputMenu *)arg0)->playerSaveList) != 0) {
+        if (PlayerSaveList_WasSaved(((PasswordInputMenu *)arg0)->playerSaveList) != 0) {
             ((PasswordInputMenu *)arg0)->unk2938 = 0xD;
             ((VCls2CC2C4 *)arg0)->vfC0(0x1A1, 0);
             Screen_SetState(arg0, 7);

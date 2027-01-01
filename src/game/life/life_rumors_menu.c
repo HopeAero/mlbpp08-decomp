@@ -25,7 +25,7 @@
 /* Life Rumors Menu: 0x3EE0 bytes. */
 typedef struct LifeRumorsMenu {
     u8 pad0[0x323C];
-    /* 323C */ s32 unk323C;
+    /* 323C */ s32 rumorCount;
     u8 pad3240[0xCA0];
 } LifeRumorsMenu;
 /* A screen position packed as x in the high half and y in the low half. */
@@ -212,7 +212,7 @@ void LifeRumorsMenu_RequestFiles(void *arg0) {
 #pragma dont_inline on
 void LifeRumorsMenu_BuildStep(void *arg0) {
     LifeCareerSheetMenu_BuildStep(arg0);
-    ((LifeRumorsMenu *)arg0)->unk323C = Life_GetRumorCount();
+    ((LifeRumorsMenu *)arg0)->rumorCount = Life_GetRumorCount();
     LifeRumorsMenu_Build(arg0);
     Screen_SetState(arg0, 5);
 }

@@ -43,7 +43,7 @@ typedef struct LifeStartMenu {
     /* 2B9D */ u8 unk2B9D;
     /* 2B9E */ u8 unk2B9E;
     u8 pad2B9F[0x1];
-    /* 2BA0 */ void *unk2BA0;
+    /* 2BA0 */ void *lifeTextFrame;
     u8 pad2BA4[0x130];
     /* 2CD4 */ void *empty;
     u8 pad2CD8[0x38];
@@ -1431,23 +1431,23 @@ extern "C" void LifeStartMenu_ShowHelp(u8 *arg0) {
     switch (ListCursor_GetIndex((u8 *)self + 0x2BA4)) {
     case 0:
         if (self->unk2B9C != 0) {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 0), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 0), 0);
         } else {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 3), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 3), 0);
         }
         break;
     case 1:
         if (self->unk2B9C != 0) {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 1), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 1), 0);
         } else {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 4), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 4), 0);
         }
         break;
     case 2:
         if (self->unk2B9C != 0) {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 2), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 2), 0);
         } else {
-            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 5), 0);
+            LifeTextFrame_SetLine(self->lifeTextFrame, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 5), 0);
         }
         break;
     }

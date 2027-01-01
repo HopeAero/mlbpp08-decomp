@@ -518,7 +518,7 @@ void fn_1_E4000(void *, void *);
 void *memset(void *, int, unsigned long);
 /* Tells which letter of the text being written the cursor is on. */
 s32 TextField_GetCursor(void *arg0) {
-    return ((TextField *)arg0)->unk1F0;
+    return ((TextField *)arg0)->cursor;
 }
 
 /* Changes the underline of the team's logo: there are three choices. */

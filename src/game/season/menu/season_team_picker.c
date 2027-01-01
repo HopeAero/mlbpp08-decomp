@@ -37,7 +37,7 @@ typedef struct RosterIdList {
 /* Season Team Picker: 0x7E0 bytes. */
 typedef struct SeasonTeamPicker {
     u8 pad0[0x684];
-    /* 684 */ void *unk684;
+    /* 684 */ void *logoPane;
     u8 pad688[0x158];
 } SeasonTeamPicker;
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
@@ -790,7 +790,7 @@ void SeasonTeamPicker_BuildLogos(u8 *arg0) {
 
 #pragma dont_inline on
 void *SeasonTeamPicker_GetLogoPane(void *arg0) {
-    return ((SeasonTeamPicker *)arg0)->unk684;
+    return ((SeasonTeamPicker *)arg0)->logoPane;
 }
 
 extern void TeamPicker_DrawLogos(void *);

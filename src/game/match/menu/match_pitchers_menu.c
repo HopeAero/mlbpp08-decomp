@@ -33,7 +33,7 @@
 typedef struct MatchPitchersMenu {
     u8 pad0[0x35B4];
     /* 35B4 */ s32 unk35B4;
-    /* 35B8 */ s32 unk35B8;
+    /* 35B8 */ s32 activeSide;
     /* 35BC */ s32 unk35BC;
     u8 pad35C0[0x9F0];
     /* 3FB0 */ u8 unk3FB0;
@@ -670,8 +670,8 @@ extern "C" s32 MatchPitchersMenu_CanLeave(void);
 extern "C" void MatchPitchersMenu_ClampCursor(void *);
 /* Moves cursor focus from the away team's pitcher column to the home team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
-    if (((MatchPitchersMenu *)arg0)->unk35B8 == 0) {
-        ((MatchPitchersMenu *)arg0)->unk35B8 = 1;
+    if (((MatchPitchersMenu *)arg0)->activeSide == 0) {
+        ((MatchPitchersMenu *)arg0)->activeSide = 1;
         if (((Unk2593B8 *)arg0)->unk3950[1].unk2B8 == 0) {
             s32 v = ((Unk2593B8 *)arg0)->unk3950[0].unk2C0;
             if (v == 0) {
@@ -697,8 +697,8 @@ extern "C" void MatchPitchersMenu_MoveRight(Unk2593B8 *arg0) {
 }
 /* Moves cursor focus from the home team's pitcher column to the away team's pitcher column. */
 extern "C" void MatchPitchersMenu_MoveLeft(Unk2593B8 *arg0) {
-    if (((MatchPitchersMenu *)arg0)->unk35B8 == 1) {
-        ((MatchPitchersMenu *)arg0)->unk35B8 = 0;
+    if (((MatchPitchersMenu *)arg0)->activeSide == 1) {
+        ((MatchPitchersMenu *)arg0)->activeSide = 0;
         if (((Unk2593B8 *)arg0)->unk3950[0].unk2B8 == 0) {
             s32 v = ((Unk2593B8 *)arg0)->unk3950[1].unk2C0;
             if (v == 0) {
@@ -919,7 +919,7 @@ u8 MatchPitchersMenu_GetFocusedRow(void *arg0) {
 
 /* Returns which team column (0 or 1) currently has cursor focus on the pitchers overview screen. */
 s32 MatchPitchersMenu_GetActiveSide(void *arg0) {
-    return ((MatchPitchersMenu *)arg0)->unk35B8;
+    return ((MatchPitchersMenu *)arg0)->activeSide;
 }
 
 #pragma cplusplus on

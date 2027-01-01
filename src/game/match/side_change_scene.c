@@ -51,13 +51,13 @@ typedef struct SideChangeScene {
     /* 0048 */ s32 unk48;
     u8 pad4C[0x4];
     /* 0050 */ s32 unk50;
-    /* 0054 */ void *unk54;
+    /* 0054 */ void *scene;
     u8 pad58[0x19B0];
     /* 1A08 */ u8 unk1A08;
     u8 pad1A09[0x3];
     /* 1A0C */ u32 unk1A0C;
     /* 1A10 */ u32 unk1A10;
-    /* 1A14 */ void *unk1A14;
+    /* 1A14 */ void *sceneMan;
     u8 pad1A18[0x48];
     /* 1A60 */ s32 unk1A60;
     u8 pad1A64[0x8C];
@@ -659,7 +659,7 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
         fn_1_2AAA20(*(int **)(p + 0x1A14));
         SceneMan_SetVisible(*(void **)(p + 0x1A14), 1);
     }
-    SceneMan_WalkTo(((SideChangeScene *)arg0)->unk1A14, arg0 + 0x1AF0, 0, 0);
+    SceneMan_WalkTo(((SideChangeScene *)arg0)->sceneMan, arg0 + 0x1AF0, 0, 0);
 }
 
 extern void *MatchCrew_GetFirstCoach(void *);
@@ -1100,8 +1100,8 @@ extern void Announcer_OpenSideChange(void *);
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
     SideChangeScene *self = (SideChangeScene *)arg0;
-    SideChangeCamera_Apply((u8 *)self + 0x1A70, Scene_GetCamera(self->unk54, 0));
-    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->unk54, 0));
+    SideChangeCamera_Apply((u8 *)self + 0x1A70, Scene_GetCamera(self->scene, 0));
+    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->scene, 0));
 }
 
 /* Starts the commentary and the music of the change of sides. */

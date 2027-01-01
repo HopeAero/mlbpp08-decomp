@@ -36,7 +36,7 @@
 /* Pause Menu: 0x480 bytes. */
 typedef struct PauseMenu {
     u8 pad0[0x38];
-    /* 038 */ void *unk38;
+    /* 038 */ void *layerGroup38;
     /* 03C */ s32 unk3C;
     /* 040 */ u8 unk40;
     u8 pad41[0x107];
@@ -1101,7 +1101,7 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
 /* Creates the menu of the pause of Season. */
 void PauseMenu_BuildSeason(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
     PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 4, LayerGroup_GetLayer(self->layerGroup, 0));
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
@@ -1112,7 +1112,7 @@ void PauseMenu_BuildSeason(u8 *arg0) {
 /* Creates the menu of the pause of League. */
 void PauseMenu_BuildLeague(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
     PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 5, LayerGroup_GetLayer(self->layerGroup, 0));
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
@@ -1123,7 +1123,7 @@ void PauseMenu_BuildLeague(u8 *arg0) {
 /* Creates the menu of the pause of a League match that is only watched. */
 void PauseMenu_BuildWatchedLeague(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
     PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 6, LayerGroup_GetLayer(self->layerGroup, 0));
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);
@@ -1237,7 +1237,7 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
 /* Creates the menu of the pause of Success: the whole team, only the own player or a special match. */
 void PauseMenu_BuildSuccess(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
     if (self->unk3C == 7) {
         PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 7, LayerGroup_GetLayer(self->layerGroup, 0));
         self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
@@ -1262,7 +1262,7 @@ void PauseMenu_BuildSuccess(u8 *arg0) {
 /* Creates the menu of the pause of MLB Life. */
 void PauseMenu_BuildLife(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    self->layerGroup = LayerGroup_New(self->layerGroup38, 2);
     PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 0xc, LayerGroup_GetLayer(self->layerGroup, 0));
     self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
     Pane_SetRoot(self->cursorFrame, 0);

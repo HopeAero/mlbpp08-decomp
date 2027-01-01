@@ -23,7 +23,7 @@ typedef struct LevelsMenu {
     /* 2CEC */ u8 unk2CEC;
     /* 2CED */ u8 unk2CED;
     u8 pad2CEE[0x5A];
-    /* 2D48 */ s32 unk2D48;
+    /* 2D48 */ s32 exporting;
     /* 2D4C */ u8 unk2D4C;
     u8 pad2D4D[0x73];
     /* 2DC0 */ s32 nameBox;

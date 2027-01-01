@@ -54,10 +54,10 @@ typedef struct TeamMark {
 /* Team Name Menu: 0x2D10 bytes. */
 typedef struct TeamNameMenu {
     u8 pad0[0x2B50];
-    /* 2B50 */ void *unk2B50;
+    /* 2B50 */ void *cursorFrame;
     u8 pad2B54[0x74];
     /* 2BC8 */ s32 unk2BC8;
-    /* 2BCC */ void *unk2BCC;
+    /* 2BCC */ void *teamPanel;
     u8 pad2BD0[0x140];
 } TeamNameMenu;
 #pragma cplusplus on
@@ -848,7 +848,7 @@ extern "C" void TeamNameMenu_TypeLetter(TeamNameMenu *self, s32 arg1) {
         TeamNameMenu_SetOnKeyboard(((VObj48DB4 *)self), 0);
     }
 
-    TeamPanel_SetName(self->unk2BCC, TextField_GetChars(fn_1_CA6FC(((VObj48DB4 *)self))));
+    TeamPanel_SetName(self->teamPanel, TextField_GetChars(fn_1_CA6FC(((VObj48DB4 *)self))));
     if (KeyboardScreen_CompareText((u16 *)((u8 *)((VObj48DB4 *)self) + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(((VObj48DB4 *)self))), 10) != 0) {
         ((VObj *)((u8 *)((VObj48DB4 *)self) + 0x2BF0))->vf10(0);
     } else {
@@ -879,7 +879,7 @@ extern "C" void TeamNameMenu_DeleteLetter(void *arg0) {
     } else if (n == 0 && v != 0xFFFF && v != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
     }
-    TeamPanel_SetName(((TeamNameMenu *)arg0)->unk2BCC, TextField_GetChars(fn_1_CA6FC(arg0)));
+    TeamPanel_SetName(((TeamNameMenu *)arg0)->teamPanel, TextField_GetChars(fn_1_CA6FC(arg0)));
     if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 10) != 0) {
         ((VObj *)((u8 *)arg0 + 0x2BF0))->vf10(0);
     } else {
@@ -955,10 +955,10 @@ void TeamNameMenu_BuildParts(u8 *p) {
 /* Shows the name, initial and city the team has now. */
 void TeamNameMenu_Start(TeamNameMenu *self) {
     u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
-    TeamPanel_SetName(self->unk2BCC, p);
-    TeamPanel_SetInitial(self->unk2BCC, p[0x15]);
-    TeamPanel_SetInitialColor(self->unk2BCC, p[0x1C]);
-    TeamPanel_SetCity(self->unk2BCC, p[0x16]);
+    TeamPanel_SetName(self->teamPanel, p);
+    TeamPanel_SetInitial(self->teamPanel, p[0x15]);
+    TeamPanel_SetInitialColor(self->teamPanel, p[0x1C]);
+    TeamPanel_SetCity(self->teamPanel, p[0x16]);
     fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
     Keyboard_SetLetterSet(fn_1_CA6F4(self), 7);
     TeamNameMenu_SetOnKeyboard(self, 0);
@@ -990,7 +990,7 @@ extern "C" void TeamNameMenu_MoveHighlight(TeamNameMenu *self) {
     M2C_FIELD(self, VObj4B584 **, 0x2B50)->v10(1);
     n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
     Pane_GetWorldPos(v, ((VObj4B584 *)((u8 *)self + 0x2BD0))->v14(n));
-    Pane_SetPosXY(self->unk2B50, v[0], v[1]);
+    Pane_SetPosXY(self->cursorFrame, v[0], v[1]);
     switch (n) {
     case 0:
         Keyboard_ShowCursors(fn_1_CA6F4(self), 1);
@@ -1014,10 +1014,10 @@ void TeamNameMenu_SetOnKeyboard(void *arg0, s32 arg1) {
     self->unk2BC8 = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(self), 1);
-        CursorFrame_SetStill(self->unk2B50, 1);
+        CursorFrame_SetStill(self->cursorFrame, 1);
     } else if (arg1 == 0) {
         Keyboard_ShowFrame(fn_1_CA6F4(self), 0);
-        CursorFrame_SetStill(self->unk2B50, 0);
+        CursorFrame_SetStill(self->cursorFrame, 0);
     }
 }
 

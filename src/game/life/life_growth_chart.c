@@ -39,10 +39,10 @@ typedef struct LifeGrowthChart {
     u8 pad58[0xC];
     /* 064 */ void *unk64;
     u8 pad68[0xC];
-    /* 074 */ s32 unk74;
+    /* 074 */ s32 control;
     /* 078 */ s32 unk78;
     u8 pad7C[0x1C];
-    /* 098 */ s32 unk98;
+    /* 098 */ s32 stamina;
     /* 09C */ s32 unk9C;
     u8 padA0[0x18];
     /* 0B8 */ u8 unkB8;
@@ -1165,10 +1165,10 @@ extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
     self->unk50 = (u8)v;
     self->unk54 = 0x11;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 7);
-    self->unk74 = (u8)PackedPlayer_GetControl(*(u8 **)((u8 *)self + 0x38));
+    self->control = (u8)PackedPlayer_GetControl(*(u8 **)((u8 *)self + 0x38));
     self->unk78 = 6;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 8);
-    self->unk98 = (u8)PackedPlayer_GetStamina(*(u8 **)((u8 *)self + 0x38));
+    self->stamina = (u8)PackedPlayer_GetStamina(*(u8 **)((u8 *)self + 0x38));
     self->unk9C = 7;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 9);
     *(bool *)((u8 *)self + 0x6A6) = !r;

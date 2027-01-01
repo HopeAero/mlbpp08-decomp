@@ -24,7 +24,7 @@
 typedef struct LogoScene {
     u8 pad0[0x48];
     /* 48 */ void *unk48;
-    /* 4C */ void *unk4C;
+    /* 4C */ void *camera;
     /* 50 */ void *unk50;
     u8 pad54[0xC];
     /* 60 */ s32 unk60;
@@ -159,12 +159,12 @@ void LogoScene_Build(u8 *arg0) {
     if (p != 0) {
         p = ((void *(*)(void *))Camera_Create)(p);
     }
-    self->unk4C = p;
-    Screen_AttachNode(self->unk4C, self->unk48);
-    Camera_SetClearsColor(self->unk4C, 1);
+    self->camera = p;
+    Screen_AttachNode(self->camera, self->unk48);
+    Camera_SetClearsColor(self->camera, 1);
     Math_SetFourOnes(v);
     Color_SetFromInts(v, 0xF8, 0xF8, 0xF8, 0x80);
-    Camera_SetClearColor(self->unk4C, v);
+    Camera_SetClearColor(self->camera, v);
     LogoScene_BuildPicture((u8 *)self);
     Fade_SetColor(0, 0, 0);
     Fade_StartTo(1.0f);

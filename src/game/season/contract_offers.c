@@ -34,8 +34,8 @@ typedef struct PostseasonResultBanner {
     u8 pad0[0x44];
     /* 044 */ u8 unk44;
     u8 pad45[0x3];
-    /* 048 */ s32 unk48;
-    /* 04C */ s32 unk4C;
+    /* 048 */ s32 step;
+    /* 04C */ s32 status;
     /* 050 */ void *unk50;
     u8 pad54[0x12C];
 } PostseasonResultBanner;
@@ -506,7 +506,7 @@ void *PostseasonResultBanner_Create(void *arg0) {
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStatus(void *arg0, s32 arg1) {
-    ((PostseasonResultBanner *)arg0)->unk4C = arg1;
+    ((PostseasonResultBanner *)arg0)->status = arg1;
 }
 
 #pragma cplusplus on
@@ -553,17 +553,17 @@ void PostseasonResultBanner_Init(void *arg0) {
 }
 
 s32 PostseasonResultBanner_GetStep(PostseasonResultBanner *self) {
-    return self->unk48;
+    return self->step;
 }
 
 s32 PostseasonResultBanner_IsShown(PostseasonResultBanner *self) {
-    return self->unk48 == 3;
+    return self->step == 3;
 }
 
 #pragma dont_inline on
 void PostseasonResultBanner_SetStep(void *arg0, s32 arg1) {
     Unk1507F4 tbl[1];
-    ((PostseasonResultBanner *)arg0)->unk48 = arg1;
+    ((PostseasonResultBanner *)arg0)->step = arg1;
     tbl[0] = ((Unk1507F4 *)lbl_1_data_1507F4)[arg1];
     PostseasonResultBanner_SetStepFunc(arg0, tbl);
 }

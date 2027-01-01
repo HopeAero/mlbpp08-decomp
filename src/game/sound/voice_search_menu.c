@@ -766,8 +766,8 @@ s32 VoiceSearchMenu_MoveDown(u8 *arg0) {
 extern "C" void VoiceSearchMenu_ConfirmTyped(void *arg0) {
     void *p;
     (*(VObj2777 **)((u8 *)arg0 + 0x3100))->vf10(1);
-    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->unk3100) == 0) {
-        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->unk3100) != 0) {
+    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->yesNoWindow) != 0) {
             if (((VObj270154 *)arg0)->vfB8(0) != 0) {
                 **(s32 **)((u8 *)arg0 + 0x2940) = ((VoiceSearchMenu *)arg0)->unk2944;
                 ((VoiceSearchMenu *)arg0)->unk293C = 1;
@@ -779,7 +779,7 @@ extern "C" void VoiceSearchMenu_ConfirmTyped(void *arg0) {
             }
         } else {
             ((VoiceSearchMenu *)arg0)->unk2948 = 2;
-            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 0);
+            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->stretchFrame, 0);
             VoiceSearchMenu_RefreshStep(arg0);
         }
     }
@@ -789,8 +789,8 @@ extern "C" void VoiceSearchMenu_ConfirmTyped(void *arg0) {
 extern "C" void VoiceSearchMenu_ConfirmChoice(void *arg0) {
     void *p;
     (*(VObj2777 **)((u8 *)arg0 + 0x3100))->vf10(1);
-    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->unk3100) == 0) {
-        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->unk3100) != 0) {
+    if (YesNoWindow_IsWaiting(((VoiceSearchMenu *)arg0)->yesNoWindow) == 0) {
+        if (YesNoWindow_ReadAnswer(((VoiceSearchMenu *)arg0)->yesNoWindow) != 0) {
             if (((VObj270154 *)arg0)->vfB8(0) != 0) {
                 **(s32 **)((u8 *)arg0 + 0x2940) = ((VoiceSearchMenu *)arg0)->unk2944;
                 ((VoiceSearchMenu *)arg0)->unk293C = 1;
@@ -802,7 +802,7 @@ extern "C" void VoiceSearchMenu_ConfirmChoice(void *arg0) {
             }
         } else {
             ((VoiceSearchMenu *)arg0)->unk2948 = 2;
-            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 0);
+            StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->stretchFrame, 0);
             VoiceSearchMenu_RefreshStep(arg0);
         }
     }
@@ -849,9 +849,9 @@ extern "C" void YesNoWindow_Open(void *, s32, s32);
 extern "C" void VoiceSearchMenu_AskChoice(u8 *arg0) {
     VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
     (*(VObj2777 **)((u8 *)self + 0x3100))->vf10(0);
-    YesNoWindow_Open(self->unk3100, 0, 0);
+    YesNoWindow_Open(self->yesNoWindow, 0, 0);
     self->unk2948 = 4;
-    StretchFrame_SetStill(self->unk294C, 1);
+    StretchFrame_SetStill(self->stretchFrame, 1);
     (*(VObj2777 **)((u8 *)self + 0x2950))->vf10(0);
 }
 #pragma cplusplus reset
@@ -871,10 +871,10 @@ extern "C" void VoiceSearchMenu_WaitNotFound(void *p) {
 }
 
 extern "C" void VoiceSearchMenu_ShowNotFound(VoiceSearchMenu *self) {
-    MessageWindow_Open(self->unk3104, 1, 1);
+    MessageWindow_Open(self->messageWindow, 1, 1);
     (*(VObj2777 **)((u8 *)self + 0x3104))->vf10(1);
     self->unk2948 = 5;
-    StretchFrame_SetStill(self->unk294C, 1);
+    StretchFrame_SetStill(self->stretchFrame, 1);
     (*(VObj2777 **)((u8 *)self + 0x2950))->vf10(0);
 }
 
@@ -1420,10 +1420,10 @@ void MessageWindow_SetKeepsOpen(u8 *arg0, u8 arg1) {
 void VoiceSearchMenu_BuildNotFoundMessage(u8 *arg0) {
     s32 half = Layout_GetWidth() / 2;
     void *p = MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
-    ((VoiceSearchMenu *)arg0)->unk3104 = p;
+    ((VoiceSearchMenu *)arg0)->messageWindow = p;
     Pane_SetRoot(p, 0);
-    Pane_SetPosXY(((VoiceSearchMenu *)arg0)->unk3104, (f32)half, 240.0f);
-    MessageWindow_SetText(((VoiceSearchMenu *)arg0)->unk3104, VoiceMenu_GetHelpText(9), 1);
+    Pane_SetPosXY(((VoiceSearchMenu *)arg0)->messageWindow, (f32)half, 240.0f);
+    MessageWindow_SetText(((VoiceSearchMenu *)arg0)->messageWindow, VoiceMenu_GetHelpText(9), 1);
 }
 
 s32 VoiceSearchMenu_MoveKeyCursor(u8 *arg0, s32 arg1, s32 arg2) {

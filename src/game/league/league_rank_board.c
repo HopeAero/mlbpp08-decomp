@@ -26,7 +26,7 @@
 /* League Rank Board: 0x210 bytes. */
 typedef struct LeagueRankBoard {
     u8 pad0[0xDC];
-    /* 0DC */ void *unkDC;
+    /* 0DC */ void *panel;
     /* 0E0 */ void *unkE0;
     u8 padE4[0x12C];
 } LeagueRankBoard;
@@ -831,7 +831,7 @@ extern "C" void LeagueRankBoard_BuildParts(void *arg0) {
     *(Obj3A09 **)((u8 *)self + 0xDC) = o;
     Pane_SetRoot(o, 0);
     (*(Obj3A09 **)((u8 *)self + 0xDC))->v3C(182.0f, 339.0f);
-    Panel_SetPalette(self->unkDC, 3);
+    Panel_SetPalette(self->panel, 3);
     h = Picture_AddFromFile(self, 0x945, baseTex3A0, 0);
     self->unkE0 = h;
     Pane_SetRoot(h, 0);

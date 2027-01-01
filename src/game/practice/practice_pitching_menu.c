@@ -40,7 +40,7 @@ typedef struct PracticeOptionsMenu {
 /* Practice Pitching Menu: 0x2F40 bytes. */
 typedef struct PracticePitchingMenu {
     u8 pad0[0x2D08];
-    /* 2D08 */ void *unk2D08;
+    /* 2D08 */ void *playerCard;
     u8 pad2D0C[0x21C];
     /* 2F28 */ f32 unk2F28;
     u8 pad2F2C[0x4];
@@ -1325,7 +1325,7 @@ void PracticePitchingMenu_UpdatePlayerCard(void *arg0) {
     if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
         u16 i = ListCursor_GetIndex(&self[0x2D0C]);
         s32 r = PracticePitchingMenu_GetPlayerData(arg0, M2C_FIELD(self + i * 2, s16 *, 0x2EAC));
-        PlayerCard_SetPlayer(((PracticePitchingMenu *)arg0)->unk2D08, (void *)r);
+        PlayerCard_SetPlayer(((PracticePitchingMenu *)arg0)->playerCard, (void *)r);
     }
 }
 

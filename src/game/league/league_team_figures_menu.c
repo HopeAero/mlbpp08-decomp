@@ -45,7 +45,7 @@
 /* League Day Result Menu: 0x2C20 bytes. */
 typedef struct LeagueDayResultMenu {
     u8 pad0[0x2BE8];
-    /* 2BE8 */ void *unk2BE8;
+    /* 2BE8 */ void *leagueMatchList;
     u8 pad2BEC[0xC];
     /* 2BF8 */ void *unk2BF8;
     u8 pad2BFC[0x24];
@@ -1708,10 +1708,10 @@ void LeagueDayResultMenu_Build(LeagueDayResultMenu *self) {
     LeagueMainMenu_BuildMatchCards((u8 *)self);
     LeagueMainMenu_BuildRanking((u8 *)self);
     SeasonLayout_GetPicturePosition(v, 0x93E, lbl_1_data_12C1B8);
-    Pane_SetPos(self->unk2BE8, v);
+    Pane_SetPos(self->leagueMatchList, v);
     SeasonLayout_GetPicturePosition(w, 0x93E, lbl_1_data_12C1BC);
     Pane_SetPos(self->unk2BF8, w);
-    LeagueMatchList_SetKind(self->unk2BE8, 1);
+    LeagueMatchList_SetKind(self->leagueMatchList, 1);
     if (League_IsSkipping() != 0) {
         LeagueAutoPress_Start((u8 *)self + 0x2BA4);
         LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)((u8 *)self + 0x2BA4)), 0x1E);

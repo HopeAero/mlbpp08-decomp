@@ -24,7 +24,7 @@ typedef struct LifeAdvantagePanel {
     u8 pad0[0x7A0];
     /* 7A0 */ u8 unk7A0;
     u8 pad7A1[0x3];
-    /* 7A4 */ void *unk7A4;
+    /* 7A4 */ void *scrollBar;
     /* 7A8 */ u8 unk7A8;
     u8 pad7A9[0x3];
     /* 7AC */ void *unk7AC;
@@ -446,7 +446,7 @@ extern "C" void LifeAdvantagePanel_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
         LifeAdvantagePanel_PlaceCursor(self);
-        ScrollBar_SetPosition(((LifeAdvantagePanel *)self)->unk7A4, ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
+        ScrollBar_SetPosition(((LifeAdvantagePanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + 0x7b0), 0);
     }
 }
 

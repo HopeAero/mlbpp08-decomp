@@ -16,7 +16,7 @@
 typedef struct ShopCardPool {
     u8 pad0[0x254];
     /* 254 */ s32 unk254;
-    /* 258 */ s32 unk258;
+    /* 258 */ s32 pitcherTotal;
     u8 pad25C[0xC];
 } ShopCardPool;
 /* not from their header: this file has another function of it with other types */
@@ -377,7 +377,7 @@ s32 ShopCardPool_GetFielderTotal(void *arg0) {
 }
 
 s32 ShopCardPool_GetPitcherTotal(void *arg0) {
-    return ((ShopCardPool *)arg0)->unk258;
+    return ((ShopCardPool *)arg0)->pitcherTotal;
 }
 
 void ShopCardPlaceList_ClearPlace(s32 *arg0) {

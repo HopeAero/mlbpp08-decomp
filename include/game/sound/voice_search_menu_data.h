@@ -12,14 +12,14 @@ typedef struct VoiceSearchMenu {
     u8 pad293D[0x7];
     /* 2944 */ s32 unk2944;
     /* 2948 */ s32 unk2948;
-    /* 294C */ void *unk294C;
+    /* 294C */ void *stretchFrame;
     u8 pad2950[0x2A0];
     /* 2BF0 */ s32 unk2BF0;
     /* 2BF4 */ s32 unk2BF4;
     /* 2BF8 */ s32 unk2BF8;
     u8 pad2BFC[0x504];
-    /* 3100 */ void *unk3100;
-    /* 3104 */ void *unk3104;
+    /* 3100 */ void *yesNoWindow;
+    /* 3104 */ void *messageWindow;
     u8 pad3108[0x600];
     /* 3708 */ s32 unk3708;
     /* 370C */ s32 unk370C;

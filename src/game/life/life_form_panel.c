@@ -41,7 +41,7 @@ typedef struct LifeFormPanel {
     /* 2900 */ u8 unk2900;
     /* 2901 */ u8 unk2901;
     u8 pad2902[0x2];
-    /* 2904 */ void *unk2904;
+    /* 2904 */ void *scrollBar;
     u8 pad2908[0x8];
 } LifeFormPanel;
 #pragma cplusplus on
@@ -538,7 +538,7 @@ extern "C" void LifeFormPanel_Update(u8 *self)
         if (lbl_1_bss_1D814) {
             ListCursor_GetRow(self + 0x244);
             ListCursor_GetVisibleRow(self + 0x244);
-            ScrollBar_SetPosition(((LifeFormPanel *)self)->unk2904, ListCursor_GetLastVisibleRow(self + 0x244), 0);
+            ScrollBar_SetPosition(((LifeFormPanel *)self)->scrollBar, ListCursor_GetLastVisibleRow(self + 0x244), 0);
         }
     }
 }
@@ -678,7 +678,7 @@ extern "C" void LifeFormPanel_ShowGroups(void *self)
     }
     ((s32 (*)(s32))LifeFormPanel_PlaceCursor)((s32)(self));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)((u8 *)self + 0x27A0, 0.0f, 0.0f);
-    ScrollBar_Show(((LifeFormPanel *)self)->unk2904, 0);
+    ScrollBar_Show(((LifeFormPanel *)self)->scrollBar, 0);
 }
 #pragma ppc_iro_level reset
 #pragma dont_inline reset

@@ -43,7 +43,7 @@ typedef struct StatsEditSelectMenu {
     u8 pad39E6[0x9D5E];
     /* D744 */ s32 unkD744;
     u8 padD748[0x428];
-    /* DB70 */ void *unkDB70;
+    /* DB70 */ void *numberText;
     /* DB74 */ void *unkDB74;
     u8 padDB78[0x1058];
 } StatsEditSelectMenu;
@@ -1165,7 +1165,7 @@ extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
     StatsEditSelectMenu *self = (StatsEditSelectMenu *)arg0;
     s32 n = self->unk39E0;
     if (n > 1) {
-        NumberText_SetPageOf(self->unkDB70, (void *)(self->unk39E4 + 1), (void *)n, PageDigits(self->unk39E4 + 1), PageDigits(n), 0);
+        NumberText_SetPageOf(self->numberText, (void *)(self->unk39E4 + 1), (void *)n, PageDigits(self->unk39E4 + 1), PageDigits(n), 0);
         self->unk39E2 = self->unk39E4;
         ((void (*)(void *))StatsEditSelectMenu_ShowPage)((u8 *)self);
         if (self->unk39E2 == 0) {

@@ -21,7 +21,7 @@ typedef struct ZoneGrid {
     /* 03C */ u8 unk3C;
     u8 pad3D[0xAEF];
     /* B2C */ s32 unkB2C;
-    /* B30 */ s32 unkB30;
+    /* B30 */ s32 isAccepted;
     u8 padB34[0xC];
 } ZoneGrid;
 #pragma cplusplus on
@@ -1117,7 +1117,7 @@ extern "C" void ZoneGrid_Update(u8 *self) {
     if (((s32 (*)(u8))Input_IsAcceptPressed)(((ZoneGrid *)self)->unk3C)) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1001);
         if (((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40) == 9) {
-            ((ZoneGrid *)self)->unkB30 = 1;
+            ((ZoneGrid *)self)->isAccepted = 1;
         } else {
             u8 i = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40);
             { u8 *p = self + i; p[0xb20] = (p[0xb20] ^ 1) != 0; }
@@ -1129,7 +1129,7 @@ extern "C" void ZoneGrid_Update(u8 *self) {
             ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x40, 9);
             ((V71BF4 *)self)->v60((u8)((s32 (*)(void *))ListCursor_GetIndex)(self + 0x40));
         } else {
-            ((ZoneGrid *)self)->unkB30 = 2;
+            ((ZoneGrid *)self)->isAccepted = 2;
         }
     }
     else if (((s32 (*)(u8))Input_IsUpPressed)(((ZoneGrid *)self)->unk3C)) {
@@ -1191,13 +1191,13 @@ extern "C" void ZoneGrid_Show(u8 *arg0) {
 
 /* Tells whether the board was closed with OK. */
 int ZoneGrid_IsAccepted(ZoneGrid *self) {
-    return self->unkB30 == 1;
+    return self->isAccepted == 1;
 }
 
 void fn_1_71E7C(void *p, s32 v) { *(s32 *)((u8 *)p + 0xb2c) = v; }
 
 /* Tells whether the board was left with B. */
-s32 ZoneGrid_IsCancelled(ZoneGrid *self) { return self->unkB30 == 2; }
+s32 ZoneGrid_IsCancelled(ZoneGrid *self) { return self->isAccepted == 2; }
 
 int fn_1_71E98(u8 *arg0) {
     return *(s32 *)(arg0 + 0xB30) == 1;

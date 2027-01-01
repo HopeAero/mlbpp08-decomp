@@ -38,11 +38,11 @@ typedef struct VoicePlayerMenu {
     u8 pad0[0x2938];
     /* 2938 */ void *unk2938;
     u8 pad293C[0x27C];
-    /* 2BB8 */ void *unk2BB8;
+    /* 2BB8 */ void *helpBox;
     u8 pad2BBC[0x4];
     /* 2BC0 */ void *surfBuilder;
     u8 pad2BC4[0x60C];
-    /* 31D0 */ s32 unk31D0;
+    /* 31D0 */ s32 result;
     u8 pad31D4[0x4];
     /* 31D8 */ s32 unk31D8;
     u8 pad31DC[0x14];
@@ -554,7 +554,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
-                ((VoicePlayerMenu *)self)->unk31D0 = 1;
+                ((VoicePlayerMenu *)self)->result = 1;
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             }
@@ -639,10 +639,10 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
 s32 VoicePlayerMenu_SelectOption(VoicePlayerMenu *self) {
     switch (ListCursor_GetIndex((char *)self + 0x2940)) {
     case 0:
-        self->unk31D0 = 2;
+        self->result = 2;
         break;
     case 1:
-        self->unk31D0 = 3;
+        self->result = 3;
         break;
     }
     return 1;
@@ -835,11 +835,11 @@ void VoicePlayerMenu_ShowHelp(u8 *arg0, s32 arg1) {
         src = lbl_1_rodata_22158;
         a.a = *src++;
         a.b = *src;
-        HelpBox_SetText(self->unk2BB8, &a);
+        HelpBox_SetText(self->helpBox, &a);
         break;
     case 1:
         b = lbl_1_rodata_22160;
-        HelpBox_SetText(self->unk2BB8, VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
+        HelpBox_SetText(self->helpBox, VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
         break;
     }
 }
@@ -911,7 +911,7 @@ s32 VoiceMenu_Destroy(s32 arg0, int arg1) {
 
 void VoiceMenu_Update(VoiceMenu *self) {
     void VoiceMenu_RunStep(void *);
-    if (self->unk50 == 0) {
+    if (self->isOpen == 0) {
         return;
     }
     VoiceMenu_RunStep(self);
@@ -926,7 +926,7 @@ void VoiceMenu_OpenWithDefault(void *arg0, s32 arg1, s32 arg2) {
     VoiceMenu *self = (VoiceMenu *)arg0;
     self->unk48 = arg1;
     self->unk4C = arg2;
-    self->unk50 = 1;
+    self->isOpen = 1;
     self->unk51 = 0;
     self->unk38 = 1;
 }
@@ -1011,7 +1011,7 @@ end:;
 #pragma opt_optimizecontrolflow reset
 
 s32 VoicePlayerMenu_GetResult(VoicePlayerMenu *self) {
-    return self->unk31D0;
+    return self->result;
 }
 
 u8 VoiceLetterMenu_WasChosen(VoiceLetterMenu *self) {

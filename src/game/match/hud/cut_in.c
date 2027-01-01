@@ -27,7 +27,7 @@ typedef struct CutIn {
     /* 00050 */ void *unk50;
     /* 00054 */ void *unk54;
     u8 pad58[0x80];
-    /* 000D8 */ s32 unkD8;
+    /* 000D8 */ s32 isAsked;
     /* 000DC */ s32 unkDC;
     u8 padE0[0x173C8];
     /* 174A8 */ s32 unk174A8;
@@ -420,7 +420,7 @@ void *CutIn_New(void *arg0) {
 extern void *gCutIn[2];
 /* Asks for one of the titles: home run, grand slam and so on. */
 void CutIn_SetKind(CutIn *self, s32 arg1) {
-    self->unkD8 = arg1;
+    self->isAsked = arg1;
     self->unkDC = 0;
 }
 
@@ -428,7 +428,7 @@ void CutIn_FreeScene(void *);
 void FileLoader_ReleaseList(void *, s32);
 /* Tells whether a 3D title has been asked for or is being shown. */
 s32 CutIn_IsAsked(CutIn *self) {
-    return self->unkD8 != 0;
+    return self->isAsked != 0;
 }
 
 s32 fn_1_A1C48(void *arg0) {
@@ -939,7 +939,7 @@ int CutIn_IsLoaded(u8 *arg0) {
 Vec3i statePlay_A1BA4 = { 0, -1, (s32)CutIn_Play };
 /* Waits until a title is asked for and builds its scene. */
 void CutIn_WaitForKind(CutIn *self) {
-    if (self->unkD8 != 0) {
+    if (self->isAsked != 0) {
         if (CutIn_Build((struct CutIn_A1BA4 *)((u8 *)self)) == 0) {
             CutIn_FreeScene((u8 *)self);
         } else {

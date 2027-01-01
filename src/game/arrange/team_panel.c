@@ -21,7 +21,7 @@
 /* Mark Name Label: 0x100 bytes. */
 typedef struct MarkNameLabel {
     u8 pad0[0xF4];
-    /* 0F4 */ void *unkF4;
+    /* 0F4 */ void *numberText;
     u8 padF8[0x8];
 } MarkNameLabel;
 
@@ -178,12 +178,12 @@ extern "C" void MarkNameLabel_Build(void *arg0) {
     void *obj;
     Picture_Load(self, 0x93B, 0x40000588);
     obj = NumberText_Create(self, 0xB, 0x10);
-    self->unkF4 = obj;
+    self->numberText = obj;
     Pane_SetRoot(obj, 0);
-    NumberText_SetAlign(self->unkF4, 0);
-    NumberText_SetSpacing(self->unkF4, -5);
-    NumberText_SetValue(self->unkF4, 0, 3, 1);
-    Pane_SetPosXY(self->unkF4, 16.0f, 0.0f);
+    NumberText_SetAlign(self->numberText, 0);
+    NumberText_SetSpacing(self->numberText, -5);
+    NumberText_SetValue(self->numberText, 0, 3, 1);
+    Pane_SetPosXY(self->numberText, 16.0f, 0.0f);
     (*(VObj **)((char *)self + 0xF4))->vf10(0);
 }
 #pragma cplusplus reset
@@ -382,12 +382,12 @@ extern "C" void TeamPanel_SetName(u8 *arg0, void *arg1) {
 
 /* Tells how wide a name written with the game's letters is. */
 s32 NameText_GetWidth(void *arg0) {
-    return ((NameText *)arg0)->unk198;
+    return ((NameText *)arg0)->width;
 }
 
 /* Tells how tall a name written with the game's letters is. */
 s32 NameText_GetHeight(void *arg0) {
-    return ((NameText *)arg0)->unk19C;
+    return ((NameText *)arg0)->height;
 }
 
 extern u32 lbl_1_data_2B68[];

@@ -46,7 +46,7 @@ typedef struct TradePlayerMenu {
     /* 2C08 */ void *unk2C08;
     /* 2C0C */ s32 unk2C0C;
     u8 pad2C10[0xB0];
-    /* 2CC0 */ void *unk2CC0;
+    /* 2CC0 */ void *seasonPlayerCard;
     u8 pad2CC4[0xBC];
 } TradePlayerMenu;
 
@@ -1249,7 +1249,7 @@ void TradePlayerMenu_SelectPlayer(TradePlayerMenu *self) {
     u16 id = *(u16 *)((u8 *)self + row * 2 + 0x2BA8);
     fn670C34_v4C(self->unk2C08);
     if (fn670C34_v4C(self->unk2C08) == 1) {
-        SeasonPlayerCard_ShowById(self->unk2CC0, id);
+        SeasonPlayerCard_ShowById(self->seasonPlayerCard, id);
     } else if (fn670C34_v3C(self->unk2C08) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             if (PlayerNameCard_IsMarkVisible(*(void **)((u8 *)self + row * 4 + 0x2C10)) != 0) {

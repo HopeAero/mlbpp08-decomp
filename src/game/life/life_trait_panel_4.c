@@ -42,8 +42,8 @@
 /* Player Plate: 0x3F0 bytes. */
 typedef struct PlayerPlate {
     u8 pad0[0x3E0];
-    /* 3E0 */ void *unk3E0;
-    /* 3E4 */ void *unk3E4;
+    /* 3E0 */ void *playerPlateName;
+    /* 3E4 */ void *numberText;
     u8 pad3E8[0x8];
 } PlayerPlate;
 
@@ -1653,16 +1653,16 @@ extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
     ((Obj4E1514 *)(self + 0x1E0))->f10(0);
     PlayerPlate_SetForm(self, 6);
     *(s32 *)(self + 0x3E0) = (s32)((s32 (*)(s32, s32))PlayerPlateName_New)((s32)(self), (s32)(arg1));
-    Pane_SetRoot(((PlayerPlate *)self)->unk3E0, 0);
+    Pane_SetRoot(((PlayerPlate *)self)->playerPlateName, 0);
     PlayerPlate_SetName(self, 0);
     ((Obj4E1514 *)self)->f40();
     ((s32 (*)(s32))Math_ClearVec4)((s32)(&v));
     ((s32 (*)(s32, s32, s32))Layout_LoadPoint)((s32)(&v), (s32)(0x1F), (s32)(lbl_1_data_1414EC));
     *(s32 *)(self + 0x3E4) = (s32)((s32 (*)(s32, s32, s32))NumberText_Create)((s32)(self), (s32)(1), (s32)(0x10));
-    Pane_SetRoot(((PlayerPlate *)self)->unk3E4, 0);
-    NumberText_SetValue(((PlayerPlate *)self)->unk3E4, 0, 1, 0);
-    ((s32 (*)(s32, s32))NumberText_SetAlign)((s32)(((PlayerPlate *)self)->unk3E4), (s32)(1));
-    Pane_SetPosXY(((PlayerPlate *)self)->unk3E4, v.x, v.y);
+    Pane_SetRoot(((PlayerPlate *)self)->numberText, 0);
+    NumberText_SetValue(((PlayerPlate *)self)->numberText, 0, 1, 0);
+    ((s32 (*)(s32, s32))NumberText_SetAlign)((s32)(((PlayerPlate *)self)->numberText), (s32)(1));
+    Pane_SetPosXY(((PlayerPlate *)self)->numberText, v.x, v.y);
     (*(Obj4E1514 **)(self + 0x3E4))->f10(0);
     Screen_AttachNode(self + 0x2E0, self);
     Picture_Load(self + 0x2E0, 0x1F, lbl_1_data_1414E8);
@@ -1707,7 +1707,7 @@ void PlayerPlate_SetName(u8 *self, s32 name) {
             buf[10] = 0xFFFF;
         }
     }
-    PlayerPlateName_SetText(((PlayerPlate *)self)->unk3E0, buf);
+    PlayerPlateName_SetText(((PlayerPlate *)self)->playerPlateName, buf);
 }
 
 void PlayerPlate_SetName(u8 *, s32);
@@ -1819,7 +1819,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 /* Writes the small number of the plate. */
 extern "C" void PlayerPlate_SetNumber(PlayerPlate *self, s32 arg1) {
-    NumberText_SetValue(self->unk3E4, arg1, 1, 0);
+    NumberText_SetValue(self->numberText, arg1, 1, 0);
 }
 #pragma cplusplus reset
 /* Shows or hides the background of the plate, leaving the name alone. */

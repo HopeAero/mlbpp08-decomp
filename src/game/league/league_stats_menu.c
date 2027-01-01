@@ -34,9 +34,9 @@
 typedef struct LeagueStatsMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ u32 unk2BA4;
-    /* 2BA8 */ void *unk2BA8;
+    /* 2BA8 */ void *cursorFrame;
     u8 pad2BAC[0x9C];
-    /* 2C48 */ void *unk2C48;
+    /* 2C48 */ void *helpBox;
     u8 pad2C4C[0x4];
 } LeagueStatsMenu;
 
@@ -1501,9 +1501,9 @@ extern "C" void LeagueStatsMenu_PressCancel(Unk3A2AB0 *arg0) {
 
 void LeagueStatsMenu_BuildCursor(LeagueStatsMenu *self) {
     void *p = CursorFrame_New((void *)Screen_GetLayer((void *)self, 0xB), 0);
-    self->unk2BA8 = p;
+    self->cursorFrame = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_SetKind(self->unk2BA8, 0);
+    CursorFrame_SetKind(self->cursorFrame, 0);
 }
 
 extern s32 LeagueStatsMenu_IsListItem(s32, u32);
@@ -1526,8 +1526,8 @@ void LeagueStatsMenu_PlaceCursor(void *arg0) {
         SeasonLayout_GetPicturePosition(b, 0xBF9, lbl_1_data_12B4B0[idx - 6]);
         Math_CopyVec4_F118(pos, b);
     }
-    CursorFrame_SetSize(((LeagueStatsMenu *)arg0)->unk2BA8, size[0], size[1]);
-    Pane_SetPos(((LeagueStatsMenu *)arg0)->unk2BA8, pos);
+    CursorFrame_SetSize(((LeagueStatsMenu *)arg0)->cursorFrame, size[0], size[1]);
+    Pane_SetPos(((LeagueStatsMenu *)arg0)->cursorFrame, pos);
 }
 
 void LeagueStatsMenu_RefreshHelp(void *);
@@ -1584,15 +1584,15 @@ void LeagueStatsMenu_BuildHelp(LeagueStatsMenu *self) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
     void *p = HelpBox_New((void *)Screen_GetLayer((void *)self, 0xB), 0x100, 0x30);
-    self->unk2C48 = p;
+    self->helpBox = p;
     Pane_SetRoot(p, 0);
     SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12B4C8[0]);
-    Pane_SetPos(self->unk2C48, v);
-    HelpBox_SetLines(self->unk2C48, 2);
+    Pane_SetPos(self->helpBox, v);
+    HelpBox_SetLines(self->helpBox, 2);
 }
 
 void LeagueStatsMenu_RefreshHelp(void *arg0) {
-    HelpBox_SetText(((LeagueStatsMenu *)arg0)->unk2C48, Text_GetSeasonText(0x29, lbl_1_data_12B4D0[ListCursor_GetIndex((u8 *)arg0 + 0x2BAC)]));
+    HelpBox_SetText(((LeagueStatsMenu *)arg0)->helpBox, Text_GetSeasonText(0x29, lbl_1_data_12B4D0[ListCursor_GetIndex((u8 *)arg0 + 0x2BAC)]));
 }
 
 s32 LeagueStatsMenu_IsListItem(s32 arg0, u32 arg1) {

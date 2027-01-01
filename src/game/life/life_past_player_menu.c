@@ -31,7 +31,7 @@
 typedef struct LifePastPlayerMenu {
     u8 pad0[0x2C90];
     /* 2C90 */ void *unk2C90;
-    /* 2C94 */ void *unk2C94;
+    /* 2C94 */ void *lifeTextFrame;
     /* 2C98 */ void *unk2C98;
     u8 pad2C9C[0x14];
 } LifePastPlayerMenu;
@@ -431,12 +431,12 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(LifePastPlayerMenu *self) {
     Layout_LoadPoint(a, lbl_1_data_134750[0], lbl_1_data_1347B0[0]);
     Layout_LoadPoint(b, lbl_1_data_134750[0], lbl_1_data_1347B0[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(self, 0xB), 0, 0x100, 0x40);
-    self->unk2C94 = obj;
+    self->lifeTextFrame = obj;
     Pane_SetRoot(obj, 0);
     M2C_FIELD(self, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(self->unk2C94, a);
-    LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 1), 0);
-    LifeTextFrame_SetLineCount(self->unk2C94, 2);
+    Pane_SetPos(self->lifeTextFrame, a);
+    LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
+    LifeTextFrame_SetLineCount(self->lifeTextFrame, 2);
     M2C_FIELD(self, VObj418458 **, 0x2C94)->vf10(1);
 }
 
@@ -473,28 +473,28 @@ extern "C" void LifePastPlayerMenu_ShowHelp(u8 *arg0) {
     LifePastPlayerMenu *self = (LifePastPlayerMenu *)arg0;
     switch (ListCursor_GetIndex((u8 *)self + 0x2B9C)) {
     case 0:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 1), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
         break;
     case 1:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 3), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 3), 0);
         break;
     case 2:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 5), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 5), 0);
         break;
     case 3:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 0), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 0), 0);
         break;
     case 4:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 2), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 2), 0);
         break;
     case 5:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 7), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 7), 0);
         break;
     case 6:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 6), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 6), 0);
         break;
     case 7:
-        LifeTextFrame_SetLine(self->unk2C94, LifeText_Get(0x22, 4), 0);
+        LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 4), 0);
         break;
     }
 }

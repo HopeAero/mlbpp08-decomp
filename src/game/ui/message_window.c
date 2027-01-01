@@ -50,7 +50,7 @@ typedef struct MessageWindow {
     /* 243 */ u8 unk243;
     /* 244 */ u8 unk244;
     u8 pad245[0x3];
-    /* 248 */ void *unk248;
+    /* 248 */ void *screenShade;
     /* 24C */ u8 unk24C;
     u8 pad24D[0x223];
 } MessageWindow;
@@ -742,7 +742,7 @@ extern "C" void MessageWindow_Update(u8 *arg0) {
         }
     }
     if (((MessageWindow *)arg0)->unk24C != 0 && ((MessageWindow *)arg0)->unk240 != 0) {
-        item = (u8 *)((MessageWindow *)arg0)->unk248;
+        item = (u8 *)((MessageWindow *)arg0)->screenShade;
         if (item[0x138] == 0 && ((item[0x24] >> 6) & 1) != 0) {
             ((VObj108C00 *)item)->vf10(0);
         }
@@ -1140,7 +1140,7 @@ extern "C" void MessageWindow_Accept(MessageWindow *self) {
         WindowBox_CloseNow(*(s32 *)((u8 *)self + 0xe8));
     }
     if (self->unk24C != 0) {
-        ScreenShade_Fade(self->unk248, 8, 0.5f, 0.0f);
+        ScreenShade_Fade(self->screenShade, 8, 0.5f, 0.0f);
     }
     if (self->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1162,7 +1162,7 @@ extern "C" void MessageWindow_Cancel(MessageWindow *self) {
         WindowBox_CloseNow(*(s32 *)((u8 *)self + 0xe8));
     }
     if (self->unk24C != 0) {
-        ScreenShade_Fade(self->unk248, 8, 0.5f, 0.0f);
+        ScreenShade_Fade(self->screenShade, 8, 0.5f, 0.0f);
     }
     if (self->unk244 == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);

@@ -39,9 +39,9 @@ typedef struct LifeHistoryMenu {
     /* 2BC4 */ s32 unk2BC4;
     /* 2BC8 */ s32 unk2BC8;
     u8 pad2BCC[0x1954];
-    /* 4520 */ s32 unk4520;
+    /* 4520 */ s32 yearIndex;
     u8 pad4524[0x1C];
-    /* 4540 */ s16 unk4540;
+    /* 4540 */ s16 historyCount;
     u8 pad4542[0x6BE];
     /* 4C00 */ u8 unk4C00;
     u8 pad4C01[0x3];
@@ -218,11 +218,11 @@ extern s32 Input_IsPreviousTabPressed(s32);
 void LifeHistoryMenu_BuildStep(LifeHistoryMenu *self) {
     LifeCareerSheetMenu_BuildStep((u8 *)self);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x188) {
-        self->unk4520 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
+        self->yearIndex = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
     } else {
-        self->unk4520 = Season_GetYearIndex() + 2;
+        self->yearIndex = Season_GetYearIndex() + 2;
     }
-    self->unk4540 = Life_GetHistoryCount();
+    self->historyCount = Life_GetHistoryCount();
     LifeHistoryMenu_Build((struct S437A18 *)((u8 *)self));
     Screen_SetState((u8 *)self, 5);
 }

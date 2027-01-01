@@ -48,7 +48,7 @@ typedef struct ArrangeExport {
     /* 0042 */ u8 unk42;
     u8 pad43[0x54];
     /* 0097 */ u8 unk97;
-    /* 0098 */ u8 unk98;
+    /* 0098 */ u8 city;
     u8 pad99[0x3];
     /* 009C */ u8 unk9C;
     u8 pad9D[0x23E7];
@@ -1077,7 +1077,7 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
         else memset(self + 0x82, 0, 0x38);
     } else {
         v = ((ArrangeExport *)self)->unk42;
-        ((ArrangeExport *)self)->unk98 = Team_GetCity(v);
+        ((ArrangeExport *)self)->city = Team_GetCity(v);
         ((ArrangeExport *)self)->unk9C = v;
         ((ArrangeExport *)self)->unk97 = 0;
         for (i = 0; i < 2; i++) Uniform_CopyChoices((u8 *)(self + 0x9E + i * 10), (u8 *)((u32)Uniform_GetDefaultChoices()));

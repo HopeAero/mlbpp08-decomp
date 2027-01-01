@@ -47,8 +47,8 @@ typedef struct YearStatsMenu {
     u8 pad0[0x2D60];
     /* 2D60 */ s32 unk2D60;
     u8 pad2D64[0x6C];
-    /* 2DD0 */ void *unk2DD0;
-    /* 2DD4 */ void *unk2DD4;
+    /* 2DD0 */ void *userTeam;
+    /* 2DD4 */ void *userLeague;
     /* 2DD8 */ s32 unk2DD8;
     /* 2DDC */ s32 unk2DDC;
     /* 2DE0 */ s32 unk2DE0;
@@ -1133,8 +1133,8 @@ extern void YearStatsMenu_SetStep(void *, s32);
 /* Sets up the year-by-year statistics screen. */
 extern "C" void YearStatsMenu_Build(YearStatsMenu *self) {
     SeasonScreen_Build(self);
-    self->unk2DD0 = Season_GetUserTeam();
-    self->unk2DD4 = (void *)Season_GetUserLeague();
+    self->userTeam = Season_GetUserTeam();
+    self->userLeague = (void *)Season_GetUserLeague();
     Screen_AddTitle(self, 0x6A7, title565F8C);
     ListCursor_SetOrientation((u8 *)self + 0x2D64, 0);
     fn_1_8216C((u8 *)self + 0x2D64, 1);

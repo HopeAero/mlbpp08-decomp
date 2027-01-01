@@ -459,7 +459,7 @@ typedef struct Scene2BF1E4 {
     u8 pad3ECDA[0x3ECF0 - 0x3ECDA];
     /* 3ECF0 */ f32 unk3ECF0;
     u8 pad3ECF4[0x519E4 - 0x3ECF4];
-    /* 519E4 */ s32 unk519E4;
+    /* 519E4 */ s32 secondRange;
     u8 pad519E8[0x51A04 - 0x519E8];
     /* 51A04 */ u8 unk51A04[0x14];
     u8 pad51A18[0x55698 - 0x51A18];
@@ -513,19 +513,19 @@ void CreditsScreen_RunCues(u8 *arg0) {
         }
         switch (CUE2BF1E4.id) {
         case 0xFFD0:
-            self->unk519E4 = Random_GetSecondRange(0, 1);
+            self->secondRange = Random_GetSecondRange(0, 1);
             break;
         case 0xFFD1:
-            self->unk519E4 = 2;
+            self->secondRange = 2;
             break;
         case 0xFFD2:
-            self->unk519E4 = 0;
+            self->secondRange = 0;
             break;
         case 0xFFD3:
-            self->unk519E4 = 1;
+            self->secondRange = 1;
             break;
         case 0xFFDF:
-            self->unk519E4 = -1;
+            self->secondRange = -1;
             break;
         case 0xFFF9:
             CreditsDaylight_SetTarget(self->unk51A04, 7, 0, 0);

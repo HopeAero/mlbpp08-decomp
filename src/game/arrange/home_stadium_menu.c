@@ -27,7 +27,7 @@ typedef struct TeamFlag {
     /* 1F4 */ void *unk1F4;
     u8 pad1F8[0x108];
     /* 300 */ void *teamInitial;
-    /* 304 */ void *unk304;
+    /* 304 */ void *teamLogo;
     u8 pad308[0x108];
 } TeamFlag;
 
@@ -136,14 +136,14 @@ extern "C" void TeamFlag_Build(TeamFlag *self) {
     Pane_SetRoot((u8 *)self + 0x310, 0);
     Picture_Load((u8 *)self + 0x310, 0xBDD, 0x40008D74);
     if (self->unkE0 != 0) {
-        self->unk304 = TeamLogo_CreateOtherIn((u8 *)self);
+        self->teamLogo = TeamLogo_CreateOtherIn((u8 *)self);
     } else {
-        self->unk304 = TeamLogo_CreateIn((u8 *)self);
+        self->teamLogo = TeamLogo_CreateIn((u8 *)self);
     }
-    Pane_SetRoot(self->unk304, 0);
-    TeamLogo_SetKind(self->unk304, 0);
+    Pane_SetRoot(self->teamLogo, 0);
+    TeamLogo_SetKind(self->teamLogo, 0);
     Layout_LoadPoint(v, 0x219, 0x4001FAD4);
-    Pane_SetPos(self->unk304, v);
+    Pane_SetPos(self->teamLogo, v);
 }
 
 #pragma optimize_for_size on
@@ -186,7 +186,7 @@ void TeamFlag_SetMode(void *, s32);
 /* Shows the logo of an MLB team on the flag. */
 void TeamFlag_ShowMlbLogo(TeamFlag *self, s32 arg1) {
     if (Team_IsMlb(arg1) != 0) {
-        TeamLogo_SetTeam(self->unk304, arg1);
+        TeamLogo_SetTeam(self->teamLogo, arg1);
         TeamFlag_SetMode((u8 *)self, 1);
     }
 }

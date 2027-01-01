@@ -28,7 +28,7 @@
 /* Shop Card List: 0x5070 bytes. */
 typedef struct ShopCardList {
     u8 pad0[0xDC];
-    /* 00DC */ u8 unkDC;
+    /* 00DC */ u8 isScrolling;
     u8 padDD[0x4BE3];
     /* 4CC0 */ s32 unk4CC0;
     u8 pad4CC4[0x1CC];
@@ -470,9 +470,9 @@ void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void ShopCardList_Draw(ShopCardList *self) {
-    if (self->unkDC != 0) {
+    if (self->isScrolling != 0) {
         if (((D9134Obj *)((u8 *)self + 0x4FF0))->vf1C() != 0) {
-            self->unkDC = 0;
+            self->isScrolling = 0;
         } else {
             u8 *q = ((u8 *)self);
             s32 i = 0;
@@ -552,7 +552,7 @@ extern "C" void ShopCardList_StartScroll(void *arg0) {
 #pragma cplusplus reset
 
 s32 ShopCardList_IsScrolling(ShopCardList *self) {
-    return self->unkDC;
+    return self->isScrolling;
 }
 
 s32 ShopCardList_ShowNextTeam(ShopCardList *self) {

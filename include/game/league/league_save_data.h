@@ -9,8 +9,8 @@ typedef struct LeagueSave {
     u8 pad0[0x38];
     /* 00038 */ s32 unk38;
     u8 pad3C[0x21828];
-    /* 21864 */ void *unk21864;
-    /* 21868 */ s32 unk21868;
+    /* 21864 */ void *savePort;
+    /* 21868 */ s32 result;
 } LeagueSave;
 
 #endif

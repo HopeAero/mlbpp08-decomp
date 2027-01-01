@@ -11,7 +11,7 @@ typedef struct CityMenu {
     /* 293C */ void *unk293C;
     /* 2940 */ void *unk2940;
     /* 2944 */ void *unk2944;
-    /* 2948 */ void *unk2948;
+    /* 2948 */ void *scrollBar;
     u8 pad294C[0xF4];
     /* 2A40 */ s32 unk2A40;
     /* 2A44 */ s32 unk2A44;

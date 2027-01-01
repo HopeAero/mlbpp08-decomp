@@ -34,7 +34,7 @@ typedef struct LifeAbilityHistoryMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ s32 unk2B98;
     u8 pad2B9C[0x58];
-    /* 2BF4 */ u32 unk2BF4;
+    /* 2BF4 */ u32 yearIndex;
     u8 pad2BF8[0x10];
     /* 2C08 */ void *unk2C08;
     u8 pad2C0C[0xB04];
@@ -248,9 +248,9 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(LifeAbilityHistoryMenu *self) {
     SeasonScreen_Build((u8 *)self);
     Screen_AddTitle((u8 *)self, 0xF7D, titleText_133F90);
     if (*(bool *)((u8 *)self + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
-        self->unk2BF4 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
+        self->yearIndex = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
-        self->unk2BF4 = Season_GetYearIndex() + 1;
+        self->yearIndex = Season_GetYearIndex() + 1;
     }
     for (i = 0, p = ((u8 *)self); i < *(u32 *)((u8 *)self + 0x2BF4); p += 4, i++) {
         *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);

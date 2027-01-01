@@ -388,10 +388,10 @@ extern "C" void SuccessDataMenu_Build(u8 *arg0) {
         SuccessDataMenu_PlaceMark(arg0, ((SuccessDataMenu *)arg0)->unk11C);
     }
     obj = CursorFrame_New((void *)((s32)((SuccessDataMenu *)arg0)->unk10C), 0);
-    ((SuccessDataMenu *)arg0)->unk118 = obj;
+    ((SuccessDataMenu *)arg0)->cursorFrame = obj;
     Pane_SetRoot(obj, 0);
-    CursorFrame_SetSize(((SuccessDataMenu *)arg0)->unk118, 69.0f, 45.0f);
-    CursorFrame_SetKind(((SuccessDataMenu *)arg0)->unk118, 0);
+    CursorFrame_SetSize(((SuccessDataMenu *)arg0)->cursorFrame, 69.0f, 45.0f);
+    CursorFrame_SetKind(((SuccessDataMenu *)arg0)->cursorFrame, 0);
     ((SuccessDataMenu *)arg0)->unk3C = 0;
     ((SuccessDataMenu *)arg0)->unk3E = 0;
     ((fn_1_1B9E18_cls *)arg0)->vf24();
@@ -468,7 +468,7 @@ extern "C" void SuccessDataMenu_DrawCursor(SuccessDataMenu *self) {
     if (self->unk11E != 0) {
         a = SuccessDataMenu_GetNameSpacing((u8 *)self);
         v = Layout_GetPlace(0x10BC, 0x400106C0);
-        Pane_SetPosXY(self->unk118, (f32)(v[0] + a * (s8)self->unk3C), (f32)v[1]);
+        Pane_SetPosXY(self->cursorFrame, (f32)(v[0] + a * (s8)self->unk3C), (f32)v[1]);
         show = 1;
     } else {
         show = 0;

@@ -56,9 +56,9 @@ typedef struct SeasonTurnMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ s32 unk2BA4;
     u8 pad2BA8[0x6C];
-    /* 2C14 */ s32 unk2C14;
+    /* 2C14 */ s32 helpTextId;
     u8 pad2C18[0x18];
-    /* 2C30 */ void *unk2C30;
+    /* 2C30 */ void *seasonOwnPartPanel;
     u8 pad2C34[0xC];
 } SeasonTurnMenu;
 
@@ -708,11 +708,11 @@ extern "C" void SeasonTurnMenu_InstallStepMethod(void *__restrict arg0, Unk43521
 /* Lets the player browse the move list and navigate its action buttons. */
 extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->unk2C30, 1);
+        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel, 1);
         SeasonTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->unk2C30, 0);
+        SeasonOwnPartPanel_Enter(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel, 0);
         SeasonTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
@@ -728,13 +728,13 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
     } else if (Input_IsAcceptPressed(0) != 0) {
         s32 r = ListCursor_GetIndex(arg0 + 0x2BA8);
         if (r == 0) {
-            SeasonOwnPartPanel_SaveOptions(((SeasonTurnMenu *)arg0)->unk2C30);
+            SeasonOwnPartPanel_SaveOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
             SeasonScreen_FinishWithSound(arg0, 1, 1);
         } else if (r == 1) {
             if (Menu_IsButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
-                SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->unk2C30);
+                SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
                 Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), 1);
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
             }
@@ -755,18 +755,18 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
 /* Updates the roster move buttons and handles a player card request. */
 extern "C" void SeasonTurnMenu_UpdateOptions(SeasonTurnMenu *self) {
     s32 v;
-    if (SeasonOwnPartPanel_IsReleased(self->unk2C30) != 0) {
+    if (SeasonOwnPartPanel_IsReleased(self->seasonOwnPartPanel) != 0) {
         ListCursor_SetIndex((u8 *)self + 0x2BA8, 0);
         SeasonTurnMenu_SetButtonFocus((u8 *)self, 1);
         return;
     }
-    if (SeasonOwnPartPanel_HasMoved(self->unk2C30) != 0) {
-        v = SeasonOwnPartPanel_IsUnchanged(self->unk2C30);
+    if (SeasonOwnPartPanel_HasMoved(self->seasonOwnPartPanel) != 0) {
+        v = SeasonOwnPartPanel_IsUnchanged(self->seasonOwnPartPanel);
         Menu_SetButtonDisabled(MenuButtonHolder_Access((u8 *)self + 0x2C24), v);
-        self->unk2C14 = SeasonOwnPartPanel_GetHelpTextId(self->unk2C30);
+        self->helpTextId = SeasonOwnPartPanel_GetHelpTextId(self->seasonOwnPartPanel);
     }
     if (Input_IsDataPressed(0) != 0) {
-        PlayerCard_ShowById((u8 *)self, SeasonOwnPartPanel_GetPlayerUnderCursor(self->unk2C30));
+        PlayerCard_ShowById((u8 *)self, SeasonOwnPartPanel_GetPlayerUnderCursor(self->seasonOwnPartPanel));
     } else if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay((u8 *)self);
     }

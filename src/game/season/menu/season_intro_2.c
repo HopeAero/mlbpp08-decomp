@@ -48,7 +48,7 @@ typedef struct SeasonIntro {
     u8 pad0[0x2B98];
     /* 2B98 */ void *unk2B98;
     /* 2B9C */ void *unk2B9C;
-    /* 2BA0 */ void *unk2BA0;
+    /* 2BA0 */ void *seasonMovingCharacter;
     /* 2BA4 */ void *unk2BA4;
     u8 pad2BA8[0x10];
     /* 2BB8 */ void *unk2BB8;
@@ -503,7 +503,7 @@ void SeasonIntro_BuildCharacters(SeasonIntro *self) {
     char *p = ((char *)self);
     s32 i = 0;
     for (; i < 8; i++) {
-        void *q = SeasonMovingCharacter_New(self->unk2BA0);
+        void *q = SeasonMovingCharacter_New(self->seasonMovingCharacter);
         *(void **)(p + 0x2BC0) = q;
         Pane_SetRoot(q, 0);
         SeasonCharacter_SetKindAndFace(q, (void *)i, 0);
@@ -679,7 +679,7 @@ extern "C" void SeasonIntro_ShowStartingFunds(void *self) {
 
 /* Restores the standard artwork state for the introduction panel. */
 extern "C" void SeasonIntro_ResetIntroPanelArtwork(SeasonIntro *self) {
-    Node_SetAlphaTree(self->unk2BA0, 1.0f);
+    Node_SetAlphaTree(self->seasonMovingCharacter, 1.0f);
 }
 
 /* Returns to the prior season report or continues to the next queued scene. */

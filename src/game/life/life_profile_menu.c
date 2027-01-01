@@ -37,7 +37,7 @@
 /* Life Profile Menu: 0x2D80 bytes. */
 typedef struct LifeProfileMenu {
     u8 pad0[0x2B98];
-    /* 2B98 */ void *unk2B98;
+    /* 2B98 */ void *lifePortrait;
     /* 2B9C */ u16 unk2B9C;
     /* 2B9E */ u16 unk2B9E;
     /* 2BA0 */ u16 unk2BA0;
@@ -49,9 +49,9 @@ typedef struct LifeProfileMenu {
     /* 2BAB */ u8 unk2BAB;
     /* 2BAC */ u8 unk2BAC;
     u8 pad2BAD[0x11F];
-    /* 2CCC */ void *unk2CCC;
+    /* 2CCC */ void *cursorFrame;
     u8 pad2CD0[0x18];
-    /* 2CE8 */ void *unk2CE8;
+    /* 2CE8 */ void *scrollListBase;
     u8 pad2CEC[0x94];
 } LifeProfileMenu;
 
@@ -505,7 +505,7 @@ extern "C" void LifeProfileMenu_BuildSheet(LifeProfileMenu *self) {
     Math_ClearVec4(buf1);
     Layout_LoadPoint(buf0, (s32)tbl[1], (s32)tbl[28]);
     Layout_LoadPoint(buf1, (s32)tbl[0], (s32)tbl[26]);
-    LifeProfileSheetHolder_Set((u8 *)self + 0x2D74, LifeProfileSheet_New(ScrollListBase_GetLayerNode(self->unk2CE8, 3), 0));
+    LifeProfileSheetHolder_Set((u8 *)self + 0x2D74, LifeProfileSheet_New(ScrollListBase_GetLayerNode(self->scrollListBase, 3), 0));
     Pane_SetRoot(LifeProfileSheetHolder_Get((u8 *)self + 0x2D74), 0);
     LifeProfileSheetHolder_Get((u8 *)self + 0x2D74)->v10(1);
 }
@@ -569,10 +569,10 @@ extern void CursorFrame_SetSize(void *, f32, f32);
 extern "C" void LifeProfileMenu_BuildCursor(u8 *arg0) {
     LifeProfileMenu *self = (LifeProfileMenu *)arg0;
     void *obj = CursorFrame_New((void *)Screen_GetLayer((u8 *)self, 0xD), 0);
-    self->unk2CCC = obj;
+    self->cursorFrame = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(self->unk2CCC, (u8 *)self + 0x2BB0);
-    CursorFrame_SetSize(self->unk2CCC, 65.0f, 45.0f);
+    Pane_SetPos(self->cursorFrame, (u8 *)self + 0x2BB0);
+    CursorFrame_SetSize(self->cursorFrame, 65.0f, 45.0f);
     (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(0);
 }
 #pragma cplusplus reset
@@ -582,7 +582,7 @@ extern "C" void LifeProfileMenu_BuildCursor(u8 *arg0) {
 extern "C" void LifeProfileMenu_PlaceCursor(u8 *arg0) {
     LifeProfileMenu *self = (LifeProfileMenu *)arg0;
     if (self->unk2BAC == 0) {
-        Pane_SetPos(self->unk2CCC, (f32 *)((u8 *)self + ListCursor_GetIndex((u8 *)self + 0x2BF4) * 16 + 0x2BB0));
+        Pane_SetPos(self->cursorFrame, (f32 *)((u8 *)self + ListCursor_GetIndex((u8 *)self + 0x2BF4) * 16 + 0x2BB0));
         (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(1);
     }
 }
@@ -631,8 +631,8 @@ extern s32 *LifeData_GetPastPlayer(void *, u8);
 /* Hides the face of the portrait before leaving. */
 void LifeProfileMenu_HideFace(void *arg0) {
     LifeProfileMenu *self = (LifeProfileMenu *)arg0;
-    if (LifePortrait_IsFaceReady(self->unk2B98) != 0) {
-        LifePortrait_SetFaceVisible(self->unk2B98, 0);
+    if (LifePortrait_IsFaceReady(self->lifePortrait) != 0) {
+        LifePortrait_SetFaceVisible(self->lifePortrait, 0);
     }
 }
 

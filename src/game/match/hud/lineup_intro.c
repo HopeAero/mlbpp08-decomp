@@ -24,7 +24,7 @@ typedef struct LineupIntro {
     /* 03C */ s32 unk3C;
     /* 040 */ s32 unk40;
     u8 pad44[0x2E0];
-    /* 324 */ void *unk324;
+    /* 324 */ void *seasonTeamCell;
     u8 pad328[0xA80];
     /* DA8 */ f32 unkDA8;
     /* DAC */ u8 *unkDAC;
@@ -484,7 +484,7 @@ extern "C" void LineupIntro_DrawTeam(char *arg0) {
     u8 *p = self->unkDAC;
     u8 id;
     if (Match_IsSeasonMode() != 0 || Match_IsLeagueMode() != 0 || Match_IsLifeMode() != 0) {
-        SeasonTeamCell_SetMatchTeam(self->unk324, p);
+        SeasonTeamCell_SetMatchTeam(self->seasonTeamCell, p);
         return;
     }
     id = *p;

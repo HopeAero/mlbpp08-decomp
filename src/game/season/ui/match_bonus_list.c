@@ -21,8 +21,8 @@
 typedef struct MatchBonusList {
     /* 000 */ void *vtable;
     u8 pad4[0xA70];
-    /* A74 */ void *unkA74;
-    /* A78 */ void *unkA78;
+    /* A74 */ void *bonusMarkEffect;
+    /* A78 */ void *bonusLevelFade;
     /* A7C */ s32 unkA7C;
     /* A80 */ s32 unkA80;
     /* A84 */ s32 unkA84;
@@ -394,7 +394,7 @@ void MatchBonusList_ShowLevelChanges(u8 *arg0) {
             if (MatchBonusRow_IsLevelDown((u8 *)*MatchBonusRowIter_Get(it))) {
                 flag = 1;
             }
-            BonusMarkEffect_AddMark(((MatchBonusList *)arg0)->unkA74, MatchBonusRow_GetVisibleMark((struct S6A5220 *)*MatchBonusRowIter_Get(it)), flag);
+            BonusMarkEffect_AddMark(((MatchBonusList *)arg0)->bonusMarkEffect, MatchBonusRow_GetVisibleMark((struct S6A5220 *)*MatchBonusRowIter_Get(it)), flag);
             a = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 0);
             b = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 1);
             if (a) {
@@ -434,8 +434,8 @@ extern "C" void MatchBonusList_AttachRows(u8 *arg0) {
 #pragma cplusplus reset
 
 void MatchBonusList_StartEffects(MatchBonusList *self) {
-    BonusMarkEffect_Start(self->unkA74);
-    BonusLevelFade_Start(self->unkA78);
+    BonusMarkEffect_Start(self->bonusMarkEffect);
+    BonusLevelFade_Start(self->bonusLevelFade);
 }
 
 extern void TabbedScrollList_Update(void *);
@@ -443,13 +443,13 @@ void MatchBonusList_Update(MatchBonusList *self) {
     if (MatchBonusRowList_GetSize((int *)((u8 *)self + 0x954)) == 0) {
         return;
     }
-    if (((s32 (*)(void *))BonusMarkEffect_IsActive)(self->unkA74) != 0) {
-        BonusMarkEffect_Update(self->unkA74);
+    if (((s32 (*)(void *))BonusMarkEffect_IsActive)(self->bonusMarkEffect) != 0) {
+        BonusMarkEffect_Update(self->bonusMarkEffect);
     }
-    if (BonusLevelFade_IsActive(self->unkA78) != 0) {
-        BonusLevelFade_Update(self->unkA78);
-    } else if (((s32 (*)(void *))BonusMarkEffect_IsActive)(self->unkA74) == 0
-               || BonusMarkEffect_IsPulsing(self->unkA74) != 0) {
+    if (BonusLevelFade_IsActive(self->bonusLevelFade) != 0) {
+        BonusLevelFade_Update(self->bonusLevelFade);
+    } else if (((s32 (*)(void *))BonusMarkEffect_IsActive)(self->bonusMarkEffect) == 0
+               || BonusMarkEffect_IsPulsing(self->bonusMarkEffect) != 0) {
         TabbedScrollList_Update(self);
     }
 }
