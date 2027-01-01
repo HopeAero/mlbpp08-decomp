@@ -6,18 +6,18 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 
 | Folder | What it is | Files |
 | --- | --- | ---: |
-| [`match`](#match) | The match: loading, set-up, scenes, result | 56 |
+| [`match`](#match) | The match: loading, set-up, scenes, result | 57 |
 | [`match/state`](#matchstate) | The match as each mode runs it | 11 |
 | [`match/at_bat`](#matchat_bat) | Batting and pitching: swing, contact, pitches, CPU decisions | 18 |
-| [`match/field`](#matchfield) | Ball physics, fielders, runners and plays | 23 |
+| [`match/field`](#matchfield) | Ball physics, fielders, runners and plays | 24 |
 | [`match/hud`](#matchhud) | What is drawn over the match | 52 |
 | [`match/menu`](#matchmenu) | Substitutions and line-up during the match | 13 |
 | [`anim`](#anim) | Movements of the players | 11 |
-| [`model`](#model) | Player models, looks and uniforms | 14 |
+| [`model`](#model) | Player models, looks and uniforms | 15 |
 | [`stadium`](#stadium) | Stadiums, crowd, sky, lights and fireworks | 39 |
-| [`arrange`](#arrange) | Arrange: own teams, names, logos, uniforms, line-ups | 32 |
+| [`arrange`](#arrange) | Arrange: own teams, names, logos, uniforms, line-ups | 33 |
 | [`edit`](#edit) | Player editor | 16 |
-| [`roster`](#roster) | Player data and player cards | 14 |
+| [`roster`](#roster) | Player data and player cards | 15 |
 | [`menu`](#menu) | Main menu and the menus before a match | 51 |
 | [`ui`](#ui) | Windows, lists, text and pictures that every screen uses | 50 |
 | [`system`](#system) | Mode loader, files, memory | 8 |
@@ -29,7 +29,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 11 |
 | [`practice`](#practice) | Practice mode | 13 |
 | [`home_run`](#home_run) | Home run mode | 6 |
-| [`success`](#success) | Success mode | 56 |
+| [`success`](#success) | Success mode | 57 |
 | [`life`](#life) | MLB Life mode | 151 |
 | [`league`](#league) | League mode: setup, schedule, tables, records and playoffs | 27 |
 | [`season`](#season) | Season mode: calendar, trades, contracts, growth | 72 |
@@ -78,9 +78,10 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`match_intro.c`](../src/game/match/match_intro.c) | `0x3206AC` | `MatchIntro`, `IntroBoard`, `EmptyVec` |
 | [`match_intro_camera.c`](../src/game/match/match_intro_camera.c) | `0x3230F0` | `MatchIntroCamera` |
 | [`match_heroes_and_sides.c`](../src/game/match/match_heroes_and_sides.c) | `0x323D7C` | `Match`, `SideChange`, `SuccessMatch`, `Screen`, `Bases` |
-| [`match_setup.c`](../src/game/match/match_setup.c) | `0x327B3C` | `Match`, `Injury`, `Lineup`, `Bases`, `ResultScene` |
+| [`rumble.c`](../src/game/match/rumble.c) | `0x327B3C` | `Input` |
+| [`match_setup.c`](../src/game/match/match_setup.c) | `0x327D84` | `Match`, `Injury`, `Lineup`, `Bases`, `ResultScene` |
 | [`result_scene.c`](../src/game/match/result_scene.c) | `0x32CC68` | `ResultScene`, `HeroModel`, `HomeRunMenu`, `HomeRunMode` |
-| [`injury_scene.c`](../src/game/match/injury_scene.c) | `0x3399E4` | `InjuryScene`, `CAMERA`, `Math` |
+| [`injury_scene.c`](../src/game/match/injury_scene.c) | `0x339924` | `InjuryScene`, `CAMERA`, `Math` |
 | [`walked_in_run_scene.c`](../src/game/match/walked_in_run_scene.c) | `0x4E24BC` | `SpareScene`, `WalkedInRunScene`, `Input`, `MenuBackgroundMotion`, `Match` |
 | [`record_scene.c`](../src/game/match/record_scene.c) | `0x52A67C` | `RecordScene` |
 | [`match_batted_ball_menu.c`](../src/game/match/match_batted_ball_menu.c) | `0x53899C` | `MatchBattedBallMenu`, `Replay` |
@@ -155,7 +156,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`play_scene.c`](../src/game/match/field/play_scene.c) | `0x377C64` | `PlayScene`, `Play`, `Fielder`, `Camera`, `Hud` |
 | [`umpire.c`](../src/game/match/field/umpire.c) | `0x3B636C` | `Umpire`, `Coach`, `Runner` |
 | [`fielder_plan.c`](../src/game/match/field/fielder_plan.c) | `0x3B7A7C` | `Fielder`, `Defense`, `CpuField` |
-| [`play.c`](../src/game/match/field/play.c) | `0x3D6688` | `Play`, `Injury`, `Defense`, `HomeRun`, `Runner` |
+| [`play.c`](../src/game/match/field/play.c) | `0x3D6688` | `Play`, `Injury`, `HomeRun`, `Practice`, `Bases` |
+| [`play_visibility.c`](../src/game/match/field/play_visibility.c) | `0x3DC5C8` | `Defense`, `Ball`, `Runner`, `Play`, `Fielder` |
 | [`play_result.c`](../src/game/match/field/play_result.c) | `0x3DD024` | `PlayTask`, `Play`, `Runner`, `Match`, `MAN` |
 | [`runner.c`](../src/game/match/field/runner.c) | `0x3DFC20` | `Runner`, `Bases`, `Play`, `Coach`, `Umpire` |
 | [`cpu_run.c`](../src/game/match/field/cpu_run.c) | `0x3EF10C` | `CpuRun` |
@@ -264,6 +266,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`model_detail.c`](../src/game/model/model_detail.c) | `0x156458` | `ModelDetail` |
 | [`uniform_painter.c`](../src/game/model/uniform_painter.c) | `0x1568C0` | `UniformCanvas`, `UniformPaintNode`, `UniformPainter`, `MotionClips` |
 | [`piece_textures.c`](../src/game/model/piece_textures.c) | `0x158E04` | `PieceTextures`, `TextureSwap`, `TextureHook` |
+| [`model_bones.c`](../src/game/model/model_bones.c) | `0x162D90` | `Model`, `BODY`, `SHOW`, `OPEN` |
 | [`model.c`](../src/game/model/model.c) | `0x166758` | `MenuBall`, `GEAR`, `Model`, `BatModel` |
 | [`model_2.c`](../src/game/model/model_2.c) | `0x166D88` | `Look`, `Model`, `PieceSet`, `BatModel`, `FieldBat` |
 | [`model_3.c`](../src/game/model/model_3.c) | `0x16FAE0` | `PlateBatterModel`, `PlateCatcherModel`, `BatModel`, `PlatePitcherModel`, `PlateUmpireModel` |
@@ -333,7 +336,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`fielder_select_menu.c`](../src/game/arrange/fielder_select_menu.c) | `0x2E088` | `FielderSelectMenu`, `ArrangeMenu`, `ArrangeRosterMenu`, `ArrangeSave`, `TeamCounts` |
 | [`pitcher_select_menu.c`](../src/game/arrange/pitcher_select_menu.c) | `0x32908` | `PitcherSelectMenu`, `ArrangeSearchMenu`, `ArrangeSearchFilterMenu`, `PositionBoard`, `ArrangeSearchNameMenu` |
 | [`save_team_menu.c`](../src/game/arrange/save_team_menu.c) | `0x34F04` | `SaveTeamMenu`, `SaveTeamRow`, `Math` |
-| [`edit_team.c`](../src/game/arrange/edit_team.c) | `0x362DC` | `EditTeam`, `SearchedPlayers` |
+| [`edit_team.c`](../src/game/arrange/edit_team.c) | `0x362DC` | `EditTeam` |
+| [`searched_players.c`](../src/game/arrange/searched_players.c) | `0x3A868` | `SearchedPlayers` |
 | [`team_strength.c`](../src/game/arrange/team_strength.c) | `0x3ABF8` | `StrengthTable`, `TeamStrength`, `SearchedPlayers`, `StrengthChart` |
 | [`strength_chart.c`](../src/game/arrange/strength_chart.c) | `0x3D4F8` | `StrengthChart`, `TeamStrengthMenu`, `Math`, `Layout` |
 | [`team_strength_menu.c`](../src/game/arrange/team_strength_menu.c) | `0x3E650` | `TeamStrengthMenu`, `CityMenu`, `TeamGrid`, `CityList` |
@@ -392,6 +396,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`player_pack.c`](../src/game/roster/player_pack.c) | `0x2B3758` | `PackedPlayer`, `ControlPanel`, `Player`, `CpuSub`, `ControllerNotice` |
 | [`player_table.c`](../src/game/roster/player_table.c) | `0x2E8C38` | `PlayerTable`, `IntroModels`, `MyDataSession`, `Roster`, `DisplayStyleMenu` |
 | [`player_list_sort.c`](../src/game/roster/player_list_sort.c) | `0x2EF2B8` | `PlayerList` |
+| [`game_data_tables.c`](../src/game/roster/game_data_tables.c) | `0x3397A4` | `GameData` |
 | [`packed_player.c`](../src/game/roster/packed_player.c) | `0x4E56A8` | `PackedPlayer`, `Player`, `CardAlbumMenu` |
 | [`player_ranking.c`](../src/game/roster/player_ranking.c) | `0x58A7FC` | `PlayerSearch`, `SearchCondition`, `PlayerRanking`, `ClubIdList`, `PlayerScoreEntry` |
 
@@ -577,7 +582,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`mii_3.c`](../src/game/mii/mii_3.c) | `0xDB484` | `MiiSlot`, `Match` |
 | [`mii.c`](../src/game/mii/mii.c) | `0xDBAA4` | `Mii`, `MiiHeadModel` |
 | [`mii_team.c`](../src/game/mii/mii_team.c) | `0xDD218` | `MiiTeam` |
-| [`mii_teams.c`](../src/game/mii/mii_teams.c) | `0x159878` | `MiiTeams`, `Model`, `BODY`, `SHOW`, `OPEN` |
+| [`mii_teams.c`](../src/game/mii/mii_teams.c) | `0x159878` | `MiiTeams` |
 
 ## replay
 
@@ -643,7 +648,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`home_run_points_screen.c`](../src/game/home_run/home_run_points_screen.c) | `0x333360` | `HomeRunPointsScreen` |
 | [`home_run_record_menu.c`](../src/game/home_run/home_run_record_menu.c) | `0x33353C` | `HomeRunRecordMenu`, `IS` |
 | [`home_run_mode.c`](../src/game/home_run/home_run_mode.c) | `0x337994` | `HomeRunMode`, `V10` |
-| [`home_run_stadium_menu.c`](../src/game/home_run/home_run_stadium_menu.c) | `0x339530` | `HomeRunStadiumMenu`, `HomeRunMode`, `GameData`, `InjuryScene` |
+| [`home_run_stadium_menu.c`](../src/game/home_run/home_run_stadium_menu.c) | `0x339530` | `HomeRunStadiumMenu`, `HomeRunMode` |
 
 ## success
 
@@ -676,7 +681,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`success.c`](../src/game/success/success.c) | `0x1F17E8` | `Success`, `SuccessMatch`, `MatchResult` |
 | [`success_mate_list.c`](../src/game/success/success_mate_list.c) | `0x1F43D4` | `SuccessMateList` |
 | [`success_mate_row.c`](../src/game/success/success_mate_row.c) | `0x1F58C0` | `SuccessMateRow`, `SuccessMate`, `SuccessPlayer` |
-| [`success_match.c`](../src/game/success/success_match.c) | `0x1F6D48` | `SuccessAbilityList`, `SuccessStatusPanel`, `SuccessMatch`, `SuccessPoints`, `SuccessNameEntry` |
+| [`success_name_entry.c`](../src/game/success/success_name_entry.c) | `0x1F6D48` | `SuccessPoints`, `SuccessNameEntry`, `NameScreen` |
+| [`success_match.c`](../src/game/success/success_match.c) | `0x1F7214` | `SuccessAbilityList`, `SuccessStatusPanel`, `SuccessMatch`, `SuccessFielderMenu`, `SuccessOrderMenu` |
 | [`success_status_panel.c`](../src/game/success/success_status_panel.c) | `0x1FB230` | `SuccessStatusPanel` |
 | [`success_ability_list.c`](../src/game/success/success_ability_list.c) | `0x1FCD38` | `SuccessAbilityList`, `Player`, `SuccessStatusPanel` |
 | [`success_ability_list_2.c`](../src/game/success/success_ability_list_2.c) | `0x1FFB94` | `SuccessAbilityList` |

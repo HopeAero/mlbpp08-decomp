@@ -121,9 +121,13 @@ game/arrange/save_team_menu.c:
 	.bss        start:0x00006F58 end:0x00006F68
 
 game/arrange/edit_team.c:
-	.text       start:0x000362DC end:0x0003ABC8
+	.text       start:0x000362DC end:0x0003A868
 	.data       start:0x00003970 end:0x00003980
-	.bss        start:0x00006F68 end:0x00007160
+	.bss        start:0x00006F68 end:0x00006F78
+
+game/arrange/searched_players.c:
+	.text       start:0x0003A868 end:0x0003ABC8
+	.bss        start:0x00006F78 end:0x00007160
 
 game/unsorted/text_0003ABC8.c:
 	.text       start:0x0003ABC8 end:0x0003ABF8
@@ -925,11 +929,16 @@ game/model/piece_textures.c:
 	.data       start:0x000258A0 end:0x00025938
 
 game/mii/mii_teams.c:
-	.text       start:0x00159878 end:0x00166758
+	.text       start:0x00159878 end:0x00162D90
+	.data       start:0x00025938 end:0x00025F70
+	.bss        start:0x00008A80 end:0x00008A88
+
+game/model/model_bones.c:
+	.text       start:0x00162D90 end:0x00166758
 	.ctors      start:0x00000070 end:0x00000074
 	.rodata     start:0x00012DB8 end:0x00012E10
-	.data       start:0x00025938 end:0x00025FC8
-	.bss        start:0x00008A80 end:0x00008DC0
+	.data       start:0x00025F70 end:0x00025FC8
+	.bss        start:0x00008A88 end:0x00008DC0
 
 game/model/model.c:
 	.text       start:0x00166758 end:0x00166D88
@@ -1285,11 +1294,17 @@ game/success/success_mate_row.c:
 	.rodata     start:0x00018508 end:0x00018550
 	.data       start:0x00053030 end:0x00053398
 
+game/success/success_name_entry.c:
+	.text       start:0x001F6D48 end:0x001F7214
+	.rodata     start:0x00018550 end:0x00018558
+	.data       start:0x00053398 end:0x000534D8
+	.bss        start:0x00009568 end:0x00009570
+
 game/success/success_match.c:
-	.text       start:0x001F6D48 end:0x001FB230
-	.rodata     start:0x00018550 end:0x00018588
-	.data       start:0x00053398 end:0x00053AF0
-	.bss        start:0x00009568 end:0x0000B930
+	.text       start:0x001F7214 end:0x001FB230
+	.rodata     start:0x00018558 end:0x00018588
+	.data       start:0x000534D8 end:0x00053AF0
+	.bss        start:0x00009570 end:0x0000B930
 
 game/success/success_status_panel.c:
 	.text       start:0x001FB230 end:0x001FCD38
@@ -2052,11 +2067,17 @@ game/match/match_heroes_and_sides.c:
 	.data       start:0x00125A78 end:0x00125AA0
 	.bss        start:0x00012010 end:0x00012018
 
+game/match/rumble.c:
+	.text       start:0x00327B3C end:0x00327D84
+	.rodata     start:0x000265D0 end:0x000265E8
+	.data       start:0x00125AA0 end:0x00125AC0
+	.bss        start:0x00012018 end:0x00012058
+
 game/match/match_setup.c:
-	.text       start:0x00327B3C end:0x0032CC68
-	.rodata     start:0x000265D0 end:0x00026600
-	.data       start:0x00125AA0 end:0x00125C38
-	.bss        start:0x00012018 end:0x00013450
+	.text       start:0x00327D84 end:0x0032CC68
+	.rodata     start:0x000265E8 end:0x00026600
+	.data       start:0x00125AC0 end:0x00125C38
+	.bss        start:0x00012058 end:0x00012080
 
 game/match/result_scene.c:
 	.text       start:0x0032CC68 end:0x0032DC50
@@ -2066,6 +2087,7 @@ game/match/result_scene.c:
 game/home_run/home_run_menu.c:
 	.text       start:0x0032DC50 end:0x00330F84
 	.rodata     start:0x00026778 end:0x00026820
+	.bss        start:0x00012080 end:0x00013420
 
 game/unsorted/text_00330F84.c:
 	.text       start:0x00330F84 end:0x00330FAC
@@ -2092,13 +2114,19 @@ game/home_run/home_run_mode.c:
 	.data       start:0x00126198 end:0x00126278
 
 game/home_run/home_run_stadium_menu.c:
-	.text       start:0x00339530 end:0x003399E4
+	.text       start:0x00339530 end:0x003397A4
 	.data       start:0x00126278 end:0x00126358
+	.bss        start:0x00013420 end:0x00013428
+
+game/roster/game_data_tables.c:
+	.text       start:0x003397A4 end:0x00339924
+	.bss        start:0x00013428 end:0x00013448
 
 game/match/injury_scene.c:
-	.text       start:0x003399E4 end:0x0033BB5C
+	.text       start:0x00339924 end:0x0033BB5C
 	.rodata     start:0x00026AF0 end:0x00026B78
 	.data       start:0x00126358 end:0x001263C0
+	.bss        start:0x00013448 end:0x00013450
 
 game/match/field/fielder_motion.c:
 	.text       start:0x0033BB5C end:0x0034981C
@@ -2163,15 +2191,11 @@ game/match/field/play_calls.c:
 	.data       start:0x001275F8 end:0x00127678
 
 game/match/field/play_scene.c:
-	.text       start:0x00377C64 end:0x003880DC
+	.text       start:0x00377C64 end:0x003880E8
+	.ctors      start:0x000000D4 end:0x000000D8
 	.rodata     start:0x00027900 end:0x00027BE0
 	.data       start:0x00127678 end:0x00127F78
-	.bss        start:0x00013548 end:0x00013590
-
-game/unsorted/text_003880DC.c:
-	.text       start:0x003880DC end:0x003880E8
-	.ctors      start:0x000000D4 end:0x000000D8
-	.bss        start:0x00013590 end:0x000135C8
+	.bss        start:0x00013548 end:0x000135C8
 
 game/league/league_team_menus.c:
 	.text       start:0x003880E8 end:0x0038C804
@@ -2330,10 +2354,16 @@ game/anim/motion.c:
 	.data       start:0x0012D9E0 end:0x00131870
 
 game/match/field/play.c:
-	.text       start:0x003D6688 end:0x003DD024
-	.rodata     start:0x000289F8 end:0x00028AC8
-	.data       start:0x00131870 end:0x00131CC8
-	.bss        start:0x00013640 end:0x00013658
+	.text       start:0x003D6688 end:0x003DC5C8
+	.rodata     start:0x000289F8 end:0x00028AC0
+	.data       start:0x00131870 end:0x00131A28
+	.bss        start:0x00013640 end:0x00013648
+
+game/match/field/play_visibility.c:
+	.text       start:0x003DC5C8 end:0x003DD024
+	.rodata     start:0x00028AC0 end:0x00028AC8
+	.data       start:0x00131A28 end:0x00131CC8
+	.bss        start:0x00013648 end:0x00013658
 
 game/match/field/play_result.c:
 	.text       start:0x003DD024 end:0x003DFC20

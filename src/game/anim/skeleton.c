@@ -2,7 +2,7 @@
 extern const f32 s_boneParent[];
 typedef struct Spot1756E0 {
     f32 x, y, z, w;
-} Spot1756E0;
+} __attribute__((aligned(16))) Spot1756E0;
 Spot1756E0 lbl_1_bss_8DC0[19];
 /* Runs when the game loads: the resting place of the 19 bones. */
 void Skeleton_InitRestPlaces(void) {

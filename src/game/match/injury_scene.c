@@ -1,10 +1,11 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x00339924 to 0x0033BB5C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/field/field_play.h"
 #include "game/types.h"
 #include "game/match/types.h"
 #include "engine/2d/update_task.h"
+#include "engine/system/task.h"
 #include "engine/memory.h"
 #include "game/match/bench_players.h"
 #include "game/match/field/runner.h"
@@ -34,12 +35,12 @@ void *InjuryScene_Create(void *, void *);
 #endif
 extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
-extern void *gInjuryScene[];
+void *gInjuryScene[1];
+u8 lbl_1_bss_1344C;
 extern void FileList_AddFile(void *, s32);
 
 extern void *Ballpark_GetStadium(void);
 extern void Model_SetRotation(void *, void *);
-
 
 extern FieldPlay *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
@@ -80,7 +81,6 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-
 #pragma use_lmw_stmw on
 
 #pragma opt_strength_reduction off
@@ -89,6 +89,35 @@ void Math_CopyMatrix_33BAD8(Blk30_33BAD8 *arg0, const Blk30_33BAD8 *arg1);
 
 #pragma dont_inline on
 
+#pragma dont_inline reset
+
+#pragma dont_inline on
+/* Opens the scene of an injury, if it is not open yet. */
+void *InjuryScene_Open(void *arg0, void *arg1) {
+    void *p;
+    if (gInjuryScene[0] != 0) {
+        return gInjuryScene[0];
+    }
+    p = Memory_New(0x1BB0);
+    if (p != 0) {
+        p = InjuryScene_Create(p, arg1);
+    }
+    if (p != 0) {
+        p = Task_Start(p, arg0, -1);
+    }
+    gInjuryScene[0] = p;
+    return p;
+}
+
+/* Closes that scene. */
+void InjuryScene_Close(void) {
+    if (gInjuryScene[0] != 0) {
+        if (gInjuryScene[0] != 0) {
+            Task_Kill(gInjuryScene[0]);
+            gInjuryScene[0] = 0;
+        }
+    }
+}
 #pragma dont_inline reset
 
 extern void *FieldScene_Create(void *, s32);
@@ -435,7 +464,6 @@ void InjuryScene_ShowWholeField(void *arg0) {
     self->frame = 0;
     self->frames = 180;
 }
-extern u8 lbl_1_bss_1344C;
 extern void SceneMan_Dress(void *, s32, void *, void *);
 extern void SceneMan_StartClip(void *, s32, s32, s32);
 extern void SceneMan_Update(void *);

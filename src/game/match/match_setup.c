@@ -1,4 +1,4 @@
-/* Functions from 0x002DEA34 to 0x00330F84 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x00327D84 to 0x0032CC68 of ovl_main. */
 #include "common.h"
 #include "game/roster/player.h"
 #include "game/match/match_state.h"
@@ -34,24 +34,12 @@
 extern s32 Lineup_IsRealPitcherIn(u8 *);
 
 typedef struct { u8 a[13]; u8 m[4][9]; u8 b[14]; } Clr32C940;
-static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-}
-#pragma cplusplus on
-typedef void (Base302304::*BaseFn302304)();
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
+
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
-#pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
-#pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern u32 lbl_1_bss_12084[];
 #pragma cplusplus on
 class Cam3232C4;
 typedef void (Cam3232C4::*Cam3232C4Fn)();
@@ -62,61 +50,16 @@ public:
     s32 frameCount;
     Cam3232C4Fn update;
 };
-typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
-static inline void Copy124278(V12D *d, V12D *s) {
-    s32 a = s->a, b = s->b, c = s->c;
-    d->a = a;
-    d->b = b;
-    d->c = c;
-}
-static inline void Set2F8534(V16D *d, V12D v) {
-    d->a = v.a;
-    d->b = v.b;
-    d->c = v.c;
-}
-/* A pointer to a member function as the compiler lays it out, and one step of a scene's step table. */
-static inline void V16D_set(V16D *d, const V12D *s) {
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
-}
+
 #pragma cplusplus on
-typedef void (Cls302040::*Pmf302040)();
 #pragma push
 #pragma always_inline on
-struct Pmf16_302040 {
-    Pmf302040 fn;
-    s32 pad;
-    inline Pmf16_302040(const Pmf302040 &f) : fn(f) {}
-    inline void set(const Pmf302040 &f) { fn = f; }
-};
-struct PmfWrap302040 {
-    Pmf302040 fn;
-    inline PmfWrap302040(const Pmf302040 &f) : fn(f) {}
-};
 #pragma pop
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void *ModelNode_Init(void *obj);
-static inline void *NewModel315FE8(void) {
-    void *p = Memory_New(0x110);
-    if (p != 0) {
-        p = ModelNode_Init(p);
-    }
-    return p;
-}
-#pragma cplusplus reset
-#pragma cplusplus on
-inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
-    o[0] = a;
-    o[1] = b;
-    o[2] = c;
-    o[3] = d;
-}
-#pragma cplusplus reset
+
 extern u8 gMem1Heap[];
 extern void *lbl_1_data_125BF8[];
 extern void Match_ClearAll(void);
@@ -124,262 +67,37 @@ extern void *ResultScene_Create(u8 *);
 extern void *FieldScene_Create(void *, s32);
 #pragma cplusplus on
 #define VT327B3C_DEFINED
-class Vt327B3C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual s32 v14(s32);
-    virtual s32 v18(s32); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(void *);
-};
-extern "C" Vt327B3C *PadManager_GetRemote(void *, s32);
 #pragma cplusplus reset
 extern u8 Player_GetBattingSide(void *);
 extern s32 Match_IsPracticeMode(void);
 void Match_SetEndPlace(void);
-extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
-extern __declspec(section ".data") u32 lbl_1_bss_11F14;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F0C;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE0;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EDC;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F18;
-extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
-extern __declspec(section ".data") s32 lbl_1_bss_11F00;
-extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
-extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
-extern "C" int Traits_Destroy(void *, int);
-struct Inner2ED15C {
-    u8 pad[0xE4];
-    inline ~Inner2ED15C() {
-        Traits_Destroy((u8 *)this + 0x7C, -1);
-    }
-};
-struct Outer2ED15C {
-    u8 pad[0x24];
-    Inner2ED15C a;
-    Inner2ED15C b;
-    Inner2ED15C c;
-    Inner2ED15C d;
-    inline ~Outer2ED15C() {}
-    static void operator delete(void *p) {
-        Memory_Delete(p);
-    }
-};
 #pragma always_inline reset
 #pragma cplusplus reset
 extern u8 *gMatch;
 void Ballpark_ChangeWind(void *, s32);
 int fn_1_329AD8(void);
-extern s8 Traits_HasSprayHitter(u8 *);
-extern s8 Traits_HasOppositeField(u8 *);
-static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
-        return 1;
-    }
-    return 0;
-}
-static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
-        return 1;
-    }
-    return 0;
-}
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
 
 #pragma cplusplus reset
 
-#pragma pool_data on
-
-#pragma pool_data reset
-
-static inline s32 Digits2E15DC(s32 x) {
-    return (x / 10 >= 1) + 1;
-}
-
-#pragma cplusplus on
-#pragma optimize_for_size on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size reset
 #pragma cplusplus reset
 
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma peephole off
-
-#pragma peephole reset
-
-#pragma peephole off
-
-#pragma peephole reset
-
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
 
 extern s8 *gGameState;
 
-#pragma cplusplus on
-extern "C" Vt2F172C *PadManager_GetMergedPad(void *, s32);
-
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
 #pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void* gInjuryScene[];
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
 
 extern void Match_EndBatterTurn();
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
 extern void* lbl_1_bss_12078[];
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 void ResultScene_Close(void);
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma dont_inline on
 
@@ -395,51 +113,12 @@ extern u8 Injury_IsBatterInjured(void);
 
 #pragma dont_inline on
 
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma use_lmw_stmw on
-#pragma optimization_level 2
-
-#pragma optimization_level reset
-#pragma use_lmw_stmw reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
 extern void ResultScene_Release(void *arg0);
 extern s32 FieldScene_CreateNodes(void *, s32);
-u32 lbl_1_bss_12028[12];
-void * lbl_1_bss_12078[2];
-u8 lbl_1_bss_12080;
-u32 lbl_1_bss_12084[1255];
-u32 gHomeRunMode[2];
-u32 lbl_1_bss_13434[2];
-#pragma use_lmw_stmw on
-#pragma pool_data on
 
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
+void * lbl_1_bss_12078[2];
 
 extern u8 *gAtBat;
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 extern "C" void Match_ResumeFromPause(void);
@@ -452,69 +131,15 @@ extern "C" void Match_ResumeFromPause(void);
 #pragma dont_inline reset
 #pragma scheduling reset
 
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 
 #pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma scheduling on
@@ -524,80 +149,8 @@ extern "C" void Match_ResumeFromPause(void);
 
 #pragma dont_inline on
 
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma optimization_level 2
-
-#pragma optimization_level reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
 extern void Match_RefreshFielders(void);
 
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
@@ -621,18 +174,6 @@ extern void Match_RefreshFielders(void);
 #pragma pop
 #pragma cplusplus reset
 
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
 #pragma cplusplus on
 
 #pragma cplusplus on
@@ -645,109 +186,12 @@ extern void Match_RefreshFielders(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-typedef void (Obj3032BC::*Pmf3032BC)();
-#pragma cplusplus reset
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma dont_inline off
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma dont_inline reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" {
-}
-
-extern "C" {
-}
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
-#pragma cplusplus on
-extern "C" {
-}
-
-extern "C" {
-}
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma dont_inline off
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma cplusplus on
 #pragma push
 #pragma scheduling off
 
 #pragma pop
 #pragma cplusplus reset
 
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
 #pragma cplusplus on
 extern "C" {
 #pragma cplusplus on
@@ -757,19 +201,6 @@ extern "C" {
 #pragma cplusplus reset
 }
 #pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma cplusplus on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 #pragma push
@@ -779,56 +210,12 @@ extern "C" {
 #pragma pop
 #pragma cplusplus reset
 
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-
-#pragma cplusplus on
-typedef void (Base30C208::*BaseFn30C208)();
-#pragma cplusplus reset
-
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pop
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma pool_data on
-
-#pragma pool_data reset
-
-#pragma cplusplus on
-#pragma pool_data on
-
-#pragma pool_data reset
-#pragma cplusplus reset
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
 
 extern s32 Bases_CountScoringAtPitch(void);
 
@@ -839,29 +226,9 @@ extern s32 Bases_CountScoringAtPitch(void);
 
 #pragma pop
 
-#pragma function_align 4
-
-#pragma function_align reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
 #pragma fp_contract off
 
 #pragma fp_contract on
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 
 extern s32 Rand_Range(s32);
 
@@ -886,10 +253,6 @@ extern s32 Rand_Range(s32);
 
 #pragma cplusplus on
 
-#pragma cplusplus reset
-
-#pragma cplusplus on
-static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1] = y; v[2] = z; v[3] = w; return v; }
 #pragma dont_inline off
 #pragma inline_depth(smart)
 
@@ -898,45 +261,12 @@ static inline f32 *Set3168CC(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0] = x; v[1
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-
-#pragma dont_inline off
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 extern void *gField;
 
-static inline void SetResA31A354(ResObj31A354 *self, u32 i, void *res) {
-    self->res[i].a = res;
-}
-static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
-    self->res[i].b = res;
-}
 #pragma push
 #pragma dont_inline off
 
 #pragma pop
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
 
 #pragma cplusplus reset
 
@@ -944,129 +274,20 @@ static inline void SetResB31A354(ResObj31A354 *self, u32 i, void *res) {
 
 #pragma use_lmw_stmw on
 
-#pragma cplusplus on
-
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 extern void Announcer_CallSituation(void);
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
 extern void Ballpark_SetTimeOfDay(void *, u32, u32, void *);
 
-#pragma dont_inline off
-static inline void Init3241D4(void) {
-    s32 i;
-    ((MatchState *)gMatch)->unk1E = 0;
-    ((MatchState *)gMatch)->unk1F = 0;
-    for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
-    }
-}
-
-#pragma dont_inline reset
-#pragma dont_inline off
-static inline void Init324300(void) {
-    s32 i;
-    ((MatchState *)gMatch)->unk1E = 0;
-    ((MatchState *)gMatch)->unk1F = 0;
-    for (i = 0; i < 5; i++) {
-        gMatch[0x3E + i] = 0xFF;
-        gMatch[0x43 + i] = 0;
-        gMatch[0x48 + i] = 0xFF;
-    }
-}
-
-#pragma dont_inline reset
 void Match_AssignSides(void); 
 
 #pragma cplusplus on
 #ifndef VT327B3C_DEFINED
-class Vt327B3C {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(void *);
-};
 #endif
-extern "C" Vt327B3C *PadManager_GetGcPad(void *, s32);
-extern "C" void fn_80010CB8(void *, s32);
-extern "C" s32 fn_1_17C268(void);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-
-struct RumbleState { s32 a; f32 b; s32 c; f32 d; };
-extern RumbleState lbl_1_bss_12018[];
-struct RumbleEntry { s32 value; void *state; };
-RumbleEntry lbl_1_data_125AA0[4] = {
-    { 0, lbl_1_bss_12018 }, { 0, lbl_1_bss_12028 }, { 0, 0 }, { 0, 0 }
-};
-
-/* Makes the controller of a side shake, if the vibration is on. */
-extern "C" void Input_StartRumble(u8 arg0, s32 arg1, u8 arg2, u8 arg3) {
-
-    extern s8 *gGameState;
-    if (arg3 == fn_1_17C268()) {
-        if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[0] + 0x890) + 2) == 0) {
-            return;
-        }
-        if ((((MatchState *)gMatch)->teams[0])[4] == 1) {
-            return;
-        }
-    } else {
-        if (*(s8 *)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890) + 2) == 0) {
-            return;
-        }
-        if ((((MatchState *)gMatch)->teams[1])[4] == 1) {
-            return;
-        }
-    }
-    if (*(u8 *)(gGameState + 0xE) == 2) {
-        return;
-    }
-    if (((MatchState *)gMatch)->unk88 == 1) {
-        return;
-    }
-    f32 duration = arg2;
-    lbl_1_bss_12018[arg3].a = duration * (arg0 / 255.0f);
-    lbl_1_bss_12018[arg3].b = 1.0f;
-    lbl_1_bss_12018[arg3].c = 0;
-    lbl_1_bss_12018[arg3].d = 0.0f;
-    fn_80010CB8(PadManager_GetMergedPad(Engine_GetPad(), arg3), 1);
-    switch (*(u8 *)(gGameState + arg3 + 0x2B8)) {
-    case 3:
-        PadManager_GetGcPad(Engine_GetPad(), arg3)->v60((u8 *)&lbl_1_data_125AA0[arg3]);
-        break;
-    case 2:
-        break;
-    default:
-        PadManager_GetRemote(Engine_GetPad(), arg3)->v60((u8 *)&lbl_1_data_125AA0[arg3]);
-        break;
-    }
-}
-
-/* Makes the controller shake with the bat. */
-extern "C" void Input_StartSwingRumble(u8 arg0, f32 arg1, f32 arg2) {
-    extern s8 *gGameState;
-    if (*(u8 *)(gGameState + 0xE) == 0 && (((MatchState *)gMatch)->teams[0])[4] == 1) {
-        return;
-    }
-    Input_StartRumble(255.0f * arg1, 0, arg2, arg0);
-}
 
 /* Tells whether a starter of either team is injured and still in the match. */
 extern "C" u8 Injury_FindInTeams(void) {
@@ -1446,10 +667,6 @@ BOOL Injury_CanFielderBeHurt(u32 arg0) {
     return result;
 }
 
-static inline u8 *GetTableEntry328CA4(u8 *table, s32 index) {
-    return table + index * 6;
-}
-
 #pragma dont_inline off
 typedef struct { u8 id; u8 kind; u8 pad[4]; } Entry328CA4;
 typedef struct { u8 pad0[8]; Entry328CA4 e[40]; } Table328CA4;
@@ -1590,9 +807,11 @@ typedef struct { u8 v[3]; } A3292C8;
 typedef struct { u8 v[4]; } B3292C8;
 __declspec(section ".rodata") static B3292C8 lbl_1_rodata_265EC = { { 9, 1, 3, 6 } };
 __declspec(section ".rodata") static A3292C8 lbl_1_rodata_265F0 = { { 15, 10, 5 } };
+#pragma force_active on
 __declspec(section ".rodata") static u8 lbl_1_rodata_265F4[12] = {
     0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0
 };
+#pragma force_active reset
 #pragma legacy_struct_alignment on
 #define G gMatch
 #define CFG ((u8 *)gGameState)
@@ -2766,12 +1985,7 @@ static inline u8 Clamp32BF94(u8 v, u8 lo, u8 hi) {
     }
     return v;
 }
-static inline s32 Get32BF94(u8 *p, s32 v) {
-    if (v != 0) {
-        v = p[Clamp32BF94(v, 1, 9) + 0x62];
-    }
-    return v;
-}
+
 /* Tells how good a player is at his other positions: 1 poor, 2 fair, 3 good. */
 u8 Player_GetSubPositionGrade(u8 *arg0) {
     u8 a;
@@ -3137,11 +2351,3 @@ void *lbl_1_data_125BF8[16] = {
     (void *)ResultScene_Release, (void *)FieldScene_CreateNodes, (void *)FieldScene_CreateCamera, (void *)FieldScene_CreateLights, (void *)ResultScene_Build,
     (void *)ResultScene_RequestFiles, (void *)FieldScene_WaitFiles, (void *)ResultScene_Update, (void *)FieldScene_UpdateLeave, 0
 };
-void * gInjuryScene[1];
-u8 lbl_1_bss_1344C;
-
-#pragma cplusplus on
-RumbleState lbl_1_bss_12018[1];
-#pragma cplusplus reset
-u32 lbl_1_bss_13428[3];
-u32 lbl_1_bss_1343C[3];

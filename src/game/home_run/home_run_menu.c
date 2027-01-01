@@ -102,7 +102,12 @@ extern s32 Match_IsLifeMode(void);
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
-extern u8 lbl_1_bss_12084[];
+#pragma cplusplus on
+extern "C" {
+u8 lbl_1_bss_12080;
+u8 lbl_1_bss_12084[0x139A]; /* the records of the home run mode, packed to be saved */
+}
+#pragma cplusplus reset
 #pragma cplusplus on
 class V330554 { public: virtual void v08(); virtual void v0C(); virtual void v10(int); };
 #pragma cplusplus reset
@@ -349,14 +354,6 @@ extern s8 *gGameState;
 
 #pragma dont_inline on
 
-static V16E s_2F3554_dst[7];
-static V12D s_2F3554_src0;
-static V12D s_2F3554_src1;
-static V12D s_2F3554_src2;
-static V12D s_2F3554_src3;
-static V12D s_2F3554_src4;
-static V12D s_2F3554_src5;
-static V12D s_2F3554_src6;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -365,14 +362,6 @@ static V12D s_2F3554_src6;
 
 #pragma dont_inline reset
 
-static V16E s_2F391C_dst[7];
-static V12D s_2F391C_src0;
-static V12D s_2F391C_src1;
-static V12D s_2F391C_src2;
-static V12D s_2F391C_src3;
-static V12D s_2F391C_src4;
-static V12D s_2F391C_src5;
-static V12D s_2F391C_src6;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -425,13 +414,6 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma use_lmw_stmw reset
 
-static V16E s_2F63B4_dst[6];
-static V12D s_2F63B4_src0;
-static V12D s_2F63B4_src1;
-static V12D s_2F63B4_src2;
-static V12D s_2F63B4_src3;
-static V12D s_2F63B4_src4;
-static V12D s_2F63B4_src5;
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -485,38 +467,6 @@ static V12D s_2F63B4_src5;
 
 #pragma pool_data reset
 
-static V16E s_2F8534_dst[31];
-static V12D s_2F8534_src0;
-static V12D s_2F8534_src1;
-static V12D s_2F8534_src2;
-static V12D s_2F8534_src3;
-static V12D s_2F8534_src4;
-static V12D s_2F8534_src5;
-static V12D s_2F8534_src6;
-static V12D s_2F8534_src7;
-static V12D s_2F8534_src8;
-static V12D s_2F8534_src9;
-static V12D s_2F8534_src10;
-static V12D s_2F8534_src11;
-static V12D s_2F8534_src12;
-static V12D s_2F8534_src13;
-static V12D s_2F8534_src14;
-static V12D s_2F8534_src15;
-static V12D s_2F8534_src16;
-static V12D s_2F8534_src17;
-static V12D s_2F8534_src18;
-static V12D s_2F8534_src19;
-static V12D s_2F8534_src20;
-static V12D s_2F8534_src21;
-static V12D s_2F8534_src22;
-static V12D s_2F8534_src23;
-static V12D s_2F8534_src24;
-static V12D s_2F8534_src25;
-static V12D s_2F8534_src26;
-static V12D s_2F8534_src27;
-static V12D s_2F8534_src28;
-static V12D s_2F8534_src29;
-static V12D s_2F8534_src30;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -1985,7 +1935,6 @@ extern "C" void HomeRunMenu_BuildStep(V32FBDC *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_bss_12080;
 void fn_1_32FC68(u8 arg0) {
     lbl_1_bss_12080 = arg0;
 }
@@ -2368,19 +2317,4 @@ extern "C" void HomeRunMenu_ShadeOptions(u8 *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-static V16E s_2F391C_dst[7] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2F391C_src0 = { 0, -1, 1 };
-static V12D s_2F391C_src1 = { 0, -1, 1 };
-static V12D s_2F391C_src2 = { 0, -1, 1 };
-static V12D s_2F391C_src3 = { 0, -1, 1 };
-static V12D s_2F391C_src4 = { 0, -1, 1 };
-static V12D s_2F391C_src5 = { 0, -1, 1 };
-static V12D s_2F391C_src6 = { 0, -1, 1 };
-V16E s_2F63B4_dst[6] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-V12D s_2F63B4_src0 = { 0, -1, 1 };
-V12D s_2F63B4_src1 = { 0, -1, 1 };
-V12D s_2F63B4_src2 = { 0, -1, 1 };
-V12D s_2F63B4_src3 = { 0, -1, 1 };
-V12D s_2F63B4_src4 = { 0, -1, 1 };
-V12D s_2F63B4_src5 = { 0, -1, 1 };
 extern s32 Season_IsAllStarDay(void *);

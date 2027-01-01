@@ -1,4 +1,4 @@
-/* Functions from 0x00330FAC to 0x003880DC of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x00377C64 to 0x003880E8 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_team.h"
@@ -276,7 +276,25 @@ struct VObj388020 {
     virtual s32 vf38();
 };
 #pragma cplusplus reset
-extern u8 lbl_1_bss_13548[4];
+#pragma cplusplus on
+extern "C" {
+void fn_1_2BDF98(void *);
+/* A 3x4 matrix that prepares itself when the game loads. */
+struct ViewMatrix {
+    f32 m[3][4];
+    ViewMatrix() { fn_1_2BDF98(this); }
+};
+u8 lbl_1_bss_13548;     /* 1 + the fielder who has the ball in his glove, or 0 */
+void *gPlayScene[1];
+s32 lbl_1_bss_13550;    /* nothing reads it */
+s32 lbl_1_bss_13554;
+/* How the camera sees, kept by Camera_SaveProjection. */
+f32 lbl_1_bss_13558[8]; /* the projection; 7 values are used */
+f32 lbl_1_bss_13578[6]; /* the viewport */
+ViewMatrix lbl_1_bss_13590;
+u32 lbl_1_bss_135C0[2]; /* a list of dust with nothing in it */
+}
+#pragma cplusplus reset
 s32 PlayScene_IsFielderVisible(void *, u8);
 
 void* Hud_HidePlayerName(void);
@@ -623,7 +641,6 @@ extern void Play_FadeOutCallText(void *);
 extern void Play_HideCallText(void *);
 typedef void (*Step377C64)(void);
 void (*gCallTextSteps[5])(void) = {(Step377C64)Play_StartCallText, (Step377C64)Play_FadeInCallText, (Step377C64)Play_HoldCallText, (Step377C64)Play_FadeOutCallText, (Step377C64)Play_HideCallText};
-extern void *gPlayScene[];
 extern void *lbl_1_data_127A64[];
 extern u8 Practice_GetUniformClash(void);
 extern s32 Team_HasOwnUniform(u8 *);
@@ -729,7 +746,7 @@ void *PlayScene_Create(void *arg0, s32 mode) {
     self->obj98[8] = 0;
     self->obj98[9] = 0;
     self->obj98[10] = 0;
-    lbl_1_bss_13548[0] = 0;
+    lbl_1_bss_13548 = 0;
     self->unk3C = gGameState[0x12];
     self->unk88 = 0;
     self->unk150 = 0;
@@ -2839,7 +2856,6 @@ void PlayScene_UpdateUmpireMotion(void *arg0, u8 arg1) {
         Anim_UpdateBlend(fn_1_B9BD0(self->objE0[arg1]), 0);
     }
 }
-extern s32 lbl_1_bss_13554;
 extern void FieldModel_AddMotion(void *, s32, s32, s32);
 extern void Model_GetBoneTransform(void *, void *, s32);
 extern s32 Runner_IsInPlay(s32);
@@ -5318,7 +5334,7 @@ extern "C" void PlayScene_UpdateBallInHand(u8 *arg0) {
             }
             break;
         case 4:
-            if (lbl_1_bss_13548[0] == i + 1) {
+            if (lbl_1_bss_13548 == i + 1) {
                 holder = i;
             }
             break;
@@ -5351,7 +5367,7 @@ extern "C" void PlayScene_UpdateBallInHand(u8 *arg0) {
 
 /* Notes that a jumping or diving fielder has the ball in his glove. */
 void PlayScene_MarkBallInGlove(void *arg0, s32 arg1) {
-    lbl_1_bss_13548[0] = arg1 + 1;
+    lbl_1_bss_13548 = arg1 + 1;
 }
 
 #pragma dont_inline reset
@@ -5360,7 +5376,7 @@ void PlayScene_MarkBallInGlove(void *arg0, s32 arg1) {
 void PlayScene_ClearBallInGlove(void);
 /* Notes that no jumping fielder has the ball yet. */
 void PlayScene_ClearBallInGlove(void) {
-    lbl_1_bss_13548[0] = 0;
+    lbl_1_bss_13548 = 0;
 }
 /* Gives the frame at which the ball leaves the hand in each throwing motion. */
 f32 Anim_GetThrowReleaseFrame(s32 arg0) {
@@ -7319,7 +7335,7 @@ void Math_SplitThreeDigits(u16 arg0, u16 *arg1, u16 *arg2, u16 *arg3) {
 /* Works out where a point falls on the screen, also when it is behind the camera. */
 void Camera_ProjectForArrow(f32 *arg0, f32 *arg1, f32 x, f32 y, f32 z) {
     f32 sz;
-    Gfx_Project(x, y, z, lbl_1_bss_13548 + 0x48, lbl_1_bss_13548 + 0x10, lbl_1_bss_13548 + 0x30, arg0, arg1, &sz);
+    Gfx_Project(x, y, z, lbl_1_bss_13590.m, lbl_1_bss_13558, lbl_1_bss_13578, arg0, arg1, &sz);
     if (sz > 1.0f) {
         f32 x0 = *arg0;
         f32 s = -1.0f;
@@ -7331,7 +7347,7 @@ void Camera_ProjectForArrow(f32 *arg0, f32 *arg1, f32 x, f32 y, f32 z) {
 
 /* Works out where a point of the field falls on the screen. */
 void Camera_ProjectToScreen(const f32 *arg0, f32 *arg1) {
-    Gfx_Project(arg0[0], arg0[1], arg0[2], lbl_1_bss_13548 + 0x48, lbl_1_bss_13548 + 0x10, lbl_1_bss_13548 + 0x30, &arg1[0], &arg1[1], &arg1[2]);
+    Gfx_Project(arg0[0], arg0[1], arg0[2], lbl_1_bss_13590.m, lbl_1_bss_13558, lbl_1_bss_13578, &arg1[0], &arg1[1], &arg1[2]);
     arg1[0] -= 6.0f;
 }
 
@@ -7341,13 +7357,12 @@ extern void *Camera_GetViewMatrix(u8 *arg0);
 #pragma opt_propagation off
 /* Keeps how a camera sees, to know later where things fall on the screen. */
 void Camera_SaveProjection(u8 *arg0) {
-    const u8 *p = lbl_1_bss_13548;
     ((FieldPlay *)gField)->unk1E0 |= 1;
     fn_1_386D0C(arg0);
     Camera_GetOffset(arg0);
-    Math_CopyMatrix_33BAD8((void *)(p + 0x48), Camera_GetViewMatrix(arg0));
-    Camera_GetProjection(arg0, (void *)(p + 0x10));
-    Camera_GetViewport(arg0, (void *)(p + 0x30));
+    Math_CopyMatrix_33BAD8(&lbl_1_bss_13590, Camera_GetViewMatrix(arg0));
+    Camera_GetProjection(arg0, lbl_1_bss_13558);
+    Camera_GetViewport(arg0, lbl_1_bss_13578);
 }
 #pragma opt_propagation reset
 void *fn_1_386D0C(u8 *arg0) { return arg0 + 0x94; }
@@ -7848,7 +7863,6 @@ s32 Play_IsFielderVisible(u8 arg0) {
     return -1;
 }
 
-extern u8 lbl_1_bss_135C0[];
 extern u8 lbl_1_data_127A80[40];
 extern u8 lbl_1_data_127AA8[40];
 extern u8 lbl_1_data_127AD0[48];
@@ -7966,9 +7980,6 @@ void * gThrowStepDust[38] = {
     (void *)&lbl_1_data_127AD0, (void *)&lbl_1_data_127AD0, (void *)&lbl_1_data_127AD0, (void *)&lbl_1_data_127AD0,
     (void *)&lbl_1_data_127AD0, 0
 };
-/* how the camera sees, kept by Camera_SaveProjection */
-f32 lbl_1_bss_13578[6];
-f32 lbl_1_bss_13558[8];
-s32 lbl_1_bss_13554;
-void * gPlayScene[2];
-u8 lbl_1_bss_13548[4];
+
+/* The initializer of the matrix above is made here, with its constructor inside. */
+#pragma dont_inline off
