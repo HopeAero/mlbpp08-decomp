@@ -1683,7 +1683,7 @@ s32 MatchPitchersMenu_CanLeave(void) {
 #pragma dont_inline on
 extern "C" {
 void PitcherStatsPanel_SetValue(u8 *, s32, s32);
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 }
 /* the panel with the numbers of one pitcher */
 struct Panel_25ACA0 {

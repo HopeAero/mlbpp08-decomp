@@ -70,7 +70,7 @@ struct Node3DMethods : NodeMethods {
     /* 38 */ virtual void loadMatrix();
     /* 3C */ virtual void fillDefaults();       /* ModelNode */
     /* 40 */ virtual void loadModel();          /* Shadow */
-    /* 44 */ virtual void attachModel(sptr model);
+    /* 44 */ virtual void attachModel(intptr_t model);
 };
 
 /* Something that is counted: RefObject, with its methods. */

@@ -8,11 +8,11 @@
 extern "C" {
 #endif
 
-void *FileData_GetAddress(s32, sptr);
+void *FileData_GetAddress(s32, intptr_t);
 s32 FileData_GetOffset(s32, s32);
-void *FileData_LoadShape(s32, sptr);
-void *FileData_LoadTexture(s32, sptr);
-void *FileData_LoadPalette(s32, sptr);
+void *FileData_LoadShape(s32, intptr_t);
+void *FileData_LoadTexture(s32, intptr_t);
+void *FileData_LoadPalette(s32, intptr_t);
 void TextureSwap_Init(void *);
 void *TextureSwap_Destroy_8000C71C(void *, s32);
 void TextureSwap_SetPicturePair(void *, s32, s32);

@@ -73,8 +73,8 @@ public:
 
 #pragma optimize_for_size reset
 
-sptr Task_GetCaller(void) {
-    extern sptr gTaskCaller;
+intptr_t Task_GetCaller(void) {
+    extern intptr_t gTaskCaller;
     return gTaskCaller;
 }
 
@@ -158,21 +158,21 @@ static inline s32 Task_IsValid(Task *t) {
 }
 /* Hands a message to a task and then to its children; message type 2 skips paused tasks. */
 u8 Task_SendMessage(void *arg0, void *arg1) {
-    extern sptr gTaskCaller;
-    extern sptr gCurrentTask;
+    extern intptr_t gTaskCaller;
+    extern intptr_t gCurrentTask;
     s32 Task_HandleMessage(void *, void *);
     Task *task = (Task *)arg0;
     Task *c;
     Task *next;
-    sptr prev0;
-    sptr prev1;
+    intptr_t prev0;
+    intptr_t prev1;
 
     if (!Task_IsValid(task)) {
         return 0;
     }
     prev0 = gCurrentTask;
     prev1 = gTaskCaller;
-    gCurrentTask = (sptr)arg0;
+    gCurrentTask = (intptr_t)arg0;
     gTaskCaller = prev0;
     gTaskMessageHandled = 0;
     if ((task->pauseCount == 0 || ((TaskNotice *)arg1)->type != 2) && Task_HandleMessage(arg0, arg1) != 0) {
@@ -249,12 +249,12 @@ static inline s32 Task_IsAlive(Task *t) {
 }
 /* Kills the children first (last one first), sends a message to the task linked at 0x14 or 0x30, then deletes the task if it owns itself. */
 extern "C" void Task_Kill(void *arg0) {
-    extern sptr gTaskCaller;
-    extern sptr gCurrentTask;
+    extern intptr_t gTaskCaller;
+    extern intptr_t gCurrentTask;
     extern TaskNotice gTaskKillMessage;
     extern TaskNotice gTaskKilledMessage;
     s32 prev0;
-    sptr prev1;
+    intptr_t prev1;
     Task *t = (Task *)arg0;
     Task *c;
     Task *prev;
@@ -269,7 +269,7 @@ restart:
     }
     prev0 = gCurrentTask;
     prev1 = gTaskCaller;
-    gCurrentTask = (sptr)t;
+    gCurrentTask = (intptr_t)t;
     gTaskCaller = prev0;
     c = t->child;
     if (Task_IsAlive(c)) {
@@ -362,6 +362,6 @@ extern s32 gTaskCount;
 
 s32 gTaskCount;
 s32 gTaskTypeTag;
-sptr gCurrentTask;
-sptr gTaskCaller;
+intptr_t gCurrentTask;
+intptr_t gTaskCaller;
 s8 gTaskMessageHandled;

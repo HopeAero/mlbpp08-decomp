@@ -50,7 +50,7 @@ typedef struct MovieView {
 #pragma opt_propagation off
 #pragma cplusplus on
 extern "C" void Node_Update(void *);
-extern "C" sptr MovieView_Destroy(sptr arg0, int arg1);
+extern "C" intptr_t MovieView_Destroy(intptr_t arg0, int arg1);
 extern "C" void MovieView_Draw(MovieView *arg0);
 
 #pragma cplusplus reset
@@ -388,7 +388,7 @@ s32 Movie_IsPlaying(void *arg0) {
 
 s32 Movie_IsAnyPlaying(void) {
     extern void *gMovie;
-    if ((sptr) gMovie != 0) {
+    if ((intptr_t) gMovie != 0) {
         return (THPPlayer_GetState() - 2) == 0;
     }
     return 0;
@@ -411,7 +411,7 @@ void *MovieView_Create(void *arg0_) {
 }
 
 #pragma peephole on
-sptr MovieView_Destroy(sptr arg0, int arg1) {
+intptr_t MovieView_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -542,7 +542,7 @@ void Modules_Create(s32 *arg0) {
     *arg0 = 0;
 }
 
-s32 Modules_Init(sptr *arg0, sptr arg1) {
+s32 Modules_Init(intptr_t *arg0, intptr_t arg1) {
     *arg0 = arg1;
     return 1;
 }

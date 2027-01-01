@@ -24,7 +24,7 @@ typedef struct HomeMenuFileRef {
 
 /* The same file, once it is loaded (HomeMenuFiles_GetFile). */
 typedef struct HomeMenuFileData {
-    sptr address;
+    intptr_t address;
     s32 size;
     s32 paddedSize; /* multiple of 32 */
 } HomeMenuFileData;

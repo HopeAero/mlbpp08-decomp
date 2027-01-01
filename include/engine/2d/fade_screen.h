@@ -10,8 +10,8 @@ extern "C" {
 
 void *EffectNode_Init(void *);
 void *FadeScreen_Create(void *);
-void FadeScreen_SetParent(void *, sptr, s32);
-sptr FadeScreen_GetParent(void *);
+void FadeScreen_SetParent(void *, intptr_t, s32);
+intptr_t FadeScreen_GetParent(void *);
 void FadeScreen_SetOpacity(void *, f32);
 f32 FadeScreen_GetOpacity(void *);
 void FadeScreen_StartUncover(void *);

@@ -108,7 +108,7 @@ static inline void ClearWork_29509C(void) {
     memset(gMiniMatch + 0xCA0, 0, 2);
 }
 #pragma pop
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 extern void MessageWindow_Create(void *);
 extern void *lbl_1_data_6DCE0[];
 #pragma cplusplus on
@@ -581,7 +581,7 @@ void YesNoWindow_Cancel(YesNoWindow *self) {
 #pragma cplusplus on
 class V282FD8 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(void *); };
 typedef struct { s32 l, t, r, b; } R282FD8;
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 extern "C" void *Label_Add(void *, s32, s32);
 typedef struct { u16 v[4]; } W282FD8;
 /* the two pictures of the first kind of cursor, and the characters of the second */

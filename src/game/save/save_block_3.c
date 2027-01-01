@@ -25,7 +25,7 @@ typedef struct L62010_Entry {
     s32 unk8;
 } L62010_Entry;
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 extern void *lbl_1_data_6784[];
 extern void* Match_GetMenuSide(void);
 extern s32 Input_GetSidePort(s32);

@@ -61,7 +61,7 @@ extern s32 Commentary_GetPlayerName(void *arg0, s32 arg1, s32 arg2);
 s32 Commentary_GetTeamName(void *arg0, s32 arg1, s32 arg2);
 
 extern void Memory_Delete(void);
-extern s32 *FileData_GetAddress(s32, sptr);
+extern s32 *FileData_GetAddress(s32, intptr_t);
 /* split prep: prototypes for functions defined before 0x1871F0 and used after it */
 f32 Commentary_GetBallHeight(void);
 s32 Commentary_GetHitLift(void);

@@ -19,7 +19,7 @@ extern s32 gSoundEnvelopeTimes[];
 extern s16 gSoundEnvelopeDb[256];
 extern WaveBank gWaveBanks[180];
 extern WaveBank gDrumSet[1];
-extern volatile sptr gWaveBankAddresses[180];
+extern volatile intptr_t gWaveBankAddresses[180];
 extern SndBank gSoundBanks[16];
 extern s32 WPADControlSpeaker(u32, s32, void*);
 extern void RemoteSpeaker_StartPlay(u32, s32);
@@ -825,7 +825,7 @@ s32 SoundSeq_IsCodeValid(void *arg0) {
     u8 *start;
     u8 *end;
 
-    if ((sptr)obj->code == 0) {
+    if ((intptr_t)obj->code == 0) {
         return 0;
     }
     switch (SoundEngine_GetSoundType(obj->id)) {

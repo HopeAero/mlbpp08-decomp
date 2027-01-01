@@ -210,17 +210,17 @@ void Sound_UpdateMusic(Sound *self) {
 }
 #pragma fp_contract reset
 void *PictureAnim_ResolveData(s32 file, u32 offset) {
-    void *Picture_ResolveData(s32, uptr);
+    void *Picture_ResolveData(s32, uintptr_t);
     s32 off;
     u32 i;
     PictureAnimData *p = (PictureAnimData *)FileData_GetAddress(file, offset);
     if (p != NULL) {
-        p->name = (void *)FileData_GetAddress(file, (sptr)p->name);
-        p->pictures = (void *)FileData_GetAddress(file, (sptr)p->pictures);
+        p->name = (void *)FileData_GetAddress(file, (intptr_t)p->name);
+        p->pictures = (void *)FileData_GetAddress(file, (intptr_t)p->pictures);
         for (i = 0, off = 0; i < p->pictureCount; i++, off += 4) {
             *(s32 *)((s32)p->pictures + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)((s32)p->pictures + off)));
         }
-        p->keys = (void *)FileData_GetAddress(file, (sptr)p->keys);
+        p->keys = (void *)FileData_GetAddress(file, (intptr_t)p->keys);
     }
     return p;
 }

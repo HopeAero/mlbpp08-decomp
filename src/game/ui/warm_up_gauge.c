@@ -27,7 +27,7 @@ typedef struct WarmUpGauge {
 
 extern void *lbl_1_data_64A0[];
 extern void *lbl_1_data_64E0[22];
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 void *WarmUpGauge_Create(void *);
 #pragma cplusplus on
 extern "C" void (L624E8_Obj::*lbl_1_data_6B68)(int);
@@ -450,7 +450,7 @@ extern "C" void *ButtonBar_GetHelpPicture(s32 arg0) {
 
 #pragma scheduling on
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 
 #pragma scheduling reset
 #pragma opt_common_subs off

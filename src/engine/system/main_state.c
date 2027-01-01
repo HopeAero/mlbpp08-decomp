@@ -20,21 +20,21 @@
 #include "engine/system/task.h"
 
 
-typedef s32 (*MainStateFunc)(s32, sptr);
+typedef s32 (*MainStateFunc)(s32, intptr_t);
 typedef struct MainStateTable {
     MainStateFunc states[6];
 } MainStateTable;
 extern MainStateTable gMainStates;
 extern MainStateFunc gMainState;
-extern sptr gRootTask;
-extern sptr gMainDisplay;
-extern sptr gDiscErrorScreen;
+extern intptr_t gRootTask;
+extern intptr_t gMainDisplay;
+extern intptr_t gDiscErrorScreen;
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
 void PadManager_Update(void);
 void FileLoader_Update(void);
-extern sptr gMainHomeMenuFiles;
-extern sptr gBootScreenTask;
+extern intptr_t gMainHomeMenuFiles;
+extern intptr_t gBootScreenTask;
 extern s32 gBootFrames;
 extern s32 gBootDiscErrorDelay;
 extern s32 gBootResetDelay;
@@ -56,7 +56,7 @@ extern MainObject *gMainModuleThread;
 #pragma optimization_level 4
 
 
-s32 MainState_Boot(s32 arg0, sptr arg1);
+s32 MainState_Boot(s32 arg0, intptr_t arg1);
 
 #pragma push
 #pragma dont_inline off
@@ -126,26 +126,26 @@ extern "C" void main(void) {
     if (p != 0) {
         p = Task_Init(p);
     }
-    gRootTask = (sptr)p;
+    gRootTask = (intptr_t)p;
     p = Memory_New(0x50);
     if (p != 0) {
         p = Display_Init(p);
     }
-    gMainDisplay = (sptr)p;
+    gMainDisplay = (intptr_t)p;
     DeferredFree_Init(lbl_8031BA78);
     Engine_InitManagers();
     MotionCache_InitAll();
     Skin_Get();
     Task_Update((void *)gRootTask);
     gMainState = (MainStateFunc)MainState_Boot;
-    gMainState(0, (sptr)app);
+    gMainState(0, (intptr_t)app);
     Exit_SetResetIgnored(1);
     running = 1;
     while (running) {
         while (Exit_IsExiting() == 1) {
             Exit_SetLoopWaiting();
         }
-        if (!gMainState(1, (sptr)app)) {
+        if (!gMainState(1, (intptr_t)app)) {
             running = 0;
         }
     }
@@ -160,13 +160,13 @@ extern "C" void main(void) {
 #pragma pop
 
 s32 Memory_CreateOSHeap(s32 size) {
-    sptr OSGetArenaLo(void);
+    intptr_t OSGetArenaLo(void);
     void OSGetArenaHi(void);
     void OSSetCurrentHeap(void);
-    sptr OSInitAlloc(sptr, sptr, s32);
-    s32 OSCreateHeap(sptr, sptr);
-    void OSSetArenaLo(sptr);
-    sptr start; s32 heap; sptr lo; sptr hi;
+    intptr_t OSInitAlloc(intptr_t, intptr_t, s32);
+    s32 OSCreateHeap(intptr_t, intptr_t);
+    void OSSetArenaLo(intptr_t);
+    intptr_t start; s32 heap; intptr_t lo; intptr_t hi;
     lo = OSGetArenaLo(); OSGetArenaHi();
     hi = lo + size; start = OSInitAlloc(lo, hi, 1); OSSetArenaLo(start);
     lo = (start + 0x1F) & ~0x1F; start = hi & ~0x1F; heap = OSCreateHeap(lo, start);
@@ -175,16 +175,16 @@ s32 Memory_CreateOSHeap(s32 size) {
 }
 
 #pragma opt_propagation off
-s32 MainState_Boot(s32 arg0, sptr arg1) {
+s32 MainState_Boot(s32 arg0, intptr_t arg1) {
     switch (arg0) {
     case 0: {
         void *p = Memory_New(0x180);
         if (p != NULL) {
             p = DiscErrorScreen_Create(p);
         }
-        gDiscErrorScreen = (sptr)p;
+        gDiscErrorScreen = (intptr_t)p;
         DiscErrorScreen_Init((u8 *)gDiscErrorScreen);
-        gBootScreenTask = (sptr)BootScreenTask_New((void *)gRootTask);
+        gBootScreenTask = (intptr_t)BootScreenTask_New((void *)gRootTask);
         gBootFrames = 0;
         break;
     }
@@ -237,10 +237,10 @@ s32 MainState_Boot(s32 arg0, sptr arg1) {
 }
 #pragma opt_propagation reset
 
-s32 MainState_StartLoadingSign(s32 arg0, sptr arg1) {
+s32 MainState_StartLoadingSign(s32 arg0, intptr_t arg1) {
     if (arg0 != 0 && arg0 != 2) {
         if (arg0 == 1) {
-            LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (sptr)Engine_GetRootNode()));
+            LoadingSign_Start(LoadingSign_Create((void *)gRootTask, (intptr_t)Engine_GetRootNode()));
             {
                 MainStateTable table = gMainStates;
                 gMainState(2, arg1);
@@ -283,9 +283,9 @@ extern "C" s32 MainState_LoadArchive(s32 arg0, void *arg1) {
         }
         if (ArchiveThread_IsDone(gMainArchiveThread) != 0) {
             MainStateTable table = gMainStates;
-            gMainState(2, (sptr)arg1);
+            gMainState(2, (intptr_t)arg1);
             gMainState = table.states[3];
-            gMainState(0, (sptr)arg1);
+            gMainState(0, (intptr_t)arg1);
         }
         break;
     case 2:
@@ -326,9 +326,9 @@ s32 MainState_LoadHomeMenu(s32 arg0, void *arg1) {
                 HomeMenu_SetBlocked(1);
                 {
                     MainStateTable table = gMainStates;
-                    gMainState(2, (sptr)arg1);
+                    gMainState(2, (intptr_t)arg1);
                     gMainState = table.states[4];
-                    gMainState(0, (sptr)arg1);
+                    gMainState(0, (intptr_t)arg1);
                 }
             }
         } else {
@@ -378,9 +378,9 @@ extern "C" s32 MainState_LoadModule(s32 arg0, void *arg1) {
         }
         if (ModuleThread_IsDone(gMainModuleThread) != 0) {
             MainStateTable table = gMainStates;
-            gMainState(2, (sptr)arg1);
+            gMainState(2, (intptr_t)arg1);
             gMainState = table.states[5];
-            gMainState(0, (sptr)arg1);
+            gMainState(0, (intptr_t)arg1);
         }
         break;
     case 2:
@@ -397,8 +397,8 @@ extern "C" s32 MainState_LoadModule(s32 arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma opt_propagation reset
 
-extern sptr gMainDisplay;
-extern sptr gDiscErrorScreen;
+extern intptr_t gMainDisplay;
+extern intptr_t gDiscErrorScreen;
 void DiscErrorScreen_SetMessage(u8 *, s32);
 extern s32 gDiscErrorKind;
 extern u8 gDiscErrorActive;
@@ -413,8 +413,8 @@ s32 MainState_Run(s32 arg0, void *arg1) {
     void Task_Pause(void *);
     void Task_Resume(void *);
     extern s32 gFrameCount;
-    extern sptr gRootTask;
-    extern sptr gMainHomeMenuFiles;
+    extern intptr_t gRootTask;
+    extern intptr_t gMainHomeMenuFiles;
     u32 var_r31;
 
     if (arg0 == 0) goto done;
@@ -477,9 +477,9 @@ s32 gBootResetDelay = 90;
 s32 gBootFrames;
 MainStateFunc gMainState;
 struct MainObject *gMainModuleThread;
-sptr gMainHomeMenuFiles;
+intptr_t gMainHomeMenuFiles;
 struct MainObject *gMainArchiveThread;
-sptr gBootScreenTask;
-sptr gDiscErrorScreen;
-sptr gRootTask;
-sptr gMainDisplay;
+intptr_t gBootScreenTask;
+intptr_t gDiscErrorScreen;
+intptr_t gRootTask;
+intptr_t gMainDisplay;

@@ -159,8 +159,8 @@ struct Obj48DB4b {
     u8 picture[0x100];
 };
 extern "C" {
-extern sptr Surf_Create(s32, void *, s32, void *, s32);
-extern void Surf_SetAllQuads(sptr, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern intptr_t Surf_Create(s32, void *, s32, void *, s32);
+extern void Surf_SetAllQuads(intptr_t, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 #pragma opt_common_subs on
 #pragma optimization_level 4

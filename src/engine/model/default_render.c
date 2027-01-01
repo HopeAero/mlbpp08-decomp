@@ -18,7 +18,7 @@ void *DefaultRender_Get(void) {
     extern void *gDefaultRender;
     RefObject *temp_r3;
 
-    if ((sptr)gDefaultRender != 0) {
+    if ((intptr_t)gDefaultRender != 0) {
         ((RefObject *)gDefaultRender)->refCount += 1;
         return gDefaultRender;
     }
@@ -45,9 +45,9 @@ int DefaultRender_QueryType(int arg0, void *arg1, int *arg2) {
 
 #pragma cplusplus on
 extern "C" void DefaultRender_DrawPass(ModelShader *arg0, void *arg1) {
-    sptr value;
+    intptr_t value;
     gModelRenderShape = arg1;
-    value = (sptr)((ShapeData *)arg1)->geometry;
+    value = (intptr_t)((ShapeData *)arg1)->geometry;
     gCurrentModelRender = (void **)arg0;
     arg0->drawModel(value);
     gCurrentModelRender = 0;

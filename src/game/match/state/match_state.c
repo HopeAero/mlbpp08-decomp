@@ -73,7 +73,7 @@ extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLeagueMode(void);
 extern s32 Match_IsSuccessMode(void);
 extern s32 Match_IsLifeMode(void);
-extern void FileLoader_RequestList(void *, sptr);
+extern void FileLoader_RequestList(void *, intptr_t);
 extern void MatchState_NextStep(void *);
 #pragma cplusplus on
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
@@ -627,7 +627,7 @@ extern void* gCutIn[];
 void* MatchState_GetCutIns(void) { return gCutIn[0]; }
 
 void MatchState_SetLevelStep(s32 *, s32, s32);
-void FileLoader_ReleaseList(void *, sptr);
+void FileLoader_ReleaseList(void *, intptr_t);
 /* Starts loading the last files of the match. */
 void MatchState_EnterLoad(u8 *arg0)
 {
@@ -2736,7 +2736,7 @@ void MatchState_RequestPauseFiles(u8 *arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsSuccessMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern void FileLoader_RequestList(void *, sptr);
+    extern void FileLoader_RequestList(void *, intptr_t);
     extern void MatchState_NextStep(void *);
     u8 *v;
     Match_KeepOnlyHudFiles();
@@ -2756,7 +2756,7 @@ extern "C" void MatchState_WaitPauseFiles(u8 *arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsSuccessMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern void FileLoader_RequestList(void *, sptr);
+    extern void FileLoader_RequestList(void *, intptr_t);
     extern void MatchState_NextStep(void *);
     u8 *v;
     ((s32 (*)(void))MatchLoad_Get)();

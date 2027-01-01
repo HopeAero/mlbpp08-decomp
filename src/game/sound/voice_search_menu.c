@@ -43,7 +43,7 @@ extern void *VoiceSearchMenu_GetCursorIndex(u8 *);
 extern u32 VoiceSearchMenu_GetCursorKey(u8 *);
 extern void MessageWindow_SetText(void *, void *, s32);
 typedef struct { s32 a[2]; } Pair2710D4;
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 extern void YesNoWindow_SetPicture(void *, void *, s32, s32);
 extern u8 *gAtBat;
 extern MatchState *gMatch;

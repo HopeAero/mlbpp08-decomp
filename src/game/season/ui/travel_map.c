@@ -686,7 +686,7 @@ s32 TravelMap_IsMarkShown(DayMap *p) {
     return Quad_GetScaleX(p->placeMark) >= 1.0f;
 }
 
-void **PadManager_GetMergedPad(sptr, s32);
+void **PadManager_GetMergedPad(intptr_t, s32);
 #pragma cplusplus on
 class D2754_Obj {
 public:

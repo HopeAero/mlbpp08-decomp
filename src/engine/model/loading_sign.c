@@ -55,7 +55,7 @@ typedef struct LoadingSign {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *LoadingSign_Create(void *, sptr);
+void *LoadingSign_Create(void *, intptr_t);
 void LoadingSign_Hide(void *);
 void Node_Detach_80010AEC(void *);
 #ifdef __cplusplus
@@ -71,8 +71,8 @@ extern void LoadingSign_End(void);
 class DeletableQuad { public: virtual ~DeletableQuad(); }; /* a TexQuad, for delete */
 #pragma cplusplus reset
 
-void *LoadingSign_Init(void *p, sptr arg1);
-void *LoadingSign_Create(void *arg0, sptr arg1) {
+void *LoadingSign_Init(void *p, intptr_t arg1);
+void *LoadingSign_Create(void *arg0, intptr_t arg1) {
     void Node_Attach(void *);
     void Node_Attach_80010A64(void *, void *);
     void LoadingSign_Build(void *);
@@ -102,7 +102,7 @@ void *LoadingSign_Create(void *arg0, sptr arg1) {
     return p;
 }
 
-void *LoadingSign_Init(void *p, sptr arg1) {
+void *LoadingSign_Init(void *p, intptr_t arg1) {
     extern void Node_Init(void *, void *);
     extern void __construct_array(void *, void *, void *, s32, s32);
     extern void *gLoadingSignVtable[];
@@ -244,8 +244,8 @@ extern "C" void LoadingSign_Build(void *arg0) {
     ((NodeMethods *)&self->camera)->update();
     Node_Attach(&self->pictures, &self->scene);
     Node_Attach(&self->origin, &self->scene);
-    self->texture = FileData_LoadTexture(0, (sptr)gLoadingSignTexture);
-    self->palette = FileData_LoadPalette(0, (sptr)gLoadingSignPalette);
+    self->texture = FileData_LoadTexture(0, (intptr_t)gLoadingSignTexture);
+    self->palette = FileData_LoadPalette(0, (intptr_t)gLoadingSignPalette);
     Node_Attach(&self->lettersNode, &self->origin);
     Node3D_SetX(&self->lettersNode, -296.0f);
     Node3D_SetY(&self->lettersNode, 224.0f);
@@ -266,7 +266,7 @@ extern "C" void LoadingSign_Build(void *arg0) {
 #pragma pop
 extern "C" {
 void Node3D_SetChanged(void *, s32);
-sptr TexQuad_GetRenderState(void *);
+intptr_t TexQuad_GetRenderState(void *);
 extern struct TexelRect gLoadingSignLetterRects[];
 extern f32 gLoadingSignLetterPlaces[10];
 }
@@ -522,14 +522,14 @@ void Node_Detach_80010AEC(void *arg0) {
     temp_r5 = ((Node *)arg0)->prev;
     temp_r4 = ((Node *)arg0)->next;
     temp_r6 = ((Node *)arg0)->parent;
-    if ((sptr)temp_r5 != 0) {
+    if ((intptr_t)temp_r5 != 0) {
         ((Node *)temp_r5)->next = temp_r4;
-        if ((sptr)temp_r4 != 0) {
+        if ((intptr_t)temp_r4 != 0) {
             ((Node *)temp_r4)->prev = temp_r5;
         }
-    } else if ((sptr)temp_r6 != 0) {
+    } else if ((intptr_t)temp_r6 != 0) {
         ((Node *)temp_r6)->child = temp_r4;
-        if ((sptr)temp_r4 != 0) {
+        if ((intptr_t)temp_r4 != 0) {
             ((Node *)temp_r4)->prev = temp_r5;
         }
     }

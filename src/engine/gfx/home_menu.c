@@ -67,10 +67,10 @@ typedef struct HomeMenu {
     /* 42F0 */ u8 homePressed;
     /* 42F4 */ GfxMtx34 view;
     /* 4324 */ s32 blocked;
-    /* 4328 */ sptr soundWork;
+    /* 4328 */ intptr_t soundWork;
     /* 432C */ void *soundFile;
     /* 4330 */ u8 savedLighting;
-    /* 4334 */ sptr files;             /* HomeMenuFiles */
+    /* 4334 */ intptr_t files;             /* HomeMenuFiles */
 } HomeMenu;
 
 /* The sound of a remote while the menu is open. */
@@ -286,7 +286,7 @@ void HomeMenu_StreamSpeakers(void) {
 }
 #pragma use_lmw_stmw reset
 void HomeMenu_OnSpeakerOn(u32 arg0, s32 arg1) {
-    s32 WPADControlSpeaker(u32, s32, sptr);
+    s32 WPADControlSpeaker(u32, s32, intptr_t);
     M2C_UNK VIWaitForRetrace(void);
     if (arg0 < 4U && arg1 == 0) {
         while (WPADControlSpeaker(arg0, 4, 0) == -2) {
@@ -307,7 +307,7 @@ void HomeMenu_OnSpeakerOff(u32 arg0, s32 arg1) {
 extern "C" void HomeMenu_InitDisplayInfo(void *);
 extern "C" void *gHomeMenuVtable[];
 extern "C" volatile s32 gHomeMenuDrawState;
-extern "C" sptr gHomeMenu;
+extern "C" intptr_t gHomeMenu;
 extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
     u8 *p = (u8 *)arg0;
     s32 zero = 0;
@@ -326,7 +326,7 @@ extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
     ((HomeMenu *)p)->soundWork = zero;
     ((HomeMenu *)p)->soundFile = 0;
     ((HomeMenu *)p)->files = zero;
-    gHomeMenu = (sptr)arg0;
+    gHomeMenu = (intptr_t)arg0;
     ((HomeMenu *)p)->state = zero;
     arg0->pmf8 = ((StepMethod *)gHomeMenuStates)[zero];
     gHomeMenuDrawState = gHomeMenuDrawState;
@@ -413,7 +413,7 @@ void KPADDisableDPD(s32);
 void KPADEnableDPD(s32);
 void WPADSetSamplingCallback(s32, s32);
 s32 WPADIsSpeakerEnabled(s32);
-s32 WPADControlSpeaker(u32, s32, sptr);
+s32 WPADControlSpeaker(u32, s32, intptr_t);
 void HomeMenu_StreamSpeakers(void);
 void HomeMenu_OnSpeakerOn(u32, s32);
 void HomeMenu_OnSpeakerOff(u32, s32);
@@ -432,7 +432,7 @@ struct HomeMenuPad {
 #pragma opt_propagation off
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *);   void HBMCreateSound(sptr, sptr, s32);
+extern "C" { void HomeMenu_CheckBlockedPress(void *); void HomeMenu_SetupData(void *, void *); void HBMCreate(void *);   void HBMCreateSound(intptr_t, intptr_t, s32);
 HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *, s32);
 extern u8 gMem1Heap[]; extern volatile s32 gHomeMenuDrawState; }
 extern "C" void HomeMenu_UpdateCreate(void *arg0) {
@@ -455,14 +455,14 @@ extern "C" void HomeMenu_UpdateCreate(void *arg0) {
         gHomeMenuSpeakerOn[1] = 0;
         gHomeMenuSpeakerOn[2] = 0;
         gHomeMenuSpeakerOn[3] = 0;
-        ((HomeMenu *)p)->soundWork = (sptr)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
+        ((HomeMenu *)p)->soundWork = (intptr_t)Heap_AllocFromTail(gMem1Heap, 0x18700, 0x40);
         file = HomeMenuFiles_GetFile((HomeMenuFiles *)((HomeMenu *)p)->files, 4);
         size = file.paddedSize;
         data = (void *)file.address;
         copy = (void *)Heap_AllocFromTail(&gMem2Heap, size, 0x20);
         memcpy(copy, data, size);
         ((HomeMenu *)p)->soundFile = copy;
-        HBMCreateSound((sptr)copy, ((HomeMenu *)p)->soundWork, 0x18700);
+        HBMCreateSound((intptr_t)copy, ((HomeMenu *)p)->soundWork, 0x18700);
         SoundChannel_ResetAllVoices();
         state = 3;
         ((HomeMenu *)p)->state = state;
@@ -547,7 +547,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
                 OSCreateAlarm(((u8 *)gHomeMenuSpeakerAlarm));
                 OSSetPeriodicAlarm(((u8 *)gHomeMenuSpeakerAlarm), OSGetTime(), 6666667 * (BUS_CLOCK / 4 / 125000) / 8000, HomeMenu_StreamSpeakers);
                 for (i = 0; i < 4; i++) {
-                    while (WPADControlSpeaker(i, 1, (sptr)HomeMenu_OnSpeakerOn) == -2) {
+                    while (WPADControlSpeaker(i, 1, (intptr_t)HomeMenu_OnSpeakerOn) == -2) {
                         VIWaitForRetrace();
                     }
                 }
@@ -572,7 +572,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
                 WPADSetSamplingCallback(i, 0);
             }
             for (i = 0; i < 4; i++) {
-                while (WPADControlSpeaker(i, 0, (sptr)HomeMenu_OnSpeakerOff) == -2) {
+                while (WPADControlSpeaker(i, 0, (intptr_t)HomeMenu_OnSpeakerOff) == -2) {
                     VIWaitForRetrace();
                 }
             }

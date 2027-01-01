@@ -542,7 +542,7 @@ static char* double2hex(long double num, char* buff, print_format format) {
     char *p, *q;
     char working_byte;
     long double ld;
-    signed short* sptr;
+    signed short* intptr_t;
     signed short snum;
     signed long exp;
     print_format exp_format;
@@ -552,7 +552,7 @@ static char* double2hex(long double num, char* buff, print_format format) {
 
     p = buff;
     ld = num;
-    sptr = (signed short*)&ld;
+    intptr_t = (signed short*)&ld;
 
     if (format.precision > 509) {
         return 0;
@@ -563,7 +563,7 @@ static char* double2hex(long double num, char* buff, print_format format) {
     __num2dec(&form, num, &dec);
 
     if (*dec.sig.text == 'I') {
-        if (*sptr & 0x8000) {
+        if (*intptr_t & 0x8000) {
             p = buff - 5;
             if (format.conversion_char == 'A')
                 strcpy(p, "-INF");
@@ -605,7 +605,7 @@ static char* double2hex(long double num, char* buff, print_format format) {
     exp_format.precision = 1;
     exp_format.conversion_char = 'd';
 
-    snum = (*sptr & 0x7ff0) >> 4;
+    snum = (*intptr_t & 0x7ff0) >> 4;
 
     exp = snum - 0x3FF;
 
@@ -653,7 +653,7 @@ static char* double2hex(long double num, char* buff, print_format format) {
 
     *--p = '0';
 
-    if (*sptr & 0x8000) {
+    if (*intptr_t & 0x8000) {
         *--p = '-';
     } else if (format.sign_options == sign_always) {
         *--p = '+';

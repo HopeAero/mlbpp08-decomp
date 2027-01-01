@@ -48,7 +48,7 @@ void fn_80027178(void);
 void SoundDirector_AdjustSeqRandomGroup(void);
 void fn_8002718C(void);
 s32 SoundDirector_GetWaveReadSize(s32, s32);
-s32 SoundLoad_ClampToWaveMemory(sptr, s32);
+s32 SoundLoad_ClampToWaveMemory(intptr_t, s32);
 void SoundDirector_OnWaveBankLoaded(void *);
 void SoundDirector_SetSituation(void *);
 void fn_8002717C(void *, u8, u8, u8, u8);

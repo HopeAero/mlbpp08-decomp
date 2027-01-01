@@ -21,8 +21,8 @@ struct ModelShader : RefCounted {
     /* 14 */ virtual u32 getPassCount();
     /* 18 */ virtual void beginPass(u32 pass);
     /* 1C */ virtual void endPass();
-    /* 20 */ virtual void drawPass(sptr shape);
-    /* 24 */ virtual void drawModel(sptr geometry);
+    /* 20 */ virtual void drawPass(intptr_t shape);
+    /* 24 */ virtual void drawModel(intptr_t geometry);
     /* 28 */ virtual void beginModel(u32 vertexFormat);
     /* 2C */ virtual void setVertexFormat(u32 vertexFormat);
     /* 30 */ virtual void setSurface(void *material);
@@ -35,7 +35,7 @@ struct ModelShader : RefCounted {
 struct TextureSourceObject : RefCounted {
     /* 0C */ virtual void queryType();
     /* 10 */ virtual void destroy();
-    /* 14 */ virtual void apply(sptr shape);
+    /* 14 */ virtual void apply(intptr_t shape);
     /* 18 */ virtual void afterDraw();
     /* 1C */ virtual u32 getCount();
     /* 20 */ virtual TextureRef *getTexture(u32 index);
@@ -43,7 +43,7 @@ struct TextureSourceObject : RefCounted {
     /* 28 */ virtual void setLinearFilter();
     /* 2C */ virtual void vf2C();
     /* 30 */ virtual void vf30();
-    /* 34 */ virtual void setMatrix(sptr matrix); /* gets the world matrix of the model; no class uses it */
+    /* 34 */ virtual void setMatrix(intptr_t matrix); /* gets the world matrix of the model; no class uses it */
 };
 
 #pragma cplusplus reset

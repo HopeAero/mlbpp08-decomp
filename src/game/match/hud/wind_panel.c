@@ -65,7 +65,7 @@ extern void *lbl_1_data_13F68[];
 extern void *lbl_1_data_13F28[];
 extern s32 lbl_1_data_13F20;
 extern void PictureGroup_Load(s32);
-extern sptr PictureGroup_New(sptr);
+extern intptr_t PictureGroup_New(intptr_t);
 extern void PictureGroup_SetParent(void *, void *);
 extern void PictureGroup_SetRoot(void *, s32);
 #pragma scheduling reset

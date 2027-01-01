@@ -396,7 +396,7 @@ void FileLoader_Update(void *arg0) {
                 FileLoader_AddProgress(p, n);
                 if (n->bytesDone == n->length) {
                     n->bytesDone = n->length;
-                    n->entry->unk14 = (sptr)n->buffer;
+                    n->entry->unk14 = (intptr_t)n->buffer;
                     p->queued = n->next;
                     FileLoader_Unlink(p, n);
                     FileLoader_AppendDone(p, n);
@@ -451,16 +451,16 @@ void FileLoader_FreeCancelled(void *arg0) {
 #pragma dont_inline on
 /* Releases every file and reloads the table of the disc archive. */
 s32 FileLoader_Start(void *arg0) {
-    extern void FileLoader_Release(sptr, s32);
+    extern void FileLoader_Release(intptr_t, s32);
     extern s32 Project_Load(s32, char *);
     extern char gProjectFileName[];
     FileLoader *p = arg0;
     if (p->running != 0) {
         while (p->queued != 0) {
-            FileLoader_Release((sptr)p, p->queued->id);
+            FileLoader_Release((intptr_t)p, p->queued->id);
         }
         while (p->done != 0) {
-            FileLoader_Release((sptr)p, p->done->id);
+            FileLoader_Release((intptr_t)p, p->done->id);
         }
         p->running = 0;
     }
@@ -477,8 +477,8 @@ s32 FileLoader_IsBusy(FileLoader *arg0) {
 }
 
 s32 FileLoader_Request(void *arg0_, s32 file) {
-    sptr arg0 = (sptr)arg0_;
-    extern s32 FileLoader_RequestOnHeap(sptr, s32, s32);
+    intptr_t arg0 = (intptr_t)arg0_;
+    extern s32 FileLoader_RequestOnHeap(intptr_t, s32, s32);
     return FileLoader_RequestOnHeap(arg0, file, 0);
 }
 #pragma push
@@ -486,7 +486,7 @@ s32 FileLoader_Request(void *arg0_, s32 file) {
 #pragma dont_inline off
 #pragma function_align 4
 /* Asks for a file by id; the buffer comes from one of the two heaps and is freed with the request. */
-s32 FileLoader_RequestOnHeap(sptr arg0, s32 id, s32 heap) {
+s32 FileLoader_RequestOnHeap(intptr_t arg0, s32 id, s32 heap) {
     extern u8 gMem1Heap[];
     ProjectEntry *Project_GetEntry(u32);
     s32 Project_IsPacked(void);
@@ -550,7 +550,7 @@ s32 FileLoader_RequestOnHeap(sptr arg0, s32 id, s32 heap) {
 #pragma function_align 4
 /* Asks for a file by id, to be read into the caller's buffer. */
 s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
-    uptr size = (uptr)size_;
+    uintptr_t size = (uintptr_t)size_;
     ProjectEntry *Project_GetEntry(u32);
     s32 Project_IsPacked(void);
     char *Project_GetPath(void);
@@ -601,7 +601,7 @@ s32 FileLoader_RequestInto(void *arg0, s32 id, void *buffer, void *size_) {
 #pragma dont_inline off
 #pragma function_align 4
 /* Drops one use of a file; with no uses left it frees the request, or cancels it if it is still being read. */
-void FileLoader_Release(sptr arg0, s32 file) {
+void FileLoader_Release(intptr_t arg0, s32 file) {
     s32 DVDClose(void *);
     void FileLoader_FreeCancelled(void *);
     void TexSet_InvalidateBuffer(void *, void *, u32);
@@ -644,9 +644,9 @@ s32 FileLoader_IsLoaded(void *arg0, s32 file) {
     return 0;
 }
 
-s32 FileLoader_RequestList(sptr arg0, s32 *arg1) {
-    s32 FileLoader_RequestOnHeap(sptr, s32, s32);
-    void FileLoader_Release(sptr, s32);
+s32 FileLoader_RequestList(intptr_t arg0, s32 *arg1) {
+    s32 FileLoader_RequestOnHeap(intptr_t, s32, s32);
+    void FileLoader_Release(intptr_t, s32);
     register s32 i;
     register s32 *p;
     s32 *q;
@@ -692,8 +692,8 @@ checked:
 }
 
 #pragma dont_inline on
-void FileLoader_ReleaseList(sptr arg0, s32 *arg1) {
-    extern void FileLoader_Release(sptr, s32);
+void FileLoader_ReleaseList(intptr_t arg0, s32 *arg1) {
+    extern void FileLoader_Release(intptr_t, s32);
     s32 item;
     while ((item = *arg1) != 0) {
         FileLoader_Release(arg0, item);
@@ -702,11 +702,11 @@ void FileLoader_ReleaseList(sptr arg0, s32 *arg1) {
 }
 #pragma dont_inline reset
 
-sptr FileLoader_GetBuffer(void *arg0, u32 file) {
+intptr_t FileLoader_GetBuffer(void *arg0, u32 file) {
     FileRequest *node = ((FileLoader *)arg0)->done;
     while (node != 0) {
         if (node->id == file) {
-            return (sptr)node->buffer;
+            return (intptr_t)node->buffer;
         }
         node = node->next;
     }

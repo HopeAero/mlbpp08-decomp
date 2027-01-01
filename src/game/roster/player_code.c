@@ -116,7 +116,7 @@ typedef struct Unk8003E330 {
 extern void *lbl_1_data_8C30[];
 extern void *Screen_Create(void *);
 extern int Input_IsRepeating(void *, int);
-void **PadManager_GetMergedPad(sptr, s32);
+void **PadManager_GetMergedPad(intptr_t, s32);
 void **PadManager_GetRemote(s32, s32);
 void **PadManager_GetGcPad(s32, s32);
 extern s8 *gGameState;

@@ -68,7 +68,7 @@ s32 PhraseStream_GetPhraseAt(s32);
 #pragma cplusplus on
 extern "C" {
 SndChannel gSoundChannels[55];
-sptr gWaveBankAddresses[180];
+intptr_t gWaveBankAddresses[180];
 u8 gDrumSet[16];
 u8 gWaveBanks[2880];
 u8 gWaveHeaders[1440];
@@ -640,7 +640,7 @@ void SoundEngine_RunChanges(void) {
 #pragma inline_depth(4)
 #pragma use_lmw_stmw on
 #pragma auto_inline off
-M2C_UNK memcpy(u8 *, sptr, M2C_UNK);
+M2C_UNK memcpy(u8 *, intptr_t, M2C_UNK);
 #pragma cplusplus on
 extern "C" void SoundEngine_FillChannels(SndRequest *, SndSound *, s32);
 #pragma cplusplus reset
@@ -657,7 +657,7 @@ static inline s32 holdMusic(SndRequest *req, u32 flags) {
     if (((s32 (*)(SndRequest *, s32))SoundDirector_MustHoldMusic)(req, found) == 0) {
         return 1;
     }
-    memcpy((u8 *)&gSoundPendingMusic, (sptr)req, sizeof(gSoundPendingMusic));
+    memcpy((u8 *)&gSoundPendingMusic, (intptr_t)req, sizeof(gSoundPendingMusic));
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
@@ -817,13 +817,13 @@ static inline s32 findPlaying(s32 id, s32 count) {
 s32 SoundEngine_StartGroupSound(void *arg0) {
     s32 index;
     u32 number;
-    uptr start;
+    uintptr_t start;
     SndChannel *p;
     u32 flags;
     s32 id;
     SndSound *records;
     s32 priority;
-    uptr end;
+    uintptr_t end;
     s32 found;
     s32 channel;
     s32 i;
@@ -852,9 +852,9 @@ s32 SoundEngine_StartGroupSound(void *arg0) {
     if (records == NULL) {
         return 1;
     }
-    start = (uptr)((u8 *)gSoundHeapBuffer);
+    start = (uintptr_t)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (uptr)records->tracks || end < (uptr)records->tracks) {
+    if (start > (uintptr_t)records->tracks || end < (uintptr_t)records->tracks) {
         return 1;
     }
     if (gSoundGroups[found].count <= index) {
@@ -942,18 +942,18 @@ struct SndKept {
     s32 unk0[3];
 };
 static inline s32 isOutsideSoundMemory(s32 *data) {
-    uptr start;
-    uptr end;
+    uintptr_t start;
+    uintptr_t end;
 
     if (data == NULL) {
         return 1;
     }
-    start = (uptr)((u8 *)gSoundHeapBuffer);
+    start = (uintptr_t)((u8 *)gSoundHeapBuffer);
     end = start + 0x50040;
-    if (start > (uptr)data || end < (uptr)data) {
+    if (start > (uintptr_t)data || end < (uintptr_t)data) {
         start = SoundWork_GetBase();
         end = start + 0x100000;
-        if (start > (uptr)data || end < (uptr)data) {
+        if (start > (uintptr_t)data || end < (uintptr_t)data) {
             return 1;
         }
     }
@@ -1921,7 +1921,7 @@ void SoundEngine_RampChannelParam(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         for (i = 0; i < 55; i++) {
             record = &gSoundChannels[i];
             if (Sound_GetChannelOwner(record) == 0 && record->id != 0 && record->id == arg1) {
-                at = (SndChannel *)(offset + (sptr)record);
+                at = (SndChannel *)(offset + (intptr_t)record);
                 current = at->slides[0].value;
                 if (arg3 != current) {
                     at->slides[0].step = (arg3 - current) / arg2;

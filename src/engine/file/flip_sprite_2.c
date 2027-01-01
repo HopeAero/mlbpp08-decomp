@@ -55,26 +55,26 @@ void FlipSprite_Restart(void *arg0) {
     }
 }
 
-sptr FlipSprite_GetModelNode(sptr arg0) {
-    return (sptr)((FlipSprite *)arg0)->model;
+intptr_t FlipSprite_GetModelNode(intptr_t arg0) {
+    return (intptr_t)((FlipSprite *)arg0)->model;
 }
 
-void FlipSprite_SetUpdateFunc(void *arg0, sptr arg1) {
+void FlipSprite_SetUpdateFunc(void *arg0, intptr_t arg1) {
     ((FlipSprite *)arg0)->updateFunc = (s32 (*)(FlipSprite *))arg1;
 }
 
-void FlipSprite_SetEndFunc(void *arg0, sptr arg1) {
+void FlipSprite_SetEndFunc(void *arg0, intptr_t arg1) {
     ((FlipSprite *)arg0)->endFunc = (void (*)(FlipSprite *))arg1;
 }
 
-sptr FlipSprite_GetWork(sptr arg0) {
-    return (sptr)((FlipSprite *)arg0)->work;
+intptr_t FlipSprite_GetWork(intptr_t arg0) {
+    return (intptr_t)((FlipSprite *)arg0)->work;
 }
 
 #pragma push
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 arg5) {
+void FlipSprite_Load(void *arg0, intptr_t arg1, s32 file, s32 arg3, s32 arg4, s32 arg5) {
     s32 *p;
     s32 *q;
     s32 v;
@@ -85,7 +85,7 @@ void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 ar
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (sptr)FileData_LoadTexture(file, v);
+                *q = (intptr_t)FileData_LoadTexture(file, v);
                 q += 2;
             }
         }
@@ -96,7 +96,7 @@ void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 ar
         q = p;
         if (p != 0) {
             while ((v = *q) != 0) {
-                *q = (sptr)FileData_LoadPalette(file, v);
+                *q = (intptr_t)FileData_LoadPalette(file, v);
                 q += 2;
             }
         }

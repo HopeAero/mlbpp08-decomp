@@ -109,13 +109,13 @@ extern "C" void ModelRender_DrawModel(void *, void *);
 #pragma cplusplus reset
 #pragma pop
 
-s32 PackFile_FindOffset(void *, sptr);
+s32 PackFile_FindOffset(void *, intptr_t);
 void *FileLoader_GetBuffer(void *, s32);
 
 #pragma push
 #pragma optimize_for_size off
 /* Turns a reference inside a loaded file (0x4... an offset, 0x6... through the table of the file) into an address. */
-void *FileData_GetAddress(s32 file, sptr offset) {
+void *FileData_GetAddress(s32 file, intptr_t offset) {
     u32 context[3];
     u8 *base;
 
@@ -130,7 +130,7 @@ void *FileData_GetAddress(s32 file, sptr offset) {
             PackFile_Destroy(context, -1);
             return 0;
         }
-        offset = (sptr)(base + (offset & 0x0FFFFFFF));
+        offset = (intptr_t)(base + (offset & 0x0FFFFFFF));
         break;
     case 0x60000000:
         base = FileLoader_GetBuffer(Engine_GetFiles(), file);
@@ -139,7 +139,7 @@ void *FileData_GetAddress(s32 file, sptr offset) {
             return 0;
         }
         PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), file), file);
-        offset = (sptr)(base + (PackFile_FindOffset(context, offset) & 0x0FFFFFFF));
+        offset = (intptr_t)(base + (PackFile_FindOffset(context, offset) & 0x0FFFFFFF));
         break;
     }
     PackFile_Destroy(context, -1);
@@ -204,50 +204,50 @@ KeyValue gTextureFilterKeys[7] = {
 static inline void FileData_FixTexture(s32 file, TextureData *t) {
     s32 KeyTable_Find(void *, s32);
     extern const KeyValue gTextureFormatKeys[14];
-    t->pixels = FileData_GetAddress(file, (sptr)t->pixels);
+    t->pixels = FileData_GetAddress(file, (intptr_t)t->pixels);
     t->format = KeyTable_Find((void *)gTextureFormatKeys, t->format);
     t->wrapS = KeyTable_Find(gTextureWrapKeys, t->wrapS);
     t->wrapT = KeyTable_Find(gTextureWrapKeys, t->wrapT);
     t->minFilter = KeyTable_Find(gTextureFilterKeys, t->minFilter);
     t->magFilter = KeyTable_Find(gTextureFilterKeys, t->magFilter);
 }
-static inline TextureData *FileData_ReadTexture(s32 file, sptr offset) {
+static inline TextureData *FileData_ReadTexture(s32 file, intptr_t offset) {
     TextureData *t = FileData_GetAddress(file, offset);
     if (t != 0) {
         FileData_FixTexture(file, t);
     }
     return t;
 }
-static inline TextureData *FileData_ReadPalette(s32 file, sptr offset) {
+static inline TextureData *FileData_ReadPalette(s32 file, intptr_t offset) {
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
     s32 Texture_IsImageFormat(void *);
     TextureData *t = FileData_GetAddress(file, offset);
     if (t != 0) {
         PaletteData head = *(PaletteData *)t;
-        head.colors = FileData_GetAddress(file, (sptr)t->pixels);
+        head.colors = FileData_GetAddress(file, (intptr_t)t->pixels);
         head.format = KeyTable_Find(gPaletteFormatKeys, t->format);
         if (Texture_IsPaletteFormat(&head) != 0) {
-            t->pixels = FileData_GetAddress(file, (sptr)t->pixels);
+            t->pixels = FileData_GetAddress(file, (intptr_t)t->pixels);
             t->format = KeyTable_Find(gPaletteFormatKeys, t->format);
         } else if (Texture_IsImageFormat(&head) != 0) {
-            t = FileData_ReadTexture(file, (sptr)t);
+            t = FileData_ReadTexture(file, (intptr_t)t);
         }
     }
     return t;
 }
-static inline TextureRef *FileData_ReadTextures(s32 file, sptr offset) {
+static inline TextureRef *FileData_ReadTextures(s32 file, intptr_t offset) {
     TextureRef *slots = FileData_GetAddress(file, offset);
     TextureRef *slot;
     if (slots == 0) {
         return 0;
     }
     for (slot = slots; slot->texture != 0; slot++) {
-        slot->texture = FileData_ReadTexture(file, (sptr)slot->texture);
+        slot->texture = FileData_ReadTexture(file, (intptr_t)slot->texture);
     }
     return slots;
 }
-void *FileData_LoadShape(s32 file, sptr offset) {
+void *FileData_LoadShape(s32 file, intptr_t offset) {
     void *FileData_LoadGeometry(void *, void *);
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
@@ -259,23 +259,23 @@ void *FileData_LoadShape(s32 file, sptr offset) {
     block = FileData_GetAddress(file, offset);
     if (block != 0) {
         block->geometry = FileData_LoadGeometry((void *)file, block->geometry);
-        block->textures = FileData_ReadTextures(file, (sptr)block->textures);
-        slots = FileData_GetAddress(file, (sptr)block->palettes);
+        block->textures = FileData_ReadTextures(file, (intptr_t)block->textures);
+        slots = FileData_GetAddress(file, (intptr_t)block->palettes);
         if (slots == 0) {
             slots = 0;
         } else {
             for (slot = slots; slot->palette != 0; slot++) {
-                t = FileData_ReadPalette(file, (sptr)slot->palette);
+                t = FileData_ReadPalette(file, (intptr_t)slot->palette);
                 slot->palette = (PaletteData *)t;
             }
         }
         block->palettes = slots;
-        block->boneLinks = FileData_GetAddress(file, (sptr)block->boneLinks);
-        block->restMatrices = FileData_GetAddress(file, (sptr)block->restMatrices);
-        block->influences = FileData_GetAddress(file, (sptr)block->influences);
-        block->unk24 = FileData_GetAddress(file, (sptr)block->unk24);
-        block->restPlaces = FileData_GetAddress(file, (sptr)block->restPlaces);
-        block->restScales = FileData_GetAddress(file, (sptr)block->restScales);
+        block->boneLinks = FileData_GetAddress(file, (intptr_t)block->boneLinks);
+        block->restMatrices = FileData_GetAddress(file, (intptr_t)block->restMatrices);
+        block->influences = FileData_GetAddress(file, (intptr_t)block->influences);
+        block->unk24 = FileData_GetAddress(file, (intptr_t)block->unk24);
+        block->restPlaces = FileData_GetAddress(file, (intptr_t)block->restPlaces);
+        block->restScales = FileData_GetAddress(file, (intptr_t)block->restScales);
     }
     return block;
 }
@@ -284,14 +284,14 @@ void *FileData_LoadShape(s32 file, sptr offset) {
 void *FileData_LoadMotion(s32 file, u32 offset) {
     MotionData *p = FileData_GetAddress(file, offset);
     if (p != 0) {
-        p->keyTimes = FileData_GetAddress(file, (sptr)p->keyTimes);
-        p->bones = FileData_GetAddress(file, (sptr)p->bones);
-        p->rotationKeys = FileData_GetAddress(file, (sptr)p->rotationKeys);
-        p->placeBones = FileData_GetAddress(file, (sptr)p->placeBones);
-        p->placeKeys = FileData_GetAddress(file, (sptr)p->placeKeys);
-        p->scaleBones = FileData_GetAddress(file, (sptr)p->scaleBones);
-        p->scaleKeys = FileData_GetAddress(file, (sptr)p->scaleKeys);
-        p->boneLinks = FileData_GetAddress(file, (sptr)p->boneLinks);
+        p->keyTimes = FileData_GetAddress(file, (intptr_t)p->keyTimes);
+        p->bones = FileData_GetAddress(file, (intptr_t)p->bones);
+        p->rotationKeys = FileData_GetAddress(file, (intptr_t)p->rotationKeys);
+        p->placeBones = FileData_GetAddress(file, (intptr_t)p->placeBones);
+        p->placeKeys = FileData_GetAddress(file, (intptr_t)p->placeKeys);
+        p->scaleBones = FileData_GetAddress(file, (intptr_t)p->scaleBones);
+        p->scaleKeys = FileData_GetAddress(file, (intptr_t)p->scaleKeys);
+        p->boneLinks = FileData_GetAddress(file, (intptr_t)p->boneLinks);
     }
     return p;
 }
@@ -299,7 +299,7 @@ void *FileData_LoadMotion(s32 file, u32 offset) {
 #pragma use_lmw_stmw on
 #pragma optimize_for_size off
 void *FileData_LoadGeometry(void *base, void *data) {
-    GeometryData *p = (GeometryData *)FileData_GetAddress((sptr)base, (sptr)data);
+    GeometryData *p = (GeometryData *)FileData_GetAddress((intptr_t)base, (intptr_t)data);
     u32 n;
     u32 i;
     MeshGroup *group;
@@ -311,26 +311,26 @@ void *FileData_LoadGeometry(void *base, void *data) {
     if (p == NULL) {
         return NULL;
     }
-    p->groups = (MeshGroup *)FileData_GetAddress((sptr)base, (sptr)p->groups);
-    p->matrixLists = (void **)FileData_GetAddress((sptr)base, (sptr)p->matrixLists);
-    p->textureUses = FileData_GetAddress((sptr)base, (sptr)p->textureUses);
-    p->materials = FileData_GetAddress((sptr)base, (sptr)p->materials);
+    p->groups = (MeshGroup *)FileData_GetAddress((intptr_t)base, (intptr_t)p->groups);
+    p->matrixLists = (void **)FileData_GetAddress((intptr_t)base, (intptr_t)p->matrixLists);
+    p->textureUses = FileData_GetAddress((intptr_t)base, (intptr_t)p->textureUses);
+    p->materials = FileData_GetAddress((intptr_t)base, (intptr_t)p->materials);
     for (n = 0; n < p->matrixListCount; n++) {
-        p->matrixLists[n] = FileData_GetAddress((sptr)base, (sptr)p->matrixLists[n]);
+        p->matrixLists[n] = FileData_GetAddress((intptr_t)base, (intptr_t)p->matrixLists[n]);
     }
     for (i = 0; i < p->groupCount; i++) {
         group = &p->groups[i];
-        group->meshes = (MeshData *)FileData_GetAddress((sptr)base, (sptr)group->meshes);
+        group->meshes = (MeshData *)FileData_GetAddress((intptr_t)base, (intptr_t)group->meshes);
         for (j = 0; j < group->count; j++) {
             mesh = &group->meshes[j];
-            mesh->parts = (MeshPart *)FileData_GetAddress((sptr)base, (sptr)mesh->parts);
+            mesh->parts = (MeshPart *)FileData_GetAddress((intptr_t)base, (intptr_t)mesh->parts);
             for (k = 0; k < mesh->partCount; k++) {
                 part = &mesh->parts[k];
-                part->list = FileData_GetAddress((sptr)base, (sptr)part->list);
-                part->positions = FileData_GetAddress((sptr)base, (sptr)part->positions);
-                part->normals = FileData_GetAddress((sptr)base, (sptr)part->normals);
-                part->colors = FileData_GetAddress((sptr)base, (sptr)part->colors);
-                part->texCoords = FileData_GetAddress((sptr)base, (sptr)part->texCoords);
+                part->list = FileData_GetAddress((intptr_t)base, (intptr_t)part->list);
+                part->positions = FileData_GetAddress((intptr_t)base, (intptr_t)part->positions);
+                part->normals = FileData_GetAddress((intptr_t)base, (intptr_t)part->normals);
+                part->colors = FileData_GetAddress((intptr_t)base, (intptr_t)part->colors);
+                part->texCoords = FileData_GetAddress((intptr_t)base, (intptr_t)part->texCoords);
             }
         }
     }
@@ -338,14 +338,14 @@ void *FileData_LoadGeometry(void *base, void *data) {
 }
 #pragma pop
 
-void *FileData_LoadTexture(s32 file, sptr offset) {
+void *FileData_LoadTexture(s32 file, intptr_t offset) {
     s32 KeyTable_Find(void *, s32);
     extern const KeyValue gTextureFormatKeys[14];
     extern KeyValue gTextureWrapKeys[4];
     extern KeyValue gTextureFilterKeys[7];
     TextureData *p = FileData_GetAddress(file, offset);
     if (p != NULL) {
-        p->pixels = FileData_GetAddress(file, (sptr)p->pixels);
+        p->pixels = FileData_GetAddress(file, (intptr_t)p->pixels);
         p->format = KeyTable_Find((void *)gTextureFormatKeys, p->format);
         p->wrapS = KeyTable_Find(gTextureWrapKeys, p->wrapS);
         p->wrapT = KeyTable_Find(gTextureWrapKeys, p->wrapT);
@@ -357,7 +357,7 @@ void *FileData_LoadTexture(s32 file, sptr offset) {
 
 #pragma push
 #pragma optimize_for_size off
-void *FileData_LoadPalette(s32 file, sptr offset) {
+void *FileData_LoadPalette(s32 file, intptr_t offset) {
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
     s32 Texture_IsImageFormat(void *);
@@ -365,15 +365,15 @@ void *FileData_LoadPalette(s32 file, sptr offset) {
     TextureData *p = FileData_GetAddress(file, offset);
     if (p != NULL) {
         PaletteData head = *(PaletteData *)p;
-        head.colors = FileData_GetAddress(file, (sptr)p->pixels);
+        head.colors = FileData_GetAddress(file, (intptr_t)p->pixels);
         head.format = KeyTable_Find(gPaletteFormatKeys, p->format);
         if (Texture_IsPaletteFormat(&head) != 0) {
-            p->pixels = FileData_GetAddress(file, (sptr)p->pixels);
+            p->pixels = FileData_GetAddress(file, (intptr_t)p->pixels);
             p->format = KeyTable_Find(gPaletteFormatKeys, p->format);
         } else if (Texture_IsImageFormat(&head) != 0) {
-            p = FileData_GetAddress(file, (sptr)p);
+            p = FileData_GetAddress(file, (intptr_t)p);
             if (p != NULL) {
-                p->pixels = FileData_GetAddress(file, (sptr)p->pixels);
+                p->pixels = FileData_GetAddress(file, (intptr_t)p->pixels);
                 p->format = KeyTable_Find((void *)gTextureFormatKeys, p->format);
                 p->wrapS = KeyTable_Find(gTextureWrapKeys, p->wrapS);
                 p->wrapT = KeyTable_Find(gTextureWrapKeys, p->wrapT);
@@ -929,7 +929,7 @@ extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
     }
     for (j = 0, off2 = 0; j < ((AdditiveShader *)arg0)->meshCount; off2 += sizeof(u8 *), j++) {
         AdditiveShader_ReadBoneIndices(arg0, (u8 **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2),
-                    (MeshCommands *)*Shape_GetMesh(((AdditiveShader *)arg0)->shape, j), (void *)(uptr)((GeometryData *)arg1)->vertexFormat);
+                    (MeshCommands *)*Shape_GetMesh(((AdditiveShader *)arg0)->shape, j), (void *)(uintptr_t)((GeometryData *)arg1)->vertexFormat);
     }
     return 1;
 }
@@ -942,7 +942,7 @@ typedef struct UvScale { f32 x, y, z, w; } __attribute__((aligned(16))) UvScale;
 #pragma optimize_for_size off
 #pragma opt_optimizecontrolflow off
 /* Bytes of a vertex in a display list with this vertex format (ModelRender_SetVertexFormat); 0 if it is not one that it can read. */
-s32 AdditiveShader_GetVertexSize(void *arg0, uptr flags) {
+s32 AdditiveShader_GetVertexSize(void *arg0, uintptr_t flags) {
     s32 n;
     s32 size;
 
@@ -975,7 +975,7 @@ s32 AdditiveShader_GetVertexSize(void *arg0, uptr flags) {
 #pragma pop
 #pragma push
 #pragma cplusplus on
-extern "C" s32 AdditiveShader_GetVertexSize(void *, uptr);
+extern "C" s32 AdditiveShader_GetVertexSize(void *, uintptr_t);
 #pragma optimize_for_size off
 #pragma function_align 4
 #pragma use_lmw_stmw on
@@ -987,7 +987,7 @@ extern "C" void AdditiveShader_ReadBoneIndices(void *self, u8 **out, const MeshC
     u8 *end = p + list->size;
     u8 *bones;
     s32 count;
-    s32 stride = AdditiveShader_GetVertexSize(self, (uptr)vertexFormat);
+    s32 stride = AdditiveShader_GetVertexSize(self, (uintptr_t)vertexFormat);
 
     if (stride == 0) {
         return;

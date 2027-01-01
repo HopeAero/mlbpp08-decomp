@@ -343,7 +343,7 @@ void THPPlayer_InitAllMessageQueue(void) {
 }
 #pragma dont_inline reset
 
-void THPPlayer_SetPrepareReady(sptr ready) {
+void THPPlayer_SetPrepareReady(intptr_t ready) {
     OSSendMessage(gTHPPrepareQueue, (void *)ready, 1);
 }
 #pragma push
@@ -626,10 +626,10 @@ void THPPlayer_UpdateAudioDMA(void) {
                 gTHPCurDMABuffer = gTHPLastDMABuffer;
             }
             gTHPOldDMACallback();
-            gTHPLastDMABuffer = (s16 *)(uptr)(AIGetDMAStartAddr() + 0x80000000);
+            gTHPLastDMABuffer = (s16 *)(uintptr_t)(AIGetDMAStartAddr() + 0x80000000);
         } else {
             gTHPOldDMACallback();
-            gTHPCurDMABuffer = (s16 *)(uptr)(AIGetDMAStartAddr() + 0x80000000);
+            gTHPCurDMABuffer = (s16 *)(uintptr_t)(AIGetDMAStartAddr() + 0x80000000);
         }
         gTHPMixBufferIndex ^= 1;
         AIInitDMA(gTHPMixBuffer[gTHPMixBufferIndex], sizeof(gTHPMixBuffer[0]));

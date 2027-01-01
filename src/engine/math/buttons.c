@@ -27,7 +27,7 @@ struct PadMethods {
     virtual s32 isPressed(s32 button);
 };
 
-extern "C" void **PadManager_GetMergedPad(sptr, s32);
+extern "C" void **PadManager_GetMergedPad(intptr_t, s32);
 extern "C" s32 Buttons_GetPadButton(u32);
 #pragma cplusplus reset
 
@@ -44,7 +44,7 @@ extern "C" {
 
 #pragma pop
 
-extern sptr Buttons_Destroy(sptr, int);
+extern intptr_t Buttons_Destroy(intptr_t, int);
 
 #pragma fp_contract off
 
@@ -74,7 +74,7 @@ s32 Buttons_GetPadButton(u32 arg0) {
     return 0;
 }
 
-sptr Buttons_Destroy(sptr, int);
+intptr_t Buttons_Destroy(intptr_t, int);
 void **Buttons_Get(void) {
     extern void *gButtonsVtable[];
     extern u32 lbl_802B5730[];
@@ -90,7 +90,7 @@ void **Buttons_Get(void) {
 }
 
 #pragma dont_inline on
-sptr Buttons_Destroy(sptr arg0, int arg1) {
+intptr_t Buttons_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         Buttons_DestroyBase(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -104,7 +104,7 @@ extern "C" s32 Buttons_GetHeld(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     PadMethods *object;
     s32 index;
-    object = (PadMethods *)PadManager_GetMergedPad((sptr)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((intptr_t)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->isHeld(key);
@@ -116,7 +116,7 @@ extern "C" u32 Buttons_GetPressed(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     PadMethods *object;
     s32 index;
-    object = (PadMethods *)PadManager_GetMergedPad((sptr)Engine_GetPad(), arg1);
+    object = (PadMethods *)PadManager_GetMergedPad((intptr_t)Engine_GetPad(), arg1);
     for (index = 0; (u32)index < 14U; ++index) {
         s32 key = Buttons_GetPadButton(index);
         s32 value = object->isPressed(key);
@@ -135,12 +135,12 @@ void Blowfish_Create(void *arg0) {
     ((Blowfish *)arg0)->unk1048 = 1;
 }
 
-sptr Blowfish_Destroy(void *arg0_, s32 arg1) {
+intptr_t Blowfish_Destroy(void *arg0_, s32 arg1) {
     void *arg0 = arg0_;
     if (arg0 != 0) {
         if (arg1 > 0) Memory_Delete(arg0);
     }
-    return (sptr)arg0;
+    return (intptr_t)arg0;
 }
 #pragma push
 #pragma opt_unroll_loops off
@@ -294,7 +294,7 @@ void AnimKeys_ReadPacked(u8 *data, s32 i, s32 j, s16 *first, s16 *second) {
                 }
             }
             if (n == 0 || j < n) {
-                { s32 k = j * 2; *second = ((u8 *)(k + (sptr)p))[1] + (p[k] << 8); }
+                { s32 k = j * 2; *second = ((u8 *)(k + (intptr_t)p))[1] + (p[k] << 8); }
                 return;
             }
             j -= n;
@@ -307,7 +307,7 @@ void AnimKeys_ReadPacked(u8 *data, s32 i, s32 j, s16 *first, s16 *second) {
 
 #pragma push
 #pragma opt_propagation off
-void AnimKeys_ReadShorts(sptr arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
+void AnimKeys_ReadShorts(intptr_t arg0, s32 arg1, s32 arg2, s16 *arg3, s16 *arg4) {
     u8 *p = (u8 *)arg0;
     s32 i = arg1 * 2;
     s32 j = arg2 * 2;

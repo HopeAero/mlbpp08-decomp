@@ -45,7 +45,7 @@ extern "C" void SoundHeap_CreateGlobal(void) {
     gSoundHeap = ((u8 *)gSoundHeapVtable);
     gSoundHeapMemory = gSoundHeapBuffer;
     memset(gSoundHeapBuffer, 0, 0x5003F);
-    block = (SndHeapBlock *)(((uptr)gSoundHeapMemory + 0x3F) & ~0x3F);
+    block = (SndHeapBlock *)(((uintptr_t)gSoundHeapMemory + 0x3F) & ~0x3F);
     gSoundHeapFirst = block;
     if (block != NULL) {
         prev = &head8002B2C8();

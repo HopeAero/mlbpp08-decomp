@@ -7,12 +7,12 @@
 #include "engine/file/file_format.h"
 
 
-u8 *Picture_GetPalettes(sptr);
+u8 *Picture_GetPalettes(intptr_t);
 void Picture_SetPalettes(void *, void *);
 M2C_UNK PaletteAnim_CopyPalettes();
 
 UpdateTask *UpdateTask_Create(UpdateTask *);
-extern sptr gTextSceneTask[2];
+extern intptr_t gTextSceneTask[2];
 extern void *gTextSceneTaskVtable[];
 
 
@@ -167,17 +167,17 @@ extern "C" void *PaletteAnim_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void PaletteAnim_End(PaletteAnim *arg0) {
-    u8 *Picture_GetPalettes(sptr);
+    u8 *Picture_GetPalettes(intptr_t);
     void Picture_SetPalettes(void *, void *);
     M2C_UNK PaletteAnim_CopyPalettes();
-    if (arg0->picture != 0 && Picture_GetPalettes((sptr)arg0->picture) == (u8 *)&arg0->palettes) {
+    if (arg0->picture != 0 && Picture_GetPalettes((intptr_t)arg0->picture) == (u8 *)&arg0->palettes) {
         Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
         Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
-    if (arg0->picture != 0 && Picture_GetPalettes((sptr)arg0->picture) == (u8 *)&arg0->palettes) {
+    if (arg0->picture != 0 && Picture_GetPalettes((intptr_t)arg0->picture) == (u8 *)&arg0->palettes) {
         Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
@@ -202,7 +202,7 @@ void PaletteAnim_Update(PaletteAnim *arg0) {
 s32 PaletteAnim_CopyPalettes(PaletteAnim *arg0) {
     u8 *src;
     u32 i;
-    if (arg0->picture != 0 && Picture_GetPalettes((sptr)arg0->picture) == (u8 *)&arg0->palettes) {
+    if (arg0->picture != 0 && Picture_GetPalettes((intptr_t)arg0->picture) == (u8 *)&arg0->palettes) {
         Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {
@@ -212,11 +212,11 @@ s32 PaletteAnim_CopyPalettes(PaletteAnim *arg0) {
     if (arg0->picture == 0) {
         return 0;
     }
-    if (Picture_GetPalettes((sptr)arg0->picture) == 0) {
+    if (Picture_GetPalettes((intptr_t)arg0->picture) == 0) {
         return 0;
     }
-    arg0->savedPalettes = (PictureList *)Picture_GetPalettes((sptr)arg0->picture);
-    src = Picture_GetPalettes((sptr)arg0->picture);
+    arg0->savedPalettes = (PictureList *)Picture_GetPalettes((intptr_t)arg0->picture);
+    src = Picture_GetPalettes((intptr_t)arg0->picture);
     arg0->palettes.count = ((PictureList *)src)->count;
     arg0->palettes.items = ((PictureList *)src)->items;
     if (arg0->palettes.count != 0) {
@@ -235,12 +235,12 @@ void *TextSceneTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void ***)arg0 = gTextSceneTaskVtable;
     TextScene_Create((u8 *)arg0 + 0x40);
-    gTextSceneTask[0] = (sptr)arg0;
+    gTextSceneTask[0] = (intptr_t)arg0;
     return arg0;
 }
 
 
-extern sptr gTextSceneTask[2];
+extern intptr_t gTextSceneTask[2];
 extern s32 gUpdateTaskCount;
 extern void *gUpdateTaskVtable[];
 void Task_Init(void *);
@@ -340,4 +340,4 @@ void * gUpdateTaskVtable[8] = {
 };
 s32 gUpdateTaskCount;
 s32 gUpdateTaskTypeId;
-sptr gTextSceneTask[2];
+intptr_t gTextSceneTask[2];

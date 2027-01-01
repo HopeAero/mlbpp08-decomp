@@ -8,12 +8,12 @@
 extern "C" {
 #endif
 
-sptr TextureSource_GetCurrent(void);
+intptr_t TextureSource_GetCurrent(void);
 s32 TextureSource_QueryType(s32, void *, s32 *);
 void TextureSource_AfterDraw(void *);
 s32 TextureSource_GetCount(void *);
-sptr TextureSource_GetTexture(void *, s32);
-sptr TextureSource_GetPalette(void *, s32);
+intptr_t TextureSource_GetTexture(void *, s32);
+intptr_t TextureSource_GetPalette(void *, s32);
 void TextureSource_SetLinearFilter(void *, s32);
 void fn_8005F444(void *, s32);
 void fn_8005F454(void *, f32);

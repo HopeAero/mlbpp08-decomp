@@ -17,8 +17,8 @@ s32 DiscQueue_CreateRequest(s32 *);
 void DiscQueue_CancelHandle(s32 *, void *);
 s32 DiscQueue_GetRequestState(s32 *, s32);
 void RefObject_Release(void *);
-void SurfBuilder_AddSurf(void *, sptr);
-void SurfBuilder_AddSurfAtPos(void *, sptr, s16 *);
+void SurfBuilder_AddSurf(void *, intptr_t);
+void SurfBuilder_AddSurfAtPos(void *, intptr_t, s16 *);
 s32 DiscQueue_StartRead(s32 *, s32, s32, s32, void *, void *, s32, s32, s32, s32);
 
 #ifdef __cplusplus

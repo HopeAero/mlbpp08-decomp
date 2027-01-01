@@ -686,7 +686,7 @@ extern "C" void Pane_SetPos(void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 struct C71EAC;
 extern "C" C71EAC *StretchFrame_New(void *arg0, s32 arg1);
 
@@ -845,10 +845,10 @@ void StretchFrame_Draw(void *arg0) {
 #pragma cplusplus on
 extern "C" void StretchFrame_StretchHeight(void *arg0, f32 arg1);
 extern "C" void StretchFrame_StretchWidth(void *arg0, f32 arg1);
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void *Surf_Create(s32, sptr, s32, sptr, s32);
+extern "C" void *Surf_Create(s32, intptr_t, s32, intptr_t, s32);
 extern "C" void *StretchFrame_GetColorStep(void *, s32);
 typedef struct { u8 pad[0x18]; s16 *rect; s32 *c; s32 *d; } Window722D8;
 extern "C" void Surf_SetQuadArea(void *, s32, s16, s16, s16, s16, s16, s16, s32);
@@ -915,7 +915,7 @@ extern "C" void StretchFrame_Build(u8 *self) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 static inline s32 Bad7250C(u32 i) {
     s32 r = 1;
     if (i <= 8) {
@@ -1425,5 +1425,5 @@ void * lbl_1_data_8958[16] = {
 #pragma cplusplus off
 #pragma cplusplus reset
 
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 

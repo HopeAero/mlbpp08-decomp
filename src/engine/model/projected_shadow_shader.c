@@ -99,7 +99,7 @@ extern "C" void ProjectedShadowShader_DrawPass(ModelShader *arg0, void *arg1) {
     GXSetTevColorIn(stage, 0xF, 0xF, 0xF, 2);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
     GXSetTevAlphaIn(stage, 7, 7, 7, 1);
-    arg0->drawModel((sptr)((ShapeData *)arg1)->geometry);
+    arg0->drawModel((intptr_t)((ShapeData *)arg1)->geometry);
     Gfx_SetZTexture(gGraphics, zTextureOp, zTextureFormat, zTextureBias);
     Gfx_SetZMode(gGraphics, zEnable, zFunc, zUpdate);
     Gfx_SetAlphaCompare(gGraphics, comp0, ref0, alphaOp, comp1, ref1);

@@ -549,7 +549,7 @@ s32 StretchBar_GetSurface(s32);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
-    extern void SurfBuilder_AddSurfAt(void *dst, sptr src, s16 x, s16 y);
+    extern void SurfBuilder_AddSurfAt(void *dst, intptr_t src, s16 x, s16 y);
     void *obj = StretchBar_New(arg0);
     StretchBar_SetAxis(obj, 0);
     StretchBar_LoadPictures(obj, FILE_record_rect, TableRow_GetCellPicture((s32)arg0, arg1, 0),

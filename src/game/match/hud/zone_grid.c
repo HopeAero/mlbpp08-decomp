@@ -973,7 +973,7 @@ struct O71654 { virtual void v08(); virtual void v0C(); virtual void v10(int); v
     virtual void v38(); virtual void v3C(f32, f32); };
 struct Pt71654 { s16 x; s16 y; };
 extern "C" void Panel_SetPalette(void *, s32);
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 extern "C" void fn_1_71920(s16 *__restrict, s16 *__restrict);
 struct C71EAC;
 extern "C" void *StretchFrame_New(void *, s32);
@@ -1055,7 +1055,7 @@ typedef union P71A2C { s16 v[2]; s32 w; } P71A2C;
 /* Tells where a square of the board is on the screen. */
 s32 ZoneGrid_GetSquarePos(s32 unused, u32 n)
 {
-    void *Picture_ResolveData(s32, uptr);
+    void *Picture_ResolveData(s32, uintptr_t);
     P71A2C pos;
 
     if (n < 9) {

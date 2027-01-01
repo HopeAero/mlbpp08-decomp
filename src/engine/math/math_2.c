@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 void Buttons_CreateBase(void **);
-sptr Buttons_DestroyBase(sptr, s32);
+intptr_t Buttons_DestroyBase(intptr_t, s32);
 s32 Math_AreVec4Equal(void *, void *);
 #ifdef __cplusplus
 }
@@ -146,17 +146,17 @@ Color8 Color_GetBytes(const Vec4f *c) {
 #pragma dont_inline on
 void Buttons_CreateBase(void **arg0) {
     extern void *gButtonsBaseVtable[];
-    extern uptr gButtonsCurrent;
+    extern uintptr_t gButtonsCurrent;
     *arg0 = ((u8 *)gButtonsBaseVtable);
-    gButtonsCurrent = (uptr)arg0;
+    gButtonsCurrent = (uintptr_t)arg0;
 }
 #pragma dont_inline reset
 
-sptr Buttons_DestroyBase(sptr arg0, s32 arg1) {
-    extern uptr gButtonsCurrent;
+intptr_t Buttons_DestroyBase(intptr_t arg0, s32 arg1) {
+    extern uintptr_t gButtonsCurrent;
 
     if (arg0 != 0) {
-        if (gButtonsCurrent == (uptr)arg0) {
+        if (gButtonsCurrent == (uintptr_t)arg0) {
             gButtonsCurrent = 0;
         }
         if (arg1 > 0) {
@@ -174,4 +174,4 @@ void *gButtonsBaseVtable[4] = { 0, 0, (void *)Buttons_DestroyBase, 0 };
 #pragma inline_depth(1)
 #pragma use_lmw_stmw on
 
-uptr gButtonsCurrent;
+uintptr_t gButtonsCurrent;

@@ -8,10 +8,10 @@
 extern "C" {
 #endif
 
-sptr SoundWork_GetBase(void);
+intptr_t SoundWork_GetBase(void);
 void SoundWork_Init(void);
-sptr SoundWork_Alloc(s32);
-sptr Sound_GetWaveMemory(void);
+intptr_t SoundWork_Alloc(s32);
+intptr_t Sound_GetWaveMemory(void);
 
 #ifdef __cplusplus
 }

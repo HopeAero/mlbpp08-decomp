@@ -269,7 +269,7 @@ u32 gSoundHeapDestroyNode[3];         /* the heap in the list of objects to dest
 /* The memory of the sound: SoundHeap_Init clears it and shares it out in blocks. */
 u8 gSoundHeapBuffer[0x5003F];
 extern s32 gSoundHeapMemory;
-sptr gSoundHeapFirst;
+intptr_t gSoundHeapFirst;
 }
 inline void *operator new(unsigned long, void *p) { return p; }
 inline SndHeapBlock &head8002B2C8(void) {
@@ -277,7 +277,7 @@ inline SndHeapBlock &head8002B2C8(void) {
     return head;
 }
 extern "C" void SoundHeap_Init(void) {
-    gSoundHeapMemory = (sptr)gSoundHeapBuffer;
+    gSoundHeapMemory = (intptr_t)gSoundHeapBuffer;
     memset((void *)gSoundHeapMemory, 0, 0x5003F);
     gSoundHeapFirst = ((u32)gSoundHeapMemory + 0x3F) & ~0x3F;
     new ((void *)gSoundHeapFirst) SndHeapBlock(&head8002B2C8(), &head8002B2C8(), 0, 0x50000);

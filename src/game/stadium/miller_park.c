@@ -294,7 +294,7 @@ void fn_1_702744(void *arg0, void *arg1_) {
 }
 
 extern void ModelTextures_Apply(void *);
-extern void TextureSource_AddImages(void *, sptr, sptr);
+extern void TextureSource_AddImages(void *, intptr_t, intptr_t);
 /* Gives the picture of the flag to the drawing. */
 void FlagPicture_Load(void *arg0) {
     void *p;

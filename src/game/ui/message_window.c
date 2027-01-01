@@ -188,7 +188,7 @@ static inline int Unk153C98_isBackFrom(const Unk153C98 *a, s32 step) {
     if (Unk153C98_changed(a) || Unk153C98_level(a, a->index + 1) != step) return 0;
     return 1;
 }
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 typedef struct S115E10Sub { u8 pad0[0x18]; s32 unk18; } S115E10Sub;
 typedef struct S115E10 { u8 pad0[4]; void *unk4; u8 pad8[0xC]; S115E10Sub *unk14; u8 pad18[0x20]; u8 unk38; u8 pad39[3]; void *unk3C; s32 count[3]; s32 index; s32 pad50[3]; u8 *ptr[3]; } S115E10;
 static inline void S115E10_inc(S115E10 *p) {
@@ -300,7 +300,7 @@ extern "C" void MessageWindow_UpdateStrips(Window_108A38 *);
 #pragma scheduling on
 
 #pragma scheduling off
-extern void* Picture_ResolveData(s32, uptr);
+extern void* Picture_ResolveData(s32, uintptr_t);
 
 #pragma scheduling on
 
@@ -784,7 +784,7 @@ typedef struct {
     u8 b460;
 } S10853C;
 extern "C" void MessageWindow_BuildContent(u8 *);
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 /* Creates the screen shade, expanding box, content nodes, and strips for a message window. */
 extern "C" void MessageWindow_Build(S10853C *self)
 {

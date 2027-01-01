@@ -11,9 +11,9 @@ extern "C" {
 void Mtx44_MakePerspective(f32 *, f32, f32, f32, f32, f32);
 void FrameHeap_Create(s32);
 void FrameHeap_Swap(void);
-uptr FrameHeap_Alloc(s32);
-sptr TaskStartMessage_Destroy(s32, s32);
-sptr TaskUpdateMessage_Destroy(s32, s32);
+uintptr_t FrameHeap_Alloc(s32);
+intptr_t TaskStartMessage_Destroy(s32, s32);
+intptr_t TaskUpdateMessage_Destroy(s32, s32);
 void *TaskKillMessage_Destroy(void *, s32);
 void *TaskKilledMessage_Destroy(void *, s32);
 

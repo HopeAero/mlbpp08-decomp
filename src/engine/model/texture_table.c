@@ -91,12 +91,12 @@ PaletteRef *TextureTable_GetPalette(TextureTable *arg0, s32 arg1) {
 s32 TextureTable_SetTextures(TextureTable *arg0, void *arg1_) {
     TextureRef *arg1 = arg1_;
     s32 TextureTable_Alloc(TextureTable *, s32);
-    s32 PairList_Count(sptr);
+    s32 PairList_Count(intptr_t);
     s32 temp_r3;
 
     if (arg1 != 0) {
         arg0->textures = arg1;
-        temp_r3 = PairList_Count((sptr)arg1);
+        temp_r3 = PairList_Count((intptr_t)arg1);
         if (temp_r3 != arg0->count) {
             if (arg0->ownTextures != 0) {
                 Memory_DeleteArray(arg0->ownTextures);
@@ -126,13 +126,13 @@ s32 TextureTable_SetTextures(TextureTable *arg0, void *arg1_) {
 
 s32 TextureTable_SetPalettes(TextureTable *arg0, void *arg1_) {
     PaletteRef *arg1 = arg1_;
-    s32 PairList_Count2(sptr);
+    s32 PairList_Count2(intptr_t);
     s32 TextureTable_Alloc(TextureTable *, s32);
     s32 temp_r3;
 
     if (arg1 != 0) {
         arg0->palettes = arg1;
-        temp_r3 = PairList_Count2((sptr)arg1);
+        temp_r3 = PairList_Count2((intptr_t)arg1);
         if (temp_r3 != arg0->count) {
             if (arg0->ownTextures != 0) {
                 Memory_DeleteArray(arg0->ownTextures);

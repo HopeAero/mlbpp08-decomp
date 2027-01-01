@@ -13,7 +13,7 @@ typedef struct FrameHeap {
 } FrameHeap;
 
 
-extern sptr gFrameHeap;
+extern intptr_t gFrameHeap;
 extern u8 gMem2Heap[];
 void *memset(void *, int, u32);
 
@@ -80,7 +80,7 @@ void *FrameHeap_Init(FrameHeap *self, s32 size) {
     
     s32 i;
     self->next = (FrameHeap *)gFrameHeap;
-    gFrameHeap = (sptr)self;
+    gFrameHeap = (intptr_t)self;
     if (size == 0) {
         size = 0x30000;
     }
@@ -96,11 +96,11 @@ void *FrameHeap_Init(FrameHeap *self, s32 size) {
 }
 #pragma pop
 #pragma optimize_for_size reset
-extern sptr gFrameHeap;
+extern intptr_t gFrameHeap;
 void *FrameHeap_Init(FrameHeap *, s32);
 extern u8 gMem2Heap[];
 void *memset(void *, int, u32);
-void DCStoreRange(sptr, s32);
+void DCStoreRange(intptr_t, s32);
 void FrameHeap_Create(s32 arg0) {
     FrameHeap *result;
     if (gFrameHeap == 0) {
@@ -111,9 +111,9 @@ void FrameHeap_Create(s32 arg0) {
 
 /* Writes the half used this frame back to memory and empties the other half for the next frame. */
 void FrameHeap_Swap(void) {
-    sptr mgr = gFrameHeap;
-    sptr buf = mgr + ((FrameHeap *)mgr)->index * 0xC;
-    DCStoreRange((sptr)((FrameHeap *)buf)->sides[0].start, (sptr)((FrameHeap *)buf)->sides[0].cur - (sptr)((FrameHeap *)buf)->sides[0].start);
+    intptr_t mgr = gFrameHeap;
+    intptr_t buf = mgr + ((FrameHeap *)mgr)->index * 0xC;
+    DCStoreRange((intptr_t)((FrameHeap *)buf)->sides[0].start, (intptr_t)((FrameHeap *)buf)->sides[0].cur - (intptr_t)((FrameHeap *)buf)->sides[0].start);
     if (++((FrameHeap *)mgr)->index >= 2) {
         ((FrameHeap *)mgr)->index = 0;
     }
@@ -122,33 +122,33 @@ void FrameHeap_Swap(void) {
 }
 
 /* Memory that only lasts until the next FrameHeap_Swap of the same half; 0 when the half is full. */
-uptr FrameHeap_Alloc(s32 size) {
-    sptr buf;
-    uptr ptr;
-    uptr end;
+uintptr_t FrameHeap_Alloc(s32 size) {
+    intptr_t buf;
+    uintptr_t ptr;
+    uintptr_t end;
 
     if (size == 0) {
         return 0;
     }
     buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
-    ptr = (uptr)((FrameHeap *)buf)->sides[0].cur;
+    ptr = (uintptr_t)((FrameHeap *)buf)->sides[0].cur;
     end = (ptr + size + 0x1F) & ~0x1F;
-    if (end > (uptr)((FrameHeap *)buf)->sides[0].end) {
+    if (end > (uintptr_t)((FrameHeap *)buf)->sides[0].end) {
         return 0;
     }
     ((FrameHeap *)buf)->sides[0].cur = (u8 *)end;
     return ptr;
 }
 
-s32 FrameHeap_Contains(uptr addr) {
-    sptr buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
-    if (addr >= (uptr)((FrameHeap *)buf)->sides[0].start && addr < (uptr)((FrameHeap *)buf)->sides[0].end) {
+s32 FrameHeap_Contains(uintptr_t addr) {
+    intptr_t buf = gFrameHeap + ((FrameHeap *)gFrameHeap)->index * 0xC;
+    if (addr >= (uintptr_t)((FrameHeap *)buf)->sides[0].start && addr < (uintptr_t)((FrameHeap *)buf)->sides[0].end) {
         return 1;
     }
     return 0;
 }
 
-sptr TaskStartMessage_Destroy(sptr arg0, int arg1) {
+intptr_t TaskStartMessage_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -157,7 +157,7 @@ sptr TaskStartMessage_Destroy(sptr arg0, int arg1) {
     return arg0;
 }
 
-sptr TaskUpdateMessage_Destroy(sptr arg0, int arg1) {
+intptr_t TaskUpdateMessage_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);
@@ -197,4 +197,4 @@ void *TaskKilledMessage_Destroy(void *arg0, s32 arg1) {
 #pragma function_align reset
 
 
-sptr gFrameHeap;
+intptr_t gFrameHeap;

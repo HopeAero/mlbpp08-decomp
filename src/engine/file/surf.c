@@ -9,10 +9,10 @@
 extern "C" {
 #endif
 void Surf_SetFlags(void *, s16);
-void Surf_SetPalettes(void *, u32, uptr);
+void Surf_SetPalettes(void *, u32, uintptr_t);
 void Surf_SetQuadColor(void *, s32, u8, u8, u8, u8);
 void Surf_SetQuadUv(void *, s32, s16, s16, s16, s16);
-void Surf_SetTextures(void *, u32, uptr);
+void Surf_SetTextures(void *, u32, uintptr_t);
 s32 NullPad_IsButtonOrStickRepeating(void);
 s32 NullPad_IsRepeating(void);
 #ifdef __cplusplus
@@ -41,13 +41,13 @@ static inline void Surf_SetPartColor(Surf *self, u32 index, u8 r, u8 g, u8 b, u8
     self->parts[index].b = b;
     self->parts[index].a = a;
 }
-void *Surf_Init(Surf *, s32, sptr, s32, sptr, u32);
+void *Surf_Init(Surf *, s32, intptr_t, s32, intptr_t, u32);
 
 #pragma push
 #pragma optimize_for_size off
 #pragma opt_common_subs off
 #pragma dont_inline off
-void *Surf_Init(Surf *self, s32 arg1, sptr arg2, s32 arg3, sptr arg4, u32 count) {
+void *Surf_Init(Surf *self, s32 arg1, intptr_t arg2, s32 arg3, intptr_t arg4, u32 count) {
     s32 i;
 
     self->vtbl = gSurfVtable;
@@ -97,8 +97,8 @@ void *Surf_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void Surf_SetTextures(void *p, u32 count, uptr items) { ((Surf *)p)->textureCount = count; ((Surf *)p)->textures = items; ((Surf *)p)->textureList.count = count; ((Surf *)p)->textureList.items = (void **)items; }
-void Surf_SetPalettes(void *p, u32 count, uptr items) { ((Surf *)p)->paletteCount = count; ((Surf *)p)->palettes = items; ((Surf *)p)->paletteList.count = count; ((Surf *)p)->paletteList.items = (void **)items; }
+void Surf_SetTextures(void *p, u32 count, uintptr_t items) { ((Surf *)p)->textureCount = count; ((Surf *)p)->textures = items; ((Surf *)p)->textureList.count = count; ((Surf *)p)->textureList.items = (void **)items; }
+void Surf_SetPalettes(void *p, u32 count, uintptr_t items) { ((Surf *)p)->paletteCount = count; ((Surf *)p)->palettes = items; ((Surf *)p)->paletteList.count = count; ((Surf *)p)->paletteList.items = (void **)items; }
 void Surf_SetFlags(void *p, s16 value) { ((Surf *)p)->data.flags = value; }
 void Surf_SetQuadCount(void *p, SurfQuadCount value) { ((Surf *)p)->data.partCount = value; }
 void Surf_SetQuadRect(Surf *p, u32 index, s16 a, s16 b, s16 c, s16 d) { p->parts[index].left = a; p->parts[index].top = b; p->parts[index].right = c; p->parts[index].bottom = d; }
@@ -177,7 +177,7 @@ void Surf_SetQuad(void *arg0, s32 index, u8 a, u8 b, s32 x, s32 y, s32 u, s32 v,
 #pragma pop
 
 void Surf_SetQuadArea(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s16 arg6, s16 arg7, s32 arg8) {
-    sptr temp_r11 = (sptr)((Surf *)arg0)->parts + arg1 * 0x1C;
+    intptr_t temp_r11 = (intptr_t)((Surf *)arg0)->parts + arg1 * 0x1C;
     Surf_SetQuad(arg0, arg1, ((PicturePart *)temp_r11)->texture, ((PicturePart *)temp_r11)->palette, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
 }
 

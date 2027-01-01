@@ -156,7 +156,7 @@ typedef struct { s32 w[8]; } __attribute__((aligned(16))) E1B9A98;
 #pragma function_align 4
 
 extern void *lbl_1_data_48CAC[];
-extern sptr DirectionalLight_Destroy(sptr, int);
+extern intptr_t DirectionalLight_Destroy(intptr_t, int);
 extern void *ModelSet_Create(void *);
 extern void *MenuBatterAnim_Create(void *);
 extern void *MenuPitcherAnim_Create(void *);
@@ -208,9 +208,9 @@ extern void *MenuPitcherAnim_Destroy(void *, int);
 extern void *MenuBatterAnim_Destroy(void *, int);
 extern void *MenuBatterModel_Destroy(void *, s32);
 extern void *ModelSet_Destroy(void *, s32);
-extern sptr DirectionalLight_Destroy(sptr, int);
-extern sptr AmbientLight_Destroy(sptr, int);
-extern sptr Camera_Destroy(sptr, int);
+extern intptr_t DirectionalLight_Destroy(intptr_t, int);
+extern intptr_t AmbientLight_Destroy(intptr_t, int);
+extern intptr_t Camera_Destroy(intptr_t, int);
 /* Frees the model of the player. */
 void *SuccessModel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {

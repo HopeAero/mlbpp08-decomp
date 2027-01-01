@@ -77,7 +77,7 @@ struct CountedObject {
 };
 #pragma cplusplus reset
 
-sptr Surf_Create(s32 arg0, sptr arg1, s32 arg2, sptr arg3, s32 arg4);
+intptr_t Surf_Create(s32 arg0, intptr_t arg1, s32 arg2, intptr_t arg3, s32 arg4);
 typedef u16 SurfQuadCount;
 void Surf_SetQuadCount(void *p, SurfQuadCount value);
 void Surf_SetQuadRect(Surf *p, u32 index, s16 a, s16 b, s16 c, s16 d);
@@ -905,7 +905,7 @@ extern "C" void SurfBuilder_AddSurfAtPos(SurfBuilder *self, PictureData *picture
 #pragma pop
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 #pragma push
 #pragma always_inline on
 extern "C" void SurfBuilder_AddFromFile(SurfBuilder *self, s32 file, s32 offset) {
@@ -1077,10 +1077,10 @@ extern "C" void *SurfBuilder_Build(SurfBuilder *self, s32 useOffset) {
                 self->surf = 0;
             }
         }
-        self->surf = (Surf *)Surf_Create(self->textureCount, (sptr)self->textures, self->paletteCount, (sptr)self->palettes, total);
+        self->surf = (Surf *)Surf_Create(self->textureCount, (intptr_t)self->textures, self->paletteCount, (intptr_t)self->palettes, total);
     } else {
-        Surf_SetTextures(self->surf, self->textureCount, (uptr)self->textures);
-        Surf_SetPalettes(self->surf, self->paletteCount, (uptr)self->palettes);
+        Surf_SetTextures(self->surf, self->textureCount, (uintptr_t)self->textures);
+        Surf_SetPalettes(self->surf, self->paletteCount, (uintptr_t)self->palettes);
         Surf_SetQuadCount(self->surf, total);
     }
     self->partCapacity = total;
@@ -1233,10 +1233,10 @@ extern "C" void *SurfOffsetBlock_Destroy(SurfOffsetBlock *self, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw on
-sptr Surf_Create(s32 arg0, sptr arg1, s32 arg2, sptr arg3, s32 arg4) {
+intptr_t Surf_Create(s32 arg0, intptr_t arg1, s32 arg2, intptr_t arg3, s32 arg4) {
     void *result = Memory_NewInHeap(sizeof(Surf), 1);
     if (result != 0) result = Surf_Init((Surf *)result, arg0, arg1, arg2, arg3, arg4);
-    return (sptr)result;
+    return (intptr_t)result;
 }
 #pragma pop
 

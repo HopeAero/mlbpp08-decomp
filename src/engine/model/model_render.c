@@ -65,7 +65,7 @@ s32 ModelRender_QueryType(s32 arg0, void *arg1, s32 *arg2) {
 }
 
 void ModelRender_BeginPass(s32 arg0, s32 arg1) {
-    extern sptr gCurrentModelRender;
+    extern intptr_t gCurrentModelRender;
     extern s32 gModelRenderPass;
     gCurrentModelRender = arg0;
     gModelRenderPass = arg1;
@@ -75,9 +75,9 @@ extern s32 gModelRenderCount;
 extern void *gModelRenderVtable[];
 extern u8 gEmptyName[8];
 void ModelRender_EndPass(void *arg0) {
-    extern sptr gCurrentModelRender;
+    extern intptr_t gCurrentModelRender;
     extern s32 gModelRenderPass;
-    if ((uptr)gCurrentModelRender == (uptr)arg0) {
+    if ((uintptr_t)gCurrentModelRender == (uintptr_t)arg0) {
         gCurrentModelRender = 0;
     }
     gModelRenderPass = -1;
@@ -411,4 +411,4 @@ s32 gModelRenderCount;
 u32 gModelRenderModel;
 void *gModelRenderShape;
 s32 gModelRenderPass;
-sptr gCurrentModelRender;
+intptr_t gCurrentModelRender;

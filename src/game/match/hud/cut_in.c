@@ -426,7 +426,7 @@ void CutIn_SetKind(CutIn *self, s32 arg1) {
 }
 
 void CutIn_FreeScene(void *);
-void FileLoader_ReleaseList(void *, sptr);
+void FileLoader_ReleaseList(void *, intptr_t);
 /* Tells whether a 3D title has been asked for or is being shown. */
 s32 CutIn_IsAsked(CutIn *self) {
     return self->isAsked != 0;

@@ -465,7 +465,7 @@ public:
 };
 extern "C" {
 void *memset(void *, int, unsigned long);
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 void Picture_SetData(void *, void *);
 void Panel_SetPalette(u8 *, s32);
 }
@@ -644,7 +644,7 @@ extern "C" void Panel_SetOpacity(Frame_19D0B4 *self, f32 solid) {
 }
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 void Panel_SetPalette(u8 *arg0, s32 arg1) {
     u8 *p = Panel_GetKindInfo(*(u32 *)(arg0 + 0x144));
     s32 *t;
@@ -911,7 +911,7 @@ u8 *Panel_GetKindInfo(u32 arg0) {
 }
 
 void *PictureModel_New(void *arg0, s32 file, s32 offset, s32 arg3, f32 arg4, f32 arg5) {
-    extern void *Picture_ResolveData(s32, uptr);
+    extern void *Picture_ResolveData(s32, uintptr_t);
     extern void *PictureModel_Create(void *, u8 *, s32, f32, f32);
     extern void PictureModel_Build(void *);
     void *p;

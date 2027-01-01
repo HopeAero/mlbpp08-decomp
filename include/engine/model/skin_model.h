@@ -10,10 +10,10 @@ extern "C" {
 
 s32 Engine_CreateManagers(void);
 s32 Engine_InitManagers(void);
-sptr Engine_GetModules(void);
+intptr_t Engine_GetModules(void);
 s32 DeferredFree_Init(s32);
 s32 SkinModel_QueryType(s32, void *, s32 *);
-s32 SkinModel_FillDefaults(sptr);
+s32 SkinModel_FillDefaults(intptr_t);
 void SkinModel_LoadMatrix(void *);
 s32 Clock_GetDate(void *);
 s32 Motion_GetLength(void *);

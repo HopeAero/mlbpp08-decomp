@@ -284,7 +284,7 @@ static inline u32 kind198FB4(u8 *p) {
 typedef Point_19D0B4 Place_19D0B4 __attribute__((aligned(16)));
 extern "C" {
 void *memset(void *, int, unsigned long);
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 }
 #pragma dont_inline off
 #pragma inline_depth(8)
@@ -305,7 +305,7 @@ void *Picture_ResolveData(s32, uptr);
 
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 
 #pragma cplusplus on
 #pragma dont_inline off

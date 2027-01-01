@@ -128,7 +128,7 @@ extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *LifeTypePanel_Create(void *);
 extern void *LifeInputPanel_Create(void *);

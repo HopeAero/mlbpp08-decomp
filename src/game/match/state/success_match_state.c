@@ -63,7 +63,7 @@ typedef struct SeqSm41D334 {
     s32 mode[3];
 } SeqSm41D334;
 #pragma cplusplus reset
-extern void FileLoader_RequestList(void *, sptr);
+extern void FileLoader_RequestList(void *, intptr_t);
 #pragma cplusplus on
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
@@ -242,7 +242,7 @@ void MatchState_CreateBallpark(void *);
 
 void* MatchState_GetCutIns(void);
 
-void FileLoader_ReleaseList(void *, sptr);
+void FileLoader_ReleaseList(void *, intptr_t);
 
 #pragma use_lmw_stmw on
 #pragma pool_data on

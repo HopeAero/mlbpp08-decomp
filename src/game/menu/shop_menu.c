@@ -1406,7 +1406,7 @@ void ShopMenu_PlaceCursor(struct Menu6DDAC4 *);
 void ShopMenu_RefreshButtons(struct Menu6DE180 *);
 void ShopMenu_RefreshTalk(struct Menu6DED84 *);
 void CursorFrame_SetSize(void *, f32, f32);
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 }
 /* makes every part of the menu: the main rows, the two lists with their bars and arrows, the help window and the text panels */
 extern "C" void ShopMenu_BuildParts(void *menu) {

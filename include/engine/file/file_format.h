@@ -5,14 +5,22 @@
 
 #include "common.h"
 
+/* A field that in the file is a reference of 4 bytes, and in the memory of the Wii the address of the same thing. Only for what
+   is read from the disc: a loader for a machine with another size of pointer, or another byte order, has to convert these
+   structures, and this marks which fields are references. DISC_REF(DISC_REF(T)) is a reference to a list of references. */
+#define DISC_REF(type) type *
+
+typedef f32 DiscVec3[3];
+typedef s16 DiscPlace[3];
+
 /* PROJECT.BIN: the file with all the files. The offsets of its first sector become pointers (Project_Relocate). */
 typedef struct ProjectEntry {
     s32 unk0;
-    char *path;
+    DISC_REF(char) path;
     u32 sectors;
     u32 sectorSize;
     s32 unk10;
-    sptr unk14;
+    intptr_t unk14; /* FileLoader writes here the address of the buffer: 4 bytes in the file */
     u32 size;
 } ProjectEntry;
 
@@ -26,21 +34,21 @@ typedef struct ProjectPlaces {
 
 typedef struct Project {
     u32 version; /* 2 */
-    ProjectEntry **entries;
+    DISC_REF(DISC_REF(ProjectEntry)) entries;
     u32 entryTableSectors;
     u32 entryCount;
     u32 entrySectors;
-    u8 *entryData;
-    ProjectPlaces **places; /* where the files are; one can be twice, in different parts of the disc */
+    DISC_REF(u8) entryData;
+    DISC_REF(DISC_REF(ProjectPlaces)) places; /* where the files are; one can be twice, in different parts of the disc */
     u32 placeTableSectors;
     u32 placeListCount;
     u32 placeSectors;
-    u8 *placeData;
-    char *names;
+    DISC_REF(u8) placeData;
+    DISC_REF(char) names;
     u32 nameSectors;
     u32 headerSize; /* the first file is here; up to this field it is the start of the file */
     u32 firstSector;
-    char *path;
+    char *path; /* from firstSector on, the game fills it: it is not in the file */
     s32 mode;
 } Project;
 
@@ -62,7 +70,7 @@ typedef struct TextureData {
     u16 height;
     u16 width;
     u32 format;
-    void *pixels;
+    DISC_REF(void) pixels;
     u32 wrapS;
     u32 wrapT;
     u32 minFilter;
@@ -73,15 +81,15 @@ typedef struct PaletteData {
     u16 count;
     u16 unk2;
     u32 format;
-    void *colors;
+    DISC_REF(void) colors;
     s32 unkC;
 } PaletteData;
 
-typedef struct TextureRef { TextureData *texture; s32 unk4; } TextureRef; /* lists that end in a null one */
-typedef struct PaletteRef { PaletteData *palette; s32 unk4; } PaletteRef;
+typedef struct TextureRef { DISC_REF(TextureData) texture; s32 unk4; } TextureRef; /* lists that end in a null one */
+typedef struct PaletteRef { DISC_REF(PaletteData) palette; s32 unk4; } PaletteRef;
 
 /* Screens. In a file, each list of a PictureData is a reference to a PictureList. */
-typedef struct PictureList { u32 count; void **items; } PictureList;
+typedef struct PictureList { u32 count; DISC_REF(DISC_REF(void)) items; } PictureList;
 
 /* a rectangle with a piece of a texture */
 typedef struct PicturePart {
@@ -97,14 +105,14 @@ typedef struct PicturePart {
 typedef struct PictureData {
     u32 magic; /* "SURF" */
     u32 size;  /* 0x2C */
-    char *name;
+    DISC_REF(char) name;
     s16 x, y;
     s16 scaleX, scaleY; /* percent */
     u16 flags; /* 1: one palette for all, and each part uses a piece of it; 4: linear filter */
     u16 partCount;
-    PicturePart *parts;
-    PictureList *textures;
-    PictureList *palettes;
+    DISC_REF(PicturePart) parts;
+    DISC_REF(PictureList) textures;
+    DISC_REF(PictureList) palettes;
     s32 unk24[2];
 } PictureData;
 
@@ -112,10 +120,10 @@ typedef struct PictureData {
 typedef struct PictureGroupData {
     u32 magic; /* "SURG" */
     u32 size;  /* 0x18 */
-    char *name;
+    DISC_REF(char) name;
     u8 count;
     u8 unkD[3];
-    PictureData **pictures; /* the first one goes at the back */
+    DISC_REF(DISC_REF(PictureData)) pictures; /* the first one goes at the back */
     s32 unk14;
 } PictureGroupData;
 
@@ -125,12 +133,12 @@ typedef struct PictureAnimKey { u16 end; u16 picture; } PictureAnimKey; /* shows
 typedef struct PictureAnimData {
     u32 magic; /* "SURA" */
     u32 size;  /* 0x18 */
-    char *name;
+    DISC_REF(char) name;
     u16 unkC;
     u8 pictureCount;
     u8 keyCount;
-    PictureData **pictures;
-    PictureAnimKey *keys;
+    DISC_REF(DISC_REF(PictureData)) pictures;
+    DISC_REF(PictureAnimKey) keys;
 } PictureAnimData;
 
 /* a palette that changes: PaletteAnim_Load */
@@ -142,24 +150,24 @@ typedef struct PaletteAnimData {
     u16 unk8;
     u8 keyCount;
     u8 paletteCount;
-    PaletteAnimKey *keys;
-    PaletteData **palettes;
+    DISC_REF(PaletteAnimKey) keys;
+    DISC_REF(DISC_REF(PaletteData)) palettes;
 } PaletteAnimData;
 
 /* Models */
 typedef struct MeshPart {
     s16 matrixList;
     u32 listSize;
-    void *list; /* GX display list */
-    void *positions;
-    void *normals;
-    void *colors;
-    void *texCoords;
+    DISC_REF(void) list; /* GX display list */
+    DISC_REF(void) positions;
+    DISC_REF(void) normals;
+    DISC_REF(void) colors;
+    DISC_REF(void) texCoords;
 } MeshPart;
 
-typedef struct MeshData { s16 material; s16 partCount; MeshPart *parts; } MeshData;
+typedef struct MeshData { s16 material; s16 partCount; DISC_REF(MeshPart) parts; } MeshData;
 
-typedef struct MeshGroup { s16 count; MeshData *meshes; void *unk8; } MeshGroup;
+typedef struct MeshGroup { s16 count; DISC_REF(MeshData) meshes; DISC_REF(void) unk8; } MeshGroup;
 
 /* how a material uses a texture */
 typedef struct TextureUse {
@@ -185,13 +193,13 @@ typedef struct MaterialData {
 
 typedef struct GeometryData {
     s32 groupCount;
-    MeshGroup *groups;
+    DISC_REF(MeshGroup) groups;
     u32 matrixListCount;
-    void **matrixLists; /* Gfx_LoadMatrixList */
+    DISC_REF(DISC_REF(void)) matrixLists; /* Gfx_LoadMatrixList */
     s32 textureUseCount;
-    TextureUse *textureUses;
+    DISC_REF(TextureUse) textureUses;
     s32 materialCount;
-    MaterialData *materials;
+    DISC_REF(MaterialData) materials;
     u32 vertexFormat; /* ModelRender_SetVertexFormat; 0x37 in every model of the disc */
 } GeometryData;
 
@@ -199,15 +207,15 @@ typedef struct BoneLinks { s8 sibling; s8 child; } BoneLinks; /* how many bones 
 
 typedef struct ShapeData {
     u32 flags;
-    GeometryData *geometry;
-    TextureRef *textures;
-    PaletteRef *palettes;
-    void *restPlaces; /* 4 floats for each bone */
-    void *restScales;
-    BoneLinks *boneLinks;
-    void *restMatrices;
-    void *influences; /* bone and weight in percent; a negative weight ends each matrix */
-    void *unk24;
+    DISC_REF(GeometryData) geometry;
+    DISC_REF(TextureRef) textures;
+    DISC_REF(PaletteRef) palettes;
+    DISC_REF(void) restPlaces; /* 4 floats for each bone */
+    DISC_REF(void) restScales;
+    DISC_REF(BoneLinks) boneLinks;
+    DISC_REF(void) restMatrices;
+    DISC_REF(void) influences; /* bone and weight in percent; a negative weight ends each matrix */
+    DISC_REF(void) unk24;
     u32 rootBone;
     s32 boneCount;
     s32 blendCount; /* matrices that Skin_BlendMatrices makes from the influences */
@@ -217,9 +225,9 @@ typedef struct ShapeData {
 typedef struct ModelData {
     u32 magic; /* "PJ7M" */
     u32 headerSize;
-    char *name;
-    ShapeData *shape;
-    void **unk10;
+    DISC_REF(char) name;
+    DISC_REF(ShapeData) shape;
+    DISC_REF(DISC_REF(void)) unk10;
     u32 unk14;
     s32 unk18;
     u32 vertexCount;
@@ -230,17 +238,17 @@ typedef struct ModelData {
 /* Stadiums: stadium_XXXtbl.pack. gStadiumFiles says where this is. Everything else is at a reference from here. */
 typedef struct StadiumData {
     s32 partCount;
-    struct StadiumPart *parts;
-    struct StadiumNode *viewNodes; /* tree of planes, to know which parts the camera may see (StadiumTree_Load) */
-    u16 *viewOrder;
-    struct StadiumNode *meshNodes; /* the same, to find the triangles near a line (StadiumMesh_Load) */
-    u16 *meshOrder;
-    f32 (*points)[3];
-    struct StadiumFaces *faces;
-    struct StadiumTower *towers; /* the floodlights (LampGlare_Open); one without lamps ends the list */
-    struct StadiumBenches *benches;
-    struct StadiumPicture *pictures; /* the ones that the code changes */
-    s32 *pictureSlots; /* how many (8), and which one is each: the figures and the two names of the scoreboard, the video board, and the four of the crowd */
+    DISC_REF(struct StadiumPart) parts;
+    DISC_REF(struct StadiumNode) viewNodes; /* tree of planes, to know which parts the camera may see (StadiumTree_Load) */
+    DISC_REF(u16) viewOrder;
+    DISC_REF(struct StadiumNode) meshNodes; /* the same, to find the triangles near a line (StadiumMesh_Load) */
+    DISC_REF(u16) meshOrder;
+    DISC_REF(DiscVec3) points;
+    DISC_REF(struct StadiumFaces) faces;
+    DISC_REF(struct StadiumTower) towers; /* the floodlights (LampGlare_Open); one without lamps ends the list */
+    DISC_REF(struct StadiumBenches) benches;
+    DISC_REF(struct StadiumPicture) pictures; /* the ones that the code changes */
+    DISC_REF(s32) pictureSlots; /* how many (8), and which one is each: the figures and the two names of the scoreboard, the video board, and the four of the crowd */
 } StadiumData;
 
 /* One plane of a tree. Child 0 is the side behind it and child 1 the one in front; without a child, that side is a leaf: a piece
@@ -256,7 +264,7 @@ typedef struct StadiumNode {
 typedef struct StadiumLamp { f32 place[3]; f32 rotation[3]; } StadiumLamp;
 
 typedef struct StadiumTower {
-    StadiumLamp *lamps;
+    DISC_REF(StadiumLamp) lamps;
     s32 count;
     f32 boxMax[3];
     f32 boxMin[3];
@@ -266,9 +274,9 @@ typedef struct StadiumSeat { f32 place[3]; f32 scale[3]; f32 angle; } StadiumSea
 
 /* where the players sit: first the dugout of the first base side (x > 0) */
 typedef struct StadiumBenches {
-    StadiumSeat *right;
+    DISC_REF(StadiumSeat) right;
     s32 rightCount;
-    StadiumSeat *left;
+    DISC_REF(StadiumSeat) left;
     s32 leftCount;
 } StadiumBenches;
 
@@ -310,14 +318,14 @@ typedef struct StadiumSettings {
 
 /* Paths of the cameras (RecordedCamera_Load). The reference of this table is in the code. */
 typedef struct CameraPathTable {
-    struct CameraPath *paths;
+    DISC_REF(struct CameraPath) paths;
     s32 count;
     s32 step; /* frames from one key to the next */
 } CameraPathTable;
 
 /* place of the camera (x, y, z), where it looks (x, y, z) and how wide it sees */
 typedef struct CameraPath {
-    f32 *curves[7];
+    DISC_REF(f32) curves[7];
     u16 frames;
     u8 fixed[7]; /* not 0: this curve has only one key */
     u8 pad25[3];
@@ -372,19 +380,19 @@ typedef struct MotionData {
     s32 length;
     s32 unk8;
     s32 keyCount;
-    s16 *keyTimes;
+    DISC_REF(s16) keyTimes;
     s32 boneCount;
-    u8 *bones;
-    u32 *rotationKeys; /* keyCount for each bone */
+    DISC_REF(u8) bones;
+    DISC_REF(u32) rotationKeys; /* keyCount for each bone */
     s32 placeCount;
-    u8 *placeBones;
+    DISC_REF(u8) placeBones;
     f32 placeUnit;
-    s16 *placeKeys;
+    DISC_REF(s16) placeKeys;
     s32 scaleCount;
-    u8 *scaleBones;
+    DISC_REF(u8) scaleBones;
     f32 scaleUnit;
-    s16 *scaleKeys;
-    BoneLinks *boneLinks;
+    DISC_REF(s16) scaleKeys;
+    DISC_REF(BoneLinks) boneLinks;
 } MotionData;
 
 /* Animations of the players: 19 bones (Anim_ReadPose). The lists are bytes from the end of this header. */
@@ -395,13 +403,13 @@ typedef struct ClipData {
     f32 placeUnit;
     u32 fixedTurns;  /* a bit for each bone: its turn does not change */
     u32 fixedPlaces;
-    u32 *turns;
-    s16 (*places)[3];
-    u32 *turns2;
-    u16 *turnIndex; /* 20 numbers: the keys of bone i are from number i to i + 1 */
-    u16 *placeIndex;
-    u32 *turnFrames; /* for each bone that moves, a bit for each frame: there is a key */
-    u32 *placeFrames;
+    DISC_REF(u32) turns;
+    DISC_REF(DiscPlace) places;
+    DISC_REF(u32) turns2;
+    DISC_REF(u16) turnIndex; /* 20 numbers: the keys of bone i are from number i to i + 1 */
+    DISC_REF(u16) placeIndex;
+    DISC_REF(u32) turnFrames; /* for each bone that moves, a bit for each frame: there is a key */
+    DISC_REF(u32) placeFrames;
 } ClipData;
 
 #endif

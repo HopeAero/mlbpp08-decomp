@@ -129,7 +129,7 @@ extern u8 lbl_1_data_5558[];
 extern void *Picture_GetData(void *);
 
 extern const u32 lbl_1_rodata_3870[];
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 extern s32 Scene_HasCursor(void *, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 extern void TeamGrid_SetTeam(void *, void *, s32);

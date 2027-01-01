@@ -155,7 +155,7 @@ extern "C" void PolygonList_DrawPolygons(PolygonList *arg0) {
 #pragma cplusplus reset
 
 extern void *Node_Destroy(void *, s32);
-sptr Camera_Destroy(sptr arg0, int arg1) {
+intptr_t Camera_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -311,9 +311,9 @@ void Camera_SetOffsetPoint(void *arg0, f32 *arg1) {
     Camera_SetOffset(arg0, arg1[0], arg1[1]);
 }
 
-sptr Camera_GetOffset(void *arg0_) {
+intptr_t Camera_GetOffset(void *arg0_) {
     Camera *arg0 = arg0_;
-    return (sptr)&arg0->offsetX;
+    return (intptr_t)&arg0->offsetX;
 }
 
 void Camera_SetScissor(Camera *__restrict arg0, f32 *__restrict arg1) {
@@ -323,8 +323,8 @@ void Camera_SetScissor(Camera *__restrict arg0, f32 *__restrict arg1) {
     arg0->scissor.w = arg1[3];
 }
 
-sptr Camera_GetScissor(sptr arg0) {
-    return (sptr)&((Camera *)arg0)->scissor;
+intptr_t Camera_GetScissor(intptr_t arg0) {
+    return (intptr_t)&((Camera *)arg0)->scissor;
 }
 
 #pragma scheduling on
@@ -508,8 +508,8 @@ void Camera_SetEye(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->changed = 1;
 }
 
-sptr Camera_GetEye(Camera *arg0) {
-    return (sptr)&arg0->eye;
+intptr_t Camera_GetEye(Camera *arg0) {
+    return (intptr_t)&arg0->eye;
 }
 
 void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
@@ -520,8 +520,8 @@ void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->changed = 1;
 }
 
-sptr Camera_GetTarget(Camera *arg0) {
-    return (sptr)&arg0->target;
+intptr_t Camera_GetTarget(Camera *arg0) {
+    return (intptr_t)&arg0->target;
 }
 
 void Camera_SetUp(Camera *__restrict arg0, Vec4f *__restrict arg1) {

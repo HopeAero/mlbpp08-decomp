@@ -82,15 +82,15 @@ extern "C" void *Sprite_Destroy(Sprite *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
-void Sprite_LoadImage(sptr arg0, s32 file, s32 offset) {
-    void Sprite_SetImage(sptr, SpriteData *);
+void Sprite_LoadImage(intptr_t arg0, s32 file, s32 offset) {
+    void Sprite_SetImage(intptr_t, SpriteData *);
     SpriteData *data;
     s32 present;
     data = FileData_GetAddress(file, offset);
     present = data != NULL;
     if (present) {
-        data->texture = FileData_LoadTexture(file, (sptr)data->texture);
-        data->palette = FileData_LoadPalette(file, (sptr)data->palette);
+        data->texture = FileData_LoadTexture(file, (intptr_t)data->texture);
+        data->palette = FileData_LoadPalette(file, (intptr_t)data->palette);
     }
     Sprite_SetImage(arg0, data);
 }
@@ -174,8 +174,8 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-sptr Sprite_GetRect(sptr arg0) {
-    return (sptr)&((Sprite *)arg0)->rect;
+intptr_t Sprite_GetRect(intptr_t arg0) {
+    return (intptr_t)&((Sprite *)arg0)->rect;
 }
 static inline void PaneVec_Set(PaneVec *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
@@ -214,7 +214,7 @@ void Sprite_Draw(void *arg0) {
         TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->data->texture, 0);
         if (self->data->palette != 0) {
             Gfx_GetTextures(gGraphics);
-            if (((s32 (*)(void *))(uptr)Texture_IsBadPalette)(self->data->palette) == 0) {
+            if (((s32 (*)(void *))(uintptr_t)Texture_IsBadPalette)(self->data->palette) == 0) {
                 TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->data->palette, 0);
             }
         }

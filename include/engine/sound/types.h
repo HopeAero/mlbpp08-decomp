@@ -162,7 +162,7 @@ typedef struct SndFadeOrder {
 typedef struct VoiceOrder {
     s16 kind;
     u16 channel;
-    uptr value;
+    uintptr_t value;
     f32 ratio;
     u8 data[16];
 } VoiceOrder;

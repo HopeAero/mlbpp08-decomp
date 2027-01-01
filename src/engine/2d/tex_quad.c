@@ -18,11 +18,11 @@ typedef struct AlignedColor {
 } __attribute__((aligned(16))) AlignedColor;
 
 #pragma cplusplus on
-extern "C" void *TexQuad_Create(void *, sptr, sptr, sptr, s32, const AlignedColor &, const AlignedColor &, const AlignedColor &, const AlignedColor &);
+extern "C" void *TexQuad_Create(void *, intptr_t, intptr_t, intptr_t, s32, const AlignedColor &, const AlignedColor &, const AlignedColor &, const AlignedColor &);
 
 /* A textured rectangle made as a small model, with one colour per corner; arg3 says which corner is the origin. */
 #pragma use_lmw_stmw on
-extern "C" void *TexQuad_New(sptr arg0, sptr arg1, sptr arg2, s32 arg3, const AlignedColor *arg4, const AlignedColor *arg5, const AlignedColor *arg6, const AlignedColor *arg7) {
+extern "C" void *TexQuad_New(intptr_t arg0, intptr_t arg1, intptr_t arg2, s32 arg3, const AlignedColor *arg4, const AlignedColor *arg5, const AlignedColor *arg6, const AlignedColor *arg7) {
     AlignedColor d;
     AlignedColor c;
     AlignedColor b;
@@ -43,9 +43,9 @@ extern "C" void *TexQuad_New(sptr arg0, sptr arg1, sptr arg2, s32 arg3, const Al
     return p;
 }
 
-extern "C" void *TexQuad_NewFromFile(sptr arg0, s32 file, s32 arg2, s32 arg3, s32 arg4, const AlignedColor *arg5, const AlignedColor *arg6, const AlignedColor *arg7, const AlignedColor *arg8) {
-    sptr a = (sptr)FileData_LoadTexture(file, arg2);
-    sptr b = (sptr)FileData_LoadPalette((s32)file, arg3);
+extern "C" void *TexQuad_NewFromFile(intptr_t arg0, s32 file, s32 arg2, s32 arg3, s32 arg4, const AlignedColor *arg5, const AlignedColor *arg6, const AlignedColor *arg7, const AlignedColor *arg8) {
+    intptr_t a = (intptr_t)FileData_LoadTexture(file, arg2);
+    intptr_t b = (intptr_t)FileData_LoadPalette((s32)file, arg3);
     AlignedColor d;
     AlignedColor c;
     AlignedColor b2;
@@ -72,7 +72,7 @@ extern void *(*gTexQuadVtable[4])(void *, s32);
 #pragma opt_common_subs off
 #pragma function_align 4
 #pragma opt_unroll_loops off
-extern "C" void *TexQuad_Create(void *self, sptr arg1, sptr tex, sptr arg3, s32 flags, const AlignedColor &a, const AlignedColor &b, const AlignedColor &c, const AlignedColor &d) {
+extern "C" void *TexQuad_Create(void *self, intptr_t arg1, intptr_t tex, intptr_t arg3, s32 flags, const AlignedColor &a, const AlignedColor &b, const AlignedColor &c, const AlignedColor &d) {
     f32 *color;
     ((TexQuad *)self)->vtbl = gTexQuadVtable;
     ((TexQuad *)self)->parent = (void *)arg1;
@@ -267,13 +267,13 @@ extern "C" void TexQuad_CalcCorners(u8 *arg0, s32 flags, f32 w, f32 h) {
     ((TexQuad *)arg0)->cornerMax.w = b[3];
 }
 #pragma cplusplus reset
-void Node3D_SetIgnoreParent(sptr);
+void Node3D_SetIgnoreParent(intptr_t);
 void Node_SetColor(void *, void *);
 extern void *(*gTexQuadVtable[4])(void *, s32);
 
 void TexQuad_SetIgnoreParent(void *arg0_, s32 arg1) {
     TexQuad *arg0 = arg0_;
-    Node3D_SetIgnoreParent((sptr)&arg0->model);
+    Node3D_SetIgnoreParent((intptr_t)&arg0->model);
 }
 
 void TexQuad_SetImage(void *arg0, void *arg1) {
@@ -301,14 +301,14 @@ void TexQuad_LoadImage(void *arg0, s32 file, s32 offset) {
     ((TexQuad *)arg0)->height = width;
 }
 
-void TexQuad_SetPalette(void *arg0, sptr arg1) {
+void TexQuad_SetPalette(void *arg0, intptr_t arg1) {
     ((TexQuad *)arg0)->palette = (PaletteData *)arg1;
     ((TexQuad *)arg0)->palettes[0].palette = (PaletteData *)arg1;
 }
 
-void TexQuad_LoadPalette(void *arg0, sptr arg1_, s32 offset) {
+void TexQuad_LoadPalette(void *arg0, intptr_t arg1_, s32 offset) {
     void *arg1 = (void *)arg1_;
-    TexQuad_SetPalette(arg0, (sptr)FileData_LoadPalette((s32)arg1, offset));
+    TexQuad_SetPalette(arg0, (intptr_t)FileData_LoadPalette((s32)arg1, offset));
 }
 
 #pragma cplusplus on
@@ -414,8 +414,8 @@ void TexQuad_GetRenderState(void *arg0_) {
     ModelNode_GetRenderState(&arg0->model);
 }
 
-sptr TexQuad_GetModel(sptr arg0) {
-    return (sptr)&((TexQuad *)arg0)->model;
+intptr_t TexQuad_GetModel(intptr_t arg0) {
+    return (intptr_t)&((TexQuad *)arg0)->model;
 }
 
 f32 Angle_WrapOnce(f32 farg0) {
@@ -431,11 +431,11 @@ f32 Angle_WrapOnce(f32 farg0) {
     return farg0;
 }
 
-void Node3D_SetMode(sptr);
+void Node3D_SetMode(intptr_t);
 
 void TexQuad_SetMode(void *arg0_, s32 arg1) {
     TexQuad *arg0 = arg0_;
-    Node3D_SetMode((sptr)&arg0->model);
+    Node3D_SetMode((intptr_t)&arg0->model);
 }
 
 #pragma pool_data off

@@ -103,7 +103,7 @@ void* Remote_Create(void* arg0) {
 }
 
 extern void Pad_Destroy(void*, int);
-sptr Remote_Destroy(sptr arg0, int arg1) {
+intptr_t Remote_Destroy(intptr_t arg0, int arg1) {
     if (arg0 != 0) {
         Pad_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -216,7 +216,7 @@ void Remote_StartRumble(Remote *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* A null pattern stops the rumble. */
-extern "C" void Remote_StartRumblePattern(RumbleMethods* arg0, sptr arg1) {
+extern "C" void Remote_StartRumblePattern(RumbleMethods* arg0, intptr_t arg1) {
     if (arg1 == 0) {
         arg0->StartRumble(0);
         return;
@@ -265,7 +265,7 @@ extern "C" {
     extern u32 gPadRepeatDelay;
     extern u32 gPadRepeatInterval;
     extern f32 gPadStickThreshold;
-    sptr Pad_GetState(void *);
+    intptr_t Pad_GetState(void *);
     u32 Remote_ConvertButtons(void *, u32);
     s32 Remote_ConvertClassicButtons(void *, u32);
     void Remote_UpdateRumble(void *);
@@ -512,7 +512,7 @@ s32 DisplayListBuffer_GetSize(void *arg0) {
     return ((DisplayListBuffer *)arg0)->size;
 }
 
-sptr DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
+intptr_t DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
     s32 index = arg0->index;
     DisplayListEntry *entries = arg0->entries;
     if (entries[index].used != 0) {
@@ -523,16 +523,16 @@ sptr DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
         arg0->entries[arg0->index].used = 0;
         arg0->entries[arg0->index].length = 0;
     }
-    return (sptr)arg0->cursor;
+    return (intptr_t)arg0->cursor;
 }
 
 void DisplayListBuffer_EndWrite(DisplayListBuffer *arg0, void *arg1_) {
-    uptr arg1 = (uptr)arg1_;
+    uintptr_t arg1 = (uintptr_t)arg1_;
     DisplayListEntry *entry = &arg0->entries[arg0->index];
-    uptr start = (uptr)entry->data;
+    uintptr_t start = (uintptr_t)entry->data;
     if (start > arg1 || arg1 >= arg0->size + start) return;
-    if ((uptr)arg0->cursor == arg1) return;
-    entry->length = arg1 - (uptr)arg0->cursor;
+    if ((uintptr_t)arg0->cursor == arg1) return;
+    entry->length = arg1 - (uintptr_t)arg0->cursor;
     arg0->cursor = (void *)arg1;
     arg0->entries[arg0->index].ready = 1;
 }
@@ -557,10 +557,10 @@ void DisplayListBuffer_Reset(DisplayListBuffer *arg0) {
     arg0->entries[arg0->index].ready = 0;
 }
 
-sptr DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
+intptr_t DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
     if (arg0->entries[arg0->index].ready != 0) {
         arg0->entries[arg0->index].used = 1;
-        return (sptr)arg0->entries[arg0->index].data;
+        return (intptr_t)arg0->entries[arg0->index].data;
     }
     return 0;
 }

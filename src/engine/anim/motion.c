@@ -22,15 +22,15 @@ typedef struct MotionCache {
 extern s32 gBoneTableCount;
 extern void *gBoneTreeSkeleton;
 extern void *gBoneTreeGroup;
-extern sptr gBoneTreeMatrices;
+extern intptr_t gBoneTreeMatrices;
 extern s32 *gBoneTreePose;
-extern sptr gBoneTreeRemap;
+extern intptr_t gBoneTreeRemap;
 extern u8 lbl_8031AF2C;
-extern sptr gBoneTreeRestMatrices;
-extern sptr gBoneTreeRotations;
-extern sptr gBoneTreeTranslations;
-extern sptr gBoneTreeScales;
-extern sptr gBoneTreeLinks;
+extern intptr_t gBoneTreeRestMatrices;
+extern intptr_t gBoneTreeRotations;
+extern intptr_t gBoneTreeTranslations;
+extern intptr_t gBoneTreeScales;
+extern intptr_t gBoneTreeLinks;
 extern s32 gBoneTreeFirstBone;
 extern u8 gBoneTreeHasScale;
 
@@ -76,17 +76,17 @@ void *MotionCache_Init(void *arg0) {
 }
 
 void *MotionCache_Destroy(void *arg0, s32 arg1) {
-    if ((sptr)arg0 != 0) {
-        if ((sptr)((MotionCache *)arg0)->pose->rotations != 0) {
+    if ((intptr_t)arg0 != 0) {
+        if ((intptr_t)((MotionCache *)arg0)->pose->rotations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->rotations);
         }
-        if ((sptr)((MotionCache *)arg0)->pose->translations != 0) {
+        if ((intptr_t)((MotionCache *)arg0)->pose->translations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->translations);
         }
-        if ((sptr)((MotionCache *)arg0)->pose->translations != 0) {
+        if ((intptr_t)((MotionCache *)arg0)->pose->translations != 0) {
             Memory_DeleteArray(((MotionCache *)arg0)->pose->scales);
         }
-        if ((sptr)((MotionCache *)arg0)->pose != 0) {
+        if ((intptr_t)((MotionCache *)arg0)->pose != 0) {
             Memory_Delete(((MotionCache *)arg0)->pose);
         }
         if (arg1 > 0) {
@@ -97,7 +97,7 @@ void *MotionCache_Destroy(void *arg0, s32 arg1) {
 }
 
 void *fn_8005B46C(void *arg0, s32 arg1) {
-    if ((sptr)arg0 != 0) {
+    if ((intptr_t)arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -110,7 +110,7 @@ void MotionCache_InitAll(void) {
     extern u8 gMotionCachesReady;
     extern void *gMotionCaches;
     if ((s32)gMotionCachesReady == 0) {
-        if ((sptr)gMotionCaches == 0) {
+        if ((intptr_t)gMotionCaches == 0) {
             gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
@@ -126,7 +126,7 @@ MotionCache *MotionCache_Pick(void) {
     s32 oldest;
     s32 i;
     if ((s32)gMotionCachesReady == 0) {
-        if ((sptr)gMotionCaches == 0) {
+        if ((intptr_t)gMotionCaches == 0) {
             gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
@@ -149,7 +149,7 @@ MotionCache *MotionCache_Pick(void) {
 }
 
 void *BoneTable_Destroy(void *arg0, s32 arg1) {
-    if ((sptr)arg0 != 0) {
+    if ((intptr_t)arg0 != 0) {
         if (--gBoneTableCount <= 0) gBoneTableCount = 0;
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -157,8 +157,8 @@ void *BoneTable_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Sets what BoneTree_CalcMatrices walks: skeleton links, matrices to fill, pose and bone remap table. */
-void BoneTree_Start(const ShapeData *shape, const MotionData *motion, sptr arg2, s32 *arg3, sptr arg4) {
-    sptr links;
+void BoneTree_Start(const ShapeData *shape, const MotionData *motion, intptr_t arg2, s32 *arg3, intptr_t arg4) {
+    intptr_t links;
     
     gBoneTreeSkeleton = (void *)shape;
     gBoneTreeGroup = (void *)motion;
@@ -169,20 +169,20 @@ void BoneTree_Start(const ShapeData *shape, const MotionData *motion, sptr arg2,
     gBoneTreeTranslations = arg3[1];
     gBoneTreeScales = arg3[2];
     if (motion != NULL) {
-        links = motion->boneLinks != 0 ? (sptr)motion->boneLinks : (sptr)shape->boneLinks;
+        links = motion->boneLinks != 0 ? (intptr_t)motion->boneLinks : (intptr_t)shape->boneLinks;
         gBoneTreeLinks = links;
         gBoneTreeFirstBone = *motion->bones;
-        if ((motion->scaleCount | (sptr)motion->scaleKeys) != 0) {
+        if ((motion->scaleCount | (intptr_t)motion->scaleKeys) != 0) {
             gBoneTreeHasScale = 1;
         } else {
             gBoneTreeHasScale = 0;
         }
     } else {
-        gBoneTreeFirstBone = 0;gBoneTreeLinks = (sptr)shape->boneLinks;
+        gBoneTreeFirstBone = 0;gBoneTreeLinks = (intptr_t)shape->boneLinks;
         gBoneTreeHasScale = 0;
     }
     lbl_8031AF2C = (shape->flags >> 4) & 1;
-    gBoneTreeRestMatrices = (sptr)shape->restMatrices;
+    gBoneTreeRestMatrices = (intptr_t)shape->restMatrices;
 }
 typedef struct AlignedMtx44 {
     f32 m[4][4];
@@ -345,7 +345,7 @@ static inline MotionCache *GetCaches(void) {
     extern u8 gMotionCachesReady;
     extern void *gMotionCaches;
     if ((s32)gMotionCachesReady == 0) {
-        if ((sptr)gMotionCaches == 0) {
+        if ((intptr_t)gMotionCaches == 0) {
             gMotionCaches = __construct_new_array(Memory_NewArray(sizeof(MotionCache) * 2 + 16), MotionCache_Init, MotionCache_Destroy, sizeof(MotionCache), 2);
         }
         gMotionCachesReady = 1;
@@ -1040,15 +1040,15 @@ f32 gPackedQuatFractions[4] = { 0.0f, 0.33333334f, 0.6666667f, 1.0f };
 s32 gMotionCacheUse = 1;
 f32 gPackedQuatAngleUnit = 0.0030739654f;
 s32 gBoneTreeFirstBone;
-sptr gBoneTreeLinks;
-sptr gBoneTreeScales;
-sptr gBoneTreeTranslations;
-sptr gBoneTreeRotations;
-sptr gBoneTreeRestMatrices;
+intptr_t gBoneTreeLinks;
+intptr_t gBoneTreeScales;
+intptr_t gBoneTreeTranslations;
+intptr_t gBoneTreeRotations;
+intptr_t gBoneTreeRestMatrices;
 u8 lbl_8031AF2C;
-sptr gBoneTreeRemap;
+intptr_t gBoneTreeRemap;
 s32 * gBoneTreePose;
-sptr gBoneTreeMatrices;
+intptr_t gBoneTreeMatrices;
 void * gBoneTreeGroup;
 void * gBoneTreeSkeleton;
 s32 gBoneTableCount;

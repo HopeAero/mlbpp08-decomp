@@ -729,7 +729,7 @@ extern "C" void Screen_UpdateReturn(VObj22E1A8 *arg0) {
 
 extern s32 Screen_RunLeave();
 extern void *Screen_GetPictureList(void *, s32);
-extern void SurfBuilder_AddSurfAt(void *, sptr, s16, s16);
+extern void SurfBuilder_AddSurfAt(void *, intptr_t, s16, s16);
 /* One frame of a screen going out of view without being closed. */
 void Screen_UpdateHide(void *arg0) {
     if (Screen_RunLeave(arg0) != 0) {

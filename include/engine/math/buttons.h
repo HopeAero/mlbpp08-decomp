@@ -9,9 +9,9 @@ extern "C" {
 #endif
 
 void **Buttons_Get(void);
-void AnimKeys_ReadPacked(sptr, s32, s32, s16 *, s16 *);
-void AnimKeys_ReadShorts(sptr, s32, s32, s16 *, s16 *);
-sptr Blowfish_Destroy(void *, s32);
+void AnimKeys_ReadPacked(intptr_t, s32, s32, s16 *, s16 *);
+void AnimKeys_ReadShorts(intptr_t, s32, s32, s16 *, s16 *);
+intptr_t Blowfish_Destroy(void *, s32);
 
 #ifdef __cplusplus
 }

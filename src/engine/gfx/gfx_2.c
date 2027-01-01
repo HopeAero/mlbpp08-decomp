@@ -231,7 +231,7 @@ void *Gfx_Create(GfxState *p) {
     p->wrapT = 1;
     p->cullMode = 0;
     p->fog = 0;
-    memset(&p->scissorArea, 0, (uptr)&((GfxState *)0)->cacheValid - (uptr)&((GfxState *)0)->scissorArea);
+    memset(&p->scissorArea, 0, (uintptr_t)&((GfxState *)0)->cacheValid - (uintptr_t)&((GfxState *)0)->scissorArea);
     p->unk21A4 = 0;
     p->unk21A8 = 0;
     p->unk21AC = 0;
@@ -423,7 +423,7 @@ static inline void GfxAllocFrameBuffers(GfxState *p) {
     memset(p->frameBuffer[0], 0, fbSize);
     DCFlushRange(p->frameBuffer[0], fbSize);
     for (i = 1; i < 1; i++) {
-        p->frameBuffer[i] = (void *)(((sptr)p->frameBuffer[0] + fbSize * i + 31) & ~31);
+        p->frameBuffer[i] = (void *)(((intptr_t)p->frameBuffer[0] + fbSize * i + 31) & ~31);
     }
 }
 
@@ -457,7 +457,7 @@ const f32 lbl_8031BE0C[1] = { 480.0f };
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
 s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     void DCFlushRange(void *, u32);
-    sptr GXInit(void *, s32);
+    intptr_t GXInit(void *, s32);
     void Gfx_PickRenderMode(GfxState *);
     int Gfx_InitFifo(GfxState *);
     void Gfx_OnDrawSync(s32);
@@ -509,7 +509,7 @@ s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     }
     MtxStack_Alloc(p->mtxStack, 0x100);
     GfxInitScale(p);
-    TexSet_Init(p->textures, (sptr)p);
+    TexSet_Init(p->textures, (intptr_t)p);
     GXSetCurrentMtx(0);
     GfxSetMaterial(4, 1.0f, 1.0f, 1.0f, 1.0f);
     GfxSetMaterial(5, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -1256,7 +1256,7 @@ static inline void GfxFillSlots(GfxState *p, s32 n) {
 void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     void DCFlushRange(void *, u32);
     s32 FrameHeap_Contains(void *);
-    void GXSetArray(s32, sptr, s32);
+    void GXSetArray(s32, intptr_t, s32);
     s32 nrmSize;
     GfxMtx34 *pos;
     f32 (*nrm)[3][3];
@@ -1322,8 +1322,8 @@ void Gfx_SetMatrixArray(GfxState *p, GfxMtx34 *mtx, s32 n) {
     }
     DCFlushRange(pos, (n + 1) * sizeof(GfxMtx34));
     DCFlushRange(nrm, nrmSize);
-    GXSetArray(0x15, (sptr)pos, sizeof(GfxMtx34));
-    GXSetArray(0x16, (sptr)nrm, sizeof(f32[3][3]));
+    GXSetArray(0x15, (intptr_t)pos, sizeof(GfxMtx34));
+    GXSetArray(0x16, (intptr_t)nrm, sizeof(f32[3][3]));
     p->matrixList = 0;
     p->boneMatrices = pos;
     p->boneCount = n + 1;
@@ -1651,13 +1651,13 @@ int Gfx_InitFifo(GfxState *gfx) {
     M2C_UNK GXSetDrawSync(u16);
     void *memset(void *, int, unsigned long);
     void DCFlushRange(void *, unsigned long);
-    void GXInitFifoBase(sptr, sptr, unsigned long);
-    void GXSetCPUFifo(sptr);
-    void GXSetGPFifo(sptr);
-    sptr fifo;
+    void GXInitFifoBase(intptr_t, intptr_t, unsigned long);
+    void GXSetCPUFifo(intptr_t);
+    void GXSetGPFifo(intptr_t);
+    intptr_t fifo;
     void *buf;
     GXSetDrawDone();
-    fifo = (sptr)Memory_New(0x80);
+    fifo = (intptr_t)Memory_New(0x80);
     if (fifo == 0) {
         return 0;
     }
@@ -1668,7 +1668,7 @@ int Gfx_InitFifo(GfxState *gfx) {
     }
     memset(buf, 0, 0xD0000);
     DCFlushRange(buf, 0xD0000);
-    GXInitFifoBase(fifo, (sptr)buf, 0xD0000);
+    GXInitFifoBase(fifo, (intptr_t)buf, 0xD0000);
     gfx->fifo = buf;
     gfx->fifoSize = 0xD0000;
     GXSetCPUFifo(fifo);
@@ -1850,9 +1850,9 @@ void Gfx_FinishAndCopy(GfxState *gfx) {
 }
 
 extern GfxMtx34 gMtxIdentity;
-void GXSetArray(s32, sptr, s32);
+void GXSetArray(s32, intptr_t, s32);
 void GXBegin(s32, s32, s32);
-void GXCallDisplayList(sptr, s32);
+void GXCallDisplayList(intptr_t, s32);
 
 static inline void GfxUpdateViewNR(GfxState *p) {
     GfxMtx34 mtx;
@@ -2159,8 +2159,8 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
             GXClearVtxDesc();
             GXSetVtxDesc(9, 3);
             GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-            GXSetArray(9, (sptr)p->clearVertices, 0xC);
-            GXCallDisplayList((sptr)p->clearList, p->clearListSize);
+            GXSetArray(9, (intptr_t)p->clearVertices, 0xC);
+            GXCallDisplayList((intptr_t)p->clearList, p->clearListSize);
         } else {
             GfxMtx44 ortho;
             f32 z;
@@ -3422,7 +3422,7 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     M2C_UNK GXFlush();
     void GXSetTexCopySrc(s32, s32, s32, s32);
     void GXSetTexCopyDst(s32, s32, s32, s32);
-    void GXCopyTex(sptr, s32);
+    void GXCopyTex(intptr_t, s32);
     void GXPixModeSync(void);
     void GXSetScissor(s32, s32, s32, s32);
     void TexSet_InvalidateImage(void *, void *);
@@ -3440,7 +3440,7 @@ void Gfx_RedrawScreenCopy(GfxState *p) {
     GXFlush();
     GXSetTexCopySrc(0, 0, 0x200, 0x1E0);
     GXSetTexCopyDst(0x200, 0x1E0, 6, 0);
-    GXCopyTex((sptr)p->screenCopy, 1);
+    GXCopyTex((intptr_t)p->screenCopy, 1);
     GXPixModeSync();
     GfxSetScreenSpaceNR(p);
     h = p->height;

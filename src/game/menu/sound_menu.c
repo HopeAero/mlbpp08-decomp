@@ -353,7 +353,7 @@ s32 Input_IsRightPressed(s32);
 s32 Input_IsLeftPressed(s32);
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
-void Picture_LoadPalettes(void *, s32, sptr);
+void Picture_LoadPalettes(void *, s32, intptr_t);
 }
 /* A text or a picture of the page. */
 struct Label6E3620 {

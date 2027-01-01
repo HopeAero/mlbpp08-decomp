@@ -563,7 +563,7 @@ void *GradeIcon_Create(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *Picture_ResolveData(s32, uptr);
+extern "C" void *Picture_ResolveData(s32, uintptr_t);
 /* Frees the badge. */
 extern "C" void *GradeIcon_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -621,7 +621,7 @@ extern "C" void GradeIcon_SetPicture(void *arg0, s32 arg1) {
     }
 }
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 #pragma optimize_for_size on
 /* Gives one of the 36 pictures of the badges, in the language of the game. */
 extern "C" void *GradeIcon_GetPicture(u32 arg0) {

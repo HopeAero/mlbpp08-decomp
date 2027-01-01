@@ -299,7 +299,7 @@ s32 Module_Load(void *arg0, s32 index) {
     OSReport("relOffset         %08xh\n", module->relOffset);
     OSReport("impOffset         %08xh\n", module->impOffset);
     OSReport("impSize           %08xh\n", module->impSize);
-    OSReport("prolog            %08xh\n", (uptr)module->prolog);
+    OSReport("prolog            %08xh\n", (uintptr_t)module->prolog);
     OSReport("epilog            %08xh\n", module->epilog);
     OSReport("unresolved        %08xh\n", module->unresolved);
     if (module->version >= 2) {
@@ -788,8 +788,8 @@ extern "C" void RemoteData_UpdateRead(RemoteData *arg0) {
 #pragma function_align 4
 #pragma cplusplus on
 /* Write step: writes the buffer, reads it back into a second buffer and compares both; up to 3 retries. */
-extern "C" s32 memcmp(void *, sptr, s32);
-static inline bool RemoteData_IsSame(void *a, void *b, u32 n) { return memcmp(a, (sptr)b, n) == 0; }
+extern "C" s32 memcmp(void *, intptr_t, s32);
+static inline bool RemoteData_IsSame(void *a, void *b, u32 n) { return memcmp(a, (intptr_t)b, n) == 0; }
 extern "C" void RemoteData_UpdateWrite(RemoteData *arg0) {
     s32 WPADWriteGameData(s32, void *, u16, u16, void (*)(void *, s32));
     s32 WPADReadGameData(s32, void *, u16, u16, void (*)(void *, s32));
@@ -994,7 +994,7 @@ void RemoteData_SetResult(RemoteData *arg0, s32 arg1) {
 }
 
 void RemoteData_OnDone(void *arg0, s32 arg1) {
-    if ((sptr)gRemoteData != 0) {
+    if ((intptr_t)gRemoteData != 0) {
         ((RemoteData *)gRemoteData)->ioResult = arg1;
         ((RemoteData *)gRemoteData)->ioDone = 1;
     }

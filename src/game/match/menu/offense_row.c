@@ -155,7 +155,7 @@ extern "C" Obj250168 *OffenseRow_Destroy(Obj250168 *arg0, int arg1) {
 
 extern "C" {
 extern s32 lbl_1_data_64810;
-void *Picture_ResolveData(s32, uptr);
+void *Picture_ResolveData(s32, uintptr_t);
 void *Match_GetRules(void);
 void *PlayerRow_New(void *, s32, s32, s32);
 void *BatterGradeRow_New(void *, s32);
@@ -205,7 +205,7 @@ extern "C" void OffenseRow_Build(u8 *arg0, s32 arg1) {
 
 extern s32 lbl_1_data_64810;
 extern s32 lbl_1_data_64814;
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 void OffenseRow_SetAlternateBack(u8 *arg0, s32 arg1) {
     s32 saved = Picture_IsAutoPos(arg0 + 0xE0);
     Picture_SetAutoPos(arg0 + 0xE0, 0);

@@ -625,7 +625,7 @@ extern "C" s32 Match_IsSeasonMode(void);
 
 #pragma cplusplus reset
 
-extern void *Picture_ResolveData(s32, uptr);
+extern void *Picture_ResolveData(s32, uintptr_t);
 
 #pragma cplusplus on
 #define V(i) (((S50DE *)o)->obj[i])

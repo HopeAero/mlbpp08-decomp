@@ -64,13 +64,13 @@ typedef struct PictureGroup {
 /* elements[i].picture, with off = i * sizeof(PictureElement): three functions keep their own offset */
 #define PICTURE_AT(elements, off) (*(Picture **)((u8 *)(elements) + (off)))
 
-u8 *Picture_GetPalettes(sptr);
-static inline Picture *FindPictureByData(PictureGroup *arg0, sptr id) {
-    uptr Picture_GetData(sptr);
+u8 *Picture_GetPalettes(intptr_t);
+static inline Picture *FindPictureByData(PictureGroup *arg0, intptr_t id) {
+    uintptr_t Picture_GetData(intptr_t);
     u32 i;
     for (i = 0; i < arg0->data->count; i++) {
-        uptr cur = Picture_GetData((sptr)arg0->elements[i].picture);
-        if (cur == (uptr)id) {
+        uintptr_t cur = Picture_GetData((intptr_t)arg0->elements[i].picture);
+        if (cur == (uintptr_t)id) {
             return arg0->elements[i].picture;
         }
     }
@@ -102,14 +102,14 @@ extern void *UpdateTask_Destroy(void*, int);
 
 void *PictureGroup_ResolveData(s32 file, s32 offset) {
     M2C_UNK FileData_GetAddress();
-    void *Picture_ResolveData(s32, uptr);
+    void *Picture_ResolveData(s32, uintptr_t);
     u32 i;
     PictureGroupData *p = (PictureGroupData *)FileData_GetAddress(file, offset);
     if (p != NULL) {
-        p->name = (void *)FileData_GetAddress(file, (sptr)p->name);
-        p->pictures = (void *)FileData_GetAddress(file, (sptr)p->pictures);
+        p->name = (void *)FileData_GetAddress(file, (intptr_t)p->name);
+        p->pictures = (void *)FileData_GetAddress(file, (intptr_t)p->pictures);
         for (i = 0; i < p->count; i++) {
-            p->pictures[i] = (PictureData *)Picture_ResolveData(file, (sptr)p->pictures[i]);
+            p->pictures[i] = (PictureData *)Picture_ResolveData(file, (intptr_t)p->pictures[i]);
         }
     }
     return p;
@@ -146,7 +146,7 @@ s32 Layout_CopyPoint(f32 *arg0, const s16 *arg1) {
     return 0;
 }
 
-sptr PictureGroup_New(sptr arg0) {
+intptr_t PictureGroup_New(intptr_t arg0) {
     extern void *gPictureGroupVtable[];
     void *p = Memory_New(sizeof(PictureGroup));
     if (p != 0) {
@@ -164,7 +164,7 @@ sptr PictureGroup_New(sptr arg0) {
     if (p != 0) {
         p = Task_Start(p, (void *)arg0, -1);
     }
-    return (sptr)p;
+    return (intptr_t)p;
 }
 #pragma push
 #pragma cplusplus on
@@ -210,16 +210,16 @@ void PictureGroup_SetParent(void *arg0, void *arg1_) {
     ((PictureGroup *)arg0)->parent = arg1;
 }
 
-sptr PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
-    void *Picture_ResolveData(s32, uptr);
-    uptr Picture_GetData(sptr);
+intptr_t PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
+    void *Picture_ResolveData(s32, uintptr_t);
+    uintptr_t Picture_GetData(intptr_t);
     u32 i;
     s32 off;
-    uptr id = (sptr)Picture_ResolveData(file, (s32)offset);
+    uintptr_t id = (intptr_t)Picture_ResolveData(file, (s32)offset);
     for (i = 0, off = 0; i < arg0->data->count; off += sizeof(PictureElement), i++) {
-        uptr cur = Picture_GetData((sptr)PICTURE_AT(arg0->elements, off));
+        uintptr_t cur = Picture_GetData((intptr_t)PICTURE_AT(arg0->elements, off));
         if (cur == id) {
-            return (sptr)arg0->elements[i].picture;
+            return (intptr_t)arg0->elements[i].picture;
         }
     }
     return 0;
@@ -235,7 +235,7 @@ void PictureGroup_SetRoot(PictureGroup *arg0, s32 arg1) {
     }
 }
 
-s32 PictureGroup_SetPosXY(PictureGroup *arg0, sptr arg1, f32 x, f32 y) {
+s32 PictureGroup_SetPosXY(PictureGroup *arg0, intptr_t arg1, f32 x, f32 y) {
     u32 i;
     if (arg1 != 0) {
         void *q = FindPictureByData(arg0, arg1);
@@ -255,7 +255,7 @@ s32 PictureGroup_SetPosXY(PictureGroup *arg0, sptr arg1, f32 x, f32 y) {
     return 1;
 }
 
-s32 PictureGroup_SetY(PictureGroup *arg0, sptr arg1, f32 arg2) {
+s32 PictureGroup_SetY(PictureGroup *arg0, intptr_t arg1, f32 arg2) {
     u32 i;
     if (arg1 != 0) {
         void *q = FindPictureByData(arg0, arg1);
@@ -276,17 +276,17 @@ s32 PictureGroup_SetY(PictureGroup *arg0, sptr arg1, f32 arg2) {
 }
 
 #pragma dont_inline on
-void PictureGroup_SetPosXYByData(sptr arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
-    void *Picture_ResolveData(s32, uptr);
-    s32 PictureGroup_SetPosXY(PictureGroup *, sptr, f32, f32);
-    PictureGroup_SetPosXY((PictureGroup *)arg0, (sptr)Picture_ResolveData(file, (s32)offset), farg0, farg1);
+void PictureGroup_SetPosXYByData(intptr_t arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
+    void *Picture_ResolveData(s32, uintptr_t);
+    s32 PictureGroup_SetPosXY(PictureGroup *, intptr_t, f32, f32);
+    PictureGroup_SetPosXY((PictureGroup *)arg0, (intptr_t)Picture_ResolveData(file, (s32)offset), farg0, farg1);
 }
 #pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 PictureGroup_Show(PictureGroup *arg0, s32 arg1, void *arg2_) {
-    sptr arg2 = (sptr)arg2_;
+    intptr_t arg2 = (intptr_t)arg2_;
     u32 i;
     if (arg2 != 0) {
         PaneMethods *q = (PaneMethods *)FindPictureByData(arg0, arg2);
@@ -544,23 +544,23 @@ void PaletteAnim_New(void *arg0_) {
     void *arg0 = arg0_;
     PaletteAnim *result = Memory_New(sizeof(PaletteAnim));
     if (result != 0) result = PaletteAnim_Create(result);
-    if (result != 0) (sptr)Task_Start(result, arg0, -1);
+    if (result != 0) (intptr_t)Task_Start(result, arg0, -1);
 }
 
 #pragma use_lmw_stmw on
 void PaletteAnim_Load(PaletteAnim *arg0, s32 file, void *offset) {
     extern M2C_UNK FileData_GetAddress();
-    extern void *FileData_LoadPalette(s32, sptr);
+    extern void *FileData_LoadPalette(s32, intptr_t);
     PaletteAnimData *data = (PaletteAnimData *)FileData_GetAddress(file, offset);
     u32 i;
     s32 off;
     if (data != NULL) {
-        data->keys = (PaletteAnimKey *)FileData_GetAddress(file, (sptr)data->keys);
-        data->palettes = (PaletteData **)FileData_GetAddress(file, (sptr)data->palettes);
+        data->keys = (PaletteAnimKey *)FileData_GetAddress(file, (intptr_t)data->keys);
+        data->palettes = (PaletteData **)FileData_GetAddress(file, (intptr_t)data->palettes);
         i = 0;
         off = 0; /* i * 4 */
         for (; i < data->paletteCount; i++) {
-            *(s32 *)((u8 *)data->palettes + off) = (sptr)FileData_LoadPalette(file, *(s32 *)((u8 *)data->palettes + off));
+            *(s32 *)((u8 *)data->palettes + off) = (intptr_t)FileData_LoadPalette(file, *(s32 *)((u8 *)data->palettes + off));
             off += 4;
         }
     }
@@ -574,7 +574,7 @@ void PaletteAnim_Load(PaletteAnim *arg0, s32 file, void *offset) {
 #pragma use_lmw_stmw reset
 void PaletteAnim_SetPicture(PaletteAnim *arg0, void *arg1_) {
     Picture *arg1 = arg1_;
-    if (arg0->picture != 0 && Picture_GetPalettes((sptr)arg0->picture) == (u8 *)&arg0->palettes) {
+    if (arg0->picture != 0 && Picture_GetPalettes((intptr_t)arg0->picture) == (u8 *)&arg0->palettes) {
         Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
     if (arg0->copyBuffer != 0) {

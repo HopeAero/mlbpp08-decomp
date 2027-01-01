@@ -64,10 +64,10 @@ extern "C" void HomeMenuFiles_UpdateDone(void);
 #pragma dont_inline on
 #pragma dont_inline reset
 
-s32 FileLoader_RequestList(sptr arg0, s32 *arg1);
+s32 FileLoader_RequestList(intptr_t arg0, s32 *arg1);
 
 #pragma dont_inline on
-void FileLoader_ReleaseList(sptr arg0, s32 *arg1);
+void FileLoader_ReleaseList(intptr_t arg0, s32 *arg1);
 #pragma dont_inline reset
 
 #pragma dont_inline on
@@ -115,7 +115,7 @@ void FileLoader_ReleaseList(sptr arg0, s32 *arg1);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" sptr HomeMenuFiles_Get(void);
+extern "C" intptr_t HomeMenuFiles_Get(void);
 extern "C" s32 HomeMenuFiles_IsLoaded(void *);
 
 #pragma opt_propagation off
@@ -148,11 +148,11 @@ extern "C" { u8 SCGetLanguage(void); HomeMenuFileData HomeMenuFiles_GetFile(Home
 #pragma cplusplus reset
 
 #pragma opt_propagation off
-sptr HomeMenuFiles_Create(sptr arg0) {
+intptr_t HomeMenuFiles_Create(intptr_t arg0) {
     extern void *gHomeMenuFilesVtable[];
     extern MethodData __ptmf_null;
     extern MethodData gHomeMenuFilesStates[];
-    extern sptr gHomeMenuFiles;
+    extern intptr_t gHomeMenuFiles;
     HomeMenuFiles *self = (HomeMenuFiles *)arg0;
     s32 first;
     MethodData *step;
@@ -183,7 +183,7 @@ sptr HomeMenuFiles_Create(sptr arg0) {
 }
 #pragma opt_propagation reset
 void *HomeMenuFiles_Destroy(void *arg0, s32 arg1) {
-    extern sptr gHomeMenuFiles;
+    extern intptr_t gHomeMenuFiles;
     void Memory_Delete(void *);
     if (arg0 != 0) {
         gHomeMenuFiles = 0;
@@ -197,12 +197,12 @@ void *HomeMenuFiles_Destroy(void *arg0, s32 arg1) {
 
 void *Memory_New(u32);
 
-sptr HomeMenuFiles_Start(void *arg0) {
-    sptr HomeMenuFiles_Create();
-    sptr temp_r3;
-    sptr var_r31;
+intptr_t HomeMenuFiles_Start(void *arg0) {
+    intptr_t HomeMenuFiles_Create();
+    intptr_t temp_r3;
+    intptr_t var_r31;
 
-    temp_r3 = (sptr)Memory_New(sizeof(HomeMenuFiles));
+    temp_r3 = (intptr_t)Memory_New(sizeof(HomeMenuFiles));
     var_r31 = temp_r3;
     if (temp_r3 != 0) {
         var_r31 = HomeMenuFiles_Create();
@@ -213,8 +213,8 @@ sptr HomeMenuFiles_Start(void *arg0) {
     return var_r31;
 }
 
-sptr HomeMenuFiles_Get(void) {
-    extern sptr gHomeMenuFiles;
+intptr_t HomeMenuFiles_Get(void) {
+    extern intptr_t gHomeMenuFiles;
     return gHomeMenuFiles;
 }
 
@@ -228,7 +228,7 @@ HomeMenuFileData HomeMenuFiles_GetFile(HomeMenuFiles *arg0, s32 arg1) {
     HomeMenuFileRef record2;
     s32 size;
     record = arg0->files[arg1];
-    result.address = (sptr)FileData_GetAddress(record.file, record.data);
+    result.address = (intptr_t)FileData_GetAddress(record.file, record.data);
     record2 = arg0->files[arg1];
     size = *(s32 *)FileData_GetAddress(record2.file, record2.size);
     result.size = size;
@@ -249,9 +249,9 @@ s32 HomeMenuFiles_GetFileSize(HomeMenuFiles *arg0, s32 arg1) {
 extern "C" void HomeMenuFiles_Update(PtmfHolder *arg0) { (arg0->*(arg0->pmf3C))(); }
 #pragma cplusplus reset
 void HomeMenuFiles_Release(void *arg0) {
-    extern void FileLoader_ReleaseList(sptr, s32 *);
+    extern void FileLoader_ReleaseList(intptr_t, s32 *);
     if (((HomeMenuFiles *)arg0)->state == 2) {
-        FileLoader_ReleaseList((sptr)Engine_GetFiles(), ((HomeMenuFiles *)arg0)->ids);
+        FileLoader_ReleaseList((intptr_t)Engine_GetFiles(), ((HomeMenuFiles *)arg0)->ids);
     }
 }
 
@@ -279,7 +279,7 @@ void HomeMenuFiles_UpdateRequest(HomeMenuFiles *arg0) {
     arg0->files[2] = files.entries[2];
     arg0->files[3] = files.entries[3];
     arg0->files[4] = files.entries[4];
-    FileLoader_RequestList((sptr)Engine_GetFiles(), arg0->ids);
+    FileLoader_RequestList((intptr_t)Engine_GetFiles(), arg0->ids);
     i = 1;
     arg0->state = i;
     arg0->update = gHomeMenuFilesStates[i];
@@ -419,4 +419,4 @@ void *gHomeMenuFilesVtable[8] = {
 #pragma cplusplus reset
 #pragma pop
 
-sptr gHomeMenuFiles;
+intptr_t gHomeMenuFiles;

@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void AnimKeys_ReadScaled(s32, s32, s32, f32 *, f32 *, f32);
-void AnimKeys_ReadColors(sptr, s32, s32, u8 *, u8 *);
+void AnimKeys_ReadColors(intptr_t, s32, s32, u8 *, u8 *);
 void *Skin_Get(void);
 
 #ifdef __cplusplus

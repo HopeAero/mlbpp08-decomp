@@ -712,7 +712,7 @@ struct __attribute__((aligned(16))) Colour_19F254 {
     inline Colour_19F254(f32 r, f32 g, f32 b, f32 a) { Math_SetFourFloats(this, r, g, b, a); }
 };
 #define WHITE_19F254 (*((Colour_19F254 *(*)(const NewVec_19F254 &, f32, f32, f32, f32))Math_SetFourFloats)(NewVec_19F254(), 1.0f, 1.0f, 1.0f, 1.0f))
-extern "C" void *TexQuad_New(void *, sptr, sptr, s32, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254);
+extern "C" void *TexQuad_New(void *, intptr_t, intptr_t, s32, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254, Colour_19F254 = WHITE_19F254);
 
 /* Cuts the rectangle out of the picture's sheet. */
 #define CROP_19F254(picture, rect) TexQuad_SetTexelRect(picture, fn_1_D0824(rect), fn_1_D082C(rect), MainMenu_GetRectRight(rect), MainMenu_GetRectBottom(rect))

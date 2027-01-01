@@ -16,14 +16,16 @@ typedef unsigned int u32;
 #endif
 typedef signed long long s64;
 typedef unsigned long long u64;
-/* Integers that hold an address: 32 bits on the Wii, 64 on a 64-bit machine. Use them, not s32 and u32, when an
- * address has to be handled as a number. */
-#if defined(_WIN64) || (defined(__SIZEOF_POINTER__) && __SIZEOF_POINTER__ == 8)
-typedef signed long long sptr;
-typedef unsigned long long uptr;
+/* intptr_t and uintptr_t: integers that hold an address, 32 bits on the Wii and 64 on a 64-bit machine. Use them, not s32
+   and u32, when an address has to be handled as a number. */
+#ifdef __MWERKS__
+#ifndef _INTPTR_T_DEFINED
+#define _INTPTR_T_DEFINED
+typedef signed long intptr_t;
+typedef unsigned long uintptr_t;
+#endif
 #else
-typedef signed long sptr;
-typedef unsigned long uptr;
+#include <stdint.h>
 #endif
 typedef float f32;
 typedef double f64;
