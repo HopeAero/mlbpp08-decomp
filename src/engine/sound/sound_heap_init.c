@@ -63,4 +63,6 @@ extern "C" void SoundHeap_CreateGlobal(void) {
 
 void *lbl_80154188[4] = { 0, 0, (void *)SoundHeap_Destroy, 0 };
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8002BA38_ctor)(void) = SoundHeap_CreateGlobal;
+#pragma force_active reset

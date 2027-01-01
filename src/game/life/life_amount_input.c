@@ -583,4 +583,6 @@ void *lbl_1_data_13DF30[8] = {
     (void *)UpdateTask_End_4B1C, (void *)LifeAmountInput_Start
 };
 u32 gLifeRetirementScene[2];
+#pragma force_active on
 __declspec(section ".ctors") static void (*const LifeAmountInput_InitPlaces_ctor)(void) = LifeAmountInput_InitPlaces;
+#pragma force_active reset

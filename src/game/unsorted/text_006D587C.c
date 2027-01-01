@@ -8,4 +8,6 @@ extern u8 gShopItemTable[];
 void fn_1_6D587C(void) {
     __construct_array(gShopItemTable, ExtraItem_Clear, 0, 0x18, 0x16F);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6D587C_ctor)(void) = fn_1_6D587C;
+#pragma force_active reset

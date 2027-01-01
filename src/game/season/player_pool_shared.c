@@ -22,4 +22,6 @@ u32 gStandingsCalc;
 u32 lbl_1_bss_1ED08;
 u32 gPlayerPool[46];
 u32 lbl_1_bss_1EC40[4];
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_5A6148_ctor)(void) = PlayerPool_InitShared;
+#pragma force_active reset

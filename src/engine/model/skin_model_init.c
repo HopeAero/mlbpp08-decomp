@@ -7,4 +7,6 @@ void fn_80011CDC(void) {
     gSkinModelType = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_80011CDC_ctor)(void) = fn_80011CDC;
+#pragma force_active reset

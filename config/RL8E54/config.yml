@@ -4,7 +4,7 @@ object: sys/main.dol
 hash: b759c1ae3aac79cf51b41f2e17cbe1841323670e
 symbols: config/RL8E54/symbols.txt
 splits: config/RL8E54/splits.txt
-mw_comment_version: 11
+mw_comment_version: 14
 detect_objects: true
 detect_strings: true
 write_asm: true

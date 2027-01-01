@@ -10,4 +10,6 @@ void fn_1_6C2B78(void) {
 }
 
 const f32 lbl_1_rodata_44534[1] = { 4.0f };
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_6C2B78_ctor)(void) = fn_1_6C2B78;
+#pragma force_active reset

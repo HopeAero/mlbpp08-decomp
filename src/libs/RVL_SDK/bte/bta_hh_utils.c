@@ -306,5 +306,3 @@ void bta_hh_trace_dev_db(void) {
 
     APPL_TRACE(DEBUG, "*********************************************************");
 }
-
-BD_ADDR const bd_addr_null;

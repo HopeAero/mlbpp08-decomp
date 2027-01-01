@@ -7,4 +7,6 @@ extern s32 lbl_1_data_1336F8[19];
 void LifePastPlayerOptions_InitStatics(void) {
     lbl_1_data_1336F8[2] = slotFile40D[0];
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_40D870_ctor)(void) = LifePastPlayerOptions_InitStatics;
+#pragma force_active reset

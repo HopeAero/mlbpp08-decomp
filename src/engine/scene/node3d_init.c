@@ -7,4 +7,6 @@ void fn_800155DC(void) {
     gNode3DType = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_800155DC_ctor)(void) = fn_800155DC;
+#pragma force_active reset

@@ -7,4 +7,6 @@ void fn_8000EA7C(void) {
     gToonShaderTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8000EA7C_ctor)(void) = fn_8000EA7C;
+#pragma force_active reset

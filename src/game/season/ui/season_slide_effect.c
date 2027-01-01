@@ -15,4 +15,6 @@ void SeasonSlideEffect_InitStatics(void) {
     lbl_1_bss_1ED80[0] = lbl_1_rodata_3C660 - lbl_1_rodata_3C664;
     Math_SetPoint(lbl_1_bss_1ED90, lbl_1_rodata_3C668, lbl_1_rodata_3C670);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_5B1810_ctor)(void) = SeasonSlideEffect_InitStatics;
+#pragma force_active reset

@@ -7,4 +7,6 @@ extern void *lbl_8031AB48;
 void *fn_8001A730(void) {
     return lbl_8031AB48 = lbl_80146920;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void *(*const fn_8001A730_ctor)(void) = fn_8001A730;
+#pragma force_active reset

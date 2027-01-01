@@ -1226,6 +1226,7 @@ libs/RVL_SDK/bte/bta_dm_pm.c
 libs/RVL_SDK/bte/bta_hh_act.c
 libs/RVL_SDK/bte/bta_hh_api.c
 libs/RVL_SDK/bte/bta_hh_main.c
+libs/RVL_SDK/bte/bta_hh_utils.c
 libs/RVL_SDK/bte/bta_sys_conn.c
 libs/RVL_SDK/bte/bta_sys_main.c
 libs/RVL_SDK/bte/bte_hcisu.c

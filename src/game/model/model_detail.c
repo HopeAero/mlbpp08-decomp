@@ -207,4 +207,6 @@ extern "C" void ModelDetail_InitLimits(void) {
     lbl_1_bss_8398 = sWide_24AF8 * sScale;
     lbl_1_bss_839C = sHigh * sScale;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const ModelDetail_InitLimits_ctor)(void) = ModelDetail_InitLimits;
+#pragma force_active reset

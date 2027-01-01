@@ -20,5 +20,7 @@ void __destroy_global_chain(void) {
 }
 
 /* The list of functions that run when the module ends. */
+#pragma force_active on
 __declspec(section ".dtors") extern void (*const __destroy_global_chain_reference)(void) = __destroy_global_chain;
 __declspec(section ".dtors") extern void (*const __destroy_global_chain_entry)(void) = __destroy_global_chain;
+#pragma force_active reset

@@ -1643,4 +1643,6 @@ void fn_1_1A674C(void) {
     Math_SetRect(lbl_1_bss_92E8, 10.0f, 160.0f, 108.0f, 412.0f);
     lbl_1_bss_92F8[0] = (s16)PlayerPlate_GetHeight();
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_1A674C_ctor)(void) = fn_1_1A674C;
+#pragma force_active reset

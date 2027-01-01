@@ -31,7 +31,9 @@ void LifeRealPlayerMenu_InitStatics(void) {
     lbl_1_data_134630.w[3] = lbl_1_data_134624;
     lbl_1_data_134630.w[4] = lbl_1_data_134628;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_417960_ctor)(void) = LifeRealPlayerMenu_InitStatics;
+#pragma force_active reset
 
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);

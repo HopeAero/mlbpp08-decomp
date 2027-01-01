@@ -23,7 +23,9 @@ Obj8006280C gTaskKillMessage;
 Obj8006280C gTaskKilledMessage;
 
 void Task_InitMessages(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8006280C_ctor)(void) = Task_InitMessages;
+#pragma force_active reset
 
 void Task_InitMessages(void) {
     gTaskStartMessage.unk8 = 0;

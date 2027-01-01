@@ -13,4 +13,6 @@ void fn_1_2DE9EC(void) {
 
 u32 lbl_1_bss_F97C[57];
 u32 lbl_1_bss_F970[3];
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_2DE9EC_ctor)(void) = fn_1_2DE9EC;
+#pragma force_active reset

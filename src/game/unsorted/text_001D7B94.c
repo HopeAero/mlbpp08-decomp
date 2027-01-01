@@ -7,4 +7,6 @@ extern u8 lbl_1_data_48F7C[];
 void fn_1_1D7B94(void) {
     *(u16 *)(lbl_1_data_48F7C + 0x40) = lbl_1_rodata_14CF2;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_1D7B94_ctor)(void) = fn_1_1D7B94;
+#pragma force_active reset

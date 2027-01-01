@@ -7,4 +7,6 @@ void TextureSource_InitTypeTag(void) {
     gTextureSourceTypeTag = 0x23D;
 }
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_8005F554_ctor)(void) = TextureSource_InitTypeTag;
+#pragma force_active reset

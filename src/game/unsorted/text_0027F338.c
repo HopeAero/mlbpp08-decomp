@@ -11,7 +11,9 @@ void fn_1_27F338(void) {
         lbl_1_bss_EAD4 = 1;
     }
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_27F338_ctor)(void) = fn_1_27F338;
+#pragma force_active reset
 
 u32 gMiniMatch[2];
 s8 lbl_1_bss_EAD4;

@@ -10,4 +10,6 @@ void fn_1_69FDB8(void) {
     Math_SetPoint(lbl_1_bss_22B30, lbl_1_rodata_42240[162], lbl_1_rodata_42240[163]);
     Math_SetPoint(lbl_1_bss_22B40, lbl_1_rodata_42240[164], lbl_1_rodata_42240[163]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_69FDB8_ctor)(void) = fn_1_69FDB8;
+#pragma force_active reset

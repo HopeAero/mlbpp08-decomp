@@ -17,7 +17,9 @@ struct S125D0C {
 };
 S125D0C lbl_1_data_125D0C = { 0x000d0400, 0x000d0000, 0x000d0000, 0x000d4000, 0x08051001, 0x00000004, 0, 0, 0 };
 extern "C" void fn_1_330F84(void);
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_330F84_ctor)(void) = fn_1_330F84;
+#pragma force_active reset
 #pragma cplusplus reset
 
 #pragma cplusplus on

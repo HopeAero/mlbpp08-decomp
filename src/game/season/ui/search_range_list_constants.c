@@ -8,6 +8,8 @@ void Math_SetPoint(void *, f32, f32);
 void PlayerSearchMenu_InitCursorSize(void) {
     Math_SetPoint(lbl_1_bss_1EC00, 292.0f, lbl_1_rodata_3C46C[0]);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const fn_1_59F960_ctor)(void) = PlayerSearchMenu_InitCursorSize;
+#pragma force_active reset
 
 const f32 lbl_1_rodata_3C46C[1] = { 46.0f };
