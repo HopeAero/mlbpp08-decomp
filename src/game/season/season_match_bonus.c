@@ -35,7 +35,6 @@ void SeasonMatchBonusManager_ClearLevelBonuses(void);
 void *SeasonMatchBonusManager_Get(void);
 void SeasonMatchBonusManager_ResetDailyResults(void);
 void SeasonMatchBonusManager_ResetLevelBonuses(void);
-void *SeasonMatchBonus_Init(void *);
 #ifdef __cplusplus
 }
 #endif
@@ -637,37 +636,6 @@ s32 Finance_CalcYearProfit(void *arg0) {
 }
 #pragma dont_inline reset
 
-extern void *gPostMatchIncomeContext[];
-
-void * gPostMatchIncomeContext[1];
-/* Prepares the calculator for match earnings. */
-void *PostMatchIncome_CreateCalculationContext(void) {
-    if (gPostMatchIncomeContext[0] == NULL) {
-        void *p = Memory_New(0x20);
-        if (p != NULL) {
-            p = SeasonMatchBonus_Init(p);
-        }
-        gPostMatchIncomeContext[0] = p;
-        if (p == NULL) {
-            return NULL;
-        }
-    }
-    return gPostMatchIncomeContext[0];
-}
-
-#pragma cplusplus on
-/* Releases the game earnings calculator. */
-extern "C" void PostMatchIncome_DestroyCalculationContext(void) {
-    V69F32C *p = *(V69F32C **)gPostMatchIncomeContext;
-    if (p != 0) {
-        if (p != 0) {
-            p->vf08(1);
-        }
-        gPostMatchIncomeContext[0] = 0;
-    }
-}
-#pragma cplusplus reset
-
 /* Initializes the match bonus object and its value map. */
 
 #pragma use_lmw_stmw off
@@ -681,9 +649,6 @@ void *PostMatchIncome_SummarizeMatchEvents(void *self_, const Team_69B1EC *ours,
 /* Calculates the amount earned in each category and for additional rewards. */
 #pragma opt_loop_invariants reset
 #pragma use_lmw_stmw reset
-#pragma dont_inline reset
-
-#pragma dont_inline on
 #pragma dont_inline reset
 
 extern void PageArrows_MoveLeft(void);
@@ -705,98 +670,18 @@ __declspec(section ".rodata") s32 gBalanceTierThresholds[4] = { 0, 0, 0x30d40, 0
 
 extern void * gPostMatchIncomeBreakdown[2];
 extern void * gSeasonMatchBonusManager[2];
-extern void * gPostMatchIncomeContext[1];
 extern void * gSeasonMatchBonusManager[2];
-extern void * gPostMatchIncomeContext[1];
 extern void * gSeasonMatchBonusManager[2];
-extern void * gPostMatchIncomeContext[1];
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline reset
-
-#pragma ppc_iro_level 0
-#pragma ppc_iro_level reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw reset
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma scheduling off
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma scheduling reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline on
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma scheduling off
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
-
-#pragma scheduling on
-#pragma scheduling off
-
-#pragma scheduling on
-#pragma dont_inline on
-#pragma dont_inline reset
-#pragma scheduling off
-#pragma scheduling 750
-#pragma scheduling reset
-
-#pragma scheduling reset
-
-#pragma dont_inline on
-#pragma dont_inline reset
 
 #pragma dont_inline on
 
 #pragma cplusplus on
 
 extern "C" void Pane_SetPos(void *, void *);
-
-#pragma pool_data on
-#pragma pool_data reset
 
 void *lbl_1_data_15F730[4] = { 0, 0, (void *)PostMatchIncome_DestroyBreakdown, 0 };
 void *lbl_1_data_15F740[16] = {
@@ -830,6 +715,3 @@ void *lbl_1_data_15F828[40] = {
 #pragma dont_inline reset
 
 /* The compiler places these in the opposite order. */
-
-
-

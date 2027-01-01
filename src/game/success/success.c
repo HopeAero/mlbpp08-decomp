@@ -1887,7 +1887,10 @@ void *lbl_1_data_52FD0[8] = {
 #pragma cplusplus on
 #pragma dont_inline off
 u32 lbl_1_bss_9524;
+/* Nothing reads this one. */
+#pragma force_active on
 u32 lbl_1_bss_9528;
+#pragma force_active reset
 s32 gSuccessScreenToOpen;
 void *lbl_1_bss_9530;
 u16 lbl_1_bss_9534[2];

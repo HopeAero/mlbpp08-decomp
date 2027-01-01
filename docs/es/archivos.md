@@ -32,7 +32,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`success`](#success) | Modo Success | 58 |
 | [`life`](#life) | Modo MLB Life | 152 |
 | [`league`](#league) | Modo Liga: preparación, calendario, tablas, récords y playoffs | 27 |
-| [`season`](#season) | Modo Temporada: calendario, cambios, contratos y crecimiento | 74 |
+| [`season`](#season) | Modo Temporada: calendario, cambios, contratos y crecimiento | 81 |
 | [`season/menu`](#seasonmenu) | Modo Temporada: pantallas | 73 |
 | [`season/ui`](#seasonui) | Modo Temporada: paneles y listas | 128 |
 
@@ -939,19 +939,25 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`script.c`](../../src/game/season/script.c) | `0x5E6384` | `Script`, `FilledRosterPanel`, `Season`, `DayTasks` |
 | [`message_queue.c`](../../src/game/season/message_queue.c) | `0x5E792C` | `MessageQueue`, `SpeechFileList`, `SeasonMessageList`, `SpeechFileListNode`, `FreeAgentSigningsPanel` |
 | [`season_save.c`](../../src/game/season/season_save.c) | `0x5F1088` | `SeasonSaveReader`, `WinterFreeAgents`, `PlayerMover`, `SlotMap`, `SlotTree` |
-| [`player_generator.c`](../../src/game/season/player_generator.c) | `0x5F5B9C` | `PlayerGenerator`, `Season`, `Schedule`, `DayAdvance`, `ByteMap` |
+| [`match_roster.c`](../../src/game/season/match_roster.c) | `0x5F5B9C` | `ByteMap`, `LastSeason`, `MatchRoster`, `MatchEntryList`, `SeasonOptions` |
+| [`club_setup.c`](../../src/game/season/club_setup.c) | `0x5FC0EC` | `Season`, `Schedule`, `DeclineTrait`, `Ability`, `Travel` |
+| [`player_generator.c`](../../src/game/season/player_generator.c) | `0x5FF6E0` | `PlayerGenerator`, `DayAdvance`, `Season`, `Draft`, `SeasonOptions` |
+| [`season_controls.c`](../../src/game/season/season_controls.c) | `0x604F98` | `StandingsTable`, `SeasonOptions`, `Lineup`, `Season` |
 | [`schedule_maker.c`](../../src/game/season/schedule_maker.c) | `0x60715C` | `StandingsHeading`, `ScheduleMaker` |
 | [`schedule_maker_2.c`](../../src/game/season/schedule_maker_2.c) | `0x607580` | `ScheduleMaker`, `GameList`, `LeaderList`, `Season`, `SeasonMatch` |
 | [`salary_by_value_init.c`](../../src/game/season/salary_by_value_init.c) | `0x60C988` | `Contract` |
 | [`roster_and_period_stats.c`](../../src/game/season/roster_and_period_stats.c) | `0x60CA80` | `Postseason`, `MonthStats`, `WeekStats`, `SeasonMode`, `LastSeason` |
 | [`postseason_and_records.c`](../../src/game/season/postseason_and_records.c) | `0x613AC0` | `BracketScreen`, `Postseason`, `Bracket`, `TieList`, `BracketMoveIter` |
-| [`postseason_and_records_2.c`](../../src/game/season/postseason_and_records_2.c) | `0x61A9A0` | `Record`, `Retirement`, `Roster`, `Standings`, `RecordRankMap` |
+| [`postseason_and_records_2.c`](../../src/game/season/postseason_and_records_2.c) | `0x61A9A0` | `Record`, `Roster`, `Standings`, `RecordRankMap`, `FreeIdList` |
+| [`retirement.c`](../../src/game/season/retirement.c) | `0x621490` | `Retirement` |
 | [`schedule.c`](../../src/game/season/schedule.c) | `0x622850` | `ClubSet`, `Schedule`, `ClubTeamMap`, `GameBlockList`, `SeasonAwardEntry` |
 | [`season_setup_and_calendar.c`](../../src/game/season/season_setup_and_calendar.c) | `0x629328` | `Season`, `AllStar`, `Contract`, `Player`, `Schedule` |
 | [`day_simulator.c`](../../src/game/season/day_simulator.c) | `0x62E2C0` | `Season`, `DaySimulator`, `RosterCheck`, `SortTable`, `SeasonDatePanel` |
 | [`trade.c`](../../src/game/season/trade.c) | `0x631BC4` | `TeamHistory`, `CpuTrade`, `TradeOffer`, `Trade`, `TeamStats` |
-| [`season_data_base.c`](../../src/game/season/season_data_base.c) | `0x63ABA8` | `SeasonCheer`, `SeasonDataBase`, `ImportPlaceList`, `ImportRotationMap`, `ArrangeImport` |
+| [`season_data_base.c`](../../src/game/season/season_data_base.c) | `0x63ABA8` | `SeasonDataBase`, `ImportPlaceList`, `ImportRotationMap`, `ArrangeImport`, `ImportRotationTree` |
+| [`season_cheer.c`](../../src/game/season/season_cheer.c) | `0x63D7F4` | `SeasonCheer`, `RenewalPlayerList` |
 | [`season_mode_data.c`](../../src/game/season/season_mode_data.c) | `0x63E528` | `SeasonCalendar`, `DayWork`, `SeasonModeData`, `RenewalPlayerList`, `SeasonRosterWork` |
+| [`draft_scouting_text.c`](../../src/game/season/draft_scouting_text.c) | `0x677A30` | `DraftScoutingText`, `PlayerSkillReport` |
 | [`season_messages.c`](../../src/game/season/season_messages.c) | `0x67F580` | `SeasonMessages`, `SeasonPreviousYearFinance`, `SeasonMessage`, `Season` |
 | [`expansion_roster_lists.c`](../../src/game/season/expansion_roster_lists.c) | `0x683AB8` | `ExpansionPositionList`, `ExpansionCountryList`, `ExpansionGradeList`, `Growth`, `SeasonExpansionRoster` |
 | [`growth_defaults_init.c`](../../src/game/season/growth_defaults_init.c) | `0x685400` | `Growth` |
@@ -964,7 +970,8 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`finance_display.c`](../../src/game/season/finance_display.c) | `0x6984A0` | `FinanceDisplay` |
 | [`finance_display_2.c`](../../src/game/season/finance_display_2.c) | `0x698C6C` | `Finance` |
 | [`season_match_bonus.c`](../../src/game/season/season_match_bonus.c) | `0x699E74` | `SeasonMatchBonusManager`, `PostMatchIncome`, `Finance`, `FinanceReportPage`, `FinanceReportTitle` |
-| [`season_match_bonus_2.c`](../../src/game/season/season_match_bonus_2.c) | `0x69B13C` | `SeasonTeamSetupList`, `SeasonSetup`, `SeasonMatchBonus`, `SeasonTravelDayAdvance`, `SeasonMatchBonusMap` |
+| [`season_match_bonus_2.c`](../../src/game/season/season_match_bonus_2.c) | `0x69B08C` | `SeasonMatchBonus`, `SeasonTravelDayAdvance`, `SeasonMatchBonusMap`, `PostMatchIncome` |
+| [`season_team_setup.c`](../../src/game/season/season_team_setup.c) | `0x69D844` | `SeasonTeamSetupList`, `SeasonSetup`, `SeasonTeamSetupSort`, `Season`, `OptionRow` |
 | [`season_match_bonus_3.c`](../../src/game/season/season_match_bonus_3.c) | `0x69F64C` | `OptionsRow`, `OptionRow`, `OptionsMenu` |
 | [`season_match_bonus_init.c`](../../src/game/season/season_match_bonus_init.c) | `0x69FDB8` | - |
 | [`season_practice_model.c`](../../src/game/season/season_practice_model.c) | `0x69FE0C` | `SeasonPracticeModel`, `SeasonPracticeUniform`, `SeasonMatch`, `SeasonRegularMatch`, `PracticeBallHolder` |
@@ -1129,7 +1136,7 @@ Los archivos que todavía no se entienden bien siguen en `src/game/unsorted`, co
 | [`trade_panel.c`](../../src/game/season/ui/trade_panel.c) | `0x5F05A0` | `TeamNameHolder`, `TradePanel`, `TalkScreenBase`, `Draft`, `WeeklyAwardPanel` |
 | [`game_score_line.c`](../../src/game/season/ui/game_score_line.c) | `0x5F4B5C` | `GameScoreLine` |
 | [`day_games_board.c`](../../src/game/season/ui/day_games_board.c) | `0x5F5424` | `DayGamesBoard` |
-| [`standings_row.c`](../../src/game/season/ui/standings_row.c) | `0x60656C` | `StandingsRow` |
+| [`standings_row.c`](../../src/game/season/ui/standings_row.c) | `0x606440` | `StandingsRow` |
 | [`bracket_date_panel.c`](../../src/game/season/ui/bracket_date_panel.c) | `0x613658` | `BracketDatePanel` |
 | [`calendar_day_grid.c`](../../src/game/season/ui/calendar_day_grid.c) | `0x62227C` | `CalendarDayGrid`, `Schedule`, `SeasonAwardEntry` |
 | [`calendar_day_info.c`](../../src/game/season/ui/calendar_day_info.c) | `0x624A04` | `CalendarDayInfo`, `SeasonAwardEntry` |
