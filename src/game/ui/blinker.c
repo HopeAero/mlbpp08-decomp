@@ -254,7 +254,7 @@ extern "C" void MenuBackground_Update(S5B1CC *arg0) {
 }
 #pragma cplusplus reset
 
-f32 lbl_1_bss_7300[4];
+__attribute__((aligned(16))) f32 lbl_1_bss_7300[4];
 s8 lbl_1_bss_72F0;
 void MenuBackground_GetColor(f32 *arg0) {
     if (lbl_1_bss_72F0 == 0) {

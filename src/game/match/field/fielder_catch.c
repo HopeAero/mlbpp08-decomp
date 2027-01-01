@@ -2126,5 +2126,3 @@ void Fielder_PlayCatchMotion(s32 player, s32 mode, s32 arg2) {
 #pragma function_align reset
 #pragma fp_contract reset
 #pragma fp_contract reset
-
-u32 lbl_1_bss_134B4[31];

@@ -1,6 +1,12 @@
 /* Functions from 0x800631F8 to 0x80063ADC. */
 #include "common.h"
 
+extern const f32 lbl_8031C0D8;
+extern const f32 lbl_8031C0DC;
+extern const f32 lbl_8031C0E0;
+extern const f32 lbl_8031C0E4;
+extern const f32 lbl_8031C0E8;
+
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 
@@ -8,11 +14,11 @@ extern void PSVECScale(void *, f32 *, f32 *, f32, f32);
 extern f64 sqrt(f64);
 extern void PSVECDotProduct();
 void Vec_Scale(f32 *arg0, void *arg1, f32 arg2) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
-    PSVECScale(arg1, arg0, arg0, arg2, 0.0f);
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
+    PSVECScale(arg1, arg0, arg0, arg2, lbl_8031C0D8);
 }
 
 void Vec_Dot2(void *arg0, void *arg1) {
@@ -20,28 +26,28 @@ void Vec_Dot2(void *arg0, void *arg1) {
 }
 
 void Vec_Divide(f32 *arg0, void *arg1, f32 arg2) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
-    PSVECScale(arg1, arg0, arg0, 1.0f / arg2, 0.0f);
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
+    PSVECScale(arg1, arg0, arg0, lbl_8031C0DC / arg2, lbl_8031C0D8);
 }
 
 extern void PSVECAdd(void *, void *, f32 *, f32);
 extern void PSVECSubtract(void *, void *, f32 *);
 void Vec_Add(f32 *arg0, void *arg1, void *arg2) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
-    PSVECAdd(arg1, arg2, arg0, 0.0f);
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
+    PSVECAdd(arg1, arg2, arg0, lbl_8031C0D8);
 }
 
 void Vec_Subtract(f32 *arg0, void *arg1, void *arg2) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
     PSVECSubtract(arg1, arg2, arg0);
 }
 
@@ -51,7 +57,7 @@ void *Vec_ScaleSelf(void *arg0, void *arg1, f32 *arg2, f32 arg3, f32 arg4) {
 }
 
 void *Vec_DivideSelf(void *arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4) {
-    PSVECScale(arg0, arg0, arg2, 1.0f / arg3, arg4);
+    PSVECScale(arg0, arg0, arg2, lbl_8031C0DC / arg3, arg4);
     return arg0;
 }
 
@@ -73,10 +79,9 @@ f32 Vec_GetLength(const f32 *v) {
 }
 #pragma fp_contract reset
 
-const s32 lbl_8031C0D8[1] = { 0 };
 
 void *Vec_NegateSelf(void *arg0, void *arg1, f32 *arg2, f32 arg3, f32 arg4) {
-    PSVECScale(arg0, arg0, arg2, -1.0f, arg4);
+    PSVECScale(arg0, arg0, arg2, lbl_8031C0E0, arg4);
     return arg0;
 }
 
@@ -89,20 +94,20 @@ void Vec_Lerp(f32 *arg0, void *arg1, void *arg2, f32 arg3) {
     f32 v3[4] __attribute__((aligned(16)));
     f32 v2[4] __attribute__((aligned(16)));
     f32 v1[4] __attribute__((aligned(16)));
-    v1[2] = 0.0f;
-    v1[1] = 0.0f;
-    v1[0] = 0.0f;
-    v1[3] = 1.0f;
+    v1[2] = lbl_8031C0D8;
+    v1[1] = lbl_8031C0D8;
+    v1[0] = lbl_8031C0D8;
+    v1[3] = lbl_8031C0DC;
     ((void (*)(void *, f32 *, f32))PSVECScale)(arg2, v1, arg3);
-    v2[2] = 0.0f;
-    v2[1] = 0.0f;
-    v2[0] = 0.0f;
-    v2[3] = 1.0f;
-    ((void (*)(void *, f32 *, f32))PSVECScale)(arg1, v2, 1.0f - arg3);
-    v3[2] = 0.0f;
-    v3[1] = 0.0f;
-    v3[0] = 0.0f;
-    v3[3] = 1.0f;
+    v2[2] = lbl_8031C0D8;
+    v2[1] = lbl_8031C0D8;
+    v2[0] = lbl_8031C0D8;
+    v2[3] = lbl_8031C0DC;
+    ((void (*)(void *, f32 *, f32))PSVECScale)(arg1, v2, lbl_8031C0DC - arg3);
+    v3[2] = lbl_8031C0D8;
+    v3[1] = lbl_8031C0D8;
+    v3[0] = lbl_8031C0D8;
+    v3[3] = lbl_8031C0DC;
     ((void (*)(f32 *, f32 *, f32 *))PSVECAdd)(v2, v1, v3);
     arg0[0] = v3[0];
     arg0[1] = v3[1];
@@ -111,11 +116,11 @@ void Vec_Lerp(f32 *arg0, void *arg1, void *arg2, f32 arg3) {
 }
 
 void Vec_Scale2(f32 *arg0, void *arg1, f32 arg2) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
-    PSVECScale(arg1, arg0, arg0, arg2, 0.0f);
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
+    PSVECScale(arg1, arg0, arg0, arg2, lbl_8031C0D8);
 }
 
 s32 Vec4_IsEqual(f32 *arg0, f32 *arg1) {
@@ -139,9 +144,9 @@ s32 Vec4_IsEqual(f32 *arg0, f32 *arg1) {
 /* ASSEMBLY: makes a vector unit length. This compiler has no way to ask for these paired-single instructions from C;
    the original was surely written like this too. Names are ours. */
 void Vec_Normalize(register f32 *src, register f32 *dst) {
-    register f32 half = 0.5f;
-    register f32 three = 3.0f;
-    register f32 zero = 0.0f;
+    register f32 half = lbl_8031C0E4;
+    register f32 three = lbl_8031C0E8;
+    register f32 zero = lbl_8031C0D8;
     register __vec2x32float__ xy, z, xz2, xy2;
     register f32 length2, inv, inv2, halfInv;
 
@@ -171,10 +176,10 @@ void *Vec_NormalizeSelf(void *arg0, void *arg1, f32 *arg2, f32 arg3, f32 arg4) {
 }
 
 void Vec_GetNormalized(f32 *arg0, f32 *arg1) {
-    arg0[2] = 0.0f;
-    arg0[1] = 0.0f;
-    arg0[0] = 0.0f;
-    arg0[3] = 1.0f;
+    arg0[2] = lbl_8031C0D8;
+    arg0[1] = lbl_8031C0D8;
+    arg0[0] = lbl_8031C0D8;
+    arg0[3] = lbl_8031C0DC;
     Vec_Normalize(arg1, arg0);
 }
 
@@ -183,12 +188,12 @@ void Vec_GetNormalized(f32 *arg0, f32 *arg1) {
 f32 Vec_SetLength(f32 *arg0, f32 arg1) {
     f32 len;
     len = sqrt(Vec_Dot(arg0, arg0));
-    if (len) {
+    if (len != lbl_8031C0D8) {
         ((void (*)(f32 *, f32 *, f32))PSVECScale)(arg0, arg0, arg1 / len);
     } else {
-        arg0[0] = 0.0f;
-        arg0[1] = 0.0f;
-        arg0[2] = 0.0f;
+        arg0[0] = lbl_8031C0D8;
+        arg0[1] = lbl_8031C0D8;
+        arg0[2] = lbl_8031C0D8;
     }
     return len;
 }
@@ -204,10 +209,10 @@ f32 Vec_GetDistance(void *arg0, void *arg1) {
     f32 y;
     f32 x;
     f32 z;
-    vec[2] = 0.0f;
-    vec[1] = 0.0f;
-    vec[0] = 0.0f;
-    vec[3] = 1.0f;
+    vec[2] = lbl_8031C0D8;
+    vec[1] = lbl_8031C0D8;
+    vec[0] = lbl_8031C0D8;
+    vec[3] = lbl_8031C0DC;
     PSVECSubtract(arg0, arg1, vec);
     x = vec[0];
     y = vec[1];
@@ -227,12 +232,12 @@ f32 Vec_GetAngle(f32 *arg0, f32 *arg1) {
 
     len0 = len80063778(arg0);
     len1 = len80063778(arg1);
-    if (0.0f == len0 || 0.0f == len1) {
-        return 0.0f;
+    if (lbl_8031C0D8 == len0 || lbl_8031C0D8 == len1) {
+        return lbl_8031C0D8;
     }
     angle = ((f32 (*)(void *, void *))PSVECDotProduct)(arg0, arg1) / (len0 * len1);
-    if (angle > 1.0f) angle = 1.0f;
-    else if (angle < -1.0f) angle = -1.0f;
+    if (angle > lbl_8031C0DC) angle = lbl_8031C0DC;
+    else if (angle < lbl_8031C0E0) angle = lbl_8031C0E0;
     return acos(angle);
 }
 #pragma fp_contract reset
@@ -305,3 +310,9 @@ void Vec4_SetZero(void *arg0) {
 #pragma fp_contract off
 
 #pragma pop
+
+const f32 lbl_8031C0D8 = 0.0f;
+const f32 lbl_8031C0DC = 1.0f;
+const f32 lbl_8031C0E0 = -1.0f;
+const f32 lbl_8031C0E4 = 0.5f;
+const f32 lbl_8031C0E8 = 3.0f;

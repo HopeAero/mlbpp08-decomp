@@ -26,6 +26,8 @@ struct Color_80063ADC {
     }
 };
 extern "C" {
+extern const f32 lbl_8031C0D8;
+extern const f32 lbl_8031C0DC;
 Color_80063ADC gColorBlack; /* black */
 Color_80063ADC gColorWhite; /* white */
 Color_80063ADC lbl_802B59A0; /* red */
@@ -33,11 +35,11 @@ Color_80063ADC lbl_802B59B0; /* green */
 Color_80063ADC lbl_802B59C0; /* blue */
 }
 extern "C" void Color_InitConstants(void) {
-    gColorBlack.init(0.0f, 0.0f, 0.0f, 1.0f);
-    gColorWhite.init(1.0f, 1.0f, 1.0f, 1.0f);
-    lbl_802B59A0.init(1.0f, 0.0f, 0.0f, 1.0f);
-    lbl_802B59B0.init(0.0f, 1.0f, 0.0f, 1.0f);
-    lbl_802B59C0.init(0.0f, 0.0f, 1.0f, 1.0f);
+    gColorBlack.init(lbl_8031C0D8, lbl_8031C0D8, lbl_8031C0D8, lbl_8031C0DC);
+    gColorWhite.init(lbl_8031C0DC, lbl_8031C0DC, lbl_8031C0DC, lbl_8031C0DC);
+    lbl_802B59A0.init(lbl_8031C0DC, lbl_8031C0D8, lbl_8031C0D8, lbl_8031C0DC);
+    lbl_802B59B0.init(lbl_8031C0D8, lbl_8031C0DC, lbl_8031C0D8, lbl_8031C0DC);
+    lbl_802B59C0.init(lbl_8031C0D8, lbl_8031C0D8, lbl_8031C0DC, lbl_8031C0DC);
 }
 #pragma pop
 

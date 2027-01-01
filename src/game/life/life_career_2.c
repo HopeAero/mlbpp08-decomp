@@ -2637,4 +2637,4 @@ s32 LifeGrowth_AddPositionExp(s32 idx, s32 delta) {
 #pragma function_align reset
 
 const P4A6540 lbl_1_rodata_2DF78[6] = { { 102, 3 }, { 103, 6 }, { 104, 7 }, { 105, 11 }, { 106, 33 }, { 107, 40 } };
-u32 gLifeRecordBeforeDay[9];
+u32 gLifeRecordBeforeDay[0xB0 / sizeof(u32)];

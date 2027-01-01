@@ -331,9 +331,7 @@ void *TextureSet_GetPalette(void *arg0, s32 arg1) {
     return object + arg1 * 8;
 }
 
-static void Link_DetachPrev(Link80016CDC *arg0);
-
-static inline void Link_DetachPrev(Link80016CDC *arg0) {
+__declspec(weak) inline void Link_DetachPrev(Link80016CDC *arg0) {
     Link80016CDC *prev;
     prev = arg0->prev;
     if (prev != NULL) {
@@ -427,7 +425,7 @@ extern "C" {
 
 #pragma push
 #pragma inline_depth(0)
-static inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1) {
+__declspec(weak) inline void Link_SetNext(Link80016CDC *arg0, Link80016CDC *arg1) {
     if (arg0->next != arg1) {
         if (arg0->next != NULL) {
             Link80016CDC *cur = arg0->next;
