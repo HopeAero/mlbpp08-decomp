@@ -35,10 +35,10 @@ def main():
                 now[key] = f["name"], unit["name"], f.get("fuzzy_match_percent", 0)
     if "--update" in sys.argv:
         lines = [f"{m} 0x{a:08X} {now[m, a][0]}" for m, a in sorted(now)]
-        LIST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        LIST.write_text("".join(x + "\n" for x in lines), encoding="utf-8", newline="\n")
         print(f"{LIST.relative_to(ROOT).as_posix()}: {len(lines)} functions")
         return
-    known = {(m, int(a, 16)) for m, a, _ in (s.split(" ", 2) for s in LIST.read_text(encoding="utf-8").splitlines())}
+    known = {(m, int(a, 16)) for m, a, _ in (s.split(" ", 2) for s in LIST.read_text(encoding="utf-8").splitlines() if s)}
     lost = [v for k, v in sorted(now.items()) if k not in known]
     print(f"{total - len(now)} of {total} functions match")
     if lost:

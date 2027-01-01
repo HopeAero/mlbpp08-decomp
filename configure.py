@@ -1790,6 +1790,7 @@ config.libs = [
             Ext("libs/MetroTRK/custconn/CircleBuffer.c", "x24", "Wii/1.0a"),
             Sdk("libs/MetroTRK/gamedev/cust_connection/utils/gc/MWCriticalSection_gc.c", "trk", "GC/3.0a3"),
             Ext("libs/MetroTRK/custconn/cc_gdev.c", "x24", "Wii/1.0a"),
+            Object(NonMatching, "libs/MetroTRK/__exception.s"),
             Ext("libs/MetroTRK/dispatch.c", "x25", "Wii/1.0a"),
             Ext("libs/MetroTRK/dolphin_trk.c", "x25", "Wii/1.0a"),
             Ext("libs/MetroTRK/dolphin_trk_glue.c", "x26", "Wii/1.0a"),
