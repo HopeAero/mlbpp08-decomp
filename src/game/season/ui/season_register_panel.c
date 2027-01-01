@@ -617,16 +617,17 @@ void SeasonRegisterPanel_Reset(u8 *arg0) {
 }
 
 void SeasonRegisterPanel_MoveCard(void *arg0, f32 a, f32 b) {
-    PlayerCard_GetNode(((SeasonRegisterPanel *)arg0)->seasonPlayerCard);
+    SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
+    PlayerCard_GetNode(self->seasonPlayerCard);
     Pane_AddPosXY(a, b);
-    SlideGroup_Clear(((SeasonRegisterPanel *)arg0)->unk2CD4);
-    SlideGroup_Add(((SeasonRegisterPanel *)arg0)->unk2CD4, (void *)PlayerCard_GetNode(((SeasonRegisterPanel *)arg0)->seasonPlayerCard));
+    SlideGroup_Clear(self->unk2CD4);
+    SlideGroup_Add(self->unk2CD4, (void *)PlayerCard_GetNode(self->seasonPlayerCard));
 }
 
 void SeasonRegisterPanel_CountPosition(void *, u8, int);
 void CursorFrame_SetStill(void *);
-void SeasonRegisterPanel_MoveClipRect(void *arg0, f32 arg1, f32 arg2) {
-    Pane_MoveRect(((SeasonRegisterPanel *)arg0)->child2CCC);
+void SeasonRegisterPanel_MoveClipRect(SeasonRegisterPanel *self, f32 arg1, f32 arg2) {
+    Pane_MoveRect(self->child2CCC);
 }
 
 #pragma cplusplus on
@@ -744,13 +745,14 @@ s32 SeasonRegisterPanel_GetFielderCount(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void TeamLogo_SetTeam(void *);
 extern "C" void SeasonRegisterPanel_ShowTitleWithLogo(u8 *arg0, s32 arg1, s32 arg2) {
+    SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
     if (0x93 <= arg1 && arg1 <= 0xB3) {
-        TeamLogo_SetTeam(((SeasonRegisterPanel *)arg0)->teamLogo);
-        (*(V6B5C2C **)(arg0 + 0x2CD0))->v10(1);
+        TeamLogo_SetTeam(self->teamLogo);
+        (*(V6B5C2C **)((u8 *)self + 0x2CD0))->v10(1);
     } else {
-        (*(V6B5C2C **)(arg0 + 0x2CD0))->v10(0);
+        (*(V6B5C2C **)((u8 *)self + 0x2CD0))->v10(0);
     }
-    SeasonTeamCell_SetTeam(((SeasonRegisterPanel *)arg0)->seasonTeamCell, arg2, 2, 0);
+    SeasonTeamCell_SetTeam(self->seasonTeamCell, arg2, 2, 0);
 }
 
 extern "C" void SeasonRegisterPanel_ShowTeamTitle(u8 *arg0, s32 arg1) {
@@ -799,8 +801,9 @@ void SeasonRegisterPanel_ShowCard(u8 *arg0) {
 }
 
 void SeasonRegisterPanel_HideCard(u8 *arg0) {
-    SlideGroup_Start(((SeasonRegisterPanel *)arg0)->unk2CD4, (void *)(PlayerCard_GetNode(((SeasonRegisterPanel *)arg0)->seasonPlayerCard)), 2, 2, 0, 5);
-    ((SeasonRegisterPanel *)arg0)->unk2D5E |= 0x20;
+    SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
+    SlideGroup_Start(self->unk2CD4, (void *)(PlayerCard_GetNode(self->seasonPlayerCard)), 2, 2, 0, 5);
+    self->unk2D5E |= 0x20;
 }
 
 void SeasonRegisterPanel_ShowTitle(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1098,16 +1101,18 @@ void *SeasonRegisterPanel_GetPageOf(void *arg0, s32 arg1) {
 void PlayerCard_SetVisible(void *);
 void PlayerCard_SetInputLocked(void *, s32);
 void SeasonRegisterPanel_SetCardVisible(u8 *arg0, s32 arg1) {
-    PlayerCard_SetVisible(((SeasonRegisterPanel *)arg0)->seasonPlayerCard);
-    PlayerCard_SetInputLocked(((SeasonRegisterPanel *)arg0)->seasonPlayerCard, arg1 == 0);
+    SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
+    PlayerCard_SetVisible(self->seasonPlayerCard);
+    PlayerCard_SetInputLocked(self->seasonPlayerCard, arg1 == 0);
 }
 
 void PlayerCard_SetSide(void *, s32);
 void PlayerCard_SetPlayer(void *, void *);
 void SeasonRegisterPanel_ShowPlayerOnCard(u8 *arg0, void *arg1) {
+    SeasonRegisterPanel *self = (SeasonRegisterPanel *)arg0;
     s32 r = (u8)Player_GetMainPosition(arg1);
-    PlayerCard_SetSide(((SeasonRegisterPanel *)arg0)->seasonPlayerCard, r != 1);
-    PlayerCard_SetPlayer(((SeasonRegisterPanel *)arg0)->seasonPlayerCard, arg1);
+    PlayerCard_SetSide(self->seasonPlayerCard, r != 1);
+    PlayerCard_SetPlayer(self->seasonPlayerCard, arg1);
 }
 
 #pragma cplusplus on

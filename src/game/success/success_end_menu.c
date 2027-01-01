@@ -1031,32 +1031,33 @@ extern "C" void SuccessEndMenu_UpdateDigitCursor(void *arg0) {
 
 /* Writes the help of the marked option. */
 void SuccessEndMenu_ShowHelp(u8 *arg0) {
-    SuccessWindow_ShowText(((SuccessEndMenu *)arg0)->unkD0, lbl_1_data_48F50[(s8)((SuccessEndMenu *)arg0)->unk40], 0x2C, 0x179);
+    SuccessEndMenu *self = (SuccessEndMenu *)arg0;
+    SuccessWindow_ShowText(self->unkD0, lbl_1_data_48F50[(s8)self->unk40], 0x2C, 0x179);
 }
 
 #pragma cplusplus on
 extern "C" const f32 lbl_1_rodata_17D90[];
 /* Draws the cursor on the marked option. */
-extern "C" void SuccessEndMenu_DrawCursor(u8 *arg0) {
+extern "C" void SuccessEndMenu_DrawCursor(SuccessEndMenu *self) {
     s32 flag;
-    if (((SuccessEndMenu *)arg0)->unk35 == 3) {
-        if (((SuccessEndMenu *)arg0)->unk14C != 0 || (s8)((SuccessEndMenu *)arg0)->unk108 != 0) {
-            ((SuccessEndMenu *)arg0)->unk42 = 1;
+    if (self->unk35 == 3) {
+        if (self->unk14C != 0 || (s8)self->unk108 != 0) {
+            self->unk42 = 1;
         }
-        fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)(arg0 + 0x38);
+        fn_1_1D6078_cls *obj = *(fn_1_1D6078_cls **)((u8 *)self + 0x38);
         if (obj != 0) {
             delete obj;
-            ((SuccessEndMenu *)arg0)->surfBuilder = 0;
+            self->surfBuilder = 0;
         }
-        ((SuccessEndMenu *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((SuccessEndMenu *)arg0)->surfBuilder, 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)((SuccessEndMenu *)arg0)->unk42 * 4));
-        Picture_SetData(((SuccessEndMenu *)arg0)->unk3C, SurfBuilder_Build(((SuccessEndMenu *)arg0)->surfBuilder, 1));
-        Pane_SetPosXY(((SuccessEndMenu *)arg0)->unk3C, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)((SuccessEndMenu *)arg0)->unk40 * 0x26 + 0x48));
+        self->surfBuilder = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(self->surfBuilder, 0x1102, *(s32 *)(((u8 *)lbl_1_data_48E60) + (s8)self->unk42 * 4));
+        Picture_SetData(self->unk3C, SurfBuilder_Build(self->surfBuilder, 1));
+        Pane_SetPosXY(self->unk3C, (*(const f32 *)lbl_1_rodata_17D90), (f32)((s8)self->unk40 * 0x26 + 0x48));
         flag = 1;
     } else {
         flag = 0;
     }
-    (*(fn_1_1C50C8_child **)(arg0 + 0x3C))->vf10(flag);
+    (*(fn_1_1C50C8_child **)((u8 *)self + 0x3C))->vf10(flag);
 }
 
 #pragma cplusplus on

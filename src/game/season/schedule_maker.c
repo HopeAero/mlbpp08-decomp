@@ -445,38 +445,38 @@ extern "C" void StandingsHelpPrompt_Build(void *);
 extern "C" void StandingsHelpPrompt_SetPromptVisible(void *, s32);
 extern "C" void StandingsHelpPrompt_UpdatePrompt(void *, f32);
 /* Builds the heading of the standings with its two pictures and its frame. */
-extern "C" void StandingsHeading_Build(u8 *arg0) {
+extern "C" void StandingsHeading_Build(StandingsHeading *self) {
     void *p;
     s32 size[4];
-    StandingsHelpPrompt_Build(arg0);
-    PageArrows_MoveIconsToLayout(arg0, 0xD2F, (s32 *)lbl_1_data_154C88);
-    SeasonHelpArrows_SetButtonPositions(arg0, 0xD2F, (s32 *)lbl_1_data_154C90);
-    StandingsHelpPrompt_SetPromptVisible(arg0, 1);
+    StandingsHelpPrompt_Build((u8 *)self);
+    PageArrows_MoveIconsToLayout((u8 *)self, 0xD2F, (s32 *)lbl_1_data_154C88);
+    SeasonHelpArrows_SetButtonPositions((u8 *)self, 0xD2F, (s32 *)lbl_1_data_154C90);
+    StandingsHelpPrompt_SetPromptVisible((u8 *)self, 1);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    ((StandingsHeading *)arg0)->unk164 = p;
-    Screen_AttachNode(p, arg0);
-    Pane_SetRoot(((StandingsHeading *)arg0)->unk164, 0);
-    Picture_SetAutoPos(((StandingsHeading *)arg0)->unk164, 0);
+    self->unk164 = p;
+    Screen_AttachNode(p, (u8 *)self);
+    Pane_SetRoot(self->unk164, 0);
+    Picture_SetAutoPos(self->unk164, 0);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    ((StandingsHeading *)arg0)->unk168 = p;
-    Screen_AttachNode(p, arg0);
-    Pane_SetRoot(((StandingsHeading *)arg0)->unk168, 0);
-    Picture_SetAutoPos(((StandingsHeading *)arg0)->unk168, 0);
+    self->unk168 = p;
+    Screen_AttachNode(p, (u8 *)self);
+    Pane_SetRoot(self->unk168, 0);
+    Picture_SetAutoPos(self->unk168, 0);
     SeasonLayout_GetIntegerBounds(size, 0xD2F, lbl_1_data_154C60[0], lbl_1_data_154C60[1]);
-    StandingsHelpPrompt_UpdatePrompt(arg0, Rect_GetWidth(size));
+    StandingsHelpPrompt_UpdatePrompt((u8 *)self, Rect_GetWidth(size));
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 /* Writes on the heading which league and division are shown. */
-extern "C" void StandingsHeading_SetDivision(u8 *arg0, s32 arg1, s32 arg2) {
+extern "C" void StandingsHeading_SetDivision(StandingsHeading *self, s32 arg1, s32 arg2) {
     f32 pos[4] __attribute__((aligned(16)));
     s32 off;
     s32 cell;
@@ -484,19 +484,19 @@ extern "C" void StandingsHeading_SetDivision(u8 *arg0, s32 arg1, s32 arg2) {
     Math_ClearVec4((char *)pos);
     if (arg1 < 2 && arg2 < 3) {
         off = arg1 * 4;
-        Picture_Load(((StandingsHeading *)arg0)->unk164, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
+        Picture_Load(self->unk164, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
         Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C78 + off));
-        Pane_SetPos(((StandingsHeading *)arg0)->unk164, pos);
-        (*(VObj606088 **)(arg0 + 0x164))->vf10(1);
+        Pane_SetPos(self->unk164, pos);
+        (*(VObj606088 **)((u8 *)self + 0x164))->vf10(1);
     } else {
-        (*(VObj606088 **)(arg0 + 0x164))->vf10(0);
+        (*(VObj606088 **)((u8 *)self + 0x164))->vf10(0);
     }
     off = arg2 * 4;
     cells = (u8 *)lbl_1_data_154C20;
     cell = off + arg1 * 0x10;
-    Picture_Load(((StandingsHeading *)arg0)->unk168, 0xD2F, *(u32 *)(cells + cell));
+    Picture_Load(self->unk168, 0xD2F, *(u32 *)(cells + cell));
     Layout_LoadPoint((char *)pos, 0xD2F, *(u32 *)((u8 *)lbl_1_data_154C68 + off));
-    Pane_SetPos(((StandingsHeading *)arg0)->unk168, pos);
+    Pane_SetPos(self->unk168, pos);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

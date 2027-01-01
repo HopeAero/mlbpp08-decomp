@@ -23,8 +23,8 @@ extern u8 LifeShop_GetMedicineStock(void);
 extern void LifeSeason_SetShopSeed(void);
 extern u8 lbl_1_data_13860C[];
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -71,7 +71,7 @@ struct V4CF6E8 { u32 a, b, c, d; V4CF6E8 &operator=(const V4CF6E8 &o) { a = o.a;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }

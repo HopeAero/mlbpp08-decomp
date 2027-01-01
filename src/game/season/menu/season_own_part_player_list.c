@@ -460,15 +460,15 @@ u16 SeasonOwnPartPlayerList_GetSelectedPlayer(u8 *arg0) {
     return *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0);
 }
 
-void SeasonOwnPartPlayerList_SetCardLocked(u8 *arg0) {
-    PlayerCard_SetInputLocked(((SeasonOwnPartPlayerList *)arg0)->unk9D0);
+void SeasonOwnPartPlayerList_SetCardLocked(SeasonOwnPartPlayerList *self) {
+    PlayerCard_SetInputLocked(self->unk9D0);
 }
 
-void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
+void SeasonOwnPartPlayerList_SetPlayers(SeasonOwnPartPlayerList *self, u16 *arg1, s32 arg2) {
     s32 v;
     u16 *src = arg1;
-    u8 *q = arg0;
-    u8 *p = arg0 + 0x91C;
+    u8 *q = ((u8 *)self);
+    u8 *p = (u8 *)self + 0x91C;
     s32 i;
     s32 n = arg2;
     for (i = 0; i < n; i++) {
@@ -479,8 +479,8 @@ void SeasonOwnPartPlayerList_SetPlayers(u8 *arg0, u16 *arg1, s32 arg2) {
         q += 2;
         p += 4;
     }
-    SeasonPlayerCard_ShowById(((SeasonOwnPartPlayerList *)arg0)->unk9D0, *(u16 *)(arg0 + (s32)ScrollListBase_GetIndex(arg0) * 2 + 0x8C0));
-    ScrollList_SetCount(arg0, n, 3);
+    SeasonPlayerCard_ShowById(self->unk9D0, *(u16 *)((u8 *)self + (s32)ScrollListBase_GetIndex((u8 *)self) * 2 + 0x8C0));
+    ScrollList_SetCount((u8 *)self, n, 3);
 }
 #pragma cplusplus on
 #pragma ppc_iro_level 1

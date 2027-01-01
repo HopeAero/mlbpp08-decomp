@@ -116,18 +116,18 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 #pragma pop
 
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef void (Obj38DEEC::*Obj38DEEC_PMF)();

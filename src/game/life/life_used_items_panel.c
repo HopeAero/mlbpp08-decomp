@@ -245,8 +245,8 @@ s32 *LifeItemList_FindEntry(void *arg0, u32 arg1) {
 }
 
 void *LifeItemList_InitBlock(void *);
-int LifeItemList_AddBlock(void *arg0);
-int LifeItemList_AddBlock(void *arg0) {
+int LifeItemList_AddBlock(LifeItemList *);
+int LifeItemList_AddBlock(LifeItemList *self) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = LifeItemList_InitBlock(node);
@@ -254,12 +254,12 @@ int LifeItemList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeItemList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((LifeItemList *)arg0)->unk18 + 4) = node;
-    ((LifeItemList *)arg0)->unk18 = node;
-    ((LifeItemList *)arg0)->unk8 += 1;
-    ((LifeItemList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 

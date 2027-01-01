@@ -631,18 +631,19 @@ void LeagueRecordsMenu_RequestFiles(void *arg0) {
 
 /* Opens the league records and starts on the user's league in Season. */
 void LeagueRecordsMenu_Build(u8 *arg0) {
-    SeasonScreen_Build(arg0);
+    LeagueRecordsMenu *self = (LeagueRecordsMenu *)arg0;
+    SeasonScreen_Build((u8 *)self);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        if ((((LeagueRecordsMenu *)arg0)->unk2BC0 = Season_GetUserLeague()) == 0) {
-            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 0;
+        if ((self->unk2BC0 = Season_GetUserLeague()) == 0) {
+            self->unk2BC8 = 0;
         } else {
-            ((LeagueRecordsMenu *)arg0)->unk2BC8 = 2;
+            self->unk2BC8 = 2;
         }
     } else if (Match_IsLeagueMode() != 0) {
-        ((LeagueRecordsMenu *)arg0)->unk2BC0 = 2;
+        self->unk2BC0 = 2;
     }
-    LeagueRecordsMenu_BuildRecordLists((Screen558 *)arg0);
-    LeagueRecordsMenu_SetPageStep(arg0, 0);
+    LeagueRecordsMenu_BuildRecordLists((Screen558 *)((u8 *)self));
+    LeagueRecordsMenu_SetPageStep((u8 *)self, 0);
 }
 
 #pragma cplusplus on
@@ -681,7 +682,7 @@ extern "C" s32 Node_IsVisible(void *);
 class V558D64 { public: virtual int m0(); virtual int m1(); virtual int m2(); virtual int m3(); virtual int m4(); virtual int m5(); virtual int m6(); virtual int m7(); virtual int m8(); virtual int m9(); virtual int m10(); virtual int m11(); virtual int m12(); virtual int m13(); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline int Q558D64(void *p) { return ((V558D64 *)p)->m13(); }
+static inline int Q558D64(V558D64 *self) { return self->m13(); }
 #pragma cplusplus reset
 typedef struct { void *a; void *b; } Pair558D64;
 typedef struct {

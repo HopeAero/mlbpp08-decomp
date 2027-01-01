@@ -888,8 +888,8 @@ extern void (Pane_SetPos)(void *);
 
 #pragma cplusplus on
 extern "C" {
-static inline void Unk243460Obj_vf08(void *p, int arg) {
-    ((Unk243460Obj *)p)->vf08(arg);
+static inline void Unk243460Obj_vf08(Unk243460Obj *self, int arg) {
+    self->vf08(arg);
 }
 }
 #pragma cplusplus reset

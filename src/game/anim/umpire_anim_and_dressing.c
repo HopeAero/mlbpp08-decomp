@@ -92,7 +92,7 @@ typedef struct Unk145BA0 { u8 pad0[4]; void *anim; u8 pad8[4]; void *model; void
 #pragma cplusplus on
 typedef void (SeqOwner::*SeqOwnerFn)();
 typedef struct SeqStep { SeqOwnerFn fn; s32 unkC; } SeqStep;
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 #pragma cplusplus reset
 
 #pragma cplusplus on

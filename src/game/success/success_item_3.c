@@ -438,22 +438,22 @@ void* SuccessItemMenu_Destroy(void* arg0, int arg1) {
 }
 
 /* Notes that a text of the bag screen is gone. */
-void SuccessItemMenu_ForgetChild(void *arg0, void *arg1) {
+void SuccessItemMenu_ForgetChild(SuccessItemMenu *self, void *arg1) {
     extern void Task_GetCaller(void);
     void *p;
     if (fn_1_B84E0(arg1) == 4) {
         p = ((void *(*)(void))Task_GetCaller)();
-        if (p == ((SuccessItemMenu *)arg0)->textAC) {
-            ((SuccessItemMenu *)arg0)->textAC = 0;
+        if (p == self->textAC) {
+            self->textAC = 0;
         }
-        if (p == ((SuccessItemMenu *)arg0)->unkB4) {
-            ((SuccessItemMenu *)arg0)->unkB4 = 0;
+        if (p == self->unkB4) {
+            self->unkB4 = 0;
         }
-        if (p == ((SuccessItemMenu *)arg0)->unkB8) {
-            ((SuccessItemMenu *)arg0)->unkB8 = 0;
+        if (p == self->unkB8) {
+            self->unkB8 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -554,7 +554,7 @@ void SuccessItemMenu_Release(void *arg0) {
 /* Reads the buttons in the bag: use, discard, move or leave. */
 s32 SuccessItemMenu_ReadButtons(void * p_) {
     void SuccessItemMenu_MoveCursor(void *p, s32 arg1);
-    s32 SuccessItemMenu_UseSelected(u8 *arg0);
+    s32 SuccessItemMenu_UseSelected(SuccessItemMenu *);
     u8 * p = (u8 *)p_;
     if (*(s8 *)(p + 0xE4) != 0 || *(s8 *)(p + 0xEC) != 0 || *(f32 *)(p + 0xD0)) {
         return 0;
@@ -637,39 +637,39 @@ extern "C" void SuccessItemMenu_MoveCursor(void *p, s32 arg1) {
 }
 
 /* Uses the item being pointed at, or picks it as a present. */
-extern "C" s32 SuccessItemMenu_UseSelected(u8 *arg0) {
+extern "C" s32 SuccessItemMenu_UseSelected(SuccessItemMenu *self) {
     s32 result;
     s32 item;
-    if (((SuccessItemMenu *)arg0)->unkD0 || (item = (arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8]) == 0) {
+    if (self->unkD0 || (item = ((u8 *)self + (s8)self->unk40)[0xD8]) == 0) {
         return 0;
     }
-    arg0[0xF3] = item;
-    switch (((SuccessItemMenu *)arg0)->unk64) {
+    ((u8 *)self)[0xF3] = item;
+    switch (self->unk64) {
     case 0:
     case 1:
     case 2:
     case 4:
-        result = SuccessItem_TestUse(arg0, ((SuccessItemMenu *)arg0)->unkF3);
+        result = SuccessItem_TestUse((u8 *)self, self->unkF3);
         if (result == 1) {
-            if (SuccessItem_Use(arg0, ((SuccessItemMenu *)arg0)->unkF3, 1) == 1) {
-                if (((SuccessItemMenu *)arg0)->unkF3 != 0x3D) {
-                    SuccessItemMenu_DiscardSelected(arg0, 0);
+            if (SuccessItem_Use((u8 *)self, self->unkF3, 1) == 1) {
+                if (self->unkF3 != 0x3D) {
+                    SuccessItemMenu_DiscardSelected((u8 *)self, 0);
                 }
-                SuccessItemMenu_StartIconJump(arg0);
+                SuccessItemMenu_StartIconJump((u8 *)self);
             } else {
                 result = 0;
             }
         } else {
             Sound_Post(0x1003);
-            ((SuccessItemMenu *)arg0)->unkF8 = 0;
+            self->unkF8 = 0;
         }
-        SuccessItemMenu_ShowMessage(arg0, result);
+        SuccessItemMenu_ShowMessage((u8 *)self, result);
         break;
     case 3:
-        if (SuccessItem_IsPresent(arg0, ((SuccessItemMenu *)arg0)->unkF3) != 0) {
-            ((SuccessItemMenu *)arg0)->unkF4 = 0x17;
-            SuccessItemMenu_StartIconJump(arg0);
-            *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = ((SuccessItemMenu *)arg0)->unkF3;
+        if (SuccessItem_IsPresent((u8 *)self, self->unkF3) != 0) {
+            self->unkF4 = 0x17;
+            SuccessItemMenu_StartIconJump((u8 *)self);
+            *(s16 *)(lbl_1_bss_BA58 + 0x2D32) = self->unkF3;
             Sound_Post(0x1001);
         } else {
             Sound_Post(0x1003);
@@ -683,16 +683,17 @@ extern "C" s32 SuccessItemMenu_UseSelected(u8 *arg0) {
 
 /* Takes the item being pointed at out of the bag, asking first when it is thrown away. */
 s32 SuccessItemMenu_DiscardSelected(u8 *arg0, s32 arg1) {
-    if (((SuccessItemMenu *)arg0)->unkD0 || (arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8] == 0) {
+    SuccessItemMenu *self = (SuccessItemMenu *)arg0;
+    if (self->unkD0 || ((u8 *)self + (s8)self->unk40)[0xD8] == 0) {
         Sound_Post(0x1003);
         return 0;
     }
     if (arg1 != 0) {
-        SuccessItemMenu_AskDiscard(arg0);
-    } else if ((s8)((SuccessItemMenu *)arg0)->unk68 == 0) {
-        SuccessItem_RemoveBagPlace(lbl_1_bss_E850, (s8)((SuccessItemMenu *)arg0)->unk40);
+        SuccessItemMenu_AskDiscard((u8 *)self);
+    } else if ((s8)self->unk68 == 0) {
+        SuccessItem_RemoveBagPlace(lbl_1_bss_E850, (s8)self->unk40);
     } else {
-        SuccessItem_RemoveFromBag(lbl_1_bss_E850, (arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8]);
+        SuccessItem_RemoveFromBag(lbl_1_bss_E850, ((u8 *)self + (s8)self->unk40)[0xD8]);
     }
     return 1;
 }

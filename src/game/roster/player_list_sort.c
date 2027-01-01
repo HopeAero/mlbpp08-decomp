@@ -26,7 +26,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 extern const f32 lbl_1_rodata_25EB0;
 extern const f32 lbl_1_rodata_25EB4;
@@ -456,20 +456,20 @@ int PlayerList_ComparePosition(u8 *arg0, u8 *arg1)
 }
 
 extern u8 Player_GetOtherPosition(void *, s32);
-s32 PlayerList_ComparePositionAndNumber(u8 *arg0, u8 *arg1) {
-    if (((Player *)arg0)->mainPosition == ((Player *)arg1)->mainPosition) {
-        if (Player_GetOtherPosition(arg0, 0) == Player_GetOtherPosition(arg1, 0)) {
-            if (Player_GetOtherPosition(arg0, 1) == Player_GetOtherPosition(arg1, 1)) {
-                if ((((Player *)arg0)->uniformNumber & 0xFF) > (((Player *)arg1)->uniformNumber & 0xFF)) {
+s32 PlayerList_ComparePositionAndNumber(Player *self, u8 *arg1) {
+    if (self->mainPosition == ((Player *)arg1)->mainPosition) {
+        if (Player_GetOtherPosition((u8 *)self, 0) == Player_GetOtherPosition(arg1, 0)) {
+            if (Player_GetOtherPosition((u8 *)self, 1) == Player_GetOtherPosition(arg1, 1)) {
+                if ((self->uniformNumber & 0xFF) > (((Player *)arg1)->uniformNumber & 0xFF)) {
                     return 1;
                 }
-            } else if (Player_GetOtherPosition(arg0, 1) > Player_GetOtherPosition(arg1, 1)) {
+            } else if (Player_GetOtherPosition((u8 *)self, 1) > Player_GetOtherPosition(arg1, 1)) {
                 return 1;
             }
-        } else if (Player_GetOtherPosition(arg0, 0) > Player_GetOtherPosition(arg1, 0)) {
+        } else if (Player_GetOtherPosition((u8 *)self, 0) > Player_GetOtherPosition(arg1, 0)) {
             return 1;
         }
-    } else if (((Player *)arg0)->mainPosition > ((Player *)arg1)->mainPosition) {
+    } else if (self->mainPosition > ((Player *)arg1)->mainPosition) {
         return 1;
     }
     return 0;

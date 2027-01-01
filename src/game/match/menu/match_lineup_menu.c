@@ -140,9 +140,9 @@ s32 fn_1_1CBA58(void);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus  on
-static inline void A25B288(void *o, s32 n) { ((O25B288 *)o)->f10(n); }
-static inline s32 B25B288(void *o) { return ((O25B288 *)o)->f38(); }
-static inline void C25B288(void *o, f32 n) { ((O25B288 *)o)->f44(n); }
+static inline void A25B288(O25B288 *self, s32 n) { self->f10(n); }
+static inline s32 B25B288(O25B288 *self) { return self->f38(); }
+static inline void C25B288(O25B288 *self, f32 n) { self->f44(n); }
 #pragma cplusplus off
 typedef struct V25B288 { f32 x, y, z, w; } V25B288 __attribute__((aligned(16)));
 typedef struct M25B288 { f32 m[12]; } M25B288 __attribute__((aligned(16)));

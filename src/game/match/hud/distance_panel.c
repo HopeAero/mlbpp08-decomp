@@ -70,7 +70,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void DistancePanel_Build(void *);
-extern void *DistancePanel_Create(void *);
+extern void *DistancePanel_Create(DistancePanel *);
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -223,7 +223,7 @@ extern "C" {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
-static inline void Call981D8(u8 *p, s32 a, s32 b) { ((V981D8 *)p)->v0C0(a, b); }
+static inline void Call981D8(V981D8 *self, s32 a, s32 b) { self->v0C0(a, b); }
 #pragma cplusplus reset
 
 #pragma always_inline reset
@@ -245,14 +245,14 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B338(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B338(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B73C(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
@@ -270,8 +270,8 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
-static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
+static inline void V10_9BBF0(V9BBF0 *self, int a) { self->v10(a); }
+static inline void V44_9BBF0(V9BBF0 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 
 #pragma opt_optimizecontrolflow reset
@@ -284,8 +284,8 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
-static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
+static inline void V10_9BFB4(V9BFB4 *self, int a) { self->v10(a); }
+static inline void V44_9BFB4(V9BFB4 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 #pragma cplusplus off
 
@@ -318,8 +318,8 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
-static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
-static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
+static inline void vis9DE48(V9DE48 *self, int v) { self->vf10(v); }
+static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus reset
 
 #pragma inline_depth(8)
@@ -371,7 +371,7 @@ extern "C" {
 #pragma opt_propagation off
 void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
-static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
+static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 #pragma push
 #pragma inline_depth(8)
@@ -379,7 +379,7 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 #pragma pop
 #pragma pop
 
-extern void *DistancePanel_Create(void *);
+extern void *DistancePanel_Create(DistancePanel *);
 
 void *NumberText_CreateWithStyle(void *, void *, s32);
 
@@ -398,19 +398,19 @@ void *DistancePanel_New(void *arg0) {
 }
 
 /* Prepares the empty panel of the distance. */
-void *DistancePanel_Create(void *arg0) {
+void *DistancePanel_Create(DistancePanel *self) {
     extern void *lbl_1_data_AA80[];
-    Pane_Create(arg0);
-    ((DistancePanel *)arg0)->vtable = ((u8 *)lbl_1_data_AA80);
-    ((DistancePanel *)arg0)->unkDC = 0;
-    Pane_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1C0);
-    ((DistancePanel *)arg0)->unk2C0 = 0;
-    Picture_Create((u8 *)arg0 + 0x2D0);
-    ((DistancePanel *)arg0)->unk3EC = 0;
-    ((DistancePanel *)arg0)->unk3F0 = 0;
-    ((DistancePanel *)arg0)->unk3F4 = 0.0f;
-    return arg0;
+    Pane_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_AA80);
+    self->unkDC = 0;
+    Pane_Create((u8 *)self + 0xE0);
+    Picture_Create((u8 *)self + 0x1C0);
+    self->unk2C0 = 0;
+    Picture_Create((u8 *)self + 0x2D0);
+    self->unk3EC = 0;
+    self->unk3F0 = 0;
+    self->unk3F4 = 0.0f;
+    return self;
 }
 
 extern void *lbl_1_data_AA80[];

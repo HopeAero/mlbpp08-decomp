@@ -853,17 +853,17 @@ extern "C" void SearchFilterView_Build(void *arg0, void *arg1) {
 #undef moveTo_59C3B4
 #pragma cplusplus reset
 
-extern int SearchFilterPictureList_Append(void *, const s32 *);
+extern int SearchFilterPictureList_Append(SearchFilterPictureList *, const s32 *);
 int SearchFilterPictureList_Add(void *arg0, const s32 *arg1) {
     return SearchFilterPictureList_Append(arg0, arg1);
 }
 
-extern int SearchFilterNumberList_Append(void *, const s32 *);
+extern int SearchFilterNumberList_Append(SearchFilterNumberList *, const s32 *);
 int SearchFilterNumberList_Add(void *arg0, const s32 *arg1) {
     return SearchFilterNumberList_Append(arg0, arg1);
 }
 
-extern int SearchFilterGradeList_Append(void *, const s32 *);
+extern int SearchFilterGradeList_Append(SearchFilterGradeList *, const s32 *);
 int SearchFilterGradeList_Add(void *arg0, const s32 *arg1) {
     return SearchFilterGradeList_Append(arg0, arg1);
 }
@@ -992,7 +992,7 @@ void *SearchFilterPictureList_Init(void *arg0) {
     return arg0;
 }
 
-int SearchFilterPictureList_Clear(void *);
+int SearchFilterPictureList_Clear(SearchFilterPictureList *);
 void *SearchFilterPictureList_DestroyBlock(void *, s32);
 void *SearchFilterPictureList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -1006,12 +1006,12 @@ void *SearchFilterPictureList_DestroyBase(void *arg0, int arg1) {
     return arg0;
 }
 
-extern int SearchFilterPictureList_AddBlock(void *);
-int SearchFilterPictureList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterPictureList *)arg0)->unkC * 4 + 0xc) = *arg1;
-    ((SearchFilterPictureList *)arg0)->unk4 += 1;
-    if (++((SearchFilterPictureList *)arg0)->unkC >= 6) {
-        SearchFilterPictureList_AddBlock(arg0);
+extern int SearchFilterPictureList_AddBlock(SearchFilterPictureList *);
+int SearchFilterPictureList_Append(SearchFilterPictureList *self, const s32 *arg1) {
+    *(s32 *)(*(char **)((char *)self + 0x18) + self->unkC * 4 + 0xc) = *arg1;
+    self->unk4 += 1;
+    if (++self->unkC >= 6) {
+        SearchFilterPictureList_AddBlock(self);
     }
     return 1;
 }
@@ -1031,24 +1031,24 @@ void *SearchFilterPictureList_GetAt(void *arg0, void *arg1) {
 int SearchFilterPictureList_GetCount(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
-extern "C" int SearchFilterPictureList_Clear(void *arg0) {
+extern "C" int SearchFilterPictureList_Clear(SearchFilterPictureList *self) {
     Unk59D594Obj *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk59D594Obj **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(Unk59D594Obj **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((SearchFilterPictureList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((SearchFilterPictureList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((SearchFilterPictureList *)arg0)->unk4 = 0;
-    ((SearchFilterPictureList *)arg0)->unk8 = 1;
-    ((SearchFilterPictureList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
-int SearchFilterPictureList_AddBlock(void *arg0) {
+int SearchFilterPictureList_AddBlock(SearchFilterPictureList *self) {
     void *node = (void *)Memory_NewInHeap(0x24, 1);
     if (node != 0) {
         node = SearchFilterPictureList_InitBlock(node);
@@ -1056,12 +1056,12 @@ int SearchFilterPictureList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SearchFilterPictureList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((SearchFilterPictureList *)arg0)->unk18 + 4) = node;
-    ((SearchFilterPictureList *)arg0)->unk18 = node;
-    ((SearchFilterPictureList *)arg0)->unk8 += 1;
-    ((SearchFilterPictureList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
@@ -1092,11 +1092,11 @@ void *SearchFilterNumberList_DestroyBase(void *arg0, int arg1) {
     return arg0;
 }
 
-int SearchFilterNumberList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterNumberList *)arg0)->unkC * 4 + 0xc) = *arg1;
-    ((SearchFilterNumberList *)arg0)->unk4 += 1;
-    if (++((SearchFilterNumberList *)arg0)->unkC >= 2) {
-        SearchFilterNumberList_AddBlock(arg0);
+int SearchFilterNumberList_Append(SearchFilterNumberList *self, const s32 *arg1) {
+    *(s32 *)(*(char **)((char *)self + 0x18) + self->unkC * 4 + 0xc) = *arg1;
+    self->unk4 += 1;
+    if (++self->unkC >= 2) {
+        SearchFilterNumberList_AddBlock(self);
     }
     return 1;
 }
@@ -1176,11 +1176,11 @@ void *SearchFilterGradeList_DestroyBase(void *arg0, int arg1) {
     return arg0;
 }
 
-int SearchFilterGradeList_Append(void *arg0, const s32 *arg1) {
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + ((SearchFilterGradeList *)arg0)->unkC * 4 + 0xc) = *arg1;
-    ((SearchFilterGradeList *)arg0)->unk4 += 1;
-    if (++((SearchFilterGradeList *)arg0)->unkC >= 2) {
-        SearchFilterGradeList_AddBlock(arg0);
+int SearchFilterGradeList_Append(SearchFilterGradeList *self, const s32 *arg1) {
+    *(s32 *)(*(char **)((char *)self + 0x18) + self->unkC * 4 + 0xc) = *arg1;
+    self->unk4 += 1;
+    if (++self->unkC >= 2) {
+        SearchFilterGradeList_AddBlock(self);
     }
     return 1;
 }
@@ -1235,10 +1235,11 @@ int SearchFilterGradeList_AddBlock(void *arg0) {
 
 extern void *lbl_1_data_14D540[];
 void *SearchFilterGradeList_InitBlock(void *arg0) {
-    ((SearchFilterGradeList *)arg0)->vtable = ((u32 *)lbl_1_data_14D540);
-    ((SearchFilterGradeList *)arg0)->unk8 = (s32)arg0;
-    ((SearchFilterGradeList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    SearchFilterGradeList *self = (SearchFilterGradeList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14D540);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -1259,10 +1260,11 @@ extern "C" void *SearchFilterGradeList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_14D528[];
 void *SearchFilterNumberList_InitBlock(void *arg0) {
-    ((SearchFilterNumberList *)arg0)->vtable = ((u32 *)lbl_1_data_14D528);
-    ((SearchFilterNumberList *)arg0)->unk8 = (s32)arg0;
-    ((SearchFilterNumberList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    SearchFilterNumberList *self = (SearchFilterNumberList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14D528);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -1283,10 +1285,11 @@ extern "C" void *SearchFilterNumberList_DestroyBlock(void *arg0, s32 arg1) {
 
 extern void *lbl_1_data_14D510[];
 void *SearchFilterPictureList_InitBlock(void *arg0) {
-    ((SearchFilterPictureList *)arg0)->vtable = ((u32 *)lbl_1_data_14D510);
-    ((SearchFilterPictureList *)arg0)->unk8 = (s32)arg0;
-    ((SearchFilterPictureList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    SearchFilterPictureList *self = (SearchFilterPictureList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14D510);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

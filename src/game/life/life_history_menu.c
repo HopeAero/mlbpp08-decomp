@@ -54,7 +54,7 @@ extern void SeasonScreen_Init(void *);
 /* An entry of the list at +0x2C28: when it was made (years count from 1900) and its text. */
 void Pane_SetPos(void *, void *);
 
-extern void *LifeHistoryMenu_Create(void *);
+extern void *LifeHistoryMenu_Create(LifeHistoryMenu *);
 struct S437A18;
 extern void LifeHistoryMenu_Build(struct S437A18 *self);
 extern void LifeCareerSheetMenu_BuildStep(void *);
@@ -75,20 +75,20 @@ void *LifeHistoryMenu_New(void *arg0) {
     return p;
 }
 
-void *LifeHistoryMenu_Create(void *arg0) {
+void *LifeHistoryMenu_Create(LifeHistoryMenu *self) {
     s32 i;
     u8 *p;
     u8 *q;
-    LifeCareerSheetMenu_Create(arg0);
-    ((LifeHistoryMenu *)arg0)->vtable = ((u8 *)lbl_1_data_136198);
-    ((LifeHistoryMenu *)arg0)->unk2BBC = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    ((LifeHistoryMenu *)arg0)->unk2BC4 = 0;
-    ((LifeHistoryMenu *)arg0)->unk2BC8 = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x4530);
-    ((LifeHistoryMenu *)arg0)->unk4C00 = 0;
-    p = (u8 *)arg0;
-    q = (u8 *)arg0;
+    LifeCareerSheetMenu_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_136198);
+    self->unk2BBC = 0;
+    M2C_FIELD(self, s32 *, 0x2BC0) = 0;
+    self->unk2BC4 = 0;
+    self->unk2BC8 = 0;
+    Math_ClearVec4((u8 *)self + 0x4530);
+    self->unk4C00 = 0;
+    p = (u8 *)self;
+    q = (u8 *)self;
     for (i = 0; i < 50; i++) {
         M2C_FIELD(p, s32 *, 0x2C20) = 0;
         M2C_FIELD(p, s32 *, 0x4C0C) = 0;
@@ -133,7 +133,7 @@ void *LifeHistoryMenu_Create(void *arg0) {
         p += 0x20;
         q += 0x60;
     }
-    return arg0;
+    return self;
 }
 
 void* LifeHistoryMenu_Destroy(void* arg0, int arg1) {
@@ -215,16 +215,16 @@ extern void LifeCareerSheetMenu_Update(void);
 extern s32 Input_IsNextTabPressed(s32);
 extern s32 Input_IsPreviousTabPressed(s32);
 
-void LifeHistoryMenu_BuildStep(u8 *arg0) {
-    LifeCareerSheetMenu_BuildStep(arg0);
+void LifeHistoryMenu_BuildStep(LifeHistoryMenu *self) {
+    LifeCareerSheetMenu_BuildStep((u8 *)self);
     if (Scene_GetCurrent(Scene_GetManager()) == 0x188) {
-        ((LifeHistoryMenu *)arg0)->unk4520 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
+        self->unk4520 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 2;
     } else {
-        ((LifeHistoryMenu *)arg0)->unk4520 = Season_GetYearIndex() + 2;
+        self->unk4520 = Season_GetYearIndex() + 2;
     }
-    ((LifeHistoryMenu *)arg0)->unk4540 = Life_GetHistoryCount();
-    LifeHistoryMenu_Build((struct S437A18 *)arg0);
-    Screen_SetState(arg0, 5);
+    self->unk4540 = Life_GetHistoryCount();
+    LifeHistoryMenu_Build((struct S437A18 *)((u8 *)self));
+    Screen_SetState((u8 *)self, 5);
 }
 
 #pragma cplusplus on

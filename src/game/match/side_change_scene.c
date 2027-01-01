@@ -1077,18 +1077,19 @@ void SideChangeScene_UpdatePitcherView(Scene_2AA25C *self) {
 
 /* Ends the scene of the change of sides by time or by a button, but waits for the commentators. */
 void SideChangeScene_CheckEnd(u8 *arg0) {
-    if (((SideChangeScene *)arg0)->unk38 == 5) {
-        if (((SideChangeScene *)arg0)->unk1A10 >= ((SideChangeScene *)arg0)->unk1A0C) {
-            s32 v = ((SideChangeScene *)arg0)->unk1A60;
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    if (self->unk38 == 5) {
+        if (self->unk1A10 >= self->unk1A0C) {
+            s32 v = self->unk1A60;
             if (v != 2 && v != 4 && CommentaryTask_Get() != 0 && CommentaryTask_GetFramesLeft(CommentaryTask_Get()) != 0) {
-                *(s32 *)(arg0 + 0x1A10) = (s32)((SideChangeScene *)arg0)->unk1A0C;
+                *(s32 *)((u8 *)self + 0x1A10) = (s32)self->unk1A0C;
                 return;
             }
             Fade_CoverWith(10, 0, 0, 0);
-            ((SideChangeScene *)arg0)->unk38 = 6;
+            self->unk38 = 6;
         }
-        if (((SideChangeScene *)arg0)->unk1A08 != 0 || ((SideChangeScene *)arg0)->unk38 == 6) {
-            SideChangeScene_StopSounds(arg0);
+        if (self->unk1A08 != 0 || self->unk38 == 6) {
+            SideChangeScene_StopSounds((u8 *)self);
         }
     }
 }
@@ -1098,8 +1099,9 @@ extern void Announcer_OpenSideChange(void *);
 
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
-    SideChangeCamera_Apply(arg0 + 0x1A70, Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
-    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(((SideChangeScene *)arg0)->unk54, 0));
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    SideChangeCamera_Apply((u8 *)self + 0x1A70, Scene_GetCamera(self->unk54, 0));
+    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->unk54, 0));
 }
 
 /* Starts the commentary and the music of the change of sides. */
@@ -1149,8 +1151,9 @@ extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
 #pragma cplusplus reset
 /* Opens the board shown over the change of sides. */
 void SideChangeScene_OpenBoard(u8 *arg0) {
-    if (((SideChangeScene *)arg0)->inningBreakBoard == 0) {
-        *(void **)(arg0 + 0x1B10) = InningBreakBoard_New(arg0, (void *)(((SideChangeScene *)arg0)->unk50));
+    SideChangeScene *self = (SideChangeScene *)arg0;
+    if (self->inningBreakBoard == 0) {
+        *(void **)((u8 *)self + 0x1B10) = InningBreakBoard_New((u8 *)self, (void *)(self->unk50));
     }
 }
 

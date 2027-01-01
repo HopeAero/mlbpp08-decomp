@@ -651,10 +651,10 @@ void TeamHistoryEntry_SetFielding(unsigned int *arg0, int arg1) { struct { unsig
 #pragma cplusplus reset
 
 extern void *lbl_1_data_161E00[];
-void *SeasonRosterManager_Create(void *arg0) {
-    fn_1_4C3268(arg0);
-    ((SeasonRosterManager *)arg0)->unk34D0 = ((u8 *)lbl_1_data_161E00);
-    return arg0;
+void *SeasonRosterManager_Create(SeasonRosterManager *self) {
+    fn_1_4C3268(self);
+    self->unk34D0 = ((u8 *)lbl_1_data_161E00);
+    return self;
 }
 
 s32 SeasonRosterManager_Destroy(s32 arg0, int arg1) {
@@ -795,12 +795,13 @@ void *SeasonRegisterList_CreateEnd(void *arg0) {
 }
 
 void *SeasonRegisterEntry_Create(void *arg0) {
-    Player_Create(arg0);
-    ((SeasonRegisterEntry *)arg0)->unkE4 = 0;
-    ((SeasonRegisterEntry *)arg0)->unkE8 = 0;
-    ((SeasonRegisterEntry *)arg0)->unkEC = 0;
-    ((SeasonRegisterEntry *)arg0)->unkED = 0;
-    return arg0;
+    SeasonRegisterEntry *self = (SeasonRegisterEntry *)arg0;
+    Player_Create(self);
+    self->unkE4 = 0;
+    self->unkE8 = 0;
+    self->unkEC = 0;
+    self->unkED = 0;
+    return self;
 }
 
 void SeasonRegisterList_CreateLinkBase(void *arg0) {

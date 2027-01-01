@@ -49,7 +49,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 extern double atan2(double, double);
@@ -310,7 +310,7 @@ extern void* gMatchEndScene[];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on
@@ -1075,10 +1075,10 @@ extern "C" void *MatchEndScene_Create(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 /* Frees the men, the group of players and the card of the scene of the end. */
-void MatchEndScene_Release(u8 *arg0) {
+void MatchEndScene_Release(MatchEndScene *self) {
     u8 *p;
     s32 i;
-    p = arg0;
+    p = ((u8 *)self);
     for (i = 0; i < 20; i++) {
         void *o = *(void **)(p + 0x1B10);
         if (o != 0) {
@@ -1087,39 +1087,39 @@ void MatchEndScene_Release(u8 *arg0) {
         }
         p += 4;
     }
-    if (((MatchEndScene *)arg0)->unk1AF0 != 0) {
-        SceneParty_Destroy(((MatchEndScene *)arg0)->unk1AF0, 1);
-        ((MatchEndScene *)arg0)->unk1AF0 = 0;
+    if (self->unk1AF0 != 0) {
+        SceneParty_Destroy(self->unk1AF0, 1);
+        self->unk1AF0 = 0;
     }
     if (gScoreCard[0] != 0) ScoreCard_FreeParts(gScoreCard[0]);
-    FieldScene_Release(arg0);
+    FieldScene_Release((u8 *)self);
     gMatchEndScene[0] = 0;
 }
 
 /* Asks for the file of the scene of the end: last out, home run or hit. */
-void MatchEndScene_RequestFiles(void *arg0) {
+void MatchEndScene_RequestFiles(MatchEndScene *self) {
     extern void *gCutIn[];
     if (gCutIn[0] != 0) {
         if (gCutIn[0] != 0) {
             Task_Kill(gCutIn[0]);
         }
     }
-    FieldScene_RequestFiles(arg0);
-    switch (((MatchEndScene *)arg0)->unk1A0C) {
+    FieldScene_RequestFiles(self);
+    switch (self->unk1A0C) {
     case 0:
     case 1:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6E);
-        ((MatchEndScene *)arg0)->unk1B74 = 1;
+        FileList_AddFile(self->unk1A04, 0xB6E);
+        self->unk1B74 = 1;
         break;
     case 2:
     case 4:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB6F);
+        FileList_AddFile(self->unk1A04, 0xB6F);
         break;
     case 3:
-        FileList_AddFile(((MatchEndScene *)arg0)->unk1A04, 0xB8E);
+        FileList_AddFile(self->unk1A04, 0xB8E);
         break;
     }
-    FileList_SetLoading(((MatchEndScene *)arg0)->unk1A04, 1);
+    FileList_SetLoading(self->unk1A04, 1);
 }
 
 extern s32 MatchLooks_IsSceneDone(void *);

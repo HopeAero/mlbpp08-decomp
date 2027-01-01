@@ -94,7 +94,7 @@ extern void SuccessEquipList_PlaceDiscardWindow(void *);
 #pragma dont_inline on
 
 #pragma cplusplus on
-extern "C" void SuccessEquipList_DrawCursor(u8 *arg0);
+extern "C" void SuccessEquipList_DrawCursor(SuccessEquipList *);
 
 #pragma cplusplus reset
 
@@ -292,7 +292,7 @@ extern void SuccessEquipList_DrawSelected(void *);
 extern u32 SuccessEquipList_Slide(void*, int);
 
 #pragma cplusplus on
-extern "C" void SuccessEquipList_AskDiscard(u8 *);
+extern "C" void SuccessEquipList_AskDiscard(SuccessEquipList *);
 
 #ifdef __cplusplus
 extern "C" {
@@ -300,7 +300,7 @@ extern "C" {
 void SuccessItem_Equip(void *, s32, s32);
 void SuccessEquipList_DrawEntries(void *);
 void SuccessEquipList_DrawDetails(void *, s32);
-void SuccessEquipList_DrawFramePicture(u8 *, s32, s32, s16, s16);
+void SuccessEquipList_DrawFramePicture(SuccessEquipList *, s32, s32, s16, s16);
 #ifdef __cplusplus
 }
 #endif
@@ -316,8 +316,8 @@ extern "C" void SuccessEquipList_Fill(u8 *);
 void SuccessEquipList_Fill(u8 * arg0_);
 #pragma function_align reset
 
-extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0);
-extern "C" void SuccessEquipList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
+extern "C" void SuccessEquipList_BuildDiscardWindow(SuccessEquipList *);
+extern "C" void SuccessEquipList_DrawPicture(SuccessEquipList *, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 
 #pragma cplusplus on
 /* Slides the list of gear in or out. */
@@ -524,15 +524,15 @@ extern "C" void SuccessEquipList_DrawDetails(void *arg0, s32 page) {
 #pragma cplusplus reset
 
 /* Draws one picture of the common set on a layer of the list of gear. */
-void SuccessEquipList_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
-    ((SuccessEquipList *)arg0)->unk90 = ((SuccessEquipList *)arg0)->unk90 | (1 << arg1);
+void SuccessEquipList_DrawFramePicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), 0xEF5, lbl_1_data_50394[arg2], arg3, arg4);
+    self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the list of gear. */
-void SuccessEquipList_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_50370[arg2], arg3, arg4);
-    ((SuccessEquipList *)arg0)->unk90 = ((SuccessEquipList *)arg0)->unk90 | (1 << arg1);
+void SuccessEquipList_DrawPicture(SuccessEquipList *self, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x70 + arg1 * 4)), 0x10F1, lbl_1_data_50370[arg2], arg3, arg4);
+    self->unk90 = self->unk90 | (1 << arg1);
 }
 
 /* Draws a number or a small sign on a layer of the list of gear. */
@@ -637,40 +637,40 @@ void SuccessEquipList_DrawBonus(void *arg0, s32 page, s32 side, u32 kind, s32 n,
 
 #pragma cplusplus on
 /* Draws the cursor of the list of gear. */
-extern "C" void SuccessEquipList_DrawCursor(u8 *arg0) {
-    Obj1F01B0 *obj = *(Obj1F01B0 **)(arg0 + 0x38);
+extern "C" void SuccessEquipList_DrawCursor(SuccessEquipList *self) {
+    Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+        *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
     }
-    ((SuccessEquipList *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((SuccessEquipList *)arg0)->surfBuilder38, 0xEF5, lbl_1_data_50394[(s8)((SuccessEquipList *)arg0)->unk42]);
-    Picture_SetData(((SuccessEquipList *)arg0)->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-    Pane_SetPosXY(((SuccessEquipList *)arg0)->unk3C, (f32)((s8)((SuccessEquipList *)arg0)->unk40 * 0x2C + 0x27), 168.0f);
-    (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(1);
+    self->surfBuilder38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(self->surfBuilder38, 0xEF5, lbl_1_data_50394[(s8)self->unk42]);
+    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
+    Pane_SetPosXY(self->unk3C, (f32)((s8)self->unk40 * 0x2C + 0x27), 168.0f);
+    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Builds the hidden window that asks whether to discard. */
-extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0) {
+extern "C" void SuccessEquipList_BuildDiscardWindow(SuccessEquipList *self) {
     s32 mgr;
-    ((SuccessEquipList *)arg0)->emptyD4 = Picture_AddEmpty(((SuccessEquipList *)arg0)->unk80);
-    ((SuccessEquipList *)arg0)->surfBuilderD0 = SurfBuilder_Create(0x40);
+    self->emptyD4 = Picture_AddEmpty(self->unk80);
+    self->surfBuilderD0 = SurfBuilder_Create(0x40);
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox((void *)mgr, ((SuccessEquipList *)arg0)->emptyD4, ((SuccessEquipList *)arg0)->surfBuilderD0, 0, 0xE, 5);
+        SuccessWindow_SetHelpBox((void *)mgr, self->emptyD4, self->surfBuilderD0, 0, 0xE, 5);
     }
-    (*(Obj1EBD04 **)(arg0 + 0xD4))->vf10(0);
-    ((SuccessEquipList *)arg0)->text = SuccessWindow_CreateText(((SuccessEquipList *)arg0)->emptyD4, 0x1A, 0x1A, 0);
-    ((SuccessEquipList *)arg0)->unkE8 = 0;
-    arg0[0xEB] = 0;
-    ((SuccessEquipList *)arg0)->unkEA = 0;
-    ((SuccessEquipList *)arg0)->surfBuilderD8 = SurfBuilder_Create(0x40);
-    ((SuccessEquipList *)arg0)->emptyDC = Picture_AddEmpty(((SuccessEquipList *)arg0)->unk80);
-    SurfBuilder_AddFromFile(((SuccessEquipList *)arg0)->surfBuilderD8, 0xEF5, 0x4000C704);
-    Picture_SetData(((SuccessEquipList *)arg0)->emptyDC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xD8)), 1)));
-    (*(Obj1EBD04 **)(arg0 + 0xDC))->vf10(0);
-    ((SuccessEquipList *)arg0)->unkE4 = 0;
+    (*(Obj1EBD04 **)((u8 *)self + 0xD4))->vf10(0);
+    self->text = SuccessWindow_CreateText(self->emptyD4, 0x1A, 0x1A, 0);
+    self->unkE8 = 0;
+    ((u8 *)self)[0xEB] = 0;
+    self->unkEA = 0;
+    self->surfBuilderD8 = SurfBuilder_Create(0x40);
+    self->emptyDC = Picture_AddEmpty(self->unk80);
+    SurfBuilder_AddFromFile(self->surfBuilderD8, 0xEF5, 0x4000C704);
+    Picture_SetData(self->emptyDC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xD8)), 1)));
+    (*(Obj1EBD04 **)((u8 *)self + 0xDC))->vf10(0);
+    self->unkE4 = 0;
 }
 #pragma cplusplus reset
 
@@ -678,14 +678,14 @@ extern "C" void SuccessEquipList_BuildDiscardWindow(u8 *arg0) {
 
 #pragma cplusplus on
 /* Asks whether to throw away the piece of gear. */
-extern "C" void SuccessEquipList_AskDiscard(u8 *arg0) {
-    ((SuccessEquipList *)arg0)->unkE4 = 1;
-    ((Obj1EBD04 *)((SuccessEquipList *)arg0)->emptyD4)->vf10(1);
-    SuccessWindow_ShowText(((SuccessEquipList *)arg0)->text, lbl_1_data_50478, 0x2E, 0x16);
-    ((SuccessEquipList *)arg0)->unkE6 = -0x50;
-    SuccessEquipList_PlaceDiscardWindow(arg0);
-    ((SuccessEquipList *)arg0)->unkE8 = 0;
-    ((SuccessEquipList *)arg0)->unkE9 = 0;
+extern "C" void SuccessEquipList_AskDiscard(SuccessEquipList *self) {
+    self->unkE4 = 1;
+    ((Obj1EBD04 *)self->emptyD4)->vf10(1);
+    SuccessWindow_ShowText(self->text, lbl_1_data_50478, 0x2E, 0x16);
+    self->unkE6 = -0x50;
+    SuccessEquipList_PlaceDiscardWindow((u8 *)self);
+    self->unkE8 = 0;
+    self->unkE9 = 0;
 }
 
 extern "C" void SuccessEquipList_PlaceDiscardWindow(void *p);
@@ -820,14 +820,15 @@ extern "C" void *SuccessItemMenu_Create(void *, void *, s32);
 
 /* Shows or hides the mark on yes or no in the discard question. */
 extern "C" void SuccessEquipList_BlinkDiscardChoice(u8 *arg0) {
+    SuccessEquipList *self = (SuccessEquipList *)arg0;
     s32 on;
-    if ((s8)((SuccessEquipList *)arg0)->unkE8 != 0 && ((SuccessEquipList *)arg0)->unkEB != 0) {
-        Pane_SetPosXY(((SuccessEquipList *)arg0)->emptyDC, (f32)((s8)((SuccessEquipList *)arg0)->unkE9 * 0x47 + 0x118), 18.0f);
+    if ((s8)self->unkE8 != 0 && self->unkEB != 0) {
+        Pane_SetPosXY(self->emptyDC, (f32)((s8)self->unkE9 * 0x47 + 0x118), 18.0f);
         on = 1;
     } else {
         on = 0;
     }
-    ((Obj1EBD04 *)((SuccessEquipList *)arg0)->emptyDC)->vf10(on);
+    ((Obj1EBD04 *)self->emptyDC)->vf10(on);
 }
 
 /* Opens the bag of items. */

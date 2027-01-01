@@ -747,8 +747,8 @@ class V264764 { public: virtual void v08(); virtual void v0C(); virtual void v10
 class W264764 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual s32 v38(); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_264764(void *p, s32 n) { ((V264764 *)p)->v10(n); }
-static inline s32 V38_264764(void *p) { return ((W264764 *)p)->v38(); }
+static inline void V10_264764(V264764 *self, s32 n) { self->v10(n); }
+static inline s32 V38_264764(W264764 *self) { return self->v38(); }
 #pragma cplusplus reset
 #define S gAtBat
 #define G gMatch

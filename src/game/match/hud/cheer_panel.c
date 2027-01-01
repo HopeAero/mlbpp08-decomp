@@ -456,23 +456,25 @@ s32 CheerPanel_MoveOut(void *arg0) {
 
 /* Makes the message of the cheering character appear little by little. */
 s32 CheerPanel_FadeInText(u8 *arg0, f32 arg1) {
-    f32 t = arg1 + Node_GetAlpha(((CheerPanel *)arg0)->unk460);
+    CheerPanel *self = (CheerPanel *)arg0;
+    f32 t = arg1 + Node_GetAlpha(self->unk460);
     if (t > 1.0f) {
         t = 1.0f;
     }
-    Node_SetAlpha(arg0 + 0x360, t);
-    Node_SetAlpha(((CheerPanel *)arg0)->unk460, t);
+    Node_SetAlpha((u8 *)self + 0x360, t);
+    Node_SetAlpha(self->unk460, t);
     return 1.0f == t;
 }
 
 /* Makes the message of the cheering character go away little by little. */
 s32 CheerPanel_FadeOutText(u8 *arg0, f32 arg1) {
-    f32 t = Node_GetAlpha(((CheerPanel *)arg0)->unk460) - arg1;
+    CheerPanel *self = (CheerPanel *)arg0;
+    f32 t = Node_GetAlpha(self->unk460) - arg1;
     if (t < 0.0f) {
         t = 0.0f;
     }
-    Node_SetAlpha(arg0 + 0x360, t);
-    Node_SetAlpha(((CheerPanel *)arg0)->unk460, t);
+    Node_SetAlpha((u8 *)self + 0x360, t);
+    Node_SetAlpha(self->unk460, t);
     return 0.0f == t;
 }
 extern void *Math_SetRect(f32 *, f32, f32, f32, f32);

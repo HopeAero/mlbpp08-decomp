@@ -778,8 +778,8 @@ extern void (Pane_SetPos)(void *);
 
 #pragma cplusplus on
 extern "C" {
-static inline void Unk243460Obj_vf08(void *p, int arg) {
-    ((Unk243460Obj *)p)->vf08(arg);
+static inline void Unk243460Obj_vf08(Unk243460Obj *self, int arg) {
+    self->vf08(arg);
 }
 }
 #pragma cplusplus reset
@@ -1001,10 +1001,10 @@ extern "C" s32 SuccessMatch_GetOccasion(void);
 #pragma opt_propagation off
 s32 ListCursor_GetIndex(void *);
 #pragma cplusplus  on
-static inline void a247414(void *o) { ((V247414 *)o)->v57(); }
-static inline s32 b247414(void *o, s32 x) { return ((V247414 *)o)->v44(x); }
-static inline s32 c247414(void *o) { return ((V247414 *)o)->v45(); }
-static inline s32 d247414(void *o) { return ((V247414 *)o)->v53(); }
+static inline void a247414(V247414 *self) { self->v57(); }
+static inline s32 b247414(V247414 *self, s32 x) { return self->v44(x); }
+static inline s32 c247414(V247414 *self) { return self->v45(); }
+static inline s32 d247414(V247414 *self) { return self->v53(); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -1275,16 +1275,16 @@ extern "C" void BullpenStage_Build(Stage24A824 *self, s32 parent, s32 view) {
 
 extern s32 ModelFiles_IsListReady(void *, s32);
 /* Waits for bullpen model files to finish loading and then animates both 3D warming-up pitchers. */
-void BullpenStage_Update(u8 *arg0) {
-    switch (((BullpenStage *)arg0)->unk1B6C) {
+void BullpenStage_Update(BullpenStage *self) {
+    switch (self->unk1B6C) {
     case 1:
         if (ModelFiles_IsListReady(ModelFiles_Get(), 4)) {
-            ((BullpenStage *)arg0)->unk1B6C = 2;
+            self->unk1B6C = 2;
         }
         break;
     case 3:
-        fn_1_25B288(((BullpenStage *)arg0)->unk1B64);
-        fn_1_25B288(((BullpenStage *)arg0)->unk1B68);
+        fn_1_25B288(self->unk1B64);
+        fn_1_25B288(self->unk1B68);
         break;
     }
 }
@@ -2514,14 +2514,14 @@ void DefenseSubMenu_Init(void *arg0) {
 
 #pragma cplusplus on
 /* Enables header, team banner, control tag, player cards, and player sheet on defensive substitution screens. */
-extern "C" void DefenseSubMenu_SetupFlags(void *arg0) {
-    LineupMenuFlags_SetHeader(fn_1_1B450(arg0), 1);
-    LineupMenuFlags_SetTeamBanner(fn_1_1B450(arg0), 1);
-    LineupMenuFlags_SetControlTag(fn_1_1B450(arg0), 1);
-    fn_1_1B448(fn_1_1B450(arg0), 1);
-    fn_1_1B458(fn_1_1B450(arg0), 1);
-    fn_1_1B460(fn_1_1B450(arg0), 0);
-    fn_1_10C98(((V24D870 *)arg0)->vfD0(), 1);
+extern "C" void DefenseSubMenu_SetupFlags(V24D870 *self) {
+    LineupMenuFlags_SetHeader(fn_1_1B450(self), 1);
+    LineupMenuFlags_SetTeamBanner(fn_1_1B450(self), 1);
+    LineupMenuFlags_SetControlTag(fn_1_1B450(self), 1);
+    fn_1_1B448(fn_1_1B450(self), 1);
+    fn_1_1B458(fn_1_1B450(self), 1);
+    fn_1_1B460(fn_1_1B450(self), 0);
+    fn_1_10C98(self->vfD0(), 1);
 }
 
 /* Releases the base defensive substitution menu resources. */

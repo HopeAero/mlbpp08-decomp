@@ -12,10 +12,10 @@ typedef struct LifeSaveLayout {
 
 extern void SlotSaveLayout_Destroy(void*, int);
 extern u8 lbl_1_data_6F78[56];
-void *LifeSaveLayout_Create(void *arg0) {
-    SlotSaveLayout_Create(arg0);
-    ((LifeSaveLayout *)arg0)->unk104 = lbl_1_data_6F78;
-    return arg0;
+void *LifeSaveLayout_Create(LifeSaveLayout *self) {
+    SlotSaveLayout_Create(self);
+    self->unk104 = lbl_1_data_6F78;
+    return self;
 }
 
 s32 LifeSaveLayout_Destroy(s32 arg0, int arg1) {

@@ -21,13 +21,13 @@
 extern "C" {
 #endif
 void *ArrangeTeam_CreatePlayers(void *);
-void *TeamLogo_Create(void *, void *, s32);
+void *TeamLogo_Create(TeamLogo *, void *, s32);
 void *TeamLogo_Destroy(void *, s32);
 void *TeamLogo_GetFile(s32);
 s32 TeamLogo_Init(void *);
-void TeamLogo_SetKind(void *, s32);
-void TeamLogo_SetTeam(void *, s32);
-void TeamLogo_SetTeamAndKind(void *, s32, s32);
+void TeamLogo_SetKind(TeamLogo *, s32);
+void TeamLogo_SetTeam(TeamLogo *, s32);
+void TeamLogo_SetTeamAndKind(TeamLogo *, s32, s32);
 s32 TeamLogo_ShowRecord(void *, u8 *);
 #ifdef __cplusplus
 }
@@ -189,25 +189,25 @@ extern void *lbl_1_data_63810[];
 #pragma dont_inline reset
 
 /* Prepares a team logo without a team yet. */
-void *TeamLogo_Create(void *arg0, void *arg1, s32 arg2) {
-    Pane_Create(arg0);
-    ((TeamLogo *)arg0)->vtable = ((u8 *)lbl_1_data_63810);
-    ((TeamLogo *)arg0)->unkDC = arg1;
-    ((TeamLogo *)arg0)->unkE0 = arg2;
-    ((TeamLogo *)arg0)->unkE4 = 0x92;
-    Picture_Create((u8 *)arg0 + 0xF0);
-    ((TeamLogo *)arg0)->unk1F0 = 0;
-    ((TeamLogo *)arg0)->unk1F4 = 0;
-    ((TeamLogo *)arg0)->unk1F8 = 0;
-    ((TeamLogo *)arg0)->unk1F9 = 0xFF;
-    ((TeamLogo *)arg0)->unk1FA = 0x92;
-    ((TeamLogo *)arg0)->unk1FB = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x200) = 0;
-    M2C_FIELD(arg0, s32 *, 0x204) = 0;
-    M2C_FIELD(arg0, s32 *, 0x208) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20C) = 0;
-    return arg0;
+void *TeamLogo_Create(TeamLogo *self, void *arg1, s32 arg2) {
+    Pane_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_63810);
+    self->unkDC = arg1;
+    self->unkE0 = arg2;
+    self->unkE4 = 0x92;
+    Picture_Create((u8 *)self + 0xF0);
+    self->unk1F0 = 0;
+    self->unk1F4 = 0;
+    self->unk1F8 = 0;
+    self->unk1F9 = 0xFF;
+    self->unk1FA = 0x92;
+    self->unk1FB = 0;
+    M2C_FIELD(self, s32 *, 0x1FC) = 0;
+    M2C_FIELD(self, s32 *, 0x200) = 0;
+    M2C_FIELD(self, s32 *, 0x204) = 0;
+    M2C_FIELD(self, s32 *, 0x208) = 0;
+    M2C_FIELD(self, s32 *, 0x20C) = 0;
+    return self;
 }
 
 #pragma cplusplus on
@@ -268,18 +268,18 @@ extern "C" s32 TeamLogo_Init(void *arg0) {
 #pragma cplusplus reset
 
 /* Changes the kind of a team logo: icon, mark or big picture. */
-void TeamLogo_SetKind(void *arg0, s32 arg1) {
+void TeamLogo_SetKind(TeamLogo *self, s32 arg1) {
     if (arg1 == 5) {
-        TeamLogo_SetPicture(arg0, 0x687, 0);
+        TeamLogo_SetPicture(self, 0x687, 0);
     } else {
-        ((TeamLogo *)arg0)->unk1F0 = arg1;
+        self->unk1F0 = arg1;
     }
     if (arg1 == 2) {
-        Picture_SetInset((u8 *)arg0 + 0xF0, 1.0f);
+        Picture_SetInset((u8 *)self + 0xF0, 1.0f);
     } else {
-        Picture_SetInset((u8 *)arg0 + 0xF0, 0.0f);
+        Picture_SetInset((u8 *)self + 0xF0, 0.0f);
     }
-    TeamLogo_LoadPicture(arg0);
+    TeamLogo_LoadPicture(self);
 }
 
 #pragma dont_inline on
@@ -555,39 +555,39 @@ extern "C" void TeamLogo_LoadPicture(void *arg0) {
 #pragma opt_propagation reset
 
 /* Changes the team whose logo is shown. */
-void TeamLogo_SetTeam(void *arg0, s32 arg1) {
-    if (((TeamLogo *)arg0)->unk1F0 != 5) {
+void TeamLogo_SetTeam(TeamLogo *self, s32 arg1) {
+    if (self->unk1F0 != 5) {
         if (Team_IsMlb(arg1) || Team_IsArrange(arg1) || Team_IsExpansion(arg1) || Team_IsLeagueLogo(arg1) ||
             Team_IsPlayerList(arg1) || Team_IsSuccess(arg1) || Team_IsMii(arg1) || Team_IsMinorLeague(arg1)) {
-            ((TeamLogo *)arg0)->unkE4 = arg1;
+            self->unkE4 = arg1;
         } else {
-            ((TeamLogo *)arg0)->unkE4 = 0x92;
+            self->unkE4 = 0x92;
         }
-        ((TeamLogo *)arg0)->unk1F4 = 0;
-        ((TeamLogo *)arg0)->unk1F8 = 0;
-        ((TeamLogo *)arg0)->unk1F9 = 0xFF;
-        ((TeamLogo *)arg0)->unk1FA = 0x92;
-        ((TeamLogo *)arg0)->unk1FB = 0;
-        M2C_FIELD(arg0, s32 *, 0x1FC) = 0;
-        TeamLogo_LoadPicture(arg0);
+        self->unk1F4 = 0;
+        self->unk1F8 = 0;
+        self->unk1F9 = 0xFF;
+        self->unk1FA = 0x92;
+        self->unk1FB = 0;
+        M2C_FIELD(self, s32 *, 0x1FC) = 0;
+        TeamLogo_LoadPicture(self);
     }
 }
 
 #pragma dont_inline on
 /* Changes the team and the kind of a team logo. */
-void TeamLogo_SetTeamAndKind(void *arg0, s32 arg1, s32 arg2) {
+void TeamLogo_SetTeamAndKind(TeamLogo *self, s32 arg1, s32 arg2) {
     if (arg2 == 5) {
-        TeamLogo_SetKind(arg0, arg2);
+        TeamLogo_SetKind(self, arg2);
     } else {
-        ((TeamLogo *)arg0)->unk1F0 = arg2;
+        self->unk1F0 = arg2;
     }
     if (arg2 == 2) {
-        Picture_SetInset((u8 *)arg0 + 0xF0, 1.0f);
+        Picture_SetInset((u8 *)self + 0xF0, 1.0f);
     } else {
-        Picture_SetInset((u8 *)arg0 + 0xF0, 0.0f);
+        Picture_SetInset((u8 *)self + 0xF0, 0.0f);
     }
-    TeamLogo_SetTeam(arg0, arg1);
-    TeamLogo_LoadPicture(arg0);
+    TeamLogo_SetTeam(self, arg1);
+    TeamLogo_LoadPicture(self);
 }
 
 #pragma dont_inline off
@@ -620,7 +620,7 @@ void *TeamLogo_GetFile(s32 id) {
     return 0;
 }
 #pragma opt_propagation reset
-extern s32 TeamLogo_CreateArrangeDrawing(void *, s32);
+extern s32 TeamLogo_CreateArrangeDrawing(TeamLogo *, s32);
 extern void fn_1_23E2F0(void *, s32);
 /* Shows the logo of an Arrange team from the data of its look. */
 s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
@@ -680,60 +680,61 @@ s32 TeamLogo_ShowRecord(void *arg0, u8 *arg1) {
 
 /* Shows the logo of a team made in Arrange. */
 s32 TeamLogo_ShowArrangeTeam(void *arg0, void *arg1) {
+    TeamLogo *self = (TeamLogo *)arg0;
     extern void TeamLogo_ShowKind(void *);
-    s32 state = ((TeamLogo *)arg0)->unk1F0;
+    s32 state = self->unk1F0;
     u8 *info = (u8 *)arg1 + 0x42;
 
-    ((TeamLogo *)arg0)->unk1F4 = 1;
-    ((TeamLogo *)arg0)->unk1F8 = M2C_FIELD(arg1, u8 *, 0);
-    ((TeamLogo *)arg0)->unk1F9 = M2C_FIELD(arg1, u8 *, 1);
-    ((TeamLogo *)arg0)->unk1FA = M2C_FIELD(arg1, u8 *, 2);
-    ((TeamLogo *)arg0)->unk1FB = M2C_FIELD(arg1, u8 *, 0x2445);
-    ((TeamLogo *)arg0)->unk1FC = info;
+    self->unk1F4 = 1;
+    self->unk1F8 = M2C_FIELD(arg1, u8 *, 0);
+    self->unk1F9 = M2C_FIELD(arg1, u8 *, 1);
+    self->unk1FA = M2C_FIELD(arg1, u8 *, 2);
+    self->unk1FB = M2C_FIELD(arg1, u8 *, 0x2445);
+    self->unk1FC = info;
     if (state == 5) {
-        TeamLogo_SetPicture(arg0, 0x687, 0);
+        TeamLogo_SetPicture(self, 0x687, 0);
     } else if (state == 1) {
-        if (((TeamLogo *)arg0)->unk200 == 0) {
-            TeamLogo_CreateArrangeDrawing(arg0, 1);
+        if (self->unk200 == 0) {
+            TeamLogo_CreateArrangeDrawing(self, 1);
         }
         if (arg1 != 0) {
-            TeamMark_ShowTeam(((TeamLogo *)arg0)->unk200, arg1);
+            TeamMark_ShowTeam(self->unk200, arg1);
         }
     } else if (state == 0) {
-        if (((TeamLogo *)arg0)->unk204 == 0) {
-            TeamLogo_CreateArrangeDrawing(arg0, 0);
+        if (self->unk204 == 0) {
+            TeamLogo_CreateArrangeDrawing(self, 0);
         }
-        if (((TeamLogo *)arg0)->unk1FC != 0) {
-            TeamFlag_ShowSlot(((TeamLogo *)arg0)->unk204, arg1);
+        if (self->unk1FC != 0) {
+            TeamFlag_ShowSlot(self->unk204, arg1);
         }
     } else if (state == 2) {
         if (info[0x1B] & 2) {
             u8 side;
-            if (((TeamLogo *)arg0)->teamMarkPicture == 0) {
-                TeamLogo_CreateArrangeDrawing(arg0, 2);
+            if (self->teamMarkPicture == 0) {
+                TeamLogo_CreateArrangeDrawing(self, 2);
             }
             side = info[0x18];
-            TeamMarkPicture_SetMark(((TeamLogo *)arg0)->teamMarkPicture, info[0x17]);
-            TeamMarkPicture_SetColor(((TeamLogo *)arg0)->teamMarkPicture, side);
+            TeamMarkPicture_SetMark(self->teamMarkPicture, info[0x17]);
+            TeamMarkPicture_SetColor(self->teamMarkPicture, side);
         } else {
-            TeamLogo_SetTeam(arg0, M2C_FIELD(arg1, u8 *, 2));
+            TeamLogo_SetTeam(self, M2C_FIELD(arg1, u8 *, 2));
         }
     } else if (state == 4) {
-        if (((TeamLogo *)arg0)->unk200 == 0) {
-            TeamLogo_CreateArrangeDrawing(arg0, 4);
+        if (self->unk200 == 0) {
+            TeamLogo_CreateArrangeDrawing(self, 4);
         }
         if (arg1 != 0) {
-            TeamMark_ShowTeam(((TeamLogo *)arg0)->unk200, arg1);
+            TeamMark_ShowTeam(self->unk200, arg1);
         }
     } else if (state == 3) {
-        if (((TeamLogo *)arg0)->unk204 == 0) {
-            TeamLogo_CreateArrangeDrawing(arg0, 3);
+        if (self->unk204 == 0) {
+            TeamLogo_CreateArrangeDrawing(self, 3);
         }
-        if (((TeamLogo *)arg0)->unk1FC != 0) {
-            TeamFlag_ShowSlot(((TeamLogo *)arg0)->unk204, arg1);
+        if (self->unk1FC != 0) {
+            TeamFlag_ShowSlot(self->unk204, arg1);
         }
     }
-    TeamLogo_ShowKind(arg0);
+    TeamLogo_ShowKind(self);
 }
 
 #pragma dont_inline reset
@@ -758,48 +759,48 @@ void *ArrangeTeam_CreatePlayers(void *arg0) {
 
 #pragma cplusplus on
 /* Creates, the first time it is needed, the icon, the mark or the big picture of an Arrange team inside a logo. */
-extern "C" s32 TeamLogo_CreateArrangeDrawing(void *arg0, s32 arg1) {
+extern "C" s32 TeamLogo_CreateArrangeDrawing(TeamLogo *self, s32 arg1) {
     if (arg1 == 0 || arg1 == 3) {
-        if (((TeamLogo *)arg0)->unk204 != 0) {
+        if (self->unk204 != 0) {
             return 1;
         }
-        if (((TeamLogo *)arg0)->unkE0 != 0) {
-            ((TeamLogo *)arg0)->unk204 = TeamFlag_CreateOtherIn(arg0);
+        if (self->unkE0 != 0) {
+            self->unk204 = TeamFlag_CreateOtherIn(self);
         } else {
-            ((TeamLogo *)arg0)->unk204 = TeamFlag_CreateIn(arg0);
+            self->unk204 = TeamFlag_CreateIn(self);
         }
-        if (((TeamLogo *)arg0)->unk204 == 0) {
+        if (self->unk204 == 0) {
             return 0;
         }
-        Pane_SetRoot(((TeamLogo *)arg0)->unk204, 0);
-        M2C_FIELD(arg0, V2443C0 **, 0x204)->vf10(0);
-        TeamFlag_SetCapColor(((TeamLogo *)arg0)->unk204, 9);
-        TeamFlag_SetLetter(((TeamLogo *)arg0)->unk204, 1, 0x13);
+        Pane_SetRoot(self->unk204, 0);
+        M2C_FIELD(self, V2443C0 **, 0x204)->vf10(0);
+        TeamFlag_SetCapColor(self->unk204, 9);
+        TeamFlag_SetLetter(self->unk204, 1, 0x13);
     } else if (arg1 == 1 || arg1 == 4) {
-        if (((TeamLogo *)arg0)->unk200 != 0) {
+        if (self->unk200 != 0) {
             return 1;
         }
-        if (((TeamLogo *)arg0)->unkE0 != 0) {
-            ((TeamLogo *)arg0)->unk200 = TeamMark_CreateOtherIn(arg0, -1);
+        if (self->unkE0 != 0) {
+            self->unk200 = TeamMark_CreateOtherIn(self, -1);
         } else {
-            ((TeamLogo *)arg0)->unk200 = TeamMark_CreateIn(arg0, -1);
+            self->unk200 = TeamMark_CreateIn(self, -1);
         }
-        if (((TeamLogo *)arg0)->unk200 == 0) {
+        if (self->unk200 == 0) {
             return 0;
         }
-        fn_1_23E2F0(((TeamLogo *)arg0)->unk200, 0);
-        Pane_SetRoot(((TeamLogo *)arg0)->unk200, 0);
-        M2C_FIELD(arg0, V2443C0 **, 0x200)->vf10(0);
+        fn_1_23E2F0(self->unk200, 0);
+        Pane_SetRoot(self->unk200, 0);
+        M2C_FIELD(self, V2443C0 **, 0x200)->vf10(0);
     } else if (arg1 == 2) {
-        if (((TeamLogo *)arg0)->teamMarkPicture != 0) {
+        if (self->teamMarkPicture != 0) {
             return 1;
         }
-        ((TeamLogo *)arg0)->teamMarkPicture = TeamMarkPicture_Create(arg0, ((TeamLogo *)arg0)->unk1FC[0x17]);
-        if (((TeamLogo *)arg0)->teamMarkPicture == 0) {
+        self->teamMarkPicture = TeamMarkPicture_Create(self, self->unk1FC[0x17]);
+        if (self->teamMarkPicture == 0) {
             return 0;
         }
-        Pane_SetRoot(((TeamLogo *)arg0)->teamMarkPicture, 0);
-        M2C_FIELD(arg0, V2443C0 **, 0x208)->vf10(0);
+        Pane_SetRoot(self->teamMarkPicture, 0);
+        M2C_FIELD(self, V2443C0 **, 0x208)->vf10(0);
     }
     return 1;
 }
@@ -814,13 +815,14 @@ extern "C" void fn_1_23E2F0(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Creates the drawing that stands for a list of players without a club inside a logo. */
 extern "C" void TeamLogo_CreateListDrawing(u8 *arg0) {
-    if (((TeamLogo *)arg0)->playerListMark == 0) {
-        ((TeamLogo *)arg0)->playerListMark = PlayerListMark_New(arg0);
-        Pane_SetRoot(((TeamLogo *)arg0)->playerListMark, 0);
+    TeamLogo *self = (TeamLogo *)arg0;
+    if (self->playerListMark == 0) {
+        self->playerListMark = PlayerListMark_New((u8 *)self);
+        Pane_SetRoot(self->playerListMark, 0);
     }
-    fn_1_85874(((TeamLogo *)arg0)->playerListMark, ((TeamLogo *)arg0)->unk1F0 != 0);
-    PlayerListMark_Show(((TeamLogo *)arg0)->playerListMark, ((TeamLogo *)arg0)->unkE4);
-    (*(V2443C0 **)(arg0 + 0x20C))->vf10(0);
+    fn_1_85874(self->playerListMark, self->unk1F0 != 0);
+    PlayerListMark_Show(self->playerListMark, self->unkE4);
+    (*(V2443C0 **)((u8 *)self + 0x20C))->vf10(0);
 }
 #pragma cplusplus reset
 

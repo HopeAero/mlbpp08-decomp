@@ -507,19 +507,19 @@ extern "C" void SavePort_Update(L624E8_Obj *arg0) {
 
 #pragma cplusplus on
 /* Drops the job in hand when the way in to the saved game closes. */
-extern "C" void SavePort_Close(L624E8_Obj *arg0) {
+extern "C" void SavePort_Close(V5829C *self) {
     bool ready = false;
-    if (arg0->unk3C != 0) {
-        if (((V5829C *)arg0)->vf38() != 0) {
+    if (((L624E8_Obj *)self)->unk3C != 0) {
+        if (self->vf38() != 0) {
             ready = true;
         }
         lbl_1_bss_7328[0] = 0;
     }
     if (ready) {
-        SaveStepsJob_Cancel(arg0->unk3C);
-        if (arg0->unk3C != 0) {
-            delete arg0->unk3C;
-            arg0->unk3C = 0;
+        SaveStepsJob_Cancel(((L624E8_Obj *)self)->unk3C);
+        if (((L624E8_Obj *)self)->unk3C != 0) {
+            delete ((L624E8_Obj *)self)->unk3C;
+            ((L624E8_Obj *)self)->unk3C = 0;
         }
     }
     HomeMenu_SetBlocked(0);

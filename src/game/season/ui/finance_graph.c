@@ -191,7 +191,7 @@ enum { eA_699AF8 = 0xA, eC_699AF8 = 0xC };
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) V699AF8;
 #pragma cplusplus on
 struct C699AF8 { virtual void v08(); virtual void v0C(); virtual void v10(int); };
-static inline void c_699AF8(void *o, int a) { ((C699AF8 *)o)->v10(a); }
+static inline void c_699AF8(C699AF8 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 #pragma opt_strength_reduction off
 extern void Window_AddPanelByPair(void *, s32, void *, s32, void *);

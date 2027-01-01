@@ -212,30 +212,30 @@ extern void *lbl_1_data_165A10[];
 #pragma optimize_for_size on
 
 /* Sets up Minute Maid Park (Houston), with its train and its roof still unknown. */
-void *MinuteMaidPark_Create(void *arg0, s32 arg1) {
+void *MinuteMaidPark_Create(MinuteMaidPark *self, s32 arg1) {
     Q6FBA00 *q;
     u8 *vt;
-    Stadium_Create(arg0, arg1);
+    Stadium_Create(self, arg1);
     vt = ((u8 *)lbl_1_data_165A10);
-    ((MinuteMaidPark *)arg0)->vtable = vt;
-    ((MinuteMaidPark *)arg0)->unk40 = vt + 0x1C;
-    ((MinuteMaidPark *)arg0)->unk83C = 0;
-    ((MinuteMaidPark *)arg0)->unk83D = 0;
-    ((MinuteMaidPark *)arg0)->unk840 = 0;
-    ((MinuteMaidPark *)arg0)->unk844 = 0;
-    q = (Q6FBA00 *)((u8 *)arg0 + 0x850);
+    self->vtable = vt;
+    self->unk40 = vt + 0x1C;
+    self->unk83C = 0;
+    self->unk83D = 0;
+    self->unk840 = 0;
+    self->unk844 = 0;
+    q = (Q6FBA00 *)((u8 *)self + 0x850);
     do {
         q->x = q->y = q->z = 0.0f;
         q->w = 1.0f;
         q++;
-    } while (q < (Q6FBA00 *)((u8 *)arg0 + 0x870));
-    q = (Q6FBA00 *)((u8 *)arg0 + 0x8A0);
+    } while (q < (Q6FBA00 *)((u8 *)self + 0x870));
+    q = (Q6FBA00 *)((u8 *)self + 0x8A0);
     q->x = q->y = q->z = 0.0f;
     q->w = 1.0f;
-    ((MinuteMaidPark *)arg0)->unk8B0 = 0;
-    ((MinuteMaidPark *)arg0)->unk8B4 = 0;
-    ((MinuteMaidPark *)arg0)->unk797 = 0;
-    return arg0;
+    self->unk8B0 = 0;
+    self->unk8B4 = 0;
+    self->unk797 = 0;
+    return self;
 }
 #pragma optimize_for_size reset
 
@@ -456,27 +456,27 @@ extern "C" void MinuteMaidPark_SetTimeOfDay(C_6FD9B4 *self, s32 a, s32 b, u8 *d)
 
 #pragma cplusplus on
 /* Shows only what the camera sees of Minute Maid Park (Houston); the roof has its own rule. */
-extern "C" void MinuteMaidPark_HideUnseenParts(u8 *arg0) {
+extern "C" void MinuteMaidPark_HideUnseenParts(MinuteMaidPark *self) {
     u8 *p;
     s32 on;
     s32 i;
     s32 j;
-    Stadium_HideUnseenParts(arg0);
-    if (((MinuteMaidPark *)arg0)->unk83C != 0) {
-        p = arg0;
+    Stadium_HideUnseenParts((u8 *)self);
+    if (self->unk83C != 0) {
+        p = ((u8 *)self);
         for (i = 0; i < 2; i++) {
-            VObj10 *obj = (VObj10 *)(*(void ***)(arg0 + 0x5F0))[*(s32 *)(p + 0x848)];
+            VObj10 *obj = (VObj10 *)(*(void ***)((u8 *)self + 0x5F0))[*(s32 *)(p + 0x848)];
             obj->vf10(1);
             p += 4;
         }
     }
     on = 1;
-    if (((MinuteMaidPark *)arg0)->unk7B5 != 0 && Camera_TestPlane(arg0 + 0x3E0, arg0 + 0x8A0) > 0) {
+    if (self->unk7B5 != 0 && Camera_TestPlane((u8 *)self + 0x3E0, (u8 *)self + 0x8A0) > 0) {
         on = 0;
     }
-    p = arg0;
+    p = ((u8 *)self);
     for (j = 0; j < 6; j++) {
-        VObj10 *obj = (VObj10 *)(*(void ***)(arg0 + 0x5F0))[*(s32 *)(p + 0x874)];
+        VObj10 *obj = (VObj10 *)(*(void ***)((u8 *)self + 0x5F0))[*(s32 *)(p + 0x874)];
         obj->vf10(on);
         p += 8;
     }
@@ -585,7 +585,7 @@ extern "C" f32 PlayCamera_GetDistance(void *);
 
 extern "C" void MinuteMaidPark_CloseRoof(u8 *arg0, s32 arg1);
 extern "C" s32 MinuteMaidPark_Destroy(s32 arg0, int arg1);
-extern "C" s32 MinuteMaidPark_GetRoofFrame(void *arg0);
+extern "C" s32 MinuteMaidPark_GetRoofFrame(MinuteMaidPark *);
 extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time);
 extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1);
 extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32);
@@ -771,15 +771,15 @@ extern "C" void MinuteMaidPark_SetRoofFrame(Stadium_6FD7D4 *self, s32 time) {
 #pragma cplusplus reset
 
 /* Tells how far the roof of Minute Maid Park (Houston) has closed. */
-s32 MinuteMaidPark_GetRoofFrame(void *arg0) {
-    s32 state = ((MinuteMaidPark *)arg0)->unk840;
+s32 MinuteMaidPark_GetRoofFrame(MinuteMaidPark *self) {
+    s32 state = self->unk840;
     if (state == 2) {
         return -1;
     }
     if (state == 3) {
         return -2;
     }
-    return ((MinuteMaidPark *)arg0)->unk844;
+    return self->unk844;
 }
 #pragma cplusplus on
 #pragma dont_inline off

@@ -558,10 +558,10 @@ void fn_1_57D1CC(u8 *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void ModeMatch_SetupTeams(void *arg0, void *arg1, void *arg2) {
+extern "C" void ModeMatch_SetupTeams(VObj57D1D8 *self, void *arg1, void *arg2) {
     MatchTeam_LoadFatigue((u8 *)arg1);
     MatchTeam_LoadFatigue((u8 *)arg2);
-    ((VObj57D1D8 *)arg0)->vf6(arg1, arg2);
+    self->vf6(arg1, arg2);
     MatchPlayerRecordCache_ClearForMatch();
     Match_LoadRunStreaks();
 }

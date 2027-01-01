@@ -1111,15 +1111,15 @@ extern "C" void StretchFrame_SetInnerSize(void *self_, f32 x, f32 y) {
 #pragma opt_dead_assignments reset
 
 /* Gives a frame its whole width. */
-void StretchFrame_SetWidth(u8 *arg0, f32 arg1) {
+void StretchFrame_SetWidth(StretchFrame *self, f32 arg1) {
     void StretchFrame_StretchWidth(void *, f32);
-    s16 *r = *(s16 **)(((StretchFrame *)arg0)->surf + 0x18);
+    s16 *r = *(s16 **)(self->surf + 0x18);
     f32 w = r[4] - r[2];
     w += r[0x58] - r[0x56];
     if (arg1 < w) {
         return;
     }
-    StretchFrame_StretchWidth(arg0, arg1 - w);
+    StretchFrame_StretchWidth((u8 *)self, arg1 - w);
 }
 
 extern void Surf_SetQuadX(void *, u32, s16, s16);
@@ -1170,15 +1170,15 @@ void StretchFrame_StretchWidth(void *arg0, f32 arg1) {
 #pragma optimization_level reset
 #pragma cplusplus reset
 /* Gives a frame its whole height. */
-void StretchFrame_SetHeight(u8 *arg0, f32 arg1) {
+void StretchFrame_SetHeight(StretchFrame *self, f32 arg1) {
     void StretchFrame_StretchHeight(void *, f32);
-    s16 *r = *(s16 **)(((StretchFrame *)arg0)->surf + 0x18);
+    s16 *r = *(s16 **)(self->surf + 0x18);
     f32 w = r[5] - r[3];
     w += r[0x21] - r[0x1F];
     if (arg1 < w) {
         return;
     }
-    StretchFrame_StretchHeight(arg0, arg1 - w);
+    StretchFrame_StretchHeight((u8 *)self, arg1 - w);
 }
 
 extern void Surf_SetQuadY(void *, s32, s16, s16);
@@ -1344,14 +1344,15 @@ static inline void *Other7376C(E7376C *e, u32 idx)
 /* Gives one of the colours of the animation of a frame. */
 extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
 {
+    StretchFrame *self = (StretchFrame *)arg0;
     u32 idx = idx_;
-    s32 kind = ((StretchFrame *)arg0)->unkE8;
+    s32 kind = self->unkE8;
 
     if (kind == 5) {
-        E7376C *e = *(E7376C **)((u8 *)arg0 + 0x110);
+        E7376C *e = *(E7376C **)((u8 *)((void *__restrict)self) + 0x110);
         if (e != 0) {
             if (e->id[0] == 0 || *(s32 *)((u8 *)e + 0x2C) == 0) {
-                s32 k = ((StretchFrame *)arg0)->unkF0;
+                s32 k = self->unkF0;
                 if (idx < 2) {
                     e->n = 1;
                     e->p = &e->snd;
@@ -1376,7 +1377,7 @@ extern "C" void *StretchFrame_GetColorStep(void *__restrict arg0, s32 idx_)
         }
         return 0;
     } else {
-        u8 *p = (u8 *)fn_1_73C2C(kind, ((StretchFrame *)arg0)->unkF0);
+        u8 *p = (u8 *)fn_1_73C2C(kind, self->unkF0);
         s32 v;
         if (p == 0) {
             return 0;

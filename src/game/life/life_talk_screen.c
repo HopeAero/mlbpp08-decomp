@@ -118,9 +118,9 @@ typedef struct S41C3 { s32 a, b, c; } S41C3;
 static inline void S41C2_pick(s32 *dst, S41C2 *t, s32 i) { *dst = ((s32 *)t)[i]; }
 void *LifeTalkScreen_Create(void *);
 void LifeTalkScreen_LoadFigure(u8 *);
-void LifeTalkScreen_CreateFigure(u8 *);
+void LifeTalkScreen_CreateFigure(LifeTalkScreen *);
 void LifeTalkScreen_LoadFigureFiles(u8 *);
-void LifeTalkScreen_BuildFigure(u8 *);
+void LifeTalkScreen_BuildFigure(LifeTalkScreen *);
 void fn_1_41CCE4(void);
 void fn_1_41CCE8(void);
 
@@ -250,14 +250,14 @@ void LifeTalkScreen_Release(void *arg0) {
 #pragma cplusplus on
 #pragma function_align 4
 /* Asks for the files of the talks and the drawing of the player's agent. */
-extern "C" void LifeTalkScreen_RequestFiles(void *arg0) {
-    s32 idx = Life_GetAgent(arg0) - 1;
+extern "C" void LifeTalkScreen_RequestFiles(Cls41AD74 *self) {
+    s32 idx = Life_GetAgent(self) - 1;
     s32 v = optionSounds41AD[idx];
-    ((Cls41AD74 *)arg0)->vf1A8();
+    self->vf1A8();
 
     s32 files[22] = { 0xF84, 0xF86, 0xF85, 0xFB1, 0xFB2, 0xFB3, 0x10AD, 0x105E, 0x10B7, 0xD59, 0x6A4, 0xA69, 0x687, 0xBDD, 0x1036, 0x1093, 0x1095, 0x104A, 0x1096, 0x10ED, 0, 0 };
     files[20] = LifeStoryPicture_GetFile(v);
-    fn_1_230268(arg0);
+    fn_1_230268(self);
     Scene_SetFiles(Scene_GetManager(), files, 1);
 }
 #pragma function_align reset
@@ -272,8 +272,8 @@ void LifeTalkScreen_CreateCalls(void *arg0) {
     LifeTalkCalls_New(arg0);
 }
 
-void LifeTalkScreen_CreateInserts(void *arg0) {
-    LifeTalkInserts_New(arg0, (void *)((LifeTalkScreen *)arg0)->unk2B98, (void *)((LifeTalkScreen *)arg0)->unk2B9C);
+void LifeTalkScreen_CreateInserts(LifeTalkScreen *self) {
+    LifeTalkInserts_New(self, (void *)self->unk2B98, (void *)self->unk2B9C);
 }
 
 extern void *SeasonMessage_Add(void *, s32, s32, s32, s32);
@@ -281,10 +281,10 @@ extern void TextWindow_SetCursorEnabled(u8 *, u8);
 extern void TextWindow_SetPosXY(void *, f32, f32);
 extern void TextWindow_SetLineHeight(void *, s32, void *);
 /* Adds the box where the words of the talks are written. */
-void *LifeTalkScreen_AddMessage(void *arg0) {
+void *LifeTalkScreen_AddMessage(LifeTalkScreen *self) {
     s16 *a[2];
     s16 *b;
-    void *o = SeasonMessage_Add(arg0, ((LifeTalkScreen *)arg0)->unk2B9C, 3, 1, 1);
+    void *o = SeasonMessage_Add(self, self->unk2B9C, 3, 1, 1);
     TextWindow_SetCursorEnabled(o, 0);
     a[0] = Layout_GetPlace(0x10AD, 0x4000008C);
     a[1] = Layout_GetPlace(0x10AD, 0x40000090);
@@ -425,12 +425,12 @@ void LifeTalkScreen_GoToNextScene(void *arg0) {
 }
 
 /* Changes the figure when another person talks and handles the talk. */
-void LifeTalkScreen_Update(u8 *arg0) {
-    s32 v = ((LifeTalkScreen *)arg0)->unk2E08;
-    if (v != 0x21 && ((LifeTalkScreen *)arg0)->unk2E04 != 0) {
-        LifeTalkScreen_ChangeFigure(arg0, v);
+void LifeTalkScreen_Update(LifeTalkScreen *self) {
+    s32 v = self->unk2E08;
+    if (v != 0x21 && self->unk2E04 != 0) {
+        LifeTalkScreen_ChangeFigure((u8 *)self, v);
     }
-    TalkScreen_Update(arg0);
+    TalkScreen_Update((u8 *)self);
 }
 
 /* A screen position packed as x in the high half and y in the low half. */
@@ -439,11 +439,11 @@ extern void *LifePortraitFrameHolder_Get(void *);
 extern void Player_SetRecordTeam(void *, u8);
 
 /* Hides the figure when the screen of the talks leaves. */
-void LifeTalkScreen_OnLeave(u8 *arg0) {
-    fn_1_17308(arg0);
-    ((LifeTalkScreen *)arg0)->unk2E05 = 1;
-    if (((LifeTalkScreen *)arg0)->unk2E04 != 0) {
-        CharacterView_SetVisible(CharacterViews_GetView(((LifeTalkScreen *)arg0)->characterViews, 0), 0);
+void LifeTalkScreen_OnLeave(LifeTalkScreen *self) {
+    fn_1_17308((u8 *)self);
+    self->unk2E05 = 1;
+    if (self->unk2E04 != 0) {
+        CharacterView_SetVisible(CharacterViews_GetView(self->characterViews, 0), 0);
     }
 }
 #pragma cplusplus on
@@ -836,9 +836,9 @@ s32 *LifeTalkScreen_GetPlaceFile(void *arg0, s32 arg1) {
 
 #pragma c99 on
 #pragma use_lmw_stmw on
-void LifeTalkScreen_CreateFigure(u8 *);
+void LifeTalkScreen_CreateFigure(LifeTalkScreen *);
 void LifeTalkScreen_LoadFigureFiles(u8 *);
-void LifeTalkScreen_BuildFigure(u8 *);
+void LifeTalkScreen_BuildFigure(LifeTalkScreen *);
 void fn_1_41CCE4(void);
 void fn_1_41CCE8(void);
 /* a step of the page's sequence: method and name */
@@ -874,13 +874,13 @@ void LifeTalkScreen_LoadFigure(u8 *arg0) {
 #pragma use_lmw_stmw reset
 #pragma c99 reset
 /* Creates the place for the figure of who talks. */
-void LifeTalkScreen_CreateFigure(u8 *arg0) {
-    ((LifeTalkScreen *)arg0)->characterViews = CharacterViews_Create(arg0, 2);
-    LifeStepStack_GoNext(arg0 + 0x2DCC);
+void LifeTalkScreen_CreateFigure(LifeTalkScreen *self) {
+    self->characterViews = CharacterViews_Create((u8 *)self, 2);
+    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
 }
 
-void LifeTalkScreen_RequestFigureFiles(u8 *);
-void LifeTalkScreen_WaitFigureFiles(u8 *);
+void LifeTalkScreen_RequestFigureFiles(LifeTalkScreen *);
+void LifeTalkScreen_WaitFigureFiles(LifeTalkScreen *);
 void LifeTalkScreen_WaitScreenFiles(void *);
 #pragma explicit_zero_data on
 /* the steps have no names */
@@ -910,15 +910,15 @@ extern "C" void LifeTalkScreen_LoadFigureFiles(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Asks for the files of the figure. */
-void LifeTalkScreen_RequestFigureFiles(u8 *arg0) {
-    CharacterViews_LoadFiles(((LifeTalkScreen *)arg0)->characterViews);
-    LifeStepStack_GoNext(arg0 + 0x2DCC);
+void LifeTalkScreen_RequestFigureFiles(LifeTalkScreen *self) {
+    CharacterViews_LoadFiles(self->characterViews);
+    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
 }
 
 /* Waits for the files of the figure. */
-void LifeTalkScreen_WaitFigureFiles(u8 *arg0) {
-    if (CharacterViews_WaitFiles(((LifeTalkScreen *)arg0)->characterViews)) {
-        LifeStepStack_GoNext(arg0 + 0x2DCC);
+void LifeTalkScreen_WaitFigureFiles(LifeTalkScreen *self) {
+    if (CharacterViews_WaitFiles(self->characterViews)) {
+        LifeStepStack_GoNext((u8 *)self + 0x2DCC);
     }
 }
 
@@ -930,7 +930,7 @@ void LifeTalkScreen_WaitScreenFiles(void *self) {
 }
 
 /* Builds the figure of the player, in his major or minor league uniform. */
-void LifeTalkScreen_BuildFigure(u8 *arg0) {
+void LifeTalkScreen_BuildFigure(LifeTalkScreen *self) {
     extern void CharacterView_SetFrameKind(void *, s32);
     extern void CharacterView_SetPlace(void *, f32, f32);
     extern u16 Life_GetPlayerId(void);
@@ -946,10 +946,10 @@ void LifeTalkScreen_BuildFigure(u8 *arg0) {
     s32 flag;
     u16 v;
 
-    CharacterViews_CreateAll(((LifeTalkScreen *)arg0)->characterViews, ((LifeTalkScreen *)arg0)->unk2B9C);
-    obj = CharacterViews_GetView(((LifeTalkScreen *)arg0)->characterViews, 0);
+    CharacterViews_CreateAll(self->characterViews, self->unk2B9C);
+    obj = CharacterViews_GetView(self->characterViews, 0);
     CharacterView_SetFrameKind(obj, 0);
-    r = LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get(arg0 + 0x2BC4));
+    r = LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get((u8 *)self + 0x2BC4));
     label.pos[0] = r >> 16;
     label.pos[1] = r;
     CharacterView_SetPlace(obj, ((PackedPos *)label.pos)->x, ((PackedPos *)label.pos)->y);
@@ -963,8 +963,8 @@ void LifeTalkScreen_BuildFigure(u8 *arg0) {
     Player_SetRecordTeam(label.text, (u8)v);
     CharacterView_SetPose(obj, 0x24, label.text);
     Player_Destroy(label.text, -1);
-    LifeStepStack_GoNext(arg0 + 0x2DCC);
-    ((LifeTalkScreen *)arg0)->unk2E04 = 1;
+    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
+    self->unk2E04 = 1;
 }
 
 extern void LifeStepStack_Run(void *, void *, s32);

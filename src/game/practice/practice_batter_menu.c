@@ -777,38 +777,38 @@ void PracticeBatterMenu_BuildStep(u8 *arg0) {
 }
 
 /* Updates animations and runs the active step of the batting practice batter screen. */
-void PracticeBatterMenu_Update(u8 *arg0) {
-    Screen_Update(arg0);
-    SlideGroup_Update(arg0 + 0x3088);
-    switch (((PracticeBatterMenu *)arg0)->unk56AC) {
+void PracticeBatterMenu_Update(PracticeBatterMenu *self) {
+    Screen_Update((u8 *)self);
+    SlideGroup_Update((u8 *)self + 0x3088);
+    switch (self->unk56AC) {
     case 0:
-        PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)arg0);
+        PracticeBatterMenu_WaitListSlideIn((Unk29DF5C *)((u8 *)self));
         break;
     case 1:
-        PracticeBatterMenu_UpdateBatterPick(arg0);
+        PracticeBatterMenu_UpdateBatterPick((u8 *)self);
         break;
     case 2:
-        PracticeBatterMenu_StartModeSlideIn((Unk29DF5C *)arg0);
+        PracticeBatterMenu_StartModeSlideIn((Unk29DF5C *)((u8 *)self));
         break;
     case 4:
-        PracticeBatterMenu_WaitModeSlideIn(arg0);
+        PracticeBatterMenu_WaitModeSlideIn((u8 *)self);
         break;
     case 5:
-        PracticeBatterMenu_UpdateModePick(arg0);
+        PracticeBatterMenu_UpdateModePick((u8 *)self);
         break;
     case 6:
-        PracticeBatterMenu_StartListSlideIn(arg0);
+        PracticeBatterMenu_StartListSlideIn((u8 *)self);
         break;
     }
 }
 
 /* Plays the screen open sound and shows the cursor for whichever panel is active. */
-void PracticeBatterMenu_OnOpen(u8 *arg0) {
+void PracticeBatterMenu_OnOpen(PracticeBatterMenu *self) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    if (((PracticeBatterMenu *)arg0)->unk56B0 != 0) {
-        (*(struct VDelObj **)(arg0 + 0x30B0))->vf10(1);
+    if (self->unk56B0 != 0) {
+        (*(struct VDelObj **)((u8 *)self + 0x30B0))->vf10(1);
     } else {
-        (*(struct VDelObj **)(arg0 + 0x30AC))->vf10(1);
+        (*(struct VDelObj **)((u8 *)self + 0x30AC))->vf10(1);
     }
 }
 
@@ -1016,7 +1016,7 @@ extern "C" void PracticeBatterMenu_WaitListSlideIn(Unk29DF5C *arg0) {
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_29DB34(void *p, s32 n) { ((V29DB34 *)p)->v10(n); }
+static inline void V10_29DB34(V29DB34 *self, s32 n) { self->v10(n); }
 static inline void V64_29DB34(void *p) { ((V29DB34 *)p)->v64(); }
 static inline void VC0_29DB34(void *p, s32 a, s32 b) { ((V29DB34 *)p)->vC0(a, b); }
 #pragma cplusplus reset

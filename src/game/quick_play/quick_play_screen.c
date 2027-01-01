@@ -710,7 +710,7 @@ typedef struct Hud_5065C8 {
 extern void fn_1_5065C8(void);
 extern void QuickPlayScreen_BeginLoading(void *arg0);
 extern void QuickPlayScreen_RequestFiles(u8 *arg0);
-extern void QuickPlayScreen_WaitFiles(u8 *arg0);
+extern void QuickPlayScreen_WaitFiles(QuickPlayScreen *);
 extern void QuickPlayScreen_Build(Obj507160 *self);
 extern void QuickPlayScreen_UpdatePlayBall(u8 *self);
 extern void QuickPlayScreen_StartPlaying(u8 *arg0);
@@ -723,16 +723,16 @@ extern void QuickPlayScreen_OpenTurnMenu(u8 *arg0);
 extern void QuickPlayScreen_WaitTurnMenuIn(u8 *arg0);
 extern void QuickPlayScreen_UpdateTurnMenu(u8 *self);
 extern void QuickPlayScreen_WaitTurnMenuOut(u8 *arg0);
-extern void QuickPlayScreen_UpdatePlayerSheet(u8 *arg0);
-extern void QuickPlayScreen_LeavePlayerSheet(u8 *arg0);
+extern void QuickPlayScreen_UpdatePlayerSheet(QuickPlayScreen *);
+extern void QuickPlayScreen_LeavePlayerSheet(QuickPlayScreen *);
 extern void QuickPlayScreen_UpdateBreak(u8 *arg0);
 extern void QuickPlayScreen_UpdateBreakLeaving(u8 *arg0);
 extern void QuickPlayScreen_CheckPitcher(u8 *arg0);
-extern void QuickPlayScreen_UpdateNotice(u8 *arg0);
+extern void QuickPlayScreen_UpdateNotice(QuickPlayScreen *);
 extern void QuickPlayScreen_WaitAfterNotice(void *arg0);
-extern void QuickPlayScreen_UpdateMatchEnd(u8 *arg0);
-extern void QuickPlayScreen_GoToField(u8 *arg0);
-extern void QuickPlayScreen_GoToScreen(u8 *arg0);
+extern void QuickPlayScreen_UpdateMatchEnd(QuickPlayScreen *);
+extern void QuickPlayScreen_GoToField(QuickPlayScreen *);
+extern void QuickPlayScreen_GoToScreen(QuickPlayScreen *);
 extern void QuickPlayScreen_WaitFade(void *arg0);
 extern void QuickPlayScreen_OpenLifeTurn(u8 *arg0);
 extern void QuickPlayScreen_WaitLifeTurnIn(u8 *arg0);
@@ -745,12 +745,12 @@ void fn_1_5065C8(void) {
 State_5065C8 state14384C = { 0, -1, (s32)fn_1_5065C8 };
 State_5065C8 state143858 = { 0, -1, (s32)QuickPlayScreen_RequestFiles };
 /* Starts loading the quick play screen, if it was at rest. */
-s32 QuickPlayScreen_StartLoading(u8 *arg0) {
+s32 QuickPlayScreen_StartLoading(QuickPlayScreen *self) {
     State_5065C8 s;
-    if (__ptmf_cmpr(arg0 + 0x260, &state14384C) == 0) {
-        ((QuickPlayScreen *)arg0)->unk28C = 0;
+    if (__ptmf_cmpr((u8 *)self + 0x260, &state14384C) == 0) {
+        self->unk28C = 0;
         s = state143858;
-        QuickPlayScreen_SetState(arg0, &s);
+        QuickPlayScreen_SetState((u8 *)self, &s);
         Match_LoadTeamEmblems();
         return 1;
     }
@@ -784,10 +784,10 @@ s32 QuickPlayScreen_StartBuilding(u8 *arg0) {
 }
 
 /* Frees the files of the quick play screen and its wind sign. */
-void QuickPlayScreen_ReleaseFiles(u8 *arg0) {
+void QuickPlayScreen_ReleaseFiles(QuickPlayScreen *self) {
     Match_ReleaseHudFiles();
-    if (((QuickPlayScreen *)arg0)->unk21C != 0) {
-        Scoreboard_FreeWindPanel(((QuickPlayScreen *)arg0)->unk21C);
+    if (self->unk21C != 0) {
+        Scoreboard_FreeWindPanel(self->unk21C);
     }
 }
 
@@ -990,20 +990,20 @@ void QuickPlayScreen_RequestFiles(u8 *arg0) {
 State_5065C8 state1438A0 = { 0, -1, (s32)fn_1_5065C8 };
 State_5065C8 state1438AC = { 0, -1, (s32)QuickPlayScreen_RequestFiles };
 /* Quick play screen: waits for the group of files and asks for the next one until all are in. */
-void QuickPlayScreen_WaitFiles(u8 *arg0) {
+void QuickPlayScreen_WaitFiles(QuickPlayScreen *self) {
     extern s32 QuickPlay_UpdateLoading(void *);
     extern s32 QuickPlay_IsLoaded();
     void QuickPlayScreen_SetState();
     State_5065C8 s;
     State_5065C8 t;
-    if (QuickPlay_UpdateLoading(((QuickPlayScreen *)arg0)->unk284) != 0) {
+    if (QuickPlay_UpdateLoading(self->unk284) != 0) {
         if (QuickPlay_IsLoaded() != 0) {
-            ((QuickPlayScreen *)arg0)->unk28C = 1;
+            self->unk28C = 1;
             s = state1438A0;
-            QuickPlayScreen_SetState(arg0, &s);
+            QuickPlayScreen_SetState((u8 *)self, &s);
         } else {
             t = state1438AC;
-            QuickPlayScreen_SetState(arg0, &t);
+            QuickPlayScreen_SetState((u8 *)self, &t);
         }
     }
 }
@@ -1311,19 +1311,20 @@ extern "C" void QuickPlayScreen_UpdatePlayBall(u8 *self) {
 State_5065C8 state1438E8 = { 0, -1, (s32)QuickPlayScreen_UpdatePlay };
 /* Quick play screen: lets the match on the small field begin. */
 void QuickPlayScreen_StartPlaying(u8 *arg0) {
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    ((QuickPlayScreen *)arg0)->unk2A0 = 1;
-    ((QuickPlayScreen *)arg0)->unk274 = 0;
-    ((QuickPlayScreen *)arg0)->unk276 = 0;
-    QuickPlayScreen_CheckPauseButton(arg0);
-    QuickPlayScreen_RefreshResultByStep(arg0);
+    self->unk2A0 = 1;
+    self->unk274 = 0;
+    self->unk276 = 0;
+    QuickPlayScreen_CheckPauseButton((u8 *)self);
+    QuickPlayScreen_RefreshResultByStep((u8 *)self);
     if (gQuickPlaySpeed != 1) {
         MiniMatch_Update();
     }
     ((MatchState *)gMatch)->unk9B = 1;
     s = state1438E8;
-    QuickPlayScreen_SetState(arg0, &s);
+    QuickPlayScreen_SetState((u8 *)self, &s);
 }
 State_5065C8 state1438F4 = { 0, -1, (s32)QuickPlayScreen_OpenPause };
 State_5065C8 state143900 = { 0, -1, (s32)QuickPlayScreen_OpenLifeTurn };
@@ -1979,13 +1980,13 @@ extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 State_5065C8 state143A38 = { 0, -1, (s32)QuickPlayScreen_LeavePlayerSheet };
 /* Quick play screen: closes the player's sheet with accept or back. */
-extern "C" void QuickPlayScreen_UpdatePlayerSheet(u8 *arg0) {
+extern "C" void QuickPlayScreen_UpdatePlayerSheet(QuickPlayScreen *self) {
     u8 *p;
     u32 i;
     VCls5097CC *o;
     if (Input_IsAcceptPressed(0) != 0 || Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        p = arg0;
+        p = ((u8 *)self);
         for (i = 0; i < 12; i++) {
             o = *(VCls5097CC **)(p + 0x44);
             if (o) {
@@ -1993,13 +1994,13 @@ extern "C" void QuickPlayScreen_UpdatePlayerSheet(u8 *arg0) {
             }
             p += 4;
         }
-        o = *(VCls5097CC **)(arg0 + 0x6c);
+        o = *(VCls5097CC **)((u8 *)self + 0x6c);
         if (o) {
             o->vf10(0);
         }
-        PlayerSheet_SetInputLocked(((QuickPlayScreen *)arg0)->unk22C, 1);
+        PlayerSheet_SetInputLocked(self->unk22C, 1);
         State_5065C8 s = state143A38;
-        QuickPlayScreen_SetState(arg0, &s);
+        QuickPlayScreen_SetState((u8 *)self, &s);
     }
 }
 #pragma cplusplus reset
@@ -2008,19 +2009,19 @@ extern "C" void QuickPlayScreen_UpdatePlayerSheet(u8 *arg0) {
 State_5065C8 state143A44 = { 0, -1, (s32)QuickPlayScreen_UpdatePause };
 State_5065C8 state143A50 = { 0, -1, (s32)QuickPlayScreen_UpdateTurnMenu };
 /* Quick play screen: goes back from the player's sheet to the menu or to the list it was opened from. */
-extern "C" void QuickPlayScreen_LeavePlayerSheet(u8 *arg0) {
+extern "C" void QuickPlayScreen_LeavePlayerSheet(QuickPlayScreen *self) {
     extern void CursorFrame_SetStill(void *, s32);
     extern void QuickPlayScreen_SetState(void *, void *);
-    if (((QuickPlayScreen *)arg0)->unk28D != 0) {
-        CursorFrame_SetStill((void *)fn_1_509314(((QuickPlayScreen *)arg0)->unk234), 0);
-        (*(VCls5097CC **)(arg0 + 0x64))->vf10(0);
-        (*(VCls5097CC **)(arg0 + 0x68))->vf10(0);
+    if (self->unk28D != 0) {
+        CursorFrame_SetStill((void *)fn_1_509314(self->unk234), 0);
+        (*(VCls5097CC **)((u8 *)self + 0x64))->vf10(0);
+        (*(VCls5097CC **)((u8 *)self + 0x68))->vf10(0);
         State_5065C8 s = state143A44;
-        QuickPlayScreen_SetState(arg0, &s);
+        QuickPlayScreen_SetState((u8 *)self, &s);
     } else {
-        QuickTurnMenu_SetStill(((QuickPlayScreen *)arg0)->unk238, 0);
+        QuickTurnMenu_SetStill(self->unk238, 0);
         State_5065C8 t = state143A50;
-        QuickPlayScreen_SetState(arg0, &t);
+        QuickPlayScreen_SetState((u8 *)self, &t);
     }
 }
 #pragma cplusplus reset
@@ -2212,31 +2213,31 @@ extern "C" void QuickPlayScreen_CheckPitcher(u8 *arg0) {
 
 extern void *lbl_1_data_143AB0[];
 /* Quick play screen: shows the notices of changes and injuries one after another. */
-void QuickPlayScreen_UpdateNotice(u8 *arg0) {
+void QuickPlayScreen_UpdateNotice(QuickPlayScreen *self) {
     extern void QuickPlayScreen_HideRunnerNames(void *);
     extern void NoticeCard_SetVisible(void *, s32);
     void QuickPlayScreen_SetState();
     State_5065C8 s;
     u8 *p;
-    QuickPlayScreen_HideRunnerNames(arg0);
+    QuickPlayScreen_HideRunnerNames((u8 *)self);
     gMiniMatch->unk44 = 0;
-    if (((QuickPlayScreen *)arg0)->unk1F4 != 0) {
-        CallText_Show(((QuickPlayScreen *)arg0)->unk1F4, 0);
+    if (self->unk1F4 != 0) {
+        CallText_Show(self->unk1F4, 0);
     }
     p = (u8 *)gMiniMatch;
     if ((*(u16 *)(p + 0x56))-- == 0) {
         if (MiniMatch_GetNextNotice() == 0) {
             *((u8 *)gMiniMatch + 0x54) = 0;
-            if (((QuickPlayScreen *)arg0)->unk224 != 0) {
-                NoticeCard_SetVisible(((QuickPlayScreen *)arg0)->unk224, 0);
+            if (self->unk224 != 0) {
+                NoticeCard_SetVisible(self->unk224, 0);
             }
-            ((QuickPlayScreen *)arg0)->unk279 = 10;
+            self->unk279 = 10;
             s = (*(State_5065C8 *)lbl_1_data_143AB0);
-            QuickPlayScreen_SetState(arg0, &s);
+            QuickPlayScreen_SetState((u8 *)self, &s);
         } else {
             *(s16 *)((u8 *)gMiniMatch + 0x56) = 100;
-            if (((QuickPlayScreen *)arg0)->unk224 != 0) {
-                NoticeCard_ShowNext(((QuickPlayScreen *)arg0)->unk224, 1);
+            if (self->unk224 != 0) {
+                NoticeCard_ShowNext(self->unk224, 1);
             }
         }
     }
@@ -2259,7 +2260,7 @@ void QuickPlayScreen_WaitAfterNotice(void *arg0) {
 
 extern void *lbl_1_data_143AC8[];
 /* Quick play screen: waits with the match over until time or a button, then goes dark. */
-void QuickPlayScreen_UpdateMatchEnd(u8 *arg0) {
+void QuickPlayScreen_UpdateMatchEnd(QuickPlayScreen *self) {
     extern s32 lbl_1_bss_1E748;
     extern s32 fn_1_294FE4(s32);
     extern s32 fn_1_294FF0(s32);
@@ -2268,27 +2269,27 @@ void QuickPlayScreen_UpdateMatchEnd(u8 *arg0) {
     void QuickPlayScreen_StartFade();
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    if (--((QuickPlayScreen *)arg0)->unk270 != 0 && fn_1_294FE4(0) == 0 && fn_1_294FF0(0) == 0) {
+    if (--self->unk270 != 0 && fn_1_294FE4(0) == 0 && fn_1_294FF0(0) == 0) {
         return;
     }
-    if (((QuickPlayScreen *)arg0)->unk224 != 0) {
-        NoticeCard_SetVisible(((QuickPlayScreen *)arg0)->unk224, 0);
+    if (self->unk224 != 0) {
+        NoticeCard_SetVisible(self->unk224, 0);
     }
-    ((QuickPlayScreen *)arg0)->unk2A0 = 6;
+    self->unk2A0 = 6;
     if (Match_IsLeagueMode() != 0) {
         ((MatchState *)gMatch)->unk30 = lbl_1_bss_1E748;
     }
-    ((QuickPlayScreen *)arg0)->unk289 = 1;
+    self->unk289 = 1;
     if (Match_IsSuccessMode() == 0 && Match_IsLifeMode() == 0) {
-        QuickPlayScreen_StartFade(arg0);
+        QuickPlayScreen_StartFade((u8 *)self);
     }
     s = (*(State_5065C8 *)lbl_1_data_143AC8);
-    QuickPlayScreen_SetState(arg0, &s);
+    QuickPlayScreen_SetState((u8 *)self, &s);
 }
 
 extern void *lbl_1_data_143AD4[];
 /* Quick play screen: goes dark to play the match in the field from here. */
-void QuickPlayScreen_GoToField(u8 *arg0) {
+void QuickPlayScreen_GoToField(QuickPlayScreen *self) {
     extern u8 *gAtBat;
     extern void Match_AssignPlayers();
     extern void Defense_LoadCustomFormations();
@@ -2304,25 +2305,25 @@ void QuickPlayScreen_GoToField(u8 *arg0) {
     if (((MatchState *)gMatch)->outs > 2) {
         ((MatchState *)gMatch)->outs = 2;
     }
-    ((QuickPlayScreen *)arg0)->unk28A = 1;
+    self->unk28A = 1;
     if (Match_IsSuccessMode() == 0) {
-        QuickPlayScreen_StartFade(arg0);
+        QuickPlayScreen_StartFade((u8 *)self);
     }
     Defense_LoadCustomFormations();
     s = (*(State_5065C8 *)lbl_1_data_143AD4);
-    QuickPlayScreen_SetState(arg0, &s);
+    QuickPlayScreen_SetState((u8 *)self, &s);
 }
 
 extern void *lbl_1_data_143AE0[];
 /* Quick play screen: goes dark to open another screen, such as a change of players. */
-void QuickPlayScreen_GoToScreen(u8 *arg0) {
+void QuickPlayScreen_GoToScreen(QuickPlayScreen *self) {
     void QuickPlayScreen_StartFade();
     void QuickPlayScreen_SetState();
     State_5065C8 s;
-    ((QuickPlayScreen *)arg0)->unk28B = 1;
+    self->unk28B = 1;
     QuickPlayScreen_StartFade();
     s = (*(State_5065C8 *)lbl_1_data_143AE0);
-    QuickPlayScreen_SetState(arg0, &s);
+    QuickPlayScreen_SetState((u8 *)self, &s);
 }
 
 extern void *lbl_1_data_143AEC[];
@@ -2401,7 +2402,7 @@ void QuickPlayScreen_StartFade(void) {
 }
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 typedef struct { u8 pad0[0x80]; struct V50A760 *a; struct V50A760 *b; } S50A760;
 #define G50 ((G50A760 *)gMiniMatch)
@@ -2579,7 +2580,7 @@ void QuickPlayScreen_MarkRunners(u8 *arg0) {
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 typedef struct { u8 f0; u8 f1; u8 pad[2]; s32 pic; u8 pad8[4]; f32 x, y, z; u8 idx; u8 kind; u8 pad1A[2]; } E50ADEC;
 typedef struct { u8 pad0[0x4D4]; struct { f32 x, y, z; u8 pad[0x64]; } p[9]; struct { f32 x, y, z; u8 pad[0x64]; } q[4]; } G50ADEC;
@@ -2657,24 +2658,26 @@ extern "C" void QuickPlayScreen_ClearMarks(void **arg0) {
 
 /* Refreshes the panel of the batter on the quick play screen. */
 void QuickPlayScreen_RefreshBatterPanel(void *arg0) {
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     if (Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0) {
         return;
     }
-    if (((QuickPlayScreen *)arg0)->unk204 != 0) {
-        BatterPanel_SetFromQuickPlay(((QuickPlayScreen *)arg0)->unk204);
+    if (self->unk204 != 0) {
+        BatterPanel_SetFromQuickPlay(self->unk204);
     }
 }
 
 /* Refreshes the panel of the pitcher, or puts the fielder with the ball in it. */
 void QuickPlayScreen_RefreshPitcherPanel(void *arg0) {
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     if (Match_IsSuccessMode() != 0 || Match_IsLifeMode() != 0) {
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x208) != 0) {
+    if (*(s32 *)((u8 *)self + 0x208) != 0) {
         if (MiniMatch_IsBallInPlay() == 0 || gQuickPlaySpeed == 1) {
-            QuickPlayScreen_FillPitcherPanel(((QuickPlayScreen *)arg0)->unk208, 1);
+            QuickPlayScreen_FillPitcherPanel(self->unk208, 1);
         } else {
-            QuickPlayScreen_FillPitcherPanel(((QuickPlayScreen *)arg0)->unk208, 2);
+            QuickPlayScreen_FillPitcherPanel(self->unk208, 2);
         }
     }
 }
@@ -2885,11 +2888,12 @@ void QuickPlayScreen_UpdatePitch(void *arg0) {
 
 /* Shows the mark over the batter while he has the power swing on. */
 void QuickPlayScreen_UpdatePowerMark(u8 *arg0) {
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     if (Match_IsLifeMode() == 0) {
         if (MiniMatch_IsBatterUp() == 0 || gAtBat[0x3767C] == 0) {
-            MiniMan_HideMark(((QuickPlayScreen *)arg0)->unk1C0);
+            MiniMan_HideMark(self->unk1C0);
         } else {
-            MiniMan_ShowMark(((QuickPlayScreen *)arg0)->unk1C0, 0, 0xFF);
+            MiniMan_ShowMark(self->unk1C0, 0, 0xFF);
         }
     }
 }
@@ -2898,35 +2902,37 @@ void QuickPlayScreen_UpdatePowerMark(u8 *arg0) {
 extern "C" void QuickPlayScreen_RefreshScoreboard(u8 *);
 /* Hides the call, the result, the name and the speed of the pitch before the pause. */
 extern "C" void QuickPlayScreen_HidePlayPanels(u8 *arg0) {
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
     VCls5097CC *o;
-    if (((QuickPlayScreen *)arg0)->unk1F4 != NULL) {
-        CallText_Show(((QuickPlayScreen *)arg0)->unk1F4, 0);
+    if (self->unk1F4 != NULL) {
+        CallText_Show(self->unk1F4, 0);
     }
-    o = *(VCls5097CC **)(arg0 + 0x1FC);
+    o = *(VCls5097CC **)((u8 *)self + 0x1FC);
     if (o != NULL) {
         o->vf10(0);
     }
-    if (((QuickPlayScreen *)arg0)->unk1B8 != NULL) {
-        PitchName_SetVisible(((QuickPlayScreen *)arg0)->unk1B8, 0);
+    if (self->unk1B8 != NULL) {
+        PitchName_SetVisible(self->unk1B8, 0);
     }
-    if (((QuickPlayScreen *)arg0)->unk1BC != NULL) {
-        PitchSpeed_SetVisible(((QuickPlayScreen *)arg0)->unk1BC, 0);
+    if (self->unk1BC != NULL) {
+        PitchSpeed_SetVisible(self->unk1BC, 0);
     }
 }
 
 /* Shows the scoreboard and the panels of batter, pitcher and formation again. */
 extern "C" void QuickPlayScreen_ShowPanels(u8 *arg0) {
-    QuickPlayScreen_RefreshScoreboard(arg0);
-    if (((QuickPlayScreen *)arg0)->unk204 != 0) {
-        BatterPanel_SetVisible(((QuickPlayScreen *)arg0)->unk204, 1);
-        BatterPanel_SetFromQuickPlay(((QuickPlayScreen *)arg0)->unk204);
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
+    QuickPlayScreen_RefreshScoreboard((u8 *)self);
+    if (self->unk204 != 0) {
+        BatterPanel_SetVisible(self->unk204, 1);
+        BatterPanel_SetFromQuickPlay(self->unk204);
     }
-    if (((QuickPlayScreen *)arg0)->unk208 != 0) {
-        PitcherPanel_SetVisible(((QuickPlayScreen *)arg0)->unk208, 1);
-        QuickPlayScreen_FillPitcherPanel(((QuickPlayScreen *)arg0)->unk208, 1);
+    if (self->unk208 != 0) {
+        PitcherPanel_SetVisible(self->unk208, 1);
+        QuickPlayScreen_FillPitcherPanel(self->unk208, 1);
     }
-    if (((QuickPlayScreen *)arg0)->unk20C != 0) {
-        ShiftPanel_SetVisible(((QuickPlayScreen *)arg0)->unk20C, 1);
+    if (self->unk20C != 0) {
+        ShiftPanel_SetVisible(self->unk20C, 1);
     }
 }
 extern "C" f32 fn_1_5108E0(void *);
@@ -3456,8 +3462,9 @@ extern "C" void QuickPlayScreen_UpdateRunsFlip(u8 *self) {
 
 /* Hides the big runs of both teams. */
 void QuickPlayScreen_HideRunsFlip(u8 *arg0) {
-    if (((QuickPlayScreen *)arg0)->unk228 != 0) {
-        RunsFlip_SetVisible(((QuickPlayScreen *)arg0)->unk228, 0);
+    QuickPlayScreen *self = (QuickPlayScreen *)arg0;
+    if (self->unk228 != 0) {
+        RunsFlip_SetVisible(self->unk228, 0);
     }
 }
 

@@ -290,8 +290,8 @@ s32 ShopCardOffer_IsBusy(void) {
 }
 
 #pragma dont_inline on
-s32 ShopCardOffer_GetStep(u8 *arg0) {
-    return ((ShopCardOffer *)arg0)->unkE0;
+s32 ShopCardOffer_GetStep(ShopCardOffer *self) {
+    return self->unkE0;
 }
 
 u8 Shop_WasVisited(void);
@@ -534,8 +534,8 @@ extern "C" void ShopNewCards_Update(void *arg0) {
 }
 
 /* Tells whether the talk of the new cards is still going on. */
-extern "C" s32 ShopNewCards_IsBusy(u8 *arg0) {
-    return ((ShopNewCards *)arg0)->unkE0 != 0;
+extern "C" s32 ShopNewCards_IsBusy(ShopNewCards *self) {
+    return self->unkE0 != 0;
 }
 
 #pragma cplusplus on
@@ -581,11 +581,11 @@ int CardList_HasMore(void *arg0, void *arg1) {
 }
 
 /* Tells whether two places of a list of cards are the same. */
-int CardList_IsSamePlace(void *arg0, void *arg1) {
-    u32 first = (u32)((CardList *)arg0)->unk4;
+int CardList_IsSamePlace(CardList *self, void *arg1) {
+    u32 first = (u32)self->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
-        ((CardList *)arg0)->unk0 == *(u32 *)arg1) {
+        self->unk0 == *(u32 *)arg1) {
         result = 1;
     }
     return result;
@@ -601,7 +601,7 @@ void CardList_ClearPlace(void *arg0) {
     ((CardList *)arg0)->unk4 = 0;
 }
 
-void CardList_SetPlace(void *arg0, s32 arg1, s32 arg2);
+void CardList_SetPlace(CardList *, s32 arg1, s32 arg2);
 s32 *CardList_FindEntry(void *arg0, u32 arg1);
 int CardList_CountEntries(int *arg0);
 void ShopNewCards_SetStep(void *arg0, s32 arg1);
@@ -612,9 +612,9 @@ void CardList_GetFirstPlace(void *arg0, u32 arg1) {
 }
 
 /* Makes a place of a list of cards from its number. */
-void CardList_SetPlace(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    ((CardList *)arg0)->unk4 = arg2;
+void CardList_SetPlace(CardList *self, s32 arg1, s32 arg2) {
+    M2C_FIELD(self, s32 *, 0) = arg1;
+    self->unk4 = arg2;
 }
 
 #pragma scheduling off
@@ -672,51 +672,52 @@ void ShopNewCards_CloseList(void *arg0);
 #pragma dont_inline on
 /* Moves through the list of new cards and changes its team with the buttons, or goes on. */
 void ShopNewCards_UpdateInput(void *arg0) {
-    if (SlideGroup_IsOver((u8 *)arg0 + 0xE8) != 0 &&
-        ShopCardList_IsScrolling(((ShopNewCards *)arg0)->unk104) == 0 &&
-        ShopCardList_IsTeamMoving(((ShopNewCards *)arg0)->unk104) == 0) {
+    ShopNewCards *self = (ShopNewCards *)arg0;
+    if (SlideGroup_IsOver((u8 *)self + 0xE8) != 0 &&
+        ShopCardList_IsScrolling(self->unk104) == 0 &&
+        ShopCardList_IsTeamMoving(self->unk104) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            ShopCardList_ScrollUp(((ShopNewCards *)arg0)->unk104);
+            ShopCardList_ScrollUp(self->unk104);
         } else if (Input_IsDownPressed(0) != 0) {
-            ShopCardList_ScrollDown(((ShopNewCards *)arg0)->unk104);
+            ShopCardList_ScrollDown(self->unk104);
         } else if (Input_IsNextTabPressed(0) != 0) {
-            s32 view = M2C_FIELD(arg0, s32 *, 0x104);
+            s32 view = M2C_FIELD(self, s32 *, 0x104);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                ShopCardList_ShowNextTeam(((ShopNewCards *)arg0)->unk104);
+                ShopCardList_ShowNextTeam(self->unk104);
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            s32 view = M2C_FIELD(arg0, s32 *, 0x104);
+            s32 view = M2C_FIELD(self, s32 *, 0x104);
             if (view != 0 && Node_IsVisible(view) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1004);
-                ShopCardList_ShowPreviousTeam(((ShopNewCards *)arg0)->unk104);
+                ShopCardList_ShowPreviousTeam(self->unk104);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            switch (((ShopNewCards *)arg0)->unkE0) {
+            switch (self->unkE0) {
             case 1:
-                if (ShopTalk_IsTextOver(arg0) != 0) {
-                    ShopNewCards_SayFromDoubles(arg0);
+                if (ShopTalk_IsTextOver(self) != 0) {
+                    ShopNewCards_SayFromDoubles(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 }
                 break;
             case 4:
-                if (ShopTalk_IsTextOver(arg0) != 0) {
-                    ShopNewCards_CloseList(arg0);
+                if (ShopTalk_IsTextOver(self) != 0) {
+                    ShopNewCards_CloseList(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 }
                 break;
             }
         } else if (Input_IsCancelPressed(0) != 0) {
-            switch (((ShopNewCards *)arg0)->unkE0) {
+            switch (self->unkE0) {
             case 1:
-                if (ShopTalk_IsTextOver(arg0) != 0) {
-                    ShopNewCards_SayFromDoubles(arg0);
+                if (ShopTalk_IsTextOver(self) != 0) {
+                    ShopNewCards_SayFromDoubles(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1002);
                 }
                 break;
             case 4:
-                if (ShopTalk_IsTextOver(arg0) != 0) {
-                    ShopNewCards_CloseList(arg0);
+                if (ShopTalk_IsTextOver(self) != 0) {
+                    ShopNewCards_CloseList(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1002);
                 }
                 break;
@@ -1065,8 +1066,8 @@ int NoticeMap_HasMore(void) {
 }
 
 /* Tells whether two places of the windows of the notices are the same. */
-int NoticeMap_IsSamePlace(void *arg0, void *arg1) {
-    return ((NoticeMap *)arg0)->unk0 == *(s32 *)arg1;
+int NoticeMap_IsSamePlace(NoticeMap *self, void *arg1) {
+    return self->unk0 == *(s32 *)arg1;
 }
 
 int NoticeMap_GetNode(int* arg0) { return *arg0; }
@@ -1424,8 +1425,9 @@ void NoticeMap_SetPlace(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Leaves the table of windows of the notices empty. */
 void NoticeMap_ClearTree(void *arg0) {
-    ((NoticeMap *)arg0)->unk0 = 0;
-    ((NoticeMap *)arg0)->unk4 = 0;
+    NoticeMap *self = (NoticeMap *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 extern void NoticeMap_FreeTree(void *);
@@ -1647,9 +1649,10 @@ D8008_Node *NoticeMap_CreateNode(D8008_Node *arg0, s32 *arg1, s32 *arg2, s32 arg
 
 /* Writes the number and the window of an entry of the table. */
 void *NoticeMap_SetEntry(void *arg0, s32 *__restrict arg1, s32 *__restrict arg2) {
-    ((NoticeMap *)arg0)->unk0 = *arg1;
-    ((NoticeMap *)arg0)->unk4 = *arg2;
-    return arg0;
+    NoticeMap *self = (NoticeMap *)arg0;
+    self->unk0 = *arg1;
+    self->unk4 = *arg2;
+    return self;
 }
 
 /* Tells which of two entries of the table of windows goes first. */

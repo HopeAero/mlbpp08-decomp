@@ -586,7 +586,7 @@ extern "C" s32 Input_IsCancelPressed(s32);
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define G50 ((G50A760 *)gMiniMatch)
 
@@ -603,7 +603,7 @@ static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define GB ((u8 *)gMiniMatch)
 
@@ -672,7 +672,7 @@ static inline void rel510518(VCls501FE8 **slot) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
+static inline void Call51060C(V51060C *self) { self->vf10(0); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -942,7 +942,7 @@ extern "C" s32 CursorFrame_SetSizeVector(...);
 struct V5143 { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void C5143(void *p, s32 v) { ((V5143 *)p)->vf10(v); }
+static inline void C5143(V5143 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V4_5143;
 extern V4_5143 lbl_1_bss_1E750;

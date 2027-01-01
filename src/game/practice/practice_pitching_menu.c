@@ -670,9 +670,9 @@ void *Lineup_GetPlayerInRow(s32, s16);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_29DB34(void *p, s32 n) { ((V29DB34 *)p)->v10(n); }
-static inline void V64_29DB34(void *p) { ((V29DB34 *)p)->v64(); }
-static inline void VC0_29DB34(void *p, s32 a, s32 b) { ((V29DB34 *)p)->vC0(a, b); }
+static inline void V10_29DB34(V29DB34 *self, s32 n) { self->v10(n); }
+static inline void V64_29DB34(V29DB34 *self) { self->v64(); }
+static inline void VC0_29DB34(V29DB34 *self, s32 a, s32 b) { self->vC0(a, b); }
 #pragma cplusplus reset
 #pragma fp_contract off
 #define F(o) (*(f32 *)(self + (o)))
@@ -1127,9 +1127,9 @@ extern "C" void PracticePitchingMenu_Update(void *arg0) {
 extern void PracticePitchingMenu_Build(void *);
 #pragma cplusplus on
 /* Plays the screen open sound and shows the active selection cursor. */
-extern "C" void PracticePitchingMenu_OnOpen(void *arg0) {
+extern "C" void PracticePitchingMenu_OnOpen(PracticePitchingMenu *self) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    (*(VDelObj **)((u8 *)arg0 + ((s32)((PracticePitchingMenu *)arg0)->unk2F3C << 2) + 0x2DE4))->vf10(1);
+    (*(VDelObj **)((u8 *)self + ((s32)self->unk2F3C << 2) + 0x2DE4))->vf10(1);
 }
 
 /* Hides both cursors when leaving the pitching practice selection screen. */
@@ -1309,12 +1309,13 @@ s32 PracticePitchingMenu_GetPlayerData(void *arg0, s16 arg1) {
 
 /* Starts smoothly scrolling the pitcher grid when moving past visible rows. */
 void PracticePitchingMenu_StartGridScroll(void *arg0, f32 arg1) {
-    if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
-        f32 f = Pane_GetY((u8 *)arg0 + 0x2A20);
-        s32 i = ListCursor_GetFirstRow((u8 *)arg0 + 0x2D0C);
-        ((PracticePitchingMenu *)arg0)->unk2F38 = -(((PracticePitchingMenu *)arg0)->unk2F28 * i);
-        ((PracticePitchingMenu *)arg0)->unk2F30 = 1;
-        ((PracticePitchingMenu *)arg0)->unk2F34 = arg1 * (((PracticePitchingMenu *)arg0)->unk2F38 - f);
+    PracticePitchingMenu *self = (PracticePitchingMenu *)arg0;
+    if (self->unk2F3C != 1) {
+        f32 f = Pane_GetY((u8 *)self + 0x2A20);
+        s32 i = ListCursor_GetFirstRow((u8 *)self + 0x2D0C);
+        self->unk2F38 = -(self->unk2F28 * i);
+        self->unk2F30 = 1;
+        self->unk2F34 = arg1 * (self->unk2F38 - f);
     }
 }
 
@@ -1398,9 +1399,9 @@ extern "C" s32 PracticeOptionsMenu_OnCancel(ObjA8F60 *arg0) {
 
 int MainSavePort_New(void *, int);
 /* Builds the practice options screen and creates its save job helper. */
-void PracticeOptionsMenu_Build(char *arg0) {
-    MatchOptionsMenu_BuildParts(arg0);
-    ((PracticeOptionsMenu *)arg0)->mainSavePort = MainSavePort_New(arg0, 0);
+void PracticeOptionsMenu_Build(PracticeOptionsMenu *self) {
+    MatchOptionsMenu_BuildParts((char *)self);
+    self->mainSavePort = MainSavePort_New((char *)self, 0);
 }
 
 void MatchOptionsMenu_SetSaveMode(char *, int);
@@ -1425,12 +1426,12 @@ struct ObjVtFC {
 };
 extern "C" int PracticeOptionsMenu_HasChanges(char *);
 /* Applies edited practice options and triggers saving if anything changed. */
-extern "C" void PracticeOptionsMenu_OnConfirm(V2A0248 *arg0) {
-    ((ObjVtFC *)arg0)->vfFC();
-    if (PracticeOptionsMenu_HasChanges((char *)arg0) != 0) {
-        MatchOptionsMenu_SetSaveMode((char *)arg0, 1);
+extern "C" void PracticeOptionsMenu_OnConfirm(ObjVtFC *self) {
+    self->vfFC();
+    if (PracticeOptionsMenu_HasChanges((char *)((V2A0248 *)self)) != 0) {
+        MatchOptionsMenu_SetSaveMode((char *)((V2A0248 *)self), 1);
     } else {
-        Screen_SetState(arg0, 7);
+        Screen_SetState(((V2A0248 *)self), 7);
     }
 }
 #pragma cplusplus reset

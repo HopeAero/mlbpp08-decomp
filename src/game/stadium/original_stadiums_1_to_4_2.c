@@ -376,11 +376,11 @@ extern "C" void Org02Stadium_Update(S7045EC *p) {
 
 /* Shows only what the camera sees of the invented stadium with the big neon signs (file org02), keeping the
    special sign hidden until it is used. */
-extern "C" void Org02Stadium_HideUnseenParts(void *arg0) {
+extern "C" void Org02Stadium_HideUnseenParts(Org02Stadium *self) {
     s32 idx;
-    Stadium_HideUnseenParts(arg0);
-    if (((Org02Stadium *)arg0)->unk8D8 == 0 && (idx = ((Org02Stadium *)arg0)->unk8D4) != 0) {
-        VObj *obj = (VObj *)((void **)((Org02Stadium *)arg0)->unk5F0)[idx];
+    Stadium_HideUnseenParts(self);
+    if (self->unk8D8 == 0 && (idx = self->unk8D4) != 0) {
+        VObj *obj = (VObj *)((void **)self->unk5F0)[idx];
         obj->vf10(0);
     }
 }

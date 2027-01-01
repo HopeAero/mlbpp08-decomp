@@ -368,34 +368,34 @@ void *ScoreCard_Destroy(u8 *self, s32 deleting) {
 
 extern void ScoreCard_UpdateMotion(u8 *);
 /* Loads the file of the card of the score and then moves the card. */
-void ScoreCard_Update(u8 *arg0) {
+void ScoreCard_Update(ScoreCard *self) {
     s32 ok;
-    switch (((ScoreCard *)arg0)->unkE30) {
+    switch (self->unkE30) {
     case 1:
-        if (((ScoreCard *)arg0)->unkE34 != 0) {
+        if (self->unkE34 != 0) {
             ok = 1;
         } else if (FileLoader_Request(Engine_GetFiles(), 0x66F) != 0) {
-            ((ScoreCard *)arg0)->unkE34 = 1;
+            self->unkE34 = 1;
             ok = 1;
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            ((ScoreCard *)arg0)->unkE30 = 2;
+            self->unkE30 = 2;
         }
         break;
     case 2:
-        if (((ScoreCard *)arg0)->unkE34 != 0) {
+        if (self->unkE34 != 0) {
             ok = FileLoader_IsLoaded(Engine_GetFiles(), 0x66F);
         } else {
             ok = 0;
         }
         if (ok != 0) {
-            ((ScoreCard *)arg0)->unkE30 = 3;
+            self->unkE30 = 3;
         }
         break;
     case 3:
-        ScoreCard_UpdateMotion(arg0);
+        ScoreCard_UpdateMotion((u8 *)self);
         break;
     }
 }
@@ -1300,17 +1300,17 @@ void ScoreCard_BuildLogos(void *card) {
 #pragma ppc_iro_level reset
 
 /* Frees the card of the score and its file. */
-void ScoreCard_Release(u8 *arg0) {
-    ScoreCard_FreeParts(arg0);
-    if (((ScoreCard *)arg0)->unkE34 != 0) {
+void ScoreCard_Release(ScoreCard *self) {
+    ScoreCard_FreeParts((u8 *)self);
+    if (self->unkE34 != 0) {
         FileLoader_Release(Engine_GetFiles(), 0x66F);
-        ((ScoreCard *)arg0)->unkE34 = 0;
+        self->unkE34 = 0;
     }
 }
 
 /* Tells whether the card of the score has its file and can start. */
-s32 ScoreCard_IsLoaded(u8 *arg0) {
-    return ((ScoreCard *)arg0)->unkE30 == 3;
+s32 ScoreCard_IsLoaded(ScoreCard *self) {
+    return self->unkE30 == 3;
 }
 
 void *lbl_1_data_9580[8] = {

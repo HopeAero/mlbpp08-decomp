@@ -576,12 +576,12 @@ void *LifeGrowthChart_Destroy(Panel48A0F4 *self, s32 release) {
 #pragma opt_strength_reduction reset
 
 /* Gives the growth chart its player and builds it. */
-void LifeGrowthChart_SetPlayer(u8 *arg0, void *arg1_, void *arg2_) {
+void LifeGrowthChart_SetPlayer(LifeGrowthChart *self, void *arg1_, void *arg2_) {
     s32 arg1 = (s32)arg1_;
     s32 arg2 = (s32)arg2_;
-    *(s32 *)(arg0 + 0x38) = arg2;
-    ((LifeGrowthChart *)arg0)->unk3C = arg1;
-    LifeGrowthChart_Build(arg0, (void *)arg1);
+    *(s32 *)((u8 *)self + 0x38) = arg2;
+    self->unk3C = arg1;
+    LifeGrowthChart_Build((u8 *)self, (void *)arg1);
 }
 #pragma cplusplus on
 extern "C" {
@@ -720,21 +720,21 @@ int LifeGrowthArrow_IsUp(u8 *arg0) {
 
 #pragma cplusplus on
 /* Starts moving the bars of the basic abilities. */
-extern "C" void LifeGrowthChart_StartBasics(u8 *arg0) {
-    if (((LifeGrowthChart *)arg0)->unk6A5 == 0) {
-        if (PackedPlayer_GetMainPosition(((LifeGrowthChart *)arg0)->unk38) == 1) {
-            if (((LifeGrowthChart *)arg0)->unk4C != 0) {
-                SeasonChangeGauge_Resume((u8 *)(((LifeGrowthChart *)arg0)->unk64));
-                (*(Obj48AEAC **)(arg0 + 0x58))->vf10(1);
+extern "C" void LifeGrowthChart_StartBasics(LifeGrowthChart *self) {
+    if (self->unk6A5 == 0) {
+        if (PackedPlayer_GetMainPosition(self->unk38) == 1) {
+            if (self->unk4C != 0) {
+                SeasonChangeGauge_Resume((u8 *)(self->unk64));
+                (*(Obj48AEAC **)((u8 *)self + 0x58))->vf10(1);
             }
         } else {
-            if (((LifeGrowthChart *)arg0)->unkB8 != 0) {
-                SeasonChangeGauge_Resume((u8 *)(((LifeGrowthChart *)arg0)->unkD0));
-                (*(Obj48AEAC **)(arg0 + 0xC4))->vf10(1);
+            if (self->unkB8 != 0) {
+                SeasonChangeGauge_Resume((u8 *)(self->unkD0));
+                (*(Obj48AEAC **)((u8 *)self + 0xC4))->vf10(1);
             }
         }
-        ((LifeGrowthChart *)arg0)->unk694 = 0;
-        ((LifeGrowthChart *)arg0)->unk6A5 = 1;
+        self->unk694 = 0;
+        self->unk6A5 = 1;
     }
 }
 
@@ -1154,23 +1154,24 @@ extern "C" s16 LifeDayExp_GetSpecial(u8 *arg0, s32 arg1) {
 
 /* Fills the bars of a pitcher: speed, control and stamina. */
 extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
+    LifeGrowthChart *self = (LifeGrowthChart *)arg0;
     bool r = false;
     u32 v;
-    if (((LifeGrowthChart *)arg0)->unk6A4 != 0) {
-        v = Pitch_KmhToMph((u8)PackedPlayer_GetPitchSpeed(((LifeGrowthChart *)arg0)->unk38));
+    if (self->unk6A4 != 0) {
+        v = Pitch_KmhToMph((u8)PackedPlayer_GetPitchSpeed(self->unk38));
     } else {
-        v = Pitch_ClampSpeedKmh((u8)PackedPlayer_GetPitchSpeed(((LifeGrowthChart *)arg0)->unk38));
+        v = Pitch_ClampSpeedKmh((u8)PackedPlayer_GetPitchSpeed(self->unk38));
     }
-    ((LifeGrowthChart *)arg0)->unk50 = (u8)v;
-    ((LifeGrowthChart *)arg0)->unk54 = 0x11;
-    r |= LifeGrowthChart_FillBasic(arg0, 7);
-    ((LifeGrowthChart *)arg0)->unk74 = (u8)PackedPlayer_GetControl(*(u8 **)(arg0 + 0x38));
-    ((LifeGrowthChart *)arg0)->unk78 = 6;
-    r |= LifeGrowthChart_FillBasic(arg0, 8);
-    ((LifeGrowthChart *)arg0)->unk98 = (u8)PackedPlayer_GetStamina(*(u8 **)(arg0 + 0x38));
-    ((LifeGrowthChart *)arg0)->unk9C = 7;
-    r |= LifeGrowthChart_FillBasic(arg0, 9);
-    *(bool *)(arg0 + 0x6A6) = !r;
+    self->unk50 = (u8)v;
+    self->unk54 = 0x11;
+    r |= LifeGrowthChart_FillBasic((u8 *)self, 7);
+    self->unk74 = (u8)PackedPlayer_GetControl(*(u8 **)((u8 *)self + 0x38));
+    self->unk78 = 6;
+    r |= LifeGrowthChart_FillBasic((u8 *)self, 8);
+    self->unk98 = (u8)PackedPlayer_GetStamina(*(u8 **)((u8 *)self + 0x38));
+    self->unk9C = 7;
+    r |= LifeGrowthChart_FillBasic((u8 *)self, 9);
+    *(bool *)((u8 *)self + 0x6A6) = !r;
 }
 extern "C" u8 PackedPlayer_GetErrorResistance(void *);
 extern "C" u8 PackedPlayer_GetFielding(void *);

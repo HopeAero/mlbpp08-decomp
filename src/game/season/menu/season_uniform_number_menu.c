@@ -687,7 +687,7 @@ extern void *Text_GetSeasonText(s32, s32);
 extern void HelpBox_SetText(void *, void *);
 void SeasonUniformNumberMenu_HandleRosterInput(u8 *);
 void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *);
-void SeasonUniformNumberMenu_ResumeRosterInput(void *);
+void SeasonUniformNumberMenu_ResumeRosterInput(SeasonUniformNumberMenu *);
 __declspec(section ".rodata") static Unk54CB10Tbl stateMethods54C = { { { { 0, -1, (s32)SeasonUniformNumberMenu_HandleRosterInput } }, { { 0, -1, (s32)SeasonUniformNumberMenu_UpdateNumberEditor } }, { { 0, -1, (s32)SeasonUniformNumberMenu_ResumeRosterInput } } } };
 /* Switches between browsing the roster and editing a uniform number. */
 void SeasonUniformNumberMenu_SetEditingStep(void *arg0, int arg1) {
@@ -975,9 +975,9 @@ extern "C" void SeasonUniformNumberMenu_UpdateNumberEditor(u8 *self)
 #pragma fp_contract reset
 
 /* Returns control to the player list after editing a number. */
-void SeasonUniformNumberMenu_ResumeRosterInput(void *arg0) {
-    ((void (*)(void *, int))ScrollList_SetCursorStill)(((SeasonUniformNumberMenu *)arg0)->unk2E6C, 0);
-    SeasonUniformNumberMenu_SetEditingStep(arg0, 0);
+void SeasonUniformNumberMenu_ResumeRosterInput(SeasonUniformNumberMenu *self) {
+    ((void (*)(void *, int))ScrollList_SetCursorStill)(self->unk2E6C, 0);
+    SeasonUniformNumberMenu_SetEditingStep(self, 0);
 }
 #pragma cplusplus on
 extern "C" void SeasonUniformNumberMenu_ShowNumberConflictHelp(void *);
@@ -1099,9 +1099,10 @@ extern "C" void SeasonUniformNumberMenu_ApplyRosterNumbers(VtObj548 *arg0, s32 *
 
 /* Finds the roster entry whose number is being edited. */
 extern "C" s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *arg0) {
-    s32 r = (s32)ScrollListBase_GetIndex(((SeasonUniformNumberMenu *)arg0)->unk2E6C);
-    if (PageArrows_GetIndex(((SeasonUniformNumberMenu *)arg0)->unk2E58) == 1) {
-        r += ((SeasonUniformNumberMenu *)arg0)->unk2CDC;
+    SeasonUniformNumberMenu *self = (SeasonUniformNumberMenu *)arg0;
+    s32 r = (s32)ScrollListBase_GetIndex(self->unk2E6C);
+    if (PageArrows_GetIndex(self->unk2E58) == 1) {
+        r += self->unk2CDC;
     }
     return r;
 }
@@ -1109,25 +1110,27 @@ extern "C" s32 SeasonUniformNumberMenu_GetSelectedRosterIndex(void *arg0) {
 #pragma function_align 4
 /* Enables reset when any uniform number has changed. */
 extern "C" void SeasonUniformNumberMenu_RefreshResetButton(u8 *arg0) {
+    SeasonUniformNumberMenu *self = (SeasonUniformNumberMenu *)arg0;
     s32 ok = 1;
     s32 i;
-    u32 *p = (u32 *)arg0;
-    for (i = 0; i < ((SeasonUniformNumberMenu *)arg0)->unk2CDC + ((SeasonUniformNumberMenu *)arg0)->unk2CE0; i++, p++) {
+    u32 *p = (u32 *)((u8 *)self);
+    for (i = 0; i < self->unk2CDC + self->unk2CE0; i++, p++) {
         if (p[0x2D94 / 4] != p[0x2CE4 / 4]) ok = 0;
     }
-    Menu_SetButtonDisabled(((SeasonUniformNumberMenu *)arg0)->unk2E60, ok);
+    Menu_SetButtonDisabled(self->unk2E60, ok);
 }
 #pragma function_align reset
 /* Restores the original uniform numbers and updates the list. */
 extern "C" void SeasonUniformNumberMenu_ResetUniformNumbers(VtObj_1_54D858 *arg0) {
-    u32 *p = (u32 *)arg0;
+    SeasonUniformNumberMenu *self = (SeasonUniformNumberMenu *)arg0;
+    u32 *p = (u32 *)((VtObj_1_54D858 *)self);
     s32 i;
-    for (i = 0; i < ((SeasonUniformNumberMenu *)arg0)->unk2CDC + ((SeasonUniformNumberMenu *)arg0)->unk2CE0; i++, p++) {
+    for (i = 0; i < self->unk2CDC + self->unk2CE0; i++, p++) {
         p[0x2CE4 / 4] = p[0x2D94 / 4];
     }
-    arg0->vfFC((u8 *)arg0 + 0x2CE4);
-    Menu_SetButtonDisabled(((SeasonUniformNumberMenu *)arg0)->unk2E60, 1);
-    SeasonUniformNumberMenu_RefreshRosterNumbers(arg0);
+    ((VtObj_1_54D858 *)self)->vfFC((u8 *)((VtObj_1_54D858 *)self) + 0x2CE4);
+    Menu_SetButtonDisabled(self->unk2E60, 1);
+    SeasonUniformNumberMenu_RefreshRosterNumbers(((VtObj_1_54D858 *)self));
 }
 
 /* Shows the players on the active squad tab. */
@@ -1225,11 +1228,12 @@ extern "C" void SeasonUniformNumberMenu_RefreshRosterNumbers(void *self)
 
 /* Checks whether the active tab contains any players. */
 int SeasonUniformNumberMenu_HasPlayersOnTab(u8 *arg0) {
+    SeasonUniformNumberMenu *self = (SeasonUniformNumberMenu *)arg0;
     s32 v;
-    if (PageArrows_GetIndex(((SeasonUniformNumberMenu *)arg0)->unk2E58) == 0) {
-        v = ((SeasonUniformNumberMenu *)arg0)->unk2CDC;
+    if (PageArrows_GetIndex(self->unk2E58) == 0) {
+        v = self->unk2CDC;
     } else {
-        v = ((SeasonUniformNumberMenu *)arg0)->unk2CE0;
+        v = self->unk2CE0;
     }
     return v != 0;
 }

@@ -268,11 +268,11 @@ void NameScreen_SetShownName(void *, void *);
 #pragma optimization_level reset
 
 extern void SuccessPlaceMenu_PickMapPoint(void *);
-void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1);
+void SuccessPlaceMenu_StartIcons(SuccessPlaceMenu *, s8 arg1);
 extern s32 lbl_1_data_5A508[];
 
 #pragma cplusplus on
-extern "C" void SuccessPlaceMenu_DrawDescription(u8 *);
+extern "C" void SuccessPlaceMenu_DrawDescription(SuccessPlaceMenu *);
 
 #pragma cplusplus reset
 
@@ -365,20 +365,21 @@ s32 SuccessPlaceMenu_UpdateParts(void *arg0) {
 #pragma cplusplus on
 /* Fades the background of the menu of places in and out. */
 extern "C" void SuccessPlaceMenu_UpdateBackground(u8 *arg0) {
+    SuccessPlaceMenu *self = (SuccessPlaceMenu *)arg0;
     int show = 0;
-    if (((SuccessPlaceMenu *)arg0)->unk1D1 != 0) {
-        s16 val = ((SuccessPlaceMenu *)arg0)->unk1D2;
-        if (((SuccessPlaceMenu *)arg0)->unk1D4 != val) {
-            ((SuccessPlaceMenu *)arg0)->unk1D4 = val;
-            Node_SetAlpha(((SuccessPlaceMenu *)arg0)->unkD0, (f32)val / 255.0f);
+    if (self->unk1D1 != 0) {
+        s16 val = self->unk1D2;
+        if (self->unk1D4 != val) {
+            self->unk1D4 = val;
+            Node_SetAlpha(self->unkD0, (f32)val / 255.0f);
         }
         show = 1;
     }
-    (*(V1FC75C **)(arg0 + 0xD0))->vf10(show);
+    (*(V1FC75C **)((u8 *)self + 0xD0))->vf10(show);
 }
 
 extern u8 lbl_1_data_5A7FC[];
-extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void SuccessPlaceMenu_DrawPlayer(SuccessPlaceMenu *, s32 arg1, s32 arg2, s32 arg3);
 extern u8 lbl_1_data_5A7F0[];
 extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0);
 /* Moves the picture of the player: he blinks, and reacts when a place is chosen. */
@@ -471,8 +472,8 @@ extern "C" u32 lbl_1_data_5A6D0[];
 extern "C" u32 lbl_1_data_5A600[];
 extern "C" void Picture_SetAlpha(void *, s32);
 /* Draws the picture of the player with his uniform and skin colour. */
-extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *p = *(void **)(arg0 + arg2 * 4 + 0xDC);
+extern "C" void SuccessPlaceMenu_DrawPlayer(SuccessPlaceMenu *self, s32 arg1, s32 arg2, s32 arg3) {
+    void *p = *(void **)((u8 *)self + arg2 * 4 + 0xDC);
     u8 v;
     Picture_Load(p, 0x1049, arg1 != 0 ? lbl_1_data_5A6D0[arg3] : lbl_1_data_5A600[arg3]);
     switch (Player_GetSkinColor(lbl_1_bss_BA58)) {
@@ -498,7 +499,7 @@ extern "C" void SuccessPlaceMenu_DrawPlayer(u8 *arg0, s32 arg1, s32 arg2, s32 ar
     if (arg2 == 0) {
         Picture_SetPaletteOffset(p, v);
     }
-    Picture_SetAlpha(p, ((SuccessPlaceMenu *)arg0)->unk1D6);
+    Picture_SetAlpha(p, self->unk1D6);
     ((V1FC75C *)p)->vf10(1);
 }
 #pragma cplusplus reset
@@ -521,10 +522,10 @@ extern "C" void SuccessPlaceMenu_HidePlayer(u8 *arg0) {
 #pragma dont_inline on
 #pragma cplusplus on
 /* Writes the text of the place pointed at. */
-extern "C" void SuccessPlaceMenu_DrawDescription(u8 *arg0) {
-    s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)arg0) - 7;
-    SuccessWindow_ShowText(((SuccessPlaceMenu *)arg0)->unkEC, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
-    (*(V1FC75C **)(arg0 + 0xEC))->vf10(1);
+extern "C" void SuccessPlaceMenu_DrawDescription(SuccessPlaceMenu *self) {
+    s32 idx = SuccessPlaceMenu_GetSelected((Obj215A88 *)((u8 *)self)) - 7;
+    SuccessWindow_ShowText(self->unkEC, (void *)lbl_1_data_5A510[idx].unkC, 0x2E, 0x5C);
+    (*(V1FC75C **)((u8 *)self + 0xEC))->vf10(1);
 }
 /* Opens and closes the box of the description. */
 extern "C" void SuccessPlaceMenu_UpdateDescription(void *arg0) {
@@ -634,30 +635,31 @@ extern "C" void SuccessPlaceMenu_HideCursor(u8 *arg0) {
 
 /* Clears what the eight icons show. */
 void SuccessPlaceMenu_InitIcons(void *arg0) {
-    ((SuccessPlaceMenu *)arg0)->unk15C = 0;
-    ((SuccessPlaceMenu *)arg0)->unk15E = 0;
-    ((SuccessPlaceMenu *)arg0)->unk160 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk168 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk16A = 0;
-    ((SuccessPlaceMenu *)arg0)->unk16C = 0;
-    ((SuccessPlaceMenu *)arg0)->unk174 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk176 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk178 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk180 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk182 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk184 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk18C = 0;
-    ((SuccessPlaceMenu *)arg0)->unk18E = 0;
-    ((SuccessPlaceMenu *)arg0)->unk190 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk198 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk19A = 0;
-    ((SuccessPlaceMenu *)arg0)->unk19C = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1A4 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1A6 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1A8 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1B0 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1B2 = 0;
-    ((SuccessPlaceMenu *)arg0)->unk1B4 = 0;
+    SuccessPlaceMenu *self = (SuccessPlaceMenu *)arg0;
+    self->unk15C = 0;
+    self->unk15E = 0;
+    self->unk160 = 0;
+    self->unk168 = 0;
+    self->unk16A = 0;
+    self->unk16C = 0;
+    self->unk174 = 0;
+    self->unk176 = 0;
+    self->unk178 = 0;
+    self->unk180 = 0;
+    self->unk182 = 0;
+    self->unk184 = 0;
+    self->unk18C = 0;
+    self->unk18E = 0;
+    self->unk190 = 0;
+    self->unk198 = 0;
+    self->unk19A = 0;
+    self->unk19C = 0;
+    self->unk1A4 = 0;
+    self->unk1A6 = 0;
+    self->unk1A8 = 0;
+    self->unk1B0 = 0;
+    self->unk1B2 = 0;
+    self->unk1B4 = 0;
 }
 
 s32 SuccessPlaceMenu_TakeNextIcon(void *arg0, s32 arg1, s32 arg2);
@@ -763,11 +765,11 @@ extern "C" void SuccessPlaceMenu_DrawIcon(void *arg0, s32 i, s32 k) {
 #pragma function_align reset
 void SuccessPlaceMenu_SetIconGoal(void *arg0, s32 arg1);
 /* Starts moving all the icons in or out. */
-void SuccessPlaceMenu_StartIcons(void *arg0, s8 arg1) {
+void SuccessPlaceMenu_StartIcons(SuccessPlaceMenu *self, s8 arg1) {
     s32 i;
-    *(s8 *)((u8 *)arg0 + 0x1BE) = arg1;
-    for (i = 0; i < ((SuccessPlaceMenu *)arg0)->unk1BD; i++) {
-        SuccessPlaceMenu_SetIconGoal(arg0, i);
+    *(s8 *)((u8 *)self + 0x1BE) = arg1;
+    for (i = 0; i < self->unk1BD; i++) {
+        SuccessPlaceMenu_SetIconGoal(self, i);
     }
 }
 

@@ -196,9 +196,9 @@ void InningBoard_Build(void *arg0) {
 #pragma cplusplus on
 
 /* Shows or hides the board with the innings. */
-extern "C" void InningBoard_Show(u8 *arg0, int arg1) {
-    ((InningBoard *)arg0)->unk3C = arg1;
-    ((V1B3314 *)(arg0 + 0x50))->vf10(arg1);
+extern "C" void InningBoard_Show(InningBoard *self, int arg1) {
+    self->unk3C = arg1;
+    ((V1B3314 *)((u8 *)self + 0x50))->vf10(arg1);
 }
 #pragma cplusplus reset
 void fn_1_1B332C(void *arg0, s32 arg1) {
@@ -209,7 +209,7 @@ void fn_1_1B332C(void *arg0, s32 arg1) {
 class V1B3334 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void T1B3334(void *o, s32 x) { ((V1B3334 *)o)->v10(x); }
+static inline void T1B3334(V1B3334 *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 typedef struct { u8 a[0x264]; void *head[10]; u8 b[0x1C]; void *w[2][13]; } S1B3334;
 /* Fills the board: runs of each inning, total runs, hits and errors of both teams. */

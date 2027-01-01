@@ -426,10 +426,10 @@ s32 Season_StartMode(u8 *arg0) {
     return 1;
 }
 
-void SeasonModeTask_Update(u8 *arg0) {
+void SeasonModeTask_Update(SeasonModeTask *self) {
     extern void fn_1_696FDC(void *);
-    if (((SeasonModeTask *)arg0)->unk38 == 1) {
-        fn_1_696FDC(arg0);
+    if (self->unk38 == 1) {
+        fn_1_696FDC((u8 *)self);
     }
 }
 

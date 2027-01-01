@@ -216,7 +216,7 @@ extern void *Label_Add(void *, s32, u16);
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma always_inline on
-static inline void Call981D8(u8 *p, s32 a, s32 b) { ((V981D8 *)p)->v0C0(a, b); }
+static inline void Call981D8(V981D8 *self, s32 a, s32 b) { self->v0C0(a, b); }
 #pragma cplusplus reset
 
 #pragma always_inline reset
@@ -238,14 +238,14 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B338(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B338(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
 #pragma inline_depth(8)
 #pragma fp_contract off
 #pragma cplusplus on
-static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
+static inline void vis9B73C(V9183CObj *self, int v) { self->vf10(v); }
 #pragma cplusplus reset
 
 #pragma fp_contract reset
@@ -263,8 +263,8 @@ static inline void vis9B73C(void *o, int v) { ((V9183CObj *)o)->vf10(v); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BBF0(void *o, int a) { ((V9BBF0 *)o)->v10(a); }
-static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
+static inline void V10_9BBF0(V9BBF0 *self, int a) { self->v10(a); }
+static inline void V44_9BBF0(V9BBF0 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 
 #pragma opt_optimizecontrolflow reset
@@ -277,8 +277,8 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma cplusplus on
-static inline void V10_9BFB4(void *o, int a) { ((V9BFB4 *)o)->v10(a); }
-static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
+static inline void V10_9BFB4(V9BFB4 *self, int a) { self->v10(a); }
+static inline void V44_9BFB4(V9BFB4 *self, s32 a) { self->v44(a); }
 #pragma cplusplus reset
 #pragma cplusplus off
 
@@ -312,8 +312,8 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 
 #pragma cplusplus on
 extern "C" void *PlayerPlate_New(void *, s32);
-static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
-static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
+static inline void vis9DE48(V9DE48 *self, int v) { self->vf10(v); }
+static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus reset
 
 #pragma inline_depth(8)
@@ -366,7 +366,7 @@ extern u8 *gMatch;
 #pragma opt_propagation off
 extern u8 *gMatch;
 #pragma cplusplus on
-static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
+static inline void V10_A0DC4(VA0DC4 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 #pragma push
 #pragma inline_depth(8)
@@ -413,7 +413,7 @@ s32 Match_IsLifeMode(void);
 #pragma inline_depth(8)
 #pragma opt_optimizecontrolflow off
 #pragma  cplusplus on
-static inline void V10_A4974(void *o, int a) { ((VA4974 *)o)->v10(a); }
+static inline void V10_A4974(VA4974 *self, int a) { self->v10(a); }
 #pragma cplusplus reset
 
 #pragma pop

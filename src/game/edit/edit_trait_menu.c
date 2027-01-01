@@ -933,7 +933,7 @@ extern void EditTraitMenu_Draw(void *);
 struct V504A00 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual void ve(); virtual void vf(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f(); virtual void v30(); virtual void v31(); virtual void *fD0(); };
 struct W504A00 { virtual void v0(); virtual void v1(); virtual void f10(s32); };
 static inline void *Vd504A00(void *s) { return ((V504A00 *)s)->fD0(); }
-static inline void Vw504A00(void *s, s32 n) { ((W504A00 *)s)->f10(n); }
+static inline void Vw504A00(W504A00 *self, s32 n) { self->f10(n); }
 #pragma cplusplus off
 
 typedef struct S504A00 {
@@ -1541,7 +1541,7 @@ extern "C" void EditTraitMenu_Update(D505804 *self) {
 #pragma cplusplus reset
 #pragma function_align reset
 
-extern void *EditVoiceMenu_Create(void *);
+extern void *EditVoiceMenu_Create(EditVoiceMenu *);
 /* Creates the screen that chooses how the commentators call a player. */
 void *EditVoiceMenu_New(void *arg0) {
     void *p = Memory_New(0x2940);
@@ -1557,10 +1557,10 @@ void *EditVoiceMenu_New(void *arg0) {
 
 extern void *lbl_1_data_143758[];
 /* Prepares the voice screen of the player editor. */
-void* EditVoiceMenu_Create(void* arg0) {
-    MenuScreen_Create(arg0);
-    ((EditVoiceMenu *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_143758);
-    return arg0;
+void* EditVoiceMenu_Create(EditVoiceMenu *self) {
+    MenuScreen_Create(((void*)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_143758);
+    return ((void*)self);
 }
 
 /* Destroys the voice screen of the player editor. */

@@ -63,7 +63,7 @@ void *lbl_1_data_161C60[4] = { 0, 0, (void *)SeasonPracticeBallpark_Destroy, (vo
 s32 lbl_1_data_161C70 = 5;
 
 extern void *lbl_1_data_161C74[];
-extern void *SeasonPracticeIconSlide_Create(void *arg0);
+extern void *SeasonPracticeIconSlide_Create(SeasonPracticeIconSlide *);
 extern void fn_1_6BC870(void *arg0);
 #pragma cplusplus on
 typedef void (Obj6BD6D0::*Obj6BD6D0Fn)();
@@ -520,22 +520,22 @@ void *SeasonPracticeIconSlide_New(void) {
     return p;
 }
 
-void *SeasonPracticeIconSlide_Create(void *arg0) {
-    char *end = (char *)arg0 + 0x220;
-    char *p = (char *)arg0 + 0x10;
-    ((SeasonPracticeIconSlide *)arg0)->vtable = lbl_1_data_161C74;
-    ((SeasonPracticeIconSlide *)arg0)->unk4 = 0;
+void *SeasonPracticeIconSlide_Create(SeasonPracticeIconSlide *self) {
+    char *end = (char *)self + 0x220;
+    char *p = (char *)self + 0x10;
+    self->vtable = lbl_1_data_161C74;
+    self->unk4 = 0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
-    ((SeasonPracticeIconSlide *)arg0)->unk224 = 0;
-    ((SeasonPracticeIconSlide *)arg0)->unk228 = 0;
-    ((SeasonPracticeIconSlide *)arg0)->unk229 = 0;
-    ((SeasonPracticeIconSlide *)arg0)->unk22A = 0;
-    ((SeasonPracticeIconSlide *)arg0)->unk22C = 0;
-    ((SeasonPracticeIconSlide *)arg0)->unk230 = 0;
-    return arg0;
+    self->unk224 = 0;
+    self->unk228 = 0;
+    self->unk229 = 0;
+    self->unk22A = 0;
+    self->unk22C = 0;
+    self->unk230 = 0;
+    return self;
 }
 
 int SeasonPracticeIconSlide_Destroy(int arg0, int arg1) {

@@ -573,7 +573,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 
@@ -593,7 +593,7 @@ void TeamReportsMenu_RequestFiles(void *arg0) {
 
 extern u32 lbl_1_data_15A910;
 extern void TeamReportsMenu_BuildReportDirectory(void *);
-extern void TeamReportsMenu_InitReportSelection(void *);
+extern void TeamReportsMenu_InitReportSelection(TeamReportsMenu *);
 /* Builds the tabbed team directory. */
 void TeamReportsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
@@ -610,16 +610,16 @@ extern "C" void TeamReportsMenu_Update(Ptmf655A20 *arg0) {
 }
 #pragma cplusplus reset
 
-void TeamReportsMenu_SetStep(void *, s32);
+void TeamReportsMenu_SetStep(TeamReportsMenu *, s32);
 void TeamReportsMenu_InstallStepMethod(void *, Unk55CDA8);
 void TeamReportsMenu_OpenSelectedReport(u8 *arg0);
 __declspec(section ".rodata") static Unk55CDA8 methods661FF8[1] = { { 0, -1, (s32)TeamReportsMenu_OpenSelectedReport } };
 /* Chooses the active step of the team reports directory. */
-void TeamReportsMenu_SetStep(void *arg0, s32 arg1) {
+void TeamReportsMenu_SetStep(TeamReportsMenu *self, s32 arg1) {
     Unk55CDA8 tbl[1];
-    ((TeamReportsMenu *)arg0)->unk2BA4 = arg1;
+    self->unk2BA4 = arg1;
     tbl[0] = methods661FF8[0];
-    TeamReportsMenu_InstallStepMethod(arg0, tbl[arg1]);
+    TeamReportsMenu_InstallStepMethod(self, tbl[arg1]);
 }
 
 /* Installs the active team reports directory behavior. */
@@ -787,16 +787,16 @@ extern "C" void TeamReportsMenu_BuildReportDirectory(void *self_) {
 #pragma cplusplus reset
 
 /* Prepares the report selection for the current season year. */
-extern "C" void TeamReportsMenu_InitReportSelection(void *arg0) {
+extern "C" void TeamReportsMenu_InitReportSelection(TeamReportsMenu *self) {
     s32 year;
     Season_GetCalendar();
     year = Season_GetLastSeasonYear();
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2BE0), year, 1, 0);
-    NumberText_SetValue(NumberTextHolder_Access((u8 *)arg0 + 0x2BE4), year, 1, 0);
-    ((VObj662840 *)SeasonOptionsTabHolder_Get((u8 *)arg0 + 0x2BDC))->vf40(lbl_1_bss_228B0);
-    TeamReportsMenu_FillDirectoryTab(arg0);
-    ScrollList_SetIndex(((TeamReportsMenu *)arg0)->unk2BA8, lbl_1_bss_228B4, 0, 1);
-    TeamReportsMenu_SetStep(arg0, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2BE0), year, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access((u8 *)self + 0x2BE4), year, 1, 0);
+    ((VObj662840 *)SeasonOptionsTabHolder_Get((u8 *)self + 0x2BDC))->vf40(lbl_1_bss_228B0);
+    TeamReportsMenu_FillDirectoryTab(self);
+    ScrollList_SetIndex(self->unk2BA8, lbl_1_bss_228B4, 0, 1);
+    TeamReportsMenu_SetStep(self, 0);
 }
 #pragma cplusplus reset
 

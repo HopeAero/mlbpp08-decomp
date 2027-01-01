@@ -31,7 +31,7 @@ typedef struct DriftingTeamMark {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DriftingTeamMark_SetTeam(void *, s32);
+void DriftingTeamMark_SetTeam(DriftingTeamMark *, s32);
 f32 Math_CosFloat_5B8FE0(f32);
 #ifdef __cplusplus
 }
@@ -54,29 +54,29 @@ void Pane_Draw(void *);
 
 extern "C" void *SeasonTeamWordmark_New(void *, void *, void *);
 
-extern "C" void DriftingTeamMark_Build(void *arg0) {
+extern "C" void DriftingTeamMark_Build(DriftingTeamMark *self) {
     void *p;
-    ((DriftingTeamMark *)arg0)->childF0 = Node_AddChild(arg0);
-    ((DriftingTeamMark *)arg0)->childE8 = Node_AddChild(arg0);
-    ((DriftingTeamMark *)arg0)->seasonTeamWordmark = SeasonTeamWordmark_New(((DriftingTeamMark *)arg0)->childF0, 0, 0);
-    Pane_SetRoot(((DriftingTeamMark *)arg0)->seasonTeamWordmark, 0);
-    Node_SetAlphaTree(((DriftingTeamMark *)arg0)->seasonTeamWordmark, 0.3f);
-    M2C_FIELD(arg0, Obj5B8BCC **, 0xF4)->vf10(0);
-    ((DriftingTeamMark *)arg0)->seasonTeamLogo = SeasonTeamLogo_New(((DriftingTeamMark *)arg0)->childE8, 2);
-    Pane_SetRoot(((DriftingTeamMark *)arg0)->seasonTeamLogo, 0);
-    Node_SetAlphaTree(((DriftingTeamMark *)arg0)->seasonTeamLogo, 0.3f);
-    M2C_FIELD(arg0, Obj5B8BCC **, 0xEC)->vf10(0);
+    self->childF0 = Node_AddChild(self);
+    self->childE8 = Node_AddChild(self);
+    self->seasonTeamWordmark = SeasonTeamWordmark_New(self->childF0, 0, 0);
+    Pane_SetRoot(self->seasonTeamWordmark, 0);
+    Node_SetAlphaTree(self->seasonTeamWordmark, 0.3f);
+    M2C_FIELD(self, Obj5B8BCC **, 0xF4)->vf10(0);
+    self->seasonTeamLogo = SeasonTeamLogo_New(self->childE8, 2);
+    Pane_SetRoot(self->seasonTeamLogo, 0);
+    Node_SetAlphaTree(self->seasonTeamLogo, 0.3f);
+    M2C_FIELD(self, Obj5B8BCC **, 0xEC)->vf10(0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
     }
-    ((DriftingTeamMark *)arg0)->unkF8 = p;
+    self->unkF8 = p;
     p = Memory_New(0x80);
     if (p != 0) {
         p = Slide_Create(p);
     }
-    ((DriftingTeamMark *)arg0)->unk100 = p;
-    ((DriftingTeamMark *)arg0)->timedValue = TimedValue_New();
+    self->unk100 = p;
+    self->timedValue = TimedValue_New();
 }
 
 extern "C" void DriftingTeamMark_Draw(void *arg0) {
@@ -166,18 +166,18 @@ f32 Math_CosFloat_5B8FE0(f32 arg0) {
     return Math_CosFloat(arg0);
 }
 
-void DriftingTeamMark_PlaceMarks(void *arg0, s32 arg1, s32 *arg2) {
+void DriftingTeamMark_PlaceMarks(DriftingTeamMark *self, s32 arg1, s32 *arg2) {
     u8 a[16] __attribute__((aligned(16)));
     u8 b[16] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(a, arg1, arg2[0]);
-    Pane_SetPos(((DriftingTeamMark *)arg0)->childE8, a);
+    Pane_SetPos(self->childE8, a);
     SeasonLayout_GetPicturePosition(b, arg1, arg2[1]);
-    Pane_SetPos(((DriftingTeamMark *)arg0)->childF0, b);
+    Pane_SetPos(self->childF0, b);
 }
 
-void DriftingTeamMark_SetTeam(void *arg0, s32 arg1) {
-    SeasonTeamWordmark_SetTeam(((DriftingTeamMark *)arg0)->seasonTeamWordmark, arg1, 0);
-    SeasonTeamLogo_SetTeam(((DriftingTeamMark *)arg0)->seasonTeamLogo, arg1, 0);
+void DriftingTeamMark_SetTeam(DriftingTeamMark *self, s32 arg1) {
+    SeasonTeamWordmark_SetTeam(self->seasonTeamWordmark, arg1, 0);
+    SeasonTeamLogo_SetTeam(self->seasonTeamLogo, arg1, 0);
 }
 
 extern void Pane_Update(void *);

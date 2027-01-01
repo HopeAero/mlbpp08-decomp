@@ -400,20 +400,20 @@ void LifeFamilyMenu_BuildStep(void *arg0) {
 }
 
 /* Runs one frame of the screen of the family, by the part that has the buttons. */
-void LifeFamilyMenu_Update(u8 *arg0) {
-    Screen_Update(arg0);
-    if (((LifeFamilyMenu *)arg0)->unk2BBC != 0) {
-        LifeFamilyMenu_UpdateOk(arg0);
-    } else if (((LifeFamilyMenu *)arg0)->unk2BC1 != 0) {
-        LifeFamilyMenu_UpdateDate(arg0);
-    } else if (((LifeFamilyMenu *)arg0)->unk2BBE != 0) {
-        LifeFamilyMenu_UpdateFacePicker(arg0);
-    } else if (((LifeFamilyMenu *)arg0)->unk2BBD != 0) {
-        LifeFamilyMenu_UpdateWifeRow(arg0);
+void LifeFamilyMenu_Update(LifeFamilyMenu *self) {
+    Screen_Update((u8 *)self);
+    if (self->unk2BBC != 0) {
+        LifeFamilyMenu_UpdateOk((u8 *)self);
+    } else if (self->unk2BC1 != 0) {
+        LifeFamilyMenu_UpdateDate((u8 *)self);
+    } else if (self->unk2BBE != 0) {
+        LifeFamilyMenu_UpdateFacePicker((u8 *)self);
+    } else if (self->unk2BBD != 0) {
+        LifeFamilyMenu_UpdateWifeRow((u8 *)self);
     } else {
-        LifeFamilyMenu_UpdateChildRows(arg0);
+        LifeFamilyMenu_UpdateChildRows((u8 *)self);
     }
-    LifeFamilyMenu_PlaceCursors((u8 *)arg0);
+    LifeFamilyMenu_PlaceCursors((u8 *)((u8 *)self));
 }
 
 /* Counts the boys and the girls of the family. */
@@ -702,12 +702,12 @@ void LifeFamilyMenu_InitCursors(void *arg0) {
 extern void LifeFamilyMenu_InitCursors(void *);
 extern void LifeFamilyMenu_CalcPlaces(u8 *);
 extern void LifeFamilyMenu_BuildBack(void *);
-extern void LifeFamilyMenu_BuildOkButton(void *);
+extern void LifeFamilyMenu_BuildOkButton(LifeFamilyMenu *);
 extern void LifeFamilyMenu_BuildCards(void *);
 extern void LifeFamilyMenu_BuildDateFrame(void *);
 extern void LifeFamilyMenu_BuildFacePicker(void *);
 extern void LifeFamilyMenu_BuildDateNumbers(void *);
-extern void LifeFamilyMenu_BuildCursors(void *);
+extern void LifeFamilyMenu_BuildCursors(LifeFamilyMenu *);
 /* Builds the parts of the screen of the family. */
 void LifeFamilyMenu_BuildParts(void *arg0) {
     LifeFamilyMenu_InitCursors(arg0);
@@ -732,12 +732,12 @@ extern "C" void LifeFamilyMenu_BuildBack(void *arg0) {
 
 extern "C" void Pane_SetPos(void *, void *);
 /* Adds the button that accepts the family. */
-extern "C" void LifeFamilyMenu_BuildOkButton(void *arg0) {
-    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 8));
-    *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3130) = obj;
+extern "C" void LifeFamilyMenu_BuildOkButton(LifeFamilyMenu *self) {
+    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)Picture_AddEmpty((void *)Screen_GetLayer(self, 8));
+    *(Unk41DDA0Cls **)((u8 *)self + 0x3130) = obj;
     Picture_Load(obj, frameFile41D, frameTex41D);
-    Pane_SetPos(((LifeFamilyMenu *)arg0)->unk3130, (u8 *)arg0 + 0x2BD0);
-    (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x3130))->vf10(1);
+    Pane_SetPos(self->unk3130, (u8 *)self + 0x2BD0);
+    (*(Unk41DDA0Cls **)((u8 *)self + 0x3130))->vf10(1);
 }
 
 extern "C" void *LifeFamilyCard_New(void *, void *);
@@ -824,19 +824,19 @@ extern "C" void LifeFamilyMenu_BuildFacePicker(void *arg0) {
 
 extern "C" void CursorFrame_SetSize(void *, f32, f32);
 /* Adds the cursor of the rows and the one of the faces. */
-extern "C" void LifeFamilyMenu_BuildCursors(void *arg0) {
-    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
-    *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3124) = obj;
+extern "C" void LifeFamilyMenu_BuildCursors(LifeFamilyMenu *self) {
+    Unk41DDA0Cls *obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
+    *(Unk41DDA0Cls **)((u8 *)self + 0x3124) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(((LifeFamilyMenu *)arg0)->unk3124, (u8 *)arg0 + 0x2C50);
-    CursorFrame_SetSize(((LifeFamilyMenu *)arg0)->unk3124, 46.0f, 46.0f);
-    (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x3124))->vf10(1);
-    obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 0);
-    *(Unk41DDA0Cls **)((u8 *)arg0 + 0x3128) = obj;
+    Pane_SetPos(self->unk3124, (u8 *)self + 0x2C50);
+    CursorFrame_SetSize(self->unk3124, 46.0f, 46.0f);
+    (*(Unk41DDA0Cls **)((u8 *)self + 0x3124))->vf10(1);
+    obj = (Unk41DDA0Cls *)CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
+    *(Unk41DDA0Cls **)((u8 *)self + 0x3128) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(((LifeFamilyMenu *)arg0)->unk3128, (u8 *)arg0 + 0x2D20);
-    CursorFrame_SetSize(((LifeFamilyMenu *)arg0)->unk3128, 60.0f, 60.0f);
-    (*(Unk41DDA0Cls **)((u8 *)arg0 + 0x3128))->vf10(0);
+    Pane_SetPos(self->unk3128, (u8 *)self + 0x2D20);
+    CursorFrame_SetSize(self->unk3128, 60.0f, 60.0f);
+    (*(Unk41DDA0Cls **)((u8 *)self + 0x3128))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -916,7 +916,8 @@ void PackedDate_CopyFrom(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 #pragma cplusplus on
 /* Handles the button that accepts the family. */
 extern "C" void LifeFamilyMenu_UpdateOk(void *arg0) {
-    u8 *p = (u8 *)arg0;
+    VObj41F350 *self = (VObj41F350 *)arg0;
+    u8 *p = (u8 *)self;
 
     if (Input_IsUpPressed(0)) {
         if (p[0x2BC0] == 0) {
@@ -934,11 +935,11 @@ extern "C" void LifeFamilyMenu_UpdateOk(void *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        ((VObj41F350 *)arg0)->vfC0(0x146, 0);
+        self->vfC0(0x146, 0);
         Screen_SetState(p, 7);
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        ((VObj41F350 *)arg0)->vfC0(0x1a1, 0);
+        self->vfC0(0x1a1, 0);
         Screen_SetState(p, 7);
     }
 }
@@ -947,7 +948,8 @@ extern "C" void LifeFamilyMenu_UpdateOk(void *arg0) {
 #pragma cplusplus on
 /* Handles the wife's row: her face, her name and her birthday. */
 extern "C" void LifeFamilyMenu_UpdateWifeRow(void *arg0) {
-    u8 *p = (u8 *)arg0;
+    VObj41F350 *self = (VObj41F350 *)arg0;
+    u8 *p = (u8 *)self;
 
     if (Input_IsUpPressed(0)) {
         ListCursor_MoveUp(p + 0x2F60);
@@ -989,7 +991,7 @@ extern "C" void LifeFamilyMenu_UpdateWifeRow(void *arg0) {
             break;
         case 1:
             lbl_1_bss_1D588 = 0;
-            ((VObj41F350 *)arg0)->vfC0(0x149, 0);
+            self->vfC0(0x149, 0);
             Screen_SetState(p, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             break;
@@ -1004,7 +1006,7 @@ extern "C" void LifeFamilyMenu_UpdateWifeRow(void *arg0) {
         }
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        ((VObj41F350 *)arg0)->vfC0(0x1a1, 0);
+        self->vfC0(0x1a1, 0);
         Screen_SetState(p, 7);
     }
 }
@@ -1398,25 +1400,26 @@ CursorFrame_SetStill(*(void **)(self + 0x3124), 0);
 
 /* Gives the buttons to the number of the chosen digit and works out the year from the age. */
 void LifeFamilyMenu_UpdateDateDigit(void *arg0) {
+    LifeFamilyMenu *self = (LifeFamilyMenu *)arg0;
     u16 m;
     s32 a;
     s32 b;
-    m = ListCursor_GetIndex((u8 *)arg0 + 0x30A4);
+    m = ListCursor_GetIndex((u8 *)self + 0x30A4);
     if (m <= 1) {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeFamilyMenu *)arg0)->unk3120);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeFamilyMenu *)arg0)->unk3120, (u8)(m == 1));
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk3120);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk3120, (u8)(m == 1));
     } else if (m <= 3) {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeFamilyMenu *)arg0)->unk3118);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeFamilyMenu *)arg0)->unk3118, (u8)(m == 3));
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk3118);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk3118, (u8)(m == 3));
     } else {
-        SeasonNumberSpinner_RefreshDigitCursor(((LifeFamilyMenu *)arg0)->unk311C);
-        SeasonNumberSpinner_ResetDigitCursor(((LifeFamilyMenu *)arg0)->unk311C, (u8)(m == 5));
+        SeasonNumberSpinner_RefreshDigitCursor(self->unk311C);
+        SeasonNumberSpinner_ResetDigitCursor(self->unk311C, (u8)(m == 5));
     }
-    a = NumberSpinner_GetValue(((LifeFamilyMenu *)arg0)->unk3114);
-    b = NumberSpinner_GetValue(((LifeFamilyMenu *)arg0)->unk3118);
-    SeasonNumberSpinner_SetValueRange(((LifeFamilyMenu *)arg0)->unk3118, 12, 1);
-    SeasonNumberSpinner_SetValueRange(((LifeFamilyMenu *)arg0)->unk311C, Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
-    NumberSpinner_SetValue(((LifeFamilyMenu *)arg0)->unk3114, 2007 - NumberSpinner_GetValue(((LifeFamilyMenu *)arg0)->unk3120));
+    a = NumberSpinner_GetValue(self->unk3114);
+    b = NumberSpinner_GetValue(self->unk3118);
+    SeasonNumberSpinner_SetValueRange(self->unk3118, 12, 1);
+    SeasonNumberSpinner_SetValueRange(self->unk311C, Season_GetDaysInMonth(Season_GetCalendar(), a, b), 1);
+    NumberSpinner_SetValue(self->unk3114, 2007 - NumberSpinner_GetValue(self->unk3120));
 }
 #pragma function_align 4
 #pragma dont_inline on

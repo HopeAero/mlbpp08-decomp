@@ -1401,6 +1401,7 @@ int IntList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 
 #pragma dont_inline on
 int IntList_AddBlock(void *arg0) {
+    IntList *self = (IntList *)arg0;
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = IntList_InitBlock(node);
@@ -1408,12 +1409,12 @@ int IntList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((IntList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((IntList *)arg0)->unk18 + 4) = node;
-    ((IntList *)arg0)->unk18 = node;
-    ((IntList *)arg0)->unk8 += 1;
-    ((IntList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma dont_inline reset
@@ -1470,11 +1471,11 @@ extern void *lbl_1_data_151ECC[];
 extern void *lbl_1_data_151E90[];
 extern void *gDraft[];
 #pragma cplusplus on
-extern "C" void SeasonCelebrationScreen_Update(Obj5E0628 *arg0) {
-    Screen_Update(arg0);
-    if (SeasonCelebration_IsOver((void *)(((SeasonCelebrationScreen *)arg0)->seasonCelebration)) != 0) {
-        fn_1_E4D14(arg0->vfD0(), 1);
-        SeasonScreen_FinishWithSound(arg0, 0, 0);
+extern "C" void SeasonCelebrationScreen_Update(SeasonCelebrationScreen *self) {
+    Screen_Update(((Obj5E0628 *)self));
+    if (SeasonCelebration_IsOver((void *)(self->seasonCelebration)) != 0) {
+        fn_1_E4D14(((Obj5E0628 *)self)->vfD0(), 1);
+        SeasonScreen_FinishWithSound(((Obj5E0628 *)self), 0, 0);
     }
 }
 #pragma cplusplus reset

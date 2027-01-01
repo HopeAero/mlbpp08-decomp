@@ -293,9 +293,9 @@ s32 ListCursor_MoveUp(void *);
 s32 ListCursor_MoveDown(void *);
 void Screen_Update(void *);
 #pragma cplusplus on
-static inline s32 v44_241A4(void *o, s32 a) { return ((V241A4 *)o)->m44(a); }
-static inline s32 v45_241A4(void *o) { return ((V241A4 *)o)->m45(); }
-static inline void w2_241A4(void *o, s32 a) { ((W241A4 *)o)->m2(a); }
+static inline s32 v44_241A4(V241A4 *self, s32 a) { return self->m44(a); }
+static inline s32 v45_241A4(V241A4 *self) { return self->m45(); }
+static inline void w2_241A4(W241A4 *self, s32 a) { self->m2(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Panel_241A4 { virtual void v08(); virtual void v0C(); virtual void show(s32); };
@@ -646,15 +646,16 @@ extern "C" void StrategyMenu_BuildOptions(void *arg0) {
 
 /* Creates the text that explains the chosen setting. */
 void StrategyMenu_BuildHelp(void *arg0) {
+    StrategyMenu *self = (StrategyMenu *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, 0x95A, 0x400000D4);
-    ((StrategyMenu *)arg0)->helpBox = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(((StrategyMenu *)arg0)->helpBox, 0);
-    Pane_SetPosXY(((StrategyMenu *)arg0)->helpBox, pos[0], pos[1]);
-    HelpBox_SetLines(((StrategyMenu *)arg0)->helpBox, 2);
-    HelpBox_SetTextY(((StrategyMenu *)arg0)->helpBox, 0xA);
-    HelpBox_SetLineSpacing(((StrategyMenu *)arg0)->helpBox, -8);
+    self->helpBox = HelpBox_New((void *)Screen_GetLayer(self, 4), 0x100, 0x30);
+    Pane_SetRoot(self->helpBox, 0);
+    Pane_SetPosXY(self->helpBox, pos[0], pos[1]);
+    HelpBox_SetLines(self->helpBox, 2);
+    HelpBox_SetTextY(self->helpBox, 0xA);
+    HelpBox_SetLineSpacing(self->helpBox, -8);
 }
 
 /* Changes the text that explains the button or the value chosen. */

@@ -341,7 +341,7 @@ s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
+static inline void V10_6A71B0(V6A71B0 *self, s32 n) { self->v10(n); }
 #pragma cplusplus reset
 #define I(o) (*(s32 *)(((u8 *)self_) + (o)))
 #define LST (((u8 *)self_) + *(s32 *)(((u8 *)self_) + 0x1944) * 0x18 + 0x9E4)
@@ -1317,21 +1317,21 @@ void SeasonPracticeManager_JoinGroup(u8 *arg0, u8 arg1, s32 arg2, u32 arg3) {
 }
 void SeasonPracticeManager_LeaveGroup(void * self, u16 id) {
     void SeasonPracticeRecord_ClearGroup(u8 *arg0);
-    u8 *o = (u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), id);
+    u8 *o = (u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)((u8 *)self, id);
     if (SeasonPracticeRecord_IsInGroup(o)) {
         s32 a = SeasonPracticeRecord_IsGroupLeader(o);
         s32 it, p, end, e1, r, t, b2, e2;
         u8 b = SeasonPracticeRecord_GetGroup(o);
         SeasonPracticeRecord_ClearGroup(o);
         ((void (*)(void *, void *, void *))SeasonPracticeGroupMap_Find)(&it, (u8 *)((s32)self + 0x134), &b);
-        ((void (*)(void *, void *))SeasonPracticeGroupMap_GetEnd)(&end, ((u8 *)self) + 0x134);
+        ((void (*)(void *, void *))SeasonPracticeGroupMap_GetEnd)(&end, (u8 *)self + 0x134);
         if (!SeasonPracticeGroupMap_ArePositionsEqual(&it, &end)) {
             o = (u8 *)SeasonPracticeGroupMap_GetNode((int *)&it) + 4;
             ((void (*)(void *, void *))ShortBag_GetFirst)(&p, o);
             if ((u32)ShortBag_GetCount(o) == 2) {
                 while (((void (*)(void *, void *))ShortBag_GetEnd)(&e1, o), ShortBag_IsOtherPlace(&p, &e1)) {
                     u16 v = *(u16 *)ShortBag_GetValue(&p);
-                    if (v != id) SeasonPracticeRecord_ClearGroup((u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), v));
+                    if (v != id) SeasonPracticeRecord_ClearGroup((u8 *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)((u8 *)self, v));
                     ShortBag_MoveNext(&p);
                 }
                 ShortBag_Clear(o);
@@ -1342,7 +1342,7 @@ void SeasonPracticeManager_LeaveGroup(void * self, u16 id) {
                         if (a && !ShortBag_IsEmpty(o)) {
                             ((void (*)(void *, void *))ShortBag_GetFirst)(&b2, o);
                             ShortBag_SetPlace(&p, &b2);
-                            SeasonPracticeRecord_SetGroupLeader((void *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)(((u8 *)self), *(u16 *)ShortBag_GetValue(&p)), 1);
+                            SeasonPracticeRecord_SetGroupLeader((void *)((s32 (*)(void *, u16))SeasonPracticeManager_GetRecord)((u8 *)self, *(u16 *)ShortBag_GetValue(&p)), 1);
                         }
                         break;
                     }
@@ -1672,8 +1672,9 @@ int SeasonPracticeRecordTree_GetCount(int* arg0) { return arg0[1]; }
 void SeasonPracticeGroupMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 void SeasonPracticeGroupTree_Init(void *arg0) {
-    ((SeasonPracticeGroupTree *)arg0)->unk0 = 0;
-    ((SeasonPracticeGroupTree *)arg0)->unk4 = 0;
+    SeasonPracticeGroupTree *self = (SeasonPracticeGroupTree *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 extern void SeasonPracticeGroupTree_Clear(void *);
@@ -1959,8 +1960,9 @@ void SeasonPracticeGroupTree_FreeNodes(void *arg0, u8 *arg1) {
 
 #pragma opt_common_subs reset
 void SeasonPracticeRecordTree_Init(void *arg0) {
-    ((SeasonPracticeRecordTree *)arg0)->unk0 = 0;
-    ((SeasonPracticeRecordTree *)arg0)->unk4 = 0;
+    SeasonPracticeRecordTree *self = (SeasonPracticeRecordTree *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 extern void SeasonPracticeRecordTree_Clear(void *);

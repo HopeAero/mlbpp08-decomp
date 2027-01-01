@@ -59,7 +59,7 @@ void OfficeCalendarActionMap_DestroySubtree(D8008_Tree *tree, D8008_Node *node);
 void *OfficeDivisionStandings_Init(void *arg0, void *arg1, void *arg2);
 s32 OfficeDivisionStandings_Build(u8 *, void *);
 extern void *OfficeCalendarActionIcons_Init(u8 *, void *);
-int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1);
+int OfficeCalendarActionIcons_Build(OfficeCalendarActionIcons *, void *arg1);
 #pragma optimize_for_size on
 
 #pragma dont_inline on
@@ -180,21 +180,21 @@ extern "C" void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1) {
 
 void *Picture_Create(void *);
 /* Creates the display child used for the calendar action artwork. */
-int OfficeCalendarActionIcons_Build(u8 *arg0, void *arg1) {
+int OfficeCalendarActionIcons_Build(OfficeCalendarActionIcons *self, void *arg1) {
     void *p = Memory_New(0xE0);
     if (p != 0) {
         p = Pane_Create(p);
     }
-    ((OfficeCalendarActionIcons *)arg0)->unkDC = p;
+    self->unkDC = p;
     Screen_AttachNode(p, arg1);
-    Pane_SetRoot(((OfficeCalendarActionIcons *)arg0)->unkDC, 0);
+    Pane_SetRoot(self->unkDC, 0);
     p = Memory_New(0x100);
     if (p != 0) {
         p = Picture_Create(p);
     }
-    ((OfficeCalendarActionIcons *)arg0)->unkE0 = p;
-    Screen_AttachNode(p, ((OfficeCalendarActionIcons *)arg0)->unkDC);
-    Pane_SetRoot(((OfficeCalendarActionIcons *)arg0)->unkE0, 0);
+    self->unkE0 = p;
+    Screen_AttachNode(p, self->unkDC);
+    Pane_SetRoot(self->unkE0, 0);
     return 1;
 }
 
@@ -207,8 +207,8 @@ void OfficeCalendarActionIcons_AddAction(u8 *arg0, s32 arg1) {
 }
 
 /* Passes the new position to the calendar action panel child. */
-void OfficeCalendarActionIcons_SetPanelPosition(u8 *arg0, void *arg1) {
-    void *p = ((OfficeCalendarActionIcons *)arg0)->unkDC;
+void OfficeCalendarActionIcons_SetPanelPosition(OfficeCalendarActionIcons *self, void *arg1) {
+    void *p = self->unkDC;
     if (p != 0) {
         Pane_SetPos(p);
     }
@@ -217,8 +217,9 @@ void OfficeCalendarActionIcons_SetPanelPosition(u8 *arg0, void *arg1) {
 int OfficeCalendarActionIcons_BuildIconArtwork(u8 *arg0);
 /* Rebuilds and applies the artwork for the active calendar actions. */
 void OfficeCalendarActionIcons_RefreshArtwork(u8 *arg0) {
-    if (((OfficeCalendarActionIcons *)arg0)->unkE0 != 0) {
-        Picture_SetData(((OfficeCalendarActionIcons *)arg0)->unkE0, (s32)OfficeCalendarActionIcons_BuildIconArtwork(arg0));
+    OfficeCalendarActionIcons *self = (OfficeCalendarActionIcons *)arg0;
+    if (self->unkE0 != 0) {
+        Picture_SetData(self->unkE0, (s32)OfficeCalendarActionIcons_BuildIconArtwork((u8 *)self));
     }
 }
 
@@ -257,8 +258,8 @@ int OfficeCalendarActionMap_CursorNotEqual(void) {
 }
 
 /* Tests whether two cursors point to the same entry. */
-int OfficeCalendarActionMap_CursorEqual(void *arg0, void *arg1) {
-    return ((OfficeCalendarActionMap *)arg0)->unk0 == *(s32 *)arg1;
+int OfficeCalendarActionMap_CursorEqual(OfficeCalendarActionMap *self, void *arg1) {
+    return self->unk0 == *(s32 *)arg1;
 }
 
 int OfficeCalendarActionMap_CursorGet(int* arg0) { return *arg0; }
@@ -346,8 +347,9 @@ void OfficeCalendarActionMap_CursorSet(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Clears the root and count for an empty tree. */
 void OfficeCalendarActionMap_InitTree(void *arg0) {
-    ((OfficeCalendarActionMap *)arg0)->unk0 = 0;
-    ((OfficeCalendarActionMap *)arg0)->unk4 = 0;
+    OfficeCalendarActionMap *self = (OfficeCalendarActionMap *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 /* Releases the tree's entries and optionally frees its storage. */

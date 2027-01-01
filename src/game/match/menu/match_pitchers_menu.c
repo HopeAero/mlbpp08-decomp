@@ -902,18 +902,19 @@ void MatchPitchersMenu_UpdateCards(void *arg0) {
 
 /* Returns the team roster row index of the pitcher currently highlighted on the pitchers overview screen. */
 u8 MatchPitchersMenu_GetFocusedRow(void *arg0) {
+    MatchPitchersMenu *self = (MatchPitchersMenu *)arg0;
     typedef struct { u8 pad[0x2B4]; s32 unk2B4; u8 pad2B8[4]; u8 unk2BC[4]; s32 unk2C0; u8 pad2C4[0x1C]; u8 unk2E0[0x50]; } Elem;
     extern u8 Match_FindPitcherRow(s32);
     s32 MatchPitchersMenu_GetActiveSide(void *);
-    s32 idx = MatchPitchersMenu_GetActiveSide(arg0);
-    Elem *p = &((Elem *)((char *)arg0 + 0x3950))[idx];
+    s32 idx = MatchPitchersMenu_GetActiveSide(self);
+    Elem *p = &((Elem *)((char *)self + 0x3950))[idx];
     if (p->unk2C0 == 0) {
         return Match_FindPitcherRow(idx);
     }
     if (p->unk2C0 == 1) {
-        return p->unk2BC[((MatchPitchersMenu *)arg0)->unk3FB8];
+        return p->unk2BC[self->unk3FB8];
     }
-    return p->unk2E0[(((MatchPitchersMenu *)arg0)->unk35BC + p->unk2B4) * 2];
+    return p->unk2E0[(self->unk35BC + p->unk2B4) * 2];
 }
 
 /* Returns which team column (0 or 1) currently has cursor focus on the pitchers overview screen. */

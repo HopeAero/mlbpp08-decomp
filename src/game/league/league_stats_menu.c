@@ -1027,10 +1027,11 @@ void* StandingsCalc_Get(void) { return gStandingsCalc[0]; }
 
 extern void *lbl_1_data_12B46C[];
 void *TeamIdChunk_Create(void *arg0) {
-    ((TeamIdChunk *)arg0)->vtable = ((u32 *)lbl_1_data_12B46C);
-    ((TeamIdChunk *)arg0)->unk8 = (s32)arg0;
-    ((TeamIdChunk *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    TeamIdChunk *self = (TeamIdChunk *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_12B46C);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -1375,8 +1376,8 @@ void LeagueStatsMenu_RequestFiles(void *arg0) {
 
 extern void LeagueStatsMenu_PlaceCursor(void *);
 extern void LeagueStatsMenu_BuildButtons(void *);
-extern void LeagueStatsMenu_BuildHelp(void *);
-extern void LeagueStatsMenu_BuildCursor(void *);
+extern void LeagueStatsMenu_BuildHelp(LeagueStatsMenu *);
+extern void LeagueStatsMenu_BuildCursor(LeagueStatsMenu *);
 extern void LeagueStatsMenu_InitCursor(void *);
 void LeagueStatsMenu_Build(void *arg0) {
     fn_1_CD8D4(arg0);
@@ -1498,11 +1499,11 @@ extern "C" void LeagueStatsMenu_PressCancel(Unk3A2AB0 *arg0) {
 }
 #pragma cplusplus reset
 
-void LeagueStatsMenu_BuildCursor(void *arg0) {
-    void *p = CursorFrame_New((void *)Screen_GetLayer((void *)arg0, 0xB), 0);
-    ((LeagueStatsMenu *)arg0)->unk2BA8 = p;
+void LeagueStatsMenu_BuildCursor(LeagueStatsMenu *self) {
+    void *p = CursorFrame_New((void *)Screen_GetLayer((void *)self, 0xB), 0);
+    self->unk2BA8 = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_SetKind(((LeagueStatsMenu *)arg0)->unk2BA8, 0);
+    CursorFrame_SetKind(self->unk2BA8, 0);
 }
 
 extern s32 LeagueStatsMenu_IsListItem(s32, u32);
@@ -1579,15 +1580,15 @@ extern void *HelpBox_New(void *, s32, s32);
 extern void HelpBox_SetText(void *, void *);
 extern s32 lbl_1_data_12B4C8[];
 extern u16 lbl_1_data_12B4D0[];
-void LeagueStatsMenu_BuildHelp(void *arg0) {
+void LeagueStatsMenu_BuildHelp(LeagueStatsMenu *self) {
     extern void Pane_SetPos(void *, void *);
     f32 v[4] __attribute__((aligned(16)));
-    void *p = HelpBox_New((void *)Screen_GetLayer((void *)arg0, 0xB), 0x100, 0x30);
-    ((LeagueStatsMenu *)arg0)->unk2C48 = p;
+    void *p = HelpBox_New((void *)Screen_GetLayer((void *)self, 0xB), 0x100, 0x30);
+    self->unk2C48 = p;
     Pane_SetRoot(p, 0);
     SeasonLayout_GetPicturePosition(v, 0xBF9, lbl_1_data_12B4C8[0]);
-    Pane_SetPos(((LeagueStatsMenu *)arg0)->unk2C48, v);
-    HelpBox_SetLines(((LeagueStatsMenu *)arg0)->unk2C48, 2);
+    Pane_SetPos(self->unk2C48, v);
+    HelpBox_SetLines(self->unk2C48, 2);
 }
 
 void LeagueStatsMenu_RefreshHelp(void *arg0) {

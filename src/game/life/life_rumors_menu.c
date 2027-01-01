@@ -244,9 +244,9 @@ extern "C" void LifeRumorsMenu_Update(u8 *arg0) {
 #pragma push
 #pragma cplusplus  on
 class V436C08 { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(s32); virtual void v28(); virtual void v2C(); virtual void v30(s32); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(s32); };
-static inline void v2443(void *p, s32 a) { ((V436C08 *)p)->v24(a); }
-static inline void v3043(void *p, s32 a) { ((V436C08 *)p)->v30(a); }
-static inline void v4043(void *p, s32 a) { ((V436C08 *)p)->v40(a); }
+static inline void v2443(V436C08 *self, s32 a) { self->v24(a); }
+static inline void v3043(V436C08 *self, s32 a) { self->v30(a); }
+static inline void v4043(V436C08 *self, s32 a) { self->v40(a); }
 #pragma cplusplus off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec436C08;
 struct S436C08 {

@@ -306,22 +306,22 @@ void PageScrollList_Build(u8 *arg0, void *arg1) {
 }
 
 /* Sets the clipping window of a smooth-scrolling list, expanding it if edge fading is enabled. */
-void PageScrollList_InitClip(u8 *arg0) {
+void PageScrollList_InitClip(PageScrollList *self) {
     f32 v30[4] __attribute__((aligned(16)));
     f32 v20[4] __attribute__((aligned(16)));
     f32 v10[4] __attribute__((aligned(16)));
-    ((void (*)(void *))ScrollListBase_InitClip)(arg0);
-    if ((((PageScrollList *)arg0)->unk668 >> 4) & 1) {
-        Math_CopyRect(v30, Pane_GetRect(ScrollListBase_GetClipNode(arg0)));
+    ((void (*)(void *))ScrollListBase_InitClip)((u8 *)self);
+    if ((self->unk668 >> 4) & 1) {
+        Math_CopyRect(v30, Pane_GetRect(ScrollListBase_GetClipNode((u8 *)self)));
         Math_CopyRect(v20, v30);
         Math_ClearVec4(v10);
-        ScrollListBase_GetStepAt(arg0, 0, v10);
-        if (((PageScrollList *)arg0)->unkA4 == 1) {
+        ScrollListBase_GetStepAt((u8 *)self, 0, v10);
+        if (self->unkA4 == 1) {
             v20[2] += v10[0];
         } else {
             v20[3] += v10[1];
         }
-        PageScrollList_SetClipRect((s32)arg0, (s32)v20);
+        PageScrollList_SetClipRect((s32)((u8 *)self), (s32)v20);
     }
 }
 
@@ -394,7 +394,7 @@ extern "C" s32 PageScrollList_CalcScrollDistance(u8 *arg0, s32 arg1);
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline int vc598F98(void *p) { return ((Unk599DE0Obj *)p)->vf2C(); }
+static inline int vc598F98(Unk599DE0Obj *self) { return self->vf2C(); }
 #pragma cplusplus reset
 /* the state of a list that scrolls: one bit each; the last two of the first byte and the first of the second say that a button was already held */
 typedef struct { u8 pad0[0x668]; u8 bit7 : 1; u8 bit6 : 1; u8 animated : 1; u8 bit4 : 1; u8 bit3 : 1; u8 moved : 1; u8 bit1 : 1; u8 backHeld : 1; u8 nextHeld : 1; } ListState598F98;
@@ -721,12 +721,13 @@ void PageScrollList_SetTopIndex(void * arg0_, s32 num) {
 
 /* Updates the scroll bar thumb position of a smooth-scrolling list. */
 extern "C" void PageScrollList_UpdateScrollBar(u8 *arg0) {
-    s32 n = ScrollListBase_GetVisibleItems(arg0);
-    if (ListCursor_GetCount(arg0 + 0x38) <= n) {
-        ScrollBar_SetPosition(((PageScrollList *)arg0)->unkA8, 0, 1);
+    PageScrollList *self = (PageScrollList *)arg0;
+    s32 n = ScrollListBase_GetVisibleItems((u8 *)self);
+    if (ListCursor_GetCount((u8 *)self + 0x38) <= n) {
+        ScrollBar_SetPosition(self->unkA8, 0, 1);
     } else {
-        n = ScrollListBase_GetVisibleItems(arg0);
-        ScrollBar_SetPosition(((PageScrollList *)arg0)->unkA8, (s32)((u8 *)ScrollListBase_GetIndex(arg0) + n) - 1, 0);
+        n = ScrollListBase_GetVisibleItems((u8 *)self);
+        ScrollBar_SetPosition(self->unkA8, (s32)((u8 *)ScrollListBase_GetIndex((u8 *)self) + n) - 1, 0);
     }
 }
 
@@ -753,21 +754,22 @@ extern "C" void PageScrollList_UpdateEdgeFade(u8 *);
 extern "C" void PageScrollList_UpdateVisibleRows(u8 *, f32);
 /* Updates row culling or edge fading while the list or scroll bar is sliding. */
 extern "C" s32 PageScrollList_UpdateSlide(u8 *arg0) {
-    struct S { u8 pad[0x668]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = (struct S *)arg0;
-    if (!((Unk599DE0Obj *)ScrollListBase_GetSlide(arg0))->vf1C() || ((Unk599DE0Obj *)ScrollListBase_GetSlide(arg0))->vf2C()) {
+    PageScrollList *self = (PageScrollList *)arg0;
+    struct S { u8 pad[0x668]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = (struct S *)((u8 *)self);
+    if (!((Unk599DE0Obj *)ScrollListBase_GetSlide((u8 *)self))->vf1C() || ((Unk599DE0Obj *)ScrollListBase_GetSlide((u8 *)self))->vf2C()) {
         if (p->b) {
-            PageScrollList_CullRowsByClip(arg0);
+            PageScrollList_CullRowsByClip((u8 *)self);
         } else {
-            PageScrollList_UpdateEdgeFade(arg0);
+            PageScrollList_UpdateEdgeFade((u8 *)self);
         }
         return 1;
     }
     if (p->b) {
         p->b = 0;
-        PageScrollList_UpdateVisibleRows(arg0, 1.0f);
+        PageScrollList_UpdateVisibleRows((u8 *)self, 1.0f);
         return 1;
     }
-    if (((PageScrollList *)arg0)->unkA8 != 0 && ScrollBar_IsAnimating(((PageScrollList *)arg0)->unkA8) != 0) {
+    if (self->unkA8 != 0 && ScrollBar_IsAnimating(self->unkA8) != 0) {
         return 1;
     }
     return 0;
@@ -841,13 +843,13 @@ extern "C" void PageScrollList_SetInputEnabled(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Checks whether directional scrolling input is enabled on a smooth-scrolling list. */
-int PageScrollList_IsInputEnabled(u8 *arg0) {
-    return (((PageScrollList *)arg0)->unk668 >> 3) & 1;
+int PageScrollList_IsInputEnabled(PageScrollList *self) {
+    return (self->unk668 >> 3) & 1;
 }
 
 /* Checks whether the smooth-scrolling list started scrolling on this frame. */
-int PageScrollList_DidScroll(u8 *arg0) {
-    return (((PageScrollList *)arg0)->unk668 >> 2) & 1;
+int PageScrollList_DidScroll(PageScrollList *self) {
+    return (self->unk668 >> 2) & 1;
 }
 
 /* Turns half-opacity fading during wrap-around slides on or off. */

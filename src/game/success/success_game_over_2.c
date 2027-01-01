@@ -269,7 +269,7 @@ extern void SuccessGameOver_Build(void *arg0);
 extern void* SuccessGameOver_Destroy(void* arg0, int arg1);
 extern void SuccessGameOver_DestroyParts(void *arg0);
 extern void SuccessGameOver_Release(void);
-extern s32 SuccessGameOver_Update(void *arg0);
+extern s32 SuccessGameOver_Update(SuccessGameOver *);
 
 /* Sets up the Game Over scene, with the uniform of the team he plays in. */
 void *SuccessGameOver_Create(void *arg0, void *arg1) {
@@ -324,29 +324,29 @@ void* SuccessGameOver_Destroy(void* arg0, int arg1) {
 
 #pragma dont_inline on
 /* Takes the Game Over scene through its steps. */
-s32 SuccessGameOver_Update(void *arg0) {
-    switch (((SuccessGameOver *)arg0)->unk6C) {
+s32 SuccessGameOver_Update(SuccessGameOver *self) {
+    switch (self->unk6C) {
     case 0:
         if (SuccessGameOver_IsFadeInDone()) {
-            SuccessGameOver_SetStep(arg0, 1);
+            SuccessGameOver_SetStep(self, 1);
         }
         break;
     case 1:
-        if (SuccessGameOver_PlayPictures(arg0)) {
+        if (SuccessGameOver_PlayPictures(self)) {
             Sound_Post(0x409);
-            SuccessGameOver_SetStep(arg0, 2);
+            SuccessGameOver_SetStep(self, 2);
         }
         break;
     case 2:
         if (SuccessGameOver_IsFadeOutDone()) {
-            SuccessGameOver_SetStep(arg0, 3);
+            SuccessGameOver_SetStep(self, 3);
         }
         break;
     case 3:
-        SuccessGameOver_SetStep(arg0, 4);
+        SuccessGameOver_SetStep(self, 4);
         break;
     case 4:
-        SuccessGameOver_SetStep(arg0, 5);
+        SuccessGameOver_SetStep(self, 5);
         break;
     case 5:
         return 1;
@@ -709,14 +709,14 @@ void *SuccessCharMake_Destroy(void *arg0, int arg1) {
 }
 
 /* Forgets the player's model when it closes. */
-void SuccessCharMake_ForgetChild(void *arg0, void *arg1) {
+void SuccessCharMake_ForgetChild(SuccessCharMake *self, void *arg1) {
     extern void *Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (Task_GetCaller() == ((SuccessCharMake *)arg0)->unk60) {
-            ((SuccessCharMake *)arg0)->unk60 = 0;
+        if (Task_GetCaller() == self->unk60) {
+            self->unk60 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -760,6 +760,7 @@ s32 SuccessCharMake_LoadFiles(void *arg0) {
 
 /* Builds the screen with the player's model and starts bringing it in. */
 s32 SuccessCharMake_StartEntry(void *arg0) {
+    SuccessCharMake *self = (SuccessCharMake *)arg0;
     extern void SuccessCharMake_Build(void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
     extern const s32 lbl_1_rodata_14E18[];
@@ -767,20 +768,21 @@ s32 SuccessCharMake_StartEntry(void *arg0) {
     if (FileList_IsLoaded(((u8 *)lbl_1_rodata_14E18)) == 0) {
         return 0;
     }
-    SuccessCharMake_Build(arg0);
-    ((SuccessCharMake *)arg0)->unk60 = SuccessModel_Open(arg0, ((SuccessCharMake *)arg0)->unk6C, 0, lbl_1_bss_BA58);
-    SuccessCharMake_Slide(arg0, 1);
+    SuccessCharMake_Build(self);
+    self->unk60 = SuccessModel_Open(self, self->unk6C, 0, lbl_1_bss_BA58);
+    SuccessCharMake_Slide(self, 1);
     return 1;
 }
 
 /* Waits until the model is ready and the screen has come in. */
 s32 SuccessCharMake_WaitEntry(void *arg0) {
+    SuccessCharMake *self = (SuccessCharMake *)arg0;
     extern s32 SuccessModel_IsReady(void *);
     extern u32 SuccessCharMake_Slide(void *, s32);
-    if (((SuccessCharMake *)arg0)->unk60 != 0 && SuccessModel_IsReady(((SuccessCharMake *)arg0)->unk60) == 0) {
+    if (self->unk60 != 0 && SuccessModel_IsReady(self->unk60) == 0) {
         return 0;
     }
-    if (SuccessCharMake_Slide(arg0, 0) == 1) {
+    if (SuccessCharMake_Slide(self, 0) == 1) {
         return 0;
     }
     return 1;
@@ -823,14 +825,15 @@ s32 SuccessCharMake_WaitExit(void *arg0) {
 
 /* Closes the screen and chooses the next phase: the story, or back to the start. */
 s32 SuccessCharMake_Close(void *arg0) {
+    SuccessCharMake *self = (SuccessCharMake *)arg0;
     extern s32 gSuccessPhase;
     s32 v;
-    if (((SuccessCharMake *)arg0)->unk24A > 0 && Fade_IsRunning() != 0) {
+    if (self->unk24A > 0 && Fade_IsRunning() != 0) {
         return 0;
     }
-    fn_800224D4(arg0, 1);
+    fn_800224D4(self, 1);
     v = 9;
-    if (((SuccessCharMake *)arg0)->unk24A > 0) {
+    if (self->unk24A > 0) {
         v = 0xC;
     }
     gSuccessPhase = v;

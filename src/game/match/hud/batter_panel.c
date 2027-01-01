@@ -359,31 +359,32 @@ extern u32 lbl_1_bss_78A0;
 #pragma opt_common_subs off
 /* Keeps the batter's panel hidden until a new batter comes up or the game is paused. */
 extern "C" void BatterPanel_UpdateHidden(void *arg0) {
+    BatterPanel *self = (BatterPanel *)arg0;
     struct Flags { u32 a : 24; u32 b : 1; u32 c : 7; };
     Flags *flags = (Flags *)Match_GetRules();
     if (flags->b) {
         s32 changed = 0;
-        ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-        ((BatterPanel *)arg0)->unk6B4 = *(u32 *)(gMatch + 0x19F10);
-        if (lbl_1_bss_78A0 != ((BatterPanel *)arg0)->unk6B4) {
+        ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(0);
+        self->unk6B4 = *(u32 *)(gMatch + 0x19F10);
+        if (lbl_1_bss_78A0 != self->unk6B4) {
             changed = 1;
         }
         if (changed) {
-            ((BatterPanel *)arg0)->unk68C = 0.0f;
-            lbl_1_bss_78A0 = ((BatterPanel *)arg0)->unk6B4;
-            if (*((u8 *)arg0 + 0x6B0) != 0) {
-                *((u8 *)arg0 + 0x6B0) = 0;
-                StepState_Set((char *)arg0 + 0x680, 2);
+            self->unk68C = 0.0f;
+            lbl_1_bss_78A0 = self->unk6B4;
+            if (*((u8 *)self + 0x6B0) != 0) {
+                *((u8 *)self + 0x6B0) = 0;
+                StepState_Set((char *)self + 0x680, 2);
             } else {
-                StepState_Set((char *)arg0 + 0x680, 1);
+                StepState_Set((char *)self + 0x680, 1);
             }
         } else {
-            *((u8 *)arg0 + 0x6B0) = 0;
+            *((u8 *)self + 0x6B0) = 0;
         }
     }
     if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
-        SlideGroup_Reset((char *)arg0 + 0x690);
-        StepState_Set((char *)arg0 + 0x680, 1);
+        SlideGroup_Reset((char *)self + 0x690);
+        StepState_Set((char *)self + 0x680, 1);
     }
 }
 #pragma opt_common_subs reset
@@ -432,21 +433,22 @@ void StepState_GoToNextPart(s32 *arg0) {
 #pragma opt_common_subs off
 /* Keeps the batter's panel in sight for two seconds, then sends it away; a pause stops the count. */
 extern "C" void BatterPanel_UpdateShown(void *arg0) {
+    BatterPanel *self = (BatterPanel *)arg0;
     struct Flags { u32 a : 24; u32 b : 1; u32 c : 7; };
     Flags *flags = (Flags *)Match_GetRules();
     if (flags->b) {
-        ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
+        ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(1);
         if (gAtBat[0x37568] <= 6) {
             return;
         }
-        ((BatterPanel *)arg0)->unk68C += 1.0f;
-        if (((BatterPanel *)arg0)->unk68C > 120.0f) {
-            StepState_Set((char *)arg0 + 0x680, 3);
+        self->unk68C += 1.0f;
+        if (self->unk68C > 120.0f) {
+            StepState_Set((char *)self + 0x680, 3);
         }
     }
     if (((MatchState *)gMatch)->unk22 != 0) {
-        SlideGroup_Reset((char *)arg0 + 0x690);
-        StepState_Set((char *)arg0 + 0x680, 4);
+        SlideGroup_Reset((char *)self + 0x690);
+        StepState_Set((char *)self + 0x680, 4);
     }
 }
 

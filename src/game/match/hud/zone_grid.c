@@ -1190,14 +1190,14 @@ extern "C" void ZoneGrid_Show(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Tells whether the board was closed with OK. */
-int ZoneGrid_IsAccepted(u8 *arg0) {
-    return ((ZoneGrid *)arg0)->unkB30 == 1;
+int ZoneGrid_IsAccepted(ZoneGrid *self) {
+    return self->unkB30 == 1;
 }
 
 void fn_1_71E7C(void *p, s32 v) { *(s32 *)((u8 *)p + 0xb2c) = v; }
 
 /* Tells whether the board was left with B. */
-s32 ZoneGrid_IsCancelled(void *p) { return ((ZoneGrid *)p)->unkB30 == 2; }
+s32 ZoneGrid_IsCancelled(ZoneGrid *self) { return self->unkB30 == 2; }
 
 int fn_1_71E98(u8 *arg0) {
     return *(s32 *)(arg0 + 0xB30) == 1;

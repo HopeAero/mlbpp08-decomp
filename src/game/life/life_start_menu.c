@@ -67,8 +67,8 @@ static inline s32 getStat4D63C0(s32 mode, s32 idx) {
     return mode == 3 ? b : 0;
 }
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
@@ -129,7 +129,7 @@ extern void Pane_SetPos(void *, void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -902,22 +902,22 @@ extern s32 Scene_GetPrevious(void *);
 extern s32 Scene_HasCursor(void *, s32);
 extern s32 Scene_LoadCursor(void *, s32, s32);
 /* Prepares the first menu of MLB Life by what is saved and by the screen it comes from. */
-void LifeStartMenu_Init(u8 *arg0) {
+void LifeStartMenu_Init(LifeStartMenu *self) {
     s32 id;
-    SeasonScreen_Init(arg0);
+    SeasonScreen_Init((u8 *)self);
     id = Scene_GetPrevious(Scene_GetManager());
     if (id == 0x141 || id == 0x14B || id == 0x140) {
-        ((LifeStartMenu *)arg0)->unk2B9C = 0;
+        self->unk2B9C = 0;
     } else {
-        ((LifeStartMenu *)arg0)->unk2B9C = 1;
+        self->unk2B9C = 1;
     }
-    ((LifeStartMenu *)arg0)->unk2B9D = 0;
-    ((LifeStartMenu *)arg0)->unk2B9E = 0;
+    self->unk2B9D = 0;
+    self->unk2B9E = 0;
     if (LifeCareerCheck_HasCareer() != 0) {
-        ((LifeStartMenu *)arg0)->unk2B9D = 1;
+        self->unk2B9D = 1;
     }
     if (LifePastCheck_HasPlayers() != 0) {
-        ((LifeStartMenu *)arg0)->unk2B9E = 1;
+        self->unk2B9E = 1;
     }
     Life_ClearNewPlayer();
     if (Scene_HasCursor(Scene_GetManager(), 0x14F) != 0) {
@@ -1022,18 +1022,19 @@ void LifeStartMenu_Build(void *arg0) {
 #pragma cplusplus on
 /* Handles the first menu, or waits while its buttons come in. */
 extern "C" void LifeStartMenu_Update(u8 *arg0) {
-    Screen_Update(arg0);
-    if (((LifeStartMenu *)arg0)->unk2B98 == 0) {
-        (*(Unk4DB3B8 **)(arg0 + 0x2CD0))->vf10(1);
-        LifeStartMenu_UpdateInput(arg0);
-    } else if (((LifeStartMenu *)arg0)->unk2B98 == 1) {
-        (*(Unk4DB3B8 **)(arg0 + 0x2CD0))->vf10(0);
-        LifeStartMenu_UpdateSlide(arg0, ((LifeStartMenu *)arg0)->unk2B9C);
+    LifeStartMenu *self = (LifeStartMenu *)arg0;
+    Screen_Update((u8 *)self);
+    if (self->unk2B98 == 0) {
+        (*(Unk4DB3B8 **)((u8 *)self + 0x2CD0))->vf10(1);
+        LifeStartMenu_UpdateInput((u8 *)self);
+    } else if (self->unk2B98 == 1) {
+        (*(Unk4DB3B8 **)((u8 *)self + 0x2CD0))->vf10(0);
+        LifeStartMenu_UpdateSlide((u8 *)self, self->unk2B9C);
     }
 }
 #pragma cplusplus reset
 
-void LifeStartMenu_BuildBackground(void *);
+void LifeStartMenu_BuildBackground(LifeStartMenu *);
 extern void LifeStartMenu_BuildCursor(void *);
 extern void LifeStartMenu_BuildPanels(void *);
 extern void LifeStartMenu_BuildMark(void *);
@@ -1070,9 +1071,9 @@ void LifeStartMenu_BuildParts(void *arg0) {
 }
 
 /* Puts the background picture of the first menu. */
-void LifeStartMenu_BuildBackground(void *arg0) {
-    ((LifeStartMenu *)arg0)->empty = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1));
-    Picture_Load(((LifeStartMenu *)arg0)->empty, titleIds4DB678[0], lbl_1_data_140FB8);
+void LifeStartMenu_BuildBackground(LifeStartMenu *self) {
+    self->empty = Picture_AddEmpty((void *)Screen_GetLayer(self, 1));
+    Picture_Load(self->empty, titleIds4DB678[0], lbl_1_data_140FB8);
 }
 
 #pragma cplusplus on
@@ -1426,26 +1427,27 @@ extern "C" void LifeStartMenu_PlaceMark(u8 *arg0) {
 
 /* Writes what the chosen button does. */
 extern "C" void LifeStartMenu_ShowHelp(u8 *arg0) {
-    switch (ListCursor_GetIndex(arg0 + 0x2BA4)) {
+    LifeStartMenu *self = (LifeStartMenu *)arg0;
+    switch (ListCursor_GetIndex((u8 *)self + 0x2BA4)) {
     case 0:
-        if (((LifeStartMenu *)arg0)->unk2B9C != 0) {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 0), 0);
+        if (self->unk2B9C != 0) {
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 0), 0);
         } else {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 3), 0);
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 3), 0);
         }
         break;
     case 1:
-        if (((LifeStartMenu *)arg0)->unk2B9C != 0) {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 1), 0);
+        if (self->unk2B9C != 0) {
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 1), 0);
         } else {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 4), 0);
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 4), 0);
         }
         break;
     case 2:
-        if (((LifeStartMenu *)arg0)->unk2B9C != 0) {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 2), 0);
+        if (self->unk2B9C != 0) {
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 2), 0);
         } else {
-            LifeTextFrame_SetLine(((LifeStartMenu *)arg0)->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 5), 0);
+            LifeTextFrame_SetLine(self->unk2BA0, ((void *(*)(s32, s32))LifeText_Get)(0x1A, 5), 0);
         }
         break;
     }

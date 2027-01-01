@@ -417,37 +417,37 @@ extern void *lbl_1_data_149D68[];
 const u32 resources570[2] = { 0x93C, 0 };
 void WeeklyAwardsMenu_FillWeeks(void *);
 
-void *WeeklyAwardsMenu_Create(void *arg0) {
-    SeasonScreen_Create(arg0);
-    ((WeeklyAwardsMenu *)arg0)->vtable = lbl_1_data_149D68;
-    ((WeeklyAwardsMenu *)arg0)->unk2B98 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2B9C = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BA0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BA4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BA8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BAC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BB0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BB4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BB8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BBC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BC0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BC4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BC8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BCC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BD0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BD4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BD8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BDC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BE0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BE4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BE8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BEC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BF0 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BF4 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BF8 = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2BFC = 0;
-    ((WeeklyAwardsMenu *)arg0)->unk2C00 = 0;
-    return arg0;
+void *WeeklyAwardsMenu_Create(WeeklyAwardsMenu *self) {
+    SeasonScreen_Create(self);
+    self->vtable = lbl_1_data_149D68;
+    self->unk2B98 = 0;
+    self->unk2B9C = 0;
+    self->unk2BA0 = 0;
+    self->unk2BA4 = 0;
+    self->unk2BA8 = 0;
+    self->unk2BAC = 0;
+    self->unk2BB0 = 0;
+    self->unk2BB4 = 0;
+    self->unk2BB8 = 0;
+    self->unk2BBC = 0;
+    self->unk2BC0 = 0;
+    self->unk2BC4 = 0;
+    self->unk2BC8 = 0;
+    self->unk2BCC = 0;
+    self->unk2BD0 = 0;
+    self->unk2BD4 = 0;
+    self->unk2BD8 = 0;
+    self->unk2BDC = 0;
+    self->unk2BE0 = 0;
+    self->unk2BE4 = 0;
+    self->unk2BE8 = 0;
+    self->unk2BEC = 0;
+    self->unk2BF0 = 0;
+    self->unk2BF4 = 0;
+    self->unk2BF8 = 0;
+    self->unk2BFC = 0;
+    self->unk2C00 = 0;
+    return self;
 }
 
 s32 WeeklyAwardsMenu_Destroy(s32 arg0, int arg1) {
@@ -458,7 +458,7 @@ s32 WeeklyAwardsMenu_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-void *WeeklyAwardsMenu_Create(void *);
+void *WeeklyAwardsMenu_Create(WeeklyAwardsMenu *);
 void *WeeklyAwardsMenu_New(void *arg0) {
     void *p = Memory_New(0x2C10);
     if (p != 0) {

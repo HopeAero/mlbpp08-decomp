@@ -67,8 +67,8 @@ extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
-static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
+static inline int fn670C34_v3C(VObj670C34 *self) { return self->vf3C(); }
+static inline int fn670C34_v4C(VObj670C34 *self) { return self->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct Ptr68105CA { Del68105CA *p; inline ~Ptr68105CA() { if (p != 0) delete p; } };
@@ -143,7 +143,7 @@ typedef void (Obj6813::*Obj6813Fn)();
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 void SeasonFieldViewMenu_SetPracticeStep(void *, s32);
-u8 SeasonPracticeMenu_IsKindOpen(u8 *);
+u8 SeasonPracticeMenu_IsKindOpen(SeasonPracticeMenu *);
 void SeasonFieldViewMenu_SavePractice(void *);
 void SeasonFieldViewMenu_FillPracticeRoster(void *);
 void SeasonPracticeBoard_Reset(void *);
@@ -592,8 +592,8 @@ extern "C" s32 Input_IsRightPressed(s32);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
-static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
+static inline void v40658E98(V658E98 *self, f32 a) { self->v40(a); }
+static inline void v44658E98(V658E98 *self, f32 a) { self->v44(a); }
 #pragma cplusplus reset
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
@@ -804,10 +804,11 @@ extern int SeasonPracticeUniform_IsIdle(void *);
 extern void Screen_WaitFiles(void *);
 /* Clears the practice selection flags when the screen opens. */
 void SeasonFieldViewMenu_InitSelectionFlags(u8 *arg0) {
-    ((SeasonFieldViewMenu *)arg0)->unk0 = 0;
-    ((SeasonFieldViewMenu *)arg0)->unk1 = 0;
-    ((SeasonFieldViewMenu *)arg0)->unk2 = 0;
-    ((SeasonFieldViewMenu *)arg0)->unk3 = 0;
+    SeasonFieldViewMenu *self = (SeasonFieldViewMenu *)arg0;
+    self->unk0 = 0;
+    self->unk1 = 0;
+    self->unk2 = 0;
+    self->unk3 = 0;
 }
 
 /* Cleans up the Season field display. */
@@ -1102,15 +1103,15 @@ extern "C" void SeasonFieldViewMenu_HandlePracticeOptions(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Moves from the field options to the player selection list. */
-void SeasonFieldViewMenu_OpenPlayerSelection(u8 *arg0) {
-    if (SeasonPracticePlayerCard_IsSliding(((SeasonFieldViewMenu *)arg0)->unk2BDC) == 0) {
-        SeasonPracticeBoard_SetCursorVisible((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 1);
-        SeasonPracticeBoard_ReleaseCursor((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8);
-        SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8);
+void SeasonFieldViewMenu_OpenPlayerSelection(SeasonFieldViewMenu *self) {
+    if (SeasonPracticePlayerCard_IsSliding(self->unk2BDC) == 0) {
+        SeasonPracticeBoard_SetCursorVisible((void *)self->unk2BD8, 1);
+        SeasonPracticeBoard_ReleaseCursor((void *)self->unk2BD8);
+        SeasonFieldViewOptionsHolder_Get((u8 *)self + 0x2BC8);
         SeasonPracticeKindGrid_FreezeCursor();
-        SeasonPracticeBoard_SetCursorVisible((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 1);
-        SeasonPracticeBoard_SetScrolling((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 1);
-        SeasonFieldViewMenu_SetPracticeStep(arg0, 3);
+        SeasonPracticeBoard_SetCursorVisible((void *)self->unk2BD8, 1);
+        SeasonPracticeBoard_SetScrolling((void *)self->unk2BD8, 1);
+        SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 3);
     }
 }
 
@@ -1131,7 +1132,7 @@ extern "C" void SeasonFieldViewMenu_ReturnToFieldOptions(u8 *arg0) {
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
+static inline s32 vt6601C0(V6601C0 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -1263,9 +1264,10 @@ tail:
 
 /* Clears the practice selection’s transient flags. */
 void SeasonFieldViewMenu_ResetPlayerSelectionFlags(u8 *arg0) {
-    ((SeasonFieldViewMenu *)arg0)->unk0 = 0;
-    ((SeasonFieldViewMenu *)arg0)->unk1 = 0;
-    ((SeasonFieldViewMenu *)arg0)->unk2 = 0;
+    SeasonFieldViewMenu *self = (SeasonFieldViewMenu *)arg0;
+    self->unk0 = 0;
+    self->unk1 = 0;
+    self->unk2 = 0;
 }
 
 /* Checks whether the practice display reports an available target count. */
@@ -1371,8 +1373,8 @@ extern "C" void SeasonFieldViewMenu_ClosePlayerPracticeOptions(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-u8 SeasonPracticeMenu_IsKindOpen(u8 *arg0) {
-    return ((SeasonPracticeMenu *)arg0)->unk1E1;
+u8 SeasonPracticeMenu_IsKindOpen(SeasonPracticeMenu *self) {
+    return self->unk1E1;
 }
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -1467,13 +1469,13 @@ void SeasonFieldViewMenu_HandlePlayerPracticeOptions(u8 *self) {
 #pragma inline_depth(smart)
 
 /* Returns to the main field options once the detail view has closed. */
-void SeasonFieldViewMenu_FinishPracticeViewExit(u8 *arg0) {
-    if (SeasonPracticePlayerCard_IsSliding(((SeasonFieldViewMenu *)arg0)->unk2BDC) == 0) {
-        SeasonFieldViewOptionsHolder_Get(arg0 + 0x2BC8);
+void SeasonFieldViewMenu_FinishPracticeViewExit(SeasonFieldViewMenu *self) {
+    if (SeasonPracticePlayerCard_IsSliding(self->unk2BDC) == 0) {
+        SeasonFieldViewOptionsHolder_Get((u8 *)self + 0x2BC8);
         SeasonPracticeKindGrid_RestoreMasks();
-        SeasonPracticeBoard_SetCursorVisible((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 0);
-        SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 4);
-        SeasonFieldViewMenu_SetPracticeStep(arg0, 0);
+        SeasonPracticeBoard_SetCursorVisible((void *)self->unk2BD8, 0);
+        SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get((u8 *)self + 0x2BD0), 4);
+        SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 0);
     }
 }
 
@@ -1483,23 +1485,23 @@ s32 SeasonPracticeBoard_JoinSelected(void *);
 int SeasonFieldViewStatusHolder_Get();
 int SeasonFieldViewStatus_ShowMessage();
 #pragma cplusplus on
-extern "C" void SeasonFieldViewMenu_HandlePartnerChoice(u8 *arg0) {
-    if (((VObj670C34 *)(void *)((SeasonFieldViewMenu *)arg0)->unk2BD8)->vf3C() != 0) {
+extern "C" void SeasonFieldViewMenu_HandlePartnerChoice(SeasonFieldViewMenu *self) {
+    if (((VObj670C34 *)(void *)self->unk2BD8)->vf3C() != 0) {
         return;
     }
-    if (SeasonFieldViewMenu_ShowSelectedPlayerCard(arg0) != 0) {
+    if (SeasonFieldViewMenu_ShowSelectedPlayerCard((u8 *)self) != 0) {
         return;
     }
-    fn_1_65FEAC(arg0);
-    if (SeasonPracticeBoard_HasSelectionChanged((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8) != 0) {
-        SeasonFieldViewMenu_RefreshPracticeList(arg0, 0, 0);
-        SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 0);
+    fn_1_65FEAC((u8 *)self);
+    if (SeasonPracticeBoard_HasSelectionChanged((void *)self->unk2BD8) != 0) {
+        SeasonFieldViewMenu_RefreshPracticeList((u8 *)self, 0, 0);
+        SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get((u8 *)self + 0x2BD0), 0);
     }
     if (Input_IsDeletePressed(0) != 0) {
-        ScrollList_SetInputEnabled((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 0);
-        switch (SeasonPracticeBoard_JoinSelected((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8)) {
+        ScrollList_SetInputEnabled((void *)self->unk2BD8, 0);
+        switch (SeasonPracticeBoard_JoinSelected((void *)self->unk2BD8)) {
         case 4:
-            SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 1);
+            SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get((u8 *)self + 0x2BD0), 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             break;
         case 2:
@@ -1508,33 +1510,33 @@ extern "C" void SeasonFieldViewMenu_HandlePartnerChoice(u8 *arg0) {
             return;
         case 0:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            SeasonFieldViewMenu_RefreshResetButton(arg0);
-            SeasonFieldViewMenu_SetPracticeStep(arg0, 0xA);
+            SeasonFieldViewMenu_RefreshResetButton((u8 *)self);
+            SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 0xA);
             break;
         }
     }
     if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        SeasonFieldViewMenu_SetPracticeStep(arg0, 0xA);
+        SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 0xA);
     }
 }
 #pragma cplusplus reset
 /* Switches the field list into its detail view. */
-void SeasonFieldViewMenu_StartPartnerChoice(u8 *arg0) {
-    SeasonPracticeBoard_SetPickedCursorVisible((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 1);
-    SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 0);
-    fn_1_6A7BF4((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 0);
-    SeasonFieldViewMenu_SetPracticeStep(arg0, 8);
+void SeasonFieldViewMenu_StartPartnerChoice(SeasonFieldViewMenu *self) {
+    SeasonPracticeBoard_SetPickedCursorVisible((void *)self->unk2BD8, 1);
+    SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get((u8 *)self + 0x2BD0), 0);
+    fn_1_6A7BF4((void *)self->unk2BD8, 0);
+    SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 8);
 }
 
 /* Refreshes the list and detail displays together. */
-void SeasonFieldViewMenu_EndPartnerChoice(u8 *arg0) {
-    SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get(arg0 + 0x2BD0), 4);
-    SeasonPracticeRoster_ClearPicked(((SeasonFieldViewMenu *)arg0)->unk2BD8 + 0x9DC);
-    SeasonPracticeBoard_SetRefreshEnabled((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 1);
-    SeasonFieldViewMenu_RefreshPracticeList(arg0, 0, 1);
-    fn_1_6A7BF4((void *)((SeasonFieldViewMenu *)arg0)->unk2BD8, 0);
-    SeasonFieldViewMenu_SetPracticeStep(arg0, 3);
+void SeasonFieldViewMenu_EndPartnerChoice(SeasonFieldViewMenu *self) {
+    SeasonFieldViewStatus_ShowMessage(SeasonFieldViewStatusHolder_Get((u8 *)self + 0x2BD0), 4);
+    SeasonPracticeRoster_ClearPicked(self->unk2BD8 + 0x9DC);
+    SeasonPracticeBoard_SetRefreshEnabled((void *)self->unk2BD8, 1);
+    SeasonFieldViewMenu_RefreshPracticeList((u8 *)self, 0, 1);
+    fn_1_6A7BF4((void *)self->unk2BD8, 0);
+    SeasonFieldViewMenu_SetPracticeStep((u8 *)self, 3);
 }
 
 /* Resets the current practice detail before switching options. */
@@ -1885,8 +1887,8 @@ s32 SeasonSceneQueue_QueueOfficeIntroduction(void *);
 typedef struct { s32 a, b, c; } T661980;
 extern void *lbl_1_data_15A710[];
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
-static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
+static inline void vC0661980(W661980 *self, s32 a) { self->fC0(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 void SeasonRosterCheckMenu_QueueOpeningMessages(void *arg0) {

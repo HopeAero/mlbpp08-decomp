@@ -840,22 +840,22 @@ extern "C" void *LifePositionPanel_Destroy(void *arg0, s32 arg1)
 }
 
 /* Frees what the panel of the position made. */
-extern "C" void LifePositionPanel_Release(void *arg0) {
-    Unk4C0ACC *p = *(Unk4C0ACC **)((u8 *)arg0 + 0x134);
+extern "C" void LifePositionPanel_Release(LifePositionPanel *self) {
+    Unk4C0ACC *p = *(Unk4C0ACC **)((u8 *)self + 0x134);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        ((LifePositionPanel *)arg0)->unk134 = 0;
+        self->unk134 = 0;
     }
-    p = *(Unk4C0ACC **)((u8 *)arg0 + 0xB40);
+    p = *(Unk4C0ACC **)((u8 *)self + 0xB40);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        ((LifePositionPanel *)arg0)->unkB40 = 0;
+        self->unkB40 = 0;
     }
-    LifeInputPanel_Release((Unk4C0398 *)arg0);
+    LifeInputPanel_Release((Unk4C0398 *)self);
 }
 
 #pragma cplusplus reset

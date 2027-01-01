@@ -428,29 +428,29 @@ s32 CitizensBankPark_GetHomeRunShow(void *arg0) {
 
 #pragma cplusplus on
 /* Starts, moves and ends the show of Citizens Bank Park (Philadelphia) for a home run: the big bell that swings. */
-extern "C" void CitizensBankPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
+extern "C" void CitizensBankPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
     u8 *p;
     s32 i;
     u8 *obj;
-    if (arg1 == 1 && arg0[0x86C] != 0) {
-        CitizensBankPark_SwingBell(arg0);
+    if (arg1 == 1 && ((u8 *)self)[0x86C] != 0) {
+        CitizensBankPark_SwingBell((u8 *)self);
     } else if (arg1 == 0) {
-        if (((V6F6068 *)arg0)->vf6C() == 4) {
-            arg0[0x86C] = 1;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_166B40;
+        if (self->vf6C() == 4) {
+            ((u8 *)self)[0x86C] = 1;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)lbl_1_data_166B40;
         }
     } else if (arg1 == 2) {
-        if (arg0[0x86C] != 0) {
-            p = arg0;
+        if (((u8 *)self)[0x86C] != 0) {
+            p = ((u8 *)self);
             for (i = 0; i < 4; i++) {
-                obj = *(u8 **)(*(u8 **)(arg0 + 0x5F0) + *(s32 *)(p + 0x840) * 4);
+                obj = *(u8 **)(*(u8 **)((u8 *)self + 0x5F0) + *(s32 *)(p + 0x840) * 4);
                 Angle_WrapVec3(obj + 0x50);
                 Node3D_SetChanged(obj, 1);
                 p += 8;
             }
-            *(s32 *)(arg0 + 0x868) = 0;
-            arg0[0x86C] = 0;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)__ptmf_null;
+            *(s32 *)((u8 *)self + 0x868) = 0;
+            ((u8 *)self)[0x86C] = 0;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)__ptmf_null;
         }
     }
 }

@@ -495,7 +495,7 @@ void *SearchChoiceNodeList_Init(void *arg0) {
     return arg0;
 }
 
-int SearchChoiceNodeList_Clear(void *);
+int SearchChoiceNodeList_Clear(SearchChoiceNodeList *);
 void *SearchChoiceNodeList_DestroyBlock(void *, s32);
 void *SearchChoiceNodeList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -542,24 +542,25 @@ class VObj5A0514 {
 public:
     virtual void vf08(int);
 };
-extern "C" int SearchChoiceNodeList_Clear(void *arg0) {
+extern "C" int SearchChoiceNodeList_Clear(SearchChoiceNodeList *self) {
     VObj5A0514 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj5A0514 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VObj5A0514 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((SearchChoiceNodeList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((SearchChoiceNodeList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((SearchChoiceNodeList *)arg0)->unk4 = 0;
-    ((SearchChoiceNodeList *)arg0)->unk8 = 1;
-    ((SearchChoiceNodeList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
 int SearchChoiceNodeList_AddBlock(void *arg0) {
+    SearchChoiceNodeList *self = (SearchChoiceNodeList *)arg0;
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = SearchChoiceNodeList_InitBlock(node);
@@ -567,21 +568,22 @@ int SearchChoiceNodeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((SearchChoiceNodeList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((SearchChoiceNodeList *)arg0)->unk18 + 4) = node;
-    ((SearchChoiceNodeList *)arg0)->unk18 = node;
-    ((SearchChoiceNodeList *)arg0)->unk8 += 1;
-    ((SearchChoiceNodeList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_14DAD8[];
 void *SearchChoiceNodeList_InitBlock(void *arg0) {
-    ((SearchChoiceNodeList *)arg0)->vtable = ((u32 *)lbl_1_data_14DAD8);
-    ((SearchChoiceNodeList *)arg0)->unk8 = (s32)arg0;
-    ((SearchChoiceNodeList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    SearchChoiceNodeList *self = (SearchChoiceNodeList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14DAD8);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 #pragma cplusplus on
 class VObj5A0638 {

@@ -53,7 +53,7 @@ static inline s32 get49C420(s32 *p) { return p[3]; }
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern void *lbl_1_data_13D018[];
 extern void *LifeProfileFrame_Create(void *);
-extern void LifeProfileFrame_BuildPanel(void *);
+extern void LifeProfileFrame_BuildPanel(LifeProfileFrame *);
 extern void LifeProfileFrame_BuildPicture(void *);
 extern void LifeProfileFrame_BuildData(void *);
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -327,7 +327,7 @@ extern "C" void *LifeProfileFrame_Destroy(void *arg0, s32 arg1) {
 #pragma opt_common_subs reset
 
 #pragma cplusplus on
-extern "C" void LifeProfileFrame_BuildPanel(void *arg0) {
+extern "C" void LifeProfileFrame_BuildPanel(LifeProfileFrame *self) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *obj;
@@ -336,12 +336,12 @@ extern "C" void LifeProfileFrame_BuildPanel(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, layoutPack_49D90C, framePlace_49D90C[0]);
     Layout_LoadPoint(b, layoutPack_49D90C, framePlace_49D90C[1]);
-    obj = Screen_CreatePanel(arg0, 0);
-    ((LifeProfileFrame *)arg0)->unkDC = obj;
+    obj = Screen_CreatePanel(self, 0);
+    self->unkDC = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj49D7B0 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(((LifeProfileFrame *)arg0)->unkDC, a);
-    M2C_FIELD(arg0, VObj49D7B0 **, 0xDC)->vf10(1);
+    M2C_FIELD(self, VObj49D7B0 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(self->unkDC, a);
+    M2C_FIELD(self, VObj49D7B0 **, 0xDC)->vf10(1);
 }
 
 #pragma cplusplus on

@@ -246,7 +246,7 @@ void *LifeAwardLineList_Init(void *arg0) {
     return arg0;
 }
 
-int LifeAwardLineList_Clear(void *);
+int LifeAwardLineList_Clear(LifeAwardLineList *);
 void *LifeAwardLineList_DestroyBlock(void *, s32);
 void *LifeAwardLineList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -292,24 +292,25 @@ s32 *LifeAwardLineList_FindEntry(void *arg0, u32 arg1) {
 int LifeAwardLineList_ReadCount(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
-extern "C" int LifeAwardLineList_Clear(void *arg0) {
+extern "C" int LifeAwardLineList_Clear(LifeAwardLineList *self) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(fn_1_4071D8_cls **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeAwardLineList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeAwardLineList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((LifeAwardLineList *)arg0)->unk4 = 0;
-    ((LifeAwardLineList *)arg0)->unk8 = 1;
-    ((LifeAwardLineList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
 int LifeAwardLineList_AddBlock(void *arg0) {
+    LifeAwardLineList *self = (LifeAwardLineList *)arg0;
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = LifeAwardLineList_InitBlock(node);
@@ -317,21 +318,22 @@ int LifeAwardLineList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((LifeAwardLineList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((LifeAwardLineList *)arg0)->unk18 + 4) = node;
-    ((LifeAwardLineList *)arg0)->unk18 = node;
-    ((LifeAwardLineList *)arg0)->unk8 += 1;
-    ((LifeAwardLineList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13AEE8[];
 void *LifeAwardLineList_InitBlock(void *arg0) {
-    ((LifeAwardLineList *)arg0)->vtable = ((u32 *)lbl_1_data_13AEE8);
-    ((LifeAwardLineList *)arg0)->unk8 = (s32)arg0;
-    ((LifeAwardLineList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    LifeAwardLineList *self = (LifeAwardLineList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_13AEE8);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

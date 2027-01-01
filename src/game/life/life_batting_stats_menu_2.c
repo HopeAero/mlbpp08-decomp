@@ -95,7 +95,7 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 #pragma opt_common_subs off
 #pragma fp_contract off
 #pragma ppc_iro_level 0
-extern void LifeBattingStatsMenu_BuildStep(u8 *arg0);
+extern void LifeBattingStatsMenu_BuildStep(LifeBattingStatsMenu *);
 extern void *LifeBattingStatsMenu_Destroy(void *arg0, s32 arg1);
 extern void LifeBattingStatsMenu_EndEnter(u8 *arg0);
 extern void LifeBattingStatsMenu_OnLeave(u8 *arg0);
@@ -182,8 +182,8 @@ void LifeBattingStatsMenu_RequestFiles(void *arg0) {
 extern s32 Scene_GetPrevious(void);
 extern void LifeBattingStatsMenu_Build(void *);
 /* Builds the screen of batting statistics when its files are in. */
-void LifeBattingStatsMenu_BuildStep(u8 *arg0) {
-    SeasonScreen_Build(arg0);
+void LifeBattingStatsMenu_BuildStep(LifeBattingStatsMenu *self) {
+    SeasonScreen_Build((u8 *)self);
     if (Life_IsPitcher() != 0) {
         lbl_1_bss_1D5A8[0] = LifePitchingStatsMenu_GetReturnScene();
     } else {
@@ -192,12 +192,12 @@ void LifeBattingStatsMenu_BuildStep(u8 *arg0) {
         v = Scene_GetPrevious();
         if ((u32)(v - 0x15E) > 2) {
             lbl_1_bss_1D5A8[0] = (void *)v;
-            ((LifeBattingStatsMenu *)arg0)->unk30B0 = 1;
+            self->unk30B0 = 1;
         }
     }
-    Screen_AddTitle(arg0, 0xF67, 0x40021D0C);
-    LifeBattingStatsMenu_Build(arg0);
-    Screen_SetState(arg0, 5);
+    Screen_AddTitle((u8 *)self, 0xF67, 0x40021D0C);
+    LifeBattingStatsMenu_Build((u8 *)self);
+    Screen_SetState((u8 *)self, 5);
 }
 #pragma cplusplus on
 extern "C" void LifeBattingStatsMenu_PlaceCursor(u8 *arg0);
@@ -269,9 +269,9 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
 #pragma push
 #pragma cplusplus  on
 static inline void v10426C10(void *p, s32 a) { ((V426C10 *)p)->v10(a); }
-static inline void v1C426C10(void *p, s32 a) { ((V426C10 *)p)->v1C(a); }
-static inline void v28426C10(void *p, const f32 *v) { ((V426C10 *)p)->v28(v[0], v[1]); }
-static inline void v2C426C10(void *p, u8 a) { ((V426C10 *)p)->v2C(a); }
+static inline void v1C426C10(V426C10 *self, s32 a) { self->v1C(a); }
+static inline void v28426C10(V426C10 *self, const f32 *v) { self->v28(v[0], v[1]); }
+static inline void v2C426C10(V426C10 *self, u8 a) { self->v2C(a); }
 #pragma cplusplus off
 #pragma opt_common_subs off
 #pragma fp_contract off
@@ -395,8 +395,9 @@ void LifeBattingStatsMenu_Build(void * self_) {
 
 /* Puts the cursor of the screen of batting statistics on the chosen option. */
 void LifeBattingStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = ((LifeBattingStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(((LifeBattingStatsMenu *)arg0)->unk3084, ((LifeBattingStatsMenu *)arg0)->unk3090 + ofs, ((LifeBattingStatsMenu *)arg0)->unk3094);
+    LifeBattingStatsMenu *self = (LifeBattingStatsMenu *)arg0;
+    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex((u8 *)self + 0x30B4);
+    Pane_SetPosXY(self->unk3084, self->unk3090 + ofs, self->unk3094);
 }
 
 extern void* lbl_1_bss_1D5A8[];

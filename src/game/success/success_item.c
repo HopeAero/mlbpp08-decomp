@@ -166,8 +166,8 @@ extern "C" void SuccessEquipList_DrawCursor(u8 *arg0);
 extern "C" void SuccessEquipList_Release(void *arg0);
 extern "C" void SuccessEquipList_Update(MenuStateObj *arg0);
 extern "C" void* SuccessEquipMenu_Destroy(void* arg0, int arg1);
-extern "C" void SuccessEquipMenu_DrawCursor(u8 *arg0);
-extern "C" void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1);
+extern "C" void SuccessEquipMenu_DrawCursor(SuccessEquipMenu *);
+extern "C" void SuccessEquipMenu_ForgetChild(SuccessEquipMenu *, void *arg1);
 extern "C" void SuccessEquipMenu_Release(void);
 extern "C" void SuccessEquipMenu_Update(void *arg0);
 extern "C" void SuccessWindow_BlinkCursor(void *);
@@ -1452,14 +1452,14 @@ void* SuccessEquipMenu_Destroy(void* arg0, int arg1) {
 }
 
 /* Notes that the list of gear it had opened is gone. */
-void SuccessEquipMenu_ForgetChild(void *arg0, void *arg1) {
+void SuccessEquipMenu_ForgetChild(SuccessEquipMenu *self, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == ((SuccessEquipMenu *)arg0)->unk60) {
-            ((SuccessEquipMenu *)arg0)->unk60 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == self->unk60) {
+            self->unk60 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -1634,10 +1634,10 @@ extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
 }
 
 /* Opens the list of the chosen kind of gear and waits until it closes. */
-extern "C" s32 SuccessEquipMenu_UpdateList(u8 *arg0) {
-    if ((s8)((SuccessEquipMenu *)arg0)->unk65 == 0) {
-        ((SuccessEquipMenu *)arg0)->unk60 = SuccessEquipList_Open(arg0, ((SuccessEquipMenu *)arg0)->unk5C, 0, ((SuccessEquipMenu *)arg0)->unk40);
-        ((SuccessEquipMenu *)arg0)->unk65 = ((SuccessEquipMenu *)arg0)->unk65 + 1;
+extern "C" s32 SuccessEquipMenu_UpdateList(SuccessEquipMenu *self) {
+    if ((s8)self->unk65 == 0) {
+        self->unk60 = SuccessEquipList_Open((u8 *)self, self->unk5C, 0, self->unk40);
+        self->unk65 = self->unk65 + 1;
     } else if (SuccessEquipList_Get() == 0) {
         return 1;
     }
@@ -1768,16 +1768,17 @@ extern "C" u32 SuccessEquipMenu_Slide(void *arg0, int arg1) {
 
 /* Draws the mark under the kind of gear being pointed at. */
 extern "C" void SuccessEquipMenu_DrawTab(u8 *arg0) {
-    Obj1E951 *obj = *(Obj1E951 **)(arg0 + 0x70);
+    SuccessEquipMenu *self = (SuccessEquipMenu *)arg0;
+    Obj1E951 *obj = *(Obj1E951 **)((u8 *)self + 0x70);
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(Obj1E951 **)(arg0 + 0x70) = 0;
+        *(Obj1E951 **)((u8 *)self + 0x70) = 0;
     }
-    ((SuccessEquipMenu *)arg0)->surfBuilder70 = SurfBuilder_Create(0x40);
-    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)(arg0, 1, 2, ((s8)(u8)((SuccessEquipMenu *)arg0)->unk40) * 0x58 + 0x24, 0x117);
-    Picture_SetData(((SuccessEquipMenu *)arg0)->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x70)), 1)));
+    self->surfBuilder70 = SurfBuilder_Create(0x40);
+    ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)((u8 *)self, 1, 2, ((s8)(u8)self->unk40) * 0x58 + 0x24, 0x117);
+    Picture_SetData(self->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x70)), 1)));
 }
 
 extern "C" void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -2061,17 +2062,17 @@ void SuccessEquipMenu_DrawBonus(void *arg0, s32 side, u32 kind, s32 n, s32 x, s3
 
 #pragma cplusplus on
 /* Draws the cursor of the equipment screen. */
-extern "C" void SuccessEquipMenu_DrawCursor(u8 *arg0) {
-    Obj1F01B0 *obj = *(Obj1F01B0 **)(arg0 + 0x38);
+extern "C" void SuccessEquipMenu_DrawCursor(SuccessEquipMenu *self) {
+    Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+        *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
     }
-    ((SuccessEquipMenu *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(((SuccessEquipMenu *)arg0)->surfBuilder38, 0x10F1, lbl_1_data_50174[(s8)((SuccessEquipMenu *)arg0)->unk42]);
-    Picture_SetData(((SuccessEquipMenu *)arg0)->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-    Pane_SetPosXY(((SuccessEquipMenu *)arg0)->unk3C, 28.0f, (f32)((s8)(u8)((SuccessEquipMenu *)arg0)->unk40 * 64 + 0x55));
-    (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(1);
+    self->surfBuilder38 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(self->surfBuilder38, 0x10F1, lbl_1_data_50174[(s8)self->unk42]);
+    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
+    Pane_SetPosXY(self->unk3C, 28.0f, (f32)((s8)(u8)self->unk40 * 64 + 0x55));
+    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -2197,15 +2198,16 @@ int SuccessEquipList_WaitEntry(void *arg0) {
 #pragma cplusplus on
 /* One frame of use of the list of gear. */
 extern "C" int SuccessEquipList_UpdateUse(Obj1EA *arg0) {
-    if (SuccessEquipList_ReadButtons(arg0) != 0) {
-        SuccessEquipList_Slide(arg0, -1);
-        if (((SuccessEquipList *)arg0)->unk64 == 1) {
-            ((SuccessEquipList *)arg0)->unkCE = 2;
+    SuccessEquipList *self = (SuccessEquipList *)arg0;
+    if (SuccessEquipList_ReadButtons(((Obj1EA *)self)) != 0) {
+        SuccessEquipList_Slide(((Obj1EA *)self), -1);
+        if (self->unk64 == 1) {
+            self->unkCE = 2;
         }
         return 1;
     }
-    arg0->vf28();
-    SuccessEquipList_UpdateDiscard(arg0);
+    ((Obj1EA *)self)->vf28();
+    SuccessEquipList_UpdateDiscard(((Obj1EA *)self));
     return 0;
 }
 #pragma cplusplus reset

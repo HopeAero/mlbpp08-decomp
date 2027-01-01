@@ -688,12 +688,13 @@ void Window_StartClosing(void *arg0) {
 #pragma cplusplus on
 /* Waits until the window with the question has closed. */
 extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
-    (*(VObjArg **)(arg0 + 0x470))->vf10(0);
-    ((VObjArg *)(arg0 + 0x270))->vf10(0);
-    if (fn_1_20F14(((PauseMenu *)arg0)->unk260) != 0) {
-        CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 0);
-        (*(VObjArg **)(arg0 + 0x260))->vf10(0);
-        StepState_Set(arg0 + 0x44, 1);
+    PauseMenu *self = (PauseMenu *)arg0;
+    (*(VObjArg **)((u8 *)self + 0x470))->vf10(0);
+    ((VObjArg *)((u8 *)self + 0x270))->vf10(0);
+    if (fn_1_20F14(self->unk260) != 0) {
+        CursorFrame_SetStill(self->cursorFrame, 0);
+        (*(VObjArg **)((u8 *)self + 0x260))->vf10(0);
+        StepState_Set((u8 *)self + 0x44, 1);
     }
 }
 
@@ -744,25 +745,27 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
 
 /* Waits until the window with the explanation has closed. */
 extern "C" void PauseMenu_WaitGuideClose(u8 *arg0) {
-    (*(VObjArg **)(arg0 + 0x374))->vf10(0);
-    ((VObjArg *)(arg0 + 0x380))->vf10(0);
-    if (fn_1_20F14(((PauseMenu *)arg0)->unk370) != 0) {
-        CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 0);
-        (*(VObjArg **)(arg0 + 0x370))->vf10(0);
-        StepState_Set(arg0 + 0x44, 1);
+    PauseMenu *self = (PauseMenu *)arg0;
+    (*(VObjArg **)((u8 *)self + 0x374))->vf10(0);
+    ((VObjArg *)((u8 *)self + 0x380))->vf10(0);
+    if (fn_1_20F14(self->unk370) != 0) {
+        CursorFrame_SetStill(self->cursorFrame, 0);
+        (*(VObjArg **)((u8 *)self + 0x370))->vf10(0);
+        StepState_Set((u8 *)self + 0x44, 1);
     }
 }
 #pragma cplusplus reset
 
 /* Opens the screen of the chosen option once the picture is dark. */
 void PauseMenu_OpenScreen(u8 *arg0) {
-    if (((PauseMenu *)arg0)->unk40 == 0) {
+    PauseMenu *self = (PauseMenu *)arg0;
+    if (self->unk40 == 0) {
         return;
     }
-    if (((PauseMenu *)arg0)->unk474 != 0x1A3) {
-        Scene_RequestChange(Scene_GetManager(), *(u32 *)(arg0 + 0x474));
+    if (self->unk474 != 0x1A3) {
+        Scene_RequestChange(Scene_GetManager(), *(u32 *)((u8 *)self + 0x474));
     }
-    StepState_Set(arg0 + 0x44, 9);
+    StepState_Set((u8 *)self + 0x44, 9);
 }
 
 #pragma cplusplus on
@@ -888,8 +891,9 @@ extern "C" void PauseMenu_BuildExhibition(void *arg0) {
 
 /* Sets the width and height of a window. */
 extern "C" void Window_SetSize(void *arg0, f32 arg1, f32 arg2) {
-    ((UnkC7CB0Cls *)arg0)->vf40(arg1);
-    ((UnkC7CB0Cls *)arg0)->vf44(arg2);
+    UnkC7CB0Cls *self = (UnkC7CB0Cls *)arg0;
+    self->vf40(arg1);
+    self->vf44(arg2);
 }
 
 #pragma cplusplus reset
@@ -1096,32 +1100,35 @@ extern "C" void PauseMenu_BuildRemote(void *arg0) {
 
 /* Creates the menu of the pause of Season. */
 void PauseMenu_BuildSeason(u8 *arg0) {
-    ((PauseMenu *)arg0)->layerGroup = LayerGroup_New(((PauseMenu *)arg0)->unk38, 2);
-    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)arg0, 4, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-    ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-    Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-    CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    PauseMenu *self = (PauseMenu *)arg0;
+    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 4, LayerGroup_GetLayer(self->layerGroup, 0));
+    self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+    Pane_SetRoot(self->cursorFrame, 0);
+    CursorFrame_SetKind(self->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
 }
 
 /* Creates the menu of the pause of League. */
 void PauseMenu_BuildLeague(u8 *arg0) {
-    ((PauseMenu *)arg0)->layerGroup = LayerGroup_New(((PauseMenu *)arg0)->unk38, 2);
-    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)arg0, 5, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-    ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-    Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-    CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    PauseMenu *self = (PauseMenu *)arg0;
+    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 5, LayerGroup_GetLayer(self->layerGroup, 0));
+    self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+    Pane_SetRoot(self->cursorFrame, 0);
+    CursorFrame_SetKind(self->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
 }
 
 /* Creates the menu of the pause of a League match that is only watched. */
 void PauseMenu_BuildWatchedLeague(u8 *arg0) {
-    ((PauseMenu *)arg0)->layerGroup = LayerGroup_New(((PauseMenu *)arg0)->unk38, 2);
-    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)arg0, 6, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-    ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-    Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-    CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    PauseMenu *self = (PauseMenu *)arg0;
+    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 6, LayerGroup_GetLayer(self->layerGroup, 0));
+    self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+    Pane_SetRoot(self->cursorFrame, 0);
+    CursorFrame_SetKind(self->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
 }
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1229,36 +1236,38 @@ extern "C" void PauseMenu_BuildPractice(void *arg0) {
 
 /* Creates the menu of the pause of Success: the whole team, only the own player or a special match. */
 void PauseMenu_BuildSuccess(u8 *arg0) {
-    ((PauseMenu *)arg0)->layerGroup = LayerGroup_New(((PauseMenu *)arg0)->unk38, 2);
-    if (((PauseMenu *)arg0)->unk3C == 7) {
-        PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)arg0, 7, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-        ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-        Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-        CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
-    } else if (((PauseMenu *)arg0)->unk3C == 8) {
-        PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)arg0, 8, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-        ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-        Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-        CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
-    } else if (((PauseMenu *)arg0)->unk3C == 9) {
-        PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)arg0, 9, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-        ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-        Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-        CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-        CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
+    PauseMenu *self = (PauseMenu *)arg0;
+    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    if (self->unk3C == 7) {
+        PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 7, LayerGroup_GetLayer(self->layerGroup, 0));
+        self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+        Pane_SetRoot(self->cursorFrame, 0);
+        CursorFrame_SetKind(self->cursorFrame, 1);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    } else if (self->unk3C == 8) {
+        PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 8, LayerGroup_GetLayer(self->layerGroup, 0));
+        self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+        Pane_SetRoot(self->cursorFrame, 0);
+        CursorFrame_SetKind(self->cursorFrame, 1);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
+    } else if (self->unk3C == 9) {
+        PauseMenu_BuildColumn((struct ChoiceScreenC7968 *)((u8 *)self), 9, LayerGroup_GetLayer(self->layerGroup, 0));
+        self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+        Pane_SetRoot(self->cursorFrame, 0);
+        CursorFrame_SetKind(self->cursorFrame, 1);
+        CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x52B8, 0);
     }
 }
 
 /* Creates the menu of the pause of MLB Life. */
 void PauseMenu_BuildLife(u8 *arg0) {
-    ((PauseMenu *)arg0)->layerGroup = LayerGroup_New(((PauseMenu *)arg0)->unk38, 2);
-    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)arg0, 0xc, LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0));
-    ((PauseMenu *)arg0)->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(((PauseMenu *)arg0)->layerGroup, 0), 0);
-    Pane_SetRoot(((PauseMenu *)arg0)->cursorFrame, 0);
-    CursorFrame_SetKind(((PauseMenu *)arg0)->cursorFrame, 1);
-    CursorFrame_FitPictureFromFile(((PauseMenu *)arg0)->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
+    PauseMenu *self = (PauseMenu *)arg0;
+    self->layerGroup = LayerGroup_New(self->unk38, 2);
+    PauseMenu_BuildTwoColumns((struct ChoiceScreenC7968 *)((u8 *)self), 0xc, LayerGroup_GetLayer(self->layerGroup, 0));
+    self->cursorFrame = CursorFrame_New(LayerGroup_GetLayer(self->layerGroup, 0), 0);
+    Pane_SetRoot(self->cursorFrame, 0);
+    CursorFrame_SetKind(self->cursorFrame, 1);
+    CursorFrame_FitPictureFromFile(self->cursorFrame, 0x78, 0x40050000 - 0x5324, 0);
 }
 
 /* Tells whether the side that paused is in the field, which has other options. */

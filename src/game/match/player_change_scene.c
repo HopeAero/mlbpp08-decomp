@@ -1028,11 +1028,11 @@ s32 fn_1_2AF534(s32 arg0) {
 }
 
 /* Shows the field from one side when the change is only of positions. */
-void PlayerChangeScene_ShowFieldView(u8 *arg0) {
+void PlayerChangeScene_ShowFieldView(PlayerChangeScene *self) {
     extern void *Ballpark_GetStadium(void);
     extern void PlayCamera_GetPlace(void *, void *, s32);
     extern void Camera_SetFov(void *, f32);
-    u8 *p = (u8 *)Scene_GetCamera(((PlayerChangeScene *)arg0)->unk54, 0);
+    u8 *p = (u8 *)Scene_GetCamera(self->unk54, 0);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x40, 1);
     PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, p + 0x60, 9);
     Camera_SetFov(p, 0.5f);
@@ -1120,10 +1120,10 @@ extern "C" void PlayerChangeScene_Update(void *arg0) {
 
 #pragma cplusplus on
 /* When the picture is dark, the scene of a change is over. */
-extern "C" void PlayerChangeScene_WaitFadeOut(VObjG *arg0) {
-    arg0->vf34();
+extern "C" void PlayerChangeScene_WaitFadeOut(PlayerChangeScene *self) {
+    ((VObjG *)self)->vf34();
     if (Fade_IsRunning() == 0) {
-        if (((PlayerChangeScene *)arg0)->unk1A0C == 0) {
+        if (self->unk1A0C == 0) {
             if (CommentaryTask_Get() != 0) {
                 CommentaryTask_UpdateBigMoment(CommentaryTask_Get());
                 CommentaryTask_ResetBatter(CommentaryTask_Get());
@@ -1133,7 +1133,7 @@ extern "C" void PlayerChangeScene_WaitFadeOut(VObjG *arg0) {
                 Announcer_CallNewBatter(Announcer_Get());
             }
         }
-        arg0->f38 = 7;
+        ((VObjG *)self)->f38 = 7;
     }
 }
 

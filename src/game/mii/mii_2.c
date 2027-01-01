@@ -840,8 +840,9 @@ void fn_1_DAAE8(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Leaves the tree of chosen options empty. */
 void CursorTree_Init(void *arg0) {
-    ((CursorTree *)arg0)->unk0 = 0;
-    ((CursorTree *)arg0)->unk4 = 0;
+    CursorTree *self = (CursorTree *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 s32 CursorTree_Destroy(s32 arg0, int arg1);

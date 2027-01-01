@@ -131,7 +131,7 @@ void CursorFrame_SetStill(void *, s32);
 
 #pragma dont_inline reset
 
-void *LogoTextMenu_Create(void *);
+void *LogoTextMenu_Create(LogoTextMenu *);
 void __destroy_arr(void *, void *, s32, s32);
 
 const s32 screenFiles42[9] = { 0x1F, 0x687, 0xBDD, 0x203, 0x93B, 0x21A, 0x219, 0x94A, 0 };
@@ -155,31 +155,31 @@ void *LogoTextMenu_New(void *arg0) {
 }
 
 /* Starts the Logo Text screen, where the letters of the team's logo are written. */
-void *LogoTextMenu_Create(void *arg0) {
+void *LogoTextMenu_Create(LogoTextMenu *self) {
     u32 text[2];
     u8 *src;
 
-    KeyboardScreen_Create(arg0);
-    ((LogoTextMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3E48);
-    ListCursor_Create((u8 *)arg0 + 0x2B5C);
-    PictureList_Create((u8 *)arg0 + 0x2BD0);
-    Picture_Create((u8 *)arg0 + 0x2BF0);
-    __construct_array((u8 *)arg0 + 0x2D10, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create((u8 *)arg0 + 0x2F10);
-    Picture_Create((u8 *)arg0 + 0x3020);
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    ((LogoTextMenu *)arg0)->unk2B54 = 0;
-    ((LogoTextMenu *)arg0)->unk2B58 = 0;
-    ((LogoTextMenu *)arg0)->unk2BC8 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2D00) = 0;
+    KeyboardScreen_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_3E48);
+    ListCursor_Create((u8 *)self + 0x2B5C);
+    PictureList_Create((u8 *)self + 0x2BD0);
+    Picture_Create((u8 *)self + 0x2BF0);
+    __construct_array((u8 *)self + 0x2D10, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create((u8 *)self + 0x2F10);
+    Picture_Create((u8 *)self + 0x3020);
+    M2C_FIELD(self, s32 *, 0x2BCC) = 0;
+    M2C_FIELD(self, s32 *, 0x2B50) = 0;
+    self->unk2B54 = 0;
+    self->unk2B58 = 0;
+    self->unk2BC8 = 0;
+    M2C_FIELD(self, s32 *, 0x2D00) = 0;
     src = Arrange_GetEditedSlot();
     text[0] = 0;
     text[1] = 0;
     memcpy(text, src + 0x72, 7);
     ((u8 *)text)[7] = 0xFF;
-    LogoText_ToChars((u16 *)((u8 *)arg0 + 0x2CF0), (u8 *)text);
-    return arg0;
+    LogoText_ToChars((u16 *)((u8 *)self + 0x2CF0), (u8 *)text);
+    return self;
 }
 
 /* Destroys the Logo Text screen. */
@@ -468,17 +468,17 @@ extern "C" int LogoTextMenu_SelectOption(void *arg0) {
 extern s32 TextField_TypeChar(void *, u16 *);
 #pragma cplusplus on
 /* Adds a letter to the team's logo. */
-extern "C" void LogoTextMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
-        ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 3);
-        arg0->vF0();
-        LogoTextMenu_SetOnKeyboard(arg0, 0);
+extern "C" void LogoTextMenu_TypeLetter(LogoTextMenu *self, s32 arg1) {
+    if (TextField_TypeChar(fn_1_CA6FC(((VObj41298 *)self)), (u16 *)arg1) != 0) {
+        ListCursor_SetIndex((u8 *)((VObj41298 *)self) + 0x2B5C, 3);
+        ((VObj41298 *)self)->vF0();
+        LogoTextMenu_SetOnKeyboard(((VObj41298 *)self), 0);
     }
-    LogoLetters_SetText(((LogoTextMenu *)arg0)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
-    if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 7) != 0) {
-        ((VObj41F54 *)((u8 *)arg0 + 0x2BF0))->v10(0);
+    LogoLetters_SetText(self->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self))));
+    if (KeyboardScreen_CompareText((u16 *)((u8 *)((VObj41298 *)self) + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self))), 7) != 0) {
+        ((VObj41F54 *)((u8 *)((VObj41298 *)self) + 0x2BF0))->v10(0);
     } else {
-        ((VObj41F54 *)((u8 *)arg0 + 0x2BF0))->v10(1);
+        ((VObj41F54 *)((u8 *)((VObj41298 *)self) + 0x2BF0))->v10(1);
     }
 }
 #pragma cplusplus reset
@@ -523,16 +523,17 @@ s32 TextField_GetCursor(void *arg0) {
 
 /* Changes the underline of the team's logo: there are three choices. */
 void LogoTextMenu_ChangeUnderline(void *arg0, u32 arg1) {
+    LogoTextMenu *self = (LogoTextMenu *)arg0;
     Arrange_GetEditedSlot();
     if (arg1 == 1) {
         Arrange_GetEditedSlot()[0x56]++;
     }
     Arrange_GetEditedSlot()[0x56] %= 3;
-    PageCounter_SetPage((u8 *)((LogoTextMenu *)arg0)->unk3120, Arrange_GetEditedSlot()[0x56] + 1);
-    LogoLetters_ShowRecord(((LogoTextMenu *)arg0)->unk2BCC, Arrange_GetEditedSlot() + 0x42);
-    LogoLetters_SetText(((LogoTextMenu *)arg0)->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)));
-    Picture_Load((u8 *)arg0 + 0x2D10, 0x94A, leftTex42[Arrange_GetEditedSlot()[0x56]]);
-    Picture_Load((u8 *)arg0 + 0x2E10, 0x94A, rightTex42[Arrange_GetEditedSlot()[0x56]]);
+    PageCounter_SetPage((u8 *)self->unk3120, Arrange_GetEditedSlot()[0x56] + 1);
+    LogoLetters_ShowRecord(self->unk2BCC, Arrange_GetEditedSlot() + 0x42);
+    LogoLetters_SetText(self->unk2BCC, (u16 *)TextField_GetChars(fn_1_CA6FC(self)));
+    Picture_Load((u8 *)self + 0x2D10, 0x94A, leftTex42[Arrange_GetEditedSlot()[0x56]]);
+    Picture_Load((u8 *)self + 0x2E10, 0x94A, rightTex42[Arrange_GetEditedSlot()[0x56]]);
 }
 
 /* Keeps the letters written as the logo of the team. */
@@ -632,15 +633,15 @@ void LogoTextMenu_Build(u8 *p) {
 #pragma cplusplus reset
 
 /* Puts the logo the team has now in the Logo Text screen. */
-void LogoTextMenu_Start(void *arg0) {
+void LogoTextMenu_Start(LogoTextMenu *self) {
     u8 *p = Arrange_GetEditedSlot();
-    LogoLetters_ShowRecord(((LogoTextMenu *)arg0)->unk2BCC, Arrange_GetEditedSlot() + 0x42);
-    LogoLetters_SetLetters(((LogoTextMenu *)arg0)->unk2BCC, p + 0x72);
-    LogoLetters_SetColor(((LogoTextMenu *)arg0)->unk2BCC, p[0x5B]);
-    fn_1_E4000(fn_1_CA6FC(arg0), (u8 *)arg0 + 0x2CF0);
-    LogoTextMenu_SetOnKeyboard(arg0, 0);
-    fn_1_CC690(fn_1_CA6F4(arg0), 0);
-    Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 6);
+    LogoLetters_ShowRecord(self->unk2BCC, Arrange_GetEditedSlot() + 0x42);
+    LogoLetters_SetLetters(self->unk2BCC, p + 0x72);
+    LogoLetters_SetColor(self->unk2BCC, p[0x5B]);
+    fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
+    LogoTextMenu_SetOnKeyboard(self, 0);
+    fn_1_CC690(fn_1_CA6F4(self), 0);
+    Keyboard_SetLetterSet(fn_1_CA6F4(self), 6);
 }
 
 #pragma cplusplus on
@@ -664,21 +665,21 @@ extern "C" void LogoTextMenu_BuildButtons(u8 *arg0) {
 
 #pragma cplusplus on
 /* Puts the highlight on the chosen side button of the Logo Text screen. */
-extern "C" void LogoTextMenu_MoveHighlight(void *arg0) {
+extern "C" void LogoTextMenu_MoveHighlight(LogoTextMenu *self) {
     f32 v[2] __attribute__((aligned(16)));
     s32 n;
-    M2C_FIELD(arg0, VObj41F54 **, 0x2B50)->v10(1);
-    n = ListCursor_GetIndex((u8 *)arg0 + 0x2B5C);
-    Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)arg0 + 0x2BD0))->v14(n));
-    Pane_SetPosXY(((LogoTextMenu *)arg0)->unk2B50, v[0], v[1]);
+    M2C_FIELD(self, VObj41F54 **, 0x2B50)->v10(1);
+    n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
+    Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)self + 0x2BD0))->v14(n));
+    Pane_SetPosXY(self->unk2B50, v[0], v[1]);
     switch (n) {
     case 0:
-        Keyboard_ShowCursors(fn_1_CA6F4(arg0), 1);
+        Keyboard_ShowCursors(fn_1_CA6F4(self), 1);
         break;
     case 1:
     case 2:
     default:
-        Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
+        Keyboard_ShowCursors(fn_1_CA6F4(self), 0);
         break;
     }
 }
@@ -686,13 +687,14 @@ extern "C" void LogoTextMenu_MoveHighlight(void *arg0) {
 
 /* Passes the control to the keyboard or to the side buttons of Logo Text. */
 void LogoTextMenu_SetOnKeyboard(void *arg0, s32 arg1) {
-    ((LogoTextMenu *)arg0)->unk2BC8 = arg1;
+    LogoTextMenu *self = (LogoTextMenu *)arg0;
+    self->unk2BC8 = arg1;
     if (arg1 == 1) {
-        Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
-        CursorFrame_SetStill(((LogoTextMenu *)arg0)->unk2B50, 1);
+        Keyboard_ShowFrame(fn_1_CA6F4(self), 1);
+        CursorFrame_SetStill(self->unk2B50, 1);
     } else if (arg1 == 0) {
-        Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        CursorFrame_SetStill(((LogoTextMenu *)arg0)->unk2B50, 0);
+        Keyboard_ShowFrame(fn_1_CA6F4(self), 0);
+        CursorFrame_SetStill(self->unk2B50, 0);
     }
 }
 

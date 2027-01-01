@@ -26,7 +26,7 @@
 extern "C" {
 #endif
 void *LifeCommandBar_Create(void *);
-s32 LifeCommandBar_GetLevel(void *);
+s32 LifeCommandBar_GetLevel(LifeCommandBar *);
 void *LifePlayerBox_New(void *, void *);
 #ifdef __cplusplus
 }
@@ -853,41 +853,42 @@ void LifeCommandBar_Draw(u8 *self) {
 
 /* Puts the mark over the chosen option. */
 void LifeCommandBar_PlaceMark(char *arg0) {
+    LifeCommandBar *self = (LifeCommandBar *)arg0;
     s32 a;
     s32 b;
     f32 x;
-    s32 n = ((LifeCommandBar *)arg0)->unkDC;
+    s32 n = self->unkDC;
     if (n == 0) {
-        a = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0xE4);
-        Pane_SetPosXY(arg0 + 0x450, (f32)(((LifeCommandBar *)arg0)->unk22C + a), (f32)((LifeCommandBar *)arg0)->unk22E);
+        a = self->unk230 * ListCursor_GetIndex((char *)self + 0xE4);
+        Pane_SetPosXY((char *)self + 0x450, (f32)(self->unk22C + a), (f32)self->unk22E);
     } else {
-        a = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0xE4);
-        b = ((LifeCommandBar *)arg0)->unk230 * ListCursor_GetIndex(arg0 + 0x150);
-        x = ((LifeCommandBar *)arg0)->unk22C + (a + b);
-        Pane_SetPosXY(arg0 + 0x450, x, (f32)(((LifeCommandBar *)arg0)->unk22E + n * ((LifeCommandBar *)arg0)->unk232));
+        a = self->unk230 * ListCursor_GetIndex((char *)self + 0xE4);
+        b = self->unk230 * ListCursor_GetIndex((char *)self + 0x150);
+        x = self->unk22C + (a + b);
+        Pane_SetPosXY((char *)self + 0x450, x, (f32)(self->unk22E + n * self->unk232));
     }
 }
 
 /* Moves one option to the left in the present row. */
-void LifeCommandBar_MoveLeft(u8 *arg0) {
-    ListCursor_MoveLeft(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
-    if (ListCursor_DidMove(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) == 0) {
+void LifeCommandBar_MoveLeft(LifeCommandBar *self) {
+    ListCursor_MoveLeft((u8 *)self + self->unkDC * 0x6c + 0xE4);
+    if (ListCursor_DidMove((u8 *)self + self->unkDC * 0x6c + 0xE4) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (ListCursor_DidWrap(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) != 0) {
+    } else if (ListCursor_DidWrap((u8 *)self + self->unkDC * 0x6c + 0xE4) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
-    LifeCommandBar_Draw(arg0);
+    LifeCommandBar_Draw((u8 *)self);
 }
 
 /* Moves one option to the right in the present row. */
-void LifeCommandBar_MoveRight(u8 *arg0) {
-    ListCursor_MoveRight(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
-    if (ListCursor_DidMove(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) == 0) {
+void LifeCommandBar_MoveRight(LifeCommandBar *self) {
+    ListCursor_MoveRight((u8 *)self + self->unkDC * 0x6c + 0xE4);
+    if (ListCursor_DidMove((u8 *)self + self->unkDC * 0x6c + 0xE4) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (ListCursor_DidWrap(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) != 0) {
+    } else if (ListCursor_DidWrap((u8 *)self + self->unkDC * 0x6c + 0xE4) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
-    LifeCommandBar_Draw(arg0);
+    LifeCommandBar_Draw((u8 *)self);
 }
 
 /* Puts the cursor on a given option of the main row. */
@@ -905,19 +906,19 @@ void LifeCommandBar_SelectOption(u8 *arg0, void *arg1_) {
 }
 
 /* Tells if the cursor is in the main row or in the small one below. */
-s32 LifeCommandBar_GetLevel(void *arg0) {
-    return ((LifeCommandBar *)arg0)->unkDC;
+s32 LifeCommandBar_GetLevel(LifeCommandBar *self) {
+    return self->unkDC;
 }
 
 /* Tells the option chosen in the present row. */
-u32 LifeCommandBar_GetChosen(u8 *arg0) {
-    int n = ListCursor_GetIndex(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4);
-    return *(s32 *)((u32)(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x38) + n * 8 + 0x1BC);
+u32 LifeCommandBar_GetChosen(LifeCommandBar *self) {
+    int n = ListCursor_GetIndex((u8 *)self + self->unkDC * 0x6c + 0xE4);
+    return *(s32 *)((u32)((u8 *)self + self->unkDC * 0x38) + n * 8 + 0x1BC);
 }
 
 /* Tells which button of the main row is under the cursor. */
-int LifeCommandBar_GetMainOption(u8 *arg0) {
-    return *(s32 *)(arg0 + ListCursor_GetIndex(arg0 + ((LifeCommandBar *)arg0)->unkDC * 0x6c + 0xE4) * 8 + 0x1BC);
+int LifeCommandBar_GetMainOption(LifeCommandBar *self) {
+    return *(s32 *)((u8 *)self + ListCursor_GetIndex((u8 *)self + self->unkDC * 0x6c + 0xE4) * 8 + 0x1BC);
 }
 
 /* Counts the options of a row. */

@@ -560,11 +560,11 @@ void SeasonPlayerEditSelectMenu_RequestFiles(void *arg0) {
 
 #pragma cplusplus on
 /* Sets up the title and roster list for player editing. */
-extern "C" void SeasonPlayerEditSelectMenu_Build(void *arg0) {
-    SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0x683, 0x40001384);
-    SeasonPlayerEditSelectMenu_BuildRosterList((u8 *)arg0);
-    ((VtObj_1_54B90C *)arg0)->vfF0();
+extern "C" void SeasonPlayerEditSelectMenu_Build(VtObj_1_54B90C *self) {
+    SeasonScreen_Build(self);
+    Screen_AddTitle(self, 0x683, 0x40001384);
+    SeasonPlayerEditSelectMenu_BuildRosterList((u8 *)self);
+    self->vfF0();
 }
 
 /* Keeps the player selection screen responding to the controls. */
@@ -582,8 +582,8 @@ public:
     virtual void vfC0(int, int);
 };
 /* Opens the editor for the chosen player. */
-extern "C" int SeasonPlayerEditSelectMenu_OpenEditor(void *arg0) {
-    ((VtObj_1_54B9A4 *)arg0)->vfC0(0x10B, 0);
+extern "C" int SeasonPlayerEditSelectMenu_OpenEditor(VtObj_1_54B9A4 *self) {
+    self->vfC0(0x10B, 0);
     return 1;
 }
 

@@ -746,11 +746,11 @@ struct VObjBCB9CCls {
     virtual void vf10(int);
 };
 /* Starts the curtain of the change of sides. */
-extern "C" s32 SideChangeWipe_Start(u8 *arg0) {
-    if (((SideChangeWipe *)arg0)->unk1029 != 0) {
-        ((VObjBCB9CCls *)(arg0 + 0x140))->vf10(1);
-        ((SideChangeWipe *)arg0)->unk1029 = 0;
-        ((SideChangeWipe *)arg0)->unk1024 = 0.0f;
+extern "C" s32 SideChangeWipe_Start(SideChangeWipe *self) {
+    if (self->unk1029 != 0) {
+        ((VObjBCB9CCls *)((u8 *)self + 0x140))->vf10(1);
+        self->unk1029 = 0;
+        self->unk1024 = 0.0f;
         return 1;
     }
     return 0;
@@ -758,8 +758,8 @@ extern "C" s32 SideChangeWipe_Start(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Tells whether the curtain of the change of sides already covers the screen. */
-s32 SideChangeWipe_IsCovering(u8 *arg0) {
-    return !(((SideChangeWipe *)arg0)->unk1024 < 40.0f);
+s32 SideChangeWipe_IsCovering(SideChangeWipe *self) {
+    return !(self->unk1024 < 40.0f);
 }
 
 void *lbl_1_data_10920[8] = {

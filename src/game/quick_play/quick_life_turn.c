@@ -582,7 +582,7 @@ extern "C" void QuickLifeTurn_Refresh(void *);
 #pragma cplusplus on
 extern f32 lbl_1_rodata_35918[8];
 #pragma dont_inline off
-static inline void V50(void *p, s32 v) { ((V50A760 *)p)->vf10(v); }
+static inline void V50(V50A760 *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define G50 ((G50A760 *)gMiniMatch)
 
@@ -601,7 +601,7 @@ extern "C" s32 MiniMan_HasPinstripes(void *, s32, s32, s32);
 #pragma ppc_iro_level 2
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void C50A(void *p, s32 v) { ((V50ADEC *)p)->vf10(v); }
+static inline void C50A(V50ADEC *self, s32 v) { self->vf10(v); }
 #pragma cplusplus reset
 #define GB ((u8 *)gMiniMatch)
 
@@ -679,7 +679,7 @@ static inline void rel510518(VCls501FE8 **slot) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma dont_inline off
-static inline void Call51060C(void *p) { ((V51060C *)p)->vf10(0); }
+static inline void Call51060C(V51060C *self) { self->vf10(0); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -1172,28 +1172,28 @@ extern "C" void QuickLifeTurn_Refresh(void *arg0) {
 
 extern "C" void NumberText_SetAlign(void *, s32);
 extern "C" void Pane_SetPos(void *, void *);
-extern "C" void QuickLifeTurn_Build(u8 *arg0) {
+extern "C" void QuickLifeTurn_Build(QuickLifeTurn *self) {
     f32 pos[2] __attribute__((aligned(16)));
     u8 *o;
     s32 i;
     Math_ClearVec4(pos);
-    ((QuickLifeTurn *)arg0)->surfBuilderE0 = SurfBuilder_Create(0x40);
-    ((QuickLifeTurn *)arg0)->surfBuilderE4 = SurfBuilder_Create(0x40);
-    ((QuickLifeTurn *)arg0)->surfBuilderE8 = SurfBuilder_Create(0x40);
-    ((QuickLifeTurn *)arg0)->emptyEC = Picture_AddEmpty(arg0);
-    ((QuickLifeTurn *)arg0)->emptyF0 = Picture_AddEmpty(arg0);
-    ((QuickLifeTurn *)arg0)->emptyF4 = Picture_AddEmpty(arg0);
-    o = arg0;
+    self->surfBuilderE0 = SurfBuilder_Create(0x40);
+    self->surfBuilderE4 = SurfBuilder_Create(0x40);
+    self->surfBuilderE8 = SurfBuilder_Create(0x40);
+    self->emptyEC = Picture_AddEmpty((u8 *)self);
+    self->emptyF0 = Picture_AddEmpty((u8 *)self);
+    self->emptyF4 = Picture_AddEmpty((u8 *)self);
+    o = ((u8 *)self);
     for (i = 0; i < 6; i++) {
-        *(void **)(o + 0x104) = NumberText_Create(arg0, 0, 0x10);
+        *(void **)(o + 0x104) = NumberText_Create((u8 *)self, 0, 0x10);
         Pane_SetRoot(*(void **)(o + 0x104), 0);
         NumberText_SetAlign(*(void **)(o + 0x104), 1);
         o += 4;
     }
     Layout_LoadPoint(pos, 0x1040, 0x4000011C);
-    ((QuickLifeTurn *)arg0)->label = Label_Add(arg0, 0x80, (u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(((QuickLifeTurn *)arg0)->label, 0);
-    Pane_SetPos(((QuickLifeTurn *)arg0)->label, pos);
+    self->label = Label_Add((u8 *)self, 0x80, (u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(self->label, 0);
+    Pane_SetPos(self->label, pos);
 }
 
 #pragma cplusplus reset
