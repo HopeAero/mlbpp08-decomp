@@ -131,9 +131,9 @@ void fn_1_45E880(s32 *);
 void RosterRow_CreateCopy(void *, void *);
 s32 LifeClubOfferRowList_GetCount(int *);
 struct Obj45F50C;
-extern u32 lbl_1_data_13A880[3];
+extern u32 lbl_1_data_13A880[2];
 extern "C" void SeasonLayout_GetPicturePosition(void *, s32, s32);
-extern s32 lbl_1_data_13A888;
+extern u32 lbl_1_data_13A888;
 }
 #define PT(o) (*(void **)(self + o))
 #define G(t, f) ((t)f)
@@ -675,7 +675,8 @@ struct Obj45F690 {
     s32 unkB10;
 };
 #pragma force_active on
-u32 lbl_1_data_13A880[3] = { 0x400003B4, 0x400002B0, 0x40000070 };
+u32 lbl_1_data_13A880[2] = { 0x400003B4, 0x400002B0 };
+u32 lbl_1_data_13A888 = 0x40000070;
 #pragma force_active reset
 u32 lbl_1_data_13A88C[3] = { 0x40009174, 0x4000922C, 0x40009274 };
 u32 lbl_1_data_13A898[3] = { 0x400091BC, 0x4000922C, 0x40009274 };

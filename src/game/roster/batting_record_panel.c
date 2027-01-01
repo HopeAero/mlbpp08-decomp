@@ -1,460 +1,19 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x000B0708 to 0x000B31A0 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/match/match_state.h"
 #include "game/types.h"
-#include "engine/2d/update_task.h"
-#include "engine/2d/picture.h"
-#include "engine/system/task.h"
-#include "engine/memory.h"
-#include "engine/2d/pane.h"
-#include "game/match/hud/milestone_panel.h"
-#include "game/menu/name_keyboard.h"
 #include "game/roster/batting_record_panel.h"
-#include "game/system/mode_checks_and_memory.h"
-#include "game/system/mode_loader.h"
-#include "game/ui/number_text.h"
-#include "engine/2d/picture_group.h"
-#include "engine/file/surf_builder.h"
-#include "game/screen.h"
-static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
-    f32 len;
-    f32 cur;
-    if (start > end) start = end;
-    len = end - start;
-    if (len < k[0]) len = k[0];
-    cur = t - start;
-    if (cur < k[0]) cur = k[0];
-    if (cur > len) cur = len;
-    return cur / len;
-}
-/* ScoreCard_UpdateMotion: progress (0..1) of t through the window [start, end] */
-#define RATE_8DF28(dst, t, start, end)                  \
-    {                                                   \
-        f32 s_ = (start);                               \
-        f32 len_;                                       \
-        f32 cur_;                                       \
-        if (s_ > (end)) s_ = (end);                     \
-        len_ = (end) - s_;                              \
-        if (len_ < k[0]) len_ = k[0];                   \
-        cur_ = (t) - s_;                                \
-        if (cur_ < k[0]) cur_ = k[0];                   \
-        if (cur_ > len_) cur_ = len_;                   \
-        (dst) = cur_ / len_;                            \
-    }
-extern u8 *gGameState;
-extern u8 *MatchPlayer_GetPitchingStats(void *);
-extern __declspec(section ".data") u16 gPlayerPostseasonStatsFirstId;
-extern __declspec(section ".data") u32 gPlayerPostseasonStats;
-extern __declspec(section ".data") u32 gPlayerPostseasonStatsSize;
 
-extern __declspec(section ".data") u32 gPlayerSeasonStats;
-extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
-extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
-#pragma cplusplus on
-static inline void DelSlot91358(VCallObj89274 **slot) {
-    VCallObj89274 *o = *slot;
-    if (o != 0) {
-        if (o != 0) {
-            o->vf08(1);
-        }
-    }
-    *slot = 0;
-}
-#pragma cplusplus reset
-extern u8 *gAtBat;
+extern u8 *MatchPlayer_GetPitchingStats(void *);
+
 extern u8 *MatchPlayer_GetBattingStats(void *);
 extern void *lbl_1_data_D940[];
-extern u8 *gMatch;
-extern char lbl_1_data_DE30[];
-void *MilestonePanel_Create(void *arg0, void *arg1);
-void *MilestonePanel_Build(void *arg0);
-extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-extern void SlideGroup_Update(void *);
-extern void MilestonePanel_UpdatePlace(void *);
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma inline_depth(0)
-
-#pragma inline_depth(reset)
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma dont_inline on
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma dont_inline on
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma fp_contract off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma fp_contract reset
-
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-#pragma opt_strength_reduction reset
-#pragma opt_common_subs reset
-
-#pragma cplusplus on
-#pragma function_align 4
-
-#pragma cplusplus reset
-#pragma function_align reset
-
-#pragma cplusplus off
-#pragma function_align 4
-
-#pragma cplusplus reset
-#pragma function_align reset
-
-extern void *SlideGroup_Create(void *);
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma cplusplus reset
-#pragma opt_common_subs reset
-
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus on
-#pragma push
-#pragma opt_common_subs off
-#pragma pop
-#pragma cplusplus reset
-
-#pragma optimization_level 1
-
-#pragma optimization_level reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_lifetimes reset
-
-#pragma optimization_level 1
-#pragma optimization_level reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-#pragma function_align 4
-
-#pragma fp_contract off
-
-#pragma fp_contract reset
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma scheduling reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma push
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
-
-#pragma pop
-
-#pragma scheduling off
-#pragma scheduling reset
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma cplusplus reset
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma fp_contract off
-
-#pragma fp_contract reset
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-#pragma dont_inline reset
-
-#pragma cplusplus on
-#pragma opt_common_subs off
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma cplusplus on
-
-#pragma use_lmw_stmw on
-#pragma opt_strength_reduction off
-#pragma cplusplus on
-
-#pragma cplusplus reset
-#pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma opt_common_subs reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-extern void NumberText_SetAlign(void *, s32);
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma schedule off
-#pragma schedule reset
-
-#pragma schedule off
-#pragma schedule reset
-
-#pragma schedule off
-
-#pragma schedule reset
-
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma pool_data on
-#pragma inline_depth(8)
-
-#pragma inline_depth(reset)
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma pool_data on
-#pragma inline_depth(8)
-
-#pragma inline_depth(reset)
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma push
-#pragma scheduling off
-
-#pragma pop
-
-#pragma push
-#pragma scheduling off
-
-#pragma pop
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
-#pragma schedule off
-
-#pragma schedule reset
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-#pragma pool_data on
-#pragma inline_depth(8)
-
-#pragma inline_depth(reset)
-#pragma pool_data reset
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-
-#pragma optimize_for_size reset
-#pragma use_lmw_stmw reset
-
-#pragma push
-#pragma scheduling off
-#pragma optimization_level 2
-
-#pragma pop
-
-/* Steps of this scene; the first call fills in their member pointers. */
-
-#pragma use_lmw_stmw on
-
-#pragma cplusplus on
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma cplusplus reset
 
 /* Gives one of the numbers of what a player did in a match, by its place in a list. */
+#pragma function_align 4
+#pragma use_lmw_stmw on
+#pragma inline_depth(reset)
 void MatchStat_Get(void *arg0, s32 arg1) {
     ((void (*)(void *, u32))lbl_1_data_D940[arg1])(arg0, arg1);
 }
@@ -985,355 +544,31 @@ s32 PitchingRecord_GetStrikeoutInnings(void *arg0) {
     return *(s32 *)(MatchPlayer_GetPitchingStats(arg0) + 0x2C);
 }
 
-/* Creates the panel that tells how near a player is to a record or a round number. */
-void *MilestonePanel_New(void *arg0, void *arg1) {
-    void *p = Memory_New(0x360);
-    if (p != 0) {
-        p = MilestonePanel_Create(p, arg1);
-    }
-    if (p == 0) {
-        return 0;
-    }
-    Task_Start(p, arg0, -1);
-    MilestonePanel_Build(p);
-    return p;
-}
-
-/* Prepares the empty panel of the milestones. */
-void *MilestonePanel_Create(void *arg0, void *arg1) {
-    UpdateTask_Create(arg0);
-    *(void **)arg0 = lbl_1_data_DE30;
-    *(void **)((u8 *)arg0 + 0x38) = arg1;
-    *(u8 *)((u8 *)arg0 + 0x3c) = 1;
-    *(u8 *)((u8 *)arg0 + 0x3d) = 1;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0x17;
-    *(u16 *)((u8 *)arg0 + 0x44) = 0;
-    *(u16 *)((u8 *)arg0 + 0x46) = 0;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0x17;
-    *(u16 *)((u8 *)arg0 + 0x4c) = 0;
-    *(s32 *)((u8 *)arg0 + 0x50) = 0;
-    *(u8 *)((u8 *)arg0 + 0x54) = 0;
-    *(s32 *)((u8 *)arg0 + 0x58) = 0;
-    *(u8 *)((u8 *)arg0 + 0x5c) = 0;
-    Pane_Create((u8 *)arg0 + 0x60);
-    Pane_Create((u8 *)arg0 + 0x140);
-    *(s32 *)((u8 *)arg0 + 0x220) = 0;
-    Picture_Create((u8 *)arg0 + 0x230);
-    *(s32 *)((u8 *)arg0 + 0x330) = 0;
-    *(s32 *)((u8 *)arg0 + 0x334) = 0;
-    *(s32 *)((u8 *)arg0 + 0x338) = 0;
-    SlideGroup_Create((u8 *)arg0 + 0x33c);
-    return arg0;
-}
-
-#pragma cplusplus on
-/* Frees the panel of the milestones. */
-extern "C" void *MilestonePanel_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x220);
-        *(void **)arg0 = lbl_1_data_DE30;
-        if (a != 0) {
-            if (a != 0) a->vf08(1);
-            *(void **)(p + 0x220) = 0;
-        }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x334);
-        if (b != 0) {
-            if (b != 0) b->vf08(1);
-            *(void **)(p + 0x334) = 0;
-        }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x338);
-        if (c != 0) {
-            if (c != 0) c->vf08(1);
-            *(void **)(p + 0x338) = 0;
-        }
-        SlideGroup_Destroy(p + 0x33C, -1);
-        Picture_Destroy(p + 0x230, -1);
-        Pane_Destroy(p + 0x140, -1);
-        Pane_Destroy(p + 0x60, -1);
-        UpdateTask_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-#pragma cplusplus reset
-
-extern u32 SeasonOptions_AreMilestonesOff(void*);
-extern void MilestonePanel_UpdateHidden(void*);
-extern void MilestonePanel_UpdateSlideIn(void*);
-extern void MilestonePanel_UpdateShown(void*);
-extern void MilestonePanel_UpdateSlideOut(void*);
-extern void MilestonePanel_UpdatePaused(void*);
-
-/* Runs the present step of the panel of the milestones, unless Season has it turned off. */
-void MilestonePanel_Update(s32* arg0) {
-    if (Match_IsSeasonMode() == 0 || Season_AreMilestonesOff() == 0) {
-        switch (arg0[0x14]) {
-        case 0:
-            MilestonePanel_UpdateHidden(arg0);
-            break;
-        case 1:
-            MilestonePanel_UpdateSlideIn(arg0);
-            break;
-        case 2:
-            MilestonePanel_UpdateShown(arg0);
-            break;
-        case 3:
-            MilestonePanel_UpdateSlideOut(arg0);
-            break;
-        case 4:
-            MilestonePanel_UpdatePaused(arg0);
-            break;
-        }
-    }
-}
-
-#pragma dont_inline on
 /* Tells whether the notices of records and milestones are turned off in Season. */
-u32 Season_AreMilestonesOff(void) { return SeasonOptions_AreMilestonesOff(Season_GetOptions()); }
-#pragma dont_inline reset
+#pragma dont_inline on
 
 /* Reads from the options of Season whether the notices of milestones are off. */
-u32 SeasonOptions_AreMilestonesOff(void* arg0) { return (*(u32*)arg0 >> 24) & 1; }
+#pragma dont_inline reset
 
-/* Gives the options of the season being played. */
-void* Season_GetOptions(void) {
-    return (char*)fn_1_B1990() + 0x10;
-}
-
-void* fn_1_B1990(void) {
-    return fn_1_B3134();
-}
 #pragma cplusplus on
 #pragma dont_inline off
+#pragma inline_depth(smart)
 #pragma inline_depth(8)
-static inline void F10_B1994(void *o, s32 a) { ((VB1994 *)o)->f10(a); }
-extern "C" u8 *lbl_1_bss_7900;
-extern "C" u8 *lbl_1_bss_7904;
 
 #pragma opt_common_subs off
-static inline u8 Changed_B1994(u8 *self, u8 **px, u8 **py) {
-    bool changed;
-    u8 *g;
-    changed = 0;
-    *px = 0;
-    *py = 0;
-    g = *(u8 *const *)&gMatch;
 
-    if (*(u16 *)(*(u8 **)(g + 0x20000 - 0x6054) + 4) == 0 || (g[0x1A] == 0 && g[0x1B] == 0)) {
-        u8 *p = gMatch + 0x20000;
-        u8 *q = *(u8 **)(p - 0x6110);
-        *px = *(u8 **)(p - 0x60F0);
-        *py = *(u8 **)(p - 0x6060);
-        if (q[4] == 0) {
-            if (lbl_1_bss_7900 != *px) {
-                changed = 1;
-                *py = 0;
-            }
-        } else if ((*(u8 **)(g + 0x20000 - 0x610C))[4] == 0) {
-            if (lbl_1_bss_7900 != *px || lbl_1_bss_7904 != *py) {
-                if (*(s32 *)(self + 0x48) != *(s32 *)(self + 0x40) || *(u16 *)(self + 0x4C) != *(u16 *)(self + 0x46)) {
-                    changed = 1;
-                    *px = 0;
-                }
-            }
-        }
-    }
-    return changed;
-}
-#pragma opt_common_subs reset
 #define self ((u8 *)self_)
-#pragma opt_common_subs off
-/* Waits for a new batter or pitcher who is near a milestone, or for the pause. */
-extern "C" void MilestonePanel_UpdateHidden(void *self_) {
-    u8 *x;
-    bool ready;
-    u8 *y;
 
-    if (Changed_B1994(self, &x, &y) == 1 && *(s32 *)(self + 0x40) != 0x17) {
-        u8 mode;
-        F10_B1994(self + 0x140, 1);
-        SlideGroup_Reset(self + 0x33C);
-        MilestonePanel_UpdatePlace(self);
-        ((s32 (*)(s32))MilestonePanel_RefreshPicture)((s32)(self));
-        SlideGroup_Add(self + 0x33C, self + 0x60);
-        mode = gAtBat[0x375D8];
-        if (mode == 2 || mode == 1 || self[0x54] == 0) {
-            SlideGroup_StartAll(self + 0x33C, 1, 3, 0, 5);
-        } else {
-            SlideGroup_StartAll(self + 0x33C, 1, 2, 0, 5);
-        }
-        *(s32 *)(self + 0x50) = 1;
-        lbl_1_bss_7900 = x;
-        lbl_1_bss_7904 = y;
-    } else {
-        F10_B1994(self + 0x140, 0);
-    }
-    s32 kind;
-    u8 *h;
-    kind = *(s32 *)(self + 0x48) = *(s32 *)(self + 0x40);
-    *(u16 *)(self + 0x4C) = *(u16 *)(self + 0x46);
-    h = gMatch;
-    if (h[0x22] == 1 && gGameState[0xE] != 2 && h[0x4E] == 0 && kind != 0x17) {
-        SlideGroup_Reset(self + 0x33C);
-        MilestonePanel_UpdatePlace(self);
-        *(s32 *)(self + 0x50) = 4;
-    }
-}
 #undef self
-#pragma dont_inline reset
-#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 /* Slides the panel of the milestones in. */
-void MilestonePanel_UpdateSlideIn(void *p) {
-    u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(arg0 + 0x33C);
-    if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
-        arg0[0x3C] = 0;
-        *(s32 *)(arg0 + 0x50) = 2;
-    }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
-        SlideGroup_Reset(arg0 + 0x33C);
-        MilestonePanel_UpdatePlace(arg0);
-        *(s32 *)(arg0 + 0x50) = 4;
-    }
-}
-
-/* Keeps the panel of the milestones in sight for two seconds. */
-void MilestonePanel_UpdateShown(void *p) {
-    u8 *arg0 = (u8 *)p;
-    if (gAtBat[0x37568] > 6) {
-        if (++*(s32 *)(arg0 + 0x58) > 120) {
-            *(s32 *)(arg0 + 0x58) = 0;
-            SlideGroup_Reset(arg0 + 0x33C);
-            SlideGroup_Add(arg0 + 0x33C, arg0 + 0x60);
-            if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
-                SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
-            } else {
-                SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
-            }
-            *(s32 *)(arg0 + 0x50) = 3;
-        }
-        if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
-            SlideGroup_Reset(arg0 + 0x33C);
-            MilestonePanel_UpdatePlace(arg0);
-            *(s32 *)(arg0 + 0x50) = 4;
-        }
-    }
-}
-
-/* Slides the panel of the milestones out. */
-void MilestonePanel_UpdateSlideOut(void *p) {
-    u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(arg0 + 0x33C);
-    if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
-        *(s32 *)(arg0 + 0x50) = 0;
-    }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
-        SlideGroup_Reset(arg0 + 0x33C);
-        MilestonePanel_UpdatePlace(arg0);
-        *(s32 *)(arg0 + 0x50) = 4;
-    }
-}
+#pragma opt_common_subs reset
+#pragma dont_inline reset
 
 #pragma cplusplus on
-/* Keeps the panel of the milestones in sight during the pause. */
-extern "C" void MilestonePanel_UpdatePaused(void *p) {
-    u8 *arg0 = (u8 *)p;
-    ((VCallObjB05B8 *)(arg0 + 0x140))->vf10(*(s32 *)(arg0 + 0x40) != 0x17);
-    if (arg0[0x5C] == 0) {
-        MilestonePanel_RefreshPicture(arg0);
-    }
-    if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2) {
-        *(s32 *)(arg0 + 0x58) = 0;
-        SlideGroup_Reset(arg0 + 0x33C);
-        MilestonePanel_UpdatePlace(arg0);
-        SlideGroup_Add(arg0 + 0x33C, arg0 + 0x60);
-        if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
-            SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
-        } else {
-            SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
-        }
-        *(s32 *)(arg0 + 0x50) = 3;
-    } else {
-        MilestonePanel_UpdatePlace(arg0);
-    }
-}
-#pragma cplusplus reset
-#pragma cplusplus on
-struct VB1F78 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
-extern "C" void NumberText_SetAlign(void *, s32);
-extern "C" void MilestonePanel_UpdatePlace(void *);
-extern "C" void *PictureGroup_New(void *);
-extern "C" void PictureGroup_SetParent(void *, void *);
-extern "C" s32 PictureGroup_Show(void *, s32, void *);
-/* Creates the pictures and the two numbers of the panel of the milestones. */
-void * MilestonePanel_Build(void * self_) {
-    u8 * self = (u8 *)self_;
-    Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x38)));
-    ((VB1F78 *)(self + 0x60))->v10(0);
-    Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
-    Pane_SetRoot(self + 0x140, 0);
-    ((VB1F78 *)(self + 0x140))->v10(0);
-    *(void **)(self + 0x220) = SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(*(void **)(self + 0x220)), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
-    Screen_AttachNode(self + 0x230, (void *)((self + 0x140)));
-    Pane_SetRoot(self + 0x230, 0);
-    Picture_SetData(self + 0x230, SurfBuilder_Build(*(void **)(self + 0x220), 1));
-    *(void **)(self + 0x330) = PictureGroup_New(self);
-    PictureGroup_SetParent(*(void **)(self + 0x330), self + 0x140);
-    PictureGroup_SetRoot(*(void **)(self + 0x330), 0);
-    PictureGroup_Show(*(void **)(self + 0x330), 1, 0);
-    *(void **)(self + 0x334) = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(*(void **)(self + 0x334), 0);
-    NumberText_SetAlign(*(void **)(self + 0x334), 1);
-    (*(VB1F78 **)(self + 0x334))->v10(0);
-    *(void **)(self + 0x338) = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(*(void **)(self + 0x338), 0);
-    NumberText_SetAlign(*(void **)(self + 0x338), 1);
-    (*(VB1F78 **)(self + 0x338))->v10(0);
-    MilestonePanel_Refresh(self);
-    MilestonePanel_UpdatePlace(self);
-    MilestonePanel_RefreshPicture(self);
-}
-#pragma cplusplus reset
-
-/* Looks for a milestone of the present batter or pitcher. */
-void MilestonePanel_Refresh(void *p) {
-    u8 *arg0 = (u8 *)p;
-    u8 t;
-    if (Match_IsSeasonMode() != 0 && Season_AreMilestonesOff() != 0) {
-        return;
-    }
-    *(s32 *)(arg0 + 0x40) = 0x17;
-    *(u16 *)(arg0 + 0x44) = 0;
-    *(u16 *)(arg0 + 0x46) = 0;
-    t = gAtBat[0x37568];
-    if (t != 0 && t != 0x1A && (u8)(t + 0xE0) > 4 && RecordWatch_Get() != 0) {
-        MilestonePanel_FindMilestone(arg0, arg0 + 0x40, arg0 + 0x44, arg0 + 0x46);
-    }
-    MilestonePanel_SetVisible(arg0, arg0[0x3D]);
-}
-
-extern void* gRecordWatch[];
-void* RecordWatch_Get(void) { return gRecordWatch[0]; }
-
-/* Puts the panel of the milestones on the side the batter leaves free. */
-void MilestonePanel_UpdatePlace(void *arg0) {
-    u8 t = gAtBat[0x37568 + 0x70];
-    s16 *v;
-    if (t == 2 || t == 1 || ((MatchState *)gMatch)->leftBatter == 0) {
-        v = Layout_GetPlace(FILE_env_game, 0x40006678);
-    } else {
-        v = Layout_GetPlace(FILE_env_game, 0x4000667C);
-    }
-    Pane_SetPosXY((u8 *)arg0 + 0x60, v[0], v[1]);
-    ((u8 *)arg0)[0x54] = ((MatchState *)gMatch)->leftBatter;
-}
-#pragma cplusplus on
-
 extern "C" s32 BattingRecord_CountGreatPlays(u8 *);
+
 void * lbl_1_data_D940[106] = {
     (void *)BattingRecord_GetPitchesSeen, (void *)BattingRecord_IsFieldStarter,
     (void *)BattingRecord_IsDesignatedHitterStarter, (void *)BattingRecord_GetOutsInField,
@@ -1379,3 +614,143 @@ void * lbl_1_data_D940[106] = {
     (void *)PitchingRecord_GetLongestStrikeoutRun, (void *)PitchingRecord_GetOutRun,
     (void *)PitchingRecord_GetLongestOutRun, (void *)PitchingRecord_GetStrikeoutInnings
 };
+#pragma cplusplus reset
+#pragma function_align reset
+#pragma use_lmw_stmw reset
+#pragma inline_depth(smart)
+
+#pragma use_lmw_stmw on
+
+#pragma inline_depth(0)
+
+#pragma inline_depth(reset)
+
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma dont_inline on
+
+#pragma cplusplus reset
+
+#pragma dont_inline reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
+#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+#pragma function_align 4
+
+#pragma cplusplus reset
+#pragma function_align reset
+
+#pragma cplusplus off
+#pragma function_align 4
+
+#pragma cplusplus reset
+#pragma function_align reset
+
+#pragma cplusplus on
+#pragma opt_common_subs off
+
+#pragma cplusplus reset
+
+#pragma opt_common_subs reset
+
+#pragma cplusplus on
+#pragma push
+#pragma opt_common_subs off
+#pragma pop
+#pragma cplusplus reset
+
+#pragma cplusplus reset
+
+#pragma function_align 4
+
+#pragma scheduling reset
+
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
+
+#pragma pop
+
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma pool_data on
+#pragma inline_depth(8)
+
+#pragma inline_depth(reset)
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma pool_data on
+#pragma inline_depth(8)
+
+#pragma inline_depth(reset)
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma push
+#pragma scheduling off
+
+#pragma pop
+
+#pragma push
+#pragma scheduling off
+
+#pragma pop
+
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+#pragma pool_data on
+#pragma inline_depth(8)
+
+#pragma inline_depth(reset)
+#pragma pool_data reset
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
+#pragma push
+#pragma scheduling off
+#pragma optimization_level 2
+
+#pragma pop
+
+/* Steps of this scene; the first call fills in their member pointers. */
+
+#pragma use_lmw_stmw on
+
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma inline_depth(8)
+
+#define self ((u8 *)self_)
+#pragma opt_common_subs off
+
+#undef self
+#pragma dont_inline reset
+#pragma opt_common_subs reset
+#pragma cplusplus reset
+
+#pragma use_lmw_stmw on
+
+#pragma use_lmw_stmw reset

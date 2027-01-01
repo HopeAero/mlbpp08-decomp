@@ -1,20 +1,26 @@
-/* Functions from 0x00714A14 to 0x00775634 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x0075E9FC to 0x00766534 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
-#include "game/match/match_state.h"
 #include "game/types.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
+#include "game/match/celebration_cast.h"
+#include "game/match/recorded_camera.h"
+#include "game/arrange/fielder_role_menu.h"
+#include "game/profile/profile_record.h"
+#include "game/roster/player_code.h"
+#include "game/profile/profile_table.h"
+#include "FCE6CWidget.h"
+#include "game/match/match_state.h"
 #include "game/screen.h"
 #include "engine/sound/sound.h"
 #include "engine/file/surf_builder.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/system/engine.h"
-#include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/match/celebration_cast.h"
 #include "game/match/cpu_sub.h"
 #include "game/match/hud/pitching_practice_panel.h"
-#include "game/match/recorded_camera.h"
 #include "engine/file/file_data.h"
 #include "engine/gfx/random.h"
 #include "engine/math/math.h"
@@ -26,15 +32,12 @@
 #include "game/anim/umpire_anim_and_dressing.h"
 #include "game/arrange/arrange_roster.h"
 #include "game/arrange/batting_order_menu.h"
-#include "game/arrange/fielder_role_menu.h"
 #include "game/arrange/strength_chart.h"
 #include "game/arrange/team_strength_menu.h"
 #include "game/menu/boot_scene.h"
 #include "game/menu/team_grid.h"
 #include "game/menu/team_select_bat.h"
 #include "game/mii/mii_teams.h"
-#include "game/profile/profile_record.h"
-#include "game/roster/player_code.h"
 #include "game/roster/player_sheet.h"
 #include "game/season/menu/team_entry_menu.h"
 #include "game/season/ui/travel_map.h"
@@ -45,9 +48,23 @@
 #include "game/menu/team_select_figure.h"
 #include "engine/2d/picture.h"
 #include "game/match/hud/batter_panel.h"
-#include "game/profile/profile_table.h"
 #include "game/ui/blinker.h"
 #include "game/ui/team_logo.h"
+
+/* The base screen: vfC0 switches to another state. */
+void *TeamSelectMenu_Create();
+void *fn_1_75E9FC(void *arg0) {
+    void *p = Memory_New(0x14C70);
+    if (p != 0) {
+        p = TeamSelectMenu_Create(p);
+    }
+    if (p == 0) {
+        return 0;
+    }
+    Task_Start(p, arg0, -1);
+    return p;
+}
+#pragma inline_depth(smart)
 
 /* Team Select Menu: 0x14C70 bytes. */
 typedef struct TeamSelectMenu {
@@ -254,7 +271,6 @@ static s32 readyPos76[2] = { 0x40151a50, 0x40151a54 };
 static s32 numberPos76[2] = { 0x40151a58, 0x40151a5c };
 static s32 leftPos76[2] = { 0x40151a60, 0x40151a68 };
 static s32 rightPos76[2] = { 0x40151a64, 0x40151a6c };
-#include "FCE6CWidget.h"
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void *ModelFiles_Get(void);
 extern void *MotionFiles_Get(void);
@@ -262,7 +278,6 @@ extern void Picture_SetPalettes(void *, void *);
 typedef struct C7606_Color { f32 c[4]; } __attribute__((aligned(16))) C7606_Color;
 enum { TYPE76_HOME, TYPE76_AWAY, TYPE76_COM };
 typedef struct Vec7606 { f32 v[4]; } __attribute__((aligned(16))) Vec7606;
-void *TeamSelectMenu_Create(Screen7606 *self);
 void TeamSelectMenu_BuildParts(Screen7606 *self);
 #pragma cplusplus on
 static inline void *Scr7606_vfD0(void *p) { return ((V7606Scr *)p)->vfD0(); }
@@ -308,9 +323,6 @@ extern void SlideGroup_Start(void *, void *, s32, s32, s32, s32);
 typedef struct { f32 x, y; } Pair766;
 extern Pair766 lbl_1_data_16A2A8[];
 
-#pragma cplusplus on
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
 extern s32 ModelSet_Init(void *, void *, void *);
 static inline int Ready7537B4(u8 *p) {
     s32 a = RecordedCamera_Advance(p + 0x1a30);
@@ -345,7 +357,6 @@ extern s32 Scene_IsFileLoaded(void *, u32);
 void Scene_SetFiles(void *, void *, s32);
 extern void TeamSelectBat_Update(void *);
 extern void TeamSelectBat_FollowHand(void *);
-
 
 #pragma dont_inline on
 
@@ -440,7 +451,6 @@ extern void Model_SetRotation(void *, void *);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
 
 #pragma dont_inline on
 
@@ -962,15 +972,6 @@ void *TeamSelectMenu_Create(Screen7606 *self) {
 }
 #pragma function_align reset
 #pragma cplusplus on
-/* gives back one object of the screen */
-#define FREE_75F318(field) \
-    obj = (VDelObj75CB *)(field); \
-    if (obj != 0) { \
-        if (obj != 0) { \
-            obj->vf08(1); \
-        } \
-        (field) = 0; \
-    }
 extern "C" void fn_1_DA87C(void *, s32);
 extern "C" s32 ModelFiles_HasMemory(void *);
 extern "C" void ModelFiles_ReleaseMemory(u8 *);
@@ -3394,7 +3395,6 @@ f32 TeamSelectMenu_GetClubMapY(void *arg0, s32 arg1) {
     return -(lbl_1_data_16A2A8[i].y - 256.0f);
 }
 
-void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind);
 void fn_1_76652C(u8 *arg0) {
     ((void (*)(u8 *))TeamSelectMenu_Destroy)(arg0 - 0x2938);
 }

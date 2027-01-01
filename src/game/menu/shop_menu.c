@@ -1266,10 +1266,10 @@ extern "C" void ShopMenu_Update(Menu6DB78C *self) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_bss_232A0[8];
+extern u8 lbl_1_bss_232A0;
 int Save_AreUnlocksChanged(void);
 int Save_AreUnlocksChanged(void) {
-    return lbl_1_bss_232A0[0];
+    return lbl_1_bss_232A0;
 }
 
 s32 ShopCart_HasItems(void) {
@@ -1808,7 +1808,7 @@ void ShopRowList_Clear(void *arg0) {
     ShopRowList_FreeBlocks(arg0);
 }
 
-extern u8 lbl_1_bss_232A2[8];
+extern u8 lbl_1_bss_232A2;
 int fn_1_6DD9E0(void);
 #pragma cplusplus on
 extern "C" void ShopMenu_ClearSubitems(u8 *arg0);
@@ -1837,7 +1837,7 @@ extern "C" void ShopMenu_FillSubitems(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 int fn_1_6DD9E0(void) {
-    return lbl_1_bss_232A2[0];
+    return lbl_1_bss_232A2;
 }
 
 #pragma cplusplus on

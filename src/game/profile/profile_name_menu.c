@@ -37,9 +37,6 @@ typedef struct ProfileNameMenu {
     /* 2DCC */ s32 unk2DCC;
     u8 pad2DD0[0x10];
 } ProfileNameMenu;
-#pragma cplusplus on
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
 
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
@@ -50,8 +47,6 @@ extern void *CursorFrame_New();
 extern void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma cplusplus on
-typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-typedef void (Tgt52B510::*Ptmf52B510)();
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
 }
@@ -63,16 +58,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
 }
 #pragma cplusplus reset
 #pragma force_active on
-static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
-static Entry53FD44 s_tbl2B0_53FD44[4][6] = { { { (s32 *)1, 0, 0, 0 } } };
-static Entry53FD44 s_tbl430_53FD44[9] = { { (s32 *)1, 0, 0, 0 } };
-static u32 s_pad4C0_53FD44 = 1;
-static Tri53FAD0 s_pmf4C4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4D0_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4DC_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4E8_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4F4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf500_53FD44 = { 1, 0, 0 };
 #pragma force_active reset
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on
@@ -107,10 +92,7 @@ extern "C" void Screen_AddHelpItem(void *, s32);
 #pragma cplusplus reset
 
 #pragma dont_inline on
-#pragma cplusplus on
-#define VC(o) ((O525424 *)(o))->f10(1)
 
-#pragma cplusplus reset
 #pragma dont_inline reset
 
 #pragma cplusplus on
@@ -516,7 +498,7 @@ extern "C" void ProfileNameMenu_BuildCard(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u32 lbl_1_data_14533C[];
+extern u32 lbl_1_data_14533C;
 extern void KeyboardScreen_BuildParts(void *, void *, s32, s32, s32);
 extern void Keyboard_ShowCursors(void *, s32);
 extern void fn_1_CC690(void *, s32);
@@ -526,7 +508,7 @@ void ProfileNameMenu_BuildKeyboard(void *self) {
     f32 b[2] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    Layout_LoadPoint(a, FILE_env_profile_user_name, (*(s32 *)lbl_1_data_14533C));
+    Layout_LoadPoint(a, FILE_env_profile_user_name, lbl_1_data_14533C);
     Layout_LoadPoint(b, FILE_env_keyboard, 0x40000110);
     {
         f32 d = a[1] - b[1];
@@ -662,7 +644,8 @@ s32 ProfileNameMenu_StartNewProfile(void *arg0) {
 }
 
 u32 lbl_1_data_145330[3] = { 0x4000034c, 0x400003b8, 0x40000060 };
-u32 lbl_1_data_14533C[2] = { 0x40000064, 0x4000006C };
+u32 lbl_1_data_14533C = 0x40000064;
+u32 lbl_1_data_145340 = 0x4000006C;
 void *lbl_1_data_145344[83] = {
     0, 0, (void *)ProfileNameMenu_Destroy, (void *)UpdateTask_TryCast, (void *)KeyboardScreen_ReceiveKey, (void *)Screen_RunState,
     (void *)ProfileNameMenu_Release, (void *)ProfileNameMenu_Init, (void *)Screen_AreFilesReady, (void *)ProfileNameMenu_RequestFiles,

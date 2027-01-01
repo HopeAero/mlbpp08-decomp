@@ -64,10 +64,9 @@ extern void *Picture_AddFromImage(void *, void *, s16 *);
 extern u8 lbl_1_bss_E850[];
 extern s32 SuccessItem_IsOwned(void *, s32);
 #include "item_data.h"
-u32 lbl_1_data_5ACD0[8] = {
-    FILE_ScsVsGreenStadium, FILE_ScsVsGoldenStadium, 0x400000A4, 0x400000A8, 0x40002794, 0x400026BC,
-    0x400025E4, 0x40002650,
-};
+u32 lbl_1_data_5ACD0[2] = { FILE_ScsVsGreenStadium, FILE_ScsVsGoldenStadium };
+u32 lbl_1_data_5ACD8[2] = { 0x400000A4, 0x400000A8 };
+u32 lbl_1_data_5ACE0[4] = { 0x40002794, 0x400026BC, 0x400025E4, 0x40002650 };
 u32 lbl_1_data_5ACF0[6] = {
     0x40000B0C, 0x40000BC4, 0x40000C7C, 0x40000D80, 0x40000E84, 0x0,
 };
@@ -493,7 +492,7 @@ extern "C" void SuccessVersus_Build(void *a0) {
     extern void SuccessVersus_BuildSituation(void *);
     extern void SuccessVersus_BuildScore(void *);
     
-    extern u32 lbl_1_data_5ACD8[];
+    extern u32 lbl_1_data_5ACD8[2];
     u8 *arg0 = (u8 *)a0;
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -955,7 +954,7 @@ extern "C" void SuccessVersus_UpdateScore(void *arg0) {
 
 /* Builds the title of the versus screen. */
 void SuccessVersus_BuildTitle(void *arg0) {
-    extern u32 lbl_1_data_5ACE0[];
+    extern u32 lbl_1_data_5ACE0[4];
     if (((SuccessVersus *)arg0)->unk1BC < 4) {
         ((SuccessVersus *)arg0)->surfBuilder100 = (s32)SurfBuilder_Create(0x40);
         SurfBuilder_AddGroup((void *)(((SuccessVersus *)arg0)->surfBuilder100), FILE_ScsVs,
@@ -2014,7 +2013,7 @@ extern "C" void SuccessShop_DestroyParts(void *arg0) {
 #pragma cplusplus on
 
 extern "C" void SuccessWindow_BlinkCursor(void *);
-const s32 lbl_1_rodata_1A4B8[2] = { FILE_ScsShop, 0 };
+extern "C" const s32 lbl_1_rodata_1A4B8[2] = { FILE_ScsShop, 0 };
 u32 lbl_1_data_5AE68[2] = { 0x400001d8, 0x400001dc };
 u32 lbl_1_data_5AE70[2] = { 0x400001f8, 0x400001fc };
 void *lbl_1_data_5AE78[14] = {

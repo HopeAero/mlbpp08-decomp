@@ -16,19 +16,8 @@
 extern void BatModel_SetType(void *, s32);
 extern void Model_GetBoneTransform(void *, void *, s32);
 extern void Node3D_SetLocalMatrix(void *, void *);
-/* lbl_1_rodata_1B748: the slots, then the floats their screen uses (+0x70) */
-extern const PanelSlot1B748 s_1B748[14];
 
 extern void *lbl_1_data_60090[];
-static u32 s_5FF00[3] = { 0x4000030c, 0x40000440, 0x40000544 };
-static f32 s_5FF0C = -0.25f;
-static f32 s_5FF10 = -0.015f;
-static f32 s_5FF14 = 0.063f;
-static f32 s_5FF18 = -0.95f;
-static u32 s_5FF1C[7] = { 0x3f000000, 0, 0xffffffff, 0, 0, 0xffffffff, 0 };
-static Data60090 s_5FF38 = { 0, -1, 0 };
-static Data60090 s_5FF44 = { 0, -1, 0 };
-static Data60090 s_5FF50 = { 0, -1, 0 };
 #pragma cplusplus on
 extern "C" void Node3D_SetChanged(void *, s32);
 
@@ -44,7 +33,6 @@ extern "C" void Node3D_SetChanged(void *, s32);
 
 extern void *ModelNode_Init(void *);
 extern void *lbl_1_data_600C0[];
-extern const f32 lbl_1_rodata_1AC98[];
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -474,23 +462,22 @@ void fn_1_22CD74(void) {
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1) {
-    const f32 (&data)[5] = (const f32 (&)[5])lbl_1_rodata_1AC98;
     if (arg0[0x8A0] != 0) {
         if (arg1 != 0) {
-            *(f32 *)(arg0 + 0x8A4) += data[4];
-            if (*(f32 *)(arg0 + 0x8A4) > data[1]) {
-                *(f32 *)(arg0 + 0x8A4) = data[1];
+            *(f32 *)(arg0 + 0x8A4) += 0.33333334f;
+            if (*(f32 *)(arg0 + 0x8A4) > 1.0f) {
+                *(f32 *)(arg0 + 0x8A4) = 1.0f;
             }
         } else {
-            *(f32 *)(arg0 + 0x8A4) -= data[4];
-            if (*(f32 *)(arg0 + 0x8A4) < data[0]) {
-                *(f32 *)(arg0 + 0x8A4) = data[0];
+            *(f32 *)(arg0 + 0x8A4) -= 0.33333334f;
+            if (*(f32 *)(arg0 + 0x8A4) < 0.0f) {
+                *(f32 *)(arg0 + 0x8A4) = 0.0f;
             }
         }
     } else {
-        *(f32 *)(arg0 + 0x8A4) -= data[4];
-        if (*(f32 *)(arg0 + 0x8A4) < data[0]) {
-            *(f32 *)(arg0 + 0x8A4) = data[0];
+        *(f32 *)(arg0 + 0x8A4) -= 0.33333334f;
+        if (*(f32 *)(arg0 + 0x8A4) < 0.0f) {
+            *(f32 *)(arg0 + 0x8A4) = 0.0f;
         }
     }
     if (TeamSelectFigure_HoldsBat(*(u8 **)(arg0 + 8)) != 0) {
@@ -498,14 +485,14 @@ extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1) {
             BatModel_SetType(arg0 + 0x20, *(s32 *)(arg0 + 0x18));
         }
         BatModel_SetOpacity(arg0 + 0x20, *(f32 *)(arg0 + 0x8A4));
-        if (*(f32 *)(arg0 + 0x8A4) > data[0]) {
+        if (*(f32 *)(arg0 + 0x8A4) > 0.0f) {
             ((VObj22FCAC *)(arg0 + 0x20))->vf10(1);
         } else {
             ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
         }
     } else {
         Node_SetAlpha(arg0 + 0x680, *(f32 *)(arg0 + 0x8A4));
-        if (*(f32 *)(arg0 + 0x8A4) > data[0]) {
+        if (*(f32 *)(arg0 + 0x8A4) > 0.0f) {
             ((VObj22FCAC *)(arg0 + 0x680))->vf10(1);
         } else {
             ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);

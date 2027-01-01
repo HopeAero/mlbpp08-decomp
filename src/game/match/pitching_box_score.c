@@ -499,7 +499,7 @@ s32 PitchingBoxScore_SwitchTeam(void *arg0) {
 struct Vb1AB3FC { f32 x, y, z, w; };
 typedef Vb1AB3FC V1AB3FC __attribute__((aligned(16)));
 struct R1AB3FC { s32 id; f32 w; f32 x; f32 pad; };
-static const R1AB3FC columns_1AB3FC[11] = {
+const R1AB3FC lbl_1_rodata_143C8[11] = {
     { 0x400097E0, 69.0f, 16.0f, 4.0f },
     { 0x40009DC8, 37.0f, 2.0f, 4.0f },
     { 0x40009870, 64.0f, 16.0f, 11.0f },
@@ -647,9 +647,8 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
 #pragma pop
 #pragma cplusplus reset
 
-extern u8 lbl_1_rodata_143C8[64];
 void *PitchingBoxScore_GetColumn(void *arg0, s32 arg1) {
-    return lbl_1_rodata_143C8 + arg1 * 16;
+    return (u8 *)lbl_1_rodata_143C8 + arg1 * 16;
 }
 
 f32 ScrollBar_GetPosY(void *arg0) {

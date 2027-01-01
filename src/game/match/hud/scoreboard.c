@@ -1270,5 +1270,4 @@ extern "C" void Scoreboard_SetBases(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
 }
 #pragma cplusplus reset
 
-const f64 lbl_1_rodata_99C8[1] = { 4503601774854144.0 };
 void * lbl_1_data_D930[4] = { 0, 0, (void *)Scoreboard_Destroy, 0 };

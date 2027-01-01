@@ -47,8 +47,6 @@ struct S510D00 {
     u8 markTime;
     u8 f22;
 };
-struct K510D00 { u8 pad[0xC]; f32 a, b, c, d; };
-extern "C" const K510D00 lbl_1_rodata_35E30;
 extern "C" {
 }
 #pragma cplusplus reset
@@ -794,7 +792,6 @@ void MiniMan_AlignPictures(void *p) {
     Pane_SetY(*(void **)(arg0 + 0xC), (f32)y + Pane_GetY(*(void **)(arg0 + 0x10)) + (f32)h);
 }
 
-extern const f32 lbl_1_rodata_35E38[];
 void MiniMan_AlignPictures(void *arg0);
 void MiniMan_Build(void *arg0, f32 a, f32 b);
 void fn_1_5108D8(u8 *arg0, f32 a, f32 b) {
@@ -875,12 +872,12 @@ void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2) {
    way he faces. */
 void MiniMan_SetDepth(u8 *arg0, u8 arg1, f32 a) {
     if ((u8)(arg1 + 0xFD) <= 2) {
-        Pane_SetZ(*(void **)(arg0 + 0xC), a - (*(const f32 *)lbl_1_rodata_35E38));
+        Pane_SetZ(*(void **)(arg0 + 0xC), a - 0.1f);
     } else {
-        Pane_SetZ(*(void **)(arg0 + 0xC), (*(const f32 *)lbl_1_rodata_35E38) + a);
+        Pane_SetZ(*(void **)(arg0 + 0xC), 0.1f + a);
     }
     Pane_SetZ(*(void **)(arg0 + 0x10), a);
-    Pane_SetZ(*(void **)(arg0 + 8), (*(const f32 *)lbl_1_rodata_35E38) + a);
+    Pane_SetZ(*(void **)(arg0 + 8), 0.1f + a);
 }
 
 #pragma cplusplus on
@@ -900,16 +897,15 @@ extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows the mark over a little man for some frames. */
 extern "C" void MiniMan_ShowMark(void *arg0, s32 arg1, s32 arg2) {
-    const K510D00 *k = &lbl_1_rodata_35E30;
     S510D00 *self = (S510D00 *)arg0;
     self->mark->vf10(1);
-    Pane_SetZ(self->mark, Pane_GetZ(self->p0C) - k->a);
-    Pane_SetPosXY(self->mark, Pane_GetX(self->p10), Pane_GetY(self->p10) - k->b);
+    Pane_SetZ(self->mark, Pane_GetZ(self->p0C) - 1.0f);
+    Pane_SetPosXY(self->mark, Pane_GetX(self->p10), Pane_GetY(self->p10) - 48.0f);
     self->mark->vf10(0);
     if (self->runnerMark != 0 && self->isRunner != 0) {
-        Pane_SetPosXY(self->runnerMark, Pane_GetX(self->p10) - k->c, Pane_GetY(self->p10) - k->d);
+        Pane_SetPosXY(self->runnerMark, Pane_GetX(self->p10) - 24.0f, Pane_GetY(self->p10) - 50.0f);
         self->runnerMark->vf10(1);
-        Pane_SetZ(self->runnerMark, Pane_GetZ(self->p0C) - k->a);
+        Pane_SetZ(self->runnerMark, Pane_GetZ(self->p0C) - 1.0f);
     }
     self->f22 = arg1;
     self->markTime = arg2;
@@ -1157,5 +1153,4 @@ extern "C" void MiniMan_SetUniformColors(u8 *self, void *player, s32 batting, s3
 #pragma opt_strength_reduction reset
 #pragma dont_inline reset
 
-const f32 lbl_1_rodata_35E38[6] = { 0.1f, 1.0f, 48.0f, 24.0f, 50.0f, 0.0f };
 void *lbl_1_data_143ED8[4] = { 0, 0, (void *)MiniMan_Destroy, 0 };

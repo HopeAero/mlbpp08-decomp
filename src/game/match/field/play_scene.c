@@ -58,6 +58,7 @@
 #include "game/match/match_load.h"
 #include "game/match/side_change_scene.h"
 #include "game/model/match_looks.h"
+#include "game/model/model_detail.h"
 #include "game/model/model_files.h"
 #include "game/quick_play/quick_play_screen.h"
 #include "game/screen.h"

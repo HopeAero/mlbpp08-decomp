@@ -741,7 +741,8 @@ typedef struct {
     void *x730;
     E06B0 e[2][7];
 } S3106B0;
-extern u8 lbl_1_data_125320[];
+typedef struct { u8 a[3]; } T3109EC;
+T3109EC lbl_1_data_125320 = { 2, 3, 7 };
 typedef struct { u8 a, b, c; } S3_3106;
 void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src);
 static inline void Fill06B0(E06B0 *e, u8 *team) {
@@ -758,7 +759,7 @@ static inline void Fill06B0(E06B0 *e, u8 *team) {
         {
             union { u8 v[3]; u32 w; } tbl;
             s32 x;
-            *(S3_3106 *)tbl.v = *(const S3_3106 *)lbl_1_data_125320;
+            *(S3_3106 *)tbl.v = *(const S3_3106 *)&lbl_1_data_125320;
             if (e[i].p[0x56] == 0 || e[i].p[0x56] == 6) x = tbl.v[Random_GetBelow(3)]; else x = 8;
             e[i].xC = x;
         }
@@ -862,9 +863,7 @@ u32 MatchCrew_GetThirdCoachSource(u8 *arg0, int arg1) {
     }
     return *(u32 *)(arg0 + 0x728);
 }
-typedef struct { u8 a[3]; } T3109EC;
 
-static T3109EC s_tbl_3109EC = { 2, 3, 7 };
 #pragma scheduling 750
 #pragma legacy_struct_alignment on
 /* Makes up a person: skin, hair, voice and face at random, number taken from a player. */
@@ -905,7 +904,7 @@ void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src)
     dst[0xD6] = v;
     {
         u32 k = dst[0x56];
-        T3109EC tbl = s_tbl_3109EC;
+        T3109EC tbl = lbl_1_data_125320;
         if (k == 0 || k == 6) {
             v = tbl.a[Random_GetBelow(3)];
         } else {
@@ -957,7 +956,7 @@ typedef struct { u8 a, b, c; } S3;
 void *MatchCrew_RollPerson(void *arg0, u8 *dst, u8 *src);
 static inline s32 kind310BC0(u8 *player) {
     union { u8 v[3]; u32 w; } tbl;
-    *(S3 *)tbl.v = *(const S3 *)lbl_1_data_125320;
+    *(S3 *)tbl.v = *(const S3 *)&lbl_1_data_125320;
     if (player[0x56] == 0 || player[0x56] == 6) {
         return tbl.v[Random_GetBelow(3)];
     }

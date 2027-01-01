@@ -1092,7 +1092,6 @@ extern "C" void LeagueMainMenu_StartSave(void *);
 extern "C" void LeagueMainMenu_WaitSave(void *);
 extern "C" void LeagueMainMenu_UpdateStartWindow(V39729C *);
 extern "C" void LeagueRankRow_ShowGamesBehind(void *, f32);
-extern u8 lbl_1_rodata_28058[];
 extern "C" void LeagueRankRow_ShowMagicNumber(void *, s32);
 extern "C" void LeagueRankRow_ShowClinched(void *);
 
@@ -1129,7 +1128,7 @@ extern "C" void LeagueMainMenu_BuildRanking(void *arg0x) {
                 if (n < total - LeagueTeam_GetGamesPlayed((void *)StandingsRow_GetTeam(q))) {
                     LeagueRankRow_ShowMagicNumber(*(char **)(p + 0x2BFC), n);
                 } else {
-                    LeagueRankRow_ShowGamesBehind(*(char **)(p + 0x2BFC), *(f32 *)lbl_1_rodata_28058);
+                    LeagueRankRow_ShowGamesBehind(*(char **)(p + 0x2BFC), 0.0f);
                 }
             }
         } else {

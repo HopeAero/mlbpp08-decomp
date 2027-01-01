@@ -678,11 +678,9 @@ s32 PitchHistory_GetBallPicture(s32 arg0, s32 arg1, u8 arg2, u8 arg3) {
     return tbl[arg2][arg3];
 }
 
-extern f32 lbl_1_rodata_9738[];
 #pragma fp_contract off
 /* Turns the place of a pitch at the plate into a point of the chart, kept inside it. */
 void PitchHistory_CalcPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
-    f32 *c = lbl_1_rodata_9738;
     f32 ox = x;
     f32 oy = y;
     f32 sx;
@@ -690,24 +688,24 @@ void PitchHistory_CalcPlace(void *arg0, f32 *outX, f32 *outY, f32 x, f32 y) {
     f32 px;
     f32 py;
     if (gAtBat[0x375D8] != 0) {
-        ox *= c[30];
+        ox *= -1.0f;
     }
-    oy *= c[30];
-    sx = Math_GetAbsoluteFloat(c[31]);
-    sy = Math_GetAbsoluteFloat(c[32]);
-    px = c[33] + ox * sx;
-    py = c[34] + oy * sy;
-    if (px < c[35]) {
-        px = c[35];
+    oy *= -1.0f;
+    sx = Math_GetAbsoluteFloat(-6.571429f);
+    sy = Math_GetAbsoluteFloat(-6.806723f);
+    px = 59.0f + ox * sx;
+    py = 69.0f + oy * sy;
+    if (px < 1.0f) {
+        px = 1.0f;
     }
-    if (py < c[35]) {
-        py = c[35];
+    if (py < 1.0f) {
+        py = 1.0f;
     }
-    if (px > c[36]) {
-        px = c[36];
+    if (px > 118.0f) {
+        px = 118.0f;
     }
-    if (py > c[37]) {
-        py = c[37];
+    if (py > 138.0f) {
+        py = 138.0f;
     }
     *outX = px;
     *outY = py;
@@ -750,7 +748,6 @@ void *ReplayOverlay_New(void *arg0, s32 arg1, s32 arg2) {
     return p;
 }
 
-const f32 lbl_1_rodata_97B0[8] = { -1.0f, -6.571429f, -6.806723f, 59.0f, 69.0f, 1.0f, 118.0f, 138.0f };
 void *lbl_1_data_A9D0[8] = {
     0, 0, (void *)PitchHistory_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)PitchHistory_Update,
     (void *)UpdateTask_End_4B1C, 0

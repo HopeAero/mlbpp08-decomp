@@ -254,11 +254,13 @@ void OffenseRowIter_Set(int* arg0, int arg1);
 /* Returns an iterator pointing to the first node of the batting substitution row list. */
 void OffenseRowChain_Begin(void *arg0, void *arg1) { OffenseRowIter_Set((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
 
-/* Returns an iterator pointing to the end sentinel of the batting substitution row list. */
-void OffenseRowChain_End(void *arg0, void *arg1) { OffenseRowIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
-
 /* Sets a batting substitution row list iterator to point at a specific node. */
 void OffenseRowIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
+
+/* Returns an iterator pointing to the end sentinel of the batting substitution row list. */
+#pragma dont_inline on
+void OffenseRowChain_End(void *arg0, void *arg1) { OffenseRowIter_Set((int *)arg0, (int)((char *)arg1 + 4)); }
+#pragma dont_inline reset
 
 /* Checks whether two batting substitution row list iterators point to different nodes. */
 int OffenseRowIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
@@ -792,7 +794,17 @@ void Pane_SetRect(void *, void *);
 s16 PlayerPlate_GetHeight(void);
 void *ScrollBar_Add(void *, f32, void *, s32, s32, s32, s32, s32, s32);
 static s32 titlePos2514 = 0x400000C8, cursorTop2514 = 0x40000164, cursorNext2514 = 0x40000168, listPos2514 = 0x400000D4, headerPic2514 = 0x40000870, footerPic2514 = 0x400008B8;
-extern u8 lbl_1_bss_E9C0[];
+#pragma cplusplus on
+extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
+struct ClipRect {
+    f32 v[4];
+    ClipRect(f32 left, f32 top, f32 right, f32 bottom) { Math_SetRect(v, left, top, right, bottom); }
+    ClipRect(const ClipRect &inner, f32 margin) {
+        Math_SetRect(v, inner.v[0] - margin, inner.v[1] - margin, margin + inner.v[2], margin + inner.v[3]);
+    }
+};
+#pragma cplusplus reset
+extern struct ClipRect lbl_1_bss_E9C0;
 }
 /* Builds the bench list panel, 39 batter rows, scrollbar, and three cursor frames for batting subs. */
 extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
@@ -808,7 +820,7 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     Screen_AddPicture(o, FILE_env_time_offense, footerPic2514, 0xb);
     Screen_AttachNode(o + 0x3360, (void *)Screen_GetLayer(o, 0xb));
     Pane_SetRoot(o + 0x3360, 0);
-    Pane_SetRect(o + 0x3360, lbl_1_bss_E9C0);
+    Pane_SetRect(o + 0x3360, &lbl_1_bss_E9C0);
     Pane_SetRectTransformed(o + 0x3360, 1);
     Pane_SetClipping(o + 0x3360, 1);
     Screen_AttachNode(o + 0x3440, o + 0x3360);
@@ -1118,7 +1130,6 @@ extern void ScreenBase_UpdateHelpOverlay(void *);
 extern void ScreenBase_UpdateExtraState(void);
 extern void ScreenBase_OnSuspend(void);
 extern void ScreenBase_OnResume(void);
-const f32 lbl_1_rodata_20544[7] = { 1.0f, 11.0f, 173.0f, 489.0f, 396.0f, 10.0f, 0.0f };
 void *lbl_1_data_64880[74] = {
     0, 0, (void *)OffenseSubMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)OffenseSubMenu_Release, (void *)OffenseSubMenu_Init, (void *)Screen_AreFilesReady,
@@ -1154,3 +1165,17 @@ s32 lbl_1_data_649F0[30] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 #pragma explicit_zero_data reset
+
+/* A point at the origin. Every file that used the vector's header has its copy. */
+__declspec(weak) void Math_ClearVec4(void *arg) {
+    f32 *v = (f32 *)arg;
+    v[0] = v[1] = v[2] = 0.0f;
+    v[3] = 1.0f;
+}
+
+/* The part of the screen where the list is seen, and the same with a margin. */
+#pragma cplusplus on
+#pragma dont_inline off
+ClipRect lbl_1_bss_E9C0(11.0f, 173.0f, 489.0f, 396.0f);
+ClipRect lbl_1_bss_E9D0(lbl_1_bss_E9C0, 10.0f);
+#pragma cplusplus reset

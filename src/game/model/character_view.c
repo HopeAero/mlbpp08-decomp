@@ -1,8 +1,16 @@
-/* Functions from 0x000FC9A8 to 0x00156890 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x0014BF54 to 0x0014DE9C of ovl_main. */
 #include "common.h"
+#include "game/types.h"
+#include "game/screen.h"
+#include "engine/model/texture_set.h"
+#include "game/anim/umpire_anim_and_dressing.h"
+#include "game/model/model_files.h"
+#include "engine/model/model_node.h"
+#include "game/anim/character_view_anim.h"
+#include "game/model/model.h"
+#include "game/profile/profile_match.h"
 #include "engine/file/files.h"
 #include "engine/gfx/gfx.h"
-#include "game/types.h"
 #include "engine/scene/node.h"
 #include "engine/2d/update_task.h"
 #include "engine/memory.h"
@@ -15,13 +23,443 @@
 #include "engine/math/vec.h"
 #include "engine/system/main.h"
 #include "engine/system/scene.h"
-#include "game/anim/character_view_anim.h"
 #include "game/model/character_view.h"
-#include "game/model/model.h"
 #include "game/mii/mii_teams.h"
 #include "game/model/model_set.h"
 #include "game/system/quat.h"
-#include "game/screen.h"
+
+extern void Anim_SetMoverMirrored(void *, s32);
+#pragma cplusplus on
+extern "C" void Camera_SetEye(void *, void *);
+extern "C" void Camera_SetTarget(void *, f32 *);
+extern "C" void Camera_SetFov(void *, f32);
+
+#pragma explicit_zero_data on
+#pragma cplusplus reset
+Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 end);
+#define SET(i, c) ((void (*)(void *, s32, void *))PaletteCopy_SetColor)(obj, i, &(c))
+#define GRAD(s, e) for (k = (s) + 1; k < (e); k++) { Rgba8 t = ((Rgba8 (*)(void *, C4, s32, C4, s32, s32))Math_BlendColor)(self, hi.w, s, lo.w, e, k); SET(k, t); }
+#define ID(off) (((s32 *)(self + (off)))[idx])
+#undef SET
+#undef GRAD
+#undef ID
+extern void Model_SetAccessory1(void *, s32);
+extern void Model_SetAccessory2(void *, s32);
+#define P (self + 0x1F70)
+#define ST (*(s32 *)(self + 0x4804))
+#define D (*(u8 **)(self + 0x4808))
+#pragma cplusplus on
+typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V14BF54;
+typedef struct Frame14CE2C { f32 wide, high; } Frame14CE2C;
+static Frame14CE2C sFrames[3] = { { 90.0f, 72.0f }, { 216.0f, 190.0f }, { 42.0f, 42.0f } };
+typedef struct { f32 pos[3]; f32 rot[3]; f32 s; } C14BF54;
+typedef struct { C14BF54 c[3]; } R14BF54;
+#pragma explicit_zero_data reset
+
+#pragma opt_optimizecontrolflow off
+struct O14BF54 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(f32); };
+extern "C" void Model_SetGloveColor(void *, s32);
+extern "C" void Model_SetExpression(void *, s32);
+extern "C" void ModelNode_SetModel(void *, void *);
+extern "C" void Node3D_SetChanged(void *, s32);
+extern "C" void Model_SetShadowMode(void *, s32);
+extern "C" void Model_SetRotation(void *, void *);
+
+#pragma opt_propagation off
+#pragma peephole on
+#pragma scheduling on
+#pragma inline_depth(reset)
+static inline V14BF54 *make4_14BF54(V14BF54 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; return v; }
+
+static inline V14BF54 *make3_14BF54(V14BF54 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; return v; }
+
+C14BF54 lbl_1_data_1DC18[] = {
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.0f, 102.0f, 0.0f, 7.0f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.2f, 102.0f, 0.0f, 7.2f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.3f, 107.0f, 0.0f, 7.3f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 106.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 6.6f, 6.1f, 122.0f, 6.6f, 6.1f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.1f, 102.0f, 0.0f, 7.1f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 105.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.6f, 107.0f, 0.0f, 7.6f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 6.7f, 101.0f, 0.0f, 6.7f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 105.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 11.2f, 151.0f, 0.0f, 11.2f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
+    { 0.0f, 8.5f, 102.0f, 0.0f, 8.5f, 0.0f, 0.38397247f },
+    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f }
+};
+
+f32 poseTable[41] = {
+        0.0f, 0.0f, 0.0f, 1.7f, 0.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, -0.6f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, -1.0f, -1.5f, -0.2f, 0.0f,
+        0.0f, 0.0f, 0.0f, 0.0f, 0.0f
+};
+
+/* Puts the character of a menu in one of the 42 poses: uniform, gear, motion, expression, things in the hands and
+   camera. */
+extern "C" void CharacterView_SetPose(void *arg0, void *kind, void *looks) {
+    u8 *self = (u8 *)arg0;
+    u8 *data = (u8 *)looks;
+    ST = (s32)kind;
+    D = (u8 *)CharacterView_GetPoseRow(kind);
+    switch (*(s32 *)(D + 0x5C)) {
+    case 0:
+        Look_DressForClub(P, data, 0);
+        break;
+    case 1:
+        Look_DressForClub(P, data, 1);
+        break;
+    }
+    switch (*(u32 *)D) {
+    case 0:
+        CharacterViewModel_SetRole(P, 0xB);
+        if (ST == 0x23 || ST == 0x24) {
+            Model_SetLifeCharacter(P, 0);
+        } else {
+            Model_SetLifeCharacter(P, -1);
+        }
+        break;
+    case 1:
+        CharacterViewModel_SetRole(P, 1);
+        Model_SetLifeCharacter(P, -1);
+        CharacterViewModel_SetBatType(P, ((u32 (*)(void *))Look_GetBatModel)(data));
+        break;
+    case 2:
+        CharacterViewModel_SetRole(P, 2);
+        Model_SetLifeCharacter(P, -1);
+        Model_SetGloveColor(P, (u32)(((u32 (*)(void *))Look_GetGloveModel)(data)));
+        Model_SetAccessory1(P, 0);
+        Model_SetAccessory2(P, 0);
+        break;
+    case 3:
+        CharacterViewModel_SetRole(P, 5);
+        Model_SetLifeCharacter(P, -1);
+        Model_SetGloveColor(P, (u32)(((u32 (*)(void *))Look_GetGloveModel)(data)));
+        break;
+    case 4:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 4);
+        break;
+    case 5:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 3);
+        break;
+    case 6:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 1);
+        break;
+    case 7:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 2);
+        break;
+    case 8:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 5);
+        break;
+    case 9:
+        CharacterViewModel_SetRole(P, 0xB);
+        Model_SetLifeCharacter(P, 6);
+        break;
+    }
+    CharacterViewAnim_SetPose(self + 0x4790, (void *)ST);
+    switch (ST) {
+    case 0x12:
+        CharacterViewAnim_SetBattingForm(self + 0x4790, *(u16 *)(data + 0x5C), *(s32 *)(self + 0x3C));
+        if (data[0x70] == 0) {
+            CharacterViewModel_SetSide(P, 0);
+            Anim_SetMoverMirrored((s32 *)(self + 0x4790), 0);
+        } else {
+            CharacterViewModel_SetSide(P, 1);
+            Anim_SetMoverMirrored((s32 *)(self + 0x4790), 1);
+        }
+        break;
+    case 0x13:
+        CharacterViewAnim_SetPitchingForm(self + 0x4790, *(u16 *)(data + 0x5E), *(s32 *)(self + 0x3C));
+        if (data[0x6F] == 0) {
+            CharacterViewModel_SetSide(P, 0);
+            Anim_SetMoverMirrored((s32 *)(self + 0x4790), 0);
+        } else {
+            CharacterViewModel_SetSide(P, 1);
+            Anim_SetMoverMirrored((s32 *)(self + 0x4790), 1);
+        }
+        break;
+    default:
+        if (D[0x24] != 0) {
+        if (data[0x6F] == 0) {
+                CharacterViewModel_SetSide(P, 0);
+                Anim_SetMoverMirrored((s32 *)(self + 0x4790), 0);
+            } else {
+                CharacterViewModel_SetSide(P, 1);
+                Anim_SetMoverMirrored((s32 *)(self + 0x4790), 1);
+            }
+    
+        } else {
+            Anim_SetMoverMirrored((s32 *)(self + 0x4790), 0);
+        }
+        break;
+    }
+    {
+        s32 v = *(s32 *)(D + 0x30);
+        if (v != -1) {
+            Model_SetExpression(P, v);
+        } else {
+            v = *(s32 *)(D + 0x34);
+            if (v != -1) {
+                Model_SetExpression(P, v);
+            }
+        }
+    }
+    CharacterViewAnim_StartPose(self + 0x4790);
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x38) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4240, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x38);
+            ModelNode_SetModel(self + 0x4240, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4240, 1);
+        } else {
+            Screen_DetachNode(self + 0x4240);
+        }
+    if (Anim_IsMoverMirrored(self + 0x4790) == 0) {
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x3C) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x3C);
+            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4350, 0);
+        } else {
+            Screen_DetachNode(self + 0x4350);
+        }
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x40) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x40);
+            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4460, 0);
+        } else {
+            Screen_DetachNode(self + 0x4460);
+        }
+    } else {
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x48) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4350, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x48);
+            ModelNode_SetModel(self + 0x4350, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4350, 0);
+        } else {
+            Screen_DetachNode(self + 0x4350);
+        }
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x4C) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4460, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x4C);
+            ModelNode_SetModel(self + 0x4460, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4460, 0);
+        } else {
+            Screen_DetachNode(self + 0x4460);
+        }
+    }
+    if (*(void **)(D + 0x44) != 0) {
+        void *x;
+        Screen_AttachNode(self + 0x4570, (void *)(self + 0x4200));
+        if (Anim_IsMoverMirrored(self + 0x4790) == 0 || (x = *(void **)(D + 0x50)) == 0) {
+            x = *(void **)(D + 0x44);
+            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+        } else {
+            ModelNode_SetModel(self + 0x4570, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+        }
+        Node3D_SetChanged(self + 0x4570, 0);
+    } else {
+        Screen_DetachNode(self + 0x4570);
+    }
+        if (*(void **)(*(u8 **)(self + 0x4808) + 0x54) != 0) {
+            void *x;
+            Screen_AttachNode(self + 0x4680, (void *)(self + 0x4200));
+            x = *(void **)(*(u8 **)(self + 0x4808) + 0x54);
+            ModelNode_SetModel(self + 0x4680, FileData_LoadModel((s32)CharacterView_GetObjectsFile(), (s32)x));
+            Node3D_SetChanged(self + 0x4680, 0);
+        } else {
+            Screen_DetachNode(self + 0x4680);
+        }
+    if (D[0x59] != 0) {
+        Model_SetShadowMode(P, 1);
+    } else {
+        Model_SetShadowMode(P, 0);
+    }
+    ((O14BF54 *)P)->v15(poseTable[ST]);
+    switch (ST) {
+    case 0x12:
+        if (Anim_IsMoverMirrored(self + 0x4790) == 0) {
+            V14BF54 q;
+            Model_SetRotation(P, make4_14BF54(&q, 0.0f, 0.47123894f, 0.0f, 1.0f));
+        } else {
+            V14BF54 q;
+            Model_SetRotation(P, make4_14BF54(&q, 0.0f, -0.47123894f, 0.0f, 1.0f));
+        }
+        break;
+    case 0x13: {
+        V14BF54 q;
+            Model_SetRotation(P, make4_14BF54(&q, 0.0f, 0.47123894f, 0.0f, 1.0f));
+        break;
+    }
+    default: {
+        V14BF54 q;
+            Model_SetRotation(P, make4_14BF54(&q, 0.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    }
+    }
+    {
+        C14BF54 *c = &((R14BF54 *)lbl_1_data_1DC18)[ST].c[*(s32 *)(self + 0x480C)];
+        V14BF54 p;
+        V14BF54 r;
+        p.w = 1.0f;
+        Camera_SetEye(self + 0x140, (f32 *)make3_14BF54(&p, c->pos[0], c->pos[1], c->pos[2]));
+        Camera_SetTarget(self + 0x140, (f32 *)make4_14BF54(&r, c->rot[0], c->rot[1], c->rot[2], 1.0f));
+        Camera_SetFov(self + 0x140, c->s);
+    }
+    {
+        s32 *mode = (s32 *)(self + 0x4864);
+        s32 i = 0;
+        mode[i++] = 1;
+        mode[i++] = 0;
+        mode[i++] = 0;
+    }
+    switch (ST) {
+    case 0x13:
+        *(s32 *)(self + 0x4868) = 1;
+        *(s32 *)(self + 0x486C) = 0;
+        break;
+    default:
+        *(s32 *)(self + 0x4868) = 0;
+        *(s32 *)(self + 0x486C) = 0;
+        break;
+    }
+}
+#undef P
+#undef ST
+#undef D
+#pragma cplusplus reset
+#pragma scheduling reset
+#pragma peephole reset
+#pragma opt_optimizecontrolflow reset
+#pragma opt_propagation reset
+#pragma inline_depth(smart)
 
 /* Character View: 0x48A0 bytes. */
 typedef struct CharacterView {
@@ -134,8 +572,6 @@ typedef struct { u8 pad0[0x4C]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; vo
    and its steps, with the unidentified data between them as fillers. Placeholder values; it belongs at
    the start of that TU's own file once menu/team_setup_scene.c is split there. */
 typedef struct { V3_11AA64 v; s32 pad; } Step23D38;
-#define S23D38_SRC { 0, -1, 0 }
-#define S23D38_DST { S23D38_SRC, 0 }
 static inline int Unk153C98_changed(const Unk153C98 *a) {
     s32 i;
     if (a->index == -1) return 0;
@@ -171,8 +607,6 @@ static inline void S115E10_call(S115E10 *p) {
     (((S115E10Obj *)p->owner)->*(e[c].fn))();
 }
 #pragma cplusplus reset
-
-extern __declspec(section ".data") u32 lbl_1_bss_8310;
 
 #pragma cplusplus on
 typedef void (SeqOwner::*SeqOwnerFn)();
@@ -709,11 +1143,6 @@ static inline u8 *Unk107CD4_Skip4(u8 *x) { return x + 4; }
 #pragma fp_contract reset
 #pragma scheduling reset
 
-/* BatterAnim_RunSwing: retail pools these through jumptable_1_data_1AF48 (+0x5D8 table, +0x778 sources);
-   placeholder values until that TU and its .data are split out. */
-#define S127400_SRC { 0, -1, 0 }
-#define S127400_DST { S127400_SRC, 0 }
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -996,8 +1425,6 @@ extern "C" void CharacterView_Build(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma fp_contract off
-typedef struct Frame14CE2C { f32 wide, high; } Frame14CE2C;
-static Frame14CE2C sFrames[3] = { { 90.0f, 72.0f }, { 216.0f, 190.0f }, { 42.0f, 42.0f } };
 #define STEP(fn) { 0, -1, (s32)fn }
 struct Host14D630;
 struct SeqHost14D4A0;
@@ -1012,156 +1439,6 @@ void CharacterView_WaitThrowMotion(u8 *);
 void fn_1_14DE24(void);
 }
 #pragma explicit_zero_data on
-f32 lbl_1_data_1DC18[][7] = {
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.0f, 102.0f, 0.0f, 7.0f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.2f, 102.0f, 0.0f, 7.2f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.3f, 107.0f, 0.0f, 7.3f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 106.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 6.6f, 6.1f, 122.0f, 6.6f, 6.1f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.1f, 102.0f, 0.0f, 7.1f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 105.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.6f, 107.0f, 0.0f, 7.6f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 6.7f, 101.0f, 0.0f, 6.7f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 105.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 11.2f, 151.0f, 0.0f, 11.2f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.7f, 148.0f, 0.0f, 10.7f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 7.5f, 102.0f, 0.0f, 7.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.3f, 149.0f, 0.0f, 10.3f, 0.0f, 0.38397247f },
-    { 0.0f, 8.5f, 102.0f, 0.0f, 8.5f, 0.0f, 0.38397247f },
-    { 0.0f, 10.5f, 214.0f, 0.0f, 10.5f, 0.0f, 0.38397247f }
-};
-static struct {
-    f32 values[41];
-    const u8 *targets[10];
-} poseTable = {
-    {
-        0.0f, 0.0f, 0.0f, 1.7f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, -0.6f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, -1.0f, -1.5f, -0.2f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f
-    },
-    {
-        (const u8 *)CharacterView_SetPose + 0xAC, (const u8 *)CharacterView_SetPose + 0xEC,
-        (const u8 *)CharacterView_SetPose + 0x11C, (const u8 *)CharacterView_SetPose + 0x164,
-        (const u8 *)CharacterView_SetPose + 0x194, (const u8 *)CharacterView_SetPose + 0x1B0,
-        (const u8 *)CharacterView_SetPose + 0x1CC, (const u8 *)CharacterView_SetPose + 0x1E8,
-        (const u8 *)CharacterView_SetPose + 0x204, (const u8 *)CharacterView_SetPose + 0x220
-    }
-};
-
 extern "C" void fn_1_14D06C(void);
 extern "C" void CharacterView_Update(u8 *);
 V3_11AA64 lbl_1_data_1EAAC = STEP(fn_1_14D06C);

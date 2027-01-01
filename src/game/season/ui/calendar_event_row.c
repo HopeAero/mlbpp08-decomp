@@ -35,9 +35,7 @@ s32 lbl_1_data_155BF4 = 0x400015D8;
 s32 lbl_1_data_155BF8 = 0x400000C0;
 s32 lbl_1_data_155BFC[1] = { 0x400000C8 };
 s32 lbl_1_data_155C00 = 0x400000C4;
- /* March exhibition events 16-19 */
-extern const u8 lbl_1_rodata_3F1A0[16];
-extern s32 Season_GetShortYear(void);
+ extern s32 Season_GetShortYear(void);
 extern s32 Season_GetDaysInMonth(void *, s32, s32);
 
 /* First and last day of a week of the season calendar. */
@@ -87,27 +85,7 @@ static inline void E62AF7C_init(E62AF7C *e) {
 }
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
-/* record list refreshed by RenewalPlayerList_DrawVisibleRows: ten visible rows */
-extern s32 lbl_1_data_156970[3]; /* picture for values[0] above, equal to or below values[1] */
-extern s32 lbl_1_data_15697C[1];
-#pragma cplusplus on
-typedef void (Obj63999C::*Obj63999CFn)();
-#pragma cplusplus reset
 extern u8 lbl_1_data_155190[];
-#pragma cplusplus on
-/* The table descriptor Season_ConnectPlayerTables fills in on its stack (same layout). Declared as a C++ type: its
- * assignment from a const source is member-wise, all loads before the stores (PlayerTables_SetPlaces). */
-struct SeasonTableDesc {
-    void *players;
-    void *rosters;
-    void *freeAgents;
-    u32 slotsPerTeam;
-    u32 capacity;
-    u32 freeAgentSlots;
-    u16 firstId;
-    u16 lastId;
-};
-#pragma cplusplus reset
 /* The league editor's team slots: 2 leagues x 3 divisions x 7, and how they were on entering the screen. */
 extern void Pane_SetPos(void *, void *);
 extern s32 Season_CalcEventDate(void *, s32, s32);
@@ -133,8 +111,6 @@ static inline void L60F_AddCap(s32 diff, s32 off, s32 add) {
     }
     p->val = v;
 }
-extern __declspec(section ".data") u32 gTeamHistory;
-extern __declspec(section ".data") u32 gTeamHistorySize[2];
 static inline void *L612A14_Init(void *p) {
     Pane_Create(p);
     *(void **)p = lbl_1_data_155190;
@@ -172,8 +148,6 @@ extern void Window_SetImmediateDraw(void *, s32);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-extern "C" s32 SeasonAwardEntry_IsForPlayer(void *, int);
 
 #pragma use_lmw_stmw on
 
@@ -285,8 +259,6 @@ static inline void SetAnim_6118D8(void *widget, s32 kind, s32 variant) {
 #pragma dont_inline on
 
 #pragma dont_inline reset
-#define CT(t, a, b) ((void *(*)(void *, s32, s32))TodayParkEntry_Init)(t, a, b)
-#define F6316(x) ((s32 (*)(void *))Season_GetTeamStadium)(x)
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 
@@ -470,9 +442,6 @@ extern s32 (*fn_1_613134(void))[8];
 #pragma use_lmw_stmw on
 struct V613D8C { s32 v[4]; } __attribute__((aligned(16)));
 extern "C" void NumberText_SetAlign(void *, s32);
-static s32 textures_613D8C[2] = { 0x4000995C, 0x40009B58 };
-static s32 numberPlaces_613D8C[15] = { 0x40008384, 0x40008388, 0x4000838C, 0x40008390, 0x40008394, 0x40008398, 0x4000839C, 0x400083A0, 0, 0, 0, 0, 0, 0, 0x400083B4 };
-
 #pragma pop
 #pragma cplusplus reset
 
@@ -510,7 +479,6 @@ static s32 numberPlaces_613D8C[15] = { 0x40008384, 0x40008388, 0x4000838C, 0x400
 
 #pragma dont_inline reset
 #pragma cplusplus on
-#define DEL614A00(p) if (p) { delete p; p = 0; }
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 
@@ -519,8 +487,6 @@ static s32 numberPlaces_613D8C[15] = { 0x40008384, 0x40008388, 0x4000838C, 0x400
 #pragma cplusplus reset
 #pragma cplusplus  on
 struct Id614BFC { u32 a[4]; } __attribute__((aligned(16)));
-static const u32 counts614BFC[3] = { 4, 2, 1 };
-static const u32 starts614BFC[3] = { 0, 4, 6 };
 extern "C" {
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
@@ -626,8 +592,6 @@ static inline void showPart6162D8(void *p, s32 a) { ((Part6162D8 *)p)->v2(a); }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma function_align 4
-static s32 n61771C = 7;
-
 #pragma function_align reset
 
 #pragma optimization_level 3
@@ -658,7 +622,6 @@ static inline void b617C10(void *o, s32 x) { ((V617C10 *)o)->v10(x); }
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-#define END() (TieList_End(&e2, &t), &e2)
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -793,8 +756,6 @@ static inline s32 currentTeam619FA8(void) {
 
 #pragma dont_inline reset
 
-#define M61B4A8(p) if (((s32 (*)(void *, s32))AwardEntry_IsPlayer)(p, id)) { fn_1_61F0A0(p); }
-#define N61B4A8(p) if (SeasonAwardEntry_IsForPlayer(p, id)) { AwardEntry_ClearPlayer(p); }
 #pragma dont_inline on
 
 #pragma dont_inline reset
@@ -809,7 +770,6 @@ static inline s32 currentTeam619FA8(void) {
 
 #pragma dont_inline on
 #pragma use_lmw_stmw on
-__declspec(section ".rodata") static Table61C194_1 table61C194_1 = { {16, 16, 19, 15} };
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -833,7 +793,6 @@ __declspec(section ".rodata") static Table61C194_1 table61C194_1 = { {16, 16, 19
 #pragma use_lmw_stmw on
 extern "C" {
 }
-#define B2D(p) (*(s8 *)((u8 *)(p) + 0x2d))
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -1100,7 +1059,6 @@ extern "C" {
 extern s32 Season_GetShortYear(void);
 }
 struct Vec62620C { f32 v[4]; Vec62620C() {} } __attribute__((aligned(16)));
-static s32 d62620C[4] = { 0x4007445C, 0x40051DD0, 0x40051DD4, 0x40051DD8 };
 static inline void *Make62620C(void *q) { if (q != 0) { q = ((void *(*)(void *))Pane_Create)(q); } return q; }
 static inline void *Make62620Cb(void *q) { if (q != 0) { q = ListCursor_Create(q); } return q; }
 

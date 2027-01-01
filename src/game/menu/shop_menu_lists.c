@@ -613,10 +613,10 @@ void ExtrasSave_OnWriteDone(void *arg0) {
     }
 }
 
-extern u8 lbl_1_bss_232A1[8];
+extern u8 lbl_1_bss_232A1;
 void fn_1_6E0EC8(void);
 void fn_1_6E0EC8(void) {
-    lbl_1_bss_232A1[0] = 0;
+    lbl_1_bss_232A1 = 0;
 }
 
 void ExtrasSave_ClearBuffer(u8 *arg0) {

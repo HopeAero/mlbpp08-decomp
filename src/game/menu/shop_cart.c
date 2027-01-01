@@ -104,16 +104,16 @@ extern "C" u32 *ShopWallet_Get(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern u8 lbl_1_bss_232A0[];
+extern u8 lbl_1_bss_232A0;
 extern "C" void ShopWallet_Save(void *arg0) {
     s32 a = ((s32 *)Get_6E1038())[1];
     if (a != *(s32 *)(gUnlockedExtras + 0x170)) {
-        lbl_1_bss_232A0[0] = 1;
+        lbl_1_bss_232A0 = 1;
     }
     *(s32 *)(gUnlockedExtras + 0x170) = Min_6E1038(a, 999900);
     s32 b = ((s32 *)Get_6E1038())[3];
     if (b != *(s32 *)(gUnlockedExtras + 0x174)) {
-        lbl_1_bss_232A0[0] = 1;
+        lbl_1_bss_232A0 = 1;
     }
     *(s32 *)(gUnlockedExtras + 0x174) = Min_6E1038(b, 9999);
 }

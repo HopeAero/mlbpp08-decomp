@@ -21,7 +21,6 @@ extern __declspec(noinline) s32 CpuField_RollJump(void);
 extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 extern void Fielder_LookAhead(void);
 extern void Fielder_ChooseLook(void);
-extern f32 gFielderProbe[];
 
 
 extern u16 Fielder_GetStickDir(u8);
@@ -31,7 +30,6 @@ extern void *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
     return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
 }
-extern u8 lbl_1_data_126AB8[24];
 extern void *gCurrentFielder;
 extern void Fielder_SetHeadDir(u8, u16);
 extern s16 Math_WrapWholeDegrees(s16);
@@ -135,44 +133,7 @@ extern u8 *gAtBat;
 /* A fielder, the play and the match, as this file sees them. */
 /* A moving point that is tested against the walls of the stadium. */
 #define PLAY_352254 ((FieldPlay *)gField)
-#define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
-#define PLAY_VIEW_352254 ((const FieldPlay *)gField) /* only to look */
-#define MATCH_VIEW_352254 ((const MatchState *)gMatch)
-#define MAN_352254 ((FieldFielder *)gCurrentFielder)
-#define MATCH_352254 ((MatchState *)gMatch)
-#define MOVER_352254 ((Mover_352254 *)gFielderProbe)
-/* Places on the field: x and z of each fielder for every way of standing. */
-extern u8 lbl_1_data_126AB8[24];
-void (*gFielderStateFuncs[14])(void) = {
-    Fielder_UpdateReadyState,
-    Fielder_UpdateChase,
-    Fielder_UpdateAfterCatch,
-    Fielder_UpdateAfterTag,
-    Fielder_UpdateMisplay,
-    Fielder_UpdateHoldBall,
-    Fielder_UpdateRunWithBall,
-    Fielder_PrepareThrow,
-    Fielder_UpdateThrow,
-    Fielder_UpdateGoToBase,
-    Fielder_UpdateKnockedDown,
-    Fielder_UpdateIdleState,
-    Fielder_UpdateThrowDelay,
-    0,
-};
-void (*gHardHitResultFuncs[10])(void) = {
-    Fielder_DeflectBall,
-    Fielder_DeflectBallUp,
-    Fielder_DeflectBallDown,
-    Fielder_DeflectOrMiss,
-    fn_1_353540,
-    Fielder_DeflectLowBall,
-    Fielder_DeflectHighBall,
-    Fielder_DeflectWithGoodGlove,
-    Fielder_MissHardHit,
-    Fielder_GetHitByBall,
-};
 #pragma fp_contract off
-#define SELF_352254 ((FieldFielder *)arg0)
 /* The buttons of the chosen fielder: the help of the game moves him when the player lets it. */
 
 #pragma fp_contract reset
@@ -427,7 +388,6 @@ const f32 lbl_1_rodata_27258[3] = { 1.1f, 1.2f, 1.2f };
 const s16 lbl_1_rodata_27264[2] = { 16, 16 };
 /* A fielder, the play and the match, as this file sees them. */
 #define PLAY_35A750 ((FieldPlay *)gField)
-#define MATCH_VIEW_35A750 ((const MatchState *)gMatch)
 #define MAN_35A750 ((FieldFielder *)gCurrentFielder)
 #define MATCH_35A750 ((MatchState *)gMatch)
 extern s32 Fielder_IsBackTurnedCatch(u8);
@@ -508,12 +468,6 @@ void Fielder_ThrowAfterCatch(void) {
     }
 }
 
-#define FIELD_STATE(type, off) M2C_FIELD(gField, type *, off)
-#define FIELD_BALL(type, off) M2C_FIELD(gMatch, type *, off)
-#define FIELD_CTRL(type, off) M2C_FIELD(gCurrentFielder, type *, off)
-#define FIELD_INDEX FIELD_STATE(u8, 0x31FC)
-#define FIELD_TIME FIELD_STATE(u16, 2)
-#define FIELD_FLAGS FIELD_CTRL(u32, 0x14C)
 
 #pragma cplusplus on
 #pragma dont_inline off

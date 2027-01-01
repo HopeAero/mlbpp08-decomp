@@ -1732,7 +1732,7 @@ static inline void add638704(void *a, const u16 &v, void *x) { Renewal_ReleasePl
 #pragma pop
 
 typedef struct { s32 a, b, c; } Words3_63AB;
-extern s32 lbl_1_data_156468[21];
+extern s32 lbl_1_data_156468[3];
 
 #pragma peephole off
 #pragma opt_propagation off
@@ -1790,27 +1790,27 @@ extern "C" void SeasonDataBase_Release(u8 *arg0) {
 }
 #pragma cplusplus reset
 
-extern Unk3DD330 lbl_1_data_156474;
-extern Unk3DD330 lbl_1_data_156480;
+extern s32 lbl_1_data_156474[3];
+extern s32 lbl_1_data_156480[3];
 extern void *SeasonFileLoader_New(void);
 extern void SeasonFileLoader_Load(void);
 extern s32 SeasonFileLoader_IsLoading(void *);
 void SeasonDataBase_StepLoadFiles(u8 *arg0) {
     *(void **)(arg0 + 0x48) = SeasonFileLoader_New();
     SeasonFileLoader_Load();
-    *(Unk3DD330 *)(arg0 + 0x38) = lbl_1_data_156474;
+    *(Unk3DD330 *)(arg0 + 0x38) = *(Unk3DD330 *)lbl_1_data_156474;
 }
 
 void SeasonDataBase_StepWaitFiles(u8 *arg0) {
     if (SeasonFileLoader_IsLoading(*(void **)(arg0 + 0x48)) == 0) {
-        *(Unk3DD330 *)(arg0 + 0x38) = lbl_1_data_156480;
+        *(Unk3DD330 *)(arg0 + 0x38) = *(Unk3DD330 *)lbl_1_data_156480;
     }
 }
 
-extern Unk3DD330 lbl_1_data_156498;
-extern Unk3DD330 lbl_1_data_15648C;
-extern Unk3DD330 lbl_1_data_1564A4;
-extern Unk3DD330 lbl_1_data_1564B0;
+extern s32 lbl_1_data_156498[3];
+extern s32 lbl_1_data_15648C[3];
+extern s32 lbl_1_data_1564A4[3];
+extern s32 lbl_1_data_1564B0[3];
 extern s32 SeasonDataBase_IsReady();
 extern void SeasonDataBase_FreeFileLoader(void *);
 #pragma cplusplus on
@@ -1838,31 +1838,37 @@ extern "C" void fn_1_63ADCC(L63AD_Obj *arg0) {
     arg0->vf38();
     arg0->p44->vf00();
     arg0->p44->vf04();
-    arg0->u38 = lbl_1_data_15648C;
+    arg0->u38 = *(Unk3DD330 *)lbl_1_data_15648C;
 }
 #pragma cplusplus reset
 void fn_1_63AE48(u8 *arg0) {
-    *(Unk3DD330 *)(arg0 + 0x38) = lbl_1_data_156498;
+    *(Unk3DD330 *)(arg0 + 0x38) = *(Unk3DD330 *)lbl_1_data_156498;
 }
 
 #pragma cplusplus on
 extern "C" void SeasonDataBase_StepMarkLoaded(L63AD_Obj *arg0) {
     arg0->vf3C();
     arg0->flags4C |= 2;
-    arg0->u38 = lbl_1_data_1564A4;
+    arg0->u38 = *(Unk3DD330 *)lbl_1_data_1564A4;
 }
 
 extern "C" void SeasonDataBase_StepWaitReady(L63AD_Obj *arg0) {
     if (SeasonDataBase_IsReady() != 0) {
         SeasonDataBase_FreeFileLoader(arg0);
-        arg0->u38 = lbl_1_data_1564B0;
+        arg0->u38 = *(Unk3DD330 *)lbl_1_data_1564B0;
     }
 }
 #pragma cplusplus reset
 
 void fn_1_63AF20(void) {
 }
-s32 lbl_1_data_156468[21] = { 0, 44, 0, 0, 48, 0, 0, 52, 0, 0, 56, 0, 0, 60, 0, 0, 40, 0, 0, 36, 0 };
+s32 lbl_1_data_156468[3] = { 0, 44, 0 };
+s32 lbl_1_data_156474[3] = { 0, 48, 0 };
+s32 lbl_1_data_156480[3] = { 0, 52, 0 };
+s32 lbl_1_data_15648C[3] = { 0, 56, 0 };
+s32 lbl_1_data_156498[3] = { 0, 60, 0 };
+s32 lbl_1_data_1564A4[3] = { 0, 40, 0 };
+s32 lbl_1_data_1564B0[3] = { 0, 36, 0 };
 #pragma dont_inline on
 #pragma cplusplus on
 struct Cls63AF24 {

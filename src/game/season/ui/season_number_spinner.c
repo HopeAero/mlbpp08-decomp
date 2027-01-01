@@ -24,7 +24,6 @@
 #define L57B958_DEFINED
 typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L57B958_Ptmf;
 typedef struct L57B958_Tbl { L57B958_Ptmf e[2]; } L57B958_Tbl;
-extern u8 lbl_1_rodata_3A8E0[];
 extern void SeasonNumberSpinner_InstallStepMethod(void *, L57B958_Ptmf *);
 extern void *ListCursor_Create(void *);
 extern void *lbl_1_data_14B630[];
@@ -315,7 +314,7 @@ typedef struct L57B958_Ptmf { int this_delta; int vtbl_offset; void (*func)(void
 #endif
 const int lbl_1_rodata_3A8B0[4] = { 13, 14, 15, 16 };
 const int lbl_1_rodata_3A8C0[8] = { 12, 11, 10, 9, 8, 7, 6, 0 };
-const L57B958_Ptmf lbl_1_rodata_3A8E0_pool[2] = { { 0, -1, SeasonNumberSpinner_StartEditing }, { 0, -1, SeasonNumberSpinner_UpdateDigits } };
+__declspec(section ".rodata") L57B958_Ptmf lbl_1_rodata_3A8E0[2] = { { 0, -1, SeasonNumberSpinner_StartEditing }, { 0, -1, SeasonNumberSpinner_UpdateDigits } };
 /* Selects the active step for the Season number selector. */
 void SeasonNumberSpinner_SetStep(void *arg0, int arg1) {
     L57B958_Tbl tbl;

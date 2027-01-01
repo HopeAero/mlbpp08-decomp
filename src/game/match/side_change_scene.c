@@ -22,6 +22,7 @@
 #include "engine/system/scene.h"
 #include "game/menu/ability_plate.h"
 #include "game/model/match_looks.h"
+#include "game/model/model_detail.h"
 #include "game/model/model.h"
 #include "game/replay/replay.h"
 #include "game/roster/player_code.h"

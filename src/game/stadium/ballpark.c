@@ -597,10 +597,9 @@ void Ballpark_GetOnDeckSpot(void *arg0) {
     Stadium_GetOnDeckSpot(*(s32 *)((u8 *)arg0 + 0x3C));
 }
 
-extern void fn_1_6E7734_2(void *, int);
 /* Gives the place where the next batter of the team at bat waits. */
 void Ballpark_GetBattingOnDeckSpot(void *arg0) {
-    fn_1_6E7734_2(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
+    ((void (*)(void *, int))Stadium_GetOnDeckSpot)(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
 }
 
 #pragma cplusplus on
