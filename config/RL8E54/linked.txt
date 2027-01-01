@@ -100,6 +100,7 @@ engine/unsorted/text_80010C5C.c
 engine/unsorted/text_8001A730.c
 engine/unsorted/text_80041738.c
 engine/unsorted/text_80053CA4.c
+game/anim/anim.c
 game/anim/batter_anim.c
 game/anim/menu_batter_anim.c
 game/anim/menu_pitcher_anim.c
@@ -110,6 +111,7 @@ game/anim/umpire_anim_and_dressing.c
 game/anim/umpire_anim_and_dressing_2.c
 game/arrange/arrange_roster.c
 game/arrange/arrange_search_mode.c
+game/arrange/arrange_team.c
 game/arrange/arrange_teams_menu_2.c
 game/arrange/city_menu.c
 game/arrange/fielder_role_menu.c
@@ -129,6 +131,7 @@ game/arrange/team_mark_picture.c
 game/arrange/team_panel.c
 game/arrange/team_strength.c
 game/arrange/team_strength_menu.c
+game/arrange/uniform_editor.c
 game/edit/edit_ability_menu.c
 game/edit/edit_form_menu.c
 game/edit/edit_trait_menu.c
@@ -335,6 +338,8 @@ game/match/field/fielder_with_ball.c
 game/match/field/play_calls.c
 game/match/field/play_result.c
 game/match/field/runner.c
+game/match/field/runner_before_pitch.c
+game/match/field/umpire.c
 game/match/field_scene.c
 game/match/game_root.c
 game/match/home_run_task.c
@@ -446,6 +451,7 @@ game/menu/shop_cart_2.c
 game/menu/shop_cart_3.c
 game/menu/shop_cart_4.c
 game/menu/shop_item_rows.c
+game/menu/stadium_select_menu.c
 game/menu/team_grid.c
 game/menu/team_select_figure.c
 game/mii/mii.c
@@ -454,6 +460,7 @@ game/mii/mii_team.c
 game/model/field_model.c
 game/model/model.c
 game/model/model_2.c
+game/model/model_3.c
 game/model/model_detail.c
 game/model/model_files.c
 game/model/model_set.c
@@ -527,6 +534,7 @@ game/season/condition_and_rotation.c
 game/season/condition_pool.c
 game/season/contract_2.c
 game/season/contract_offers.c
+game/season/day_simulator.c
 game/season/day_work.c
 game/season/draft_prospects.c
 game/season/draft_prospects_2.c
@@ -538,6 +546,7 @@ game/season/injuries_and_player_worth.c
 game/season/majors_picker.c
 game/season/menu/calendar_menu.c
 game/season/menu/career_record_book_menu.c
+game/season/menu/custom_league_menu.c
 game/season/menu/draft_menu.c
 game/season/menu/draft_prospect_menu.c
 game/season/menu/draft_roster_summary_menu.c
@@ -547,6 +556,8 @@ game/season/menu/expansion_menu.c
 game/season/menu/league_records_menu.c
 game/season/menu/player_rankings_menu.c
 game/season/menu/player_search_menu.c
+game/season/menu/renewal_menu.c
+game/season/menu/season_arrange_save_menu.c
 game/season/menu/season_awards_menu.c
 game/season/menu/season_awards_menu_2.c
 game/season/menu/season_field_view_menu.c
@@ -591,6 +602,7 @@ game/season/roster_and_period_stats.c
 game/season/roster_work_2.c
 game/season/salary_by_performance_init.c
 game/season/salary_by_value_init.c
+game/season/schedule.c
 game/season/schedule_maker.c
 game/season/schedule_maker_2.c
 game/season/script.c
@@ -620,7 +632,13 @@ game/season/ui/award_display.c
 game/season/ui/bonus_level_fade.c
 game/season/ui/bonus_mark_effect.c
 game/season/ui/bracket_date_panel.c
+game/season/ui/bracket_path.c
+game/season/ui/calendar_day_grid.c
+game/season/ui/calendar_day_info.c
+game/season/ui/calendar_list.c
 game/season/ui/calendar_month.c
+game/season/ui/calendar_title.c
+game/season/ui/day_games.c
 game/season/ui/day_games_board.c
 game/season/ui/draft_board.c
 game/season/ui/draft_picks_panel.c
@@ -691,6 +709,8 @@ game/season/ui/season_register_header.c
 game/season/ui/season_register_page.c
 game/season/ui/season_register_panel.c
 game/season/ui/season_release_list.c
+game/season/ui/season_screen.c
+game/season/ui/season_screen_3.c
 game/season/ui/season_screen_4.c
 game/season/ui/season_shop_list.c
 game/season/ui/season_slide_effect.c
@@ -748,6 +768,7 @@ game/stadium/stadium_mesh_place.c
 game/stadium/stadium_view.c
 game/stadium/tropicana_field.c
 game/stadium/wrigley_field.c
+game/success/success_ability_learn.c
 game/success/success_ability_learn_2.c
 game/success/success_ability_learn_3.c
 game/success/success_ability_list_2.c
@@ -771,11 +792,13 @@ game/success/success_love_page.c
 game/success/success_main.c
 game/success/success_match_review.c
 game/success/success_match_review_2.c
+game/success/success_mate_row.c
 game/success/success_mates.c
 game/success/success_place_menu.c
 game/success/success_place_menu_2.c
 game/success/success_place_steps.c
 game/success/success_place_steps_2.c
+game/success/success_prologue.c
 game/success/success_save_menu.c
 game/success/success_settings.c
 game/success/success_shop.c

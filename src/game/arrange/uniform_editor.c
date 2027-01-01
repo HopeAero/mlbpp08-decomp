@@ -197,7 +197,7 @@ void UniformEditor_DressFigures(void *, int);
 typedef struct Ids542A4 { s32 v[9]; } Ids542A4;
 extern void* lbl_1_data_4FE8[30];
 /* files loaded for this screen, zero at the end */
-static const s32 s_fileIds[4] = { 0x1F, 0x93B, 0x94C, 0 };
+const s32 s_fileIds[4] = { 0x1F, 0x93B, 0x94C, 0 };
 /* text of the question asked before leaving, 0xFFFF at the end */
 static const u16 s_confirmText[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF };
 void *ColorCell_Create(void *);

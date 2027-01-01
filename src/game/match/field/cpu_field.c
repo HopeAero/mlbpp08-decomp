@@ -467,7 +467,6 @@ s32 CpuField_RollJump(void) {
 }
 #pragma always_inline on
 /* used by CpuField_GoForBall; a plain static function here leaves its 0.3 at this place of the constant pool */
-#pragma force_active on
 static s32 fieldChance372358(void) {
     const s32 chance = 90;
     const f32 height = 0.3f;
@@ -484,7 +483,6 @@ static s32 fieldChance372358(void) {
     }
     return 0;
 }
-#pragma force_active reset
 #pragma always_inline reset
 
 /* every second frame: stick to the middle and the button of that base */
@@ -639,12 +637,10 @@ void CpuField_ThrowFromOutfield(u8 arg0) {
 
 extern s32 abs(s32);
 /* guess: nothing calls it; its 0.25 and its number conversion come before the 0.7 of CpuField_SteerToBall in the constant pool */
-#pragma force_active on
 static void stickQuarter371708(u8 *q) {
     *(s16 *)(q + 0x3F8) *= 0.25f;
     *(s16 *)(q + 0x3FA) *= 0.25f;
 }
-#pragma force_active reset
 
 /* Pushes the stick of the computer's fielder towards a rolling ball, more softly when he is close. */
 void CpuField_SteerToBall(f32 x, f32 z) {

@@ -224,7 +224,7 @@ extern void __destroy_arr(void *, void *, int, int);
 #pragma inline_depth(0)
 
 /* The bone each one hangs from, and the pairs that change sides when a pose is mirrored. */
-static const s32 s_boneParent[19] = { -1, 0, 1, 0, 3, 0, 5, 6, 7, 7, 9, 9, 6, 12, 12, 14, 14, 6, 0 };
+const s32 s_boneParent[19] = { -1, 0, 1, 0, 3, 0, 5, 6, 7, 7, 9, 9, 6, 12, 12, 14, 14, 6, 0 };
 static const s32 s_legPairs[2][2] = { { 1, 3 }, { 2, 4 } };
 static const s32 s_armPairs[5][2] = { { 7, 12 }, { 8, 13 }, { 9, 14 }, { 10, 15 }, { 11, 16 } };
 /* An animation control with nothing playing. */

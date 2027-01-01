@@ -7,9 +7,9 @@
 
 #pragma cplusplus on
 static u8 lbl_1_bss_1EDC0[16];
-static u8 gPlayerConditions[16];
+u8 gPlayerConditions[16];
 static u8 lbl_1_bss_1EDE0[16];
-static u8 gFreeConditions[32];
+u8 gFreeConditions[32];
 extern "C" void ConditionMap_InitStatics(void) {
     ConditionMap_Create(gPlayerConditions);
     __register_global_object(gPlayerConditions, ConditionMap_Destroy, lbl_1_bss_1EDC0);
