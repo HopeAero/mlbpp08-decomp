@@ -166,7 +166,7 @@ public:
     SeqStep *table() { return steps[index]; }
     void call() { (owner->*(table()[current()].fn))(); }
 };
-static inline void SeqStep_call(void *owner, SeqStep *step) { (((SeqOwner *)owner)->*(step->fn))(); }
+static inline void SeqStep_call(SeqOwner *self, SeqStep *step) { (self->*(step->fn))(); }
 static inline s32 SeqVec_at(SeqVec v, s32 i) { return v.begin[i]; }
 typedef struct SeqHostVec {
     u8 pad0[0x38];

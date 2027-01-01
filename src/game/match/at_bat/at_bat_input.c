@@ -34,12 +34,12 @@ static inline int Ready7537B4(u8 *p) {
 }
 
 #pragma cplusplus on
-static inline int Call77499C(void *p) { return ((V77499C *)p)->v1C(); }
-static inline void CallWidget_v44(void *p, void *arg) { ((Unk25DB90Sub *)p)->vf44(arg); }
-static inline void Call17B4B0_v08(void *p) { ((V17B4B0 *)p)->v08(); }
-static inline void Call17B4B0_v10(void *p, int a) { ((V17B4B0 *)p)->v10(a); }
-static inline s32 CallPad74B81C_v18(void *p, s32 button) { return ((VPad74B81C *)p)->v18(button); }
-static inline void Call17B4B4_v50(void *p, int a) { ((V17B4B4 *)p)->v50(a); }
+static inline int Call77499C(V77499C *self) { return self->v1C(); }
+static inline void CallWidget_v44(Unk25DB90Sub *self, void *arg) { self->vf44(arg); }
+static inline void Call17B4B0_v08(V17B4B0 *self) { self->v08(); }
+static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
+static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
+static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern u8 *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
@@ -53,7 +53,7 @@ extern void AtBat_ClearMemory(void);
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
 
 #pragma cplusplus on
-static inline void CallVfFC_7585D0(void *o) { ((ObjV7585D0 *)o)->vfFC(); }
+static inline void CallVfFC_7585D0(ObjV7585D0 *self) { self->vfFC(); }
 #pragma cplusplus reset
 
 extern void ***PadManager_GetGcPad(void *, s32);
@@ -608,7 +608,7 @@ static inline void SetSlotStep(s32 step) {
 #undef P
 
 #pragma cplusplus on
-inline void Call738174(void *o) { ((V738174 *)o)->vf10(0); }
+inline void Call738174(V738174 *self) { self->vf10(0); }
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma opt_common_subs off

@@ -498,7 +498,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 

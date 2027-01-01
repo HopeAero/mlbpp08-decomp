@@ -53,8 +53,8 @@ typedef struct {
 } Bits4D84DC;
 typedef struct { u32 pad : 16; u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; } NibbleWord;
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 extern u8 lbl_1_data_13F1F4[12];
 extern u8 lbl_1_data_13F1E8[12];
@@ -130,7 +130,7 @@ extern s32 Pane_SetPos(void*);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -712,20 +712,20 @@ void fn_1_4D8594(Unk4D8540 *arg0, s32 arg1) {
     arg0->unk0_8 = arg1;
 }
 
-int fn_1_4D85A4(void *arg0) {
-    return ((Bits4D85 *)arg0)->b != 0;
+int fn_1_4D85A4(Bits4D85 *self) {
+    return self->b != 0;
 }
 
-void LifeSettings_SetAutoPitcherBatting(void *arg0, int arg1) {
-    ((Bits4D85 *)arg0)->c = arg1;
+void LifeSettings_SetAutoPitcherBatting(Bits4D85 *self, int arg1) {
+    self->c = arg1;
 }
 
-int LifeSettings_GetAutoPitcherBatting(void *arg0) {
-    return ((Bits4D85 *)arg0)->c;
+int LifeSettings_GetAutoPitcherBatting(Bits4D85 *self) {
+    return self->c;
 }
 
-void LifeSettings_SetAutoRunning(void *arg0, int arg1) {
-    ((Bits4D85 *)arg0)->d = arg1;
+void LifeSettings_SetAutoRunning(Bits4D85 *self, int arg1) {
+    self->d = arg1;
 }
 
 u32 LifeSettings_GetAutoRunning(void *arg0) {
@@ -808,20 +808,20 @@ void fn_1_4D86B8(void *arg0, int arg1) {
     p->c = arg1;
 }
 
-u32 fn_1_4D86C8(void *arg0) {
-    return ((Bits4D86 *)arg0)->b;
+u32 fn_1_4D86C8(Bits4D86 *self) {
+    return self->b;
 }
 
-void LifeSettings_SetPitchDisplay(void *arg0, int arg1) {
-    ((Bits4D86 *)arg0)->c = arg1;
+void LifeSettings_SetPitchDisplay(Bits4D86 *self, int arg1) {
+    self->c = arg1;
 }
 
-u32 LifeSettings_GetPitchDisplay(void *arg0) {
-    return ((Bits4D86 *)arg0)->c;
+u32 LifeSettings_GetPitchDisplay(Bits4D86 *self) {
+    return self->c;
 }
 
-int LifeSettings_IsStrikeZoneShown(void *arg0) {
-    return ((Bits4D86 *)arg0)->d != 0;
+int LifeSettings_IsStrikeZoneShown(Bits4D86 *self) {
+    return self->d != 0;
 }
 
 void fn_1_4D8708(Bits4D8708 *arg0, int arg1) {

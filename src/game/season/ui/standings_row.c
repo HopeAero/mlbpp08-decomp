@@ -313,8 +313,8 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 v14_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v14(x); }
-static inline s32 v10_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v10(x); }
+static inline s32 v14_5F14F8(V5F14F8 *self, s32 x) { return self->v14(x); }
+static inline s32 v10_5F14F8(V5F14F8 *self, s32 x) { return self->v10(x); }
 #pragma cplusplus reset
 
 #pragma inline_depth(0)
@@ -800,10 +800,11 @@ extern "C" void StandingsRow_Build(S6068D8 *self, s32 a1, s32 a2) {
 
 extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void StandingsRow_BuildHeadings(u8 *arg0) {
-    void *p = Window_New(arg0);
-    ((StandingsRow *)arg0)->unkE8 = p;
+    StandingsRow *self = (StandingsRow *)arg0;
+    void *p = Window_New((u8 *)self);
+    self->unkE8 = p;
     Pane_SetRoot(p, 0);
-    Window_AddPictureArray(((StandingsRow *)arg0)->unkE8, 0xD2F, titlePictures_154B10, 7, 0, 0);
+    Window_AddPictureArray(self->unkE8, 0xD2F, titlePictures_154B10, 7, 0, 0);
 }
 #pragma cplusplus on
 struct V606AEC { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };

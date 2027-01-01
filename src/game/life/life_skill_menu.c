@@ -276,20 +276,21 @@ void *LifeSkillMenu_New(void *arg0) {
 
 /* Handles the screen of hobbies: its three buttons and going back. */
 void LifeSkillMenu_Update(u8 *arg0) {
-    Screen_Update(arg0);
-    if (((LifeSkillMenu *)arg0)->unk3BB4 == 0 && (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0)) {
+    LifeSkillMenu *self = (LifeSkillMenu *)arg0;
+    Screen_Update((u8 *)self);
+    if (self->unk3BB4 == 0 && (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        LifeSkillMenu_MoveCursor(arg0);
-    } else if (((LifeSkillMenu *)arg0)->unk3BB4 == 0 && Input_IsAcceptPressed(0) != 0) {
-        LifeSkillMenu_Accept(arg0);
+        LifeSkillMenu_MoveCursor((u8 *)self);
+    } else if (self->unk3BB4 == 0 && Input_IsAcceptPressed(0) != 0) {
+        LifeSkillMenu_Accept((u8 *)self);
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (((LifeSkillMenu *)arg0)->unk3BB4 == 0) {
-            ((struct VObjC0 *)arg0)->vfC0(0x14F, 0);
+        if (self->unk3BB4 == 0) {
+            ((struct VObjC0 *)((u8 *)self))->vfC0(0x14F, 0);
         } else {
-            ((struct VObjC0 *)arg0)->vfC0(0x186, 0);
+            ((struct VObjC0 *)((u8 *)self))->vfC0(0x186, 0);
         }
-        Screen_SetState(arg0, 7);
+        Screen_SetState((u8 *)self, 7);
     }
 }
 
@@ -556,13 +557,14 @@ void LifeSkillMenu_AddPresentMark(u8 *arg0) {
 
 /* Adds the cursor of the three buttons, on the second one. */
 void LifeSkillMenu_AddCursor(u8 *arg0) {
-    void *p = CursorFrame_New(arg0 + 0x36D0, 0);
-    ((LifeSkillMenu *)arg0)->unk3BB0 = p;
+    LifeSkillMenu *self = (LifeSkillMenu *)arg0;
+    void *p = CursorFrame_New((u8 *)self + 0x36D0, 0);
+    self->unk3BB0 = p;
     Pane_SetRoot(p, 0);
-    CursorFrame_FitPictureFromFile(((LifeSkillMenu *)arg0)->unk3BB0, 0xF7D, 0x40000368, 1);
-    ((struct Obj2C44 *)((LifeSkillMenu *)arg0)->unk3BB0)->vf10(1);
-    Pane_SetPos(((LifeSkillMenu *)arg0)->unk3BB0, Pane_GetPos(arg0 + 0x3AB0));
-    ((LifeSkillMenu *)arg0)->unk36C0 = 1;
+    CursorFrame_FitPictureFromFile(self->unk3BB0, 0xF7D, 0x40000368, 1);
+    ((struct Obj2C44 *)self->unk3BB0)->vf10(1);
+    Pane_SetPos(self->unk3BB0, Pane_GetPos((u8 *)self + 0x3AB0));
+    self->unk36C0 = 1;
 }
 
 /* Moves among the three buttons and goes round at the ends. */

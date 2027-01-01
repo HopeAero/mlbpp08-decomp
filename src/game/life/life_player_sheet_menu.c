@@ -66,14 +66,14 @@ void LifePlayerSheetMenu_WaitFigures(u8 *);
 void LifePlayerSheetMenu_ShowFigure(u8 *);
 void LifePlayerSheetMenu_MoveFigures(u8 *);
 void fn_1_441B3C();
-void LifePlayerSheetMenu_ReserveFigures(void *);
-void LifePlayerSheetMenu_RequestFigureFiles(void *);
+void LifePlayerSheetMenu_ReserveFigures(LifePlayerSheetMenu *);
+void LifePlayerSheetMenu_RequestFigureFiles(LifePlayerSheetMenu *);
 
 void* Scene_GetManager(void);
 void Scene_SetFiles(void *, const void *, s32);
 s32 *LifePanelList_GetAt(void *, u32);
 void LifePlayerSheetMenu_WaitFigureFiles(u8 *);
-void LifePlayerSheetMenu_AllowFigures(void *);
+void LifePlayerSheetMenu_AllowFigures(LifePlayerSheetMenu *);
 #pragma cplusplus on
 class VObj43EC88 {
 public:
@@ -584,8 +584,8 @@ extern "C" void LifePlayerSheetMenu_OnLeave(u8 *arg0) {
 #pragma cplusplus reset
 
 /* Tells whether the files of the sheet and of the two figures are in. */
-s32 LifePlayerSheetMenu_AreFilesReady(u8 *arg0) {
-    if (((s32 (*)(void *))Scene_AreFilesLoaded)(Scene_GetManager()) != 0 && ((LifePlayerSheetMenu *)arg0)->unkA188 == 3) {
+s32 LifePlayerSheetMenu_AreFilesReady(LifePlayerSheetMenu *self) {
+    if (((s32 (*)(void *))Scene_AreFilesLoaded)(Scene_GetManager()) != 0 && self->unkA188 == 3) {
         return 1;
     }
     return 0;
@@ -904,12 +904,13 @@ extern "C" void LifePlayerSheetMenu_PlaceCursor(u8 *arg0) {
 
 /* Starts at the first question, or at the last when coming back from the next screen. */
 void LifePlayerSheetMenu_InitLine(u8 *arg0) {
+    LifePlayerSheetMenu *self = (LifePlayerSheetMenu *)arg0;
     if (Scene_GetPrevious(Scene_GetManager()) == 0x146) {
-        ((LifePlayerSheetMenu *)arg0)->unk9D20 = 10;
-        ((LifePlayerSheetMenu *)arg0)->unkA180 = 10;
+        self->unk9D20 = 10;
+        self->unkA180 = 10;
     } else {
-        ((LifePlayerSheetMenu *)arg0)->unk9D20 = 0;
-        ((LifePlayerSheetMenu *)arg0)->unkA180 = 1;
+        self->unk9D20 = 0;
+        self->unkA180 = 1;
     }
 }
 #pragma cplusplus on
@@ -1296,16 +1297,16 @@ void LifePlayerSheetMenu_RunFigures(u8 *arg0) {
 }
 
 /* Reserves the room for the two figures and their movements. */
-void LifePlayerSheetMenu_ReserveFigures(void *arg0) {
+void LifePlayerSheetMenu_ReserveFigures(LifePlayerSheetMenu *self) {
     ModelFiles_CreateMemory((s32)ModelFiles_Get(), 2, 12);
     MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 4);
-    ((LifePlayerSheetMenu *)arg0)->unkA188 = 1;
+    self->unkA188 = 1;
 }
 
 /* Asks for the common files of the figures. */
-void LifePlayerSheetMenu_RequestFigureFiles(void *arg0) {
+void LifePlayerSheetMenu_RequestFigureFiles(LifePlayerSheetMenu *self) {
     Model_LoadFiles((s32)ModelFiles_Get(), 3);
-    ((LifePlayerSheetMenu *)arg0)->unkA188 = 2;
+    self->unkA188 = 2;
 }
 
 /* Looks whether the common files of the figures are in. */
@@ -1392,7 +1393,7 @@ static inline void Init441090(u8 *self, u8 *o, s32 n, void *info) {
 #pragma fp_contract reset
 
 /* Lets the figures be made. */
-void LifePlayerSheetMenu_AllowFigures(void *arg0) { ((LifePlayerSheetMenu *)arg0)->unkA188 = 4; }
+void LifePlayerSheetMenu_AllowFigures(LifePlayerSheetMenu *self) { self->unkA188 = 4; }
 
 #pragma dont_inline off
 #pragma fp_contract off
@@ -1475,19 +1476,20 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma cplusplus on
 /* Shows the pitcher or the batter by the position of the new player. */
 extern "C" void LifePlayerSheetMenu_ShowFigure(u8 *arg0) {
-    if (((LifePlayerSheetMenu *)arg0)->unkA040 != 0) {
+    LifePlayerSheetMenu *self = (LifePlayerSheetMenu *)arg0;
+    if (self->unkA040 != 0) {
         void *p = Life_GetNewPlayer();
         if (PackedPlayer_GetMainPosition(p) == 1 || PackedPlayer_GetMainPosition(p) == 0) {
-            ((VBase658 *)(arg0 + 0x6CC0))->vf10(1);
-            ((VBase658 *)(arg0 + 0x4A30))->vf10(0);
+            ((VBase658 *)((u8 *)self + 0x6CC0))->vf10(1);
+            ((VBase658 *)((u8 *)self + 0x4A30))->vf10(0);
         } else {
-            ((VBase658 *)(arg0 + 0x6CC0))->vf10(0);
-            ((VBase658 *)(arg0 + 0x4A30))->vf10(1);
+            ((VBase658 *)((u8 *)self + 0x6CC0))->vf10(0);
+            ((VBase658 *)((u8 *)self + 0x4A30))->vf10(1);
         }
     }
-    MenuBatterAnim_Update(arg0 + 0x8F50);
-    MenuPitcherAnim_Update(arg0 + 0x8FB8);
-    ((LifePlayerSheetMenu *)arg0)->unkA188 = 7;
+    MenuBatterAnim_Update((u8 *)self + 0x8F50);
+    MenuPitcherAnim_Update((u8 *)self + 0x8FB8);
+    self->unkA188 = 7;
 }
 #pragma cplusplus reset
 typedef void (*F1441A08)(void *);
@@ -1620,10 +1622,11 @@ int LifePanelList_AddChunk(void *arg0) {
 extern void *lbl_1_data_1374E0[];
 /* Starts a block of 64 places of the list of panels. */
 void *LifePanelChunk_Create(void *arg0) {
-    ((LifePanelChunk *)arg0)->vtable = ((u32 *)lbl_1_data_1374E0);
-    ((LifePanelChunk *)arg0)->unk8 = (s32)arg0;
-    ((LifePanelChunk *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    LifePanelChunk *self = (LifePanelChunk *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_1374E0);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

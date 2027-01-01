@@ -394,22 +394,22 @@ extern "C" void SeasonRosterNewsMenu_Release(void *arg0) {
 
 #pragma cplusplus on
 /* Starts the entrance to the roster news display. */
-extern "C" void SeasonRosterNewsMenu_StartEnter(void *arg0) {
-    fn_1_14348(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(0);
+extern "C" void SeasonRosterNewsMenu_StartEnter(SeasonRosterNewsMenu *self) {
+    fn_1_14348(self);
+    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus on
-extern "C" void SeasonRosterNewsMenu_Refresh(void *arg0) {
-    SeasonScreen_Refresh(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(1);
+extern "C" void SeasonRosterNewsMenu_Refresh(SeasonRosterNewsMenu *self) {
+    SeasonScreen_Refresh(self);
+    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(1);
 }
 #pragma cplusplus reset
 
 /* Starts leaving the roster news display. */
-extern "C" void SeasonRosterNewsMenu_StartLeave(void *arg0) {
-    fn_1_17308(arg0);
-    ((Unk56093C **)((u8 *)arg0 + 0x2BAC))[((SeasonRosterNewsMenu *)arg0)->unk2BA8]->vf10(0);
+extern "C" void SeasonRosterNewsMenu_StartLeave(SeasonRosterNewsMenu *self) {
+    fn_1_17308(self);
+    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -698,33 +698,33 @@ void SeasonRosterNewsMenu_SetNewsListFocus(char *arg0, void *arg1) {
 extern "C" s32 SeasonTeamPicker_MatchesTeam(void *, s32, s32);
 #pragma use_lmw_stmw on
 /* Lists roster events matching the selected team, division or league. */
-extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
+extern "C" void SeasonRosterNewsMenu_FillEventList(SeasonRosterNewsMenu *self, s32 arg1) {
     s32 count;
     s32 total;
     s32 i;
     s32 n;
     s32 j;
 
-    (*(VObj56EB34 **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4))->vf70();
+    (*(VObj56EB34 **)((u8 *)self + self->unk2BA8 * 4 + 0x2BC4))->vf70();
     count = 0;
     total = 0;
     for (i = 0; i <= 31; i++) {
-        if (SeasonTeamPicker_MatchesTeam(((SeasonRosterNewsMenu *)arg0)->unk2BD0, arg1, i) != 0) {
-            if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 0) {
+        if (SeasonTeamPicker_MatchesTeam(self->unk2BD0, arg1, i) != 0) {
+            if (self->unk2BA8 == 0) {
                 n = TeamNews_GetTradeCount(i);
-            } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 2) {
+            } else if (self->unk2BA8 == 2) {
                 n = TeamNews_GetLevelMoveCount(i);
-            } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 1) {
+            } else if (self->unk2BA8 == 1) {
                 n = TeamNews_GetInjuryCount(i);
             }
             total += n;
             for (j = 0; j < n; j++) {
-                if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 0) {
-                    TradeReportList_AppendReportEntry(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetTrade(i, j), i);
-                } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 2) {
-                    RosterEventList_AppendEvent(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetLevelMove(i, j), i);
-                } else if (((SeasonRosterNewsMenu *)arg0)->unk2BA8 == 1) {
-                    InjuryReportList_AppendReportEntry(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetInjury(i, j), i);
+                if (self->unk2BA8 == 0) {
+                    TradeReportList_AppendReportEntry(*(void **)((u8 *)self + self->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetTrade(i, j), i);
+                } else if (self->unk2BA8 == 2) {
+                    RosterEventList_AppendEvent(*(void **)((u8 *)self + self->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetLevelMove(i, j), i);
+                } else if (self->unk2BA8 == 1) {
+                    InjuryReportList_AppendReportEntry(*(void **)((u8 *)self + self->unk2BA8 * 4 + 0x2BC4), (void *)TeamNews_GetInjury(i, j), i);
                 }
                 if (++count >= 30) {
                     i = 31;
@@ -733,7 +733,7 @@ extern "C" void SeasonRosterNewsMenu_FillEventList(u8 *arg0, s32 arg1) {
             }
         }
     }
-    ScrollList_SetCount(*(void **)(arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), total != 0 ? total : 1, -1);
+    ScrollList_SetCount(*(void **)((u8 *)self + self->unk2BA8 * 4 + 0x2BC4), total != 0 ? total : 1, -1);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

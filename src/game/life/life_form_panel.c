@@ -401,25 +401,25 @@ void *LifeFormList_GetAt(void *, u32);
 void PackedPlayer_SetPitchingForm(void *, u16);
 void PackedPlayer_SetBattingForm(void *, u16);
 /* Opens the panel of the form at the groups, or at the forms when coming back. */
-void LifeFormPanel_Open(char *arg0) {
-    LifeInputPanel_Open(arg0);
+void LifeFormPanel_Open(LifeFormPanel *self) {
+    LifeInputPanel_Open((char *)self);
     if (PackedPlayer_GetMainPosition(Life_GetNewPlayer()) == 1) {
-        ((LifeFormPanel *)arg0)->unk658 = 1;
+        self->unk658 = 1;
     } else {
-        ((LifeFormPanel *)arg0)->unk658 = 0;
+        self->unk658 = 0;
     }
-    LifeFormPanel_FillGroups(arg0);
+    LifeFormPanel_FillGroups((char *)self);
     if (lbl_1_bss_1D814 != 0) {
-        ((LifeFormPanel *)arg0)->unk26BD = 1;
-        ((LifeFormPanel *)arg0)->unk26BC = 0;
-        LifeFormPanel_ShowForms((Screen47F *)arg0);
-        LifeInputPanel_SetStep(arg0, 1);
+        self->unk26BD = 1;
+        self->unk26BC = 0;
+        LifeFormPanel_ShowForms((Screen47F *)((char *)self));
+        LifeInputPanel_SetStep((char *)self, 1);
     } else {
         lbl_1_bss_1D810 = 0;
-        LifeFormPanel_ShowGroups(arg0);
-        LifeInputPanel_SetStep(arg0, 0);
+        LifeFormPanel_ShowGroups((char *)self);
+        LifeInputPanel_SetStep((char *)self, 0);
     }
-    LifeInputPanel_SetState(arg0, 2);
+    LifeInputPanel_SetState((char *)self, 2);
 }
 #pragma cplusplus on
 extern "C" void LifeFormPanel_ShowVisibleForms(u8 *arg0);

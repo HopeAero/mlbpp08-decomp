@@ -118,8 +118,8 @@ struct VObj5B9 {
     char pad[0x7E0];
     VCls5B9 *obj;
 };
-inline s32 Call5BABvf1C(void *o, void *a, s32 b) {
-    return ((VCls5BAB *)o)->vf1C((s32)a, b);
+inline s32 Call5BABvf1C(VCls5BAB *self, void *a, s32 b) {
+    return self->vf1C((s32)a, b);
 }
 #pragma cplusplus reset
 extern __declspec(section ".data") u16 gPlayerSeasonDataFirstId;
@@ -493,7 +493,7 @@ void *RosterIdList_Init(void *arg0) {
     return arg0;
 }
 
-int RosterIdList_Clear(void *);
+int RosterIdList_Clear(RosterIdList *);
 void *RosterIdList_DestroyBlock(void *, s32);
 void *RosterIdList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
@@ -527,24 +527,25 @@ void RosterIdList_GetItem(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" int RosterIdList_Clear(void *arg0) {
+extern "C" int RosterIdList_Clear(RosterIdList *self) {
     VCls5B9 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VCls5B9 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VCls5B9 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((RosterIdList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((RosterIdList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((RosterIdList *)arg0)->unk4 = 0;
-    ((RosterIdList *)arg0)->unk8 = 1;
-    ((RosterIdList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
 
 int RosterIdList_AddBlock(void *arg0) {
+    RosterIdList *self = (RosterIdList *)arg0;
     void *node = Memory_NewInHeap(0x64, 1);
     if (node != 0) {
         node = RosterIdList_InitBlock(node);
@@ -552,12 +553,12 @@ int RosterIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((RosterIdList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((RosterIdList *)arg0)->unk18 + 4) = node;
-    ((RosterIdList *)arg0)->unk18 = node;
-    ((RosterIdList *)arg0)->unk8 += 1;
-    ((RosterIdList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 
@@ -598,10 +599,11 @@ extern "C" void PlayerRowHolder_Set(int *arg0, void *arg1) {
 
 extern void *lbl_1_data_14F7FC[];
 void *RosterIdList_InitBlock(void *arg0) {
-    ((RosterIdList *)arg0)->vtable = ((u32 *)lbl_1_data_14F7FC);
-    ((RosterIdList *)arg0)->unk8 = (s32)arg0;
-    ((RosterIdList *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    RosterIdList *self = (RosterIdList *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14F7FC);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

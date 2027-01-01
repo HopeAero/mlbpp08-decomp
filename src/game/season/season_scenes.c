@@ -177,8 +177,8 @@ extern void Schedule_FindRival(u32, s32, s32 *, s32 *);
 #pragma inline_depth(8)
 typedef struct { f32 v[4]; } V6952B0 __attribute__((aligned(16)));
 #pragma cplusplus on
-static inline void v2_6952B0(void *o, s32 a) { ((A6952B0 *)o)->m2(a); }
-static inline void v13_6952B0(void *o, f32 *v) { ((A6952B0 *)o)->m13(v[0], v[1]); }
+static inline void v2_6952B0(A6952B0 *self, s32 a) { self->m2(a); }
+static inline void v13_6952B0(A6952B0 *self, f32 *v) { self->m13(v[0], v[1]); }
 #pragma cplusplus reset
 
 #pragma inline_depth(smart)

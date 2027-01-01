@@ -204,9 +204,9 @@ extern "C" { }
 #pragma cplusplus reset
 
 #pragma cplusplus  on
-static inline s32 a26FA7C(void *o) { return ((V26FA7C *)o)->v13(); }
-static inline s32 b26FA7C(void *o, s32 x) { return ((V26FA7C *)o)->v44(x); }
-static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
+static inline s32 a26FA7C(V26FA7C *self) { return self->v13(); }
+static inline s32 b26FA7C(V26FA7C *self, s32 x) { return self->v44(x); }
+static inline s32 c26FA7C(V26FA7C *self) { return self->v45(); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off

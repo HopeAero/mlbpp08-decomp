@@ -34,11 +34,11 @@ const u16 lbl_1_rodata_2BA88[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2BA8C[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
-inline void fn_1_4615B0_call(void *p) {
-    ((VObj4615B0 *)p)->vf10(0);
+inline void fn_1_4615B0_call(VObj4615B0 *self) {
+    self->vf10(0);
 }
-inline void VObj4615B0_vf10(void *p, int a) {
-    ((VObj4615B0 *)p)->vf10(a);
+inline void VObj4615B0_vf10(VObj4615B0 *self, int a) {
+    self->vf10(a);
 }
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();

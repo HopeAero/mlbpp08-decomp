@@ -19,8 +19,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *PlayerSearchRangeList_GetMaxValue(u8 *);
-void *PlayerSearchRangeList_GetMinValue(u8 *);
+void *PlayerSearchRangeList_GetMaxValue(PlayerSearchRangeList *);
+void *PlayerSearchRangeList_GetMinValue(PlayerSearchRangeList *);
 s32 SeasonNumberSpinner_GetEditResult(void *);
 #ifdef __cplusplus
 }
@@ -359,8 +359,8 @@ extern "C" void PlayerSearchRangeList_Update(Ptmf59E04C *arg0) {
 
 #pragma dont_inline on
 extern void PlayerSearchRangeList_StepIdle(void);
-extern void PlayerSearchRangeList_HandleRowInput(u8 *arg0);
-extern void PlayerSearchRangeList_HandleSpinnerInput(u8 *arg0);
+extern void PlayerSearchRangeList_HandleRowInput(PlayerSearchRangeList *);
+extern void PlayerSearchRangeList_HandleSpinnerInput(PlayerSearchRangeList *);
 const s32 sLayout[28] = {
     0, 0, 2, 0, 5, 2, 1, 0, 3, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0
 };
@@ -388,49 +388,49 @@ void PlayerSearchRangeList_StepIdle(void) {
 }
 
 #pragma optimization_level 2
-void PlayerSearchRangeList_HandleRowInput(u8 *arg0) {
-    s32 r = (s32)ScrollListBase_GetIndex(arg0);
+void PlayerSearchRangeList_HandleRowInput(PlayerSearchRangeList *self) {
+    s32 r = (s32)ScrollListBase_GetIndex((u8 *)self);
     if (Input_IsAcceptPressed(0) != 0) {
         if (r == 0) {
-            CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 1);
-            PlayerSearchRangeList_SetStep(arg0, 2);
-            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + (((PlayerSearchRangeList *)arg0)->unk8C4 << 2) + 0x8D4)));
+            CursorFrame_SetStill(self->unk8D0, 1);
+            PlayerSearchRangeList_SetStep((u8 *)self, 2);
+            SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)self + (self->unk8C4 << 2) + 0x8D4)));
         } else if (r == 1) {
-            ((PlayerSearchRangeList *)arg0)->unk8C8 = 3;
-            PlayerSearchRangeList_SetStep(arg0, 0);
+            self->unk8C8 = 3;
+            PlayerSearchRangeList_SetStep((u8 *)self, 0);
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
-        ((PlayerSearchRangeList *)arg0)->unk8C8 = 2;
-        PlayerSearchRangeList_SetStep(arg0, 0);
+        self->unk8C8 = 2;
+        PlayerSearchRangeList_SetStep((u8 *)self, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
 
 #pragma cplusplus on
-extern "C" void PlayerSearchRangeList_HandleSpinnerInput(u8 *arg0) {
+extern "C" void PlayerSearchRangeList_HandleSpinnerInput(PlayerSearchRangeList *self) {
     s32 state;
-    if (*(bool *)(arg0 + 0x8C4)) {
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4,
-                    (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4) > (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
-                        ? (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
-                        : (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4));
+    if (*(bool *)((u8 *)self + 0x8C4)) {
+        NumberSpinner_SetValue(self->unk8D4,
+                    (s32)NumberSpinner_GetValue(self->unk8D4) > (s32)NumberSpinner_GetValue(self->unk8D8)
+                        ? (s32)NumberSpinner_GetValue(self->unk8D8)
+                        : (s32)NumberSpinner_GetValue(self->unk8D4));
     } else {
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8,
-                    (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4) > (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8)
-                        ? (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4)
-                        : (s32)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8));
+        NumberSpinner_SetValue(self->unk8D8,
+                    (s32)NumberSpinner_GetValue(self->unk8D4) > (s32)NumberSpinner_GetValue(self->unk8D8)
+                        ? (s32)NumberSpinner_GetValue(self->unk8D4)
+                        : (s32)NumberSpinner_GetValue(self->unk8D8));
     }
-    state = SeasonNumberSpinner_GetEditResult(*(void **)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4));
+    state = SeasonNumberSpinner_GetEditResult(*(void **)((u8 *)self + *(bool *)((u8 *)self + 0x8C4) * 4 + 0x8D4));
     if (state == 3) {
-        *(bool *)(arg0 + 0x8C4) = !*(bool *)(arg0 + 0x8C4);
-        SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)(arg0 + *(bool *)(arg0 + 0x8C4) * 4 + 0x8D4)));
+        *(bool *)((u8 *)self + 0x8C4) = !*(bool *)((u8 *)self + 0x8C4);
+        SeasonNumberSpinner_RefreshDigitCursor((void *)(*(s32 *)((u8 *)self + *(bool *)((u8 *)self + 0x8C4) * 4 + 0x8D4)));
     } else if (state == 1) {
-        ((PlayerSearchRangeList *)arg0)->unk8C8 = 1;
-        PlayerSearchRangeList_SetStep(arg0, 0);
+        self->unk8C8 = 1;
+        PlayerSearchRangeList_SetStep((u8 *)self, 0);
     } else if (state == 2) {
-        CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 0);
-        PlayerSearchRangeList_SetStep(arg0, 1);
+        CursorFrame_SetStill(self->unk8D0, 0);
+        PlayerSearchRangeList_SetStep((u8 *)self, 1);
     }
 }
 #pragma cplusplus reset
@@ -440,29 +440,29 @@ s32 SeasonNumberSpinner_GetEditResult(void *arg0) {
     return ((SeasonNumberSpinner *)arg0)->unkE4;
 }
 
-void PlayerSearchRangeList_StartChoice(u8 *arg0) {
-    ((PlayerSearchRangeList *)arg0)->unk8C8 = 0;
-    ((PlayerSearchRangeList *)arg0)->unk8C4 = 0;
-    CursorFrame_SetStill(((PlayerSearchRangeList *)arg0)->unk8D0, 0);
-    PlayerSearchRangeList_SetStep(arg0, 1);
+void PlayerSearchRangeList_StartChoice(PlayerSearchRangeList *self) {
+    self->unk8C8 = 0;
+    self->unk8C4 = 0;
+    CursorFrame_SetStill(self->unk8D0, 0);
+    PlayerSearchRangeList_SetStep((u8 *)self, 1);
 }
 
-void PlayerSearchRangeList_SetValues(u8 *arg0, s32 arg1, s32 arg2) {
+void PlayerSearchRangeList_SetValues(PlayerSearchRangeList *self, s32 arg1, s32 arg2) {
     if (arg2 == -1) {
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4, 0);
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8, 0);
+        NumberSpinner_SetValue(self->unk8D4, 0);
+        NumberSpinner_SetValue(self->unk8D8, 0);
     } else {
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D4, arg2);
-        NumberSpinner_SetValue(((PlayerSearchRangeList *)arg0)->unk8D8, arg1);
+        NumberSpinner_SetValue(self->unk8D4, arg2);
+        NumberSpinner_SetValue(self->unk8D8, arg1);
     }
 }
 
-void *PlayerSearchRangeList_GetMinValue(u8 *arg0) {
-    return (void *)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D4);
+void *PlayerSearchRangeList_GetMinValue(PlayerSearchRangeList *self) {
+    return (void *)NumberSpinner_GetValue(self->unk8D4);
 }
 
-void *PlayerSearchRangeList_GetMaxValue(u8 *arg0) {
-    return (void *)NumberSpinner_GetValue(((PlayerSearchRangeList *)arg0)->unk8D8);
+void *PlayerSearchRangeList_GetMaxValue(PlayerSearchRangeList *self) {
+    return (void *)NumberSpinner_GetValue(self->unk8D8);
 }
 
 extern void ScrollList_Build(void *);

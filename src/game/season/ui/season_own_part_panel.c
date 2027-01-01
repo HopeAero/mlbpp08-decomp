@@ -510,11 +510,11 @@ extern "C" void SeasonOwnPartPanel_Update(Obj6CFCFC *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void SeasonOwnPartPanel_WaitEnter(u8 *arg0);
+extern "C" void SeasonOwnPartPanel_WaitEnter(SeasonOwnPartPanel *);
 extern "C" void SeasonOwnPartPanel_HandleInput(u8 *self);
 extern "C" void SeasonOwnPartPanel_StartListSlide(u8 *self);
 extern "C" void SeasonOwnPartPanel_UpdateListSlide(u8 *arg0);
-extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(u8 *arg0);
+extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(SeasonOwnPartPanel *);
 
 __declspec(section ".rodata") void *lbl_1_rodata_44AA0[15] = {
     0, (void *)0xffffffff, (void *)SeasonOwnPartPanel_WaitEnter, 0, (void *)0xffffffff, (void *)SeasonOwnPartPanel_HandleInput, 0, (void *)0xffffffff,
@@ -537,9 +537,9 @@ void SeasonOwnPartPanel_InstallStepMethod(void *__restrict arg0, struct T6CFD30 
 }
 
 #pragma cplusplus reset
-extern "C" void SeasonOwnPartPanel_WaitEnter(u8 *arg0) {
-    if (((SeasonOwnPartPanel *)arg0)->unk121 == 0) {
-        SeasonOwnPartPanel_SetStep(arg0, 1);
+extern "C" void SeasonOwnPartPanel_WaitEnter(SeasonOwnPartPanel *self) {
+    if (self->unk121 == 0) {
+        SeasonOwnPartPanel_SetStep((u8 *)self, 1);
     }
 }
 
@@ -689,28 +689,28 @@ extern "C" void SeasonOwnPartPanel_UpdateListSlide(u8 *arg0) {
     }
 }
 
-extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(u8 *arg0) {
+extern "C" void SeasonOwnPartPanel_HandlePlayerChoice(SeasonOwnPartPanel *self) {
     if (Input_IsAcceptPressed(0) != 0) {
         s32 rec;
         u16 *id;
         s32 i;
         s32 q;
-        q = ListCursor_GetIndex(arg0 + 0x48) / 4;
-        id = (u16 *)(arg0 + q * 2 + 0xB2);
-        *id = ((u16 (*)(u8 *))SeasonOwnPartPlayerList_GetSelectedPlayer)((u8 *)((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList);
+        q = ListCursor_GetIndex((u8 *)self + 0x48) / 4;
+        id = (u16 *)((u8 *)self + q * 2 + 0xB2);
+        *id = ((u16 (*)(u8 *))SeasonOwnPartPlayerList_GetSelectedPlayer)((u8 *)self->seasonOwnPartPlayerList);
         rec = ((s32 (*)(u16))PlayerTable_GetById)(*id);
         i = q - 1;
-        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access((s32 *)((s32 *)(arg0 + 0x208) + i)))->vf48(rec);
-        ScrollList_SetCursorStill(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, 1);
-        ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, 1);
-        ((SeasonOwnPartPanel *)arg0)->unk124 = 1;
-        SeasonOwnPartPanel_SetStep(arg0, 2);
+        ((struct VObj6CF6E8 *)PlayerRowCellHolder_Access((s32 *)((s32 *)((u8 *)self + 0x208) + i)))->vf48(rec);
+        ScrollList_SetCursorStill(self->seasonOwnPartPlayerList, 1);
+        ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(self->seasonOwnPartPlayerList, 1);
+        self->unk124 = 1;
+        SeasonOwnPartPanel_SetStep((u8 *)self, 2);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
-        ScrollList_SetCursorStill(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, 1);
-        ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, 1);
-        ((SeasonOwnPartPanel *)arg0)->unk124 = 1;
-        SeasonOwnPartPanel_SetStep(arg0, 2);
+        ScrollList_SetCursorStill(self->seasonOwnPartPlayerList, 1);
+        ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(self->seasonOwnPartPlayerList, 1);
+        self->unk124 = 1;
+        SeasonOwnPartPanel_SetStep((u8 *)self, 2);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
 }
@@ -726,8 +726,9 @@ extern "C" s32 SeasonOwnPartPanel_IsOnEmptyCell(u8 *arg0) {
 }
 
 extern "C" s32 SeasonOwnPartPanel_IsRowOff(u8 *arg0, s32 arg1) {
+    SeasonOwnPartPanel *self = (SeasonOwnPartPanel *)arg0;
     s32 ret = 0;
-    if ((arg1 == 0 && ((SeasonOwnPartPanel *)arg0)->unk118 == 0) || (arg1 == 1 && ((SeasonOwnPartPanel *)arg0)->unk11B == 0) || (arg1 == 2 && ((SeasonOwnPartPanel *)arg0)->unk11E == 0)) {
+    if ((arg1 == 0 && self->unk118 == 0) || (arg1 == 1 && self->unk11B == 0) || (arg1 == 2 && self->unk11E == 0)) {
         ret = 1;
     }
     return ret;
@@ -761,10 +762,10 @@ u32 fn_1_6D0E30(void);
 u32 Season_GetFollowedPitcher(void);
 u32 Season_GetFollowedBatter(void);
 }
-extern "C" void SeasonOwnPartPanel_SetLocked(u8 *arg0, s32 arg1) {
-    ((SeasonOwnPartPanel *)arg0)->unk122 = arg1;
-    ScrollList_SetCursorStill(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, arg1);
-    ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(((SeasonOwnPartPanel *)arg0)->seasonOwnPartPlayerList, arg1);
+extern "C" void SeasonOwnPartPanel_SetLocked(SeasonOwnPartPanel *self, s32 arg1) {
+    self->unk122 = arg1;
+    ScrollList_SetCursorStill(self->seasonOwnPartPlayerList, arg1);
+    ((void (*)(void *, s32))SeasonOwnPartPlayerList_SetCardLocked)(self->seasonOwnPartPlayerList, arg1);
 }
 
 extern "C" u16 SeasonOwnPartPanel_GetPlayerUnderCursor(u8 *arg0) {
@@ -838,39 +839,39 @@ void SeasonOwnPartPanel_RefreshOptions(u8 * self_) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern "C" s32 SeasonOwnPartPanel_IsUnchanged(u8 *arg0) {
+extern "C" s32 SeasonOwnPartPanel_IsUnchanged(SeasonOwnPartPanel *self) {
     s32 ret = 1;
-    if (((SeasonOwnPartPanel *)arg0)->unk118 != SeasonOwnPart_IsChanceOn()) {
+    if (self->unk118 != SeasonOwnPart_IsChanceOn()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk119 != SeasonOwnPart_IsChanceAtBat()) {
+    if (self->unk119 != SeasonOwnPart_IsChanceAtBat()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11A != fn_1_6D0D10()) {
+    if (self->unk11A != fn_1_6D0D10()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11E != SeasonOwnPart_IsBatterOn()) {
+    if (self->unk11E != SeasonOwnPart_IsBatterOn()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11F != SeasonOwnPart_GetBatterMoment()) {
+    if (self->unk11F != SeasonOwnPart_GetBatterMoment()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk120 != fn_1_6D0DA0()) {
+    if (self->unk120 != fn_1_6D0DA0()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11B != SeasonOwnPart_IsPitcherOn()) {
+    if (self->unk11B != SeasonOwnPart_IsPitcherOn()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11C != SeasonOwnPart_GetPitcherMoment()) {
+    if (self->unk11C != SeasonOwnPart_GetPitcherMoment()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unk11D != fn_1_6D0E30()) {
+    if (self->unk11D != fn_1_6D0E30()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unkB4 != Season_GetFollowedPitcher()) {
+    if (self->unkB4 != Season_GetFollowedPitcher()) {
         ret = 0;
     }
-    if (((SeasonOwnPartPanel *)arg0)->unkB6 != Season_GetFollowedBatter()) {
+    if (self->unkB6 != Season_GetFollowedBatter()) {
         ret = 0;
     }
     return ret;
@@ -947,19 +948,20 @@ extern u32 Season_GetFollowedPitcher(void);
 extern u32 Season_GetFollowedBatter(void);
 extern void SeasonOwnPartPanel_RefreshOptions(u8 *);
 void SeasonOwnPartPanel_LoadOptions(u8 *arg0) {
-    ((SeasonOwnPartPanel *)arg0)->unk118 = SeasonOwnPart_IsChanceOn() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk119 = SeasonOwnPart_IsChanceAtBat() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11A = fn_1_6D0D10() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11E = SeasonOwnPart_IsBatterOn() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11F = SeasonOwnPart_GetBatterMoment() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk120 = fn_1_6D0DA0() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11B = SeasonOwnPart_IsPitcherOn() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11C = SeasonOwnPart_GetPitcherMoment() != 0;
-    ((SeasonOwnPartPanel *)arg0)->unk11D = fn_1_6D0E30() != 0;
-    *(s16 *)(arg0 + 0xB4) = Season_GetFollowedPitcher();
-    *(s16 *)(arg0 + 0xB6) = Season_GetFollowedBatter();
-    ListCursor_SetIndex(arg0 + 0x48, 0);
-    SeasonOwnPartPanel_RefreshOptions(arg0);
+    SeasonOwnPartPanel *self = (SeasonOwnPartPanel *)arg0;
+    self->unk118 = SeasonOwnPart_IsChanceOn() != 0;
+    self->unk119 = SeasonOwnPart_IsChanceAtBat() != 0;
+    self->unk11A = fn_1_6D0D10() != 0;
+    self->unk11E = SeasonOwnPart_IsBatterOn() != 0;
+    self->unk11F = SeasonOwnPart_GetBatterMoment() != 0;
+    self->unk120 = fn_1_6D0DA0() != 0;
+    self->unk11B = SeasonOwnPart_IsPitcherOn() != 0;
+    self->unk11C = SeasonOwnPart_GetPitcherMoment() != 0;
+    self->unk11D = fn_1_6D0E30() != 0;
+    *(s16 *)((u8 *)self + 0xB4) = Season_GetFollowedPitcher();
+    *(s16 *)((u8 *)self + 0xB6) = Season_GetFollowedBatter();
+    ListCursor_SetIndex((u8 *)self + 0x48, 0);
+    SeasonOwnPartPanel_RefreshOptions((u8 *)self);
 }
 
 void SeasonOwnPartPanel_SaveOptions(u8* arg0) {

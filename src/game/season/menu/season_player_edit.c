@@ -48,7 +48,7 @@ void *AbilitySearchMenu_Create(void *);
 void *AbilitySearchMenu_Destroy(void *, s32);
 void AbilitySearchMenu_New(s32);
 void AbilitySearchMenu_Refresh(void *);
-void AbilitySearchMenu_Release(u8 *);
+void AbilitySearchMenu_Release(AbilitySearchMenu *);
 void AbilitySearchMenu_StartEnter(void *);
 void AbilitySearchMenu_StartLeave(void *);
 s32 PlayerSearch_GetMode(void *);
@@ -91,7 +91,7 @@ s32 PlayerEditMap_DestroyTree(s32, int);
 void PlayerEditMap_GetFirstPosition(int *, void *);
 void PlayerEditMap_GetEndPosition(int *, void *);
 void PlayerEditMap_FindPlayerPosition(int *, void *, void *);
-void SeasonPlayerEdit_CopyEditRecord(void *, void *);
+void SeasonPlayerEdit_CopyEditRecord(S552B2C *, void *);
 void SeasonPlayerEdit_ApplyBackupToRoster(void *, int);
 extern void *lbl_1_data_1470D0[];
 void *SearchCategoryMenu_Create(void *);
@@ -238,28 +238,28 @@ s32 lbl_1_data_1470B8[1] = { 0x40000114 };
 s32 lbl_1_data_1470C0[2] = { 0x40000120, 0x40000124 };
 s32 lbl_1_data_1470C8[2] = { 0x40000118, 0x4000011C };
 /* Builds the search category display. */
-extern "C" void SearchCategoryMenu_Build(u8 *arg0) {
+extern "C" void SearchCategoryMenu_Build(SearchCategoryMenu *self) {
     f32 pos[4] __attribute__((aligned(16)));
-    SeasonScreen_Build(arg0);
-    ((SearchCategoryMenu *)arg0)->window2B98 = Window_New((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(((SearchCategoryMenu *)arg0)->window2B98, 0);
-    Window_AddTextArray(((SearchCategoryMenu *)arg0)->window2B98, 0x93C, lbl_1_data_147088, 1, 0, 0);
-    ((SearchCategoryMenu *)arg0)->window2B9C = Window_New((void *)Screen_GetLayer(arg0, 4));
-    Pane_SetRoot(((SearchCategoryMenu *)arg0)->window2B9C, 0);
-    Window_AddTextArray(((SearchCategoryMenu *)arg0)->window2B9C, 0x93C, lbl_1_data_147090, 4, 0, 0);
-    ((SearchCategoryMenu *)arg0)->seasonHelpArrows = SeasonHelpArrows_New((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0);
-    PageArrows_MoveIconsToLayout(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0x93C, lbl_1_data_1470C0);
-    SeasonHelpArrows_SetButtonPositions(((SearchCategoryMenu *)arg0)->seasonHelpArrows, 0x93C, lbl_1_data_1470C8);
-    (*(V555FC0 **)(arg0 + 0x2BA0))->vf3C(6);
-    ((SearchCategoryMenu *)arg0)->empty = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 5));
-    Pane_SetRoot(((SearchCategoryMenu *)arg0)->empty, 0);
-    Picture_SetAutoPos(((SearchCategoryMenu *)arg0)->empty, 0);
+    SeasonScreen_Build((u8 *)self);
+    self->window2B98 = Window_New((void *)Screen_GetLayer((u8 *)self, 5));
+    Pane_SetRoot(self->window2B98, 0);
+    Window_AddTextArray(self->window2B98, 0x93C, lbl_1_data_147088, 1, 0, 0);
+    self->window2B9C = Window_New((void *)Screen_GetLayer((u8 *)self, 4));
+    Pane_SetRoot(self->window2B9C, 0);
+    Window_AddTextArray(self->window2B9C, 0x93C, lbl_1_data_147090, 4, 0, 0);
+    self->seasonHelpArrows = SeasonHelpArrows_New((void *)Screen_GetLayer((u8 *)self, 5));
+    Pane_SetRoot(self->seasonHelpArrows, 0);
+    PageArrows_MoveIconsToLayout(self->seasonHelpArrows, 0x93C, lbl_1_data_1470C0);
+    SeasonHelpArrows_SetButtonPositions(self->seasonHelpArrows, 0x93C, lbl_1_data_1470C8);
+    (*(V555FC0 **)((u8 *)self + 0x2BA0))->vf3C(6);
+    self->empty = Picture_AddEmpty((void *)Screen_GetLayer((u8 *)self, 5));
+    Pane_SetRoot(self->empty, 0);
+    Picture_SetAutoPos(self->empty, 0);
     SeasonLayout_GetPicturePosition(pos, 0x93C, lbl_1_data_1470B8[0]);
-    Pane_SetPos(((SearchCategoryMenu *)arg0)->empty, pos);
-    ((SearchCategoryMenu *)arg0)->monthlyAwardsTabs = MonthlyAwardsTabs_New(arg0, (void *)Screen_GetLayer(arg0, 4));
-    MonthlyAwardsTabs_FillMonths(((SearchCategoryMenu *)arg0)->monthlyAwardsTabs);
-    ArrangeSearchFilterMenu_RefreshTabDescription(arg0);
+    Pane_SetPos(self->empty, pos);
+    self->monthlyAwardsTabs = MonthlyAwardsTabs_New((u8 *)self, (void *)Screen_GetLayer((u8 *)self, 4));
+    MonthlyAwardsTabs_FillMonths(self->monthlyAwardsTabs);
+    ArrangeSearchFilterMenu_RefreshTabDescription((u8 *)self);
 }
 #pragma cplusplus reset
 
@@ -426,8 +426,8 @@ int PlayerEditMap_ArePositionsDifferent(void *arg0, void *arg1) {
 }
 
 /* Checks whether two positions in the player edits match. */
-int PlayerEditMap_ArePositionsEqual(void *arg0, void *arg1) {
-    return ((PlayerEditMap *)arg0)->unk0 == *(s32 *)arg1;
+int PlayerEditMap_ArePositionsEqual(PlayerEditMap *self, void *arg1) {
+    return self->unk0 == *(s32 *)arg1;
 }
 
 /* Retrieves the edits for the current player in the list. */
@@ -556,46 +556,46 @@ void SeasonPlayerEdit_RestoreOriginals(void *arg0) {
 
 #pragma use_lmw_stmw on
 /* Copies the saved names and voice into the working edits. */
-void SeasonPlayerEdit_CopyEditRecord(void *__restrict arg0, void *__restrict arg1) {
-    ((S552B2C *)arg0)->h00 = ((S552B2C *)arg1)->h00;
-    ((S552B2C *)arg0)->h02 = ((S552B2C *)arg1)->h02;
-    ((S552B2C *)arg0)->h04 = ((S552B2C *)arg1)->h04;
-    ((S552B2C *)arg0)->h06 = ((S552B2C *)arg1)->h06;
-    ((S552B2C *)arg0)->h08 = ((S552B2C *)arg1)->h08;
-    ((S552B2C *)arg0)->h0A = ((S552B2C *)arg1)->h0A;
-    ((S552B2C *)arg0)->h0C = ((S552B2C *)arg1)->h0C;
-    ((S552B2C *)arg0)->h0E = ((S552B2C *)arg1)->h0E;
-    ((S552B2C *)arg0)->h10 = ((S552B2C *)arg1)->h10;
-    ((S552B2C *)arg0)->h12 = ((S552B2C *)arg1)->h12;
-    ((S552B2C *)arg0)->h14 = ((S552B2C *)arg1)->h14;
-    ((S552B2C *)arg0)->h16 = ((S552B2C *)arg1)->h16;
-    ((S552B2C *)arg0)->h18 = ((S552B2C *)arg1)->h18;
-    ((S552B2C *)arg0)->h1A = ((S552B2C *)arg1)->h1A;
-    ((S552B2C *)arg0)->h1C = ((S552B2C *)arg1)->h1C;
-    ((S552B2C *)arg0)->h1E = ((S552B2C *)arg1)->h1E;
-    ((S552B2C *)arg0)->h20 = ((S552B2C *)arg1)->h20;
-    ((S552B2C *)arg0)->h22 = ((S552B2C *)arg1)->h22;
-    ((S552B2C *)arg0)->h24 = ((S552B2C *)arg1)->h24;
-    ((S552B2C *)arg0)->h26 = ((S552B2C *)arg1)->h26;
-    ((S552B2C *)arg0)->h28 = ((S552B2C *)arg1)->h28;
-    ((S552B2C *)arg0)->h2A = ((S552B2C *)arg1)->h2A;
-    ((S552B2C *)arg0)->h2C = ((S552B2C *)arg1)->h2C;
-    ((S552B2C *)arg0)->h2E = ((S552B2C *)arg1)->h2E;
-    ((S552B2C *)arg0)->h30 = ((S552B2C *)arg1)->h30;
-    ((S552B2C *)arg0)->h32 = ((S552B2C *)arg1)->h32;
-    ((S552B2C *)arg0)->h34 = ((S552B2C *)arg1)->h34;
-    ((S552B2C *)arg0)->h36 = ((S552B2C *)arg1)->h36;
-    ((S552B2C *)arg0)->h38 = ((S552B2C *)arg1)->h38;
-    ((S552B2C *)arg0)->h3A = ((S552B2C *)arg1)->h3A;
-    ((S552B2C *)arg0)->h3C = ((S552B2C *)arg1)->h3C;
-    ((S552B2C *)arg0)->h3E = ((S552B2C *)arg1)->h3E;
-    ((S552B2C *)arg0)->h40 = ((S552B2C *)arg1)->h40;
-    ((S552B2C *)arg0)->h42 = ((S552B2C *)arg1)->h42;
-    ((S552B2C *)arg0)->h44 = ((S552B2C *)arg1)->h44;
-    ((S552B2C *)arg0)->h46 = ((S552B2C *)arg1)->h46;
-    ((S552B2C *)arg0)->h48 = ((S552B2C *)arg1)->h48;
-    ((S552B2C *)arg0)->h4A = ((S552B2C *)arg1)->h4A;
-    ((S552B2C *)arg0)->w = ((S552B2C *)arg1)->w;
+void SeasonPlayerEdit_CopyEditRecord(S552B2C *self, void *__restrict arg1) {
+    self->h00 = ((S552B2C *)arg1)->h00;
+    self->h02 = ((S552B2C *)arg1)->h02;
+    self->h04 = ((S552B2C *)arg1)->h04;
+    self->h06 = ((S552B2C *)arg1)->h06;
+    self->h08 = ((S552B2C *)arg1)->h08;
+    self->h0A = ((S552B2C *)arg1)->h0A;
+    self->h0C = ((S552B2C *)arg1)->h0C;
+    self->h0E = ((S552B2C *)arg1)->h0E;
+    self->h10 = ((S552B2C *)arg1)->h10;
+    self->h12 = ((S552B2C *)arg1)->h12;
+    self->h14 = ((S552B2C *)arg1)->h14;
+    self->h16 = ((S552B2C *)arg1)->h16;
+    self->h18 = ((S552B2C *)arg1)->h18;
+    self->h1A = ((S552B2C *)arg1)->h1A;
+    self->h1C = ((S552B2C *)arg1)->h1C;
+    self->h1E = ((S552B2C *)arg1)->h1E;
+    self->h20 = ((S552B2C *)arg1)->h20;
+    self->h22 = ((S552B2C *)arg1)->h22;
+    self->h24 = ((S552B2C *)arg1)->h24;
+    self->h26 = ((S552B2C *)arg1)->h26;
+    self->h28 = ((S552B2C *)arg1)->h28;
+    self->h2A = ((S552B2C *)arg1)->h2A;
+    self->h2C = ((S552B2C *)arg1)->h2C;
+    self->h2E = ((S552B2C *)arg1)->h2E;
+    self->h30 = ((S552B2C *)arg1)->h30;
+    self->h32 = ((S552B2C *)arg1)->h32;
+    self->h34 = ((S552B2C *)arg1)->h34;
+    self->h36 = ((S552B2C *)arg1)->h36;
+    self->h38 = ((S552B2C *)arg1)->h38;
+    self->h3A = ((S552B2C *)arg1)->h3A;
+    self->h3C = ((S552B2C *)arg1)->h3C;
+    self->h3E = ((S552B2C *)arg1)->h3E;
+    self->h40 = ((S552B2C *)arg1)->h40;
+    self->h42 = ((S552B2C *)arg1)->h42;
+    self->h44 = ((S552B2C *)arg1)->h44;
+    self->h46 = ((S552B2C *)arg1)->h46;
+    self->h48 = ((S552B2C *)arg1)->h48;
+    self->h4A = ((S552B2C *)arg1)->h4A;
+    self->w = ((S552B2C *)arg1)->w;
 }
 #pragma use_lmw_stmw reset
 
@@ -671,8 +671,9 @@ void PlayerEditMap_SetPosition(int* arg0, int arg1) { *arg0 = arg1; }
 
 /* Starts an empty collection of player edit entries. */
 void PlayerEditMap_InitTree(void *arg0) {
-    ((PlayerEditMap *)arg0)->unk0 = 0;
-    ((PlayerEditMap *)arg0)->unk4 = 0;
+    PlayerEditMap *self = (PlayerEditMap *)arg0;
+    self->unk0 = 0;
+    self->unk4 = 0;
 }
 
 extern void PlayerEditMap_ClearTree(void *);
@@ -941,46 +942,46 @@ void *PlayerEditMap_InitKeyedRecord(u16 *arg0, const u16 *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 /* Copies the names and voice saved with a player’s ID. */
-void PlayerEditMap_CopyStoredRecord(void *__restrict arg0, void *__restrict arg1) {
-    ((S552B2C *)arg0)->h00 = ((S552B2C *)arg1)->h00;
-    ((S552B2C *)arg0)->h02 = ((S552B2C *)arg1)->h02;
-    ((S552B2C *)arg0)->h04 = ((S552B2C *)arg1)->h04;
-    ((S552B2C *)arg0)->h06 = ((S552B2C *)arg1)->h06;
-    ((S552B2C *)arg0)->h08 = ((S552B2C *)arg1)->h08;
-    ((S552B2C *)arg0)->h0A = ((S552B2C *)arg1)->h0A;
-    ((S552B2C *)arg0)->h0C = ((S552B2C *)arg1)->h0C;
-    ((S552B2C *)arg0)->h0E = ((S552B2C *)arg1)->h0E;
-    ((S552B2C *)arg0)->h10 = ((S552B2C *)arg1)->h10;
-    ((S552B2C *)arg0)->h12 = ((S552B2C *)arg1)->h12;
-    ((S552B2C *)arg0)->h14 = ((S552B2C *)arg1)->h14;
-    ((S552B2C *)arg0)->h16 = ((S552B2C *)arg1)->h16;
-    ((S552B2C *)arg0)->h18 = ((S552B2C *)arg1)->h18;
-    ((S552B2C *)arg0)->h1A = ((S552B2C *)arg1)->h1A;
-    ((S552B2C *)arg0)->h1C = ((S552B2C *)arg1)->h1C;
-    ((S552B2C *)arg0)->h1E = ((S552B2C *)arg1)->h1E;
-    ((S552B2C *)arg0)->h20 = ((S552B2C *)arg1)->h20;
-    ((S552B2C *)arg0)->h22 = ((S552B2C *)arg1)->h22;
-    ((S552B2C *)arg0)->h24 = ((S552B2C *)arg1)->h24;
-    ((S552B2C *)arg0)->h26 = ((S552B2C *)arg1)->h26;
-    ((S552B2C *)arg0)->h28 = ((S552B2C *)arg1)->h28;
-    ((S552B2C *)arg0)->h2A = ((S552B2C *)arg1)->h2A;
-    ((S552B2C *)arg0)->h2C = ((S552B2C *)arg1)->h2C;
-    ((S552B2C *)arg0)->h2E = ((S552B2C *)arg1)->h2E;
-    ((S552B2C *)arg0)->h30 = ((S552B2C *)arg1)->h30;
-    ((S552B2C *)arg0)->h32 = ((S552B2C *)arg1)->h32;
-    ((S552B2C *)arg0)->h34 = ((S552B2C *)arg1)->h34;
-    ((S552B2C *)arg0)->h36 = ((S552B2C *)arg1)->h36;
-    ((S552B2C *)arg0)->h38 = ((S552B2C *)arg1)->h38;
-    ((S552B2C *)arg0)->h3A = ((S552B2C *)arg1)->h3A;
-    ((S552B2C *)arg0)->h3C = ((S552B2C *)arg1)->h3C;
-    ((S552B2C *)arg0)->h3E = ((S552B2C *)arg1)->h3E;
-    ((S552B2C *)arg0)->h40 = ((S552B2C *)arg1)->h40;
-    ((S552B2C *)arg0)->h42 = ((S552B2C *)arg1)->h42;
-    ((S552B2C *)arg0)->h44 = ((S552B2C *)arg1)->h44;
-    ((S552B2C *)arg0)->h46 = ((S552B2C *)arg1)->h46;
-    ((S552B2C *)arg0)->h48 = ((S552B2C *)arg1)->h48;
-    ((S552B2C *)arg0)->h4A = ((S552B2C *)arg1)->h4A;
-    ((S552B2C *)arg0)->w = ((S552B2C *)arg1)->w;
+void PlayerEditMap_CopyStoredRecord(S552B2C *self, void *__restrict arg1) {
+    self->h00 = ((S552B2C *)arg1)->h00;
+    self->h02 = ((S552B2C *)arg1)->h02;
+    self->h04 = ((S552B2C *)arg1)->h04;
+    self->h06 = ((S552B2C *)arg1)->h06;
+    self->h08 = ((S552B2C *)arg1)->h08;
+    self->h0A = ((S552B2C *)arg1)->h0A;
+    self->h0C = ((S552B2C *)arg1)->h0C;
+    self->h0E = ((S552B2C *)arg1)->h0E;
+    self->h10 = ((S552B2C *)arg1)->h10;
+    self->h12 = ((S552B2C *)arg1)->h12;
+    self->h14 = ((S552B2C *)arg1)->h14;
+    self->h16 = ((S552B2C *)arg1)->h16;
+    self->h18 = ((S552B2C *)arg1)->h18;
+    self->h1A = ((S552B2C *)arg1)->h1A;
+    self->h1C = ((S552B2C *)arg1)->h1C;
+    self->h1E = ((S552B2C *)arg1)->h1E;
+    self->h20 = ((S552B2C *)arg1)->h20;
+    self->h22 = ((S552B2C *)arg1)->h22;
+    self->h24 = ((S552B2C *)arg1)->h24;
+    self->h26 = ((S552B2C *)arg1)->h26;
+    self->h28 = ((S552B2C *)arg1)->h28;
+    self->h2A = ((S552B2C *)arg1)->h2A;
+    self->h2C = ((S552B2C *)arg1)->h2C;
+    self->h2E = ((S552B2C *)arg1)->h2E;
+    self->h30 = ((S552B2C *)arg1)->h30;
+    self->h32 = ((S552B2C *)arg1)->h32;
+    self->h34 = ((S552B2C *)arg1)->h34;
+    self->h36 = ((S552B2C *)arg1)->h36;
+    self->h38 = ((S552B2C *)arg1)->h38;
+    self->h3A = ((S552B2C *)arg1)->h3A;
+    self->h3C = ((S552B2C *)arg1)->h3C;
+    self->h3E = ((S552B2C *)arg1)->h3E;
+    self->h40 = ((S552B2C *)arg1)->h40;
+    self->h42 = ((S552B2C *)arg1)->h42;
+    self->h44 = ((S552B2C *)arg1)->h44;
+    self->h46 = ((S552B2C *)arg1)->h46;
+    self->h48 = ((S552B2C *)arg1)->h48;
+    self->h4A = ((S552B2C *)arg1)->h4A;
+    self->w = ((S552B2C *)arg1)->w;
 }
 #pragma use_lmw_stmw reset
 
@@ -1055,12 +1056,12 @@ void *AbilitySearchMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Clears the controls and pictures from the ability search filters screen. */
-extern "C" void AbilitySearchMenu_Release(u8 *arg0) {
+extern "C" void AbilitySearchMenu_Release(AbilitySearchMenu *self) {
     VDel5557D4 *p;
-    fn_1_E4D1C(arg0);
+    fn_1_E4D1C((u8 *)self);
     {
         s32 i;
-        u8 *q = arg0;
+        u8 *q = ((u8 *)self);
         for (i = 0; i < 2; i++) {
             p = *(VDel5557D4 **)(q + 0x3268);
             if (p != 0) {
@@ -1072,7 +1073,7 @@ extern "C" void AbilitySearchMenu_Release(u8 *arg0) {
     }
     {
         u8 *q;
-        u8 *r = arg0;
+        u8 *r = ((u8 *)self);
         s32 i;
         s32 j;
         for (i = 0; i < 5; i++) {
@@ -1093,25 +1094,25 @@ extern "C" void AbilitySearchMenu_Release(u8 *arg0) {
             r += 100;
         }
     }
-    p = *(VDel5557D4 **)(arg0 + 0x3274);
+    p = *(VDel5557D4 **)((u8 *)self + 0x3274);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((AbilitySearchMenu *)arg0)->unk3274 = 0;
+        self->unk3274 = 0;
     }
-    p = *(VDel5557D4 **)(arg0 + 0x3660);
+    p = *(VDel5557D4 **)((u8 *)self + 0x3660);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((AbilitySearchMenu *)arg0)->unk3660 = 0;
+        self->unk3660 = 0;
     }
-    p = *(VDel5557D4 **)(arg0 + 0x3264);
+    p = *(VDel5557D4 **)((u8 *)self + 0x3264);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((AbilitySearchMenu *)arg0)->unk3264 = 0;
+        self->unk3264 = 0;
     }
-    p = *(VDel5557D4 **)(arg0 + 0x3270);
+    p = *(VDel5557D4 **)((u8 *)self + 0x3270);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        ((AbilitySearchMenu *)arg0)->unk3270 = 0;
+        self->unk3270 = 0;
     }
 }
 #pragma cplusplus reset

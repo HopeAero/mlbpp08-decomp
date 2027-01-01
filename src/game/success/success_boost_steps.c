@@ -250,32 +250,33 @@ void SuccessBoostMenu_MoveOnGrid(u8 *arg0, s32 arg1) {
 
 /* Moves the cursor up or down on the page of pitching abilities. */
 void SuccessBoostMenu_MoveOnPitchingGrid(u8 *arg0, s32 arg1) {
+    SuccessBoostMenu *self = (SuccessBoostMenu *)arg0;
     if (arg1 == 3) {
-        switch (((SuccessBoostMenu *)arg0)->unk40) {
+        switch (self->unk40) {
         case 0:
         case 1:
-            ((SuccessBoostMenu *)arg0)->unk40 += 16;
+            self->unk40 += 16;
             break;
         case 2:
         case 3:
-            ((SuccessBoostMenu *)arg0)->unk40 += 12;
+            self->unk40 += 12;
             break;
         default:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 4;
+            self->unk40 -= 4;
             break;
         }
     } else {
-        switch (((SuccessBoostMenu *)arg0)->unk40) {
+        switch (self->unk40) {
         case 14:
         case 15:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 12;
+            self->unk40 -= 12;
             break;
         case 16:
         case 17:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 16;
+            self->unk40 -= 16;
             break;
         default:
-            ((SuccessBoostMenu *)arg0)->unk40 += 4;
+            self->unk40 += 4;
             break;
         }
     }
@@ -283,44 +284,45 @@ void SuccessBoostMenu_MoveOnPitchingGrid(u8 *arg0, s32 arg1) {
 
 /* Moves the cursor up or down on the page of batting abilities. */
 void SuccessBoostMenu_MoveOnBattingGrid(u8 *arg0, s32 arg1) {
+    SuccessBoostMenu *self = (SuccessBoostMenu *)arg0;
     if (arg1 == 3) {
-        switch (((SuccessBoostMenu *)arg0)->unk40) {
+        switch (self->unk40) {
         case 0:
         case 1:
-            ((SuccessBoostMenu *)arg0)->unk40 += 14;
+            self->unk40 += 14;
             break;
         case 2:
         case 3:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 2;
+            self->unk40 -= 2;
             break;
         case 4:
-            ((SuccessBoostMenu *)arg0)->unk40 = 1;
+            self->unk40 = 1;
             break;
         case 5:
-            ((SuccessBoostMenu *)arg0)->unk40 = 13;
+            self->unk40 = 13;
             break;
         default:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 4;
+            self->unk40 -= 4;
             break;
         }
     } else {
-        switch (((SuccessBoostMenu *)arg0)->unk40) {
+        switch (self->unk40) {
         case 0:
         case 1:
-            ((SuccessBoostMenu *)arg0)->unk40 += 2;
+            self->unk40 += 2;
             break;
         case 12:
-            ((SuccessBoostMenu *)arg0)->unk40 = 1;
+            self->unk40 = 1;
             break;
         case 13:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 8;
+            self->unk40 -= 8;
             break;
         case 14:
         case 15:
-            ((SuccessBoostMenu *)arg0)->unk40 -= 14;
+            self->unk40 -= 14;
             break;
         default:
-            ((SuccessBoostMenu *)arg0)->unk40 += 4;
+            self->unk40 += 4;
             break;
         }
     }
@@ -328,54 +330,55 @@ void SuccessBoostMenu_MoveOnBattingGrid(u8 *arg0, s32 arg1) {
 
 /* Moves the cursor up or down on the page of running and fielding abilities. */
 void SuccessBoostMenu_MoveOnFieldingGrid(u8 *p, s32 dir) {
+    SuccessBoostMenu *self = (SuccessBoostMenu *)p;
     if (dir == 3) {
-        switch (((SuccessBoostMenu *)p)->unk40) {
+        switch (self->unk40) {
         case 0:
         case 1:
-            p[0x40] += 0xD;
+            ((u8 *)self)[0x40] += 0xD;
             break;
         case 2:
-            p[0x40] = 0xB;
+            ((u8 *)self)[0x40] = 0xB;
             break;
         case 3:
         case 4:
-            p[0x40] -= 3;
+            ((u8 *)self)[0x40] -= 3;
             break;
         case 5:
         case 6:
-            p[0x40] -= 2;
+            ((u8 *)self)[0x40] -= 2;
             break;
         case 7:
         case 8:
-            p[0x40] = 2;
+            ((u8 *)self)[0x40] = 2;
             break;
         default:
-            p[0x40] -= 4;
+            ((u8 *)self)[0x40] -= 4;
             break;
         }
     } else {
-        switch (((SuccessBoostMenu *)p)->unk40) {
+        switch (self->unk40) {
         case 0:
         case 1:
-            p[0x40] += 3;
+            ((u8 *)self)[0x40] += 3;
             break;
         case 2:
-            p[0x40] = 7;
+            ((u8 *)self)[0x40] = 7;
             break;
         case 3:
         case 4:
-            p[0x40] += 2;
+            ((u8 *)self)[0x40] += 2;
             break;
         case 0xB:
         case 0xC:
-            p[0x40] = 2;
+            ((u8 *)self)[0x40] = 2;
             break;
         case 0xD:
         case 0xE:
-            p[0x40] -= 0xD;
+            ((u8 *)self)[0x40] -= 0xD;
             break;
         default:
-            p[0x40] += 4;
+            ((u8 *)self)[0x40] += 4;
             break;
         }
     }
@@ -386,17 +389,18 @@ const f32 lbl_1_rodata_1A0F0 = 28.0f;
 
 /* Places the cursor over a plate. */
 extern "C" void SuccessBoostMenu_PlaceGridCursor(u8 *arg0) {
+    SuccessBoostMenu *self = (SuccessBoostMenu *)arg0;
     extern const f32 lbl_1_rodata_1A0F0;
     s32 x;
     s32 index;
 
-    ((SuccessBoostMenu *)arg0)->unk1C4 = ((SuccessBoostMenu *)arg0)->unk40;
-    index = SuccessBoostMenu_GetAbility(arg0, ((SuccessBoostMenu *)arg0)->unk1C4) - 1;
+    self->unk1C4 = self->unk40;
+    index = SuccessBoostMenu_GetAbility((u8 *)self, self->unk1C4) - 1;
     x = *(u16 *)(gSuccessBoostTable + index * 0x1C + 0xC) <= 17 ? 122 : 98;
-    CursorFrame_SetSize(((SuccessBoostMenu *)arg0)->unk188, (f32)x, lbl_1_rodata_1A0F0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x188), (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)(arg0, ((SuccessBoostMenu *)arg0)->unk1C4, 0),
-                (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)(arg0, ((SuccessBoostMenu *)arg0)->unk1C4, 1));
-    (*(V1FC75C **)(arg0 + 0x188))->vf10(1);
+    CursorFrame_SetSize(self->unk188, (f32)x, lbl_1_rodata_1A0F0);
+    Pane_SetPosXY(*(void **)((u8 *)self + 0x188), (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)((u8 *)self, self->unk1C4, 0),
+                (f32)((s32 (*)(u8 *, s32, s32))SuccessBoostMenu_GetGridPos)((u8 *)self, self->unk1C4, 1));
+    (*(V1FC75C **)((u8 *)self + 0x188))->vf10(1);
 }
 #pragma cplusplus reset
 

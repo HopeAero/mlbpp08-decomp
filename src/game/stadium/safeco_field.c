@@ -524,10 +524,10 @@ void SafecoField_ChangeWind(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* Moves Safeco Field (Seattle) one frame, and its roof while it is closing. */
-extern "C" void SafecoField_Update(void *arg0) {
-    Stadium_Update(arg0);
-    if (((s32 *)arg0)[0x848 / 4] == 4) {
-        ((VObjAC *)arg0)->vAC(1);
+extern "C" void SafecoField_Update(VObjAC *self) {
+    Stadium_Update(self);
+    if (((s32 *)self)[0x848 / 4] == 4) {
+        self->vAC(1);
     }
 }
 #pragma cplusplus reset
@@ -897,14 +897,14 @@ public:
 };
 /* Prepares the small field seen behind the Season screens once its files are loaded: only the pieces, without
    scoreboard, crowd or collision. */
-extern "C" void SeasonStadium_Build(void *arg0) {
+extern "C" void SeasonStadium_Build(VObj54 *self) {
     fn_80044A08(Engine_GetGraphics(), 0);
-    Stadium_LoadLightSets(arg0);
-    Stadium_LoadTurfDetail(arg0);
-    Stadium_BuildPieces(arg0);
-    StadiumTree_Load((u8 *)arg0 + 0x780, ((s32 *)arg0)[0x7E4 / 4], ((s32 *)arg0)[0x838 / 4]);
-    ((VObj54 *)arg0)->v54(0);
-    ((s32 *)arg0)[0x5C4 / 4] = 6;
+    Stadium_LoadLightSets(self);
+    Stadium_LoadTurfDetail(self);
+    Stadium_BuildPieces(self);
+    StadiumTree_Load((u8 *)self + 0x780, ((s32 *)self)[0x7E4 / 4], ((s32 *)self)[0x838 / 4]);
+    self->v54(0);
+    ((s32 *)self)[0x5C4 / 4] = 6;
 }
 
 #pragma cplusplus on

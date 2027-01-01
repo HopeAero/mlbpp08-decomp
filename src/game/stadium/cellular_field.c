@@ -155,15 +155,15 @@ void CellularField_ChangeWind(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Starts, moves and ends the show of U.S. Cellular Field (Chicago) for a home run: fireworks over the centre
    field. */
-extern "C" void CellularField_RunHomeRunShow(void *arg0, s32 arg1) {
+extern "C" void CellularField_RunHomeRunShow(VC702330 *self, s32 arg1) {
     if (arg1 != 1) {
         if (arg1 == 0) {
-            if (((VC702330 *)arg0)->v6C() == 7) {
+            if (self->v6C() == 7) {
                 f32 a[4] __attribute__((aligned(16)));
                 f32 b[4] __attribute__((aligned(16)));
-                M2C_FIELD(arg0, u8 *, 0x840) = 1;
-                *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_165698;
-                M2C_FIELD(arg0, s32 *, 0x83C) = Fireworks_Open((s32)arg0, M2C_FIELD(arg0, s32 *, 0x5DC), (s32)Scene_GetCamera(M2C_FIELD(arg0, void **, 0x2DC), 0));
+                M2C_FIELD(self, u8 *, 0x840) = 1;
+                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_165698;
+                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, M2C_FIELD(self, s32 *, 0x5DC), (s32)Scene_GetCamera(M2C_FIELD(self, void **, 0x2DC), 0));
                 a[0] = 0.0f;
                 a[1] = 550.0f;
                 a[2] = -1700.0f;
@@ -172,18 +172,18 @@ extern "C" void CellularField_RunHomeRunShow(void *arg0, s32 arg1) {
                 b[1] = 100.0f;
                 b[2] = 0.0f;
                 b[3] = 1.0f;
-                Fireworks_SetArea(M2C_FIELD(arg0, void **, 0x83C), a, b);
-                Fireworks_SetSize(M2C_FIELD(arg0, void **, 0x83C), 1.0f, 0.2f);
-                Fireworks_SetPace(M2C_FIELD(arg0, void **, 0x83C), 10, 30);
-                Fireworks_SetOn(M2C_FIELD(arg0, u8 **, 0x83C), 1);
+                Fireworks_SetArea(M2C_FIELD(self, void **, 0x83C), a, b);
+                Fireworks_SetSize(M2C_FIELD(self, void **, 0x83C), 1.0f, 0.2f);
+                Fireworks_SetPace(M2C_FIELD(self, void **, 0x83C), 10, 30);
+                Fireworks_SetOn(M2C_FIELD(self, u8 **, 0x83C), 1);
             }
         } else if (arg1 == 2) {
-            if (M2C_FIELD(arg0, u8 *, 0x840) != 0) {
-                M2C_FIELD(arg0, u8 *, 0x840) = 0;
-                *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
-                if (M2C_FIELD(arg0, void **, 0x83C) != 0) {
-                    Task_Kill(M2C_FIELD(arg0, void **, 0x83C));
-                    M2C_FIELD(arg0, void **, 0x83C) = 0;
+            if (M2C_FIELD(self, u8 *, 0x840) != 0) {
+                M2C_FIELD(self, u8 *, 0x840) = 0;
+                *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
+                if (M2C_FIELD(self, void **, 0x83C) != 0) {
+                    Task_Kill(M2C_FIELD(self, void **, 0x83C));
+                    M2C_FIELD(self, void **, 0x83C) = 0;
                 }
             }
         }

@@ -289,10 +289,10 @@ extern void *VoiceSearchMenu_Destroy(void *arg0, s32 arg1);
 extern void VoiceSearchMenu_Init(void);
 extern void VoiceSearchMenu_Release(u8 *self);
 extern void VoiceSearchMenu_LoadFiles(void *arg0);
-extern void VoiceSearchMenu_Build(void *arg0);
+extern void VoiceSearchMenu_Build(VoiceSearchMenu *);
 extern void VoiceSearchMenu_Refresh(void *arg0);
 extern void VoiceSearchMenu_StartLeave(u8 *arg0);
-extern void VoiceSearchMenu_Update(void *arg0);
+extern void VoiceSearchMenu_Update(VoiceSearchMenu *);
 extern int VoiceSearchMenu_SelectOption(void);
 extern void VoiceSearchMenu_GoToNextScene(void);
 s32 s_keysOrigin_27064C = 0x40005b3c;
@@ -455,21 +455,21 @@ void VoiceSearchMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 3);
 }
 
-void VoiceSearchMenu_Build(void *arg0) {
+void VoiceSearchMenu_Build(VoiceSearchMenu *self) {
     void *p;
-    MenuScreen_Build(arg0);
-    p = ((VoiceSearchMenu *)arg0)->unk2938;
+    MenuScreen_Build(self);
+    p = self->unk2938;
     if (p != 0) {
-        Screen_AttachNode(fn_1_CC724(arg0), p);
+        Screen_AttachNode(fn_1_CC724(self), p);
     }
-    Screen_AddHelpItem(arg0, 0);
-    Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpItem(arg0, 4);
-    Screen_AddHelpButtonPicture(arg0, 4, 0);
-    Screen_AddHelpLabel(arg0, 5, 0xBD1, s_help_27064C);
-    VoiceSearchMenu_BuildParts(arg0);
-    VoiceSearchMenu_DrawCurrentName(arg0);
-    Screen_SetState(arg0, 5);
+    Screen_AddHelpItem(self, 0);
+    Screen_AddHelpItem(self, 1);
+    Screen_AddHelpItem(self, 4);
+    Screen_AddHelpButtonPicture(self, 4, 0);
+    Screen_AddHelpLabel(self, 5, 0xBD1, s_help_27064C);
+    VoiceSearchMenu_BuildParts(self);
+    VoiceSearchMenu_DrawCurrentName(self);
+    Screen_SetState(self, 5);
 }
 
 void VoiceSearchMenu_RefreshStep(void *);
@@ -497,26 +497,26 @@ void VoiceSearchMenu_AskChoice(u8 *);
 void VoiceSearchMenu_PlayChoice(u8 *);
 s32 VoiceSearchMenu_MoveUp(u8 *);
 s32 VoiceSearchMenu_MoveDown(u8 *);
-void VoiceSearchMenu_Update(void *arg0) {
-    Screen_Update(arg0);
-    switch (((VoiceSearchMenu *)arg0)->unk2948) {
+void VoiceSearchMenu_Update(VoiceSearchMenu *self) {
+    Screen_Update(self);
+    switch (self->unk2948) {
     case 0:
-        VoiceSearchMenu_UpdateButtons(arg0);
+        VoiceSearchMenu_UpdateButtons(self);
         break;
     case 1:
-        VoiceSearchMenu_UpdateList(arg0);
+        VoiceSearchMenu_UpdateList(self);
         break;
     case 2:
-        VoiceSearchMenu_UpdateKeys(arg0);
+        VoiceSearchMenu_UpdateKeys(self);
         break;
     case 3:
-        VoiceSearchMenu_ConfirmTyped(arg0);
+        VoiceSearchMenu_ConfirmTyped(self);
         break;
     case 4:
-        VoiceSearchMenu_ConfirmChoice(arg0);
+        VoiceSearchMenu_ConfirmChoice(self);
         break;
     case 5:
-        VoiceSearchMenu_WaitNotFound(arg0);
+        VoiceSearchMenu_WaitNotFound(self);
         break;
     }
 }
@@ -584,17 +584,17 @@ s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus  on
-static inline s32 a26FA7C(void *o) { return ((V26FA7C *)o)->v13(); }
+static inline s32 a26FA7C(V26FA7C *self) { return self->v13(); }
 static inline s32 b26FA7C(void *o, s32 x) { return ((V26FA7C *)o)->v44(x); }
 static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
 void VoiceSearchMenu_UpdateButtons(void * self_) {
-    void VoiceSearchMenu_ShowNotFound(u8 *arg0);
+    void VoiceSearchMenu_ShowNotFound(VoiceSearchMenu *);
     s32 VoiceSearchMenu_CountMatches(u8 *arg0);
-    void VoiceSearchMenu_ResetList(u8 *arg0);
-    s32 VoiceSearchMenu_HasMatches(u8 *arg0);
+    void VoiceSearchMenu_ResetList(VoiceSearchMenu *);
+    s32 VoiceSearchMenu_HasMatches(VoiceSearchMenu *);
     s32 VoiceSearchMenu_FindTypedName(u8 *arg0, s32 *out);
     u8 * self = (u8 *)self_;
     extern void VoiceSearchMenu_DrawList(void *);
@@ -823,13 +823,15 @@ extern "C" s32 VoiceSearchMenu_CanScrollUp(u8 *arg0) {
 }
 
 extern "C" u32 VoiceSearchMenu_CanScrollDown(u8 *arg0) {
-    VoiceSearchMenu_GetLastMatch(arg0);
-    VoiceSearchMenu_GetFirstMatch(arg0);
-    return (u32)((VoiceSearchMenu *)arg0)->unk370C + 8 < (u32)((VoiceSearchMenu *)arg0)->unk3714;
+    VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
+    VoiceSearchMenu_GetLastMatch((u8 *)self);
+    VoiceSearchMenu_GetFirstMatch((u8 *)self);
+    return (u32)self->unk370C + 8 < (u32)self->unk3714;
 }
 
 extern "C" void *VoiceSearchMenu_GetCursorIndex(u8 *arg0) {
-    return (void *)(((VoiceSearchMenu *)arg0)->unk3708 + ((VoiceSearchMenu *)arg0)->unk370C);
+    VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
+    return (void *)(self->unk3708 + self->unk370C);
 }
 
 extern "C" s32 VoiceSearchMenu_CountMatches(u8 *arg0) {
@@ -845,11 +847,12 @@ u32 VoiceSearchMenu_GetCursorKey(u8 *arg0) { return Voice_GetGeneralNameKey(Voic
 #pragma cplusplus on
 extern "C" void YesNoWindow_Open(void *, s32, s32);
 extern "C" void VoiceSearchMenu_AskChoice(u8 *arg0) {
-    (*(VObj2777 **)(arg0 + 0x3100))->vf10(0);
-    YesNoWindow_Open(((VoiceSearchMenu *)arg0)->unk3100, 0, 0);
-    ((VoiceSearchMenu *)arg0)->unk2948 = 4;
-    StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 1);
-    (*(VObj2777 **)(arg0 + 0x2950))->vf10(0);
+    VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
+    (*(VObj2777 **)((u8 *)self + 0x3100))->vf10(0);
+    YesNoWindow_Open(self->unk3100, 0, 0);
+    self->unk2948 = 4;
+    StretchFrame_SetStill(self->unk294C, 1);
+    (*(VObj2777 **)((u8 *)self + 0x2950))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -867,12 +870,12 @@ extern "C" void VoiceSearchMenu_WaitNotFound(void *p) {
     }
 }
 
-extern "C" void VoiceSearchMenu_ShowNotFound(u8 *arg0) {
-    MessageWindow_Open(((VoiceSearchMenu *)arg0)->unk3104, 1, 1);
-    (*(VObj2777 **)(arg0 + 0x3104))->vf10(1);
-    ((VoiceSearchMenu *)arg0)->unk2948 = 5;
-    StretchFrame_SetStill(((VoiceSearchMenu *)arg0)->unk294C, 1);
-    (*(VObj2777 **)(arg0 + 0x2950))->vf10(0);
+extern "C" void VoiceSearchMenu_ShowNotFound(VoiceSearchMenu *self) {
+    MessageWindow_Open(self->unk3104, 1, 1);
+    (*(VObj2777 **)((u8 *)self + 0x3104))->vf10(1);
+    self->unk2948 = 5;
+    StretchFrame_SetStill(self->unk294C, 1);
+    (*(VObj2777 **)((u8 *)self + 0x2950))->vf10(0);
 }
 
 extern "C" void VoiceSearchMenu_PlayTyped(u8 *arg0) {
@@ -1446,14 +1449,14 @@ s32 VoiceSearchMenu_MoveKeyCursor(u8 *arg0, s32 arg1, s32 arg2) {
 
 u16 VoiceSearchMenu_GetKeyAt(void *, int, int);
 #pragma dont_inline on
-u16 VoiceSearchMenu_GetCursorKeyLetter(void *arg0) {
-    return VoiceSearchMenu_GetKeyAt(arg0, ((VoiceSearchMenu *)arg0)->unk2BF0, ((VoiceSearchMenu *)arg0)->unk2BF4);
+u16 VoiceSearchMenu_GetCursorKeyLetter(VoiceSearchMenu *self) {
+    return VoiceSearchMenu_GetKeyAt(self, self->unk2BF0, self->unk2BF4);
 }
 #pragma dont_inline reset
 
 extern u16 s_typed_27064C[];
 u16 VoiceSearchMenu_GetKeyAt(void *arg0, int arg1, int arg2);
-u16 VoiceSearchMenu_GetCursorKeyLetter(void *arg0);
+u16 VoiceSearchMenu_GetCursorKeyLetter(VoiceSearchMenu *);
 void TextField_TypeChar(int);
 void TextField_GetChars(void *);
 int Text_GetEndLength(void);
@@ -1464,12 +1467,13 @@ u16 VoiceSearchMenu_GetKeyAt(void *arg0, int arg1, int arg2) {
 }
 
 void VoiceSearchMenu_TypeKey(void *arg0) {
-    s_typed_27064C[0] = VoiceSearchMenu_GetCursorKeyLetter(arg0) & 0x1FFF;
+    VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
+    s_typed_27064C[0] = VoiceSearchMenu_GetCursorKeyLetter(self) & 0x1FFF;
     s_typed_27064C[1] = 0xFFFF;
-    TextField_TypeChar(((VoiceSearchMenu *)arg0)->unk2BF8);
-    VoiceSearchMenu_RefreshStep(arg0);
+    TextField_TypeChar(self->unk2BF8);
+    VoiceSearchMenu_RefreshStep(self);
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    ((VoiceSearchMenu *)arg0)->unk2944 = 0;
+    self->unk2944 = 0;
 }
 
 void VoiceSearchMenu_EraseLetter(void *arg0) {
@@ -1495,10 +1499,11 @@ int VoiceSearchMenu_IsFieldEmpty(void *__restrict arg0) {
 #pragma function_align 4
 /* Looks for the typed name among the recorded ones; tells whether it is there. */
 s32 VoiceSearchMenu_FindTypedName(u8 *arg0, s32 *out) {
+    VoiceSearchMenu *self = (VoiceSearchMenu *)arg0;
     s32 found = 0;
     u32 exact = 0;
     s32 first = 0;
-    u16 *name = ((u16 *(*)(s32))TextField_GetChars)(((VoiceSearchMenu *)arg0)->unk2BF8);
+    u16 *name = ((u16 *(*)(s32))TextField_GetChars)(self->unk2BF8);
     s32 len = Text_GetEndLength();
     s32 n = Voice_CountGeneralNames();
     u16 head = name[0];
@@ -1540,11 +1545,11 @@ s32 VoiceSearchMenu_FindTypedName(u8 *arg0, s32 *out) {
         }
     }
     if (found && out != 0) {
-        ((VoiceSearchMenu *)arg0)->unk2944 = first;
+        self->unk2944 = first;
         *out = Voice_GetGeneralNameKey((void *)first);
     }
     if (cnt > 1) found = 0;
-    ((VoiceSearchMenu *)arg0)->unk3714 = cnt;
+    self->unk3714 = cnt;
     return found;
 }
 #pragma use_lmw_stmw reset
@@ -1645,22 +1650,22 @@ void VoiceSearchMenu_FindFirstMatch(void *arg0) {
     VoiceSearchMenu_GetFirstMatch(arg0);
 }
 
-s32 VoiceSearchMenu_HasMatches(u8 *arg0) {
-    VoiceSearchMenu_FindFirstMatch(arg0);
-    return ((VoiceSearchMenu *)arg0)->unk3714 > 0;
+s32 VoiceSearchMenu_HasMatches(VoiceSearchMenu *self) {
+    VoiceSearchMenu_FindFirstMatch((u8 *)self);
+    return self->unk3714 > 0;
 }
 
 /* Puts the list of recorded names back at its start after a new search. */
-void VoiceSearchMenu_ResetList(u8 *arg0) {
-    VoiceSearchMenu_FindFirstMatch(arg0);
+void VoiceSearchMenu_ResetList(VoiceSearchMenu *self) {
+    VoiceSearchMenu_FindFirstMatch((u8 *)self);
     if (Voice_CountPlayerNames() > 8) {
-        ((VoiceSearchMenu *)arg0)->unk370C = 0;
-        ((VoiceSearchMenu *)arg0)->unk3708 = 0;
+        self->unk370C = 0;
+        self->unk3708 = 0;
     } else {
-        ((VoiceSearchMenu *)arg0)->unk370C = Voice_CountPlayerNames() - 8;
-        ((VoiceSearchMenu *)arg0)->unk3708 = 8 - Voice_CountPlayerNames();
+        self->unk370C = Voice_CountPlayerNames() - 8;
+        self->unk3708 = 8 - Voice_CountPlayerNames();
     }
-    VoiceSearchMenu_RefreshStep(arg0);
+    VoiceSearchMenu_RefreshStep((u8 *)self);
 }
 
 void VoiceSearchMenu_GoToNextScene(void) {

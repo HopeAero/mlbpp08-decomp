@@ -44,7 +44,7 @@ typedef struct FielderMenu {
 #ifdef __cplusplus
 extern "C" {
 #endif
-void FielderMenu_BuildTopButtons(u8 *);
+void FielderMenu_BuildTopButtons(FielderMenu *);
 s32 FielderMenu_CanScrollDown(void *);
 s32 FielderMenu_CanScrollUp(void *);
 void *FielderMenu_Create(void *);
@@ -592,13 +592,14 @@ void *FielderMenu_Create(void *arg0) {
 
 /* Initializes the three nested layout nodes used for the scrollable bench list. */
 void *FielderMenu_InitBenchPanel(void *arg0) {
-    Pane_Create(arg0);
-    Pane_Create((char *)arg0 + 0xE0);
-    Pane_Create((char *)arg0 + 0x1C0);
-    ((FielderMenu *)arg0)->unk2A0 = 0;
-    ((FielderMenu *)arg0)->unk2A4 = 0;
-    ((FielderMenu *)arg0)->unk2A8 = 0;
-    return arg0;
+    FielderMenu *self = (FielderMenu *)arg0;
+    Pane_Create(self);
+    Pane_Create((char *)self + 0xE0);
+    Pane_Create((char *)self + 0x1C0);
+    self->unk2A0 = 0;
+    self->unk2A4 = 0;
+    self->unk2A8 = 0;
+    return self;
 }
 
 extern void *LinkedListNode_DestroyBase(void*, int);
@@ -1274,7 +1275,7 @@ extern "C" void Screen_WaitFiles(void *);
 const f32 lbl_1_rodata_EA40[2] = { 0.0f, 1.0f };
 
 /* Builds the top navigation buttons (Done, Pitchers, and optionally Minors). */
-extern "C" void FielderMenu_BuildTopButtons(u8 *arg0) {
+extern "C" void FielderMenu_BuildTopButtons(FielderMenu *self) {
     f32 pos[3][4] __attribute__((aligned(16)));
     s32 count;
     s32 i;
@@ -1285,21 +1286,21 @@ extern "C" void FielderMenu_BuildTopButtons(u8 *arg0) {
     Layout_LoadPoint(pos[1], 0x33, 0x40045DD4);
     Layout_LoadPoint(pos[2], 0x33, 0x40045DD8);
     s32 ids[3] = { 0, 2, 3 };
-    if (FielderMenu_IsMinorsEnabled((u8 *)FielderMenu_GetOptionFlags(arg0))) {
+    if (FielderMenu_IsMinorsEnabled((u8 *)FielderMenu_GetOptionFlags((u8 *)self))) {
         count = 3;
     } else {
         count = 2;
     }
-    if (((FielderMenu *)arg0)->unk3251 != 0) {
+    if (self->unk3251 != 0) {
         count = 2;
     }
     for (i = 0; i < count; i++) {
-        Screen_AttachNode(arg0 + 0x2B40 + i * 0x100, (void *)Screen_GetLayer(arg0, 12));
-        Pane_SetRoot(arg0 + 0x2B40 + i * 0x100, 0);
-        Picture_SetData(arg0 + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
-        Pane_SetPosXY(arg0 + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
+        Screen_AttachNode((u8 *)self + 0x2B40 + i * 0x100, (void *)Screen_GetLayer((u8 *)self, 12));
+        Pane_SetRoot((u8 *)self + 0x2B40 + i * 0x100, 0);
+        Picture_SetData((u8 *)self + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
+        Pane_SetPosXY((u8 *)self + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
     }
-    ListCursor_InitLine(arg0 + 0x2E78, count, 1, 0);
+    ListCursor_InitLine((u8 *)self + 0x2E78, count, 1, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset

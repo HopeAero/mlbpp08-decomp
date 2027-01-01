@@ -212,52 +212,52 @@ typedef struct TextSprite {
 #pragma dont_inline reset
 
 /* Prepares a text with the big or the small letters of team names. */
-void *NameText_Create(void *arg0, s32 arg1) {
-    TextBase_Create(arg0);
-    ((NameText *)arg0)->vtable = ((u8 *)lbl_1_data_63850);
-    ((NameText *)arg0)->unk178 = arg1;
-    ((NameText *)arg0)->unk17C = 1;
-    ((NameText *)arg0)->unk180 = 3;
-    M2C_FIELD(arg0, s32 *, 0x184) = 0;
-    ((NameText *)arg0)->unk190 = 0;
-    ((NameText *)arg0)->unk194 = 0;
-    ((NameText *)arg0)->unk198 = 0;
-    ((NameText *)arg0)->unk19C = 0;
-    ((NameText *)arg0)->unk1A0 = 0;
+void *NameText_Create(NameText *self, s32 arg1) {
+    TextBase_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_63850);
+    self->unk178 = arg1;
+    self->unk17C = 1;
+    self->unk180 = 3;
+    M2C_FIELD(self, s32 *, 0x184) = 0;
+    self->unk190 = 0;
+    self->unk194 = 0;
+    self->unk198 = 0;
+    self->unk19C = 0;
+    self->unk1A0 = 0;
     if (arg1 == 0) {
-        Text_SetLetterSpacing(arg0, 0);
-        Text_SetLineSpacing(arg0, 0);
-        ((NameText *)arg0)->unk188 = 0x20;
-        ((NameText *)arg0)->unk18A = 0x22;
-        ((NameText *)arg0)->unk18C = 0x20;
-        ((NameText *)arg0)->unk18E = 0x22;
+        Text_SetLetterSpacing(self, 0);
+        Text_SetLineSpacing(self, 0);
+        self->unk188 = 0x20;
+        self->unk18A = 0x22;
+        self->unk18C = 0x20;
+        self->unk18E = 0x22;
     } else {
-        Text_SetLetterSpacing(arg0, 0);
-        Text_SetLineSpacing(arg0, 0);
-        ((NameText *)arg0)->unk188 = 0x20;
-        ((NameText *)arg0)->unk18A = 0x1C;
-        ((NameText *)arg0)->unk18C = 0x20;
-        ((NameText *)arg0)->unk18E = 0x1C;
+        Text_SetLetterSpacing(self, 0);
+        Text_SetLineSpacing(self, 0);
+        self->unk188 = 0x20;
+        self->unk18A = 0x1C;
+        self->unk18C = 0x20;
+        self->unk18E = 0x1C;
     }
-    return arg0;
+    return self;
 }
 
 /* Frees a text with the letters of team names. */
-void *NameText_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
+void *NameText_Destroy(NameText *self, s32 arg1) {
+    if (self != 0) {
         void *p;
-        ((NameText *)arg0)->vtable = ((u8 *)lbl_1_data_63850);
-        p = ((NameText *)arg0)->unk184;
+        self->vtable = ((u8 *)lbl_1_data_63850);
+        p = self->unk184;
         if (p != 0) {
             if (p != 0) {
                 Memory_DeleteArray(p);
-                ((NameText *)arg0)->unk184 = 0;
+                self->unk184 = 0;
             }
         }
-        TextBase_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
+        TextBase_Destroy(self, 0);
+        if (arg1 > 0) Memory_Delete(self);
     }
-    return arg0;
+    return self;
 }
 typedef struct Hdr23E4EC { u32 magic; u32 size; u8 p8[4]; u16 w; u16 h; u16 sx; u16 sy; u8 p14[4]; void *verts; void *a; void *b; u8 p24[8]; } Hdr23E4EC;
 typedef struct Pair23E4EC { s32 n; void *p; } Pair23E4EC;
@@ -394,12 +394,12 @@ s32 NameText_SetBytes(TextSprite *arg0, u8 *arg1) {
 }
 #pragma pop
 /* Changes the colour of a name written with the game's letters. */
-void NameText_SetColor(void *arg0, s32 arg1) {
+void NameText_SetColor(NameText *self, s32 arg1) {
     s32 i;
 
-    ((NameText *)arg0)->unk194 = arg1;
-    for (i = 0; i < ((NameText *)arg0)->unk10A; i++) {
-        ((NameText *)arg0)->unk130[i * 0x1C + 0x19] = ((NameText *)arg0)->unk194;
+    self->unk194 = arg1;
+    for (i = 0; i < self->unk10A; i++) {
+        self->unk130[i * 0x1C + 0x19] = self->unk194;
     }
 }
 

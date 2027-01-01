@@ -63,7 +63,7 @@ typedef struct { u8 pad0[0x58]; s32 owner; s32 tbl[3]; s32 index; s32 cnt[3]; vo
 #pragma cplusplus on
 typedef void (SeqOwnerSt::*SeqOwnerStFn)();
 typedef struct SeqStepSt { SeqOwnerStFn fn; s32 unkC; } SeqStepSt;
-static inline void SeqStepSt_call(void *owner, SeqStepSt *step) { (((SeqOwnerSt *)owner)->*(step->fn))(); }
+static inline void SeqStepSt_call(SeqOwnerSt *self, SeqStepSt *step) { (self->*(step->fn))(); }
 #pragma cplusplus reset
 #define S23D38_SRC { 0, -1, 0 }
 #define S23D38_DST { S23D38_SRC, 0 }

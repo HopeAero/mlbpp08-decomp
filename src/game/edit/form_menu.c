@@ -84,7 +84,7 @@ void IdList_InitBlock(void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_91A8[];
 void *IdList_Free(void *, int);
-int IdList_Clear(void *);
+int IdList_Clear(IdList *);
 int fn_1_88310(int *);
 
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
@@ -769,19 +769,19 @@ int fn_1_88310(int* arg0) { return arg0[1]; }
 
 #pragma cplusplus on
 /* Empties a list of small numbers. */
-extern "C" int IdList_Clear(void *arg0) {
+extern "C" int IdList_Clear(IdList *self) {
     VCallObjA3C48 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VCallObjA3C48 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(VCallObjA3C48 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((IdList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((IdList *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((IdList *)arg0)->unk4 = 0;
-    ((IdList *)arg0)->unk8 = 1;
-    ((IdList *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -789,9 +789,10 @@ extern "C" int IdList_Clear(void *arg0) {
 extern void *lbl_1_data_91C0[];
 /* Prepares a block of a list of small numbers. */
 void IdList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_91C0);
-    ((IdList *)arg0)->unk8 = (s32)arg0;
-    ((IdList *)arg0)->unk4 = (s32)arg0;
+    IdList *self = (IdList *)arg0;
+    M2C_FIELD(self, void **, 0) = ((u32 *)lbl_1_data_91C0);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
 }
 
 #pragma cplusplus on

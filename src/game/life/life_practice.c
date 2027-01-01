@@ -14,8 +14,8 @@ extern s32 Life_CountHomeItems(void);
 extern u16 *Life_GetHomeItem(s32);
 extern void *Life_GetEquippedItem(s32);
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -70,7 +70,7 @@ extern const Unk2F238 gLifePitcherPractices[38];
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -393,7 +393,7 @@ public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void *v18(s32, s32);
 };
-static inline void *call4C854C(void *o) { return ((O4C854C *)o)->v18(0x19, 0); }
+static inline void *call4C854C(O4C854C *self) { return self->v18(0x19, 0); }
 #pragma cplusplus reset
 #pragma opt_lifetimes off
 #pragma fp_contract off

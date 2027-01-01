@@ -31,11 +31,11 @@ const u16 lbl_1_rodata_2B5C8[] = { 0, 0xFFFF };
 const u16 lbl_1_rodata_2B5CC[] = { 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 0xFFFF };
 typedef struct { u8 pad0; u8 a : 7; u8 b : 1; } Flag465058;
 #pragma cplusplus on
-inline void fn_1_4615B0_call(void *p) {
-    ((VObj4615B0 *)p)->vf10(0);
+inline void fn_1_4615B0_call(VObj4615B0 *self) {
+    self->vf10(0);
 }
-inline void VObj4615B0_vf10(void *p, int a) {
-    ((VObj4615B0 *)p)->vf10(a);
+inline void VObj4615B0_vf10(VObj4615B0 *self, int a) {
+    self->vf10(a);
 }
 struct VObj4647F4 {
     virtual void vf08();

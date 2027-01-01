@@ -61,8 +61,8 @@ extern s32 lbl_1_data_158288[4][17];
 /* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
 #define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
-static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
-static inline int fn670C34_v4C(void *o) { return ((VObj670C34 *)o)->vf4C(); }
+static inline int fn670C34_v3C(VObj670C34 *self) { return self->vf3C(); }
+static inline int fn670C34_v4C(VObj670C34 *self) { return self->vf4C(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
@@ -525,8 +525,8 @@ extern "C" void Screen_SetState(void *, int);
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 #pragma cplusplus on
-static inline void v40658E98(void *p, f32 a) { ((V658E98 *)p)->v40(a); }
-static inline void v44658E98(void *p, f32 a) { ((V658E98 *)p)->v44(a); }
+static inline void v40658E98(V658E98 *self, f32 a) { self->v40(a); }
+static inline void v44658E98(V658E98 *self, f32 a) { self->v44(a); }
 #pragma cplusplus reset
 #define A658 (*(void **)((u8 *)arg0 + 0x2C24))
 #define B658 (*(void **)((u8 *)arg0 + 0x2C28))
@@ -714,7 +714,7 @@ typedef void (Obj65FC00::*Obj65FC00Fn)();
 
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
+static inline s32 vt6601C0(V6601C0 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
 #pragma dont_inline off
@@ -748,8 +748,8 @@ extern s32 Input_IsDataPressed(void *);
 extern void Screen_SetState(void *, int);
 
 #pragma cplusplus on
-static inline void v08661980(void *p, s32 a) { ((V661980 *)p)->v08(a, 0); }
-static inline void vC0661980(void *p, s32 a) { ((W661980 *)p)->fC0(a, 0); }
+static inline void v08661980(V661980 *self, s32 a) { self->v08(a, 0); }
+static inline void vC0661980(W661980 *self, s32 a) { self->fC0(a, 0); }
 #pragma cplusplus reset
 #define G(n) v08661980(SeasonMessage_GetQueue(), n)
 
@@ -813,8 +813,8 @@ extern "C" void Pane_SetPos(void *, void *);
 void SeasonScreen_OpenHelpOverlay(void *);
 #define O664888 (*(void **)(arg0 + 0x2B98))
 #pragma cplusplus on
-static inline s32 v3C664888(void *o) { return ((V664888 *)o)->v3C(); }
-static inline s32 v4C664888(void *o) { return ((V664888 *)o)->v4C(); }
+static inline s32 v3C664888(V664888 *self) { return self->v3C(); }
+static inline s32 v4C664888(V664888 *self) { return self->v4C(); }
 
 #pragma cplusplus reset
 #undef O664888
@@ -899,7 +899,7 @@ struct V6662EC { s32 a[4]; } __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 #pragma cplusplus  on
-static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
+static inline void a66767C(VX66767C *self, s32 x) { self->v10(x); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -910,8 +910,8 @@ static inline void a66767C(void *o, s32 x) { ((VX66767C *)o)->v10(x); }
 #pragma dont_inline on
 
 #pragma cplusplus on
-static inline void v10667A08(void *p, s32 a) { ((V667A08 *)p)->v10(a); }
-static inline s32 v3C667A08(void *p) { return ((V667A08 *)p)->v3C(); }
+static inline void v10667A08(V667A08 *self, s32 a) { self->v10(a); }
+static inline s32 v3C667A08(V667A08 *self) { return self->v3C(); }
 #pragma cplusplus reset
 #define P(o) (*(void **)(arg0 + (o)))
 #define I(o) (*(s32 *)(arg0 + (o)))
@@ -1129,17 +1129,18 @@ inline Table66E354 *copyTable66E354(Table66E354 *dst, const Table66E354 *src) {
 #pragma optimize_for_size reset
 
 void *TradePlayerMenu_Create(void *arg0) {
-    SeasonScreen_Create(arg0);
-    ((TradePlayerMenu *)arg0)->vtable = ((u8 *)lbl_1_data_15BEF8);
-    ((TradePlayerMenu *)arg0)->unk2BA4 = -1;
-    ((TradePlayerMenu *)arg0)->unk2C00 = 0;
-    ((TradePlayerMenu *)arg0)->unk2C04 = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    ((TradePlayerMenu *)arg0)->unk2C0C = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC0) = 0;
-    memset((u8 *)arg0 + 0x2C10, 0, 0xB0);
-    memset((u8 *)arg0 + 0x2CC4, 0, 0xB0);
-    return arg0;
+    TradePlayerMenu *self = (TradePlayerMenu *)arg0;
+    SeasonScreen_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_15BEF8);
+    self->unk2BA4 = -1;
+    self->unk2C00 = 0;
+    self->unk2C04 = 0;
+    M2C_FIELD(self, s32 *, 0x2C08) = 0;
+    self->unk2C0C = 0;
+    M2C_FIELD(self, s32 *, 0x2CC0) = 0;
+    memset((u8 *)self + 0x2C10, 0, 0xB0);
+    memset((u8 *)self + 0x2CC4, 0, 0xB0);
+    return self;
 }
 
 void* TradePlayerMenu_Destroy(void* arg0, int arg1) {
@@ -1223,7 +1224,7 @@ extern "C" void TradePlayerMenu_Update(Ptmf655A20 *arg0) {
 
 #pragma cplusplus reset
 
-void TradePlayerMenu_SelectPlayer(u8 *);
+void TradePlayerMenu_SelectPlayer(TradePlayerMenu *);
 __declspec(section ".rodata") static Unk55CDA8 lbl_1_rodata_40B7C[1] = { { 0, -1, (s32)TradePlayerMenu_SelectPlayer } };
 void TradePlayerMenu_SetStep(void *, s32);
 void TradePlayerMenu_InstallStepMethod(void *, void *);
@@ -1243,26 +1244,26 @@ void TradePlayerMenu_InstallStepMethod(void *__restrict arg0, void *__restrict a
 }
 
 #pragma dont_inline off
-void TradePlayerMenu_SelectPlayer(u8 *arg0) {
-    s32 row = (s32)ScrollListBase_GetIndex(((TradePlayerMenu *)arg0)->unk2C08);
-    u16 id = *(u16 *)(arg0 + row * 2 + 0x2BA8);
-    fn670C34_v4C(((TradePlayerMenu *)arg0)->unk2C08);
-    if (fn670C34_v4C(((TradePlayerMenu *)arg0)->unk2C08) == 1) {
-        SeasonPlayerCard_ShowById(((TradePlayerMenu *)arg0)->unk2CC0, id);
-    } else if (fn670C34_v3C(((TradePlayerMenu *)arg0)->unk2C08) == 0) {
+void TradePlayerMenu_SelectPlayer(TradePlayerMenu *self) {
+    s32 row = (s32)ScrollListBase_GetIndex(self->unk2C08);
+    u16 id = *(u16 *)((u8 *)self + row * 2 + 0x2BA8);
+    fn670C34_v4C(self->unk2C08);
+    if (fn670C34_v4C(self->unk2C08) == 1) {
+        SeasonPlayerCard_ShowById(self->unk2CC0, id);
+    } else if (fn670C34_v3C(self->unk2C08) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            if (PlayerNameCard_IsMarkVisible(*(void **)(arg0 + row * 4 + 0x2C10)) != 0) {
+            if (PlayerNameCard_IsMarkVisible(*(void **)((u8 *)self + row * 4 + 0x2C10)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonTradeState_SetSelectedPlayer(SeasonTradeState_Get(), id);
-                SeasonScreen_FinishWithSound(arg0, 1, 1);
+                SeasonScreen_FinishWithSound((u8 *)self, 1, 1);
             }
         } else if (Input_IsCancelPressed(0) != 0) {
-            SeasonScreen_FinishWithSound(arg0, 0, 1);
+            SeasonScreen_FinishWithSound((u8 *)self, 0, 1);
         } else if (Input_IsDataPressed(0) != 0) {
-            PlayerCard_ShowById(arg0, id);
+            PlayerCard_ShowById((u8 *)self, id);
         } else if (Input_IsHelpPressed() != 0) {
-            SeasonScreen_OpenHelpOverlay(arg0);
+            SeasonScreen_OpenHelpOverlay((u8 *)self);
         }
     }
 }

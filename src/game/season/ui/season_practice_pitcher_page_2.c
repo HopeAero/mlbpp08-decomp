@@ -144,7 +144,7 @@ void SeasonPracticePitcherPage_BuildPlate(u8 *arg0);
 #pragma cplusplus on
 class V6B5724 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 #pragma dont_inline off
-static inline void Show6B5724(void *p, s32 on) { ((V6B5724 *)p)->v10(on); }
+static inline void Show6B5724(V6B5724 *self, s32 on) { self->v10(on); }
 #pragma dont_inline reset
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec6B5724;
@@ -264,12 +264,13 @@ extern "C" void SeasonPracticePitchRow_ShowPitch(void *, u8, void *);
 #pragma opt_loop_invariants off
 #pragma use_lmw_stmw on
 extern "C" void SeasonPracticePitcherPage_ShowPitches(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    S6B5C2C *self = (S6B5C2C *)arg0;
     u32 *p;
     s32 i;
     s32 count;
     u32 *q;
     s32 k;
-    p = ((S6B5C2C *)arg0)->objs;
+    p = self->objs;
     for (i = 0; i < 6; i++) {
         ((V6B5C2C *)SeasonPracticePitchRowHolder_Access(p))->v10(0);
         p++;
@@ -280,7 +281,7 @@ extern "C" void SeasonPracticePitcherPage_ShowPitches(void *arg0, void *arg1, s3
         if (PitchSlot_HasPitch(id, arg1) != 0) {
             count++;
             if (count > arg2) {
-                q = &((S6B5C2C *)arg0)->objs[count - 1 - arg2];
+                q = &self->objs[count - 1 - arg2];
                 SeasonPracticePitchRow_ShowPitch(SeasonPracticePitchRowHolder_Access(q), id, arg1);
                 ((V6B5C2C *)SeasonPracticePitchRowHolder_Access(q))->v10(1);
                 if (count >= arg3) break;

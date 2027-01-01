@@ -452,8 +452,9 @@ void *FaderNotes_CreateEntry(void *arg0, const Pair14D58 arg1) {
 
 /* Copies a noted opacity: which piece and how much. */
 void FaderNotes_CopyEntry(void *__restrict arg0, void *__restrict arg1) {
-    ((Pair14E3C *)arg0)->a = ((Pair14E3C *)arg1)->a;
-    ((Pair14E3C *)arg0)->b = ((Pair14E3C *)arg1)->b;
+    Pair14E3C *self = (Pair14E3C *)arg0;
+    self->a = ((Pair14E3C *)arg1)->a;
+    self->b = ((Pair14E3C *)arg1)->b;
 }
 
 #pragma cplusplus on
@@ -505,14 +506,14 @@ void *FaderList_CreateEntry(void *arg0, const Pair14D58 arg1) {
 int Fader_UpdateTo(void *arg0);
 int Fader_UpdateBetween(void *arg0);
 /* One frame of the appearing or fading; tells when it ends. */
-int Fader_Update(void *arg0) {
+int Fader_Update(Fader *self) {
     int result = 0;
-    switch (((Fader *)arg0)->unk4) {
+    switch (self->unk4) {
     case 0:
-        result = Fader_UpdateTo(arg0);
+        result = Fader_UpdateTo(self);
         break;
     case 1:
-        result = Fader_UpdateBetween(arg0);
+        result = Fader_UpdateBetween(self);
         break;
     }
     return result;

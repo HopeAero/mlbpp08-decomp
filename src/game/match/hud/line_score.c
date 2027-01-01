@@ -811,15 +811,16 @@ extern "C" void LineScore_Refresh(Board_19B1EC *self) {
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 #pragma fp_contract off
 extern "C" void LineScore_SetInningNumber(u8 *arg0, s32 arg1, u32 arg2) {
+    LineScore *self = (LineScore *)arg0;
     u16 value = (arg2 > 99) ? 99 : arg2;
 
-    NumberText_SetValue(*(void **)(arg0 + arg1 * 4 + 0x324), value, 1, 0);
+    NumberText_SetValue(*(void **)((u8 *)self + arg1 * 4 + 0x324), value, 1, 0);
     if (value < 10) {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk534 + ((LineScore *)arg0)->unk544 * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk53C);
+        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk534 + self->unk544 * (f32)arg1);
+        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk53C);
     } else {
-        Pane_SetX(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk538 + ((LineScore *)arg0)->unk548 * (f32)arg1);
-        Pane_SetY(*(void **)(arg0 + arg1 * 4 + 0x324), ((LineScore *)arg0)->unk540);
+        Pane_SetX(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk538 + self->unk548 * (f32)arg1);
+        Pane_SetY(*(void **)((u8 *)self + arg1 * 4 + 0x324), self->unk540);
     }
 }
 #pragma cplusplus on

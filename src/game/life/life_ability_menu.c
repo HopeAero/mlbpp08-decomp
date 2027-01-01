@@ -533,12 +533,12 @@ void LifeAbilityMenu_RequestFiles(void *arg0) {
 }
 
 /* Builds the screen of abilities for the present player. */
-void LifeAbilityMenu_BuildStep(void *arg0) {
-    SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xF7D, background_40D8E8);
-    ((LifeAbilityMenu *)arg0)->unk2BA0 = Life_GetPlayerRecord();
-    LifeAbilityMenu_Build((Scene_40D8E8 *)arg0);
-    Screen_SetState(arg0, 5);
+void LifeAbilityMenu_BuildStep(LifeAbilityMenu *self) {
+    SeasonScreen_Build(self);
+    Screen_AddTitle(self, 0xF7D, background_40D8E8);
+    self->unk2BA0 = Life_GetPlayerRecord();
+    LifeAbilityMenu_Build((Scene_40D8E8 *)self);
+    Screen_SetState(self, 5);
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw on

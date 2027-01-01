@@ -1355,14 +1355,15 @@ extern "C" void Stadium_SetCrowdLevel(void *self, s32 state) {
 
 /* Makes it rain in the stadium as hard as asked; one that cannot have rain closes its roof. */
 extern "C" s32 Stadium_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *p = *(void **)((u8 *)arg0 + 0x6AC);
+    VObj6E8250 *self = (VObj6E8250 *)arg0;
+    void *p = *(void **)((u8 *)self + 0x6AC);
     if (p != 0) {
         Rain_Set(p);
         return 1;
     }
-    if (arg3 != 0 && *((u8 *)arg0 + 0x5D0) == 0 && p == 0) {
-        ((VObj6E8250 *)arg0)->vA0();
-        ((VObj6E8250 *)arg0)->vA4(1);
+    if (arg3 != 0 && *((u8 *)self + 0x5D0) == 0 && p == 0) {
+        self->vA0();
+        self->vA4(1);
     }
     return 0;
 }

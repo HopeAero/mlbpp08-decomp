@@ -23,7 +23,7 @@ typedef void (*MenuCallback)(void);
 typedef struct { u8 pad[0xD8]; u8 items[4]; } Items1EE9F0;
 extern u8 lbl_1_bss_BA58[];
 #pragma cplusplus on
-extern "C" void SuccessItemMenu_AskDiscard(u8 *);
+extern "C" void SuccessItemMenu_AskDiscard(SuccessItemMenu *);
 #pragma cplusplus reset
 extern ItemData5EB70 gSuccessItemTable[];
 
@@ -315,7 +315,7 @@ extern s32 SuccessItem_IsPresent(void *, s32);
 extern void SuccessItemMenu_StartIconJump(void *);
 extern void SuccessItemMenu_ShowMessage(void *, s32);
 
-extern void SuccessItemMenu_AskDiscard(u8 *);
+extern void SuccessItemMenu_AskDiscard(SuccessItemMenu *);
 
 /* Checks whether an item can be used now, without using it. */
 s32 SuccessItem_TestUse(void *arg0, s32 arg1);
@@ -324,9 +324,9 @@ s32 SuccessItem_TestUse(void *arg0, s32 arg1);
 s32 SuccessItem_IsPresent(void *arg0, s32 arg1);
 
 #pragma cplusplus on
-extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0);
+extern "C" void SuccessItemMenu_BuildMessage(SuccessItemMenu *);
 extern "C" void SuccessItemMenu_Refresh(void *p);
-extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0);
+extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -509,8 +509,9 @@ extern s16 lbl_1_data_505F8[];
 extern s32 lbl_1_data_505D0[];
 /* Draws one picture at a place of the bag. */
 extern "C" void SuccessItemMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
-    ((SuccessItemMenu *)arg0)->unkCC = ((SuccessItemMenu *)arg0)->unkCC | (1 << arg1);
+    SuccessItemMenu *self = (SuccessItemMenu *)arg0;
+    SurfBuilder_AddGroupAt((void *)(*(s32 *)((u8 *)self + 0x6C + arg1 * 4)), 0xEF5, lbl_1_data_505D0[arg2], lbl_1_data_505F8[arg3 * 2], lbl_1_data_505F8[arg3 * 2 + 1]);
+    self->unkCC = self->unkCC | (1 << arg1);
 }
 
 #pragma cplusplus reset
@@ -644,65 +645,65 @@ extern "C" void SuccessItemMenu_DrawDescription(void *arg0) {
 
 #pragma cplusplus on
 /* Draws the cursor of the bag screen. */
-extern "C" void SuccessItemMenu_DrawCursor(u8 *arg0) {
+extern "C" void SuccessItemMenu_DrawCursor(SuccessItemMenu *self) {
     s32 flag = 0;
-    if ((arg0 + (s8)((SuccessItemMenu *)arg0)->unk40)[0xD8] != 0) {
+    if (((u8 *)self + (s8)self->unk40)[0xD8] != 0) {
         Obj1F01B0 *obj;
         s32 idx;
-        if ((s8)((SuccessItemMenu *)arg0)->unkE4 != 0 || ((SuccessItemMenu *)arg0)->unkEC != 0) {
-            ((SuccessItemMenu *)arg0)->unk42 = 1;
+        if ((s8)self->unkE4 != 0 || self->unkEC != 0) {
+            self->unk42 = 1;
         }
-        obj = *(Obj1F01B0 **)(arg0 + 0x38);
+        obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
         if (obj != 0) {
             delete obj;
-            *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+            *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
         }
-        ((SuccessItemMenu *)arg0)->surfBuilder38 = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(((SuccessItemMenu *)arg0)->surfBuilder38, 0xEF5, lbl_1_data_505D0[(s8)((SuccessItemMenu *)arg0)->unk42]);
-        Picture_SetData(((SuccessItemMenu *)arg0)->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x38)), 1)));
-        idx = (s8)((SuccessItemMenu *)arg0)->unk40 * 2;
-        Pane_SetPosXY(((SuccessItemMenu *)arg0)->unk3C, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
+        self->surfBuilder38 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(self->surfBuilder38, 0xEF5, lbl_1_data_505D0[(s8)self->unk42]);
+        Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
+        idx = (s8)self->unk40 * 2;
+        Pane_SetPosXY(self->unk3C, (f32)lbl_1_data_505F8[idx], (f32)lbl_1_data_505F8[idx + 1]);
         flag = 1;
     }
-    (*(Obj1EBD04 **)(arg0 + 0x3C))->vf10(flag);
+    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(flag);
 }
 
 #pragma cplusplus on
 /* Builds the hidden window that asks whether to discard. */
-extern "C" void SuccessItemMenu_BuildDiscardWindow(u8 *arg0) {
+extern "C" void SuccessItemMenu_BuildDiscardWindow(SuccessItemMenu *self) {
     s32 mgr;
 
-    ((SuccessItemMenu *)arg0)->emptyA0 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
-    ((SuccessItemMenu *)arg0)->surfBuilder9C = SurfBuilder_Create(0x40);
+    self->emptyA0 = Picture_AddEmpty(self->unk84);
+    self->surfBuilder9C = SurfBuilder_Create(0x40);
     mgr = (s32)SuccessStage_Get();
     if (mgr != 0) {
-        SuccessWindow_SetHelpBox((void *)mgr, ((SuccessItemMenu *)arg0)->emptyA0, ((SuccessItemMenu *)arg0)->surfBuilder9C, 0, 0xE, 5);
+        SuccessWindow_SetHelpBox((void *)mgr, self->emptyA0, self->surfBuilder9C, 0, 0xE, 5);
     }
-    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyA0)->vf10(0);
-    ((SuccessItemMenu *)arg0)->textAC = SuccessWindow_CreateText(((SuccessItemMenu *)arg0)->emptyA0, 0x1A, 0x1A, 0);
-    ((SuccessItemMenu *)arg0)->unkE8 = 0;
-    ((SuccessItemMenu *)arg0)->unkEB = 0;
-    ((SuccessItemMenu *)arg0)->unkEA = 0;
-    ((SuccessItemMenu *)arg0)->surfBuilderC4 = SurfBuilder_Create(0x40);
-    ((SuccessItemMenu *)arg0)->emptyC8 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
-    SurfBuilder_AddFromFile(((SuccessItemMenu *)arg0)->surfBuilderC4, 0xEF5, 0x4000C704);
-    Picture_SetData(((SuccessItemMenu *)arg0)->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0xC4)), 1)));
-    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyC8)->vf10(0);
-    ((SuccessItemMenu *)arg0)->unkE4 = 0;
+    ((Obj1EBD04 *)self->emptyA0)->vf10(0);
+    self->textAC = SuccessWindow_CreateText(self->emptyA0, 0x1A, 0x1A, 0);
+    self->unkE8 = 0;
+    self->unkEB = 0;
+    self->unkEA = 0;
+    self->surfBuilderC4 = SurfBuilder_Create(0x40);
+    self->emptyC8 = Picture_AddEmpty(self->unk84);
+    SurfBuilder_AddFromFile(self->surfBuilderC4, 0xEF5, 0x4000C704);
+    Picture_SetData(self->emptyC8, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0xC4)), 1)));
+    ((Obj1EBD04 *)self->emptyC8)->vf10(0);
+    self->unkE4 = 0;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 /* Asks whether to throw away the item. */
-extern "C" void SuccessItemMenu_AskDiscard(u8 *arg0) {
-    ((SuccessItemMenu *)arg0)->unkE4 = 1;
-    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyA0)->vf10(1);
-    SuccessWindow_ShowText(((SuccessItemMenu *)arg0)->textAC, lbl_1_data_50648, 0x2E, 0x16);
-    ((SuccessItemMenu *)arg0)->unkE6 = -0x50;
-    SuccessItemMenu_PlaceDiscardWindow(arg0);
-    ((SuccessItemMenu *)arg0)->unkE8 = 0;
-    arg0[0xE9] = 0;
+extern "C" void SuccessItemMenu_AskDiscard(SuccessItemMenu *self) {
+    self->unkE4 = 1;
+    ((Obj1EBD04 *)self->emptyA0)->vf10(1);
+    SuccessWindow_ShowText(self->textAC, lbl_1_data_50648, 0x2E, 0x16);
+    self->unkE6 = -0x50;
+    SuccessItemMenu_PlaceDiscardWindow((u8 *)self);
+    self->unkE8 = 0;
+    ((u8 *)self)[0xE9] = 0;
 }
 
 #pragma cplusplus on
@@ -804,24 +805,25 @@ extern "C" void SuccessItemMenu_DrawDescription(void *);
 extern "C" void SuccessItemMenu_PlaceDiscardWindow(void *);
 /* Shows or hides the mark on yes or no in the discard question. */
 extern "C" void SuccessItemMenu_BlinkDiscardChoice(u8 *arg0) {
+    SuccessItemMenu *self = (SuccessItemMenu *)arg0;
     s32 on;
-    if ((s8)((SuccessItemMenu *)arg0)->unkE8 != 0 && *(s8 *)(arg0 + 0xEB) != 0) {
-        Pane_SetPosXY(((SuccessItemMenu *)arg0)->emptyC8, (f32)(((SuccessItemMenu *)arg0)->unkE9 * 0x47 + 0x116), 17.0f);
+    if ((s8)self->unkE8 != 0 && *(s8 *)((u8 *)self + 0xEB) != 0) {
+        Pane_SetPosXY(self->emptyC8, (f32)(self->unkE9 * 0x47 + 0x116), 17.0f);
         on = 1;
     } else {
         on = 0;
     }
-    ((Obj1EBD04 *)((SuccessItemMenu *)arg0)->emptyC8)->vf10(on);
+    ((Obj1EBD04 *)self->emptyC8)->vf10(on);
 }
 #pragma cplusplus reset
 
 /* Builds the hidden message that tells what an item did. */
-extern "C" void SuccessItemMenu_BuildMessage(u8 *arg0) {
-    ((SuccessItemMenu *)arg0)->emptyA8 = Picture_AddEmpty(((SuccessItemMenu *)arg0)->unk84);
-    ((SuccessItemMenu *)arg0)->textB0 = SuccessWindow_CreateText(((SuccessItemMenu *)arg0)->unk84, 0x2E, 0x17, 0);
-    arg0[0xEC] = 0;
-    ((SuccessItemMenu *)arg0)->unkEE = 0x200;
-    SuccessItemMenu_PlaceMessage(arg0);
+extern "C" void SuccessItemMenu_BuildMessage(SuccessItemMenu *self) {
+    self->emptyA8 = Picture_AddEmpty(self->unk84);
+    self->textB0 = SuccessWindow_CreateText(self->unk84, 0x2E, 0x17, 0);
+    ((u8 *)self)[0xEC] = 0;
+    self->unkEE = 0x200;
+    SuccessItemMenu_PlaceMessage((u8 *)self);
 }
 
 #pragma cplusplus on
@@ -978,24 +980,24 @@ void SuccessBlinkWindow_SetState(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = a
 
 #pragma cplusplus on
 /* Creates the cursor of the screen at a choice. */
-extern "C" void SuccessBlinkWindow_CreateCursor(void *arg0, void *arg1, u8 arg2) {
-    *(u8 *)((char *)arg0 + 0x3C) = arg2;
-    *(u8 *)((char *)arg0 + 0x3E) = 0;
-    *(u8 *)((char *)arg0 + 0x3D) = 0;
-    *(void **)((char *)arg0 + 0x38) = Picture_AddEmpty(arg1);
-    ((Obj1EF804 *)arg0)->vf24();
+extern "C" void SuccessBlinkWindow_CreateCursor(Obj1EF804 *self, void *arg1, u8 arg2) {
+    *(u8 *)((char *)self + 0x3C) = arg2;
+    *(u8 *)((char *)self + 0x3E) = 0;
+    *(u8 *)((char *)self + 0x3D) = 0;
+    *(void **)((char *)self + 0x38) = Picture_AddEmpty(arg1);
+    self->vf24();
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 /* Makes the cursor blink every nine frames. */
-extern "C" void SuccessBlinkWindow_BlinkCursor(void *arg0) {
-    u8 *p = (u8 *)arg0;
+extern "C" void SuccessBlinkWindow_BlinkCursor(Obj1EF804 *self) {
+    u8 *p = (u8 *)self;
     p[0x3D]++;
     if ((s8)p[0x3D] < 9) return;
     p[0x3D] = 0;
     p[0x3E] ^= 1;
-    ((Obj1EF804 *)arg0)->vf24();
+    self->vf24();
 }
 
 extern "C" void fn_1_1EF9B0(void) {

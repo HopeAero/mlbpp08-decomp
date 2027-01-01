@@ -185,9 +185,9 @@ void (TextWindow_StepStart)();
 
 #pragma cplusplus on
 #pragma dont_inline off
-static inline s32 F28_280318(void *o, s32 *a) { return ((V280318 *)o)->f28(a); }
-static inline s32 F2C_280318(void *o, s32 *a, u16 b) { return ((V280318 *)o)->f2C(a, b); }
-static inline void F30_280318(void *o) { ((V280318 *)o)->f30(); }
+static inline s32 F28_280318(V280318 *self, s32 *a) { return self->f28(a); }
+static inline s32 F2C_280318(V280318 *self, s32 *a, u16 b) { return self->f2C(a, b); }
+static inline void F30_280318(V280318 *self) { self->f30(); }
 #pragma cplusplus reset
 
 #pragma dont_inline reset
@@ -365,31 +365,31 @@ extern "C" void *YesNoWindow_Add(void *arg0, void *arg1, void *arg2, void *arg3,
 #pragma opt_optimizecontrolflow off
 typedef struct V28295C { f32 x, y, z, w; } __attribute__((aligned(16))) V28295C;
 /* One frame of the window: keeps the pointer beside yes or no. */
-void YesNoWindow_Update(u8 *p) {
+void YesNoWindow_Update(YesNoWindow *self) {
     extern void MessageWindow_Update(u8 *);
     extern void ButtonIcon_GetSize(void *, V28295C *);
     extern void Pane_SetPos(void *, void *);
     V28295C o;
     V28295C v;
     f32 *src;
-    MessageWindow_Update(p);
+    MessageWindow_Update((u8 *)self);
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
     o.x = o.y = o.z = 0.0f;
     o.w = 1.0f;
-    ButtonIcon_GetSize(((YesNoWindow *)p)->unk550, &o);
-    switch (((YesNoWindow *)p)->unkDC) {
+    ButtonIcon_GetSize(self->unk550, &o);
+    switch (self->unkDC) {
     case 0:
-        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk554);
-        else src = Pane_GetPos(((YesNoWindow *)p)->unk558);
+        if (self->unk582 != 0) src = Pane_GetPos(self->unk554);
+        else src = Pane_GetPos(self->unk558);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
         v.w = src[3];
         break;
     case 1:
-        if (((YesNoWindow *)p)->unk582 != 0) src = Pane_GetPos(((YesNoWindow *)p)->unk55C);
-        else src = Pane_GetPos(((YesNoWindow *)p)->unk560);
+        if (self->unk582 != 0) src = Pane_GetPos(self->unk55C);
+        else src = Pane_GetPos(self->unk560);
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
@@ -398,10 +398,10 @@ void YesNoWindow_Update(u8 *p) {
     default:
         return;
     }
-    v.x += -o.x + ((YesNoWindow *)p)->unk570;
-    v.y += ((YesNoWindow *)p)->unk574;
-    Vec_AddSelf(&v, Pane_GetPos(p + 0x470));
-    Pane_SetPos(((YesNoWindow *)p)->unk550, &v);
+    v.x += -o.x + self->unk570;
+    v.y += self->unk574;
+    Vec_AddSelf(&v, Pane_GetPos((u8 *)self + 0x470));
+    Pane_SetPos(self->unk550, &v);
 }
 #pragma opt_optimizecontrolflow reset
 
@@ -434,23 +434,24 @@ void YesNoWindow_SetText(void *arg0, void *arg1_, s32 arg2, s32 arg3, s32 arg4) 
 void MessageWindow_Open(void *);
 /* Opens the window with its first answer pointed at. */
 void YesNoWindow_Open(void *arg0, s32 arg1, s32 arg2) {
+    YesNoWindow *self = (YesNoWindow *)arg0;
     void *p;
-    MessageWindow_Open(arg0);
-    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_Open(self);
+    self->unk582 = self->unk583;
+    p = self->unk550;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    ((YesNoWindow *)arg0)->unk580 = 0;
+    self->unk580 = 0;
 }
 
 void MessageWindow_OpenQuietly(void *);
 /* Opens the window without the sounds of accepting or going back when it closes. */
-void YesNoWindow_OpenQuietly(void *arg0) {
+void YesNoWindow_OpenQuietly(YesNoWindow *self) {
     void *p;
-    MessageWindow_OpenQuietly(arg0);
-    ((YesNoWindow *)arg0)->unk582 = ((YesNoWindow *)arg0)->unk583;
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_OpenQuietly(self);
+    self->unk582 = self->unk583;
+    p = self->unk550;
     M2C_FIELD(p, u8 *, 0x1EC) = 1;
-    ((YesNoWindow *)arg0)->unk580 = 0;
+    self->unk580 = 0;
 }
 #pragma ppc_iro_level 0
 #define ABS282C0C(x) ((x) >= 0 ? (x) : -(x))
@@ -550,30 +551,30 @@ extern "C" void YesNoWindow_ReadButtons(Unk282E18 *self) {
 #pragma cplusplus reset
 
 /* Keeps the answer pointed at and closes the window. */
-void YesNoWindow_Accept(void *arg0) {
+void YesNoWindow_Accept(YesNoWindow *self) {
     void MessageWindow_Accept(void *);
     void *p;
-    MessageWindow_Accept(arg0);
-    *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-    p = ((YesNoWindow *)arg0)->unk550;
+    MessageWindow_Accept(self);
+    *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+    p = self->unk550;
     *((u8 *)p + 0x1EC) = 0;
     ButtonIcon_SetFrame(p, 0);
 }
 
 /* Goes to no first, and the second time closes the window with it. */
-void YesNoWindow_Cancel(void *arg0) {
+void YesNoWindow_Cancel(YesNoWindow *self) {
     void MessageWindow_Cancel(void *);
     void *p;
-    if (*((u8 *)arg0 + 0x582) != 0 && ((YesNoWindow *)arg0)->unk468 == 0) {
-        *((s8 *)arg0 + 0x582) = !*((const u8 *)arg0 + 0x582);
+    if (*((u8 *)self + 0x582) != 0 && self->unk468 == 0) {
+        *((s8 *)self + 0x582) = !*((const u8 *)self + 0x582);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else {
-        MessageWindow_Cancel(arg0);
-        *((u8 *)arg0 + 0x581) = *((u8 *)arg0 + 0x582);
-        p = ((YesNoWindow *)arg0)->unk550;
+        MessageWindow_Cancel(self);
+        *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+        p = self->unk550;
         *((u8 *)p + 0x1EC) = 0;
         ButtonIcon_SetFrame(p, 0);
-        *((u8 *)arg0 + 0x580) = 1;
+        *((u8 *)self + 0x580) = 1;
     }
 }
 #pragma cplusplus on

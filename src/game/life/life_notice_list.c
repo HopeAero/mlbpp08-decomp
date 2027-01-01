@@ -89,9 +89,9 @@ void LifeDayAdvance_Setup(void *arg0) {
 }
 
 /* Makes the two helpers of the change of day: trades of the clubs and news of the draft. */
-void LifeDayAdvance_CreateParts(void *arg0) {
-    ((LifeDayAdvance *)arg0)->lifeRosterWork = LifeRosterWork_New();
-    ((LifeDayAdvance *)arg0)->lifeDraftNews = LifeDraftNews_New(arg0);
+void LifeDayAdvance_CreateParts(LifeDayAdvance *self) {
+    self->lifeRosterWork = LifeRosterWork_New();
+    self->lifeDraftNews = LifeDraftNews_New(self);
 }
 
 /* Runs one frame of the change of day. */

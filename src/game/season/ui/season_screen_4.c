@@ -763,16 +763,17 @@ void *Screen_GetFader(void *arg0) {
 extern "C" void SeasonScreen_SetHelpOverlayStep(void *arg0, s32 arg1);
 /* Starts closing the help overlay and restores the background. */
 extern "C" void SeasonScreen_CloseHelpOverlay(u8 *arg0) {
-    if (((V577EF8S *)arg0)->vfE8() != 0) {
+    V577EF8S *self = (V577EF8S *)arg0;
+    if (self->vfE8() != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
-        arg0[0x2B89] = 1;
-        ScreenShade_Fade(*(void **)(arg0 + 0x2B90), 8, lbl_1_data_14AFC0, 0.0f);
-        ((V577EF8 *)Screen_GetFader(arg0))->vf24();
-        ((V577EF8 *)Screen_GetFader(arg0))->vf18(SeasonHelpWindow_GetNode(*(void **)(arg0 + 0x2B94)));
-        ((V577EF8 *)Screen_GetFader(arg0))->vf14(1.0f);
-        ((V577EF8 *)Screen_GetFader(arg0))->vf0C(5, 0.0f);
-        SeasonScreen_SetHelpOverlayStep(arg0, 1);
-        ((V577EF8S *)arg0)->vfE0();
+        ((u8 *)self)[0x2B89] = 1;
+        ScreenShade_Fade(*(void **)((u8 *)self + 0x2B90), 8, lbl_1_data_14AFC0, 0.0f);
+        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf24();
+        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf18(SeasonHelpWindow_GetNode(*(void **)((u8 *)self + 0x2B94)));
+        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf14(1.0f);
+        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf0C(5, 0.0f);
+        SeasonScreen_SetHelpOverlayStep((u8 *)self, 1);
+        self->vfE0();
     }
 }
 #pragma dont_inline reset

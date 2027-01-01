@@ -289,9 +289,9 @@ s32 Input_IsLeftPressed(s32);
 s32 ListCursor_MoveLeft(void *);
 s32 ListCursor_MoveRight(void *);
 #pragma cplusplus  on
-static inline s32 a26FA7C(void *o) { return ((V26FA7C *)o)->v13(); }
-static inline s32 b26FA7C(void *o, s32 x) { return ((V26FA7C *)o)->v44(x); }
-static inline s32 c26FA7C(void *o) { return ((V26FA7C *)o)->v45(); }
+static inline s32 a26FA7C(V26FA7C *self) { return self->v13(); }
+static inline s32 b26FA7C(V26FA7C *self, s32 x) { return self->v44(x); }
+static inline s32 c26FA7C(V26FA7C *self) { return self->v45(); }
 #pragma cplusplus reset
 #pragma inline_depth(8)
 #pragma dont_inline off
@@ -495,22 +495,22 @@ void VoicePlayerMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 3);
 }
 
-void VoicePlayerMenu_Build(void *arg0) {
+void VoicePlayerMenu_Build(VoicePlayerMenu *self) {
     void *p;
-    MenuScreen_Build(arg0);
-    p = ((VoicePlayerMenu *)arg0)->unk2938;
+    MenuScreen_Build(self);
+    p = self->unk2938;
     if (p != 0) {
-        Screen_AttachNode(fn_1_CC724(arg0), p);
+        Screen_AttachNode(fn_1_CC724(self), p);
     }
-    Screen_AddHelpItem(arg0, 0);
-    Screen_AddHelpItem(arg0, 1);
-    Screen_AddHelpButton(arg0, 0xF, 4);
-    Screen_AddHelpButtonPicture(arg0, 4, 0);
-    Screen_AddHelpLabel(arg0, 5, 0xBD1, lbl_1_data_65D90);
-    VoicePlayerMenu_BuildPanels(arg0);
-    VoicePlayerMenu_DrawVoice(arg0);
-    VoicePlayerMenu_RefreshCursor(arg0);
-    Screen_SetState(arg0, 5);
+    Screen_AddHelpItem(self, 0);
+    Screen_AddHelpItem(self, 1);
+    Screen_AddHelpButton(self, 0xF, 4);
+    Screen_AddHelpButtonPicture(self, 4, 0);
+    Screen_AddHelpLabel(self, 5, 0xBD1, lbl_1_data_65D90);
+    VoicePlayerMenu_BuildPanels(self);
+    VoicePlayerMenu_DrawVoice(self);
+    VoicePlayerMenu_RefreshCursor(self);
+    Screen_SetState(self, 5);
 }
 
 #pragma pop
@@ -636,13 +636,13 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
 }
 #pragma cplusplus reset
 
-s32 VoicePlayerMenu_SelectOption(void *arg0) {
-    switch (ListCursor_GetIndex((char *)arg0 + 0x2940)) {
+s32 VoicePlayerMenu_SelectOption(VoicePlayerMenu *self) {
+    switch (ListCursor_GetIndex((char *)self + 0x2940)) {
     case 0:
-        ((VoicePlayerMenu *)arg0)->unk31D0 = 2;
+        self->unk31D0 = 2;
         break;
     case 1:
-        ((VoicePlayerMenu *)arg0)->unk31D0 = 3;
+        self->unk31D0 = 3;
         break;
     }
     return 1;
@@ -825,20 +825,21 @@ __declspec(section ".rodata") u16 lbl_1_rodata_22158[2] = { 0xFFFF, 0xFFFF };
 __declspec(section ".rodata") struct S4 lbl_1_rodata_22160 = { 1, 2, 10, 3 };
 
 void VoicePlayerMenu_ShowHelp(u8 *arg0, s32 arg1) {
+    VoicePlayerMenu *self = (VoicePlayerMenu *)arg0;
     struct U2 { u16 a; u16 b; };
     struct U2 a;
     struct S4 b;
     u16 *src;
-    switch (((VoicePlayerMenu *)arg0)->unk3400) {
+    switch (self->unk3400) {
     case 0:
         src = lbl_1_rodata_22158;
         a.a = *src++;
         a.b = *src;
-        HelpBox_SetText(((VoicePlayerMenu *)arg0)->unk2BB8, &a);
+        HelpBox_SetText(self->unk2BB8, &a);
         break;
     case 1:
         b = lbl_1_rodata_22160;
-        HelpBox_SetText(((VoicePlayerMenu *)arg0)->unk2BB8, VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
+        HelpBox_SetText(self->unk2BB8, VoiceMenu_GetHelpText(((s32 *)&b)[arg1]));
         break;
     }
 }
@@ -908,12 +909,12 @@ s32 VoiceMenu_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
-void VoiceMenu_Update(void *arg0) {
+void VoiceMenu_Update(VoiceMenu *self) {
     void VoiceMenu_RunStep(void *);
-    if (((VoiceMenu *)arg0)->unk50 == 0) {
+    if (self->unk50 == 0) {
         return;
     }
-    VoiceMenu_RunStep(arg0);
+    VoiceMenu_RunStep(self);
 }
 
 void VoiceMenu_Open(void *arg0, void *arg1_) {
@@ -922,11 +923,12 @@ void VoiceMenu_Open(void *arg0, void *arg1_) {
 }
 
 void VoiceMenu_OpenWithDefault(void *arg0, s32 arg1, s32 arg2) {
-    ((VoiceMenu *)arg0)->unk48 = arg1;
-    ((VoiceMenu *)arg0)->unk4C = arg2;
-    ((VoiceMenu *)arg0)->unk50 = 1;
-    ((VoiceMenu *)arg0)->unk51 = 0;
-    ((VoiceMenu *)arg0)->unk38 = 1;
+    VoiceMenu *self = (VoiceMenu *)arg0;
+    self->unk48 = arg1;
+    self->unk4C = arg2;
+    self->unk50 = 1;
+    self->unk51 = 0;
+    self->unk38 = 1;
 }
 
 s32 VoiceMenu_GetVoice(void *arg0) {
@@ -935,9 +937,9 @@ s32 VoiceMenu_GetVoice(void *arg0) {
 #pragma opt_optimizecontrolflow off
 void *VoicePlayerMenu_New(void *, void *, void *, void *);
 void VoiceMenu_RunStep(void * self_) {
-    u8 VoiceSearchMenu_WasChosen(void *arg0);
-    u8 VoiceLetterMenu_WasChosen(void *arg0);
-    s32 VoicePlayerMenu_GetResult(void *arg0);
+    u8 VoiceSearchMenu_WasChosen(VoiceSearchMenu *);
+    u8 VoiceLetterMenu_WasChosen(VoiceLetterMenu *);
+    s32 VoicePlayerMenu_GetResult(VoicePlayerMenu *);
     u8 * self = (u8 *)self_;
     s32 s = *(s32 *)(self + 0x38);
     s32 r;
@@ -1008,16 +1010,16 @@ end:;
 }
 #pragma opt_optimizecontrolflow reset
 
-s32 VoicePlayerMenu_GetResult(void *arg0) {
-    return ((VoicePlayerMenu *)arg0)->unk31D0;
+s32 VoicePlayerMenu_GetResult(VoicePlayerMenu *self) {
+    return self->unk31D0;
 }
 
-u8 VoiceLetterMenu_WasChosen(void *arg0) {
-    return ((VoiceLetterMenu *)arg0)->unk293C;
+u8 VoiceLetterMenu_WasChosen(VoiceLetterMenu *self) {
+    return self->unk293C;
 }
 
-u8 VoiceSearchMenu_WasChosen(void *arg0) {
-    return ((VoiceSearchMenu *)arg0)->unk293C;
+u8 VoiceSearchMenu_WasChosen(VoiceSearchMenu *self) {
+    return self->unk293C;
 }
 extern s32 Voice_IsListC(s32);
 /* Finds the written name of a recording. */

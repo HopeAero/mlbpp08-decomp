@@ -288,7 +288,7 @@ s32 SeasonPracticeScene_GetMen(void *);
 #pragma cplusplus  on
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void V10_6A71B0(void *p, s32 n) { ((V6A71B0 *)p)->v10(n); }
+static inline void V10_6A71B0(V6A71B0 *self, s32 n) { self->v10(n); }
 #pragma cplusplus reset
 #define I(o) (*(s32 *)(((u8 *)self_) + (o)))
 #define LST (((u8 *)self_) + *(s32 *)(((u8 *)self_) + 0x1944) * 0x18 + 0x9E4)
@@ -1372,16 +1372,17 @@ void SeasonPracticeScene_Init(u8 *self) {
 #pragma use_lmw_stmw reset
 
 void SeasonPracticeScene_UseCamera(void *arg0) {
+    SeasonPracticeScene *self = (SeasonPracticeScene *)arg0;
     void *p;
-    SeasonPracticeMen_SetView(((SeasonPracticeScene *)arg0)->unk1A00);
-    p = Scene_GetCamera(M2C_FIELD((void *)((SeasonPracticeScene *)arg0)->unk50, void **, 0xC), 0);
+    SeasonPracticeMen_SetView(self->unk1A00);
+    p = Scene_GetCamera(M2C_FIELD((void *)self->unk50, void **, 0xC), 0);
     CameraDirector_UseCamera(Stadium_Get(), p);
 }
 
-void SeasonPracticeScene_ShowPractice(void *arg0, void *arg1, void *arg2) {
+void SeasonPracticeScene_ShowPractice(SeasonPracticeScene *self, void *arg1, void *arg2) {
     SeasonPractice_GetKind((s32)arg1);
-    SeasonPracticeMen_SetPractice(((SeasonPracticeScene *)arg0)->unk1A00, (s32)(SeasonPracticeCamera_ShowPractice((u8 *)arg0 + 0x38, arg1, arg2)));
-    SeasonPracticeScene_UseCamera(arg0);
+    SeasonPracticeMen_SetPractice(self->unk1A00, (s32)(SeasonPracticeCamera_ShowPractice((u8 *)self + 0x38, arg1, arg2)));
+    SeasonPracticeScene_UseCamera(self);
 }
 extern s32 PackedPlayer_GetBattingForm(void *);
 extern s32 PackedPlayer_GetPitchingForm(void *);

@@ -13,7 +13,7 @@ struct Obj57191C {
     char pad[0xE0]; Sub57191C *mE4; s32 mE8; Sub57191C *mEC; s32 mF0;
 };
 extern "C" void SeasonAnimatedPicture_StartAnimation(Obj57191C *);
-extern "C" void SeasonAnimatedPicture_Finish(u8 *);
+extern "C" void SeasonAnimatedPicture_Finish(Unk5719BC *);
 #pragma cplusplus reset
 
 
@@ -373,12 +373,12 @@ extern "C" void SeasonAnimatedPicture_Stop(void *arg0) {
 
 #pragma cplusplus on
 #pragma dont_inline on
-extern "C" void SeasonAnimatedPicture_Finish(u8 *arg0) {
-    ((Unk5719BC *)arg0)->vf10(0);
-    if (arg0[0xF8] != 0) {
-        ((Unk5719BC *)arg0)->vf44();
+extern "C" void SeasonAnimatedPicture_Finish(Unk5719BC *self) {
+    self->vf10(0);
+    if (((u8 *)self)[0xF8] != 0) {
+        self->vf44();
     } else {
-        *(s32 *)(arg0 + 0xF0) = 0;
+        *(s32 *)((u8 *)self + 0xF0) = 0;
     }
 }
 #pragma dont_inline reset

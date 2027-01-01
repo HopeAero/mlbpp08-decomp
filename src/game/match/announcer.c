@@ -916,15 +916,16 @@ extern "C" void *LineupColumn_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *LineupColumn_Create(void *arg0) {
-    Pane_Create(arg0);
-    ((LineupColumn *)arg0)->vtable = ((u8 *)lbl_1_data_612E0);
-    Picture_Create((u8 *)arg0 + 0xF0);
-    Picture_Create((u8 *)arg0 + 0x1F0);
-    __construct_array((u8 *)arg0 + 0x2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
-    ((LineupColumn *)arg0)->unkE0 = 0;
-    ((LineupColumn *)arg0)->unkE4 = 0;
-    ((LineupColumn *)arg0)->unkDC = 0;
-    return arg0;
+    LineupColumn *self = (LineupColumn *)arg0;
+    Pane_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_612E0);
+    Picture_Create((u8 *)self + 0xF0);
+    Picture_Create((u8 *)self + 0x1F0);
+    __construct_array((u8 *)self + 0x2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
+    self->unkE0 = 0;
+    self->unkE4 = 0;
+    self->unkDC = 0;
+    return self;
 }
 
 void LineupColumnRow_Create(s32 *arg0) {

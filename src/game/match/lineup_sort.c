@@ -17,7 +17,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
 #pragma cplusplus on
@@ -271,7 +271,7 @@ extern s8 *gGameState;
 #pragma dont_inline reset
 
 #pragma cplusplus on
-inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
+inline s32 V2F4FCC_call20(V2F4FCC *self) { return self->v20(); }
 #pragma cplusplus reset
 
 #pragma dont_inline on

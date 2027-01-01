@@ -420,14 +420,14 @@ void* SuccessPlaceMenu_Destroy(void* arg0, int arg1) {
 #pragma cplusplus reset
 
 /* Notes that a task of the menu of places is gone. */
-void SuccessPlaceMenu_ForgetChild(void *arg0, void *arg1) {
+void SuccessPlaceMenu_ForgetChild(SuccessPlaceMenu *self, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == ((SuccessPlaceMenu *)arg0)->unk60) {
-            ((SuccessPlaceMenu *)arg0)->unk60 = 0;
+        if (((void *(*)(void))Task_GetCaller)() == self->unk60) {
+            self->unk60 = 0;
         }
     }
-    UpdateTask_OnMessage(arg0, arg1);
+    UpdateTask_OnMessage(self, arg1);
 }
 
 #pragma cplusplus on
@@ -453,12 +453,13 @@ extern "C" void SuccessPlaceMenu_Update(void *arg0) {
 #pragma cplusplus on
 /* Builds the menu of places a frame after it opens. */
 extern "C" s32 SuccessPlaceMenu_StartEntry(void *arg0) {
+    SuccessPlaceMenu *self = (SuccessPlaceMenu *)arg0;
     extern void SuccessPlaceMenu_Build(void *);
-    if ((s8)((SuccessPlaceMenu *)arg0)->unk1CC == 0) {
-        ((SuccessPlaceMenu *)arg0)->unk1CC = ((SuccessPlaceMenu *)arg0)->unk1CC + 1;
+    if ((s8)self->unk1CC == 0) {
+        self->unk1CC = self->unk1CC + 1;
     } else {
-        SuccessPlaceMenu_Build(arg0);
-        ((SuccessPlaceMenu *)arg0)->unk1CC = 0;
+        SuccessPlaceMenu_Build(self);
+        self->unk1CC = 0;
         return 1;
     }
     return 0;

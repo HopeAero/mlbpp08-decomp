@@ -66,8 +66,8 @@ s32 markPlaceC_4C61D0 = 0x40000138;
 s32 portraitPlace_4C61D0 = 0x4000012C;
 extern void *PlayerPlate_New(void *, int);
 #pragma cplusplus on
-static inline void Unk4CE03C_vf24(void *p) { ((Unk4CE03C *)p)->vf24(); }
-static inline void Unk4DC208_vf10(void *p, int a) { ((Unk4DC208 *)p)->vf10(a); }
+static inline void Unk4CE03C_vf24(Unk4CE03C *self) { self->vf24(); }
+static inline void Unk4DC208_vf10(Unk4DC208 *self, int a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct ScrollPos { f32 v[4]; } __attribute__((aligned(16)));
@@ -117,7 +117,7 @@ extern void Pane_SetPos(void *, void *);
 #pragma dont_inline reset
 
 #pragma cplusplus on
-static inline void Unk4C092C_vf3C(void *p) { ((Unk4C092C *)p)->vf3C(); }
+static inline void Unk4C092C_vf3C(Unk4C092C *self) { self->vf3C(); }
 
 extern "C" {
 }
@@ -535,6 +535,7 @@ extern "C" void LifeSaveCard_BuildEmptyPicture(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void LifeSaveCard_BuildPanel(void *arg0) {
+    LifeSaveCard *self = (LifeSaveCard *)arg0;
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *obj;
@@ -543,11 +544,11 @@ extern "C" void LifeSaveCard_BuildPanel(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, (s32)panelFile_4C61D0, (s32)photoPlaces_4C61D0[0]);
     Layout_LoadPoint(b, (s32)panelFile_4C61D0, (s32)photoPlaces_4C61D0[1]);
-    obj = Screen_CreatePanel(arg0, 0);
-    ((LifeSaveCard *)arg0)->unk110 = obj;
+    obj = Screen_CreatePanel(self, 0);
+    self->unk110 = obj;
     ((void (*)(void *, s32))Pane_SetRoot)(obj, 0);
-    (*(VObj4C6E44 **)((u8 *)arg0 + 0x110))->vf3C(b[0] - a[0], b[1] - a[1]);
-    ((void (*)(void *, void *))Pane_SetPos)(((LifeSaveCard *)arg0)->unk110, a);
+    (*(VObj4C6E44 **)((u8 *)self + 0x110))->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((void (*)(void *, void *))Pane_SetPos)(self->unk110, a);
 }
 #pragma cplusplus reset
 

@@ -455,7 +455,8 @@ extern "C" void CityMenu_GoToLastPage(Obj40AD8 *arg0);
 
 /* Tells which of the ten cities that are seen the cursor is on. */
 s32 CityMenu_GetCell(void *arg0) {
-    return ((CityMenu *)arg0)->unk2A40 + ((CityMenu *)arg0)->unk2A44 * 2;
+    CityMenu *self = (CityMenu *)arg0;
+    return self->unk2A40 + self->unk2A44 * 2;
 }
 
 /* Moves the cursor up in the cities, turning the page at the edge. */
@@ -485,27 +486,28 @@ void CityMenu_MoveUp(void *arg0) {
 #pragma dont_inline on
 /* Moves the cursor down in the cities, turning the page at the edge. */
 void CityMenu_MoveDown(void *arg0) {
+    CityMenu *self = (CityMenu *)arg0;
     struct Obj40AD8;
     extern void CityMenu_GoToFirstPage(struct Obj40AD8 *);
     extern void CityMenu_PageNext(struct Obj40AD8 *);
-    u8 *q = (u8 *)arg0 + CityMenu_GetTab(arg0) * 0x520;
+    u8 *q = (u8 *)self + CityMenu_GetTab(self) * 0x520;
     s32 rest = *(s32 *)(q + 0x2F24) % 10;
-    s32 next = CityMenu_GetCell(arg0) + 2;
+    s32 next = CityMenu_GetCell(self) + 2;
     if (*(s32 *)(q + 0x2F2C) == *(s32 *)(q + 0x2F28) - 1 && next > rest - 1) {
-        ((CityMenu *)arg0)->unk2A44 = 0;
+        self->unk2A44 = 0;
         if (*(s32 *)(q + 0x2F28) > 1) {
-            CityMenu_GoToFirstPage((struct Obj40AD8 *)arg0);
+            CityMenu_GoToFirstPage((struct Obj40AD8 *)self);
             Sound_PlayEffect(Engine_GetSound(), 0x100E);
         } else {
-            CityMenu_DrawCursor(arg0);
+            CityMenu_DrawCursor(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-    } else if (++((CityMenu *)arg0)->unk2A44 > 4) {
-        CityMenu_PageNext((struct Obj40AD8 *)arg0);
-        ((CityMenu *)arg0)->unk2A44 = 0;
+    } else if (++self->unk2A44 > 4) {
+        CityMenu_PageNext((struct Obj40AD8 *)self);
+        self->unk2A44 = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else {
-        CityMenu_DrawCursor(arg0);
+        CityMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
 }
@@ -513,9 +515,10 @@ void CityMenu_MoveDown(void *arg0) {
 
 /* Moves the cursor to the left column of cities. */
 void CityMenu_MoveLeft(void *arg0) {
-    if (((CityMenu *)arg0)->unk2A40 > 0) {
-        (((CityMenu *)arg0)->unk2A40)--;
-        CityMenu_DrawCursor(arg0);
+    CityMenu *self = (CityMenu *)arg0;
+    if (self->unk2A40 > 0) {
+        (self->unk2A40)--;
+        CityMenu_DrawCursor(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
 }

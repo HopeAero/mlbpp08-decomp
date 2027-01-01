@@ -429,8 +429,9 @@ extern "C" void LifePitcherStatsMenu_Build(u8 *self)
 
 /* Puts the cursor of the second page of a pitcher's statistics on the chosen option. */
 void LifePitcherStatsMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = ((LifePitcherStatsMenu *)arg0)->unk30A0 * (f32)ListCursor_GetIndex(arg0 + 0x30B4);
-    Pane_SetPosXY(((LifePitcherStatsMenu *)arg0)->cursorFrame, ((LifePitcherStatsMenu *)arg0)->unk3090 + ofs, ((LifePitcherStatsMenu *)arg0)->unk3094);
+    LifePitcherStatsMenu *self = (LifePitcherStatsMenu *)arg0;
+    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex((u8 *)self + 0x30B4);
+    Pane_SetPosXY(self->cursorFrame, self->unk3090 + ofs, self->unk3094);
 }
 
 /* Creates the screen of pitching statistics. */

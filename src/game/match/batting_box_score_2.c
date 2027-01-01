@@ -158,7 +158,7 @@ static const Area1A3DA4 nameArea_1A3DA4(129.0f, 76.0f, 640.0f, 480.0f);
 extern "C" f32 lbl_1_bss_92E8[4];
 f32 lbl_1_bss_92E8[4];
 #pragma cplusplus reset
-extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
+extern "C" void BattingBoxScore_BuildTable(BattingBoxScore *self) {
     u8 orderList[0x29];
     f32 pos1[4] __attribute__((aligned(16)));
     f32 pos2[4] __attribute__((aligned(16)));
@@ -167,26 +167,26 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
     f32 y;
     void *obj;
 
-    BoxScoreTable_BuildFrame(arg0);
-    u8 *team = (u8 *)Match_GetSide(arg0->vfDC());
-    Screen_AddPicture(arg0, 0x7cb, lbl_1_data_3F780, 0xc);
+    BoxScoreTable_BuildFrame(((Obj1A283C *)self));
+    u8 *team = (u8 *)Match_GetSide(((Obj1A283C *)self)->vfDC());
+    Screen_AddPicture(((Obj1A283C *)self), 0x7cb, lbl_1_data_3F780, 0xc);
     PlayerRowList_Create((s32)orderList);
-    Match_ListBattersByOrder(arg0->vfDC(), orderList, 1);
+    Match_ListBattersByOrder(((Obj1A283C *)self)->vfDC(), orderList, 1);
 
-    Pane_SetRect(BoxScore_GetClipPane((u8 *)arg0, 1), (void *)&headArea_1A3DA4);
-    Pane_SetRect(BoxScore_GetClipPane((u8 *)arg0, 3), (void *)&nameArea_1A3DA4);
-    Pane_SetRect(BoxScore_GetClipPane((u8 *)arg0, 4), (void *)&cellArea_1A3DA4);
-    Pane_SetRect(BoxScore_GetClipPane((u8 *)arg0, 5), (void *)&nameArea_1A3DA4);
+    Pane_SetRect(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 1), (void *)&headArea_1A3DA4);
+    Pane_SetRect(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 3), (void *)&nameArea_1A3DA4);
+    Pane_SetRect(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 4), (void *)&cellArea_1A3DA4);
+    Pane_SetRect(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 5), (void *)&nameArea_1A3DA4);
 
-    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)arg0, 1), 1);
-    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)arg0, 3), 1);
-    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)arg0, 4), 1);
-    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)arg0, 5), 1);
+    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 1), 1);
+    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 3), 1);
+    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 4), 1);
+    Pane_SetRectTransformed(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 5), 1);
 
-    Pane_SetClipping(BoxScore_GetClipPane((u8 *)arg0, 1), 1);
-    Pane_SetClipping(BoxScore_GetClipPane((u8 *)arg0, 3), 1);
-    Pane_SetClipping(BoxScore_GetClipPane((u8 *)arg0, 4), 1);
-    Pane_SetClipping(BoxScore_GetClipPane((u8 *)arg0, 5), 1);
+    Pane_SetClipping(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 1), 1);
+    Pane_SetClipping(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 3), 1);
+    Pane_SetClipping(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 4), 1);
+    Pane_SetClipping(BoxScore_GetClipPane((u8 *)((Obj1A283C *)self), 5), 1);
 
     Math_ClearVec4(pos1);
     Math_ClearVec4(pos2);
@@ -194,23 +194,23 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
     Layout_LoadPoint(pos1, 0x847, 0x40000058);
     Layout_LoadPoint(pos2, 0x847, 0x40000060);
 
-    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 0));
+    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 0));
     Pane_SetRoot(obj, 0);
     TableRow_AddCell(obj, 0, (f32)PlayerPlate_GetWidth(), pos1[0], pos1[1]);
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
 
     x = pos1[0] + (f32)PlayerPlate_GetWidth();
     y = pos1[1];
     for (s32 i = 0; i < 16; i++) {
-        ColInfo1A288C *col = arg0->vf110(i);
-        obj = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 3));
+        ColInfo1A288C *col = ((Obj1A283C *)self)->vf110(i);
+        obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 3));
         Pane_SetRoot(obj, 0);
         TableRow_AddCell(obj, 0, col->width, x, y);
         TableRow_BuildPicture(obj);
-        ((VObj1A32E4Sub *)((u8 *)arg0 + 0x37b8))->vf10(obj);
-        void *lbl = Picture_AddFromFileAt(BoxScore_GetSlidePane((u8 *)arg0, 3), 0x847, col->id, x + col->offX, y + 5.0f);
-        ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3884))->vf10(lbl);
+        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
+        void *lbl = Picture_AddFromFileAt(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 3), 0x847, col->id, x + col->offX, y + 5.0f);
+        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(lbl);
         x += col->width;
     }
 
@@ -218,71 +218,71 @@ extern "C" void BattingBoxScore_BuildTable(Obj1A283C *arg0) {
     Layout_LoadPoint(pos3, 0x847, 0x4000005c);
     for (s32 row = 0; row < count; row++) {
         u8 playerIdx = PlayerRowList_GetAt(orderList, row);
-        u8 *stats = Match_GetBattingStats(arg0->vfDC(), playerIdx);
+        u8 *stats = Match_GetBattingStats(((Obj1A283C *)self)->vfDC(), playerIdx);
         u32 nameId = *(u32 *)(team + playerIdx * 0x2c + 0x104);
         x = pos3[0];
         f32 dy = rowHeight_1A3DA4 * row;
         y = pos3[1] + dy;
-        VObjName1A288C *nameObj = (VObjName1A288C *)PlayerPlate_New(BoxScore_GetSlidePane((u8 *)arg0, 1), 1);
+        VObjName1A288C *nameObj = (VObjName1A288C *)PlayerPlate_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 1), 1);
         Pane_SetRoot(nameObj, 0);
         Pane_SetPosXY(nameObj, x, y);
         nameObj->vf44(nameId);
-        ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3780))->vf10(nameObj);
+        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3780))->vf10(nameObj);
 
-        obj = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 4));
+        obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 4));
         Pane_SetRoot(obj, 0);
         x += (f32)PlayerPlate_GetWidth();
         for (s32 colIdx = 0; colIdx < 16; colIdx++) {
-            ColInfo1A288C *col = arg0->vf110(colIdx);
+            ColInfo1A288C *col = ((Obj1A283C *)self)->vf110(colIdx);
             TableRow_AddCell(obj, (row & 1) ? 4 : 3, col->width, x, y);
             f32 textY = (y + rowHeight_1A3DA4) - 3.0f;
-            void *valObj = BattingBoxScore_CreateStat(arg0, obj, stats, playerIdx, colIdx, x + col->width - col->padX, textY);
+            void *valObj = BattingBoxScore_CreateStat(((Obj1A283C *)self), obj, stats, playerIdx, colIdx, x + col->width - col->padX, textY);
             TableRow_AddNumber(obj, valObj);
             x += col->width;
         }
         TableRow_BuildPicture(obj);
-        ((VObj1A32E4Sub *)((u8 *)arg0 + 0x379c))->vf10(obj);
+        ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x379c))->vf10(obj);
     }
 
-    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 2));
+    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2));
     Pane_SetRoot(obj, 0);
     TableRow_AddCell(obj, 0, (f32)PlayerPlate_GetWidth(), pos2[0], pos2[1]);
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
 
-    void *totLbl = Picture_AddFromFile(BoxScore_GetSlidePane((u8 *)arg0, 2), 0x847, lbl_1_data_3F784, 0x40000064);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3884))->vf10(totLbl);
+    void *totLbl = Picture_AddFromFile(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 2), 0x847, lbl_1_data_3F784, 0x40000064);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3884))->vf10(totLbl);
 
     x = pos2[0] + (f32)PlayerPlate_GetWidth();
     y = pos2[1];
-    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 5));
+    obj = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 5));
     Pane_SetRoot(obj, 0);
     f32 totH = lbl_1_rodata_13F90[0];
     f32 totTextY = (y + totH) - 3.0f;
     for (s32 colIdx = 0; colIdx < 16; colIdx++) {
-        ColInfo1A288C *col = arg0->vf110(colIdx);
+        ColInfo1A288C *col = ((Obj1A283C *)self)->vf110(colIdx);
         TableRow_AddCell(obj, 0, col->width, x, y);
-        void *totVal = BattingBoxScore_CreateTotal(arg0, obj, orderList, colIdx, x + col->width - col->padX, totTextY);
+        void *totVal = BattingBoxScore_CreateTotal(((Obj1A283C *)self), obj, orderList, colIdx, x + col->width - col->padX, totTextY);
         TableRow_AddNumber(obj, totVal);
         x += col->width;
     }
     TableRow_BuildPicture(obj);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x37b8))->vf10(obj);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x37b8))->vf10(obj);
 
-    ((BattingBoxScore *)arg0)->unk2CF8 = 16;
-    ((BattingBoxScore *)arg0)->unk2CFC = count + 1;
+    self->unk2CF8 = 16;
+    self->unk2CFC = count + 1;
 
-    void *dummyRow = TableRow_New(BoxScore_GetSlidePane((u8 *)arg0, 4));
+    void *dummyRow = TableRow_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 4));
     ((VObj1A1D54 *)dummyRow)->vf10(0);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x379c))->vf10(dummyRow);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x379c))->vf10(dummyRow);
 
-    void *dummyName = PlayerPlate_New(BoxScore_GetSlidePane((u8 *)arg0, 1), 1);
-    ((VObj1A32E4Sub *)((u8 *)arg0 + 0x3780))->vf10(dummyName);
+    void *dummyName = PlayerPlate_New(BoxScore_GetSlidePane((u8 *)((Obj1A283C *)self), 1), 1);
+    ((VObj1A32E4Sub *)((u8 *)((Obj1A283C *)self) + 0x3780))->vf10(dummyName);
 
-    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), 8);
-    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), 10);
-    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 1)), ((BattingBoxScore *)arg0)->unk2CF8);
-    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)arg0, 0)), ((BattingBoxScore *)arg0)->unk2CFC);
+    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 1)), 8);
+    ScrollBar_SetPageRows((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 0)), 10);
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 1)), self->unk2CF8);
+    ScrollBar_SetCount((void *)(BoxScore_GetScrollBar((u8 *)((Obj1A283C *)self), 0)), self->unk2CFC);
 }
 
 extern "C" f32 lbl_1_rodata_108;

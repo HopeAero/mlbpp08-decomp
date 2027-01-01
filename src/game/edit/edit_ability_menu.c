@@ -3507,17 +3507,18 @@ extern "C" void *EditListPanel_Destroy(void *arg0, s32 arg1) {
 
 /* Moves through the list of a window with the buttons, going round at the ends. */
 extern "C" s32 EditListPanel_UpdateInput(u8 *arg0) {
+    EditListPanel *self = (EditListPanel *)arg0;
     if (Input_IsUpPressed(0)) {
-        if (--((EditListPanel *)arg0)->chosen < 0) {
-            ((EditListPanel *)arg0)->chosen = ((EditListPanel *)arg0)->unk2450 - 1;
+        if (--self->chosen < 0) {
+            self->chosen = self->unk2450 - 1;
         }
-        EditListPanel_SetChoice(arg0, ((EditListPanel *)arg0)->chosen);
+        EditListPanel_SetChoice((u8 *)self, self->chosen);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        if (++((EditListPanel *)arg0)->chosen >= ((EditListPanel *)arg0)->unk2450) {
-            ((EditListPanel *)arg0)->chosen = 0;
+        if (++self->chosen >= self->unk2450) {
+            self->chosen = 0;
         }
-        EditListPanel_SetChoice(arg0, ((EditListPanel *)arg0)->chosen);
+        EditListPanel_SetChoice((u8 *)self, self->chosen);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -3588,10 +3589,11 @@ void EditListPanel_Fill(ListPanel_4F14F8 *self, s32 *pics, s32 count, s32 place,
 
 /* Chooses an entry of the list of a window and puts the cursor on it. */
 void EditListPanel_SetChoice(u8 *arg0, s32 arg1) {
+    EditListPanel *self = (EditListPanel *)arg0;
     f32 y;
-    ((EditListPanel *)arg0)->chosen = arg1;
-    y = Pane_GetY(arg0 + arg1 * 0x300 + 0x50);
-    Pane_SetPosXY(((EditListPanel *)arg0)->unk44, Pane_GetX(arg0 + ((EditListPanel *)arg0)->chosen * 0x300 + 0x50), y);
+    self->chosen = arg1;
+    y = Pane_GetY((u8 *)self + arg1 * 0x300 + 0x50);
+    Pane_SetPosXY(self->unk44, Pane_GetX((u8 *)self + self->chosen * 0x300 + 0x50), y);
 }
 #pragma cplusplus on
 extern "C" void *EditPanel_Create(void *, void *, s32, s16, s16);
@@ -4143,28 +4145,29 @@ extern "C" void *EditGradePanel_Destroy(void *arg0, s32 arg1) {
 
 /* Raises or lowers the letter of a window with up and down. */
 extern "C" s32 EditGradePanel_UpdateInput(u8 *arg0) {
+    EditGradePanel *self = (EditGradePanel *)arg0;
     s32 v;
     s32 lim;
     if (Input_IsDownPressed(0)) {
-        v = ((EditGradePanel *)arg0)->unk668 - 1;
-        lim = ((EditGradePanel *)arg0)->unk660;
-        ((EditGradePanel *)arg0)->unk668 = v;
+        v = self->unk668 - 1;
+        lim = self->unk660;
+        self->unk668 = v;
         if (v < lim) {
-            ((EditGradePanel *)arg0)->unk668 = lim;
+            self->unk668 = lim;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        EditGradePanel_SetGrade(arg0, ((EditGradePanel *)arg0)->unk668);
+        EditGradePanel_SetGrade((u8 *)self, self->unk668);
     } else if (Input_IsUpPressed(0)) {
-        v = ((EditGradePanel *)arg0)->unk668 + 1;
-        lim = ((EditGradePanel *)arg0)->unk664;
-        ((EditGradePanel *)arg0)->unk668 = v;
+        v = self->unk668 + 1;
+        lim = self->unk664;
+        self->unk668 = v;
         if (v > lim) {
-            ((EditGradePanel *)arg0)->unk668 = lim;
+            self->unk668 = lim;
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        EditGradePanel_SetGrade(arg0, ((EditGradePanel *)arg0)->unk668);
+        EditGradePanel_SetGrade((u8 *)self, self->unk668);
     } else if (Input_IsAcceptPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         return 1;
@@ -4196,21 +4199,22 @@ extern "C" void EditGradePanel_SetRange(void *a0, s32 arg1, s32 arg2, s32 arg3, 
 
 /* Shows a grade as a letter in the window, with its arrows. */
 extern "C" void EditGradePanel_SetGrade(u8 *arg0, s32 arg1) {
+    EditGradePanel *self = (EditGradePanel *)arg0;
     if (arg1 < 1) {
-        ((EditGradePanel *)arg0)->unk668 = 1;
+        self->unk668 = 1;
     } else {
-        ((EditGradePanel *)arg0)->unk668 = arg1;
+        self->unk668 = arg1;
     }
-    GradeIcon_SetPicture(((EditGradePanel *)arg0)->unk48, gradeLetters[arg1]);
-    if (arg1 == ((EditGradePanel *)arg0)->unk664) {
-        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk4C, 1);
+    GradeIcon_SetPicture(self->unk48, gradeLetters[arg1]);
+    if (arg1 == self->unk664) {
+        ButtonIcon_SetPressed(self->unk4C, 1);
     } else {
-        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk4C, 0);
+        ButtonIcon_SetPressed(self->unk4C, 0);
     }
-    if (arg1 == ((EditGradePanel *)arg0)->unk660) {
-        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk50, 1);
+    if (arg1 == self->unk660) {
+        ButtonIcon_SetPressed(self->unk50, 1);
     } else {
-        ButtonIcon_SetPressed(((EditGradePanel *)arg0)->unk50, 0);
+        ButtonIcon_SetPressed(self->unk50, 0);
     }
 }
 #pragma cplusplus on

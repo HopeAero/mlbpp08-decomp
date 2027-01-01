@@ -69,7 +69,7 @@ extern void *lbl_1_data_134914;
 extern void *lbl_1_data_13494C;
 extern const f32 lbl_1_rodata_29F70[];
 #pragma cplusplus reset
-void *LifeKeepCareerMenu_Create(void *);
+void *LifeKeepCareerMenu_Create(LifeKeepCareerMenu *);
 void Screen_SetState(void *, s32);
 void LifeCareerCardHolder_InitNull(void *);
 void *LifeCareerCardHolder_Destroy(void *, s32);
@@ -134,24 +134,24 @@ void *LifeKeepCareerMenu_New(void *arg0) {
 }
 
 /* Starts the screen where a finished career is kept. */
-void *LifeKeepCareerMenu_Create(void *arg0) {
+void *LifeKeepCareerMenu_Create(LifeKeepCareerMenu *self) {
     void __construct_array(void *, void *, void *, s32, s32);
     u8 *p;
-    SeasonScreen_Create(arg0);
-    ((LifeKeepCareerMenu *)arg0)->vtable = lbl_1_data_134958;
-    p = (u8 *)arg0 + 0x2BB0;
+    SeasonScreen_Create(self);
+    self->vtable = lbl_1_data_134958;
+    p = (u8 *)self + 0x2BB0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < (u8 *)arg0 + 0x2BE0);
-    ListCursor_Create((u8 *)arg0 + 0x2BE8);
-    ((LifeKeepCareerMenu *)arg0)->unk2C54 = 0;
-    ((LifeKeepCareerMenu *)arg0)->unk2C58 = 0;
-    ((LifeKeepCareerMenu *)arg0)->unk2C5C = 0;
-    ((LifeKeepCareerMenu *)arg0)->unk2C60 = 0;
-    ((LifeKeepCareerMenu *)arg0)->unk2C64 = 0;
-    __construct_array((u8 *)arg0 + 0x2C68, LifeCareerCardHolder_InitNull, LifeCareerCardHolder_Destroy, 4, 3);
-    return arg0;
+    } while (p < (u8 *)self + 0x2BE0);
+    ListCursor_Create((u8 *)self + 0x2BE8);
+    self->unk2C54 = 0;
+    self->unk2C58 = 0;
+    self->unk2C5C = 0;
+    self->unk2C60 = 0;
+    self->unk2C64 = 0;
+    __construct_array((u8 *)self + 0x2C68, LifeCareerCardHolder_InitNull, LifeCareerCardHolder_Destroy, 4, 3);
+    return self;
 }
 
 /* Deletes the screen where a finished career is kept. */
@@ -169,7 +169,7 @@ void *LifeKeepCareerMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Empties the three careers in memory before reading them. */
-void LifeKeepCareerMenu_Init(void *arg0) {
+void LifeKeepCareerMenu_Init(LifeKeepCareerMenu *self) {
     void *LifeData_Get(void);
     void LifeData_UseCurrentPlayer(void);
     void LifeCareers_ClearAll(void);
@@ -177,9 +177,9 @@ void LifeKeepCareerMenu_Init(void *arg0) {
     LifeData_Get();
     LifeData_UseCurrentPlayer();
     LifeCareers_ClearAll();
-    ((LifeKeepCareerMenu *)arg0)->unk2BE1 = 0;
-    ((LifeKeepCareerMenu *)arg0)->unk2BE0 = 0;
-    SeasonScreen_Init(arg0);
+    self->unk2BE1 = 0;
+    self->unk2BE0 = 0;
+    SeasonScreen_Init(self);
 }
 
 #pragma cplusplus on

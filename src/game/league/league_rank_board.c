@@ -138,18 +138,18 @@ static inline s32 FindSpentRecord_3EB9E4(void) {
 
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
-static inline void fn_38BB_v10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)p)->vf10(a, b, c); }
-static inline void fn_38BB_v18(void *p, void *a) { ((Obj38BB *)p)->vf18(a); }
-static inline void fn_38BB_v1C(void *p) { ((Obj38BB *)p)->vf1C(); }
-static inline s32 fn_38BB_v2C(void *p) { return ((Obj38BB *)p)->vf2C(); }
+static inline void fn_38BB_v10(Obj38BB *self, s32 a, f32 b, f32 c) { self->vf10(a, b, c); }
+static inline void fn_38BB_v18(Obj38BB *self, void *a) { self->vf18(a); }
+static inline void fn_38BB_v1C(Obj38BB *self) { self->vf1C(); }
+static inline s32 fn_38BB_v2C(Obj38BB *self) { return self->vf2C(); }
 static inline void fn_38BB_s10(void *p, s32 a, f32 b, f32 c) { ((Obj38BB *)((char *)p + 0x3340))->vf10(a, b, c); }
 static inline void fn_38BB_s18(void *p, void *a) { ((Obj38BB *)((char *)p + 0x3340))->vf18(a); }
 static inline void fn_38BB_s1C(void *p) { ((Obj38BB *)((char *)p + 0x3340))->vf1C(); }
 static inline s32 fn_38BB_s2C(void *p) { return ((Obj38BB *)((char *)p + 0x3340))->vf2C(); }
-static inline void fn_38BA_v10(void *p, s32 a) { ((Obj38BA *)p)->vf10(a); }
+static inline void fn_38BA_v10(Obj38BA *self, s32 a) { self->vf10(a); }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void fn_3FD0C4_vdel(void *p) { if (p != 0) ((Obj3FD0C4 *)p)->vf08(1); }
+static inline void fn_3FD0C4_vdel(Obj3FD0C4 *self) { if (self != 0) self->vf08(1); }
 #pragma cplusplus reset
 extern void *lbl_1_data_12B410[];
 extern void *lbl_1_data_12B3D0[];
@@ -824,18 +824,19 @@ void LeagueRankBoard_BuildParts(void *);
 extern void Panel_SetPalette(void *, s32);
 #pragma cplusplus on
 extern "C" void LeagueRankBoard_BuildParts(void *arg0) {
+    LeagueRankBoard *self = (LeagueRankBoard *)arg0;
     f32 v[4] __attribute__((aligned(16)));
     void *h;
-    Obj3A09 *o = (Obj3A09 *)Screen_CreatePanel(arg0, 0);
-    *(Obj3A09 **)((u8 *)arg0 + 0xDC) = o;
+    Obj3A09 *o = (Obj3A09 *)Screen_CreatePanel(self, 0);
+    *(Obj3A09 **)((u8 *)self + 0xDC) = o;
     Pane_SetRoot(o, 0);
-    (*(Obj3A09 **)((u8 *)arg0 + 0xDC))->v3C(182.0f, 339.0f);
-    Panel_SetPalette(((LeagueRankBoard *)arg0)->unkDC, 3);
-    h = Picture_AddFromFile(arg0, 0x945, baseTex3A0, 0);
-    ((LeagueRankBoard *)arg0)->unkE0 = h;
+    (*(Obj3A09 **)((u8 *)self + 0xDC))->v3C(182.0f, 339.0f);
+    Panel_SetPalette(self->unkDC, 3);
+    h = Picture_AddFromFile(self, 0x945, baseTex3A0, 0);
+    self->unkE0 = h;
     Pane_SetRoot(h, 0);
     SeasonLayout_GetPicturePosition(v, 0x93E, basePos3A0);
-    Pane_SetPos(((LeagueRankBoard *)arg0)->unkE0, v);
+    Pane_SetPos(self->unkE0, v);
 }
 
 extern void *lbl_1_data_12B390[];

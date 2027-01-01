@@ -363,8 +363,8 @@ static inline void SetLevel_612178(u8 *self, s32 chara, s32 level) {
     BracketLine_SetLastStretch(*(void **)(self + FindSlot_612178(self, chara) * 4 + 0x38), level);
 }
 #pragma cplusplus on
-static inline void CallVf20_612178(void *obj, s32 v) {
-    ((Obj612178 *)obj)->vf20(v);
+static inline void CallVf20_612178(Obj612178 *self, s32 v) {
+    self->vf20(v);
 }
 #pragma cplusplus reset
 
@@ -407,7 +407,7 @@ static inline void CallVf20_612178(void *obj, s32 v) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-inline void L612AA0_Call(void *o) { ((L612AA0_Obj *)o)->v2(0); }
+inline void L612AA0_Call(L612AA0_Obj *self) { self->v2(0); }
 #pragma cplusplus reset
 #pragma scheduling reset
 
@@ -517,7 +517,7 @@ u32 face_6138 = 0x4000a0a8;
 u32 lbl_1_data_155208[3] = { 0x40008444, 0x4000844c, 0x40008454 };
 u32 lbl_1_data_155214 = 0x40008458;
 u32 count_6138 = 0x400084bc;
-extern "C" void BracketDatePanel_Build(void *arg0) {
+extern "C" void BracketDatePanel_Build(BracketDatePanel *self) {
     extern void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
     extern void NumberText_SetAlign(void *, s32);
     void **o;
@@ -526,16 +526,16 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
     void *p;
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    ((BracketDatePanel *)arg0)->window = Window_New();
-    Pane_SetRoot(((BracketDatePanel *)arg0)->window, 0);
-    Window_AddTextArray(((BracketDatePanel *)arg0)->window, 0x714, lbl_1_data_1551D0, 3, 0, 0);
-    ((BracketDatePanel *)arg0)->unkEC = ((void *(*)(void *))SeasonValueDisplay_New)(arg0);
-    Pane_SetRoot(((BracketDatePanel *)arg0)->unkEC, 0);
-    SeasonValueDisplay_SetLabelAndPosition(((BracketDatePanel *)arg0)->unkEC, 0x714, lbl_1_data_1551E0, count_6138);
-    o = (void **)arg0;
+    self->window = Window_New();
+    Pane_SetRoot(self->window, 0);
+    Window_AddTextArray(self->window, 0x714, lbl_1_data_1551D0, 3, 0, 0);
+    self->unkEC = ((void *(*)(void *))SeasonValueDisplay_New)(self);
+    Pane_SetRoot(self->unkEC, 0);
+    SeasonValueDisplay_SetLabelAndPosition(self->unkEC, 0x714, lbl_1_data_1551E0, count_6138);
+    o = (void **)self;
     q = (s32 *)lbl_1_data_155208;
     for (i = 0; i < 3; i++, o++, q++) {
-        p = NumberText_Create(arg0, 8, 0x10);
+        p = NumberText_Create(self, 8, 0x10);
         o[0xE0 / 4] = p;
         Pane_SetRoot(p, 0);
         NumberText_SetAlign(p, 1);
@@ -543,12 +543,12 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
         Pane_SetPos(p, a);
         NumberText_SetSpacing(p, -4);
     }
-    ((BracketDatePanel *)arg0)->empty = Picture_AddEmpty(arg0);
-    Picture_SetAutoPos(((BracketDatePanel *)arg0)->empty, 0);
+    self->empty = Picture_AddEmpty(self);
+    Picture_SetAutoPos(self->empty, 0);
     SeasonLayout_GetPicturePosition(b, 0x714, lbl_1_data_155214);
-    Pane_SetPos(((BracketDatePanel *)arg0)->empty, b);
-    p = Picture_AddFromFile(arg0, 0x714, face_6138, 0);
-    ((BracketDatePanel *)arg0)->unkF4 = p;
+    Pane_SetPos(self->empty, b);
+    p = Picture_AddFromFile(self, 0x714, face_6138, 0);
+    self->unkF4 = p;
     ((VObj625740 *)p)->vf10(0);
 }
 #pragma use_lmw_stmw reset
@@ -556,16 +556,16 @@ extern "C" void BracketDatePanel_Build(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void BracketDatePanel_ShowValue(void *arg0, s32 arg1) {
-    ((VObj624D54 *)((BracketDatePanel *)arg0)->unkEC)->vf10();
+extern "C" void BracketDatePanel_ShowValue(BracketDatePanel *self, s32 arg1) {
+    ((VObj624D54 *)self->unkEC)->vf10();
 }
 #pragma cplusplus reset
 
-void BracketDatePanel_SetDate(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE0, arg1, 1, 0);
-    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE4, arg2, 1, 0);
-    NumberText_SetValue(((BracketDatePanel *)arg0)->unkE8, arg3, 1, 0);
-    Picture_Load(((BracketDatePanel *)arg0)->empty, 0x714, lbl_1_data_1551E8[arg4]);
+void BracketDatePanel_SetDate(BracketDatePanel *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    NumberText_SetValue(self->unkE0, arg1, 1, 0);
+    NumberText_SetValue(self->unkE4, arg2, 1, 0);
+    NumberText_SetValue(self->unkE8, arg3, 1, 0);
+    Picture_Load(self->empty, 0x714, lbl_1_data_1551E8[arg4]);
 }
 
 extern void SeasonValueDisplay_SetTargetValue(s32);

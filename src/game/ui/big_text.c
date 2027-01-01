@@ -358,14 +358,14 @@ extern "C" s32 BigText_Allocate(void *arg0, s32 n, s16 kind) {
 #pragma cplusplus reset
 
 /* Draws the text and changes to the other page of letters if it was rewritten. */
-void BigText_Draw(void *arg0) {
-    Picture_Draw(arg0);
-    if (((BigText *)arg0)->unk190 != 0) {
-        ((BigText *)arg0)->unk178 += 1;
-        if (((BigText *)arg0)->unk178 >= ((BigText *)arg0)->unk17C) {
-            ((BigText *)arg0)->unk178 = 0;
+void BigText_Draw(BigText *self) {
+    Picture_Draw(self);
+    if (self->unk190 != 0) {
+        self->unk178 += 1;
+        if (self->unk178 >= self->unk17C) {
+            self->unk178 = 0;
         }
-        ((BigText *)arg0)->unk190 = 0;
+        self->unk190 = 0;
     }
 }
 

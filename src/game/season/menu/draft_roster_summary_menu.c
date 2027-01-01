@@ -216,7 +216,7 @@ void DraftRosterSummaryMenu_Refresh(void *arg0) {
 
 extern void DraftRosterSummaryMenu_BuildSummaryControls(void *);
 extern void DreamDraftResultsMenu_FillPickSummary(void *);
-extern void DraftRosterSummaryMenu_SetStep(void *, s32);
+extern void DraftRosterSummaryMenu_SetStep(DraftRosterSummaryMenu *, s32);
 void DraftRosterSummaryMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
 }
@@ -230,13 +230,13 @@ void DraftRosterSummaryMenu_RequestFiles(void *arg0) {
 }
 
 /* Builds the user’s draft roster summary and shows its totals. */
-void DraftRosterSummaryMenu_Build(void *arg0) {
-    SeasonScreen_Build(arg0);
-    ((DraftRosterSummaryMenu *)arg0)->unk2BA8 = Season_GetUserTeam();
-    Screen_AddTitle(arg0, 0xD4B, background647[0]);
-    DraftRosterSummaryMenu_BuildSummaryControls(arg0);
-    DreamDraftResultsMenu_FillPickSummary(arg0);
-    DraftRosterSummaryMenu_SetStep(arg0, 0);
+void DraftRosterSummaryMenu_Build(DraftRosterSummaryMenu *self) {
+    SeasonScreen_Build(self);
+    self->unk2BA8 = Season_GetUserTeam();
+    Screen_AddTitle(self, 0xD4B, background647[0]);
+    DraftRosterSummaryMenu_BuildSummaryControls(self);
+    DreamDraftResultsMenu_FillPickSummary(self);
+    DraftRosterSummaryMenu_SetStep(self, 0);
 }
 /* Fills the summary totals for the players drafted by the user’s team. */
 void DreamDraftResultsMenu_FillPickSummary(void *self_) {
@@ -314,14 +314,14 @@ extern "C" void DraftRosterSummaryMenu_Update(Ptmf646A48 *arg0) {
 #pragma cplusplus reset
 
 extern void *lbl_1_rodata_3FC8C[];
-void DraftRosterSummaryMenu_SetStep(void *, s32);
+void DraftRosterSummaryMenu_SetStep(DraftRosterSummaryMenu *, s32);
 void DraftRosterSummaryMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the active step of the draft roster summary. */
-void DraftRosterSummaryMenu_SetStep(void *arg0, s32 arg1) {
+void DraftRosterSummaryMenu_SetStep(DraftRosterSummaryMenu *self, s32 arg1) {
     Unk55CDA8 tbl[1];
-    ((DraftRosterSummaryMenu *)arg0)->unk2BA4 = arg1;
+    self->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_3FC8C)[0];
-    DraftRosterSummaryMenu_InstallStepMethod(arg0, tbl[arg1]);
+    DraftRosterSummaryMenu_InstallStepMethod(self, tbl[arg1]);
 }
 
 /* Installs the behavior of the active draft summary step. */

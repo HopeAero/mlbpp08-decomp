@@ -1301,10 +1301,11 @@ int ScrollStepList_GetSize(int* arg0) { return arg0[1]; }
 extern u32 lbl_1_data_140894[3];
 /* Initializes a 64-pointer block for the row-node list. */
 void *ScrollNodeChunk_Create(void *arg0) {
-    ((ScrollNodeChunk *)arg0)->vtable = lbl_1_data_140894;
-    ((ScrollNodeChunk *)arg0)->unk8 = (s32)arg0;
-    ((ScrollNodeChunk *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+    ScrollNodeChunk *self = (ScrollNodeChunk *)arg0;
+    self->vtable = lbl_1_data_140894;
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 /* Initializes a candidate player entry with a player ID and rating score. */

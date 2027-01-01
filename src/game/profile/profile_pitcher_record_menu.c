@@ -783,11 +783,12 @@ void ProfilePitcherRecordMenu_SetBar(void *arg0, void *arg1, s32 arg2, f32 arg3)
 
 #pragma cplusplus on
 extern "C" void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *arg0) {
-    V522EF0 *a = (V522EF0 *)(arg0 + 0x5C10);
-    V522EF0 *b = (V522EF0 *)(arg0 + 0x3CF0);
+    ProfilePitcherRecordMenu *self = (ProfilePitcherRecordMenu *)arg0;
+    V522EF0 *a = (V522EF0 *)((u8 *)self + 0x5C10);
+    V522EF0 *b = (V522EF0 *)((u8 *)self + 0x3CF0);
     s32 i;
     for (i = 0; i < 0x20; i++) {
-        if (i >= ((ProfilePitcherRecordMenu *)arg0)->unk2FF0 && i <= ((ProfilePitcherRecordMenu *)arg0)->unk2FF0 + 10) {
+        if (i >= self->unk2FF0 && i <= self->unk2FF0 + 10) {
             a->vf10(1);
             b->vf10(1);
         } else {

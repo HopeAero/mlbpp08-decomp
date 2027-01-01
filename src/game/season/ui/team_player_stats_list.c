@@ -758,7 +758,7 @@ void *StatsListAttachment_InitAttachment(void *arg0) {
     return arg0;
 }
 
-int StatsListAttachment_ClearAttachment(void *);
+int StatsListAttachment_ClearAttachment(StatsListAttachment *);
 void *StatsListAttachment_DestroyLinkHead(void *, s32);
 /* Releases the list attachment and its owned display. */
 void *StatsListAttachment_DestroyAttachment(void *arg0, int arg1) {
@@ -775,19 +775,19 @@ void *StatsListAttachment_DestroyAttachment(void *arg0, int arg1) {
 
 #pragma cplusplus on
 /* Detaches and clears the attached display. */
-extern "C" int StatsListAttachment_ClearAttachment(void *arg0) {
+extern "C" int StatsListAttachment_ClearAttachment(StatsListAttachment *self) {
     Unk4071D8 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4071D8 **)((char *)arg0 + 0x14);
+    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
+    *(s32 *)((char *)self + 0x18) = 0;
+    p = *(Unk4071D8 **)((char *)self + 0x14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((StatsListAttachment *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((StatsListAttachment *)arg0)->unk14 = (char *)arg0 + 0x10;
-    ((StatsListAttachment *)arg0)->unk4 = 0;
-    ((StatsListAttachment *)arg0)->unk8 = 1;
-    ((StatsListAttachment *)arg0)->unkC = 0;
+    self->unk18 = (char *)self + 0x10;
+    self->unk14 = (char *)self + 0x10;
+    self->unk4 = 0;
+    self->unk8 = 1;
+    self->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -795,9 +795,10 @@ extern "C" int StatsListAttachment_ClearAttachment(void *arg0) {
 extern void *lbl_1_data_14A78C[];
 /* Starts an empty list of attached displays. */
 void StatsListAttachment_InitLinkHead(void *arg0) {
-    ((StatsListAttachment *)arg0)->vtable = ((u32 *)lbl_1_data_14A78C);
-    ((StatsListAttachment *)arg0)->unk8 = (s32)arg0;
-    ((StatsListAttachment *)arg0)->unk4 = (s32)arg0;
+    StatsListAttachment *self = (StatsListAttachment *)arg0;
+    self->vtable = ((u32 *)lbl_1_data_14A78C);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
 }
 
 #pragma cplusplus on

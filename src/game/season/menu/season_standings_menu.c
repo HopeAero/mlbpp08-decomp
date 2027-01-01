@@ -377,21 +377,21 @@ extern "C" void SeasonStandingsMenu_Release(Self5685D0 *self) {
 
 #pragma cplusplus on
 /* Starts the entrance to the division standings. */
-extern "C" void SeasonStandingsMenu_StartEnter(u8 *arg0) {
+extern "C" void SeasonStandingsMenu_StartEnter(SeasonStandingsMenu *self) {
     u8 *p;
     s32 v;
     s32 i;
-    fn_1_14348(arg0);
-    (*(Unk56093C **)(arg0 + 0x74B4))->vf10(0);
-    v = *(s32 *)(arg0 + ((SeasonStandingsMenu *)arg0)->unk2BB4 * 0xC + 0x2BDC + ((SeasonStandingsMenu *)arg0)->unk2BB8 * 4);
-    p = arg0;
+    fn_1_14348((u8 *)self);
+    (*(Unk56093C **)((u8 *)self + 0x74B4))->vf10(0);
+    v = *(s32 *)((u8 *)self + self->unk2BB4 * 0xC + 0x2BDC + self->unk2BB8 * 4);
+    p = ((u8 *)self);
     for (i = 0; i < 7; i++) {
         (*(Unk56093C **)(p + 0x76BC))->vf10(v > i);
         (*(Unk56093C **)(p + 0x76D8))->vf10(0);
         p += 4;
     }
-    (*(Unk56093C **)(arg0 + 0x767C))->vf10(1);
-    (*(Unk56093C **)(arg0 + 0x7680))->vf10(0);
+    (*(Unk56093C **)((u8 *)self + 0x767C))->vf10(1);
+    (*(Unk56093C **)((u8 *)self + 0x7680))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -535,7 +535,7 @@ extern "C" void SeasonStandingsMenu_UpdateReturn(void *arg0) {
 extern void SeasonStandingsMenu_SetStep(void *, s32);
 #pragma cplusplus on
 extern "C" void SeasonStandingsMenu_HandleTabInput(Screen_568384 *self);
-extern "C" void SeasonStandingsMenu_RefreshAfterTeamChange(u8 *arg0);
+extern "C" void SeasonStandingsMenu_RefreshAfterTeamChange(SeasonStandingsMenu *);
 extern "C" void SeasonStandingsMenu_GoBack(void *arg0);
 __declspec(section ".rodata") static void *lbl_1_rodata_39D5C[9] = {
     0, (void *)-1, (void *)SeasonStandingsMenu_HandleTabInput, 0, (void *)-1,
@@ -773,43 +773,43 @@ void SeasonStandingsMenu_DrawPitchingFigures(u8 *arg0, void *arg1, s32 arg2, s32
 
 #pragma dont_inline on
 /* Refreshes the standings after changing the selected team group. */
-void SeasonStandingsMenu_RefreshAfterTeamChange(u8 *arg0) {
-    if (TeamPicker_IsMoving(((SeasonStandingsMenu *)arg0)->unk7678) == 0) {
-        s32 r = SeasonTeamPicker_GetTeam(((SeasonStandingsMenu *)arg0)->unk7678);
+void SeasonStandingsMenu_RefreshAfterTeamChange(SeasonStandingsMenu *self) {
+    if (TeamPicker_IsMoving(self->unk7678) == 0) {
+        s32 r = SeasonTeamPicker_GetTeam(self->unk7678);
         switch (r) {
         case 0x22:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 0;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 0;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 0;
+            self->unk2BB8 = 0;
+            self->unk2BB0 = r;
             break;
         case 0x23:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 0;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 1;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 0;
+            self->unk2BB8 = 1;
+            self->unk2BB0 = r;
             break;
         case 0x24:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 0;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 2;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 0;
+            self->unk2BB8 = 2;
+            self->unk2BB0 = r;
             break;
         case 0x26:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 1;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 0;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 1;
+            self->unk2BB8 = 0;
+            self->unk2BB0 = r;
             break;
         case 0x27:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 1;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 1;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 1;
+            self->unk2BB8 = 1;
+            self->unk2BB0 = r;
             break;
         case 0x28:
-            ((SeasonStandingsMenu *)arg0)->unk2BB4 = 1;
-            ((SeasonStandingsMenu *)arg0)->unk2BB8 = 2;
-            ((SeasonStandingsMenu *)arg0)->unk2BB0 = r;
+            self->unk2BB4 = 1;
+            self->unk2BB8 = 2;
+            self->unk2BB0 = r;
             break;
         }
-        SeasonStandingsMenu_ShowSelectedStandingsView(arg0, ((SeasonStandingsMenu *)arg0)->unk2BC0);
-        SeasonStandingsMenu_SetStep(arg0, 0);
+        SeasonStandingsMenu_ShowSelectedStandingsView((u8 *)self, self->unk2BC0);
+        SeasonStandingsMenu_SetStep((u8 *)self, 0);
     }
 }
 #pragma dont_inline reset

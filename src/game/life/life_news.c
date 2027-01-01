@@ -31,11 +31,11 @@ typedef struct LifeWildCardBlock {
 /* Text number lists of a shared header: every original source file in this area carries its own copy. */
 extern const u8 lbl_1_rodata_2B928[];
 #pragma cplusplus on
-inline void fn_1_4615B0_call(void *p) {
-    ((VObj4615B0 *)p)->vf10(0);
+inline void fn_1_4615B0_call(VObj4615B0 *self) {
+    self->vf10(0);
 }
-inline void VObj4615B0_vf10(void *p, int a) {
-    ((VObj4615B0 *)p)->vf10(a);
+inline void VObj4615B0_vf10(VObj4615B0 *self, int a) {
+    self->vf10(a);
 }
 static inline void *Obj462108_vf14(void *p) {
     return (*(Obj462108 **)p)->vf14();
@@ -55,7 +55,7 @@ extern s32 MessageQueue_GetCount(void);
 extern void LifeNews_TellOwnTeam(void);
 extern void LifeTalk_QueueNews(s32, s32);
 extern void LifeItemEntry_Create(void *);
-void *LifeDivisionWinnerBlock_Create(void *);
+void *LifeDivisionWinnerBlock_Create(LifeDivisionWinnerBlock *);
 void *TeamIdStore_GetAt(void *, void *);
 int LifeDivisionWinnerBlocks_Clear(void *);
 
@@ -852,7 +852,7 @@ int fn_1_476F4C(void *list) {
 extern int LifeDivisionWinnerBlocks_PushBack();
 extern s32 *fn_1_477DDC(void *, u32);
 extern int LifeWildCardBlocks_PushBack();
-extern void *LifeWildCardBlock_Create(void *);
+extern void *LifeWildCardBlock_Create(LifeWildCardBlock *);
 static inline void fn_1_477_push(void *self, s32 v) {
     *(s32 *)(*(char **)((char *)self + 0x18) + *(s32 *)((char *)self + 0xc) * 4 + 0xc) = v;
     *(s32 *)((char *)self + 0xc) += 1;
@@ -1258,11 +1258,11 @@ s32 *fn_1_477DDC(void *list, u32 index) {
 }
 
 extern void *lbl_1_data_13AE94[];
-void *LifeDivisionWinnerBlock_Create(void *arg0) {
-    ((LifeDivisionWinnerBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE94);
-    ((LifeDivisionWinnerBlock *)arg0)->unk8 = (s32)arg0;
-    ((LifeDivisionWinnerBlock *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+void *LifeDivisionWinnerBlock_Create(LifeDivisionWinnerBlock *self) {
+    self->vtable = ((u32 *)lbl_1_data_13AE94);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on
@@ -1286,11 +1286,11 @@ extern "C" void *LifeDivisionWinnerBlock_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 extern void *lbl_1_data_13AE88[];
-void *LifeWildCardBlock_Create(void *arg0) {
-    ((LifeWildCardBlock *)arg0)->vtable = ((u32 *)lbl_1_data_13AE88);
-    ((LifeWildCardBlock *)arg0)->unk8 = (s32)arg0;
-    ((LifeWildCardBlock *)arg0)->unk4 = (s32)arg0;
-    return arg0;
+void *LifeWildCardBlock_Create(LifeWildCardBlock *self) {
+    self->vtable = ((u32 *)lbl_1_data_13AE88);
+    self->unk8 = (s32)self;
+    self->unk4 = (s32)self;
+    return self;
 }
 
 #pragma cplusplus on

@@ -473,29 +473,29 @@ void *LifeAlbumMenu_Destroy(void *arg0, s32 arg1) {
 }
 
 /* Goes back to the present player and empties the three careers before reading them. */
-void LifeAlbumMenu_Init(void *arg0) {
+void LifeAlbumMenu_Init(LifeAlbumMenu *self) {
     SeasonScreen_Init();
     LifeData_Get();
     LifeData_UseCurrentPlayer();
     LifeCareers_ClearAll();
-    ((LifeAlbumMenu *)arg0)->unk2BD0 = 0;
+    self->unk2BD0 = 0;
 }
 
 #pragma cplusplus on
 /* Frees the cursor and the title of the screen of finished careers. */
-extern "C" void LifeAlbumMenu_Release(void *arg0) {
-    Obj2C44 *p = *(Obj2C44 **)((u8 *)arg0 + 0x2C44);
+extern "C" void LifeAlbumMenu_Release(LifeAlbumMenu *self) {
+    Obj2C44 *p = *(Obj2C44 **)((u8 *)self + 0x2C44);
     if (p != 0) {
         delete p;
-        ((LifeAlbumMenu *)arg0)->unk2C44 = 0;
+        self->unk2C44 = 0;
     }
-    p = *(Obj2C44 **)((u8 *)arg0 + 0x2C48);
+    p = *(Obj2C44 **)((u8 *)self + 0x2C48);
     if (p != 0) {
         delete p;
-        ((LifeAlbumMenu *)arg0)->unk2C48 = 0;
+        self->unk2C48 = 0;
     }
     LifePastFile_Forget();
-    fn_1_E4D1C(arg0);
+    fn_1_E4D1C(self);
 }
 #pragma cplusplus reset
 

@@ -327,7 +327,7 @@ void BullpenPanel_Build(void *self_) {
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma inline_depth(8)
-static inline void setPortrait9183C(void *o, void *v) { ((V9183CObj *)o)->vf44(v); }
+static inline void setPortrait9183C(V9183CObj *self, void *v) { self->vf44(v); }
 void PlayerPlate_SetName(void *, u16 *);
 void WarmUpGauge_SetValue(void *, s32);
 extern u8 *gMatch;

@@ -535,7 +535,7 @@ u8 LifeTraitPanel_FindOption(void *arg0, s32 v) {
 class V4DE8D8 { public: virtual void a(); virtual void b(); virtual void c(int); };
 #pragma dont_inline off
 #pragma inline_depth(8)
-static inline void Set4DE8D8(void *p, int v) { ((V4DE8D8 *)p)->c(v); }
+static inline void Set4DE8D8(V4DE8D8 *self, int v) { self->c(v); }
 #pragma cplusplus reset
 
 extern u32 lbl_1_data_141268[];

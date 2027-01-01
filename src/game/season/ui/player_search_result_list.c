@@ -413,8 +413,8 @@ int StatsListAttachment_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 }
 
 void *StatsListAttachment_InitLinkHead(void *);
-int StatsListAttachment_AddBlock(void *arg0);
-int StatsListAttachment_AddBlock(void *arg0) {
+int StatsListAttachment_AddBlock(StatsListAttachment *);
+int StatsListAttachment_AddBlock(StatsListAttachment *self) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);
     if (node != 0) {
         node = StatsListAttachment_InitLinkHead(node);
@@ -422,12 +422,12 @@ int StatsListAttachment_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((StatsListAttachment *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((StatsListAttachment *)arg0)->unk18 + 4) = node;
-    ((StatsListAttachment *)arg0)->unk18 = node;
-    ((StatsListAttachment *)arg0)->unk8 += 1;
-    ((StatsListAttachment *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 

@@ -62,8 +62,8 @@ extern void SeasonScreen_UpdateHelpOverlay(void *);
 #pragma pop
 
 #pragma cplusplus on
-static inline void msg426898(void *p, void *m, s32 a) { ((V426898 *)p)->msg(m, a); }
-static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
+static inline void msg426898(V426898 *self, void *m, s32 a) { self->msg(m, a); }
+static inline void on426898(O426898 *self, s32 v) { self->v10(v); }
 #define SND(x) Sound_PlayEffect(Engine_GetSound(), x)
 #define PICK(m) on426898(*(void **)(self + 0x3084), 0); msg426898(self, (void *)m, 0); Screen_SetState(self, 7)
 #pragma cplusplus reset

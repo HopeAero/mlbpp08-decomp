@@ -630,7 +630,7 @@ typedef struct { void *vt; u16 h4, h6, h8, hA, hC, hE; s32 a, b; } S5E8744;
 #pragma inline_depth(8)
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-static inline u8 *Vt5E8744(u8 *s) { ((S5E8744 *)s)->vt = ((char *)lbl_1_data_152B90); return s; }
+static inline u8 *Vt5E8744(S5E8744 *self) { self->vt = ((char *)lbl_1_data_152B90); return ((u8 *)self); }
 void *SeasonMessage_CreateDetails(void *arg0) {
 //PERM
     u8 *m;
@@ -825,19 +825,19 @@ typedef struct Unk5E8Entry { u32 unk0, unk4, unk8; } Unk5E8Entry;
 
 #pragma cplusplus on
 extern "C" void SeasonMessageList_PushBack(void *, const Unk5E8Entry *);
-extern "C" s32 MessageQueue_Add(void *arg0, void *arg1_, s32 arg2, void *arg3_) {
+extern "C" s32 MessageQueue_Add(VCallObj *self, void *arg1_, s32 arg2, void *arg3_) {
     s32 arg1 = (s32)arg1_;
     s32 arg3 = (s32)arg3_;
     s32 entry[3];
     s32 result;
     entry[0] = arg1;
     entry[1] = arg2;
-    result = ((VCallObj *)arg0)->Get();
+    result = self->Get();
     entry[2] = result;
     if (arg3 == 0) {
-        SeasonMessageList_PushBack((char *)arg0 + 4, (const Unk5E8Entry *)entry);
+        SeasonMessageList_PushBack((char *)self + 4, (const Unk5E8Entry *)entry);
     } else if (arg3 == 1) {
-        SeasonMessageList_PushBack((char *)arg0 + 0x24, (const Unk5E8Entry *)entry);
+        SeasonMessageList_PushBack((char *)self + 0x24, (const Unk5E8Entry *)entry);
     }
     return result;
 }

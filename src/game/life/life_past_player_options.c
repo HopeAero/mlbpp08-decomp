@@ -80,8 +80,8 @@ void LifePastPlayerOptions_Build(void *arg0);
 extern void Pane_SetPos(void *, void *);
 
 #pragma cplusplus on
-static inline void vA40B4AC(void *p, s32 a) { ((Obj40B4AC *)p)->f1C(a); }
-static inline void vB40B4AC(void *p, P40B4AC *v) { ((Obj40B4AC *)p)->f28(v->x, v->y); }
+static inline void vA40B4AC(Obj40B4AC *self, s32 a) { self->f1C(a); }
+static inline void vB40B4AC(Obj40B4AC *self, P40B4AC *v) { self->f28(v->x, v->y); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40B4AC;
 typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attribute__((aligned(16))) Arg40B4AC;
@@ -181,7 +181,7 @@ static u32 boxAPos40D[2] = { 0x40000040, 0x40000044 };
 static u32 boxBPos40D[2] = { 0x40000048, 0x4000004C };
 static u32 gridPos40D[3] = { 0x40000050, 0x40000054, 0x40000058 };
 void LifePastPlayerOptions_BuildLabels(void *);
-void LifePastPlayerOptions_BuildFrames(u8 *);
+void LifePastPlayerOptions_BuildFrames(LifePastPlayerOptions *);
 void LifePastPlayerOptions_Build(void *arg0) {
     LifePastPlayerOptions_BuildFrames(arg0);
     LifePastPlayerOptions_BuildLabels(arg0);
@@ -233,7 +233,7 @@ class VObj40D6F0 { public: virtual void vf08(); virtual void vf0C(); virtual voi
     virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
     virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C(f32, f32); };
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40D6F0;
-extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
+extern "C" void LifePastPlayerOptions_BuildFrames(LifePastPlayerOptions *self) {
     Vec40D6F0 a, b, c, d;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
@@ -243,16 +243,16 @@ extern "C" void LifePastPlayerOptions_BuildFrames(u8 *arg0) {
     Layout_LoadPoint(&b, (s32)slotFile40D, (s32)boxAPos40D[1]);
     Layout_LoadPoint(&c, (s32)slotFile40D, (s32)boxBPos40D[0]);
     Layout_LoadPoint(&d, (s32)slotFile40D, (s32)boxBPos40D[1]);
-    ((LifePastPlayerOptions *)arg0)->unk160 = (Screen_CreatePanel)(arg0, 0);
-    Pane_SetRoot(((LifePastPlayerOptions *)arg0)->unk160, 0);
-    (*(VObj40D6F0 **)(arg0 + 0x160))->vf3C(b.x - a.x, b.y - a.y);
-    Pane_SetPos(((LifePastPlayerOptions *)arg0)->unk160, &a);
-    (*(VObj40D6F0 **)(arg0 + 0x160))->vf10(1);
-    ((LifePastPlayerOptions *)arg0)->unk164 = (Screen_CreatePanel)(arg0, 1);
-    Pane_SetRoot(((LifePastPlayerOptions *)arg0)->unk164, 0);
-    (*(VObj40D6F0 **)(arg0 + 0x164))->vf3C(d.x - c.x, d.y - c.y);
-    Pane_SetPos(((LifePastPlayerOptions *)arg0)->unk164, &c);
-    (*(VObj40D6F0 **)(arg0 + 0x164))->vf10(1);
+    self->unk160 = (Screen_CreatePanel)((u8 *)self, 0);
+    Pane_SetRoot(self->unk160, 0);
+    (*(VObj40D6F0 **)((u8 *)self + 0x160))->vf3C(b.x - a.x, b.y - a.y);
+    Pane_SetPos(self->unk160, &a);
+    (*(VObj40D6F0 **)((u8 *)self + 0x160))->vf10(1);
+    self->unk164 = (Screen_CreatePanel)((u8 *)self, 1);
+    Pane_SetRoot(self->unk164, 0);
+    (*(VObj40D6F0 **)((u8 *)self + 0x164))->vf3C(d.x - c.x, d.y - c.y);
+    Pane_SetPos(self->unk164, &c);
+    (*(VObj40D6F0 **)((u8 *)self + 0x164))->vf10(1);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset

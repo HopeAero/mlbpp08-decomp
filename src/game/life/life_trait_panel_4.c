@@ -985,25 +985,25 @@ typedef struct Bits4E0278 {
     u32 unk0_0 : 2;
 } Bits4E0278;
 
-extern void SeasonOptions_WriteReplayAmountField(void*, int);
+extern void SeasonOptions_WriteReplayAmountField(Bits4E0234 *, int);
 void SeasonOptions_SetReplayAmount(int arg0) { SeasonOptions_WriteReplayAmountField(SeasonOptions_GetData(), arg0); }
 
-void SeasonOptions_WriteReplayAmountField(void *arg0, int arg1) {
-    ((Bits4E0234 *)arg0)->unk0_7 = arg1;
+void SeasonOptions_WriteReplayAmountField(Bits4E0234 *self, int arg1) {
+    self->unk0_7 = arg1;
 }
 
-extern void Season_WritePlayStyleField(void*, int);
+extern void Season_WritePlayStyleField(Bits4E0278 *, int);
 void Season_SetPlayStyle(int arg0) { Season_WritePlayStyleField(fn_1_3041EC(), arg0); }
 
-void Season_WritePlayStyleField(void *arg0, int arg1) {
-    ((Bits4E0278 *)arg0)->unk0_0 = arg1;
+void Season_WritePlayStyleField(Bits4E0278 *self, int arg1) {
+    self->unk0_0 = arg1;
 }
 
-extern void SeasonOptions_WriteMatchInfoHiddenField(void*, int);
+extern void SeasonOptions_WriteMatchInfoHiddenField(Bits4E0234 *, int);
 void SeasonOptions_SetMatchInfoHidden(int arg0) { SeasonOptions_WriteMatchInfoHiddenField(SeasonOptions_GetData(), arg0); }
 
-void SeasonOptions_WriteMatchInfoHiddenField(void *arg0, int arg1) {
-    ((Bits4E0234 *)arg0)->unk0_9 = arg1;
+void SeasonOptions_WriteMatchInfoHiddenField(Bits4E0234 *self, int arg1) {
+    self->unk0_9 = arg1;
 }
 
 void fn_1_4E02CC(void *arg0) {
@@ -1818,8 +1818,8 @@ extern "C" void PlayerPlate_SetNumberVisible(u8 *arg0) {
 extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma cplusplus on
 /* Writes the small number of the plate. */
-extern "C" void PlayerPlate_SetNumber(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(((PlayerPlate *)arg0)->unk3E4, arg1, 1, 0);
+extern "C" void PlayerPlate_SetNumber(PlayerPlate *self, s32 arg1) {
+    NumberText_SetValue(self->unk3E4, arg1, 1, 0);
 }
 #pragma cplusplus reset
 /* Shows or hides the background of the plate, leaving the name alone. */

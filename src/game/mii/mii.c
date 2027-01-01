@@ -196,23 +196,24 @@ extern s32 PadManager_GetRemote(s32, s32);
 extern s32 RFLLoadControllerAsync(s32);
 /* Starts to read the Miis kept in a Wii Remote. */
 s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
+    Mii *self = (Mii *)arg0;
     s32 r;
     switch (arg1) {
     case 0:
-        if (((Mii *)arg0)->unk2B7C == 0) {
-            ((Mii *)arg0)->unk2B78 = 5;
+        if (self->unk2B7C == 0) {
+            self->unk2B78 = 5;
             return 1;
         }
         break;
     case 1:
-        if (((Mii *)arg0)->unk2B78 == 0) {
-            ((Mii *)arg0)->unk2B7C = 5;
+        if (self->unk2B78 == 0) {
+            self->unk2B7C = 5;
             return 1;
         }
         break;
     }
     r = PadManager_GetRemote((s32)Engine_GetPad(), arg1);
-    *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 2;
+    *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 2;
     r = Remote_GetDeviceKind((void *)r);
     if ((u32)(r - 1) > 2) {
         return 0;
@@ -220,10 +221,10 @@ s32 Mii_LoadFromRemote(u8 *arg0, s32 arg1) {
     switch (RFLLoadControllerAsync(arg1)) {
     case 6:
     case 0xB:
-        *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 0;
+        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 0;
         break;
     case 1:
-        *(s32 *)(arg0 + arg1 * 4 + 0x2B78) = 5;
+        *(s32 *)((u8 *)self + arg1 * 4 + 0x2B78) = 5;
         break;
     }
     return 1;

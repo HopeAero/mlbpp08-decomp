@@ -190,7 +190,7 @@ extern "C" s32 LifeTeamSelectMenu_GoBack(VObj4556F8 *arg0) {
 #pragma cplusplus  on
 class V454E68 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(f32, f32); };
 static inline void v10454E68(void *p, s32 a) { ((V454E68 *)p)->v10(a); }
-static inline void v3C454E68(void *p, f32 a, f32 b) { ((V454E68 *)p)->v3C(a, b); }
+static inline void v3C454E68(V454E68 *self, f32 a, f32 b) { self->v3C(a, b); }
 #pragma cplusplus off
 s32 bank454E68 = 0x400000CC;
 s32 title454E68 = 0x4003B430;
@@ -260,7 +260,7 @@ void LifeTeamSelectMenu_Build(void *self_) {
 
 #pragma push
 #pragma cplusplus  on
-static inline void v444552C8(void *p, s32 a) { ((V4552C8 *)p)->v44(a); }
+static inline void v444552C8(V4552C8 *self, s32 a) { self->v44(a); }
 #pragma cplusplus off
 void LifeTeamSelectMenu_ShowTeam(u8 *self) {
     extern void TeamWordmark_SetTeam(void *, s32);

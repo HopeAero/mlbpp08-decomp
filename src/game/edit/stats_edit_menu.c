@@ -278,24 +278,24 @@ void StatsEditMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void StatsEditMenu_Build(void *arg0) {
-    MenuScreen_Build(arg0);
-    StatsEditMenu_BuildParts(arg0);
-    ((StatsEditMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
-    Screen_SetState(arg0, 5);
+void StatsEditMenu_Build(StatsEditMenu *self) {
+    MenuScreen_Build(self);
+    StatsEditMenu_BuildParts(self);
+    self->menuSavePort = MenuSavePort_New(self, 0);
+    Screen_SetState(self, 5);
 }
 
-void StatsEditMenu_Update(void *arg0) {
-    Screen_Update(arg0);
-    switch (((StatsEditMenu *)arg0)->unk2938) {
+void StatsEditMenu_Update(StatsEditMenu *self) {
+    Screen_Update(self);
+    switch (self->unk2938) {
     case 0:
-        StatsEditMenu_UpdateButtons(arg0);
+        StatsEditMenu_UpdateButtons(self);
         break;
     case 1:
-        StatsEditMenu_UpdateDigits(arg0);
+        StatsEditMenu_UpdateDigits(self);
         break;
     }
-    StatsEditMenu_UpdateButtonCovers(arg0);
+    StatsEditMenu_UpdateButtonCovers(self);
 }
 
 s32 Input_IsRightPressed(s32);

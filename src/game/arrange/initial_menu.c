@@ -85,7 +85,7 @@ void Keyboard_SetLetterSet(void *, s32);
 extern const s32 lbl_1_rodata_2C50[];
 extern void *lbl_1_data_3BF8[];
 extern const u16 lbl_1_rodata_2C70[];
-void *InitialMenu_Create(void *arg0);
+void *InitialMenu_Create(InitialMenu *);
 
 /* Creates the Arrange screen where the initial of the team is chosen. */
 void *InitialMenu_New(void *arg0) {
@@ -98,27 +98,27 @@ void *InitialMenu_New(void *arg0) {
 }
 
 /* Prepares the initial screen with the letter the team has. */
-void *InitialMenu_Create(void *arg0) {
+void *InitialMenu_Create(InitialMenu *self) {
     u16 s[2];
     u8 *p;
     s32 i;
-    KeyboardScreen_Create(arg0);
-    ((InitialMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3BF8);
-    ListCursor_Create((u8 *)arg0 + 0x2B5C);
-    PictureList_Create((u8 *)arg0 + 0x2BD0);
-    Picture_Create((u8 *)arg0 + 0x2BF0);
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    ((InitialMenu *)arg0)->unk2B54 = 0;
-    ((InitialMenu *)arg0)->unk2B58 = 0;
-    ((InitialMenu *)arg0)->unk2BC8 = 0;
+    KeyboardScreen_Create(self);
+    self->vtable = ((u8 *)lbl_1_data_3BF8);
+    ListCursor_Create((u8 *)self + 0x2B5C);
+    PictureList_Create((u8 *)self + 0x2BD0);
+    Picture_Create((u8 *)self + 0x2BF0);
+    M2C_FIELD(self, s32 *, 0x2BCC) = 0;
+    M2C_FIELD(self, s32 *, 0x2B50) = 0;
+    self->unk2B54 = 0;
+    self->unk2B58 = 0;
+    self->unk2BC8 = 0;
     p = (u8 *)Arrange_GetEditedSlot();
     for (i = 0; i < 2; i++) {
         s[i] = ((u16 *)&lbl_1_rodata_2C70)[i];
     }
     s[0] = p[0x57] + 0xDC;
-    Text_Copy((u8 *)arg0 + 0x2CF0, s);
-    return arg0;
+    Text_Copy((u8 *)self + 0x2CF0, s);
+    return self;
 }
 
 /* Frees the initial screen. */
@@ -228,7 +228,7 @@ static inline s32 FBC_41698(void *o) { return ((S41698 *)o)->fBC(); }
 static inline void FF0_41698(void *o) { ((S41698 *)o)->fF0(); }
 static inline void FF4_41698(void *o) { ((S41698 *)o)->fF4(); }
 static inline void M10_41698(void *o, s32 a) { ((M41698 *)o)->f10(a); }
-static inline s32 N3C_41698(void *o) { return ((N41698 *)o)->f3C(); }
+static inline s32 N3C_41698(N41698 *self) { return self->f3C(); }
 #pragma cplusplus reset
 s32 Input_IsAcceptPressed(s32);
 s32 Input_IsCancelPressed(s32);
@@ -331,19 +331,19 @@ s32 TextField_TypeChar(void *, u16 *);
 #pragma cplusplus on
 #pragma inline_depth(0)
 /* Takes the letter typed and shows it over the mark of the team. */
-extern "C" void InitialMenu_TypeLetter(VObj41298 *arg0, s32 arg1) {
+extern "C" void InitialMenu_TypeLetter(InitialMenu *self, s32 arg1) {
     u16 v;
-    if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
-        ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 2);
-        arg0->vF0();
-        InitialMenu_SetOnKeyboard(arg0, 0);
+    if (TextField_TypeChar(fn_1_CA6FC(((VObj41298 *)self)), (u16 *)arg1) != 0) {
+        ListCursor_SetIndex((u8 *)((VObj41298 *)self) + 0x2B5C, 2);
+        ((VObj41298 *)self)->vF0();
+        InitialMenu_SetOnKeyboard(((VObj41298 *)self), 0);
     }
-    v = *(u16 *)TextField_GetChars(fn_1_CA6FC(arg0));
-    TeamPanel_ShowInitial(((InitialMenu *)arg0)->unk2BCC, v);
-    if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 1) != 0) {
-        ((VObj41298 *)((u8 *)arg0 + 0x2BF0))->v10(0);
+    v = *(u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self)));
+    TeamPanel_ShowInitial(self->unk2BCC, v);
+    if (KeyboardScreen_CompareText((u16 *)((u8 *)((VObj41298 *)self) + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(((VObj41298 *)self))), 1) != 0) {
+        ((VObj41298 *)((u8 *)((VObj41298 *)self) + 0x2BF0))->v10(0);
     } else {
-        ((VObj41298 *)((u8 *)arg0 + 0x2BF0))->v10(1);
+        ((VObj41298 *)((u8 *)((VObj41298 *)self) + 0x2BF0))->v10(1);
     }
 }
 #pragma inline_depth reset
@@ -418,16 +418,16 @@ void InitialMenu_BuildParts(u8 *p) {
 #pragma cplusplus reset
 
 /* Shows the name, initial and city the team has now. */
-void InitialMenu_Start(void *arg0) {
+void InitialMenu_Start(InitialMenu *self) {
     u8 *p = (u8 *)Arrange_GetEditedSlot() + 0x42;
-    TeamPanel_SetName(((InitialMenu *)arg0)->unk2BCC, p);
-    TeamPanel_SetInitial(((InitialMenu *)arg0)->unk2BCC, p[0x15]);
-    TeamPanel_SetInitialColor(((InitialMenu *)arg0)->unk2BCC, p[0x1C]);
-    TeamPanel_SetCity(((InitialMenu *)arg0)->unk2BCC, p[0x16]);
-    fn_1_E4000(fn_1_CA6FC(arg0), (u8 *)arg0 + 0x2CF0);
-    InitialMenu_SetOnKeyboard(arg0, 0);
-    Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 6);
-    fn_1_CC690(fn_1_CA6F4(arg0), 0);
+    TeamPanel_SetName(self->unk2BCC, p);
+    TeamPanel_SetInitial(self->unk2BCC, p[0x15]);
+    TeamPanel_SetInitialColor(self->unk2BCC, p[0x1C]);
+    TeamPanel_SetCity(self->unk2BCC, p[0x16]);
+    fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
+    InitialMenu_SetOnKeyboard(self, 0);
+    Keyboard_SetLetterSet(fn_1_CA6F4(self), 6);
+    fn_1_CC690(fn_1_CA6F4(self), 0);
 }
 
 #pragma cplusplus on
@@ -451,21 +451,21 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
 void Keyboard_ShowCursors(void *, s32);
 #pragma cplusplus on
 /* Puts the highlight on the chosen side button of the initial screen. */
-extern "C" void InitialMenu_MoveHighlight(void *arg0) {
+extern "C" void InitialMenu_MoveHighlight(InitialMenu *self) {
     f32 v[2] __attribute__((aligned(16)));
     s32 n;
-    M2C_FIELD(arg0, VObj41F54 **, 0x2B50)->v10(1);
-    n = ListCursor_GetIndex((u8 *)arg0 + 0x2B5C);
-    Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)arg0 + 0x2BD0))->v14(n));
-    Pane_SetPosXY(((InitialMenu *)arg0)->unk2B50, v[0], v[1]);
+    M2C_FIELD(self, VObj41F54 **, 0x2B50)->v10(1);
+    n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
+    Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)self + 0x2BD0))->v14(n));
+    Pane_SetPosXY(self->unk2B50, v[0], v[1]);
     switch (n) {
     case 0:
-        Keyboard_ShowCursors(fn_1_CA6F4(arg0), 1);
+        Keyboard_ShowCursors(fn_1_CA6F4(self), 1);
         break;
     case 1:
     case 2:
     default:
-        Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
+        Keyboard_ShowCursors(fn_1_CA6F4(self), 0);
         break;
     }
 }
@@ -477,13 +477,14 @@ void Sprite_LoadImage(void *, s32, void *);
 void TeamInitial_SetLetter(void *arg0, s32 arg1);
 /* Passes the control to the keyboard or to the side buttons. */
 void InitialMenu_SetOnKeyboard(void *arg0, s32 arg1) {
-    ((InitialMenu *)arg0)->unk2BC8 = arg1;
+    InitialMenu *self = (InitialMenu *)arg0;
+    self->unk2BC8 = arg1;
     if (arg1 == 1) {
-        Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
-        CursorFrame_SetStill(((InitialMenu *)arg0)->unk2B50, 1);
+        Keyboard_ShowFrame(fn_1_CA6F4(self), 1);
+        CursorFrame_SetStill(self->unk2B50, 1);
     } else if (arg1 == 0) {
-        Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
-        CursorFrame_SetStill(((InitialMenu *)arg0)->unk2B50, 0);
+        Keyboard_ShowFrame(fn_1_CA6F4(self), 0);
+        CursorFrame_SetStill(self->unk2B50, 0);
     }
 }
 /* header of a sprite picture in memory */

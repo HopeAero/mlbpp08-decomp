@@ -858,12 +858,13 @@ void Player_SetErrorResistance(void *arg0, u32 arg1) {
 
 /* Sets a player's batting average of last season, in thousandths. */
 void Player_SetBattingAverage(void *arg0, u32 arg1) {
+    Player *self = (Player *)arg0;
     if (arg1 == 0x3FF) {
-        ((Player *)arg0)->battingAverage = 0x3FF;
+        self->battingAverage = 0x3FF;
     } else if (arg1 <= 0x3E8) {
-        ((Player *)arg0)->battingAverage = arg1;
+        self->battingAverage = arg1;
     } else {
-        ((Player *)arg0)->battingAverage = 0x3E8;
+        self->battingAverage = 0x3E8;
     }
 }
 
@@ -1908,11 +1909,12 @@ void PlayerSheet_BuildAbilityPlates(u8 *arg0, void *arg1) {
 #pragma cplusplus on
 /* Creates the cursor that goes over the abilities. */
 extern "C" void PlayerSheet_BuildCursor(u8 *arg0, void *arg1) {
+    PlayerSheet *self = (PlayerSheet *)arg0;
     void *obj = StretchFrame_New(arg1, 0);
-    ((PlayerSheet *)arg0)->unk4F18 = obj;
+    self->unk4F18 = obj;
     Pane_SetRoot(obj, 0);
-    StretchFrame_SetInnerSize(((PlayerSheet *)arg0)->unk4F18, 98.0f, 28.0f);
-    ((UnkA2FCCls *)((PlayerSheet *)arg0)->unk4F18)->vf10(0);
+    StretchFrame_SetInnerSize(self->unk4F18, 98.0f, 28.0f);
+    ((UnkA2FCCls *)self->unk4F18)->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1993,11 +1995,12 @@ extern "C" s32 PlayerSheet_ShowPage(Screen_6B98 *self, u32 page) {
 #pragma cplusplus on
 /* Puts the title of the page, the name and the position badge. */
 extern "C" void PlayerSheet_DrawHeader(u8 *arg0) {
-    Picture_SetData(arg0 + 0x250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + (s32)((PlayerSheet *)arg0)->unk44 * 4 + 0x22C)), 1)));
-    (*(VObjA664b **)(arg0 + 0x4F10))->vf44(((PlayerSheet *)arg0)->unk50);
-    (*(VObjA664b **)(arg0 + 0x4F10))->vf10(((PlayerSheet *)arg0)->unk40);
-    PositionBadge_SetPosition(((PlayerSheet *)arg0)->unk4F14, Player_GetMainPosition(((PlayerSheet *)arg0)->unk50));
-    (*(VObjA664 **)(arg0 + 0x4F14))->vf10(((PlayerSheet *)arg0)->unk40);
+    PlayerSheet *self = (PlayerSheet *)arg0;
+    Picture_SetData((u8 *)self + 0x250, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + (s32)self->unk44 * 4 + 0x22C)), 1)));
+    (*(VObjA664b **)((u8 *)self + 0x4F10))->vf44(self->unk50);
+    (*(VObjA664b **)((u8 *)self + 0x4F10))->vf10(self->unk40);
+    PositionBadge_SetPosition(self->unk4F14, Player_GetMainPosition(self->unk50));
+    (*(VObjA664 **)((u8 *)self + 0x4F14))->vf10(self->unk40);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -2782,24 +2785,26 @@ u8 Player_GetAccessory1(u8 *arg0) {
 #pragma dont_inline on
 /* Gives the player sheet a player already unpacked and draws it from the first ability. */
 void PlayerSheet_ShowPlayer(u8 *arg0, u8 *arg1) {
-    *(u8 **)(arg0 + 0x50) = arg1;
-    ((PlayerSheet *)arg0)->unk3E = Player_IsUsed(arg1);
-    PlayerSheet_SetVisible(arg0, ((PlayerSheet *)arg0)->unk3C);
-    *(u32 *)(arg0 + 0x228) = 0;
-    ListCursor_SetIndex(arg0 + 0x150, 0);
-    ListCursor_SetIndex(arg0 + 0x1BC, 0);
-    ((PlayerSheet *)arg0)->unk142 = 0;
-    ((PlayerSheet *)arg0)->unk141 = 0;
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
+    PlayerSheet *self = (PlayerSheet *)arg0;
+    *(u8 **)((u8 *)self + 0x50) = arg1;
+    self->unk3E = Player_IsUsed(arg1);
+    PlayerSheet_SetVisible((u8 *)self, self->unk3C);
+    *(u32 *)((u8 *)self + 0x228) = 0;
+    ListCursor_SetIndex((u8 *)self + 0x150, 0);
+    ListCursor_SetIndex((u8 *)self + 0x1BC, 0);
+    self->unk142 = 0;
+    self->unk141 = 0;
+    PlayerSheet_ShowPage((Screen_6B98 *)((u8 *)self), self->unk44);
 }
 #pragma dont_inline reset
 
 /* Tells whether there is a player in a place. */
 s32 Player_IsUsed(u8 *arg0) {
-    if (((Player *)arg0)->shortName[0] == 0xFFFF) {
+    Player *self = (Player *)arg0;
+    if (self->shortName[0] == 0xFFFF) {
         return 0;
     }
-    return ((Player *)arg0)->origin != 0;
+    return self->origin != 0;
 }
 
 /* Shows an unpacked player on the sheet with his years as a professional and with the team. */
@@ -2830,31 +2835,31 @@ void PlayerSheet_SetPlayer(u8 *arg0, void *arg1, void *arg2, u8 arg3) {
 }
 
 /* Opens the sheet on the pitching page for a pitcher and on the batting page for the others. */
-void PlayerSheet_GoToOwnPage(u8 *arg0) {
-    if (Player_GetMainPosition(((PlayerSheet *)arg0)->unk50) == 1) {
-        ((PlayerSheet *)arg0)->unk44 = 0;
+void PlayerSheet_GoToOwnPage(PlayerSheet *self) {
+    if (Player_GetMainPosition(self->unk50) == 1) {
+        self->unk44 = 0;
     } else {
-        ((PlayerSheet *)arg0)->unk44 = 2;
+        self->unk44 = 2;
     }
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, *(u32 *)(arg0 + 0x44));
+    PlayerSheet_ShowPage((Screen_6B98 *)((u8 *)self), *(u32 *)((u8 *)self + 0x44));
 }
 
 /* Marks on the sheet the abilities that an injury lowers. */
-void PlayerSheet_SetInjury(u8 *arg0, void *arg1) {
+void PlayerSheet_SetInjury(PlayerSheet *self, void *arg1) {
     ModeMatch_Get();
-    ((PlayerSheet *)arg0)->unk142 = Injury_GetLoweredPitcherAbilities(arg1);
+    self->unk142 = Injury_GetLoweredPitcherAbilities(arg1);
     ModeMatch_Get();
-    ((PlayerSheet *)arg0)->unk141 = Injury_GetLoweredBatterAbilities(arg1);
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
+    self->unk141 = Injury_GetLoweredBatterAbilities(arg1);
+    PlayerSheet_ShowPage((Screen_6B98 *)((u8 *)self), self->unk44);
 }
 
 /* Shows or hides the data of the sheet, leaving its frame. */
-void PlayerSheet_SetFilled(void *arg0, u32 arg1) {
-    if (*((u8 *)arg0 + 0x40) == arg1) {
+void PlayerSheet_SetFilled(PlayerSheet *self, u32 arg1) {
+    if (*((u8 *)self + 0x40) == arg1) {
         return;
     }
-    *((u8 *)arg0 + 0x40) = arg1;
-    PlayerSheet_ShowPage((Screen_6B98 *)arg0, ((PlayerSheet *)arg0)->unk44);
+    *((u8 *)self + 0x40) = arg1;
+    PlayerSheet_ShowPage((Screen_6B98 *)self, self->unk44);
 }
 
 /* Puts the player sheet at a place on the screen. */

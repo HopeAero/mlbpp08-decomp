@@ -33,7 +33,7 @@ typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct { u8 pad[0x70]; u32 p : 9; u32 a : 1; u32 b : 2; u32 c : 1; u32 d : 19; } S2E9;
 typedef struct { u8 pad[0x70]; u32 p : 16; u32 f : 1; u32 d : 15; } S2E9F;
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 typedef int (Pm31F530::*Pmf31F530)();
@@ -478,10 +478,10 @@ void IntroModels_Load(S2E8DCC *self, s32 arg1) {
 #pragma auto_inline reset
 #pragma dont_inline reset
 
-s32 IntroModels_Update(void *arg0) {
+s32 IntroModels_Update(IntroModels *self) {
     s32 i;
-    for (i = 0; i < ((IntroModels *)arg0)->unk4; i++) {
-        RecordedModel_Advance((*(void ***)arg0)[i]);
+    for (i = 0; i < self->unk4; i++) {
+        RecordedModel_Advance((*(void ***)self)[i]);
     }
     return 1;
 }

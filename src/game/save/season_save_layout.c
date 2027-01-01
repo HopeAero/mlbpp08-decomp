@@ -12,10 +12,10 @@ typedef struct SeasonSaveLayout {
 
 extern void SlotSaveLayout_Destroy(void*, int);
 extern u8 lbl_1_data_7010[56];
-void *SeasonSaveLayout_Create(void *arg0) {
-    SlotSaveLayout_Create(arg0);
-    ((SeasonSaveLayout *)arg0)->unk104 = lbl_1_data_7010;
-    return arg0;
+void *SeasonSaveLayout_Create(SeasonSaveLayout *self) {
+    SlotSaveLayout_Create(self);
+    self->unk104 = lbl_1_data_7010;
+    return self;
 }
 
 s32 SeasonSaveLayout_Destroy(s32 arg0, int arg1) {

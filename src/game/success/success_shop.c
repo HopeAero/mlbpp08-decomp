@@ -31,7 +31,7 @@ extern int Input_IsRightPressed(int);
 extern int Input_IsLeftPressed(int);
 
 extern int Input_IsCancelPressed(int);
-extern void SuccessShop_Ask(u8 *, s32);
+extern void SuccessShop_Ask(SuccessShop *, s32);
 typedef void (*VF214AF8)(void *, int);
 typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
 typedef void (*VF214AF8_0)(void *);
@@ -123,7 +123,7 @@ extern s32 Player_IsUsed(void *);
 extern s32 lbl_1_bss_93B8;
 extern s32 gSuccessFreeBatters;
 extern s32 gSuccessFreePitchers;
-void SuccessShop_DrawMoney(u8 *, s32, s32, s32, s32);
+void SuccessShop_DrawMoney(SuccessShop *, s32, s32, s32, s32);
 void SuccessShop_DrawButtons(u8 *);
 extern ItemData5EB70 gSuccessItemTable[];
 extern void SuccessShop_SetInStock(void *, s32);
@@ -454,7 +454,7 @@ extern u32 SuccessShop_Slide(void*, int);
 
 #pragma cplusplus on
 extern "C" void SuccessShop_BlinkArrows(void *arg0);
-extern "C" void SuccessShop_UpdateQuestion(u8 *arg0);
+extern "C" void SuccessShop_UpdateQuestion(SuccessShop *);
 
 #pragma cplusplus reset
 
@@ -466,7 +466,7 @@ extern "C" void SuccessShop_Refresh(void *, s32);
 extern void SuccessShop_DrawDescription(void *);
 
 #pragma cplusplus on
-extern "C" void SuccessShop_BuildAnswerMark(u8 *arg0);
+extern "C" void SuccessShop_BuildAnswerMark(SuccessShop *);
 extern "C" void SuccessShop_BuildScrollBar(void *arg0);
 
 /* Builds the windows, icons and texts of the shop. */
@@ -1152,11 +1152,11 @@ extern "C" void SuccessItem_AddIcon(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" void SuccessShop_DrawMoneyDigit(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
 #pragma use_lmw_stmw on
 /* Draws an amount of money with its comma. */
-extern "C" void SuccessShop_DrawMoney(u8 *p, s32 slot, s32 v, s32 x, s32 y) {
+extern "C" void SuccessShop_DrawMoney(SuccessShop *self, s32 slot, s32 v, s32 x, s32 y) {
     s32 neg;
     s32 px;
     s32 i;
-    ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)(p, 4, 0xB, x, y);
+    ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)((u8 *)self, 4, 0xB, x, y);
     neg = 0;
     v = v < 0 ? -v : v;
     if (v > 999999) {
@@ -1165,18 +1165,18 @@ extern "C" void SuccessShop_DrawMoney(u8 *p, s32 slot, s32 v, s32 x, s32 y) {
     px = x + 0x56;
     for (i = 0; i < 7; i++) {
         if (i == 3 && v >= 1) {
-            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)(p, 4, 0xA, px + 3, y);
+            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)((u8 *)self, 4, 0xA, px + 3, y);
             px -= 6;
         } else if (i == 0 || v != 0) {
-            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)(p, 4, v % 10, px, y);
+            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)((u8 *)self, 4, v % 10, px, y);
             px -= 0xD;
             v /= 10;
-        } else if (neg == 0 && ((SuccessShop *)p)->unk11C < 0) {
-            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)(p, 4, 0xC, px + 2, y);
+        } else if (neg == 0 && self->unk11C < 0) {
+            ((void (*)(void *, s32, s32, s32, s32))SuccessShop_DrawMoneyDigit)((u8 *)self, 4, 0xC, px + 2, y);
             neg = 1;
         }
     }
-    ((SuccessShop *)p)->unkB4 |= 1 << slot;
+    self->unkB4 |= 1 << slot;
 }
 #pragma use_lmw_stmw reset
 
@@ -1303,25 +1303,25 @@ extern "C" void SuccessShop_DrawCursor(void *arg0) {
 }
 
 /* Builds the mark for yes or no in the shop's questions. */
-extern "C" void SuccessShop_BuildAnswerMark(u8 *arg0) {
-    ((SuccessShop *)arg0)->empty = Picture_AddEmpty(((SuccessShop *)arg0)->unk94);
-    ((SuccessShop *)arg0)->surfBuilderF0 = (s32)SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile((void *)(((SuccessShop *)arg0)->surfBuilderF0), 0xEF5, 0x4000C704);
-    Picture_SetData((void *)(*(s32 *)(arg0 + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(((SuccessShop *)arg0)->surfBuilderF0), 1)));
-    (*(V21DA9C **)(arg0 + 0xF4))->vf10(0);
-    ((SuccessShop *)arg0)->unkF8 = 0;
-    ((SuccessShop *)arg0)->unkFB = 0;
-    arg0[0xFA] = 0;
-    ((SuccessShop *)arg0)->unk109 = 0;
+extern "C" void SuccessShop_BuildAnswerMark(SuccessShop *self) {
+    self->empty = Picture_AddEmpty(self->unk94);
+    self->surfBuilderF0 = (s32)SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile((void *)(self->surfBuilderF0), 0xEF5, 0x4000C704);
+    Picture_SetData((void *)(*(s32 *)((u8 *)self + 0xF4)), (void *)((s32)SurfBuilder_Build((void *)(self->surfBuilderF0), 1)));
+    (*(V21DA9C **)((u8 *)self + 0xF4))->vf10(0);
+    self->unkF8 = 0;
+    self->unkFB = 0;
+    ((u8 *)self)[0xFA] = 0;
+    self->unk109 = 0;
 }
 
 /* Shows a question or notice in the box below. */
-extern "C" void SuccessShop_Ask(u8 *arg0, s32 arg1) {
-    ((SuccessShop *)arg0)->unk108 = arg1;
-    ((SuccessShop *)arg0)->unk109 = 1;
-    SuccessShop_ShowHelp(arg0, ((s32 *)lbl_1_data_5B808)[arg1]);
-    ((SuccessShop *)arg0)->unkF8 = 1;
-    arg0[0xF9] = 0;
+extern "C" void SuccessShop_Ask(SuccessShop *self, s32 arg1) {
+    self->unk108 = arg1;
+    self->unk109 = 1;
+    SuccessShop_ShowHelp((u8 *)self, ((s32 *)lbl_1_data_5B808)[arg1]);
+    self->unkF8 = 1;
+    ((u8 *)self)[0xF9] = 0;
 }
 
 #pragma cplusplus on
@@ -1329,31 +1329,31 @@ extern "C" s8 SuccessShop_ReadAnswer(void *);
 extern "C" void SuccessShop_BlinkAnswerMark(u8 *);
 #pragma cplusplus on
 /* Runs the question of the shop and blinks its mark. */
-extern "C" void SuccessShop_UpdateQuestion(u8 *arg0) {
-    s8 state = (s8)((SuccessShop *)arg0)->unk109;
+extern "C" void SuccessShop_UpdateQuestion(SuccessShop *self) {
+    s8 state = (s8)self->unk109;
     if (state == 0) {
         return;
     }
     if (state == 1) {
-        ((SuccessShop *)arg0)->unk10A = SuccessShop_ReadAnswer(arg0);
-        if (((SuccessShop *)arg0)->unk10A != 0) {
-            if (((SuccessShop *)arg0)->unk108 < 2) {
-                ((SuccessShop *)arg0)->unk10A = 1;
+        self->unk10A = SuccessShop_ReadAnswer((u8 *)self);
+        if (self->unk10A != 0) {
+            if (self->unk108 < 2) {
+                self->unk10A = 1;
             }
-            ((SuccessShop *)arg0)->unkF8 = 0;
-            arg0[0xFA] = 11;
-            *(s8 *)(arg0 + 0x109) += 1;
+            self->unkF8 = 0;
+            ((u8 *)self)[0xFA] = 11;
+            *(s8 *)((u8 *)self + 0x109) += 1;
         }
     } else if (state == 2) {
-        (*(V1FC75C **)(arg0 + 0xE0))->vf10(0);
-        *(s8 *)(arg0 + 0x109) = 0;
+        (*(V1FC75C **)((u8 *)self + 0xE0))->vf10(0);
+        *(s8 *)((u8 *)self + 0x109) = 0;
     }
-    ((SuccessShop *)arg0)->unkFA = ((SuccessShop *)arg0)->unkFA + 1;
-    if (((SuccessShop *)arg0)->unkFA >= 11) {
-        ((SuccessShop *)arg0)->unkFA = 0;
-        ((SuccessShop *)arg0)->unkFB ^= 1;
+    self->unkFA = self->unkFA + 1;
+    if (self->unkFA >= 11) {
+        self->unkFA = 0;
+        self->unkFB ^= 1;
     }
-    SuccessShop_BlinkAnswerMark(arg0);
+    SuccessShop_BlinkAnswerMark((u8 *)self);
 }
 
 extern "C" int Input_IsAcceptPressed(int);
@@ -1412,14 +1412,15 @@ extern "C" s8 SuccessShop_ReadAnswer(void *arg) {
 #pragma cplusplus on
 /* Shows or hides the mark on yes or no. */
 extern "C" void SuccessShop_BlinkAnswerMark(u8 *arg0) {
+    SuccessShop *self = (SuccessShop *)arg0;
     s32 on;
-    if ((s8)((SuccessShop *)arg0)->unkF8 != 0 && *(s8 *)(arg0 + 0xFB) != 0) {
-        Pane_SetPosXY(((SuccessShop *)arg0)->empty, (f32)(((SuccessShop *)arg0)->unkF9 * 0x52 + 0x27), 368.0f);
+    if ((s8)self->unkF8 != 0 && *(s8 *)((u8 *)self + 0xFB) != 0) {
+        Pane_SetPosXY(self->empty, (f32)(self->unkF9 * 0x52 + 0x27), 368.0f);
         on = 1;
     } else {
         on = 0;
     }
-    (*(V1FC75C **)(arg0 + 0xF4))->vf10(on);
+    (*(V1FC75C **)((u8 *)self + 0xF4))->vf10(on);
 }
 
 #pragma cplusplus on

@@ -50,7 +50,7 @@ extern s32 Screen_GetLayer(void *, s32);
 extern void fn_1_17308(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void fn_1_14348(void *);
-void SeasonAwardsMenu_HandlePageInput(void *);
+void SeasonAwardsMenu_HandlePageInput(SeasonAwardsMenu *);
 void SeasonAwardsMenu_InstallStepMethod(void *, void *);
 typedef struct { Rod37C10Ent e[8]; } Rod37C10Tbl;
 void SeasonScreen_Build(void *);
@@ -285,12 +285,13 @@ __declspec(section ".rodata") static Rod37C10Tbl pageMethods55D = { {
 } };
 /* Selects the active step for the Season awards display. */
 void SeasonAwardsMenu_SetStep(void *arg0, s32 arg1) {
+    SeasonAwardsMenu *self = (SeasonAwardsMenu *)arg0;
     Rod37C10Tbl tbl;
     Rod37C10Ent sel;
-    ((SeasonAwardsMenu *)arg0)->unk2BA4 = arg1;
+    self->unk2BA4 = arg1;
     tbl = pageMethods55D;
-    sel = tbl.e[((SeasonAwardsMenu *)arg0)->unk2BA4];
-    SeasonAwardsMenu_InstallStepMethod(arg0, &sel);
+    sel = tbl.e[self->unk2BA4];
+    SeasonAwardsMenu_InstallStepMethod(self, &sel);
 }
 
 /* Installs the behavior for the active step of the Season awards display. */
@@ -305,32 +306,32 @@ void SeasonAwardsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict 
 #pragma dont_inline reset
 
 /* Changes award pages or leaves the awards display. */
-void SeasonAwardsMenu_HandlePageInput(void *arg0) {
-    s32 sel = ((SeasonAwardsMenu *)arg0)->unk2BA4;
+void SeasonAwardsMenu_HandlePageInput(SeasonAwardsMenu *self) {
+    s32 sel = self->unk2BA4;
     if (Input_IsPreviousTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
         sel--;
-        ((SeasonAwardsMenu *)arg0)->unk2BAC = ((SeasonAwardsMenu *)arg0)->unk2BA4;
-        ((SeasonAwardsMenu *)arg0)->unk2BB0 = 0;
+        self->unk2BAC = self->unk2BA4;
+        self->unk2BB0 = 0;
         if (sel < 0) {
             sel = 6;
         }
-        ((SeasonAwardsMenu *)arg0)->unk2BA8 = sel;
-        SeasonAwardsMenu_SetStep(arg0, 7);
+        self->unk2BA8 = sel;
+        SeasonAwardsMenu_SetStep(self, 7);
     } else if (Input_IsNextTabPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
         sel++;
-        ((SeasonAwardsMenu *)arg0)->unk2BAC = ((SeasonAwardsMenu *)arg0)->unk2BA4;
-        ((SeasonAwardsMenu *)arg0)->unk2BB0 = 0;
+        self->unk2BAC = self->unk2BA4;
+        self->unk2BB0 = 0;
         if (sel > 6) {
             sel = 0;
         }
-        ((SeasonAwardsMenu *)arg0)->unk2BA8 = sel;
-        SeasonAwardsMenu_SetStep(arg0, 7);
+        self->unk2BA8 = sel;
+        SeasonAwardsMenu_SetStep(self, 7);
     } else if (Input_IsAcceptPressed(0)) {
-        SeasonScreen_FinishWithSound(arg0, 1, 1);
+        SeasonScreen_FinishWithSound(self, 1, 1);
     } else if (Input_IsCancelPressed(0)) {
-        SeasonScreen_FinishWithSound(arg0, 0, 1);
+        SeasonScreen_FinishWithSound(self, 0, 1);
     }
 }
 

@@ -73,18 +73,18 @@ void fn_1_6F6064(void *arg0) {
 #pragma cplusplus on
 /* Starts, moves and ends the show of Great American Ball Park (Cincinnati) for a home run: smoke from its two
    chimneys. */
-extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
+extern "C" void GreatAmericanPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
     u8 *p;
     s32 i;
     if (arg1 == 0) {
-        if (((V6F6068 *)arg0)->vf6C() == 8) {
-            arg0[0x844] = 1;
-            GreatAmericanPark_StartSmoke(arg0);
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)lbl_1_data_165430;
+        if (self->vf6C() == 8) {
+            ((u8 *)self)[0x844] = 1;
+            GreatAmericanPark_StartSmoke((u8 *)self);
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)lbl_1_data_165430;
         }
     } else if (arg1 == 2) {
-        if (arg0[0x844] != 0) {
-            p = arg0;
+        if (((u8 *)self)[0x844] != 0) {
+            p = ((u8 *)self);
             for (i = 0; i < 2; i++) {
                 SmokeEmitter_Stop(*(void **)(p + 0x83C));
                 if (*(void **)(p + 0x83C) != 0) {
@@ -93,8 +93,8 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(u8 *arg0, s32 arg1) {
                 }
                 p += 4;
             }
-            arg0[0x844] = 0;
-            *(W6F6068 *)(arg0 + 0xFC) = *(W6F6068 *)__ptmf_null;
+            ((u8 *)self)[0x844] = 0;
+            *(W6F6068 *)((u8 *)self + 0xFC) = *(W6F6068 *)__ptmf_null;
         }
     }
 }

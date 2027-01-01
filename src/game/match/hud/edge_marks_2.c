@@ -337,7 +337,7 @@ void fn_1_9DAC0(void) {
 #pragma cplusplus on
 extern "C" void *PlayerPlate_New(void *, void *);
 static inline void vis9DE48(void *o, int v) { ((V9DE48 *)o)->vf10(v); }
-static inline void set9DE48(void *o, void *v) { ((V9DE48 *)o)->vf44(v); }
+static inline void set9DE48(V9DE48 *self, void *v) { self->vf44(v); }
 #pragma cplusplus reset
 typedef struct { u8 b[0x100]; } O9DE48;
 typedef struct {

@@ -721,9 +721,9 @@ struct Unk10CB8Cls {
 };
 
 /* Sets the width and height of a panel of a screen. */
-extern "C" void Panel_SetSize(void *arg0, f32 arg1, f32 arg2) {
-    ((Unk10CB8Cls *)arg0)->vf40(arg1);
-    ((Unk10CB8Cls *)arg0)->vf44(arg2);
+extern "C" void Panel_SetSize(Unk10CB8Cls *self, f32 arg1, f32 arg2) {
+    self->vf40(arg1);
+    self->vf44(arg2);
 }
 #pragma cplusplus reset
 

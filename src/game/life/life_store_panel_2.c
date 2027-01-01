@@ -187,10 +187,10 @@ extern "C" void LifeItemIconHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1
 #pragma cplusplus reset
 
 /* Gives a panel of the talks that shows nothing its starting values. */
-void* LifeEmptyPanel_Create(void* arg0, void* arg1, void* arg2) {
-    TalkPanel_Create(arg0);
-    ((LifeEmptyPanel *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_13AB40);
-    return arg0;
+void* LifeEmptyPanel_Create(LifeEmptyPanel *self, void* arg1, void* arg2) {
+    TalkPanel_Create(((void*)self));
+    self->unk0 = (u32)((u8 *)lbl_1_data_13AB40);
+    return ((void*)self);
 }
 
 /* Deletes a panel of the talks that shows nothing and what it holds. */

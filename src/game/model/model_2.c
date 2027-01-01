@@ -329,7 +329,7 @@ void *DressedModel_Destroy(void *arg0, int arg1) {
 
 #pragma dont_inline on
 extern void *BatModel_Destroy(void *, s32);
-extern void BatModel_SetVisible(u8 *arg0, s32 arg1);
+extern void BatModel_SetVisible(BatModel *, s32 arg1);
 extern void BatModel_Update(u8 *arg0);
 extern void *BodyModel_Destroy(void *arg0, s32 arg1);
 extern u8 DressedModel_IsShadowOn(u8 *arg0);
@@ -2491,376 +2491,377 @@ void Model_DressLifeCharacter(u8 *p) {
 /* Dresses a character that has the face of a Mii. */
 extern "C" void Model_DressMii(register u8 *arg0)
 {
-    if (arg0[0x1BC7]) {
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+    VObj16D498 *self = (VObj16D498 *)arg0;
+    if (((register u8 *)self)[0x1BC7]) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Anim_SetHeadTiltOn((char *)arg0 + 0x250, 0);
+            Anim_SetHeadTiltOn((char *)((register u8 *)self) + 0x250, 0);
             break;
         case 1:
         case 2:
         case 3:
-            Anim_SetHeadTiltOn((char *)arg0 + 0x250, 1);
+            Anim_SetHeadTiltOn((char *)((register u8 *)self) + 0x250, 1);
             break;
         }
     }
-    switch (*(s32 *)(arg0 + 0x1B74)) {
+    switch (*(s32 *)(((register u8 *)self) + 0x1B74)) {
     case 0:
     case 1:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 2:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         }
-        Model_ShowFielderHands(arg0);
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowFielderHands(((register u8 *)self));
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 3:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         }
-        Model_ShowCatcherHands(arg0);
-        switch (*(s32 *)(arg0 + 0x1B84)) {
+        Model_ShowCatcherHands(((register u8 *)self));
+        switch (*(s32 *)(((register u8 *)self) + 0x1B84)) {
         case 0:
-            Model_ShowHeadgear(arg0, -1);
+            Model_ShowHeadgear(((register u8 *)self), -1);
             break;
         case 1:
         case 2:
-            Model_ShowHeadgear(arg0, 25);
+            Model_ShowHeadgear(((register u8 *)self), 25);
             break;
         }
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowChestPiece(arg0, 0);
+            Model_ShowChestPiece(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowChestPiece(arg0, 1);
+            Model_ShowChestPiece(((register u8 *)self), 1);
             break;
         case 2:
         case 3:
-            Model_ShowChestPiece(arg0, 2);
+            Model_ShowChestPiece(((register u8 *)self), 2);
             break;
         }
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
         break;
     case 4:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 5:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
+            Model_ShowBody(((register u8 *)self), 5);
             break;
         }
-        Model_ShowFielderHands(arg0);
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowFielderHands(((register u8 *)self));
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 6:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        switch (*(s32 *)(arg0 + 0x1B84)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B84)) {
         case 0:
-            Model_ShowHeadgear(arg0, -1);
+            Model_ShowHeadgear(((register u8 *)self), -1);
             break;
         case 1:
         case 2:
-            Model_ShowHeadgear(arg0, 25);
+            Model_ShowHeadgear(((register u8 *)self), 25);
             break;
         }
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 7:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 8:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 9:
     case 10:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 11:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, -1);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), -1);
         break;
     case 12:
-        switch (*(s32 *)(arg0 + 0x1B70)) {
+        switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
         case 0:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 0);
-            Model_ShowLeftHand(arg0, 0);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 0);
+            Model_ShowLeftHand(((register u8 *)self), 0);
             break;
         case 1:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 6);
-            Model_ShowLeftHand(arg0, 6);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 6);
+            Model_ShowLeftHand(((register u8 *)self), 6);
             break;
         case 2:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 7);
-            Model_ShowLeftHand(arg0, 7);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 7);
+            Model_ShowLeftHand(((register u8 *)self), 7);
             break;
         case 3:
-            Model_ShowBody(arg0, 5);
-            Model_ShowRightHand(arg0, 11);
-            Model_ShowLeftHand(arg0, 11);
+            Model_ShowBody(((register u8 *)self), 5);
+            Model_ShowRightHand(((register u8 *)self), 11);
+            Model_ShowLeftHand(((register u8 *)self), 11);
             break;
         }
-        Model_ShowHeadgear(arg0, -1);
-        Model_ShowRightEarGuard(arg0, -1);
-        Model_ShowLeftEarGuard(arg0, -1);
-        Model_ShowChestPiece(arg0, 7);
+        Model_ShowHeadgear(((register u8 *)self), -1);
+        Model_ShowRightEarGuard(((register u8 *)self), -1);
+        Model_ShowLeftEarGuard(((register u8 *)self), -1);
+        Model_ShowChestPiece(((register u8 *)self), 7);
         break;
     }
-    Model_SetSpecialHead(arg0, -1);
-    Model_ShowSpecialMask(arg0, -1);
-    Model_ShowMiiFace(arg0, 0);
-    Model_ShowHair(arg0, -1, 0);
-    Model_ShowBeard(arg0, -1);
+    Model_SetSpecialHead(((register u8 *)self), -1);
+    Model_ShowSpecialMask(((register u8 *)self), -1);
+    Model_ShowMiiFace(((register u8 *)self), 0);
+    Model_ShowHair(((register u8 *)self), -1, 0);
+    Model_ShowBeard(((register u8 *)self), -1);
 
-    if ((1 <= *(s32 *)(arg0 + 0x60) && 5 >= *(s32 *)(arg0 + 0x60)) ||
-        (1 <= *(s32 *)(arg0 + 0x64) && 5 >= *(s32 *)(arg0 + 0x64))) {
-        PieceSlot_SetPalette(arg0 + 0x190, (void *)0x6A1, s16AF54Table1[*(s32 *)(arg0 + 0x1B88)]);
+    if ((1 <= *(s32 *)(((register u8 *)self) + 0x60) && 5 >= *(s32 *)(((register u8 *)self) + 0x60)) ||
+        (1 <= *(s32 *)(((register u8 *)self) + 0x64) && 5 >= *(s32 *)(((register u8 *)self) + 0x64))) {
+        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)0x6A1, s16AF54Table1[*(s32 *)(((register u8 *)self) + 0x1B88)]);
     } else {
-        PieceSlot_SetPalette(arg0 + 0x190, (void *)0x6A1, lbl_1_data_25FC8[*(s32 *)(arg0 + 0x1B88)]);
+        PieceSlot_SetPalette(((register u8 *)self) + 0x190, (void *)0x6A1, lbl_1_data_25FC8[*(s32 *)(((register u8 *)self) + 0x1B88)]);
     }
-    PieceSlot_SetPalette(arg0 + 0x170, (void *)0x6A1, s16AF54Table2[*(s32 *)(arg0 + 0x1B8C)]);
-    PieceSlot_SetPalette(arg0 + 0x180, (void *)0x6A1, s16AF54Table2[*(s32 *)(arg0 + 0x1B90)]);
-    Model_ShowGlasses(arg0, -1);
-    Model_ShowRightEarring(arg0, -1);
-    Model_ShowLeftEarring(arg0, -1);
-    switch (*(s32 *)(arg0 + 0x1B70)) {
+    PieceSlot_SetPalette(((register u8 *)self) + 0x170, (void *)0x6A1, s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B8C)]);
+    PieceSlot_SetPalette(((register u8 *)self) + 0x180, (void *)0x6A1, s16AF54Table2[*(s32 *)(((register u8 *)self) + 0x1B90)]);
+    Model_ShowGlasses(((register u8 *)self), -1);
+    Model_ShowRightEarring(((register u8 *)self), -1);
+    Model_ShowLeftEarring(((register u8 *)self), -1);
+    switch (*(s32 *)(((register u8 *)self) + 0x1B70)) {
     case 0:
     case 1:
-        Model_SetNumberVisible(arg0, 1);
-        if (*(s32 *)(arg0 + 0x70) == -1) {
-            Model_SetChestLetterVisible(arg0, 1);
+        Model_SetNumberVisible(((register u8 *)self), 1);
+        if (*(s32 *)(((register u8 *)self) + 0x70) == -1) {
+            Model_SetChestLetterVisible(((register u8 *)self), 1);
         } else {
-            Model_SetChestLetterVisible(arg0, 0);
+            Model_SetChestLetterVisible(((register u8 *)self), 0);
         }
-        Model_SetCapLetterVisible(arg0, 1);
+        Model_SetCapLetterVisible(((register u8 *)self), 1);
         break;
     case 2:
-        Model_SetNumberVisible(arg0, 1);
-        Model_SetChestLetterVisible(arg0, 0);
-        Model_SetCapLetterVisible(arg0, 1);
+        Model_SetNumberVisible(((register u8 *)self), 1);
+        Model_SetChestLetterVisible(((register u8 *)self), 0);
+        Model_SetCapLetterVisible(((register u8 *)self), 1);
         break;
     case 3:
-        Model_SetNumberVisible(arg0, 0);
-        Model_SetChestLetterVisible(arg0, 0);
-        Model_SetCapLetterVisible(arg0, 1);
+        Model_SetNumberVisible(((register u8 *)self), 0);
+        Model_SetChestLetterVisible(((register u8 *)self), 0);
+        Model_SetCapLetterVisible(((register u8 *)self), 1);
         break;
     }
-    ((VObj16D498 *)arg0)->vf10(((VObj16D498 *)arg0)->vf38());
+    self->vf10(self->vf38());
 }
 #pragma cplusplus reset
 
@@ -3251,12 +3252,12 @@ int FieldModel_Init(void *arg0) {
 }
 
 /* Creates the bat of the plays in the field. */
-void *FieldBat_Create(void *arg0) {
-    ModelNode_Init(arg0);
-    TextureSwap_Create((u8 *)arg0 + 0x110);
-    ((FieldBat *)arg0)->unk134 = 0;
-    ((FieldBat *)arg0)->unk138 = 0;
-    return arg0;
+void *FieldBat_Create(FieldBat *self) {
+    ModelNode_Init(self);
+    TextureSwap_Create((u8 *)self + 0x110);
+    self->unk134 = 0;
+    self->unk138 = 0;
+    return self;
 }
 
 /* Destroys the bat of the plays in the field. */
@@ -3326,40 +3327,40 @@ extern "C" void FieldBat_SetVisible(VObj16CB58 *arg0, s32 arg1) {
 unsigned int FieldBat_IsVisible(void *arg0) { return (*(unsigned char *)((char *)arg0 + 0x24) >> 6) & 1; }
 
 /* Chooses the shape of the bat of the plays in the field: whole, one of the two broken halves or cracked. */
-void FieldBat_SetShape(u8 *arg0, s32 arg1) {
-    ((FieldBat *)arg0)->unk134 = arg1;
+void FieldBat_SetShape(FieldBat *self, s32 arg1) {
+    self->unk134 = arg1;
     switch (arg1) {
     case 0:
-        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x4002E7EC));
         break;
     case 1:
-        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x40040074));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x40040074));
         break;
     case 2:
-        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x400422D4));
         break;
     case 3:
-        ModelNode_SetModel(arg0, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
+        ModelNode_SetModel((u8 *)self, (void *)FileData_LoadModel(0x6A1, 0x4003AE70));
         break;
     }
 }
 
 /* Gets the shape of the bat of the plays in the field. */
-s32 FieldBat_GetShape(void *arg0) {
-    return ((FieldBat *)arg0)->unk134;
+s32 FieldBat_GetShape(FieldBat *self) {
+    return self->unk134;
 }
 
 /* Gives the bat of the plays in the field the colours of one of the 13 bats. */
-void FieldBat_SetType(u8 *arg0, void *arg1_) {
+void FieldBat_SetType(FieldBat *self, void *arg1_) {
     int arg1 = (int)arg1_;
-    ((FieldBat *)arg0)->unk138 = arg1;
-    ((FieldBat *)arg0)->unk130 = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
-    TextureSwap_SetPalettes(arg0 + 0x110, (s32)(arg0 + 0x130), 1);
+    self->unk138 = arg1;
+    self->unk130 = FileData_LoadPalette(0x6A1, lbl_1_data_26410[arg1]);
+    TextureSwap_SetPalettes((u8 *)self + 0x110, (s32)((u8 *)self + 0x130), 1);
 }
 
 /* Gets which of the 13 bats the one of the plays in the field is. */
-int FieldBat_GetType(u8 *arg0) {
-    return ((FieldBat *)arg0)->unk138;
+int FieldBat_GetType(FieldBat *self) {
+    return self->unk138;
 }
 
 /* Puts the bat of the plays in the field in a hand, with its place and turn. */
@@ -4941,32 +4942,32 @@ s32 BatModel_Attach(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline reset
 
 /* Leaves the bat whole again. */
-void BatModel_MakeWhole(void *arg0) {
-    ((BatModel *)arg0)->unk284 = 0;
-    ((BatModel *)arg0)->unk290 = 1;
+void BatModel_MakeWhole(BatModel *self) {
+    self->unk284 = 0;
+    self->unk290 = 1;
 }
 
 #pragma cplusplus on
 /* Shows or hides a bat, with its second half if it is broken. */
-extern "C" void BatModel_SetVisible(u8 *arg0, s32 arg1) {
-    ((VObj16683C *)(arg0 + 0x40))->vf10(arg1);
-    if (((BatModel *)arg0)->unk640 != 0) {
-        ((VObj16683C *)(arg0 + 0x2A0))->vf10(arg1);
+extern "C" void BatModel_SetVisible(BatModel *self, s32 arg1) {
+    ((VObj16683C *)((u8 *)self + 0x40))->vf10(arg1);
+    if (self->unk640 != 0) {
+        ((VObj16683C *)((u8 *)self + 0x2A0))->vf10(arg1);
     } else {
-        ((VObj16683C *)(arg0 + 0x2A0))->vf10(0);
+        ((VObj16683C *)((u8 *)self + 0x2A0))->vf10(0);
     }
-    switch (((BatModel *)arg0)->unk284) {
+    switch (self->unk284) {
     case 0:
     case 2:
-        ((VObj16683C *)(arg0 + 0x150))->vf10(0);
-        ((VObj16683C *)(arg0 + 0x470))->vf10(0);
+        ((VObj16683C *)((u8 *)self + 0x150))->vf10(0);
+        ((VObj16683C *)((u8 *)self + 0x470))->vf10(0);
         break;
     case 1:
-        ((VObj16683C *)(arg0 + 0x150))->vf10(arg1);
-        if (((BatModel *)arg0)->unk640 != 0) {
-            ((VObj16683C *)(arg0 + 0x470))->vf10(arg1);
+        ((VObj16683C *)((u8 *)self + 0x150))->vf10(arg1);
+        if (self->unk640 != 0) {
+            ((VObj16683C *)((u8 *)self + 0x470))->vf10(arg1);
         } else {
-            ((VObj16683C *)(arg0 + 0x470))->vf10(0);
+            ((VObj16683C *)((u8 *)self + 0x470))->vf10(0);
         }
         break;
     }
@@ -4974,27 +4975,28 @@ extern "C" void BatModel_SetVisible(u8 *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 /* Whether a bat is shown. */
-s32 BatModel_IsVisible(void* arg0) {
-    return (((BatModel *)arg0)->unk64 >> 6) & 1;
+s32 BatModel_IsVisible(BatModel *self) {
+    return (self->unk64 >> 6) & 1;
 }
 
 #pragma dont_inline on
 /* Chooses the hand the bat is made for: right-handed or left-handed. */
 void BatModel_SetSide(void *arg0, s32 arg1) {
-    ((BatModel *)arg0)->unk288 = arg1;
-    ((BatModel *)arg0)->unk290 = 1;
+    BatModel *self = (BatModel *)arg0;
+    self->unk288 = arg1;
+    self->unk290 = 1;
 }
 #pragma dont_inline reset
 
 /* Sets whether a bat is whole, broken in two or cracked. */
-void BatModel_SetState(void *arg0, s32 arg1) {
-    ((BatModel *)arg0)->unk284 = arg1;
-    ((BatModel *)arg0)->unk290 = 1;
+void BatModel_SetState(BatModel *self, s32 arg1) {
+    self->unk284 = arg1;
+    self->unk290 = 1;
 }
 
 /* Gets whether the bat is whole, broken or cracked. */
-s32 BatModel_GetState(void *arg0) {
-    return ((BatModel *)arg0)->unk284;
+s32 BatModel_GetState(BatModel *self) {
+    return self->unk284;
 }
 
 extern u32 lbl_1_data_267F8[14];

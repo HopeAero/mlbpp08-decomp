@@ -290,8 +290,8 @@ static inline S5ED744 *mk5ED744(void) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 #pragma cplusplus on
-static inline s32 v14_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v14(x); }
-static inline s32 v10_5F14F8(void *o, s32 x) { return ((V5F14F8 *)o)->v10(x); }
+static inline s32 v14_5F14F8(V5F14F8 *self, s32 x) { return self->v14(x); }
+static inline s32 v10_5F14F8(V5F14F8 *self, s32 x) { return self->v10(x); }
 #pragma cplusplus reset
 
 #pragma inline_depth(0)

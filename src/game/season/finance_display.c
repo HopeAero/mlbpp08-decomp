@@ -241,55 +241,55 @@ extern "C" void FinanceDisplay_SetLedgerAmount(void *, s32, s32);
 #pragma use_lmw_stmw on
 
 /* Shows monthly income, expenses and the resulting balance. */
-extern "C" void FinanceDisplay_FillMonthlyLedger(void *arg0, s32 arg1, void *arg2) {
+extern "C" void FinanceDisplay_FillMonthlyLedger(FinanceDisplay *self, s32 arg1, void *arg2) {
     s32 a = Finance_CalcMonthIncome(arg2);
     s32 b = Finance_CalcMonthExpenses(arg2);
     s32 c = Finance_CalcMonthProfit(arg2);
 
     Finance_GetMoney();
-    if (((FinanceDisplay *)arg0)->unk160 == 0) {
+    if (self->unk160 == 0) {
         for (s32 i = 0; i <= 4; i++) {
-            FinanceDisplay_SetLedgerAmount(arg0, i, Finance_GetMonthlyItem(arg2, i));
+            FinanceDisplay_SetLedgerAmount(self, i, Finance_GetMonthlyItem(arg2, i));
         }
-        FinanceDisplay_SetLedgerAmount(arg0, 0xA, a);
-    } else if (((FinanceDisplay *)arg0)->unk160 == 1) {
+        FinanceDisplay_SetLedgerAmount(self, 0xA, a);
+    } else if (self->unk160 == 1) {
         for (s32 i = 5; i <= 9; i++) {
-            FinanceDisplay_SetLedgerAmount(arg0, i, Finance_GetMonthlyItem(arg2, i));
+            FinanceDisplay_SetLedgerAmount(self, i, Finance_GetMonthlyItem(arg2, i));
         }
-        FinanceDisplay_SetLedgerAmount(arg0, 0xB, b);
+        FinanceDisplay_SetLedgerAmount(self, 0xB, b);
     } else {
-        FinanceDisplay_SetLedgerAmount(arg0, 0xC, a);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xD, b);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xE, c);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xF, Finance_GetMonthlyItem(arg2, 0xA));
+        FinanceDisplay_SetLedgerAmount(self, 0xC, a);
+        FinanceDisplay_SetLedgerAmount(self, 0xD, b);
+        FinanceDisplay_SetLedgerAmount(self, 0xE, c);
+        FinanceDisplay_SetLedgerAmount(self, 0xF, Finance_GetMonthlyItem(arg2, 0xA));
     }
 }
 
 #pragma use_lmw_stmw on
 /* Shows income, expenses and the balance for the selected year. */
-extern "C" void FinanceDisplay_FillYearlyLedger(void *arg0, void *arg1) {
+extern "C" void FinanceDisplay_FillYearlyLedger(FinanceDisplay *self, void *arg1) {
     s32 a = Finance_CalcYearIncome(arg1);
     s32 b = Finance_CalcYearExpenses(arg1);
     s32 c = Finance_CalcYearProfit(arg1);
 
     Finance_GetMoney();
-    if (((FinanceDisplay *)arg0)->unk160 == 0) {
+    if (self->unk160 == 0) {
         s32 i;
         for (i = 0; i <= 4; i++) {
-            FinanceDisplay_SetLedgerAmount(arg0, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));
+            FinanceDisplay_SetLedgerAmount(self, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));
         }
-        FinanceDisplay_SetLedgerAmount(arg0, 0xA, a);
-    } else if (((FinanceDisplay *)arg0)->unk160 == 1) {
+        FinanceDisplay_SetLedgerAmount(self, 0xA, a);
+    } else if (self->unk160 == 1) {
         s32 i;
         for (i = 5; i <= 9; i++) {
-            FinanceDisplay_SetLedgerAmount(arg0, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));
+            FinanceDisplay_SetLedgerAmount(self, i, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, i));
         }
-        FinanceDisplay_SetLedgerAmount(arg0, 0xB, b);
+        FinanceDisplay_SetLedgerAmount(self, 0xB, b);
     } else {
-        FinanceDisplay_SetLedgerAmount(arg0, 0xC, a);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xD, b);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xE, c);
-        FinanceDisplay_SetLedgerAmount(arg0, 0xF, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, 0xA));
+        FinanceDisplay_SetLedgerAmount(self, 0xC, a);
+        FinanceDisplay_SetLedgerAmount(self, 0xD, b);
+        FinanceDisplay_SetLedgerAmount(self, 0xE, c);
+        FinanceDisplay_SetLedgerAmount(self, 0xF, ((s32 (*)(void *, s32))Finance_GetYearItem)(arg1, 0xA));
     }
 }
 #pragma use_lmw_stmw reset

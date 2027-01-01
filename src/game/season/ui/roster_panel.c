@@ -460,11 +460,12 @@ void RosterPanel_ShowTotals(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void RosterPanel_ShowPage(u8 *arg0, s32 arg1)
 {
-    u8 *p = arg0 + 0xE8;
+    RosterPanel *self = (RosterPanel *)arg0;
+    u8 *p = (u8 *)self + 0xE8;
     s32 i;
-    ((RosterPanel *)arg0)->unkE0 = arg1;
+    self->unkE0 = arg1;
     for (i = 0; i < 4; i++) {
-        ((VObj6C *)NodeHolder_Access(p))->vf10(i == ((RosterPanel *)arg0)->unkE0);
+        ((VObj6C *)NodeHolder_Access(p))->vf10(i == self->unkE0);
         p += 4;
     }
 }
@@ -474,14 +475,14 @@ typedef struct S6CBCE8Tbl { s32 v[3][4]; } S6CBCE8Tbl;
 #pragma use_lmw_stmw on
 __declspec(section ".rodata") static S6CBCE8Tbl lbl_1_rodata_448C0 = { { { 0, 1, 2, 0 }, { 0, 2, 0, 0 }, { 0, 1, 3, 0 } } };
 __declspec(section ".rodata") static S6CBCE8Cnt lbl_1_rodata_448F0 = { { 3, 2, 3 } };
-void RosterPanel_ShowNextPage(u8 *arg0)
+void RosterPanel_ShowNextPage(RosterPanel *self)
 {
     S6CBCE8Tbl tbl = lbl_1_rodata_448C0;
     S6CBCE8Cnt cnt = lbl_1_rodata_448F0;
-    s32 i = (((RosterPanel *)arg0)->unkDC + 1) % cnt.v[((RosterPanel *)arg0)->unkE4];
+    s32 i = (self->unkDC + 1) % cnt.v[self->unkE4];
 
-    ((RosterPanel *)arg0)->unkDC = i;
-    RosterPanel_ShowPage(arg0, tbl.v[((RosterPanel *)arg0)->unkE4][i]);
+    self->unkDC = i;
+    RosterPanel_ShowPage((u8 *)self, tbl.v[self->unkE4][i]);
     Sound_PlayEffect(Engine_GetSound(), 0x1004);
 }
 #pragma use_lmw_stmw reset

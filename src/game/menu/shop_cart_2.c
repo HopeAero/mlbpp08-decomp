@@ -399,7 +399,7 @@ extern "C" void ShopCardPlaceList_GetEntry(Obj6E1CB0 **arg0) {
 }
 #pragma cplusplus reset
 
-int CardList_Append(void *arg0, void *arg1);
+int CardList_Append(CardList *, void *arg1);
 void CardList_ReadAt(void);
 void CardList_GetAt(void) { CardList_ReadAt(); }
 int CardList_Add(void *arg0, void *arg1) { return CardList_Append(arg0, arg1); }
@@ -588,20 +588,20 @@ void ShopCardPool_Clear(u8 *arg0) {
 }
 
 void CardEntry_Copy(void *arg0, void *arg1);
-int CardList_Append(void *arg0, void *arg1) {
+int CardList_Append(CardList *self, void *arg1) {
     void CardEntry_Copy(void *, void *);
-    int CardList_AddBlock(void *);
-    CardEntry_Copy(*(char **)((char *)arg0 + 0x18) + ((CardList *)arg0)->unkC * 8 + 0xc, arg1);
-    ((CardList *)arg0)->unk4 += 1;
-    if (++((CardList *)arg0)->unkC >= 0x40) {
-        CardList_AddBlock(arg0);
+    int CardList_AddBlock(CardList *);
+    CardEntry_Copy(*(char **)((char *)self + 0x18) + self->unkC * 8 + 0xc, arg1);
+    self->unk4 += 1;
+    if (++self->unkC >= 0x40) {
+        CardList_AddBlock(self);
     }
     return 1;
 }
 
 void CardList_ReadAt(void) { CardList_FindEntry(); }
 
-int CardList_AddBlock(void *arg0) {
+int CardList_AddBlock(CardList *self) {
     void *node = (void *)Memory_NewInHeap(0x20c, 1);
     if (node != 0) {
         node = CardList_InitBlock(node);
@@ -609,12 +609,12 @@ int CardList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = ((CardList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)((CardList *)arg0)->unk18 + 4) = node;
-    ((CardList *)arg0)->unk18 = node;
-    ((CardList *)arg0)->unk8 += 1;
-    ((CardList *)arg0)->unkC = 0;
+    *(void **)((char *)node + 8) = self->unk18;
+    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)self->unk18 + 4) = node;
+    self->unk18 = node;
+    self->unk8 += 1;
+    self->unkC = 0;
     return 1;
 }
 

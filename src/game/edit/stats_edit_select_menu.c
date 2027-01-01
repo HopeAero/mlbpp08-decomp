@@ -61,7 +61,7 @@ typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
 #pragma cplusplus on
-inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
+inline u8 *VObj2F4F00_call20(VObj2F4F00 *self) { return self->v20(); }
 #pragma cplusplus reset
 extern s32 Screen_GetLayer(void *, s32);
 #pragma cplusplus on
@@ -453,14 +453,14 @@ void StatsEditSelectMenu_LoadFiles(void *arg0) {
     Screen_SetState(arg0, 2);
 }
 
-void StatsEditSelectMenu_Build(u8 *arg0) {
+void StatsEditSelectMenu_Build(StatsEditSelectMenu *self) {
     extern void *MenuSavePort_New(void *, s32);
     extern void StatsEditSelectMenu_BuildParts(void *);
     extern int Screen_SetState();
-    ((StatsEditSelectMenu *)arg0)->menuSavePort = MenuSavePort_New(arg0, 0);
-    MenuScreen_Build(arg0);
-    StatsEditSelectMenu_BuildParts(arg0);
-    Screen_SetState(arg0, 5);
+    self->menuSavePort = MenuSavePort_New((u8 *)self, 0);
+    MenuScreen_Build((u8 *)self);
+    StatsEditSelectMenu_BuildParts((u8 *)self);
+    Screen_SetState((u8 *)self, 5);
 }
 
 extern int Screen_SetState();
@@ -1162,26 +1162,27 @@ extern "C" void StatsEditSelectMenu_ShowPage(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
-    s32 n = ((StatsEditSelectMenu *)arg0)->unk39E0;
+    StatsEditSelectMenu *self = (StatsEditSelectMenu *)arg0;
+    s32 n = self->unk39E0;
     if (n > 1) {
-        NumberText_SetPageOf(((StatsEditSelectMenu *)arg0)->unkDB70, (void *)(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), (void *)n, PageDigits(((StatsEditSelectMenu *)arg0)->unk39E4 + 1), PageDigits(n), 0);
-        ((StatsEditSelectMenu *)arg0)->unk39E2 = ((StatsEditSelectMenu *)arg0)->unk39E4;
-        ((void (*)(void *))StatsEditSelectMenu_ShowPage)(arg0);
-        if (((StatsEditSelectMenu *)arg0)->unk39E2 == 0) {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(0);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(0);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(1);
-        } else if (((StatsEditSelectMenu *)arg0)->unk39E2 == ((StatsEditSelectMenu *)arg0)->unk39E0 - 1) {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(0);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(0);
+        NumberText_SetPageOf(self->unkDB70, (void *)(self->unk39E4 + 1), (void *)n, PageDigits(self->unk39E4 + 1), PageDigits(n), 0);
+        self->unk39E2 = self->unk39E4;
+        ((void (*)(void *))StatsEditSelectMenu_ShowPage)((u8 *)self);
+        if (self->unk39E2 == 0) {
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(0);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(0);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
+        } else if (self->unk39E2 == self->unk39E0 - 1) {
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(0);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(0);
         } else {
-            (*(VObj2E5244 **)(arg0 + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)(arg0 + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)(arg0 + 0xEAC0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
+            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
+            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
         }
     }
 }

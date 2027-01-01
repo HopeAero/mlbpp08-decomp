@@ -241,23 +241,23 @@ void LifeAbilityHistoryMenu_RequestFiles(void *arg0) {
 void LifeAbilityHistoryMenu_Build(void *);
 u8 LifeRetirement_GetYearIndex(u8 *);
 #pragma cplusplus on
-extern "C" void LifeAbilityHistoryMenu_BuildStep(u8 *arg0) {
+extern "C" void LifeAbilityHistoryMenu_BuildStep(LifeAbilityHistoryMenu *self) {
     u8 *p;
     u32 i;
 
-    SeasonScreen_Build(arg0);
-    Screen_AddTitle(arg0, 0xF7D, titleText_133F90);
-    if (*(bool *)(arg0 + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
-        ((LifeAbilityHistoryMenu *)arg0)->unk2BF4 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
+    SeasonScreen_Build((u8 *)self);
+    Screen_AddTitle((u8 *)self, 0xF7D, titleText_133F90);
+    if (*(bool *)((u8 *)self + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
+        self->unk2BF4 = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
-        ((LifeAbilityHistoryMenu *)arg0)->unk2BF4 = Season_GetYearIndex() + 1;
+        self->unk2BF4 = Season_GetYearIndex() + 1;
     }
-    for (i = 0, p = arg0; i < *(u32 *)(arg0 + 0x2BF4); p += 4, i++) {
+    for (i = 0, p = ((u8 *)self); i < *(u32 *)((u8 *)self + 0x2BF4); p += 4, i++) {
         *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);
     }
-    ((void **)(arg0 + 0x2B9C))[*(u32 *)(arg0 + 0x2BF4)] = Life_GetPlayerRecord();
-    LifeAbilityHistoryMenu_Build(arg0);
-    Screen_SetState(arg0, 5);
+    ((void **)((u8 *)self + 0x2B9C))[*(u32 *)((u8 *)self + 0x2BF4)] = Life_GetPlayerRecord();
+    LifeAbilityHistoryMenu_Build((u8 *)self);
+    Screen_SetState((u8 *)self, 5);
 }
 #pragma cplusplus reset
 

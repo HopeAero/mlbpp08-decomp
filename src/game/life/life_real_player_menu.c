@@ -267,23 +267,23 @@ struct VObj4141E0 : VObjC0 {
     virtual Ret4141E0 vfFC(s32, s32);
 };
 /* Puts the first team and the first player and takes him as the player of MLB Life. */
-extern "C" void LifeRealPlayerMenu_Init(VObj4141E0 *arg0) {
+extern "C" void LifeRealPlayerMenu_Init(LifeRealPlayerMenu *self) {
     Ret4141E0 a;
     void *p;
     SeasonScreen_Init();
-    fn_1_10C98(arg0->vfD0(), 1);
-    ((LifeRealPlayerMenu *)arg0)->unk2B98 = 0;
-    ((LifeRealPlayerMenu *)arg0)->unk2B9C = 0;
+    fn_1_10C98(((VObj4141E0 *)self)->vfD0(), 1);
+    self->unk2B98 = 0;
+    self->unk2B9C = 0;
     Player_Create(&a);
     Memory_Clear(&a, 0xE4);
     {
-        const Ret4141E0 &tmp = arg0->vfFC(((LifeRealPlayerMenu *)arg0)->unk2B98, ((LifeRealPlayerMenu *)arg0)->unk2B9C);
+        const Ret4141E0 &tmp = ((VObj4141E0 *)self)->vfFC(self->unk2B98, self->unk2B9C);
         Player_Copy(&a, (void *)&tmp);
         Player_Destroy((void *)&tmp, -1);
     }
     p = Life_GetNewPlayer();
-    PackedPlayer_SetId(p, Player_GetId((u8 *)arg0 + 0x2BB4));
-    Life_SetPlayerId(Player_GetId((void *)((s32)arg0 + 0x2BB4)));
+    PackedPlayer_SetId(p, Player_GetId((u8 *)((VObj4141E0 *)self) + 0x2BB4));
+    Life_SetPlayerId(Player_GetId((void *)((s32)((VObj4141E0 *)self) + 0x2BB4)));
     Player_GetTeam((void *)Life_GetPlayerId());
     Season_SetUserTeam();
     Player_Destroy(&a, -1);
@@ -599,28 +599,29 @@ extern s32 SeasonTeamPicker_GetPreviousGroupTeam(u8 *);
 /* Changes the team or the division with the shoulder buttons. */
 int LifeRealPlayerMenu_ReadTeamButtons(char *p)
 {
+    LifeRealPlayerMenu *self = (LifeRealPlayerMenu *)p;
     if (Input_IsTeamRightPressed(0)) {
-        TeamPicker_StartForward((void *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2B98 = SeasonTeamPicker_GetNextTeam((u8 *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2BAC = 2;
+        TeamPicker_StartForward((void *)(self->seasonTeamPicker));
+        self->unk2B98 = SeasonTeamPicker_GetNextTeam((u8 *)(self->seasonTeamPicker));
+        self->unk2BAC = 2;
         return 1;
     }
     if (Input_IsGroupRightPressed(0)) {
-        TeamPicker_StartNextGroup((void *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2B98 = SeasonTeamPicker_GetNextGroupTeam((u8 *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2BAC = 2;
+        TeamPicker_StartNextGroup((void *)(self->seasonTeamPicker));
+        self->unk2B98 = SeasonTeamPicker_GetNextGroupTeam((u8 *)(self->seasonTeamPicker));
+        self->unk2BAC = 2;
         return 1;
     }
     if (Input_IsTeamLeftPressed(0)) {
-        TeamPicker_StartBack((void *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2B98 = SeasonTeamPicker_GetPreviousTeam((void *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2BAC = 1;
+        TeamPicker_StartBack((void *)(self->seasonTeamPicker));
+        self->unk2B98 = SeasonTeamPicker_GetPreviousTeam((void *)(self->seasonTeamPicker));
+        self->unk2BAC = 1;
         return 1;
     }
     if (Input_IsGroupLeftPressed(0)) {
-        TeamPicker_StartPreviousGroup((void *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2B98 = SeasonTeamPicker_GetPreviousGroupTeam((u8 *)(((LifeRealPlayerMenu *)p)->seasonTeamPicker));
-        ((LifeRealPlayerMenu *)p)->unk2BAC = 1;
+        TeamPicker_StartPreviousGroup((void *)(self->seasonTeamPicker));
+        self->unk2B98 = SeasonTeamPicker_GetPreviousGroupTeam((u8 *)(self->seasonTeamPicker));
+        self->unk2BAC = 1;
         return 1;
     }
     return 0;

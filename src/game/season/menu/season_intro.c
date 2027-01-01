@@ -597,13 +597,13 @@ void SeasonTextRoll_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
 #pragma dont_inline reset
 
 /* Waits briefly before the text begins scrolling. */
-void SeasonTextRoll_WaitBeforeScroll(void *arg0) {
-    if (((SeasonTextRoll *)arg0)->unk2CD0 >= 30) {
-        ((SeasonTextRoll *)arg0)->unk2CD0 = 0;
-        ((SeasonTextRoll *)arg0)->unk2CC8 = 0;
-        SeasonTextRoll_SetStep(arg0, 1);
+void SeasonTextRoll_WaitBeforeScroll(SeasonTextRoll *self) {
+    if (self->unk2CD0 >= 30) {
+        self->unk2CD0 = 0;
+        self->unk2CC8 = 0;
+        SeasonTextRoll_SetStep(self, 1);
     }
-    ((SeasonTextRoll *)arg0)->unk2CD0 += 1;
+    self->unk2CD0 += 1;
 }
 #pragma cplusplus on
 class A649794 {

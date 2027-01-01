@@ -15,7 +15,7 @@ extern u8 lbl_1_bss_1DCC8[];
 extern u8 lbl_1_bss_1DD88[];
 typedef struct S4BCC04 { u16 id; u32 b; u32 c; } S4BCC04;
 void List_AddPlayerId();
-void *IdList_InitCopy(void *arg0, void *arg1);
+void *IdList_InitCopy(IdList *, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
 typedef struct Rank4BC9FC { u16 id; u32 a; u32 b; } Rank4BC9FC;
 extern u8 lbl_1_bss_1DCD8[];
@@ -320,15 +320,15 @@ s32 LifeStats_IsStatKnown(s32 a, s32 b) {
 }
 
 #pragma dont_inline reset
-void *IdList_InitCopy(void *arg0, void *arg1) {
-    ((IdList *)arg0)->unk0 = (u32)lbl_1_data_91B4;
-    IdList_InitBlock((u8 *)arg0 + 0x10);
-    IdList_CopyFrom(arg0, arg1);
-    return arg0;
+void *IdList_InitCopy(IdList *self, void *arg1) {
+    self->unk0 = (u32)lbl_1_data_91B4;
+    IdList_InitBlock((u8 *)self + 0x10);
+    IdList_CopyFrom(self, arg1);
+    return self;
 }
 
 s32 IdList_Append(void *, void *);
-void *IdList_InitCopy(void *arg0, void *arg1);
+void *IdList_InitCopy(IdList *, void *arg1);
 void *IdList_CopyFrom(void *arg0, void *arg1);
 /* Empties a list of player numbers and copies another into it. */
 void *IdList_CopyFrom(void *arg0, void *arg1) {

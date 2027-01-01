@@ -1598,23 +1598,25 @@ extern "C" void Player_SetMainPosition(void *arg0, u32 arg1) {
 
 /* Sets the home runs a player hit last season. */
 extern "C" void Player_SetHomeRuns(void *arg0, u16 arg1) {
+    Player *self = (Player *)arg0;
     if (arg1 == 0x3FF) {
-        ((Player *)arg0)->homeRuns = 0x3FF;
+        self->homeRuns = 0x3FF;
     } else if (arg1 <= 0x3E7) {
-        ((Player *)arg0)->homeRuns = arg1;
+        self->homeRuns = arg1;
     } else {
-        ((Player *)arg0)->homeRuns = 0x3E7;
+        self->homeRuns = 0x3E7;
     }
 }
 
 /* Sets the runs a player batted in last season. */
 extern "C" void Player_SetRunsBattedIn(void *arg0, u16 arg1) {
+    Player *self = (Player *)arg0;
     if (arg1 == 0x3FF) {
-        ((Player *)arg0)->runsBattedIn = 0x3FF;
+        self->runsBattedIn = 0x3FF;
     } else if (arg1 <= 0x3E7) {
-        ((Player *)arg0)->runsBattedIn = arg1;
+        self->runsBattedIn = arg1;
     } else {
-        ((Player *)arg0)->runsBattedIn = 0x3E7;
+        self->runsBattedIn = 0x3E7;
     }
 }
 
@@ -2655,8 +2657,8 @@ extern "C" void PlayerCard_DrawBatting(u8 *self_) {
 void *memset(void *, int, unsigned long);
 void Player_Unpack(void *, void *);
 void Player_ReadRosterEntry(void *, void *);
-u8 Player_GetProYears(void *);
-u8 Player_IsRookie(void *);
+u8 Player_GetProYears(Player *);
+u8 Player_IsRookie(Player *);
 /* Tells how high a batter tends to hit the ball. */
 u8 Player_GetTrajectory(u8 *arg0) {
     return ((Player *)arg0)->trajectory;
@@ -2945,13 +2947,13 @@ void PlayerCard_SetPlayerWithContract(u8 *arg0, void *arg1, u32 arg2, u32 arg3, 
 
 #pragma dont_inline on
 /* Tells how many years a player has been a professional. */
-u8 Player_GetProYears(void *arg0) {
-    return ((Player *)arg0)->proYears;
+u8 Player_GetProYears(Player *self) {
+    return self->proYears;
 }
 
 /* Tells whether a player is a rookie. */
-u8 Player_IsRookie(void *arg0) {
-    return (((Player *)arg0)->isRookie >> 3) & 1;
+u8 Player_IsRookie(Player *self) {
+    return (self->isRookie >> 3) & 1;
 }
 #pragma dont_inline reset
 

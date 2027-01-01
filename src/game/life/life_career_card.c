@@ -102,7 +102,7 @@ extern void __destroy_arr(void *, void *, int, int);
 
 extern void Pane_SetPos(void *, void *);
 
-extern void LifeCareerCard_BuildFrame(void *);
+extern void LifeCareerCard_BuildFrame(LifeCareerCard *);
 extern void LifeCareerCard_BuildBusySign(void *);
 extern void LifeCareerCard_BuildEmptySign(void *);
 extern void LifeCareerCard_BuildLabels(void *);
@@ -113,8 +113,8 @@ extern void LifeCareerCard_BuildTeams(void *);
 extern void LifeCareerCard_Refresh(void *);
 
 #pragma cplusplus on
-static inline void vA40B4AC(void *p, s32 a) { ((Obj40B4AC *)p)->f1C(a); }
-static inline void vB40B4AC(void *p, P40B4AC *v) { ((Obj40B4AC *)p)->f28(v->x, v->y); }
+static inline void vA40B4AC(Obj40B4AC *self, s32 a) { self->f1C(a); }
+static inline void vB40B4AC(Obj40B4AC *self, P40B4AC *v) { self->f28(v->x, v->y); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec40B4AC;
 typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attribute__((aligned(16))) Arg40B4AC;
@@ -502,7 +502,7 @@ extern "C" void LifeCareerCard_BuildEmptySign(void *arg0) {
 }
 
 /* Builds the frame of the card of a career. */
-extern "C" void LifeCareerCard_BuildFrame(void *arg0) {
+extern "C" void LifeCareerCard_BuildFrame(LifeCareerCard *self) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     void *obj;
@@ -511,11 +511,11 @@ extern "C" void LifeCareerCard_BuildFrame(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, (s32)cardFile40B, (s32)boxPos40B[0]);
     Layout_LoadPoint(b, (s32)cardFile40B, (s32)boxPos40B[1]);
-    obj = Screen_CreatePanel(arg0, 0);
-    ((LifeCareerCard *)arg0)->unk148 = obj;
+    obj = Screen_CreatePanel(self, 0);
+    self->unk148 = obj;
     Pane_SetRoot(obj, 0);
-    (*(VObj40C93C **)((u8 *)arg0 + 0x148))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(((LifeCareerCard *)arg0)->unk148, a);
+    (*(VObj40C93C **)((u8 *)self + 0x148))->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(self->unk148, a);
 }
 #pragma cplusplus on
 #pragma opt_common_subs off
