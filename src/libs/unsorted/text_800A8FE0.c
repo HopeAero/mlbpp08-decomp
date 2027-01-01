@@ -92,8 +92,6 @@ extern struct SramControl {
     u8 unk50[4];
 } Scb_802B7020[1];
 
-
-
 s32 ftell(void *);
 s32 __flush_all(void);
 
@@ -526,6 +524,16 @@ void PSMTXRotRad(void *arg0, s32 arg1, f32 farg0);
 
 #pragma push
 #pragma scheduling off
+
+#pragma inline_depth inline_depth(0)
+#pragma scheduling reset
+void MTXInitStack(s32 *arg0, s32 arg1) {
+    arg0[0] = arg1;
+    arg0[2] = 0;
+}
+#pragma inline_depth reset
+#pragma scheduling off
+
 s32 MTXPush(void *arg0, s32 arg1) {
     M2C_UNK PSMTXCopy(s32, s32);
     s32 temp_r0;
@@ -1569,7 +1577,4 @@ u32 __fwrite(u32 arg0, u32 arg1, s32 arg2, void *arg3);
 #pragma pop
 extern s32 __AID_Callback[2];
 
-void MTXInitStack(s32 *arg0, s32 arg1) {
-    arg0[0] = arg1;
-    arg0[2] = 0;
-}
+

@@ -47,6 +47,19 @@ s32 NANDPrivateCreate(const char *path, u8 perm, u8 attr) {
   return nandConvertErrorCode(nandCreate(path, perm, attr, NULL, FALSE, TRUE));
 }
 
+/* text of strikers (src/RVL_SDK/nand/nand.c) */
+s32 NANDCreateAsync(const char* path, u8 perm, u8 attr,
+                    NANDAsyncCallback callback, NANDCommandBlock* block) {
+    if (!nandIsInitialized()) {
+        return NAND_RESULT_FATAL_ERROR;
+    }
+
+    block->callback = callback;
+    return nandConvertErrorCode(
+        nandCreate(path, perm, attr, block, TRUE, FALSE));
+}
+
+
 s32 NANDPrivateCreateAsync(const char *path, u8 perm, u8 attr, NANDCallback cb,
                            NANDCommandBlock *block) {
   if (!nandIsInitialized()) {
@@ -88,6 +101,18 @@ s32 NANDPrivateDelete(const char *path) {
 
   return nandConvertErrorCode(nandDelete(path, NULL, FALSE, TRUE));
 }
+
+/* text of strikers (src/RVL_SDK/nand/nand.c) */
+s32 NANDDeleteAsync(const char* path, NANDAsyncCallback callback,
+                    NANDCommandBlock* block) {
+    if (!nandIsInitialized()) {
+        return NAND_RESULT_FATAL_ERROR;
+    }
+
+    block->callback = callback;
+    return nandConvertErrorCode(nandDelete(path, block, TRUE, FALSE));
+}
+
 
 s32 NANDPrivateDeleteAsync(const char *path, NANDCallback cb,
                            NANDCommandBlock *block) {
@@ -208,6 +233,19 @@ ISFSError nandCreateDir(const char *path, const u8 perm, const u8 attr,
     }
   }
 }
+
+/* text of strikers (src/RVL_SDK/nand/nand.c) */
+s32 NANDCreateDirAsync(const char* path, u8 perm, u8 attr,
+                       NANDAsyncCallback callback, NANDCommandBlock* block) {
+    if (!nandIsInitialized()) {
+        return NAND_RESULT_FATAL_ERROR;
+    }
+
+    block->callback = callback;
+    return nandConvertErrorCode(
+        nandCreateDir(path, perm, attr, block, TRUE, FALSE));
+}
+
 
 s32 NANDPrivateCreateDir(const char *path, u8 perm, u8 attr) {
   if (!nandIsInitialized()) {
@@ -467,40 +505,5 @@ static BOOL nandInspectPermission(const u8 perm) {
   } else {
     return FALSE;
   }
-}
-
-/* text of strikers (src/RVL_SDK/nand/nand.c) */
-s32 NANDCreateAsync(const char* path, u8 perm, u8 attr,
-                    NANDAsyncCallback callback, NANDCommandBlock* block) {
-    if (!nandIsInitialized()) {
-        return NAND_RESULT_FATAL_ERROR;
-    }
-
-    block->callback = callback;
-    return nandConvertErrorCode(
-        nandCreate(path, perm, attr, block, TRUE, FALSE));
-}
-
-/* text of strikers (src/RVL_SDK/nand/nand.c) */
-s32 NANDDeleteAsync(const char* path, NANDAsyncCallback callback,
-                    NANDCommandBlock* block) {
-    if (!nandIsInitialized()) {
-        return NAND_RESULT_FATAL_ERROR;
-    }
-
-    block->callback = callback;
-    return nandConvertErrorCode(nandDelete(path, block, TRUE, FALSE));
-}
-
-/* text of strikers (src/RVL_SDK/nand/nand.c) */
-s32 NANDCreateDirAsync(const char* path, u8 perm, u8 attr,
-                       NANDAsyncCallback callback, NANDCommandBlock* block) {
-    if (!nandIsInitialized()) {
-        return NAND_RESULT_FATAL_ERROR;
-    }
-
-    block->callback = callback;
-    return nandConvertErrorCode(
-        nandCreateDir(path, perm, attr, block, TRUE, FALSE));
 }
 

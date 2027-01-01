@@ -18,12 +18,11 @@ extern BOOL __OSInNandBoot;
 extern BOOL __OSIsDiag;
 
 
-u32 gap_10_8031B224_sbss;
-volatile u32 DVDLowIntType;
+u32 __OSNextPartitionType = 0;
+volatile BOOL Prepared_8031B220;
 BOOL __OSInReboot;
 extern volatile u32 DVDLowIntType;
 static DVDDiskID lbl_802B6D20 ATTRIBUTE_ALIGN(32);
-extern u32 gap_10_8031B224_sbss;
 
 OSExecParams* __OSExecParamsAddr : OS_BASE_CACHED + 0x30F0;
 s32 __OSCurrentTGCOffset : OS_BASE_CACHED + 0x30F4;
@@ -229,7 +228,7 @@ void __OSLaunchNextFirmware(void) {
     tmd = (ESTitleMeta*)OSAllocFromMEM1ArenaLo(OSRoundUp32B(sizeof(ESTitleMeta)), 64);
     t2 = (ESTicketView*)OSAllocFromMEM1ArenaLo(OSRoundUp32B(sizeof(ESTicketView)), 32);
 
-    if (gap_10_8031B224_sbss == __OSLaunchPartitionType && *(u32*)OSPhysicalToCached(0x3198)) {
+    if (__OSNextPartitionType == __OSLaunchPartitionType && *(u32*)OSPhysicalToCached(0x3198)) {
         rc = ESP_InitLib();
         if (rc == 0) {
             rc = ESP_DiGetTicketView(NULL, t2);
@@ -308,7 +307,7 @@ void __OSLaunchNextFirmware(void) {
         bootGameInfo = NULL;
         partInfoPtr = partInfo;
         for (i = 0; i < gameToc->numGamePartitions; i++) {
-            if (partInfoPtr->type == gap_10_8031B224_sbss) {
+            if (partInfoPtr->type == __OSNextPartitionType) {
                 bootGameInfo = partInfoPtr;
             }
 
@@ -319,7 +318,7 @@ void __OSLaunchNextFirmware(void) {
             gameToc++;
             partInfoPtr = partInfo + 4;
             for (i = 0; i < gameToc->numGamePartitions; i++) {
-                if (partInfoPtr->type == gap_10_8031B224_sbss) {
+                if (partInfoPtr->type == __OSNextPartitionType) {
                     bootGameInfo = partInfoPtr;
                 }
 
@@ -1080,7 +1079,7 @@ void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* 
     OSDisableInterrupts();
 
     if (__OSInReboot) {
-        gap_10_8031B224_sbss = __OSLaunchPartitionType;
+        __OSNextPartitionType = __OSLaunchPartitionType;
     }
 
     params = OSAllocFromMEM1ArenaLo(sizeof(OSExecParams), 1);
@@ -1093,7 +1092,7 @@ void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* 
     params->argsUseDefault = argsUseDefault;
     if (!argsUseDefault) {
         params->argsAddr = OSAllocFromMEM1ArenaLo(0x2000, 1);
-        if (gap_10_8031B224_sbss == 2 && !__OSInReboot) {
+        if (__OSNextPartitionType == 2 && !__OSInReboot) {
             PackInstallerArgs(params->argsAddr, argc, argv);
         } else {
             PackArgs(params->argsAddr, argc, argv);
@@ -1195,5 +1194,4 @@ void __OSBootDol(u32 doloffset, u32 restartCode, char* const argv[]) {
     __OSBootDolSimple(0xffffffff, restartCode, saveStart, saveEnd, FALSE, argvlen, argvToPass);
 }
 
-volatile BOOL Prepared_8031B220;
-u32 lbl_8031B214;
+volatile u32 DVDLowIntType;

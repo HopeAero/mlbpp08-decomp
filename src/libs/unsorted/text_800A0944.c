@@ -1541,12 +1541,16 @@ u32 __fwrite(u32 arg0, u32 arg1, s32 arg2, void *arg3);
 extern s32 __AID_Callback[2];
 
 /* ASSEMBLY: this function is written in assembly in the original library */
-/* text of mkw */
+/* text of mkw; OSLoadContext uses the two marks */
+void __RAS_OSDisableInterrupts_begin(void);
+void __RAS_OSDisableInterrupts_end(void);
 asm int OSDisableInterrupts(void) {
   nofralloc;
+entry __RAS_OSDisableInterrupts_begin
   mfmsr r3;
   rlwinm r4, r3, 0, 0x11, 0xf;
   mtmsr r4;
+entry __RAS_OSDisableInterrupts_end
   rlwinm r3, r3, 0x11, 0x1f, 0x1f;
   blr;
 }

@@ -1,8 +1,8 @@
 #include "revolution/os.h"
 #include <cstring>
 
-static void __OSSystemCallVectorStart(void);
-static void __OSSystemCallVectorEnd(void);
+void __OSSystemCallVectorStart(void);
+void __OSSystemCallVectorEnd(void);
 void __OSInitSystemCall(void);
 
 static void SystemCallVector(void);  /* assembly in the original */

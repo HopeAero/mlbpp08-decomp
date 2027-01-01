@@ -8,6 +8,9 @@ extern BOOL FixedPitch;
 
 static char* ParseStringS(u16, const char *, OSFontHeader **, int *);
 static char* ParseStringW(u16, const char *, OSFontHeader **, int *);
+OSFontHeader * FontDataAnsi;
+OSFontHeader * FontDataSjis;
+BOOL FixedPitch;
 static char* (*ParseString)(u16, const char *, OSFontHeader **, int *);
 
 extern u16 HankakuToCode[] ;
@@ -465,6 +468,3 @@ u16 Zenkaku2Code[1224] = {
     0, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787,
     788, 789, 790, 791, 792, 793, 794, 795, 0, 0, 0, 0
 };
-BOOL FixedPitch;
-OSFontHeader * FontDataSjis;
-OSFontHeader * FontDataAnsi;

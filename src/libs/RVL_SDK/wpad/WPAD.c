@@ -83,6 +83,8 @@ BOOL WPADiSendWriteData(WPADCmdQueue* queue, void* p_buf, u16 len, u32 addr, WPA
 BOOL WPADiSendReadData(WPADCmdQueue* queue, void* p_buf, u16 len, u32 addr, WPADCallback callback);
 void WPADiClearQueue(WPADCmdQueue* queue);
 
+BOOL __CanPushCmdQueue(WPADCmdQueue* queue, s8 cmd_num);
+
 void* noAlloc(u32 size) {
     DEBUGPrint("No Alloc: Nothing to do!!!\n");
     return NULL;
@@ -618,16 +620,6 @@ s8 __GetCmdNumber(WPADCmdQueue* queue) {
     return num;
 }
 
-BOOL __CanPushCmdQueue(WPADCmdQueue* queue, s8 cmd_num) {
-    s8 curr = __GetCmdNumber(queue);
-
-    if (curr + cmd_num <= queue->cmdlen - 1) {
-        return TRUE;
-    } else {
-        return FALSE;
-    }
-}
-
 BOOL WPADiPushCommand(WPADCmdQueue* queue, WPADCommand cmd) {
     BOOL enable;
 
@@ -1159,6 +1151,11 @@ void WPADInit(void) {
     }
 }
 
+/* what follows stands in our game where the reference has another version: our own reading of it */
+void fn_80108D3C(void) {
+}
+
+
 // These SDK entry points are retained in the retail binary for the product.sel export symbol table.
 #pragma push
 #pragma force_active on
@@ -1186,6 +1183,39 @@ u32 WPADGetWorkMemorySize(void) {
 s32 WPADGetStatus() {
     return WUDGetStatus();
 }
+
+/* text of news (src/revolution/WPAD/WPAD.c) */
+u8 WPADGetRadioSensitivity(s32 chan) {
+    WPADControlBlock* p_wpd = _wpdcb[chan];
+    BOOL enable;
+    u8 sense;
+
+    enable = OSDisableInterrupts();
+    sense = p_wpd->radioSense;
+    OSRestoreInterrupts(enable);
+
+    return sense;
+}
+
+void WPADGetAddress(s32 chan, u8* addr) {
+    WPADControlBlock* p_wpd = _wpdcb[chan];
+    BOOL enable;
+    s8 handle;
+    u8* devAddr;
+
+    enable = OSDisableInterrupts();
+    handle = p_wpd->dev_handle;
+    OSRestoreInterrupts(enable);
+
+    devAddr = _WUDGetDevAddr((u8)handle);
+
+    if (devAddr) {
+        memcpy(addr, devAddr, 6);
+    } else {
+        memset(addr, 0, 6);
+    }
+}
+
 
 u8 WPADGetSensorBarPosition() {
     BOOL enable;
@@ -2368,25 +2398,6 @@ BOOL WPADiSendSetReportType(WPADCmdQueue* queue, u32 fmt, BOOL powerSave, WPADCa
     return WPADiPushCommand(queue, cmd);
 }
 
-void WPADGetAddress(s32 chan, u8* addr) {
-    WPADControlBlock* p_wpd = _wpdcb[chan];
-    BOOL enable;
-    s8 handle;
-    u8* devAddr;
-
-    enable = OSDisableInterrupts();
-    handle = p_wpd->dev_handle;
-    OSRestoreInterrupts(enable);
-
-    devAddr = _WUDGetDevAddr((u8)handle);
-
-    if (devAddr) {
-        memcpy(addr, devAddr, 6);
-    } else {
-        memset(addr, 0, 6);
-    }
-}
-
 void WPADShutdown() {
     return;
 }
@@ -2477,6 +2488,17 @@ BOOL WPADiSendReadData(WPADCmdQueue* queue, void* p_buf, u16 len, u32 addr, WPAD
     return result;
 }
 
+BOOL __CanPushCmdQueue(WPADCmdQueue* queue, s8 cmd_num) {
+    s8 curr = __GetCmdNumber(queue);
+
+    if (curr + cmd_num <= queue->cmdlen - 1) {
+        return TRUE;
+    } else {
+        return FALSE;
+    }
+}
+
+
 void WPADiClearQueue(WPADCmdQueue* queue) {
     BOOL enable;
 
@@ -2489,25 +2511,8 @@ void WPADiClearQueue(WPADCmdQueue* queue) {
     OSRestoreInterrupts(enable);
 }
 
-/* what follows stands in our game where the reference has another version: our own reading of it */
-void fn_80108D3C(void) {
-}
-
-/* text of news (src/revolution/WPAD/WPAD.c) */
-u8 WPADGetRadioSensitivity(s32 chan) {
-    WPADControlBlock* p_wpd = _wpdcb[chan];
-    BOOL enable;
-    u8 sense;
-
-    enable = OSDisableInterrupts();
-    sense = p_wpd->radioSense;
-    OSRestoreInterrupts(enable);
-
-    return sense;
-}
-
-
 u32 lbl_803157C0[10];
+u32 lbl_803157A0[8]; /* nothing uses it: room that the game leaves here */
 u8 _sleepTime;
 u8 _dpdSensitivity;
 u8 _sensorBarPos;

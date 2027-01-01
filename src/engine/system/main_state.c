@@ -60,6 +60,114 @@ extern Obj8031AF70 *lbl_8031AF70;
 #pragma optimization_level 4
 
 
+s32 MainState_Boot(s32 arg0, s32 arg1);
+
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus on
+/* OSInitFastCast of Nintendo's SDK (revolution/os/OSFastCast.h), an inline written in assembly there: it sets the
+   quantisation registers that convert between floats and small integers */
+static inline void OSInitFastCast(void) {
+    asm {
+        li r3, 4
+        oris r3, r3, 4
+        mtspr 0x392, r3
+        li r3, 5
+        oris r3, r3, 5
+        mtspr 0x393, r3
+        li r3, 6
+        oris r3, r3, 6
+        mtspr 0x394, r3
+        li r3, 7
+        oris r3, r3, 7
+        mtspr 0x395, r3
+    }
+}
+
+extern "C" {
+void *OSGetCurrentThread(void);
+s32 OSSetThreadPriority(void *thread, s32 priority);
+void OSPanic(const char *file, int line, const char *msg, ...);
+void PadManager_Init(void *arg0);
+s32 FileLoader_Init(void *arg0, s32 arg1);
+void *Task_Init(void *self);
+void *Display_Init(void *self);
+void fn_80040B8C(void *arg0);
+extern s32 lbl_8031BA78;
+extern char lbl_801688F8[];
+extern char lbl_80168904[];
+}
+typedef struct Vec2_8005E4C4 {
+    f32 x, y;
+} __attribute__((aligned(16))) Vec2_8005E4C4;
+/* what the program shows; built and taken down by its own functions */
+struct Task_8005E4C4 {
+    virtual ~Task_8005E4C4();
+};
+
+extern "C" void main(void) {
+    volatile u8 running;
+    Vec2_8005E4C4 size;
+    Vec2_8005E4C4 scale;
+    u8 app[0x4340] __attribute__((aligned(16)));
+    void *p;
+
+    OSInitFastCast();
+    OSSetThreadPriority(OSGetCurrentThread(), 16);
+    Engine_CreateManagers();
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    size.x = 1.0f;
+    size.y = 0.933f;
+    fn_80044A20(Engine_GetGraphics(), &scale.x);
+    fn_80044A34(Engine_GetGraphics(), &size.x);
+    Gfx_Init(Engine_GetGraphics(), 0);
+    PadManager_Init(((void *(*)(void))Engine_GetPad)());
+    FileLoader_Init(((void *(*)(void))Engine_GetFiles)(), 0);
+    DiscCheck_Start();
+    Sound_Init();
+    SoundFile_FindAll();
+    fn_800618FC();
+    DrawList_Init(1000, 1024);
+    FrameHeap_Create(0);
+    HomeMenu_Create(app);
+    p = Memory_New(0x34);
+    if (p != 0) {
+        p = Task_Init(p);
+    }
+    gRootTask = (s32)p;
+    p = Memory_New(0x50);
+    if (p != 0) {
+        p = Display_Init(p);
+    }
+    gMainDisplay = (s32)p;
+    DeferredFree_Init(lbl_8031BA78);
+    Engine_InitManagers();
+    MotionCache_InitAll();
+    Skin_Get();
+    Task_Update((void *)gRootTask);
+    gMainState = (StateFunc8005E934)MainState_Boot;
+    gMainState(0, (s32)app);
+    Exit_SetResetIgnored(1);
+    running = 1;
+    while (running) {
+        while (Exit_IsExiting() == 1) {
+            Exit_SetLoopWaiting();
+        }
+        if (!gMainState(1, (s32)app)) {
+            running = 0;
+        }
+    }
+    if (lbl_8031AF60 != 0) {
+        delete (Task_8005E4C4 *)lbl_8031AF60;
+    }
+    fn_80040B8C(((void *(*)(void))Engine_GetPad)());
+    OSPanic(lbl_801688F8, 288, lbl_80168904);
+    HomeMenu_Destroy(app, -1);
+}
+#pragma cplusplus reset
+#pragma pop
+
 s32 Memory_CreateOSHeap(s32 size) {
     s32 OSGetArenaLo(void);
     void OSGetArenaHi(void);
@@ -366,112 +474,6 @@ done:
 }
 #pragma opt_propagation reset
 
-
-#pragma push
-#pragma dont_inline off
-#pragma cplusplus on
-/* OSInitFastCast of Nintendo's SDK (revolution/os/OSFastCast.h), an inline written in assembly there: it sets the
-   quantisation registers that convert between floats and small integers */
-static inline void OSInitFastCast(void) {
-    asm {
-        li r3, 4
-        oris r3, r3, 4
-        mtspr 0x392, r3
-        li r3, 5
-        oris r3, r3, 5
-        mtspr 0x393, r3
-        li r3, 6
-        oris r3, r3, 6
-        mtspr 0x394, r3
-        li r3, 7
-        oris r3, r3, 7
-        mtspr 0x395, r3
-    }
-}
-
-extern "C" {
-void *OSGetCurrentThread(void);
-s32 OSSetThreadPriority(void *thread, s32 priority);
-void OSPanic(const char *file, int line, const char *msg, ...);
-void PadManager_Init(void *arg0);
-s32 FileLoader_Init(void *arg0, s32 arg1);
-void *Task_Init(void *self);
-void *Display_Init(void *self);
-void fn_80040B8C(void *arg0);
-extern s32 lbl_8031BA78;
-extern char lbl_801688F8[];
-extern char lbl_80168904[];
-}
-typedef struct Vec2_8005E4C4 {
-    f32 x, y;
-} __attribute__((aligned(16))) Vec2_8005E4C4;
-/* what the program shows; built and taken down by its own functions */
-struct Task_8005E4C4 {
-    virtual ~Task_8005E4C4();
-};
-
-extern "C" void main(void) {
-    volatile u8 running;
-    Vec2_8005E4C4 size;
-    Vec2_8005E4C4 scale;
-    u8 app[0x4340] __attribute__((aligned(16)));
-    void *p;
-
-    OSInitFastCast();
-    OSSetThreadPriority(OSGetCurrentThread(), 16);
-    Engine_CreateManagers();
-    scale.x = 1.0f;
-    scale.y = 1.0f;
-    size.x = 1.0f;
-    size.y = 0.933f;
-    fn_80044A20(Engine_GetGraphics(), &scale.x);
-    fn_80044A34(Engine_GetGraphics(), &size.x);
-    Gfx_Init(Engine_GetGraphics(), 0);
-    PadManager_Init(((void *(*)(void))Engine_GetPad)());
-    FileLoader_Init(((void *(*)(void))Engine_GetFiles)(), 0);
-    DiscCheck_Start();
-    Sound_Init();
-    SoundFile_FindAll();
-    fn_800618FC();
-    DrawList_Init(1000, 1024);
-    FrameHeap_Create(0);
-    HomeMenu_Create(app);
-    p = Memory_New(0x34);
-    if (p != 0) {
-        p = Task_Init(p);
-    }
-    gRootTask = (s32)p;
-    p = Memory_New(0x50);
-    if (p != 0) {
-        p = Display_Init(p);
-    }
-    gMainDisplay = (s32)p;
-    DeferredFree_Init(lbl_8031BA78);
-    Engine_InitManagers();
-    MotionCache_InitAll();
-    Skin_Get();
-    Task_Update((void *)gRootTask);
-    gMainState = (StateFunc8005E934)MainState_Boot;
-    gMainState(0, (s32)app);
-    Exit_SetResetIgnored(1);
-    running = 1;
-    while (running) {
-        while (Exit_IsExiting() == 1) {
-            Exit_SetLoopWaiting();
-        }
-        if (!gMainState(1, (s32)app)) {
-            running = 0;
-        }
-    }
-    if (lbl_8031AF60 != 0) {
-        delete (Task_8005E4C4 *)lbl_8031AF60;
-    }
-    fn_80040B8C(((void *(*)(void))Engine_GetPad)());
-    OSPanic(lbl_801688F8, 288, lbl_80168904);
-    HomeMenu_Destroy(app, -1);
-}
-#pragma cplusplus reset
-#pragma pop
 
 char lbl_801688F8[12] = "main.cpp";
 char lbl_80168904[12] = "End of Game";

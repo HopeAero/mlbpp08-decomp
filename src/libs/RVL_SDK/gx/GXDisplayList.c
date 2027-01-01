@@ -84,4 +84,3 @@ void GXCallDisplayList(const void *list, u32 nbytes) {
     GX_WRITE_U32((u32)nbytes);
 }
 
-u32 lbl_802D3208[416];

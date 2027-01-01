@@ -1,28 +1,17 @@
 #include <revolution/DSP.h>
 #include <revolution/OS.h>
 
-const char* __DSPVersion =
-    "<< RVL_SDK - DSP \trelease build: Nov 30 2006 03:26:46 (0x4199_60831) >>";
+extern const char* __DSPVersion;
 
-static BOOL __DSP_init_flag = FALSE;
+extern BOOL __DSP_init_flag;
 
-BOOL DSPCheckMailToDSP(void) {
-    return (DSP_HW_REGS[DSP_DSPMBOX_H] & DSP_DSPMBOX_H_STATUS) != 0;
-}
+BOOL DSPCheckMailToDSP(void);
 
-BOOL DSPCheckMailFromDSP(void) {
-    return (DSP_HW_REGS[DSP_CPUMBOX_H] & DSP_CPUMBOX_H_STATUS) != 0;
-}
+BOOL DSPCheckMailFromDSP(void);
 
-DSPMail DSPReadMailFromDSP(void) {
-    return (DSPMail)(DSP_HW_REGS[DSP_CPUMBOX_H] << 16 |
-                     DSP_HW_REGS[DSP_CPUMBOX_L]);
-}
+DSPMail DSPReadMailFromDSP(void);
 
-void DSPSendMailToDSP(DSPMail mail) {
-    DSP_HW_REGS[DSP_DSPMBOX_H] = ((uintptr_t)mail) >> 16 & 0xFFFF;
-    DSP_HW_REGS[DSP_DSPMBOX_L] = ((uintptr_t)mail) & 0xFFFF;
-}
+void DSPSendMailToDSP(DSPMail mail);
 
 void DSPAssertInt(void) {
     BOOL enabled;
@@ -37,40 +26,7 @@ void DSPAssertInt(void) {
     OSRestoreInterrupts(enabled);
 }
 
-void DSPInit(void) {
-    BOOL enabled;
-
-    __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", "Nov 30 2006",
-                       "03:26:46");
-
-    if (__DSP_init_flag == TRUE) {
-        return;
-    }
-
-    OSRegisterVersion(__DSPVersion);
-
-    enabled = OSDisableInterrupts();
-
-    __OSSetInterruptHandler(OS_INTR_DSP_DSP, __DSPHandler);
-    __OSUnmaskInterrupts(OS_INTR_MASK(OS_INTR_DSP_DSP));
-
-    DSP_HW_REGS[DSP_CSR] =
-        (DSP_HW_REGS[DSP_CSR] &
-         ~(DSP_CSR_AIDINT | DSP_CSR_ARINT | DSP_CSR_DSPINT)) |
-        DSP_CSR_RES;
-
-    DSP_HW_REGS[DSP_CSR] &=
-        ~(DSP_CSR_HALT | DSP_CSR_AIDINT | DSP_CSR_ARINT | DSP_CSR_DSPINT);
-
-    __DSP_tmp_task = NULL;
-    __DSP_curr_task = NULL;
-    __DSP_last_task = NULL;
-    __DSP_first_task = NULL;
-
-    __DSP_init_flag = TRUE;
-
-    OSRestoreInterrupts(enabled);
-}
+void DSPInit(void);
 
 BOOL DSPCheckInit(void) {
     return __DSP_init_flag;

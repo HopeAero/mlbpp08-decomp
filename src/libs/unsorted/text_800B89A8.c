@@ -92,8 +92,6 @@ extern struct SramControl {
     u8 unk50[4];
 } Scb_802B7020[1];
 
-
-
 s32 ftell(void *);
 s32 __flush_all(void);
 
@@ -651,12 +649,6 @@ s32 AIGetDMALength(void);
 
 
 s32 AICheckInit(void);
-
-
-s32 AXIsInit(void) {
-    extern s32 lbl_8031B540;
-    return lbl_8031B540;
-}
 
 void __AXPushCallbackStack(void *arg0);
 
@@ -1566,3 +1558,9 @@ void AXInitSpecifyMem(u32 voices, void* buffer) {
         lbl_8031B540 = 1;
     }
 }
+
+s32 AXIsInit(void) {
+    extern s32 lbl_8031B540;
+    return lbl_8031B540;
+}
+

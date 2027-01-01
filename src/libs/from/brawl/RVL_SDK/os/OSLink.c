@@ -63,6 +63,10 @@ void OSNotifyUnlink(OSModuleInfo* module) {}
 void OSNotifyPreLink(OSModuleHeader* newModule, OSModuleHeader* module) {}
 
 void OSNotifyPostLink(OSModuleHeader* newModule, OSModuleHeader* module) {}
+
+#pragma dont_inline reset
+#pragma dont_inline on
+
 #pragma dont_inline reset
 
 void OSSetStringTable(void* stringTable) {
@@ -425,10 +429,7 @@ BOOL OSUnlink(OSModuleInfo* oldModule) {
     return TRUE;
 }
 
-void __OSModuleInit(void) {
-    __OSModuleInfoList.head = __OSModuleInfoList.tail = 0;
-    __OSStringTable = 0;
-}
+void __OSModuleInit(void);
 
 OSModuleInfo* OSSearchModule(void* ptr, u32* section, u32* offset) {
     OSModuleInfo* moduleInfo;
@@ -466,6 +467,3 @@ OSModuleInfo* OSSearchModule(void* ptr, u32* section, u32* offset) {
     return NULL;
 }
 
-/* what follows stands in our game where the reference has another version: our own reading of it */
-void fn_800A10D4(void) {
-}

@@ -278,9 +278,6 @@ void FrameEffect_Apply(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
-void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };
-
 extern void Node3D_Update(void *);
 extern void Node3D_Draw(void *);
 extern void Node3D_CalcMatrix(void *);
@@ -290,3 +287,5 @@ void *lbl_801465F8[16] = {
     (void *)Node_DrawEntry, (void *)Node_Insert, (void *)Node_DrawChildren, (void *)Node3D_CalcMatrix, (void *)Node3D_ClearChanged,
     (void *)SharedSkin_DrawSelf, (void *)Node_EndDraw, (void *)SharedSkin_LoadMatrix, (void *)SkinModel_FillDefaults
 };
+void *lbl_80146638[4] = { 0, 0, (void *)ScreenEffect_Destroy, 0 };
+void *lbl_80146648[4] = { 0, 0, (void *)FrameEffect_Destroy, (void *)FrameEffect_Apply };

@@ -2,10 +2,12 @@
 #include "revolution/os.h"
 #include <mem.h>
 
-static u8 __clearAuxA[3];
+extern u8 __clearAuxB[3];
 
-static AXAuxCallback __AXCallbackAuxA;
-static void* __AXContextAuxA;
+extern AXAuxCallback __AXCallbackAuxA;
+extern AXAuxCallback __AXCallbackAuxB;
+extern void* __AXContextAuxA;
+extern void* __AXContextAuxB;
 
 // These SDK entry points are retained in the retail binary for the product.sel export symbol table.
 #pragma push
@@ -13,11 +15,11 @@ static void* __AXContextAuxA;
 void AXRegisterAuxBCallback(AXAuxCallback callback, void* context) {
     BOOL enabled = OSDisableInterrupts();
 
-    __AXCallbackAuxA = callback;
-    __AXContextAuxA = context;
+    __AXCallbackAuxB = callback;
+    __AXContextAuxB = context;
 
     if (callback == NULL) {
-        memset(&__clearAuxA, TRUE, 3);
+        memset(&__clearAuxB, TRUE, 3);
     }
 
     OSRestoreInterrupts(enabled);

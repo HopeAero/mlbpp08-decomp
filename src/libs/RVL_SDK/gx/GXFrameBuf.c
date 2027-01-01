@@ -413,17 +413,13 @@ void GXClearBoundingBox(void) {
     BP_SENT();
 }
 
-GXRenderModeObj GXNtsc480IntDf = {
-    0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+extern GXRenderModeObj GXNtsc480IntDf;
 
 GXRenderModeObj GXNtsc480Int = {
     0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {0, 0, 21, 22, 21, 0, 0}};
 
-GXRenderModeObj GXMpal480IntDf = {
-    8, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+extern GXRenderModeObj GXMpal480IntDf;
 
-GXRenderModeObj GXPal528IntDf = {
-    4, 640, 528, 528, 40, 23, 640, 528, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+extern GXRenderModeObj GXPal528IntDf;
 
-GXRenderModeObj GXEurgb60Hz480IntDf = {
-    20, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, {6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {8, 8, 10, 12, 10, 8, 8}};
+extern GXRenderModeObj GXEurgb60Hz480IntDf;

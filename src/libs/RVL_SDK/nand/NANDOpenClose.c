@@ -363,6 +363,12 @@ s32 NANDSafeCloseAsync(NANDFileInfo* info, NANDCallback cb, NANDCommandBlock* bl
     return nandSafeCloseAsync(info, cb, block, FALSE);
 }
 
+extern s32 nandSafeCloseAsync();
+s32 fn_800CFBD4(s32 a0, s32 a1, s32 a2) {
+    return ((s32 (*)(s32, s32, s32, s32))nandSafeCloseAsync)(a0, a1, a2, 0x1);
+}
+
+
 s32 nandSafeCloseAsync(NANDFileInfo* info, NANDCallback cb, NANDCommandBlock* block, BOOL simple_flag) {
     ISFSError err = ISFS_ERROR_UNKNOWN;
 
@@ -465,7 +471,3 @@ static void nandCloseCallback(ISFSError result, void* ctxt) {
     ((NANDCallback)(b->callback))(nandConvertErrorCode(result), b);
 }
 
-extern s32 nandSafeCloseAsync();
-s32 fn_800CFBD4(s32 a0, s32 a1, s32 a2) {
-    return ((s32 (*)(s32, s32, s32, s32))nandSafeCloseAsync)(a0, a1, a2, 0x1);
-}

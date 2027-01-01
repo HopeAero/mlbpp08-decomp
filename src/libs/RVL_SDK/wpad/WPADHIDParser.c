@@ -1893,7 +1893,7 @@ void __a1_3f_data_type(u8 chan, u8* data) {
 
 void __a1_unused_report(u8 chan, u8* data) {}
 
-u32 lbl_80315850[20];
+WPADMEMControlBlock _wmb[WPAD_MAX_CONTROLLERS];
 u8 checkBuffer[21];
 u8 _devType[WPAD_MAX_CONTROLLERS];
 u8 _devMode[WPAD_MAX_CONTROLLERS];

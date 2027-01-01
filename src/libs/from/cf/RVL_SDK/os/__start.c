@@ -20,7 +20,8 @@
 
 int main(int argc, char** argv);
 
-static u8 Debug_BBA;
+#define Debug_BBA Debug_BBA_8031B2A0 /* OSStateTM.c has it */
+extern u8 Debug_BBA;
 
 __declspec(section ".init") static void __init_registers(void);
 __declspec(section ".init") static void __init_data(void);

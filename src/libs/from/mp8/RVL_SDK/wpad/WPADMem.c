@@ -5,9 +5,9 @@
 // Offset of the face (Mii) data in the remote's memory
 #define WM_ADDR_MEM_FACE_DATA WM_MEM_ADDR(0x0FCA)
 
-WPADMemBlock _wmb[WPAD_MAX_CONTROLLERS];
+extern WPADMemBlock _wmb[WPAD_MAX_CONTROLLERS];
 
-static void ResultCallback(s32 chan, s32 result) {
+void ResultCallback(s32 chan, s32 result) {
     WPADCallback pCallback;
 
     _wmb[chan].at_0x00 = 0;
@@ -45,34 +45,4 @@ static s32 ReadMemoryAsync(s32 chan, void* pDst, u16 len, u32 addr,
 }
 
 s32 WPADReadFaceData(s32 chan, void* dst, u16 size, u32 src,
-                     WPADCallback cb) {
-    WPADCB* p = _wpdcb[chan];
-    BOOL enabled;
-    s32 status;
-
-    enabled = OSDisableInterrupts();
-    status = p->status;
-
-    if (status != WPAD_ERR_NO_CONTROLLER) {
-        if (_wmb[chan].at_0x00 == 0) {
-            _wmb[chan].at_0x00 = 1;
-            _wmb[chan].at_0x10 = cb;
-
-            OSRestoreInterrupts(enabled);
-
-            return ReadMemoryAsync(chan, dst, size,
-                                   src + WM_ADDR_MEM_FACE_DATA,
-                                   &ResultCallback);
-        }
-
-        status = WPAD_ERR_BUSY;
-    }
-
-    OSRestoreInterrupts(enabled);
-
-    if (cb != NULL) {
-        cb(chan, status);
-    }
-
-    return status;
-}
+                     WPADCallback cb);

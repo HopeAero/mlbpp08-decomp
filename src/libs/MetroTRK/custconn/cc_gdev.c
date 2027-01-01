@@ -13,7 +13,7 @@ void OutputData(){
 }
 
 //unused
-bool IsInitialized(){
+static bool IsInitialized(){
     return gIsInitialized;
 }
 

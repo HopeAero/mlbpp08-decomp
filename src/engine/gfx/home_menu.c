@@ -927,6 +927,87 @@ s32 HomeMenu_IsOpen(void) {
     extern s32 gHomeMenuOpen;
     return gHomeMenuOpen;
 }
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus on
+extern "C" {
+/* OSInitFastCast of Nintendo's SDK (revolution/os/OSFastCast.h), an inline written in assembly there: it sets the
+   quantisation registers that convert between floats and small integers */
+static inline void OSInitFastCast(void) {
+    asm {
+        li r3, 4
+        oris r3, r3, 4
+        mtspr 0x392, r3
+        li r3, 5
+        oris r3, r3, 5
+        mtspr 0x393, r3
+        li r3, 6
+        oris r3, r3, 6
+        mtspr 0x394, r3
+        li r3, 7
+        oris r3, r3, 7
+        mtspr 0x395, r3
+    }
+}
+
+typedef struct ScreenLayer_8004D994 {
+    f32 x;
+    f32 y;
+    s32 mode;
+    s32 unkC;
+} ScreenLayer_8004D994;
+typedef struct Screen_8004D994 {
+    u8 pad0[0x24];
+    void *palette;
+    s32 tvFormat;
+    u8 pad2C[0x44];
+    ScreenLayer_8004D994 layers[4];
+} Screen_8004D994;
+#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
+extern u8 lbl_80166F20[];
+u32 VIGetTvFormat(void);
+u8 SCGetAspectRatio(void);
+void TPLBind(void *palette);
+
+/* prepares the screen: television format, conversion registers, the four layers and the picture shape */
+void HomeMenu_InitDisplayInfo(void *arg0) {
+    Screen_8004D994 *screen = (Screen_8004D994 *)arg0;
+
+    switch (VIGetTvFormat()) {
+    case 0:
+        screen->tvFormat = 0;
+        break;
+    case 1:
+        screen->tvFormat = 1;
+        break;
+    default:
+        screen->tvFormat = 0;
+        break;
+    }
+    OSInitFastCast();
+    screen->layers[0].x = 0.0f;
+    screen->layers[0].y = 0.0f;
+    screen->layers[0].mode = 0;
+    screen->layers[1].x = 0.0f;
+    screen->layers[1].y = 0.0f;
+    screen->layers[1].mode = 0;
+    screen->layers[2].x = 0.0f;
+    screen->layers[2].y = 0.0f;
+    screen->layers[2].mode = 0;
+    screen->layers[3].x = 0.0f;
+    screen->layers[3].y = 0.0f;
+    screen->layers[3].mode = 0;
+    if (SCGetAspectRatio() == 0) {
+        WIDE_8004D994(screen) = 0;
+    } else {
+        WIDE_8004D994(screen) = 1;
+    }
+    screen->palette = lbl_80166F20;
+    TPLBind(screen->palette);
+}
+}
+#pragma cplusplus reset
+#pragma pop
 #pragma cplusplus on
 extern "C" { u8 SCGetLanguage(void); s32 HomeMenu_SoundCallback(void); Unk8004E52C HomeMenuFiles_GetFile(Unk8004E52CObject *, s32);  }
 typedef struct Res_8004DA90 {
@@ -1254,87 +1335,6 @@ static inline void Change_80050A54(PtmfHolder *arg0, void (PtmfHolder::*callback
 
 #pragma dont_inline on
 
-#pragma push
-#pragma dont_inline off
-#pragma cplusplus on
-extern "C" {
-/* OSInitFastCast of Nintendo's SDK (revolution/os/OSFastCast.h), an inline written in assembly there: it sets the
-   quantisation registers that convert between floats and small integers */
-static inline void OSInitFastCast(void) {
-    asm {
-        li r3, 4
-        oris r3, r3, 4
-        mtspr 0x392, r3
-        li r3, 5
-        oris r3, r3, 5
-        mtspr 0x393, r3
-        li r3, 6
-        oris r3, r3, 6
-        mtspr 0x394, r3
-        li r3, 7
-        oris r3, r3, 7
-        mtspr 0x395, r3
-    }
-}
-
-typedef struct ScreenLayer_8004D994 {
-    f32 x;
-    f32 y;
-    s32 mode;
-    s32 unkC;
-} ScreenLayer_8004D994;
-typedef struct Screen_8004D994 {
-    u8 pad0[0x24];
-    void *palette;
-    s32 tvFormat;
-    u8 pad2C[0x44];
-    ScreenLayer_8004D994 layers[4];
-} Screen_8004D994;
-#define WIDE_8004D994(screen) (*(s32 *)((u8 *)(screen) + 0xAC))
-extern u8 lbl_80166F20[];
-u32 VIGetTvFormat(void);
-u8 SCGetAspectRatio(void);
-void TPLBind(void *palette);
-
-/* prepares the screen: television format, conversion registers, the four layers and the picture shape */
-void HomeMenu_InitDisplayInfo(void *arg0) {
-    Screen_8004D994 *screen = (Screen_8004D994 *)arg0;
-
-    switch (VIGetTvFormat()) {
-    case 0:
-        screen->tvFormat = 0;
-        break;
-    case 1:
-        screen->tvFormat = 1;
-        break;
-    default:
-        screen->tvFormat = 0;
-        break;
-    }
-    OSInitFastCast();
-    screen->layers[0].x = 0.0f;
-    screen->layers[0].y = 0.0f;
-    screen->layers[0].mode = 0;
-    screen->layers[1].x = 0.0f;
-    screen->layers[1].y = 0.0f;
-    screen->layers[1].mode = 0;
-    screen->layers[2].x = 0.0f;
-    screen->layers[2].y = 0.0f;
-    screen->layers[2].mode = 0;
-    screen->layers[3].x = 0.0f;
-    screen->layers[3].y = 0.0f;
-    screen->layers[3].mode = 0;
-    if (SCGetAspectRatio() == 0) {
-        WIDE_8004D994(screen) = 0;
-    } else {
-        WIDE_8004D994(screen) = 1;
-    }
-    screen->palette = lbl_80166F20;
-    TPLBind(screen->palette);
-}
-}
-#pragma cplusplus reset
-#pragma pop
 
 extern u32 gHomeMenuSpeakerAlarm[12];
 s32 lbl_8031AE20;

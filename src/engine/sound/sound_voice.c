@@ -1357,6 +1357,212 @@ void SoundEnvelope_UpdateAll(void) {
 
 #pragma dont_inline reset
 
+/* Changes one parameter of the effects; the value goes from 0 to 255. */
+void SoundFx_SetParameter(s32 parameter, s32 value) {
+    switch (parameter) {
+    case 0:
+        break;
+    case 1:
+        lbl_8029B420.mix = value / lbl_8031BCD8[0];
+        break;
+    case 2:
+        lbl_8029B420.time = lbl_8031BCDC[0] * value / lbl_8031BCD8[0];
+        if (lbl_8029B420.time < lbl_8031BCE0[0]) {
+            lbl_8029B420.time = lbl_8031BCE0[0];
+        }
+        break;
+    case 3:
+        lbl_8029B420.damping = value / lbl_8031BCD8[0];
+        break;
+    case 4:
+        lbl_8029B420.coloration = value / lbl_8031BCD8[0];
+        break;
+    case 5:
+        lbl_8029B420.crosstalk = value / lbl_8031BCD8[0];
+        break;
+    case 6:
+        lbl_8029B580.baseDelay = value * 10 / 255 + 5;
+        break;
+    case 7:
+        lbl_8029B580.variation = value * 5 / 255;
+        break;
+    case 8:
+        lbl_8029B580.period = value * 9500 / 255 + 500;
+        break;
+    case 9:
+        lbl_8029B62C.delay[2] = lbl_8029B62C.delay[1] = lbl_8029B62C.delay[0] = value * 1490 / 255 + 10;
+        break;
+    case 10:
+        lbl_8029B62C.output[2] = lbl_8029B62C.output[1] = lbl_8029B62C.output[0] = value * 100 / 255;
+        break;
+    case 11:
+        lbl_8029B62C.feedback[2] = lbl_8029B62C.feedback[1] = lbl_8029B62C.feedback[0] = value * 100 / 255;
+        break;
+    }
+}
+void SoundFx_SetParameter(s32, s32);
+void AXFXReverbHiSettings(FxReverb *);
+void AXFXChorusShutdown(FxChorus *);
+s32 AXFXChorusInit(FxChorus *);
+void AXFXDelaySettings(FxDelay *);
+void AXRegisterAuxACallback(void *, void *);
+void AXRegisterAuxBCallback(void *, void *);
+void AXFXReverbHiCallback(void);
+void AXFXChorusCallback(void);
+void AXFXDelayCallback(void);
+extern s32 gSoundFxMask;
+#pragma push
+#pragma use_lmw_stmw on
+/* Carries out the changes of the effects that were asked for since the last turn. */
+void SoundFx_ApplyChanges(void) {
+    Pair16 *change = (Pair16 *)gSoundFxChanges;
+    s32 i;
+    s32 reverb;
+    s32 chorus;
+    s32 delay;
+
+    delay = 0;
+    chorus = 0;
+    reverb = 0;
+    for (i = 0; i < gSoundFxChangeCount; change++, i++) {
+        SoundFx_SetParameter(change->a, change->b);
+        switch (change->a) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            reverb = 1;
+            break;
+        case 6:
+        case 7:
+        case 8:
+            chorus = 1;
+            break;
+        case 9:
+        case 10:
+        case 11:
+            delay = 1;
+            break;
+        }
+    }
+    if (reverb != 0 && (gSoundFxMask & 1)) {
+        gSoundFxCurrent = 0;
+        gSoundFxUsed = 0;
+        AXFXReverbHiSettings(&lbl_8029B420);
+    }
+    if (chorus != 0 && (gSoundFxMask & 2)) {
+        gSoundFxCurrent = 1;
+        gSoundFxUsed = 0;
+        AXFXChorusShutdown(&lbl_8029B580);
+        AXFXChorusInit(&lbl_8029B580);
+    }
+    if (delay != 0 && (gSoundFxMask & 4)) {
+        gSoundFxCurrent = 2;
+        gSoundFxUsed = 0;
+        AXFXDelaySettings(&lbl_8029B62C);
+    }
+    gSoundFxChangeCount = 0;
+    if (gSoundAuxRequests[0].a != 0) {
+        switch (gSoundAuxRequests[0].b) {
+        case 0:
+            AXRegisterAuxACallback(AXFXReverbHiCallback, &lbl_8029B420);
+            break;
+        case 1:
+            AXRegisterAuxACallback(AXFXChorusCallback, &lbl_8029B580);
+            break;
+        case 2:
+            AXRegisterAuxACallback(AXFXDelayCallback, &lbl_8029B62C);
+            break;
+        }
+        gSoundAuxRequests[0].a = 0;
+    }
+    if (gSoundAuxRequests[1].a != 0) {
+        switch (gSoundAuxRequests[1].b) {
+        case 0:
+            AXRegisterAuxBCallback(AXFXReverbHiCallback, &lbl_8029B420);
+            break;
+        case 1:
+            AXRegisterAuxBCallback(AXFXChorusCallback, &lbl_8029B580);
+            break;
+        case 2:
+            AXRegisterAuxBCallback(AXFXDelayCallback, &lbl_8029B62C);
+            break;
+        }
+        gSoundAuxRequests[1].a = 0;
+    }
+}
+#pragma pop
+void MIXSetFader(s32, s32);
+static inline s32 mixed8002DE1C(SndVoice *voice) {
+    if (voice == NULL) {
+        return 0;
+    }
+    return voice->state;
+}
+/* Sets the volume of a channel, from 0 to 0x3FFF; a sound for the pads alone stays mute in the console. */
+void SoundChannel_SetVolume(s32 index, s32 value) {
+    SndChannel *p = &lbl_80236930[index];
+    s16 volume;
+
+    if (index >= 55) {
+        return;
+    }
+    if (SoundChannel_HandleVoice(index, 0) == 0) {
+        return;
+    }
+    if (mixed8002DE1C(p->voice) != 0) {
+        if (value > 0x3FFF) {
+            value = 0x3FFF;
+        } else if (value < 0) {
+            value = 0;
+        }
+        volume = gSoundVolumeDb[value >> 6];
+        volume += gSoundMasterVolume;
+        if (volume < -960) {
+            volume = -960;
+        }
+        if (volume > 0) {
+            volume = 0;
+        }
+        p->volume = volume;
+        if ((!(p->options & 0x3C000000) || (p->options & 0x02000000)) && (p->id != 0 || Sound_GetChannelOwner(p) != 0)) {
+            MIXSetFader((s32)p->voice, volume);
+        } else {
+            MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
+        }
+    } else {
+        MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
+    }
+    MIXUpdateSettings();
+}
+
+#pragma dont_inline on
+void SoundChannel_SetPan(s32 index, s32 value) {
+    s32 level;
+    if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
+        if (value > 0x2800) {
+            value = 0x2800;
+        } else if (value < 0) {
+            value = 0;
+        }
+        level = (value << 7) / 10240;
+        if (level > 0x7F) {
+            level = 0x7F;
+        }
+        MIXSetPan(*(s32*)(((u8 *)lbl_80236930) + index * 0x254 + 0x248), level);
+        MIXUpdateSettings();
+    }
+}
+
+void SoundChannel_SetSurroundPan(s32 index, s32 value) {
+    if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
+        MIXSetSPan(*(s32*)(((u8 *)lbl_80236930) + index * 0x254 + 0x248), value);
+        MIXUpdateSettings();
+    }
+}
+#pragma dont_inline reset
 void SoundChannel_SetAuxA(s32 index, s32 value) {
     if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
         if (value > 0xFF) {
@@ -1840,212 +2046,6 @@ extern u8 gRemoteSpeakerAlarm[0x30] ;
 
 #pragma use_lmw_stmw reset
 
-/* Changes one parameter of the effects; the value goes from 0 to 255. */
-void SoundFx_SetParameter(s32 parameter, s32 value) {
-    switch (parameter) {
-    case 0:
-        break;
-    case 1:
-        lbl_8029B420.mix = value / lbl_8031BCD8[0];
-        break;
-    case 2:
-        lbl_8029B420.time = lbl_8031BCDC[0] * value / lbl_8031BCD8[0];
-        if (lbl_8029B420.time < lbl_8031BCE0[0]) {
-            lbl_8029B420.time = lbl_8031BCE0[0];
-        }
-        break;
-    case 3:
-        lbl_8029B420.damping = value / lbl_8031BCD8[0];
-        break;
-    case 4:
-        lbl_8029B420.coloration = value / lbl_8031BCD8[0];
-        break;
-    case 5:
-        lbl_8029B420.crosstalk = value / lbl_8031BCD8[0];
-        break;
-    case 6:
-        lbl_8029B580.baseDelay = value * 10 / 255 + 5;
-        break;
-    case 7:
-        lbl_8029B580.variation = value * 5 / 255;
-        break;
-    case 8:
-        lbl_8029B580.period = value * 9500 / 255 + 500;
-        break;
-    case 9:
-        lbl_8029B62C.delay[2] = lbl_8029B62C.delay[1] = lbl_8029B62C.delay[0] = value * 1490 / 255 + 10;
-        break;
-    case 10:
-        lbl_8029B62C.output[2] = lbl_8029B62C.output[1] = lbl_8029B62C.output[0] = value * 100 / 255;
-        break;
-    case 11:
-        lbl_8029B62C.feedback[2] = lbl_8029B62C.feedback[1] = lbl_8029B62C.feedback[0] = value * 100 / 255;
-        break;
-    }
-}
-void SoundFx_SetParameter(s32, s32);
-void AXFXReverbHiSettings(FxReverb *);
-void AXFXChorusShutdown(FxChorus *);
-s32 AXFXChorusInit(FxChorus *);
-void AXFXDelaySettings(FxDelay *);
-void AXRegisterAuxACallback(void *, void *);
-void AXRegisterAuxBCallback(void *, void *);
-void AXFXReverbHiCallback(void);
-void AXFXChorusCallback(void);
-void AXFXDelayCallback(void);
-extern s32 gSoundFxMask;
-#pragma push
-#pragma use_lmw_stmw on
-/* Carries out the changes of the effects that were asked for since the last turn. */
-void SoundFx_ApplyChanges(void) {
-    Pair16 *change = (Pair16 *)gSoundFxChanges;
-    s32 i;
-    s32 reverb;
-    s32 chorus;
-    s32 delay;
-
-    delay = 0;
-    chorus = 0;
-    reverb = 0;
-    for (i = 0; i < gSoundFxChangeCount; change++, i++) {
-        SoundFx_SetParameter(change->a, change->b);
-        switch (change->a) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            reverb = 1;
-            break;
-        case 6:
-        case 7:
-        case 8:
-            chorus = 1;
-            break;
-        case 9:
-        case 10:
-        case 11:
-            delay = 1;
-            break;
-        }
-    }
-    if (reverb != 0 && (gSoundFxMask & 1)) {
-        gSoundFxCurrent = 0;
-        gSoundFxUsed = 0;
-        AXFXReverbHiSettings(&lbl_8029B420);
-    }
-    if (chorus != 0 && (gSoundFxMask & 2)) {
-        gSoundFxCurrent = 1;
-        gSoundFxUsed = 0;
-        AXFXChorusShutdown(&lbl_8029B580);
-        AXFXChorusInit(&lbl_8029B580);
-    }
-    if (delay != 0 && (gSoundFxMask & 4)) {
-        gSoundFxCurrent = 2;
-        gSoundFxUsed = 0;
-        AXFXDelaySettings(&lbl_8029B62C);
-    }
-    gSoundFxChangeCount = 0;
-    if (gSoundAuxRequests[0].a != 0) {
-        switch (gSoundAuxRequests[0].b) {
-        case 0:
-            AXRegisterAuxACallback(AXFXReverbHiCallback, &lbl_8029B420);
-            break;
-        case 1:
-            AXRegisterAuxACallback(AXFXChorusCallback, &lbl_8029B580);
-            break;
-        case 2:
-            AXRegisterAuxACallback(AXFXDelayCallback, &lbl_8029B62C);
-            break;
-        }
-        gSoundAuxRequests[0].a = 0;
-    }
-    if (gSoundAuxRequests[1].a != 0) {
-        switch (gSoundAuxRequests[1].b) {
-        case 0:
-            AXRegisterAuxBCallback(AXFXReverbHiCallback, &lbl_8029B420);
-            break;
-        case 1:
-            AXRegisterAuxBCallback(AXFXChorusCallback, &lbl_8029B580);
-            break;
-        case 2:
-            AXRegisterAuxBCallback(AXFXDelayCallback, &lbl_8029B62C);
-            break;
-        }
-        gSoundAuxRequests[1].a = 0;
-    }
-}
-#pragma pop
-void MIXSetFader(s32, s32);
-static inline s32 mixed8002DE1C(SndVoice *voice) {
-    if (voice == NULL) {
-        return 0;
-    }
-    return voice->state;
-}
-/* Sets the volume of a channel, from 0 to 0x3FFF; a sound for the pads alone stays mute in the console. */
-void SoundChannel_SetVolume(s32 index, s32 value) {
-    SndChannel *p = &lbl_80236930[index];
-    s16 volume;
-
-    if (index >= 55) {
-        return;
-    }
-    if (SoundChannel_HandleVoice(index, 0) == 0) {
-        return;
-    }
-    if (mixed8002DE1C(p->voice) != 0) {
-        if (value > 0x3FFF) {
-            value = 0x3FFF;
-        } else if (value < 0) {
-            value = 0;
-        }
-        volume = gSoundVolumeDb[value >> 6];
-        volume += gSoundMasterVolume;
-        if (volume < -960) {
-            volume = -960;
-        }
-        if (volume > 0) {
-            volume = 0;
-        }
-        p->volume = volume;
-        if ((!(p->options & 0x3C000000) || (p->options & 0x02000000)) && (p->id != 0 || Sound_GetChannelOwner(p) != 0)) {
-            MIXSetFader((s32)p->voice, volume);
-        } else {
-            MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
-        }
-    } else {
-        MIXSetFader((s32)p->voice, gSoundVolumeDb[0]);
-    }
-    MIXUpdateSettings();
-}
-
-#pragma dont_inline on
-void SoundChannel_SetPan(s32 index, s32 value) {
-    s32 level;
-    if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
-        if (value > 0x2800) {
-            value = 0x2800;
-        } else if (value < 0) {
-            value = 0;
-        }
-        level = (value << 7) / 10240;
-        if (level > 0x7F) {
-            level = 0x7F;
-        }
-        MIXSetPan(*(s32*)(((u8 *)lbl_80236930) + index * 0x254 + 0x248), level);
-        MIXUpdateSettings();
-    }
-}
-
-void SoundChannel_SetSurroundPan(s32 index, s32 value) {
-    if (index < 0x37 && SoundChannel_HandleVoice(index, 0) != 0) {
-        MIXSetSPan(*(s32*)(((u8 *)lbl_80236930) + index * 0x254 + 0x248), value);
-        MIXUpdateSettings();
-    }
-}
-#pragma dont_inline reset
 #pragma peephole on
 
 #pragma inline_depth(0)

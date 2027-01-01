@@ -38,6 +38,12 @@ void AIStartDMA(void) {
     __DSPRegs[0x1B] |= 0x8000;
 }
 
+/* what follows stands in our game where the reference has another version: our own reading of it */
+s32 AIGetDMABytesLeft(void) {
+    return (*(volatile u16 *)0xCC00503A << 5) & 0xFFFE0;
+}
+
+
 void AIStopDMA(void) {
     __DSPRegs[0x1B] &= ~0x8000;
 }
@@ -49,6 +55,11 @@ u32 AIGetDMAStartAddr(void) {
 u32 AIGetDMALength(void) {
     return ((__DSPRegs[0x1B] & 0x7FFF) << 5);
 }
+
+s32 AICheckInit(void) {
+    return __AI_init_flag;
+}
+
 
 // this ends up being inlined into AISetDSPSampleRate in the condition
 u32 AIGetDSPSampleRate(void) {
@@ -220,16 +231,6 @@ void __AI_SRC_INIT(void) {
 
     while ((v1 + v4) > OSGetTime()) {
     }
-}
-
-/* what follows stands in our game where the reference has another version: our own reading of it */
-s32 AIGetDMABytesLeft(void) {
-    return (*(volatile u16 *)0xCC00503A << 5) & 0xFFFE0;
-}
-
-extern s32 lbl_8031B500;
-s32 AICheckInit(void) {
-    return lbl_8031B500;
 }
 
 char lbl_80224D20[72] = "<< RVL_SDK - AI \trelease build: Aug  8 2007 01:58:12 (0x4199_60831) >>";

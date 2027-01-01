@@ -330,6 +330,4 @@ void __OSStopPlayRecord() {
     PlayRecordState = OS_RECORD_STATE_STOPPED;
 }
 
-u32 lbl_802B7BC0[96];
-u32 lbl_8031B2C4;
 OSTime PlayRecordLastCloseTime;

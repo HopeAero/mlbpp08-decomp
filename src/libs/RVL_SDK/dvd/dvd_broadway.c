@@ -4,28 +4,28 @@
 #include "revolution/os.h"
 #include <stdbool.h>
 
-static volatile bool requestInProgress = false;
+static volatile bool requestInProgress = 0;
 extern bool breakRequested;
 extern bool callbackInProgress;
 
 IOSFd DiFD = -1;
 
 
-bool callbackInProgress;
+bool callbackInProgress = 0;
 static int freeCommandBuf = 0;
 
 static int freeDvdContext = 0;
 extern bool dvdContextsInited;
 extern bool DVDLowInitCalled;
 
-bool dvdContextsInited;
-bool DVDLowInitCalled;
-u32 readLength;
-static diCommand_t* diCommand;
-static char* pathBuf;
+bool dvdContextsInited = 0;
+bool DVDLowInitCalled = 0;
+static u32 spinUpValue = 0;
+u32 readLength = 0;
+static char* pathBuf = 0;
 
 extern u32 readLength;
-static u32 spinUpValue;
+static diCommand_t* diCommand = 0;
 
 typedef enum callbackType { BOGUS_TYPE = 0, TRANSACTION_CB, COVER_CB, COVER_REG_CB } callbackType_t;
 
@@ -1373,5 +1373,5 @@ bool DVDLowEnableDvdVideo(const bool enable, DVDLowCallback callback) {
     return true;
 }
 
-bool breakRequested;
+bool breakRequested = 0;
 u8 lbl_8031B3F9[7];

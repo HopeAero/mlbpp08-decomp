@@ -36,9 +36,9 @@ static u32 MaxEntryNum;
 
 static u32 currentDirectory = 0;
 
-OSThreadQueue __DVDThreadQueue;
+extern OSThreadQueue __DVDThreadQueue;
 
-u32 __DVDLongFileNameFlag = TRUE;
+extern u32 __DVDLongFileNameFlag;
 
 void cbForReadAsync(s32 result, DVDCommandBlock* block);
 void cbForSeekAsync(s32 result, DVDCommandBlock* block);
@@ -226,10 +226,7 @@ BOOL DVDOpen(const char* fileName, DVDFileInfo* fileInfo) {
 }
 #endif
 
-BOOL DVDClose(DVDFileInfo* fileInfo) {
-    DVDCancel(&fileInfo->cb);
-    return TRUE;
-}
+BOOL DVDClose(DVDFileInfo* fileInfo);
 
 static u32 myStrncpy(char* dest, char* src, u32 maxlen) {
     u32 i = maxlen;
@@ -302,13 +299,7 @@ BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset,
 }
 #endif
 
-void cbForReadAsync(s32 result, DVDCommandBlock* block) {
-    DVDFileInfo* fileInfo = (DVDFileInfo*)((char*)block - offsetof(DVDFileInfo, cb));
-
-    if (fileInfo->callback) {
-        (fileInfo->callback)(result, fileInfo);
-    }
-}
+void cbForReadAsync(s32 result, DVDCommandBlock* block);
 
 #if 0 // not linked in this game
 s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 prio) {
@@ -356,9 +347,7 @@ s32 DVDReadPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, s32 p
 }
 #endif
 
-void cbForReadSync(s32 result, DVDCommandBlock* block) {
-    OSWakeupThread(&__DVDThreadQueue);
-}
+void cbForReadSync(s32 result, DVDCommandBlock* block);
 
 // Not in the imported source: written from the original binary.
 BOOL DVDSeekAsyncPrio(DVDFileInfo* fileInfo, s32 offset, DVDCallback callback, s32 prio) {

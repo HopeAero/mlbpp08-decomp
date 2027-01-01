@@ -1878,12 +1878,23 @@ WUDPatchList patch_install = {
 };
 // clang-format on
 
-u8 remove_patch[] = {0x00};
+BOOL _initialized_8031B868 = 0;
+u8 __bte_trace_level = 0;
+BOOL _readNand = 0;
+volatile BOOL _abortSync = 0;
+u8 remove_patch[] = { 0 };
+u8 install_num = 0;
+u8 patch_num = 0;
+static u32 addr_8031B87C = 0;
+s32 offset = 0;
+u32 size = 0;
+u8 _normalTarget = 0;
+s8 _discRssi = 0;
+u8 _discNumResps = 0;
 
 extern u8 install_num;
 extern u8 patch_num;
 
-static u32 addr_8031B87C = 0;
 extern s32 offset;
 extern u32 size;
 
@@ -3195,15 +3206,4 @@ WUDDevInfo* WUDiGetRemoveWbcDevice() {
     return p_info;
 }
 
-s32 offset;
-u32 size;
-u8 _normalTarget;
-s8 _discRssi;
-u8 _discNumResps;
 
-BOOL _initialized_8031B868;
-u8 __bte_trace_level;
-BOOL _readNand;
-volatile BOOL _abortSync;
-u8 install_num;
-u8 patch_num;

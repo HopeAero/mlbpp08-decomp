@@ -33,26 +33,26 @@ extern s32 lbl_8031ACDC;
 
 #pragma cplusplus on
 extern "C" {
-Unk80236930 lbl_80236930[55];
-u8 lbl_8023E940[720];
-u8 lbl_8023EC10[16];
-u8 lbl_8023EC20[2880];
-u8 lbl_8023F760[1440];
-s32 lbl_8023FD00[26];
-Unk8023FD68 lbl_8023FD68[48];
-Unk802407E8 lbl_802407E8[16];
-Unk80240B68 lbl_80240B68[48];
-u8 lbl_80240F28[2432];
-u8 lbl_802418A8[12];
-Bank8002873C lbl_802418B8[16];
-Set8002A3B0 lbl_80241938[180];
-u8 lbl_80242748[288];
-u8 lbl_80242868[16];
-u8 lbl_80242878[16];
-u8 lbl_80242888[792];
-u8 lbl_80242BA0[792];
-u8 lbl_80242EB8[4096];
-u8 lbl_80243EB8[4096];
+extern Unk80236930 lbl_80236930[55];
+extern u8 lbl_8023E940[720];
+extern u8 lbl_8023EC10[16];
+extern u8 lbl_8023EC20[2880];
+extern u8 lbl_8023F760[1440];
+extern s32 lbl_8023FD00[26];
+extern Unk8023FD68 lbl_8023FD68[48];
+extern Unk802407E8 lbl_802407E8[16];
+extern Unk80240B68 lbl_80240B68[48];
+extern u8 lbl_80240F28[2432];
+extern u8 lbl_802418A8[12];
+extern Bank8002873C lbl_802418B8[16];
+extern Set8002A3B0 lbl_80241938[180];
+extern u8 lbl_80242748[288];
+extern u8 lbl_80242868[16];
+extern u8 lbl_80242878[16];
+extern u8 lbl_80242888[792];
+extern u8 lbl_80242BA0[792];
+extern u8 lbl_80242EB8[4096];
+extern u8 lbl_80243EB8[4096];
 }
 #pragma cplusplus reset
 
@@ -293,7 +293,7 @@ static inline f32 *Vec4_SetPoint(f32 *v, f32 x, f32 y, f32 z) {
     return v;
 }
 
-Unk80236890 gSoundSituation[1];
+extern Unk80236890 gSoundSituation[1];
 
 #pragma push
 #pragma opt_propagation off
@@ -1002,11 +1002,11 @@ static inline Blk8002B2C8 &head8002B2C8(void) {
 #pragma cplusplus reset
 #pragma pop
 
-u32 lbl_8031ACF8;
-u32 gSoundWorkUsed;
-u32 gSoundWorkSize;
-s32 gSoundWorkBase;
-s32 gSoundReadBuffer;
-s32 gSoundWaveMemory;
-u32 lbl_8031AD10;
 s32 gSoundHeapMemory;
+u32 lbl_8031AD10;
+s32 gSoundWaveMemory;
+s32 gSoundReadBuffer;
+s32 gSoundWorkBase;
+u32 gSoundWorkSize;
+u32 gSoundWorkUsed;
+u32 lbl_8031ACF8;

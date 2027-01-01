@@ -202,9 +202,9 @@ void IPCInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
         IpcAckHandler(interrupt, context);
     }
 }
-u32 lbl_8031B758;
-IOSRpcRequest * __relnchRpc;
-IOSRpcRequest * __relnchRpcSave;
+u32 lbl_8031B758 = 0;
+IOSRpcRequest * __relnchRpc = 0;
+IOSRpcRequest * __relnchRpcSave = 0;
 
 
 IOSError IPCCltInit(void) {

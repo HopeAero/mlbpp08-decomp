@@ -128,38 +128,29 @@ extern DVDErrorInfo __ErrorInfo;
 extern vu32 CommandInfoCounter;
 
 
-vu32 CommandInfoCounter;
-static vBOOL PauseFlag = FALSE;
-static vBOOL PausingFlag = FALSE;
-
-static BOOL FatalErrorFlag = FALSE;
+vu32 CommandInfoCounter = 0;
 
 extern vBOOL Canceling;
 
-
-vBOOL Canceling;
-static vu32 ResumeFromHere = 0;
+static vBOOL PauseFlag = 0;
 
 extern vs32 NumInternalRetry;
 
-vs32 NumInternalRetry;
-static BOOL FirstTimeInBootrom = FALSE;
+static vBOOL PausingFlag = 0;
+static BOOL FatalErrorFlag = 0;
 extern BOOL Breaking;
 
+vBOOL Canceling = 0;
+static vu32 ResumeFromHere = 0;
 
-BOOL Breaking;
-static vBOOL WaitingForCoverOpen = FALSE;
-static vBOOL WaitingForCoverClose = FALSE;
-
-static BOOL MotorStopped = FALSE;
+vs32 NumInternalRetry = 0;
 extern BOOL ChangedDisc;
 extern vBOOL PreparingCover;
 
-
-BOOL ChangedDisc;
-vBOOL PreparingCover;
-vu32 __DVDLayoutFormat = 0;
-BOOL DVDInitialized = FALSE;
+static BOOL FirstTimeInBootrom = 0;
+BOOL Breaking = 0;
+extern vu32 __DVDLayoutFormat;
+extern BOOL DVDInitialized;
 
 extern vu32 __BS2DVDLowIntType;
 
@@ -169,36 +160,41 @@ extern DVDPartitionInfo* BootGameInfo;
 extern DVDPartitionInfo* PartInfo;
 extern DVDGameTOC* GameToc;
 
+static vBOOL WaitingForCoverOpen = 0;
 
-vu32 __BS2DVDLowIntType;
-vBOOL Prepared_8031B364;
-DVDPartitionInfo * BootGameInfo;
-DVDPartitionInfo * PartInfo;
-DVDGameTOC * GameToc;
-static u32 __DVDNumTmdBytes ALIGN32 = 0;
+static vBOOL WaitingForCoverClose = 0;
+static BOOL MotorStopped = 0;
 
 extern vs64 LastResetEnd;
 
-vs64 LastResetEnd;
-static u32 MotorState = 0;
 extern BOOL ResetRequired;
 extern u32 LastError;
 
-BOOL ResetRequired;
-u32 LastError;
-static u32 CancelLastError = 0;
+BOOL ChangedDisc = 0;
+
+vBOOL PreparingCover = 0;
 extern DVDCommandCallback CancelCallback;
 
+vu32 __DVDLayoutFormat = 0;
 
-DVDCommandCallback CancelCallback;
+BOOL DVDInitialized = 0;
+vu32 __BS2DVDLowIntType = 0;
+vBOOL Prepared_8031B364 = 0;
+DVDPartitionInfo * BootGameInfo = 0;
+DVDPartitionInfo * PartInfo = 0;
+DVDGameTOC * GameToc = 0;
+static u32 __DVDNumTmdBytes ALIGN32 = 0;
+vs64 LastResetEnd = 0;
+static u32 MotorState = 0;
+BOOL ResetRequired = 0;
+u32 LastError = 0;
+static u32 CancelLastError = 0;
+DVDCommandCallback CancelCallback = 0;
 static vu32 CurrCommand = 0;
-
-static OSBootInfo* bootInfo = NULL;
-
-static DVDDiskID* IDShouldBe = NULL;
-static DVDCommandBlock* executing = NULL;
+static OSBootInfo* bootInfo = 0;
+static DVDDiskID* IDShouldBe = 0;
+static DVDCommandBlock* executing = 0;
 extern DVDStateProc LastState;
-
 
 static DVDCommandBlock DummyCommandBlock;
 extern DVDCommandBlock __DVDStopMotorCommandBlock;
@@ -246,8 +242,6 @@ void StampIntType(u32 intType) {
 
     OSRestoreInterrupts(enabled);
 }
-
-vu32 __DVDLayoutFormat;
 
 static void stateDownRotation(DVDCommandBlock* block);
 static void stateGettingError();
@@ -1852,6 +1846,16 @@ BOOL DVDReadAbsAsyncPrio(DVDCommandBlock* block, void* addr, s32 length, u32 off
     return idle;
 }
 
+/* text of pbr */
+BOOL DVDSeekAbsAsyncPrio(DVDCommandBlock* block, u32 offset, DVDCommandCallback callback, s32 prio) {
+    block->command = COMMAND_SEEK;
+    block->offset = offset;
+    block->callback = callback;
+
+    return issueCommand(prio, block);
+}
+
+
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock* block, void* addr, s32 length, u32 offset, DVDCommandCallback callback, s32 prio) {
     BOOL idle;
     block->command = COMMAND_BSREAD;
@@ -1977,6 +1981,14 @@ s32 DVDGetDriveStatus() {
 
     return retVal;
 }
+
+/* our game has another version of this function than the project this file comes from */
+BOOL DVDSetAutoInvalidation(BOOL autoInval) {
+    BOOL prev = autoInvalidation;
+    autoInvalidation = autoInval;
+    return prev;
+}
+
 
 s32 __DVDGetDriveStatus() {
     BOOL enabled;
@@ -2425,21 +2437,7 @@ BOOL DVDOpenPartitionWithParamsAsync(DVDCommandBlock* block, DVDPartitionParams*
     return idle;
 }
 
-/* our game has another version of this function than the project this file comes from */
-BOOL DVDSetAutoInvalidation(BOOL autoInval) {
-    BOOL prev = autoInvalidation;
-    autoInvalidation = autoInval;
-    return prev;
-}
-
-/* text of pbr */
-BOOL DVDSeekAbsAsyncPrio(DVDCommandBlock* block, u32 offset, DVDCommandCallback callback, s32 prio) {
-    block->command = COMMAND_SEEK;
-    block->offset = offset;
-    block->callback = callback;
-
-    return issueCommand(prio, block);
-}
-
 DVDCommandBlock __DVDStopMotorCommandBlock;
-DVDStateProc LastState;
+/* nothing uses it: the game has room for one more block here */
+DVDCommandBlock lbl_802BCB00;
+DVDStateProc LastState = 0;

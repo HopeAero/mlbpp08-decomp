@@ -30,7 +30,6 @@ static inline Color8001C414 Color8001C414_FromU32(u32 v) {
     return c;
 }
 
-extern const f32 lbl_8031BB58;
 u32 Color_GetBytes(void *c);
 void Color_SetFromBytes(f32 *, u8, u8, u8, u8);
 
@@ -117,10 +116,10 @@ void *Quad_Create(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0xE4) = 100.0f;
     *(f32 *)((u8 *)arg0 + 0xE8) = 100.0f;
     for (i = 0; i < 4; i++) {
-        v[0] = lbl_8031BB58;
-        v[1] = lbl_8031BB58;
-        v[2] = lbl_8031BB58;
-        v[3] = lbl_8031BB58;
+        v[0] = 1.0f;
+        v[1] = 1.0f;
+        v[2] = 1.0f;
+        v[3] = 1.0f;
         SetCorner_8001C224(arg0, i, v);
     }
     *(void **)((u8 *)arg0 + 0xFC) = 0;
@@ -178,7 +177,7 @@ void Quad_SetCornerColor(u8 *arg0, int arg1, void *arg2) {
 
 void Quad_GetCornerColor(f32 *__restrict arg0, u8 *__restrict arg1, int arg2) {
     u8 *p = arg1 + arg2 * 4;
-    arg0[0] = arg0[1] = arg0[2] = arg0[3] = lbl_8031BB58;
+    arg0[0] = arg0[1] = arg0[2] = arg0[3] = 1.0f;
     Color_SetFromBytes(arg0, p[0xEC], p[0xED], p[0xEE], p[0xEF]);
 }
 typedef struct Vec4_8001C4BC { f32 x, y, z, w; } Vec4_8001C4BC;

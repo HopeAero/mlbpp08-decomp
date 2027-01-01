@@ -1,3 +1,8 @@
+/* these functions are twice in the executable; this file uses the second copy, named by its address */
+#define List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv MEMAppendListObject_800CA5B4
+#define List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv MEMRemoveListObject_800CA624
+#define List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv MEMGetNextListObject_800CA690
+
 #include "revolution/mem/expHeap.h"
 #include "revolution/mem/heapCommon.h"
 #include "revolution/mem/list.h"

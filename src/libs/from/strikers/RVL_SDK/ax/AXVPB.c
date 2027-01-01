@@ -50,7 +50,7 @@ extern s32 __AXNumVoices;
 
 extern u32 __AXRecDspCycles;
 
-AXPB * __AXPB;
+u32 __AXMaxDspCycles;
 extern AXITD * __AXITD;
 extern AXVPB * __AXVPB;
 extern s32 __AXMaxVoices;
@@ -506,6 +506,18 @@ void AXSetVoiceType(AXVPB* vpb, u16 type) {
     OSRestoreInterrupts(old);
 }
 
+void AXSetVoiceItdOn(AXVPB* p) {
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    p->pb.itd.flag = 1;
+    p->pb.itd.shiftL = p->pb.itd.shiftR = p->pb.itd.targetShiftL = p->pb.itd.targetShiftR = 0;
+    p->sync &= ~(AX_PBSYNC_ITD_SHIFT);
+    p->sync |= AX_PBSYNC_ITD;
+    OSRestoreInterrupts(old);
+}
+
+
 void AXSetVoiceMix(AXVPB* vpb, AXPBMIX* mix) {
     BOOL old;
     s32 mixerCtrl;
@@ -581,6 +593,16 @@ void AXSetVoiceItdTarget(AXVPB* p, u16 lShift, u16 rShift) {
     p->sync |= AX_PBSYNC_ITD_SHIFT;
     OSRestoreInterrupts(old);
 }
+
+void AXSetVoiceDpop(AXVPB* p, AXPBDPOP* dpop) {
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    memcpy(&p->pb.dpop, dpop, sizeof(AXPBDPOP));
+    p->sync |= AX_PBSYNC_DPOP;
+    OSRestoreInterrupts(old);
+}
+
 
 void AXSetVoiceVe(AXVPB* vpb, AXPBVE* ve) {
     BOOL old;
@@ -811,14 +833,6 @@ void AXGetLpfCoefs(u16 freq, u16* a, u16* b) {
 }
 #endif
 
-void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
-    BOOL old = OSDisableInterrupts();
-
-    vpb->pb.remote = on;
-    vpb->sync |= AX_PBSYNC_REMOTE;
-    OSRestoreInterrupts(old);
-}
-
 void AXSetVoiceRmtMix(AXVPB* vpb, AXPBRMTMIX* mix) {
     BOOL old;
     u16 mixerCtrl;
@@ -893,33 +907,19 @@ s32 AXGetMaxVoices(void) {
 
 /* our game has another version of this function than the project this file comes from */
 void fn_800BBF58(s32 arg0) {
-    extern s32 lbl_8031B660;
-    lbl_8031B660 = arg0;
+    __AXMaxDspCycles = arg0;
 }
 
 /* our game has another version of this function than the project this file comes from */
 s32 AXGetMaxDspCycles(void) {
-    extern s32 lbl_8031B660;
-    return lbl_8031B660;
+    return __AXMaxDspCycles;
 }
 
-void AXSetVoiceItdOn(AXVPB* p) {
-    BOOL old;
+void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
+    BOOL old = OSDisableInterrupts();
 
-    old = OSDisableInterrupts();
-    p->pb.itd.flag = 1;
-    p->pb.itd.shiftL = p->pb.itd.shiftR = p->pb.itd.targetShiftL = p->pb.itd.targetShiftR = 0;
-    p->sync &= ~(AX_PBSYNC_ITD_SHIFT);
-    p->sync |= AX_PBSYNC_ITD;
-    OSRestoreInterrupts(old);
-}
-
-void AXSetVoiceDpop(AXVPB* p, AXPBDPOP* dpop) {
-    BOOL old;
-
-    old = OSDisableInterrupts();
-    memcpy(&p->pb.dpop, dpop, sizeof(AXPBDPOP));
-    p->sync |= AX_PBSYNC_DPOP;
+    vpb->pb.remote = on;
+    vpb->sync |= AX_PBSYNC_REMOTE;
     OSRestoreInterrupts(old);
 }
 
@@ -1098,7 +1098,7 @@ u16 __AXCompressorTable[2016] = {
     0x53A4, 0x53AE, 0x53B8, 0x53C2, 0x53CD, 0x53D7, 0x53E1, 0x53EC, 0x53F6, 0x5400, 0x540B, 0x5415,
     0x541F, 0x5429, 0x5434, 0x543E, 0x5449, 0x5453, 0x545D, 0x5468, 0x5472, 0x547C, 0x5487, 0x5491,
 };
-u8 lbl_80225E00[8192] = {
+u8 axDspSlave[8192] = {
     0, 0, 0, 0, 2, 159, 15, 60, 2, 159, 15, 72, 2, 159, 15, 77, 2, 159, 15, 92, 2, 159, 15, 97, 2, 159, 15, 141, 2,
     159, 15, 146, 19, 2, 19, 3, 18, 4, 19, 5, 19, 6, 142, 0, 140, 0, 139, 0, 0, 146, 0, 255, 0, 158, 128, 0, 0, 254,
     12, 229, 0, 158, 128, 0, 0, 254, 12, 230, 0, 254, 12, 231, 0, 254, 12, 232, 129, 0, 0, 254, 12, 233, 137, 0, 22,
@@ -1409,9 +1409,9 @@ extern s32 __AXNumVoices;
 extern u32 __AXRecDspCycles;
 extern u32 __AXMaxDspCycles;
 
-AXITD * __AXITD;
-AXVPB * __AXVPB;
-s32 __AXMaxVoices;
-s32 __AXNumVoices;
 u32 __AXRecDspCycles;
-u32 __AXMaxDspCycles;
+s32 __AXNumVoices;
+s32 __AXMaxVoices;
+AXVPB * __AXVPB;
+AXITD * __AXITD;
+AXPB * __AXPB;

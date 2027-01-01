@@ -39,7 +39,7 @@ typedef struct WPADMemBlock {
     WPADCallback callback;
 } WPADMemBlock;
 
-extern WPADMemBlock lbl_80315850[4];
+extern WPADMemBlock _wmb[4];
 extern u16 lbl_803157C0[17];
 extern u8 *_gamecode; /* game code */
 extern u8 _gametype;  /* game type */
@@ -54,9 +54,9 @@ void __wpadWriteCallback(s32 chan, s32 result);
 static inline void wpadResultCallback(s32 chan, s32 result) {
     WPADCallback callback;
 
-    lbl_80315850[chan].used = 0;
-    callback = lbl_80315850[chan].callback;
-    lbl_80315850[chan].callback = NULL;
+    _wmb[chan].used = 0;
+    callback = _wmb[chan].callback;
+    _wmb[chan].callback = NULL;
 
     if (callback) {
         callback(chan, result);
@@ -68,7 +68,7 @@ static inline s32 wpadSendWriteMemory(s32 chan, u16 len) {
     s32 status;
 
     enabled = OSDisableInterrupts();
-    status = WPADWriteMemoryAsync(chan, lbl_80315850[chan].p_buf, len, lbl_80315850[chan].addr, __wpadWriteCallback);
+    status = WPADWriteMemoryAsync(chan, _wmb[chan].p_buf, len, _wmb[chan].addr, __wpadWriteCallback);
     OSRestoreInterrupts(enabled);
 
     return status;
@@ -77,17 +77,17 @@ static inline s32 wpadSendWriteMemory(s32 chan, u16 len) {
 void __wpadWriteCallback(s32 chan, s32 result) {
     u16 len;
 
-    if (lbl_80315850[chan].len == 0) {
+    if (_wmb[chan].len == 0) {
         wpadResultCallback(chan, result);
         return;
     }
 
-    len = (u16)(lbl_80315850[chan].len > 16 ? 16 : lbl_80315850[chan].len);
+    len = (u16)(_wmb[chan].len > 16 ? 16 : _wmb[chan].len);
 
     if (result == 0) {
-        lbl_80315850[chan].len -= len;
-        lbl_80315850[chan].addr += 16;
-        lbl_80315850[chan].p_buf += 16;
+        _wmb[chan].len -= len;
+        _wmb[chan].addr += 16;
+        _wmb[chan].p_buf += 16;
         wpadSendWriteMemory(chan, len);
     } else if (result == -2) {
         wpadSendWriteMemory(chan, len);
@@ -106,8 +106,8 @@ void __wpadWriteGameDataSub(s32 chan, s32 result) {
 
     if (result == 0) {
         if (p_wpd->gameInfoErr[0] == 0 || p_wpd->gameInfoErr[1] == 0) {
-            len = (u16)(lbl_80315850[chan].len > 16 ? 16 : lbl_80315850[chan].len);
-            lbl_80315850[chan].len -= len;
+            len = (u16)(_wmb[chan].len > 16 ? 16 : _wmb[chan].len);
+            _wmb[chan].len -= len;
             wpadSendWriteMemory(chan, len);
             return;
         }
@@ -115,10 +115,10 @@ void __wpadWriteGameDataSub(s32 chan, s32 result) {
         result = -3;
     }
 
-    if (lbl_80315850[chan].callback) {
-        lbl_80315850[chan].used = 0;
-        lbl_80315850[chan].callback(chan, result);
-        lbl_80315850[chan].callback = NULL;
+    if (_wmb[chan].callback) {
+        _wmb[chan].used = 0;
+        _wmb[chan].callback(chan, result);
+        _wmb[chan].callback = NULL;
     }
 }
 
@@ -159,17 +159,17 @@ s32 WPADWriteGameData(s32 chan, void *p_buf, u16 len, u16 addr, WPADCallback cal
         goto end;
     }
 
-    if (!lbl_80315850[chan].used) {
+    if (!_wmb[chan].used) {
         if (!__CanPushCmdQueue(p_wpd->cmdq, 9)) {
             status = -2;
             goto end;
         }
 
-        lbl_80315850[chan].used = 1;
-        lbl_80315850[chan].callback = callback;
-        lbl_80315850[chan].len = len;
-        lbl_80315850[chan].addr = (u32)(addr + 0x9A);
-        lbl_80315850[chan].p_buf = (u8 *)p_buf;
+        _wmb[chan].used = 1;
+        _wmb[chan].callback = callback;
+        _wmb[chan].len = len;
+        _wmb[chan].addr = (u32)(addr + 0x9A);
+        _wmb[chan].p_buf = (u8 *)p_buf;
 
         memcpy(p_wpd->gameInfo.gameId, _gamecode, sizeof(p_wpd->gameInfo.gameId));
         memcpy(p_wpd->gameInfo.gameTitle, lbl_803157C0, sizeof(p_wpd->gameInfo.gameTitle));
@@ -229,12 +229,12 @@ s32 WPADReadGameData(s32 chan, void *p_buf, u16 len, u16 addr, WPADCallback call
         goto end;
     }
 
-    if (!lbl_80315850[chan].used) {
+    if (!_wmb[chan].used) {
         status = (p_wpd->gameInfoErr[0] == 0 || p_wpd->gameInfoErr[1] == 0) ? 0 : -6;
         if (status == 0) {
             if (memcmp(_gamecode, p_wpd->gameInfo.gameId, sizeof(p_wpd->gameInfo.gameId)) == 0) {
-                lbl_80315850[chan].used = 1;
-                lbl_80315850[chan].callback = callback;
+                _wmb[chan].used = 1;
+                _wmb[chan].callback = callback;
                 OSRestoreInterrupts(enabled);
 
                 return WPADReadMemoryAsync(chan, p_buf, len, (u32)(addr + 0x9A), ResultCallback);

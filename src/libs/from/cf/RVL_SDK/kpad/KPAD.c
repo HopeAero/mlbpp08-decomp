@@ -1559,7 +1559,7 @@ Vec2 iaccXY_nrm_hori = {0.0f, -1.0f};
 Vec2 isec_nrm_hori = {1.0f, 0.0f};
 
 
-Vec2 icenter_org;
+f32 kp_err_dist_min;
 f32 kp_obj_interval = 0.2f;
 f32 kp_acc_horizon_pw = 0.05f;
 f32 kp_ah_circle_radius = 0.07f;
@@ -1584,7 +1584,7 @@ f32 kp_fs_acc_max = 2.1f;
 f32 kp_fs_revise_deg = 24.0f;
 KPADInsideStatus inside_kpads[4];
 Mtx kp_fs_rot;
-BOOL kp_stick_clamp_cross;
-Vec2 lbl_8031B7F0;
 f32 kp_dist_vv1;
-f32 kp_err_dist_min;
+Vec2 lbl_8031B7F0;
+BOOL kp_stick_clamp_cross;
+Vec2 icenter_org;

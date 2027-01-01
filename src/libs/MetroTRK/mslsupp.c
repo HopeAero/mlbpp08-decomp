@@ -2,7 +2,7 @@
 #include "PowerPC_EABI_Support/MetroTRK/targsupp.h"
 #include "PowerPC_EABI_Support/MetroTRK/mslsupp.h"
 
-
+DSIOResult __close_file(__file_handle handle);
 
 DSIOResult __read_console(__file_handle handle, ui8* buffer, size_t* count, __ref_con ref_con){
     if(GetUseSerialIO() == 0) return kDSIOError;
@@ -13,6 +13,11 @@ DSIOResult __TRK_write_console(__file_handle handle, ui8* buffer, size_t* count,
     if(GetUseSerialIO() == 0) return kDSIOError;
     return __write_file(1, buffer, count, ref_con);
 }
+
+s32 __close_console(s32 a, s32 b, s32 c, s32 d) {
+    return ((s32 (*)(s32, s32, s32, s32))__close_file)(a, b, c, d);
+}
+
 
 DSIOResult __read_file(__file_handle handle, ui8* buffer, size_t* count, __ref_con ref_con){
     return __access_file(handle, buffer, count, ref_con, kDSReadFile);
@@ -77,6 +82,4 @@ DSIOResult __access_file(__file_handle handle, ui8* buffer, size_t* count, __ref
 int __open_temp_file(){
 }
 
-s32 __close_console(s32 a, s32 b, s32 c, s32 d) {
-    return ((s32 (*)(s32, s32, s32, s32))__close_file)(a, b, c, d);
-}
+

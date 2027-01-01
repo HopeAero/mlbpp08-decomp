@@ -3,7 +3,7 @@
 #include "revolution/dsp/dsp_task.h"
 #include "private/flipper.h"
 
-static BOOL __DSP_init_flag = 0;
+extern BOOL __DSP_init_flag;
 extern DSPTaskInfo *__DSP_curr_task;
 extern DSPTaskInfo *__DSP_first_task;
 extern DSPTaskInfo *__DSP_last_task;
@@ -28,16 +28,7 @@ void DSPSendMailToDSP(u32 mail) {
     __DSPRegs[1] = mail;
 }
 
-void DSPAssertInt(void) {
-    BOOL intr;
-    u16 reg;
-
-    intr = OSDisableInterrupts();
-    reg = __DSPRegs[5];
-    reg = (reg & ~0xA8 | 0x2);
-    __DSPRegs[5] = reg;
-    OSRestoreInterrupts(intr); 
-}
+void DSPAssertInt(void);
 
 void DSPInit(void) {
     BOOL intr;
