@@ -1,4 +1,4 @@
-/* Functions from 0x00086460 to 0x000BAAB4 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x00086460 to 0x0008843C of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"
@@ -88,12 +88,15 @@ void *IdList_Free(void *, int);
 int IdList_Clear(IdList *);
 int fn_1_88310(int *);
 
+/* A form of the list: its name and its number in the shop. */
+typedef struct FormEntry { void *name; u32 id; } FormEntry;
+
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
 void *FormMenu_Create(void *arg0) {
     extern void *LookPreview_Create(void *);
     extern void *lbl_1_data_90CC[];
-    extern u8 lbl_1_bss_7548[];
-    extern u8 lbl_1_bss_75B0[];
+    extern FormEntry lbl_1_bss_7548[];
+    extern FormEntry lbl_1_bss_75B0[];
     u8 *p = (u8 *)arg0;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_90CC);
@@ -847,3 +850,27 @@ void *lbl_1_data_90CC[55] = {
 void *lbl_1_data_91A8[3] = { 0, 0, (void *)IdList_Destroy };
 void *lbl_1_data_91B4[3] = { 0, 0, (void *)IdList_Free };
 void *lbl_1_data_91C0[4] = { 0, 0, (void *)IdList_DestroyBlock, 0 };
+
+#pragma cplusplus on
+extern "C" {
+/* The forms that the shop sells, one list for each place of the menu, and the one that is always there. */
+FormEntry lbl_1_bss_7548[13];
+FormEntry lbl_1_bss_75B0[1];
+FormEntry lbl_1_bss_75B8[22];
+FormEntry lbl_1_bss_7668[1];
+FormEntry lbl_1_bss_7670[6];
+FormEntry lbl_1_bss_76A0[1];
+FormEntry lbl_1_bss_76A8[1];
+FormEntry lbl_1_bss_76B0[1];
+FormEntry lbl_1_bss_76B8[3];
+FormEntry lbl_1_bss_76D0[1];
+FormEntry lbl_1_bss_76D8[31];
+FormEntry lbl_1_bss_77D0[1];
+FormEntry lbl_1_bss_77D8[17];
+FormEntry lbl_1_bss_7860[1];
+FormEntry lbl_1_bss_7868[4];
+FormEntry lbl_1_bss_7888[1];
+FormEntry lbl_1_bss_7890[1];
+FormEntry lbl_1_bss_7898[1];
+}
+#pragma cplusplus reset

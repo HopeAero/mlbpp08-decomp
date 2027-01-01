@@ -42,12 +42,6 @@ extern int Input_IsCancelPressed(int);
 #pragma cplusplus on
 struct VObj213ECCb { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); };
 #pragma cplusplus reset
-typedef void (*VF214AF8)(void *, int);
-typedef struct VT214AF8 { VF214AF8 *vt; } VT214AF8;
-typedef void (*VF214AF8_0)(void *);
-typedef struct VT214AF8_0 { VF214AF8_0 *vt; } VT214AF8_0;
-#define VCALL214AF8(o, off, a) (((VT214AF8 *)(o))->vt[(off) / 4]((o), (a)))
-#define VCALL214AF8_0(o, off) (((VT214AF8_0 *)(o))->vt[(off) / 4]((o)))
 extern int Input_IsAcceptPressed(int);
 extern u32 lbl_1_data_5A210[4];
 extern void Pane_SetPosXY(void *, f32, f32);
@@ -1189,4 +1183,9 @@ void * lbl_1_data_5A328[22] = {
     (void *)SuccessBlinkWindow_IsBlinkOn, (void *)SuccessBlinkWindow_StartBlink,
     (void *)SuccessBlinkWindow_UpdateBlinks, 0
 };
-void * gSuccessAssessmentPage[2];
+#pragma cplusplus on
+extern "C" {
+void *gSuccessPrologue[2];
+void *gSuccessAssessmentPage[2];
+}
+#pragma cplusplus reset
