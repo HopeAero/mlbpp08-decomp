@@ -128,38 +128,38 @@ extern DVDErrorInfo __ErrorInfo;
 extern vu32 CommandInfoCounter;
 
 
-vu32 CommandInfoCounter;
-static vBOOL PauseFlag = FALSE;
-static vBOOL PausingFlag = FALSE;
+DVDStateProc LastState;
+static DVDDiskID* IDShouldBe;
+static OSBootInfo* bootInfo;
 
-static BOOL FatalErrorFlag = FALSE;
+static vu32 CurrCommand;
 
 extern vBOOL Canceling;
 
 
-vBOOL Canceling;
-static vu32 ResumeFromHere = 0;
+DVDCommandCallback CancelCallback;
+static u32 CancelLastError;
 
 extern vs32 NumInternalRetry;
 
-vs32 NumInternalRetry;
-static BOOL FirstTimeInBootrom = FALSE;
+u32 LastError;
+BOOL ResetRequired;
 extern BOOL Breaking;
 
 
-BOOL Breaking;
-static vBOOL WaitingForCoverOpen = FALSE;
-static vBOOL WaitingForCoverClose = FALSE;
+static u32 MotorState;
+vs64 LastResetEnd;
+DVDGameTOC * GameToc;
 
-static BOOL MotorStopped = FALSE;
+DVDPartitionInfo * PartInfo;
 extern BOOL ChangedDisc;
 extern vBOOL PreparingCover;
 
 
-BOOL ChangedDisc;
-vBOOL PreparingCover;
-vu32 __DVDLayoutFormat = 0;
-BOOL DVDInitialized = FALSE;
+DVDPartitionInfo * BootGameInfo;
+vBOOL Prepared_8031B364;
+extern vu32 __DVDLayoutFormat;
+extern BOOL DVDInitialized;
 
 extern vu32 __BS2DVDLowIntType;
 
@@ -171,30 +171,45 @@ extern DVDGameTOC* GameToc;
 
 
 vu32 __BS2DVDLowIntType;
-vBOOL Prepared_8031B364;
-DVDPartitionInfo * BootGameInfo;
-DVDPartitionInfo * PartInfo;
-DVDGameTOC * GameToc;
+vu32 __DVDLayoutFormat;
+vBOOL PreparingCover;
+BOOL ChangedDisc;
+static BOOL MotorStopped;
 static u32 __DVDNumTmdBytes ALIGN32 = 0;
 
 extern vs64 LastResetEnd;
 
-vs64 LastResetEnd;
-static u32 MotorState = 0;
+static vBOOL WaitingForCoverClose;
+static vBOOL WaitingForCoverOpen;
 extern BOOL ResetRequired;
 extern u32 LastError;
 
-BOOL ResetRequired;
-u32 LastError;
-static u32 CancelLastError = 0;
+BOOL Breaking;
+static BOOL FirstTimeInBootrom;
+vs32 NumInternalRetry;
 extern DVDCommandCallback CancelCallback;
 
 
-DVDCommandCallback CancelCallback;
+static vu32 ResumeFromHere;
+vBOOL Canceling;
+
+static BOOL FatalErrorFlag;
+
+static vBOOL PausingFlag;
+static vBOOL PauseFlag = FALSE;
+static vBOOL PausingFlag = FALSE;
+static BOOL FatalErrorFlag = FALSE;
+static vu32 ResumeFromHere = 0;
+static BOOL FirstTimeInBootrom = FALSE;
+static vBOOL WaitingForCoverOpen = FALSE;
+static vBOOL WaitingForCoverClose = FALSE;
+static BOOL MotorStopped = FALSE;
+vu32 __DVDLayoutFormat = 0;
+BOOL DVDInitialized = FALSE;
+static u32 MotorState = 0;
+static u32 CancelLastError = 0;
 static vu32 CurrCommand = 0;
-
 static OSBootInfo* bootInfo = NULL;
-
 static DVDDiskID* IDShouldBe = NULL;
 static DVDCommandBlock* executing = NULL;
 extern DVDStateProc LastState;
@@ -247,7 +262,7 @@ void StampIntType(u32 intType) {
     OSRestoreInterrupts(enabled);
 }
 
-vu32 __DVDLayoutFormat;
+static vBOOL PauseFlag;
 
 static void stateDownRotation(DVDCommandBlock* block);
 static void stateGettingError();
@@ -2444,4 +2459,4 @@ BOOL DVDOpenPartitionWithParamsAsync(DVDCommandBlock* block, DVDPartitionParams*
 }
 
 DVDCommandBlock __DVDStopMotorCommandBlock;
-DVDStateProc LastState;
+vu32 CommandInfoCounter;

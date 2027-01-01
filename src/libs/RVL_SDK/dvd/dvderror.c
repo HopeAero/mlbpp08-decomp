@@ -5,9 +5,9 @@ extern BOOL ExistFlag;
 NANDCommandBlock NandCb;
 static NANDFileInfo NandInfo;
 
-BOOL ExistFlag;
-u32 NextOffset;
 static DVDCBCallback Callback;
+u32 NextOffset;
+BOOL ExistFlag;
 extern u32 NextOffset;
 DVDErrorInfo __ErrorInfo __attribute__ ((aligned(32)));
 DVDErrorInfo __FirstErrorInfo __attribute__ ((aligned(32)));

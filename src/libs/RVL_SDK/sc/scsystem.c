@@ -39,15 +39,15 @@ static u8 ConfBufForFlush[16384] ATTRIBUTE_ALIGN(32);
 
 
 extern u32 ItemIDMaxPlus1;
-u8 DirtyFlag;
+u8 Initialized;
 extern u8 Initialized;
 extern u8 DirtyFlag;
-static u8 IsDevKit;
+u8 DirtyFlag;
 static vu8 BgJobStatus = 0;
-static u32 ItemIDOffsetTblOffset;
+static u8 IsDevKit;
 extern u32 ItemIDMaxPlus1;
-static u32 ItemNumTotal;
-static u32 ItemRestSize;
+static u32 ItemIDOffsetTblOffset;
+u32 ItemIDMaxPlus1;
 static SCControl Control;
 
 static void OpenCallbackFromReload(s32, NANDCommandBlock*);
@@ -60,8 +60,8 @@ static BOOL UnpackItem(const u8*, SCItem*);
 u32 ParseConfBuf(u8* bufp, u32 bufSize);
 extern u32 ItemIDMaxPlus1;
 extern u8 Initialized;
-u32 ItemIDMaxPlus1;
-u8 Initialized;
+static u32 ItemNumTotal;
+static u32 ItemRestSize;
 
 
 

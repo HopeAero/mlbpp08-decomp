@@ -45,13 +45,13 @@ extern char lbl_8031B1D0[4+1];
 
 extern char lbl_8031B1D0[4+1];
 
-char lbl_8031B1D0[4+1];
 OSTime __OSStartTime;
-
 static OSBootInfo* volatile BootInfo;
 
 static u32* BI2DebugFlag;
+
 static u32 BI2DebugFlagHolder;
+char lbl_8031B1D0[4+1];
 
 extern char lbl_8031B1D0[4 + 1];
 

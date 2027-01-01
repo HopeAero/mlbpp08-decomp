@@ -68,6 +68,7 @@ engine/scene/node_5.c
 engine/scene/node_6.c
 engine/scene/node_init.c
 engine/sound/kss_stream.c
+engine/sound/sound_engine.c
 engine/sound/sound_load.c
 engine/sound/sound_sequence.c
 engine/sound/sound_voice.c
@@ -882,7 +883,9 @@ libs/RVL_SDK/bte/wbt_ext.c
 libs/RVL_SDK/db/db.c
 libs/RVL_SDK/dsp/dsp_debug.c
 libs/RVL_SDK/dvd/dvdDeviceError.c
+libs/RVL_SDK/dvd/dvderror.c
 libs/RVL_SDK/dvd/dvdidutils.c
+libs/RVL_SDK/dvd/dvdqueue.c
 libs/RVL_SDK/enc/encunicode.c
 libs/RVL_SDK/enc/encutility.c
 libs/RVL_SDK/esp/esp.c
@@ -916,6 +919,7 @@ libs/RVL_SDK/os/OSAlloc.c
 libs/RVL_SDK/os/OSAudioSystem.c
 libs/RVL_SDK/os/OSCache.c
 libs/RVL_SDK/os/OSFatal.c
+libs/RVL_SDK/os/OSFont.c
 libs/RVL_SDK/os/OSInterrupt.c
 libs/RVL_SDK/os/OSIpc.c
 libs/RVL_SDK/os/OSLaunch.c
@@ -931,6 +935,7 @@ libs/RVL_SDK/os/OSThread.c
 libs/RVL_SDK/os/OSTime.c
 libs/RVL_SDK/sc/scapi.c
 libs/RVL_SDK/sc/scapi_prdinfo.c
+libs/RVL_SDK/sc/scsystem.c
 libs/RVL_SDK/si/SISamplingRate.c
 libs/RVL_SDK/thp/THPAudio.c
 libs/RVL_SDK/tpl/TPL.c
@@ -982,9 +987,11 @@ libs/from/cf/RVL_SDK/hbm/sound/synvoice.cpp
 libs/from/cf/RVL_SDK/mtx/mtx.c
 libs/from/cf/RVL_SDK/nand/NANDCore.c
 libs/from/cf/RVL_SDK/os/OSReset.c
+libs/from/cf/RVL_SDK/os/OSStateTM.c
 libs/from/cf/RVL_SDK/os/__ppc_eabi_init.cpp
 libs/from/cf/Runtime/src/__mem.c
 libs/from/cf/lib/nw4r/ut/ut_list.cpp
+libs/from/ipl/RVL_SDK/os/OS.c
 libs/from/mp8/dolphin/gx/GXTexture.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem2.c

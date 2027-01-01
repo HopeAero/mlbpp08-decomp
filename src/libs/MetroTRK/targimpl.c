@@ -24,16 +24,16 @@ typedef struct TRKStepStatus {
 } TRKStepStatus;
 
 
-TRKStepStatus gTRKStepStatus;
-ui128 TRKvalue128_temp;
 ProcessorState_PPC gTRKCPUState;
+TRKState_PPC gTRKState;
+ui128 TRKvalue128_temp;
 
 ProcessorRestoreFlags_PPC gTRKRestoreFlags = {
     false,
     false
 };
 
-TRKState_PPC gTRKState;
+Default_PPC gTRKSaveState;
 
 static ExceptionStatus gTRKExceptionStatus = {
     {0,0,0},
@@ -45,7 +45,7 @@ extern TRKStepStatus gTRKStepStatus;
 
 extern ui128 TRKvalue128_temp;
 static ui16 TRK_saved_exceptionID = 0;
-Default_PPC gTRKSaveState;
+TRKStepStatus gTRKStepStatus;
 
 typedef void (*RegAccessFunc)(void* srcDestPtr, ui128 val);
 

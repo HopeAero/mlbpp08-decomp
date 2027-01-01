@@ -25,6 +25,7 @@ static int StmEhRegistered = 0;
 
 static vu32 StmVdInUse = 0;
 
+u8 Debug_BBA_8031B2A0;
 static OSResetCallback ResetCallback;
 static OSPowerCallback PowerCallback;
 
@@ -320,4 +321,3 @@ u32 StmImInBuf[8];
 u32 StmImOutBuf[8];
 u32 StmVdInBuf[8];
 u32 StmVdOutBuf[8];
-u8 Debug_BBA_8031B2A0;

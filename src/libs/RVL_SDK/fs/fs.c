@@ -8,8 +8,8 @@ static IOSFd __fsFd = -1;
 static u32 __fsInitialized = FALSE;
 static char* __devfs = 0;
 
-s32 lbl_8031B730;
 static IOSHeapId hId;
+s32 lbl_8031B730;
 extern s32 lbl_8031B730;
 
 #define ROUNDUP(sz)     (((u32)(sz) + 31) & \
