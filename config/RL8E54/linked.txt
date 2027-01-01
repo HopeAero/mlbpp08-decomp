@@ -420,8 +420,6 @@ game/quick_play/quick_life_panel.c
 game/quick_play/quick_life_turn.c
 game/quick_play/quick_pause_detail.c
 game/quick_play/quick_pause_detail_init.c
-game/quick_play/quick_pause_menu.c
-game/quick_play/quick_pause_menu_init.c
 game/quick_play/quick_play.c
 game/quick_play/quick_play_screen.c
 game/quick_play/quick_turn_menu.c
@@ -720,7 +718,6 @@ game/unsorted/text_000F672C.c
 game/unsorted/text_000F97C4.c
 game/unsorted/text_000FC944.c
 game/unsorted/text_001A1B5C.c
-game/unsorted/text_001A674C.c
 game/unsorted/text_001D7B94.c
 game/unsorted/text_0024FF18.c
 game/unsorted/text_00251EDC.c

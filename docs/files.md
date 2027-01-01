@@ -26,7 +26,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`mii`](#mii) | Miis as players | 5 |
 | [`replay`](#replay) | Replays | 3 |
 | [`sound`](#sound) | Commentary and voices | 8 |
-| [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 12 |
+| [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 11 |
 | [`practice`](#practice) | Practice mode | 13 |
 | [`home_run`](#home_run) | Home run mode | 6 |
 | [`success`](#success) | Success mode | 53 |
@@ -124,7 +124,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`pitch_delivery.c`](../src/game/match/at_bat/pitch_delivery.c) | `0x261C58` | `Pitch`, `RemoteShake`, `Math`, `CpuPitch` |
 | [`cpu_pitch_slot.c`](../src/game/match/at_bat/cpu_pitch_slot.c) | `0x262C54` | `CpuPitch` |
 | [`pitch_flight.c`](../src/game/match/at_bat/pitch_flight.c) | `0x263084` | `Pitch`, `Bat`, `Math` |
-| [`cpu_bat_swing.c`](../src/game/match/at_bat/cpu_bat_swing.c) | `0x264CA8` | `CpuBat`, `BATTERS`, `ENTRY` |
+| [`cpu_bat_swing.c`](../src/game/match/at_bat/cpu_bat_swing.c) | `0x264CA8` | `CpuBat`, `BATTERS`, `MATCH` |
 | [`batter_ability.c`](../src/game/match/at_bat/batter_ability.c) | `0x265E0C` | `Math`, `BATTERS`, `ENTRY`, `Batter` |
 | [`broken_bat.c`](../src/game/match/at_bat/broken_bat.c) | `0x3FB34C` | `Player`, `Bat`, `Math` |
 | [`bat.c`](../src/game/match/at_bat/bat.c) | `0x7176B8` | `Bat`, `Batter`, `Pitch`, `Math`, `Input` |
@@ -149,8 +149,8 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`fielder_chase_2.c`](../src/game/match/field/fielder_chase_2.c) | `0x35EB7C` | `Fielder` |
 | [`fielder_with_ball.c`](../src/game/match/field/fielder_with_ball.c) | `0x35F36C` | `Fielder`, `FIELD`, `Bases`, `Ball`, `Defense` |
 | [`fielder_ready.c`](../src/game/match/field/fielder_ready.c) | `0x36304C` | `Fielder`, `FIELD` |
-| [`fielder_catch.c`](../src/game/match/field/fielder_catch.c) | `0x366F68` | `Fielder`, `Bases`, `Ball`, `Catcher`, `Runner` |
-| [`fielder_throw.c`](../src/game/match/field/fielder_throw.c) | `0x36B128` | `Fielder`, `CATCH` |
+| [`fielder_catch.c`](../src/game/match/field/fielder_catch.c) | `0x366F68` | `Fielder`, `Bases`, `FIELD`, `Ball`, `Catcher` |
+| [`fielder_throw.c`](../src/game/match/field/fielder_throw.c) | `0x36B128` | `Fielder`, `FIELD`, `CATCH` |
 | [`cpu_field.c`](../src/game/match/field/cpu_field.c) | `0x370068` | `CpuField`, `CATCH`, `STEER` |
 | [`play_calls.c`](../src/game/match/field/play_calls.c) | `0x377284` | `Hud`, `Play`, `Match`, `CATCH`, `STEER` |
 | [`play_scene.c`](../src/game/match/field/play_scene.c) | `0x377C64` | `PlayScene`, `Play`, `Fielder`, `Camera`, `Hud` |
@@ -611,7 +611,6 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`quick_life_panel.c`](../src/game/quick_play/quick_life_panel.c) | `0x511864` | `QuickLifePanel` |
 | [`quick_life_turn.c`](../src/game/quick_play/quick_life_turn.c) | `0x512624` | `QuickLifeTurn`, `MiniMan`, `QuickPlayScreen`, `QuickPauseMenu` |
 | [`quick_pause_menu.c`](../src/game/quick_play/quick_pause_menu.c) | `0x513D44` | `QuickPauseMenu` |
-| [`quick_pause_menu_init.c`](../src/game/quick_play/quick_pause_menu_init.c) | `0x51515C` | `QuickPauseMenu` |
 | [`quick_pause_detail.c`](../src/game/quick_play/quick_pause_detail.c) | `0x515178` | `QuickPauseDetail` |
 | [`quick_pause_detail_init.c`](../src/game/quick_play/quick_pause_detail_init.c) | `0x515A50` | `QuickPauseDetail` |
 | [`quick_turn_menu.c`](../src/game/quick_play/quick_turn_menu.c) | `0x515A6C` | `QuickTurnMenu`, `SeasonOwnPartPanel` |
@@ -797,11 +796,11 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`life_baby.c`](../src/game/life/life_baby.c) | `0x47E98C` | `LifeFacePicker`, `Life` |
 | [`life_face_picker_init.c`](../src/game/life/life_face_picker_init.c) | `0x47F3B0` | `LifeFacePicker` |
 | [`life_day_scenes.c`](../src/game/life/life_day_scenes.c) | `0x47F3C8` | `LifeCareerStart`, `LifeDayEnd`, `LifeDayStart` |
-| [`life_form_panel.c`](../src/game/life/life_form_panel.c) | `0x47F914` | `LifeFormPanel`, `LifeFormList`, `LifeFormGroupList`, `LifeForm`, `Math` |
-| [`life_contact_panel_2.c`](../src/game/life/life_contact_panel_2.c) | `0x4825D8` | `LifeContactBook`, `LifeContactStore`, `LifeContactPanel` |
+| [`life_form_panel.c`](../src/game/life/life_form_panel.c) | `0x47F914` | `LifeFormPanel`, `LifeFormGroupList`, `LifeFormList`, `PanelPictureList`, `LifeForm` |
+| [`life_contact_panel_2.c`](../src/game/life/life_contact_panel_2.c) | `0x4825D8` | `LifeContactBook`, `LifeContactStore`, `PanelPictureList`, `LifeContactPanel` |
 | [`life_contact_panel.c`](../src/game/life/life_contact_panel.c) | `0x483F34` | `LifeContactPanel`, `LifeContactGroup`, `LifeContactTabList`, `LifeContactSteps`, `LifeContactTab` |
 | [`life_people.c`](../src/game/life/life_people.c) | `0x4866B0` | `LifeGirl`, `LifeMatchSetup`, `LifeRoster`, `LifeContact`, `LifeContactRow` |
-| [`life_growth_extra.c`](../src/game/life/life_growth_extra.c) | `0x489DF0` | `LifeGrowth` |
+| [`life_growth_extra.c`](../src/game/life/life_growth_extra.c) | `0x489DF0` | `LifeGrowth`, `PanelPictureList` |
 | [`life_growth_chart.c`](../src/game/life/life_growth_chart.c) | `0x48A084` | `LifeGrowthChart`, `LifeDayExp`, `ROW`, `LifeGrowthArrow` |
 | [`life_history.c`](../src/game/life/life_history.c) | `0x48C878` | `Life`, `LifeHobbyPanel`, `LifeHistoryLine`, `LifeHelpText`, `LifeHistory` |
 | [`life_hobby.c`](../src/game/life/life_hobby.c) | `0x48E4A8` | `LifeHobby` |
@@ -1041,7 +1040,7 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`season_character.c`](../src/game/season/ui/season_character.c) | `0x53B0EC` | `SeasonMovingCharacter`, `AbilityChoiceList`, `BattedBallTab`, `SeasonPlayerCard`, `SeasonGradeIcon` |
 | [`season_character_3.c`](../src/game/season/ui/season_character_3.c) | `0x53C8FC` | `SeasonMovingCharacter`, `Math` |
 | [`season_character_4.c`](../src/game/season/ui/season_character_4.c) | `0x53C9DC` | `TeamRoles`, `PageArrows`, `SeasonPulseEffect`, `SeasonCharacter`, `ButtonIconHolder` |
-| [`season_character_2.c`](../src/game/season/ui/season_character_2.c) | `0x53FD44` | `SeasonCharacter` |
+| [`season_character_2.c`](../src/game/season/ui/season_character_2.c) | `0x53FD44` | `SeasonCharacter`, `PlayerScoreEntry` |
 | [`dream_draft_window.c`](../src/game/season/ui/dream_draft_window.c) | `0x570D4C` | `DreamDraftWindow` |
 | [`dream_draft_window_2.c`](../src/game/season/ui/dream_draft_window_2.c) | `0x5713B0` | `TimedValue`, `SeasonAnimatedPicture` |
 | [`season_animated_picture.c`](../src/game/season/ui/season_animated_picture.c) | `0x5718C8` | `SeasonAnimatedPicture`, `SeasonHelpSet` |
@@ -1118,16 +1117,16 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`calendar_list.c`](../src/game/season/ui/calendar_list.c) | `0x628ED0` | `CalendarList`, `SeasonAwardEntry`, `CalendarRowPtr` |
 | [`day_games.c`](../src/game/season/ui/day_games.c) | `0x62DAA4` | `DayGames`, `SeasonAwardEntry` |
 | [`bracket_path.c`](../src/game/season/ui/bracket_path.c) | `0x631758` | `BracketPath`, `SeasonAwardEntry` |
-| [`draft_board.c`](../src/game/season/ui/draft_board.c) | `0x6797B0` | `DreamDraftTeam`, `DraftBoard`, `DraftHelpBox`, `DEL`, `SeasonTextRollAwardsPanel` |
+| [`draft_board.c`](../src/game/season/ui/draft_board.c) | `0x6797B0` | `DreamDraftTeam`, `DraftBoard`, `DraftHelpBox`, `N`, `DEL` |
 | [`season_text_roll_panels.c`](../src/game/season/ui/season_text_roll_panels.c) | `0x67A880` | `SeasonTextRollAwardsPanel`, `SeasonTextRollLeadersPanel`, `DEL` |
-| [`season_text_roll_panels_2.c`](../src/game/season/ui/season_text_roll_panels_2.c) | `0x67B240` | `SeasonTextRollLeadersPanel`, `DEL`, `SeasonTextRollPostseasonPanel` |
-| [`season_text_roll_panels_3.c`](../src/game/season/ui/season_text_roll_panels_3.c) | `0x67B73C` | `SeasonTextRollPostseasonPanel`, `SeasonDivisionPanel`, `DEL` |
+| [`season_text_roll_panels_2.c`](../src/game/season/ui/season_text_roll_panels_2.c) | `0x67B240` | `SeasonTextRollLeadersPanel`, `N`, `DEL`, `SeasonTextRollPostseasonPanel` |
+| [`season_text_roll_panels_3.c`](../src/game/season/ui/season_text_roll_panels_3.c) | `0x67B73C` | `SeasonTextRollPostseasonPanel`, `SeasonDivisionPanel`, `N`, `DEL` |
 | [`season_division_panel.c`](../src/game/season/ui/season_division_panel.c) | `0x67BFFC` | `DayAdvanceFade`, `SeasonInserts`, `SeasonMessageQueue`, `SeasonDayTasks`, `FaderHolder` |
-| [`season_advance_button.c`](../src/game/season/ui/season_advance_button.c) | `0x67D6B8` | `SeasonAdvanceButton`, `DEL`, `Math` |
-| [`season_previous_month_finance.c`](../src/game/season/ui/season_previous_month_finance.c) | `0x67E884` | `SeasonPreviousMonthFinance`, `FinanceDisplayHolder`, `SeasonNoticeRule`, `DEL` |
-| [`season_previous_month_finance_2.c`](../src/game/season/ui/season_previous_month_finance_2.c) | `0x67EF94` | `ConfettiPanel`, `PaperEffect`, `SeasonMessage`, `DEL` |
+| [`season_advance_button.c`](../src/game/season/ui/season_advance_button.c) | `0x67D6B8` | `SeasonAdvanceButton`, `N`, `DEL`, `Math` |
+| [`season_previous_month_finance.c`](../src/game/season/ui/season_previous_month_finance.c) | `0x67E884` | `SeasonPreviousMonthFinance`, `FinanceDisplayHolder`, `SeasonNoticeRule`, `N`, `DEL` |
+| [`season_previous_month_finance_2.c`](../src/game/season/ui/season_previous_month_finance_2.c) | `0x67EF94` | `ConfettiPanel`, `PaperEffect`, `SeasonMessage`, `N`, `DEL` |
 | [`rating_display_base.c`](../src/game/season/ui/rating_display_base.c) | `0x681000` | `RatingDisplayBase`, `GrowthValuesMap`, `GrowthValuesTree`, `GrowthSource`, `GrowthValues` |
-| [`player_rating_display.c`](../src/game/season/ui/player_rating_display.c) | `0x6826AC` | `PlayerRatingDisplay`, `SeasonExpansionRoster`, `DEL`, `PlayerGenerator` |
+| [`player_rating_display.c`](../src/game/season/ui/player_rating_display.c) | `0x6826AC` | `PlayerRatingDisplay`, `SeasonExpansionRoster`, `N`, `DEL`, `PlayerGenerator` |
 | [`player_move_list.c`](../src/game/season/ui/player_move_list.c) | `0x68546C` | `DreamDraftPool`, `PlayerMoveList` |
 | [`growth_row_group.c`](../src/game/season/ui/growth_row_group.c) | `0x68D55C` | `GrowthRowGroup`, `GrowthRowList`, `GrowthRow`, `BUILD` |
 | [`office_panels.c`](../src/game/season/ui/office_panels.c) | `0x6912E8` | `OfficeHeader`, `Roster`, `OfficeActions` |
@@ -1162,6 +1161,6 @@ Files that are not understood well enough yet stay in `src/game/unsorted`, named
 | [`season_trade_state_2.c`](../src/game/season/ui/season_trade_state_2.c) | `0x6C5A78` | `SeasonShopRow`, `SeasonShopItem` |
 | [`season_shop_list.c`](../src/game/season/ui/season_shop_list.c) | `0x6C5E1C` | `Player`, `FieldViews`, `SeasonShopList`, `CareerStats`, `SeasonShopCart` |
 | [`roster_panel.c`](../src/game/season/ui/roster_panel.c) | `0x6CB59C` | `TeamHistory`, `TeamHistoryEntry`, `Finance`, `PositionBadgeHolder`, `RosterPanel` |
-| [`season_own_part_panel.c`](../src/game/season/ui/season_own_part_panel.c) | `0x6CFA78` | `SeasonTrophies`, `SeasonOwnPartPanel`, `SeasonOwnPart`, `Finance` |
+| [`season_own_part_panel.c`](../src/game/season/ui/season_own_part_panel.c) | `0x6CFA78` | `SeasonTrophies`, `SeasonOwnPartPanel`, `SeasonOwnPart`, `Finance`, `Sound` |
 | [`season_own_part_panel_2.c`](../src/game/season/ui/season_own_part_panel_2.c) | `0x6D1FF8` | `Finance`, `SeasonTrophies` |
 | [`shop_notices.c`](../src/game/season/ui/shop_notices.c) | `0x6D589C` | `NoticeQueue`, `NoticeMap`, `ShopCardOffer`, `ShopNewCards`, `ShopNotices` |

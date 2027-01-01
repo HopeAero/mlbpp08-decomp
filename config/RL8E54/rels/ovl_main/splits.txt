@@ -1056,13 +1056,10 @@ game/match/batting_box_score_2.c:
 	.bss        start:0x000092B0 end:0x00009300
 
 game/match/pitch_result.c:
-	.text       start:0x001A3E6C end:0x001A674C
+	.text       start:0x001A3E6C end:0x001A679C
+	.ctors      start:0x00000088 end:0x0000008C
 	.rodata     start:0x000140D8 end:0x00014130
 	.data       start:0x0003F9B8 end:0x0003FDF0
-
-game/unsorted/text_001A674C.c:
-	.text       start:0x001A674C end:0x001A679C
-	.ctors      start:0x00000088 end:0x0000008C
 
 game/match/pitch_zone_result.c:
 	.text       start:0x001A679C end:0x001A7E0C
@@ -3250,14 +3247,10 @@ game/quick_play/quick_life_turn.c:
 	.data       start:0x00143FE0 end:0x00144248
 
 game/quick_play/quick_pause_menu.c:
-	.text       start:0x00513D44 end:0x0051515C
-	.rodata     start:0x00035ED0 end:0x00035F18
-	.data       start:0x00144248 end:0x00144320
-
-game/quick_play/quick_pause_menu_init.c:
-	.text       start:0x0051515C end:0x00515178
+	.text       start:0x00513D44 end:0x00515178
 	.ctors      start:0x00000140 end:0x00000144
-	.rodata     start:0x00035F18 end:0x00035F28
+	.rodata     start:0x00035ED0 end:0x00035F28
+	.data       start:0x00144248 end:0x00144320
 
 game/quick_play/quick_pause_detail.c:
 	.text       start:0x00515178 end:0x00515A50
@@ -3988,13 +3981,10 @@ game/season/draft_prospects_2.c:
 	.data       start:0x00152098 end:0x00152138
 
 game/season/draft_prospects_3.c:
-	.text       start:0x005E4200 end:0x005E5DE0
+	.text       start:0x005E4200 end:0x005E5E4C
+	.ctors      start:0x0000019C end:0x000001A0
 	.rodata     start:0x0003D830 end:0x0003D8C0
 	.data       start:0x00152138 end:0x00152838
-
-game/unsorted/text_005E5DE0.c:
-	.text       start:0x005E5DE0 end:0x005E5E4C
-	.ctors      start:0x0000019C end:0x000001A0
 
 game/season/ui/unsigned_players_panel.c:
 	.text       start:0x005E5E4C end:0x005E6384
