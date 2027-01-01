@@ -117,6 +117,12 @@ void GXSetDrawSync(u16 token) {
     gx->bpSentNot = GX_FALSE;
 }
 
+/* what follows stands in our game where the reference has another version: our own reading of it */
+u16 GXReadDrawSync(void) {
+    return ((volatile u16 *)__peReg)[7];
+}
+
+
 void GXSetDrawDone(void) {
     u32 reg;
     BOOL en = OSDisableInterrupts();
@@ -299,11 +305,6 @@ void __GXPEInit (void) {
     SC_PE_INTRCTL_SET_INT0EN(reg, 1);
     SC_PE_INTRCTL_SET_INT1EN(reg, 1);
     GX_PE_REG_WRITE_U16(5, reg);
-}
-
-/* what follows stands in our game where the reference has another version: our own reading of it */
-u16 GXReadDrawSync(void) {
-    return ((volatile u16 *)__peReg)[7];
 }
 
 GXDrawSyncCallback TokenCB;

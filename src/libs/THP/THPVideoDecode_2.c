@@ -371,6 +371,13 @@ static inline s32 PadKindDirect(const ControlPad *pad) {
 extern "C" u32 Pad_IsKnownDevice(ControlPad *pad) {
     return PadKindDirect(pad) != 4;
 }
+
+#pragma cplusplus reset
+#pragma dont_inline on
+int fn_8003EE7C(void) { return 1; }
+#pragma dont_inline reset
+#pragma cplusplus on
+
 #pragma dont_inline reset
 
 #pragma dont_inline reset
@@ -444,9 +451,6 @@ extern "C" s32 Pad_IsReleased(ControlPad *pad, s32 button) {
 #pragma function_align reset
 #pragma dont_inline reset
 #pragma cplusplus reset
-
-
-int fn_8003EE7C(void) { return 1; }
 
 s32 Pad_IsRepeating(s32 arg0, s32 arg1) {
     return ((u8) M2C_FIELD((arg0 + (arg1 * 4)), u8 *, 0x18) >> 7U) & 1;

@@ -882,6 +882,316 @@ void __THPInverseDCTNoYPos(register THPCoeff *in, register u32 xPos) {
     }
 }
 
+void __THPInverseDCTY8( THPCoeff *in, u32 xPos);
+/* ASSEMBLY: this function is written in assembly in the original library */
+void __THPInverseDCTY8(register THPCoeff *in, register u32 xPos) {
+    register f32 *q, *ws;
+    register f32 tmp0,  tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9;
+    register f32 tmp10, tmp11, tmp12, tmp13;
+    register f32 tmp20, tmp21, tmp22, tmp23;
+    register f32 cc4 = 1.414213562F;
+    register f32 cc2 = 1.847759065F;
+    register f32 cc2c6s = 1.082392200F;
+    register f32 cc2c6a = -2.613125930F;
+    register f32 bias = 1024.0F;
+
+    q  = lbl_8031B060;
+    ws = &__THPIDCTWorkspace[0] - 2;
+
+    {
+        register u32 itmp0, itmp1, itmp2, itmp3;
+
+        asm {
+            li          itmp2, 8
+            mtctr       itmp2
+
+        _loopHead0:
+            psq_l       tmp10, 0(in), 0, 5
+            psq_l       tmp11, 0(q), 0, 0
+            lwz         itmp0, 12(in)
+            lwz         itmp3, 8(in)
+            ps_mul      tmp10, tmp10, tmp11
+            lwz         itmp1, 4(in)
+            lhz         itmp2, 2(in)
+            or          itmp0, itmp0, itmp3
+
+        _loopHead1:
+            cmpwi       itmp0, 0
+            bne         _regularIDCT
+            ps_merge00  tmp0, tmp10, tmp10
+            cmpwi       itmp1, 0
+            psq_st      tmp0, 8(ws), 0, 0
+            bne         _halfIDCT
+            psq_st      tmp0, 16(ws), 0, 0
+            cmpwi       itmp2, 0
+            psq_st      tmp0, 24(ws), 0, 0
+            bne         _quarterIDCT
+            addi        q, q, 8*sizeof(f32)
+            psq_stu     tmp0, 32(ws), 0, 0
+            addi        in, in, 8*sizeof(THPCoeff)
+            bdnz        _loopHead0
+            b           _loopEnd
+
+        _quarterIDCT:
+            ps_msub     tmp2, tmp10, cc2, tmp10
+            addi        in, in, 8*sizeof(THPCoeff)
+            ps_merge00  tmp9, tmp10, tmp10
+            addi        q, q, 8*sizeof(f32)
+            ps_sub      tmp1, cc2, cc2c6s
+            lwz         itmp1, 4(in)
+            ps_msub     tmp3, tmp10, cc4, tmp2
+            lhz         itmp2, 2(in)
+            ps_merge11  tmp5, tmp10, tmp2
+            psq_l       tmp11, 0(q), 0, 0
+            ps_nmsub    tmp4, tmp10, tmp1, tmp3
+            ps_add      tmp7, tmp9, tmp5
+            psq_l       tmp10, 0(in), 0, 5
+            ps_merge11  tmp6, tmp3, tmp4
+            ps_sub      tmp5, tmp9, tmp5
+            lwz         itmp0, 12(in)
+            ps_add      tmp8, tmp9, tmp6
+            lwz         itmp3, 8(in)
+            ps_sub      tmp6, tmp9, tmp6
+            psq_stu     tmp7, 8(ws), 0, 0
+            ps_merge10  tmp6, tmp6, tmp6
+            psq_stu     tmp8, 8(ws), 0, 0
+            ps_merge10  tmp5, tmp5, tmp5
+            or          itmp0, itmp0, itmp3
+            psq_stu     tmp6, 8(ws), 0, 0
+            ps_mul      tmp10, tmp10, tmp11
+            psq_stu     tmp5, 8(ws), 0, 0
+            bdnz        _loopHead1
+            b           _loopEnd
+
+        _halfIDCT:
+            psq_l       tmp1, 4(in), 0, 5
+            psq_l       tmp9, 8(q), 0, 0
+            addi        in, in, 8*sizeof(THPCoeff)
+            ps_mul      tmp1, tmp1, tmp9
+            addi        q, q, 8*sizeof(f32)
+            ps_sub      tmp3, tmp10, tmp1
+            ps_add      tmp2, tmp10, tmp1
+            lwz         itmp0, 12(in)
+            ps_madd     tmp4, tmp1, cc4, tmp3
+            ps_nmsub    tmp5, tmp1, cc4, tmp2
+            ps_mul      tmp8, tmp3, cc2
+            ps_merge00  tmp4, tmp2, tmp4
+            lwz         itmp3, 8(in)
+            ps_nmsub    tmp6, tmp1, cc2c6a, tmp8
+            ps_merge00  tmp5, tmp5, tmp3
+            lwz         itmp1, 4(in)
+            ps_sub      tmp6, tmp6, tmp2
+            ps_nmsub    tmp7, tmp10, cc2c6s, tmp8
+            lhz         itmp2, 2(in)
+            ps_merge11  tmp2, tmp2, tmp6
+            ps_msub     tmp8, tmp3, cc4, tmp6
+            psq_l       tmp10, 0(in), 0, 5
+            ps_add      tmp9, tmp4, tmp2
+            ps_sub      tmp7, tmp7, tmp8
+            psq_l       tmp11, 0(q), 0, 0
+            ps_merge11  tmp3, tmp8, tmp7
+            ps_sub      tmp4, tmp4, tmp2
+            psq_stu     tmp9, 8(ws), 0, 0
+            ps_add      tmp0, tmp5, tmp3
+            ps_sub      tmp1, tmp5, tmp3
+            or          itmp0, itmp0, itmp3
+            psq_stu     tmp0, 8(ws), 0, 0
+            ps_merge10  tmp1, tmp1, tmp1
+            ps_merge10  tmp4, tmp4, tmp4
+            psq_stu     tmp1, 8(ws), 0, 0
+            ps_mul      tmp10, tmp10, tmp11
+            psq_stu     tmp4, 8(ws), 0, 0
+            bdnz        _loopHead1
+            b           _loopEnd
+
+        _regularIDCT:
+            psq_l       tmp9, 4(in), 0, 5
+            psq_l       tmp5, 8(q), 0, 0
+            ps_mul      tmp9, tmp9, tmp5
+            psq_l       tmp2, 8(in), 0, 5
+            psq_l       tmp6, 16(q), 0, 0
+            ps_merge01  tmp0, tmp10, tmp9
+            psq_l       tmp3, 12(in), 0, 5
+            ps_merge01  tmp1, tmp9, tmp10
+            psq_l       tmp7, 24(q), 0, 0
+            addi        in, in, 8*sizeof(THPCoeff)
+            ps_madd     tmp4, tmp2, tmp6, tmp0
+            ps_nmsub    tmp5, tmp2, tmp6, tmp0
+            ps_madd     tmp6, tmp3, tmp7, tmp1
+            ps_nmsub    tmp7, tmp3, tmp7, tmp1
+            addi        q, q, 8*sizeof(f32)
+            ps_add      tmp0, tmp4, tmp6
+            ps_sub      tmp3, tmp4, tmp6
+            ps_msub     tmp2, tmp7, cc4, tmp6
+            lwz         itmp0, 12(in)
+            ps_sub      tmp8, tmp7, tmp5
+            ps_add      tmp1, tmp5, tmp2
+            ps_sub      tmp2, tmp5, tmp2
+            ps_mul      tmp8, tmp8, cc2
+            lwz         itmp3, 8(in)
+            ps_merge00  tmp1, tmp0, tmp1
+            ps_nmsub    tmp6, tmp5, cc2c6a, tmp8
+            ps_msub     tmp4, tmp7, cc2c6s, tmp8
+            lwz         itmp1, 4(in)
+            ps_sub      tmp6, tmp6, tmp0
+            ps_merge00  tmp2, tmp2, tmp3
+            lhz         itmp2, 2(in)
+            ps_madd     tmp5, tmp3, cc4, tmp6
+            ps_merge11  tmp7, tmp0, tmp6
+            psq_l       tmp10, 0(in), 0, 5
+            ps_sub      tmp4, tmp4, tmp5
+            ps_add      tmp3, tmp1, tmp7
+            psq_l       tmp11, 0(q), 0, 0
+            ps_merge11  tmp4, tmp5, tmp4
+            ps_sub      tmp0, tmp1, tmp7
+            ps_mul      tmp10, tmp10, tmp11
+            ps_add      tmp5, tmp2, tmp4
+            ps_sub      tmp6, tmp2, tmp4
+            ps_merge10  tmp5, tmp5, tmp5
+            psq_stu     tmp3, 8(ws), 0, 0
+            ps_merge10  tmp0, tmp0, tmp0
+            psq_stu     tmp6, 8(ws), 0, 0
+            psq_stu     tmp5, 8(ws), 0, 0
+            or          itmp0, itmp0, itmp3
+            psq_stu     tmp0, 8(ws), 0, 0
+            bdnz        _loopHead1
+
+        _loopEnd:
+
+        }
+
+    }
+
+    ws = &__THPIDCTWorkspace[0];
+
+    {
+        register THPSample *obase = Gbase;
+        register u32 wid = Gwid;
+
+        register u32 itmp0, off0, off1;
+        register THPSample *out0, *out1;
+
+        asm {
+            psq_l       tmp10, 8*0*sizeof(f32)(ws), 0, 0
+            slwi off0, wid, 3;
+            psq_l       tmp11, 8*4*sizeof(f32)(ws), 0, 0
+            slwi        xPos, xPos, 2
+            psq_l       tmp12, 8*2*sizeof(f32)(ws), 0, 0
+            slwi        off1, wid, 2
+            ps_add      tmp6, tmp10, tmp11
+            add         off0, off0, xPos
+            psq_l       tmp13, 8*6*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp8, tmp10, tmp11
+            add         off1, off0, off1
+            ps_add      tmp6, tmp6, bias
+            li          itmp0, 3
+            ps_add      tmp7, tmp12, tmp13
+            add         out0, obase, off0
+            ps_sub      tmp9, tmp12, tmp13
+            ps_add      tmp0, tmp6, tmp7
+            add         out1, obase, off1
+            ps_add      tmp8, tmp8, bias
+            mtctr       itmp0
+
+        _loopHead10:
+            psq_l       tmp4, 8*1*sizeof(f32)(ws), 0, 0
+            ps_msub     tmp9, tmp9, cc4, tmp7
+            psq_l       tmp5, 8*3*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp3, tmp6, tmp7
+            ps_add      tmp1, tmp8, tmp9
+            psq_l       tmp6, 8*5*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp2, tmp8, tmp9
+            psq_l       tmp7, 8*7*sizeof(f32)(ws), 0, 0
+            ps_add      tmp8, tmp6, tmp5
+            ps_sub      tmp6, tmp6, tmp5
+            addi        ws, ws, 2*sizeof(f32)
+            ps_add      tmp9, tmp4, tmp7
+            ps_sub      tmp4, tmp4, tmp7
+            psq_l       tmp10, 8*0*sizeof(f32)(ws), 0, 0
+            ps_add      tmp7, tmp9, tmp8
+            ps_sub      tmp5, tmp9, tmp8
+            ps_add      tmp8, tmp6, tmp4
+            psq_l       tmp11, 8*4*sizeof(f32)(ws), 0, 0
+            ps_add      tmp9, tmp0, tmp7
+            ps_mul      tmp8, tmp8, cc2
+            psq_l       tmp12, 8*2*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp23, tmp0, tmp7
+            ps_madd     tmp6, tmp6, cc2c6a, tmp8
+            psq_l       tmp13, 8*6*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp6, tmp6, tmp7
+            addi        off0, off0, 2*sizeof(THPSample)
+            psq_st      tmp9, 0(out0), 0, 6
+            ps_msub     tmp4, tmp4, cc2c6s, tmp8
+            ps_add      tmp9, tmp1, tmp6
+            ps_msub     tmp5, tmp5, cc4, tmp6
+            ps_sub      tmp22, tmp1, tmp6
+            psq_st      tmp9, 8(out0), 0, 6
+            ps_add      tmp8, tmp2, tmp5
+            ps_add      tmp4, tmp4, tmp5
+            psq_st      tmp8, 16(out0), 0, 6
+            addi        off1, off1, 2*sizeof(THPSample)
+            ps_sub      tmp9, tmp3, tmp4
+            ps_add      tmp20, tmp3, tmp4
+            psq_st      tmp9, 24(out0), 0, 6
+            ps_sub      tmp21, tmp2, tmp5
+            ps_add      tmp6, tmp10, tmp11
+            psq_st      tmp20, 0(out1), 0, 6
+            ps_sub      tmp8, tmp10, tmp11
+            ps_add      tmp6, tmp6, bias
+            psq_st      tmp21, 8(out1), 0, 6
+            ps_add      tmp7, tmp12, tmp13
+            ps_sub      tmp9, tmp12, tmp13
+            psq_st      tmp22, 16(out1), 0, 6
+            add         out0, obase, off0
+            ps_add      tmp0, tmp6, tmp7
+            psq_st      tmp23, 24(out1), 0, 6
+            ps_add      tmp8, tmp8, bias
+            add         out1, obase, off1
+
+            bdnz        _loopHead10
+            psq_l       tmp4, 8*1*sizeof(f32)(ws), 0, 0
+            ps_msub     tmp9, tmp9, cc4, tmp7
+            psq_l       tmp5, 8*3*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp3, tmp6, tmp7
+            ps_add      tmp1, tmp8, tmp9
+            psq_l       tmp6, 8*5*sizeof(f32)(ws), 0, 0
+            ps_sub      tmp2, tmp8, tmp9
+            psq_l       tmp7, 8*7*sizeof(f32)(ws), 0, 0
+            ps_add      tmp8, tmp6, tmp5
+            ps_sub      tmp6, tmp6, tmp5
+            ps_add      tmp9, tmp4, tmp7
+            ps_sub      tmp4, tmp4, tmp7
+            ps_add      tmp7, tmp9, tmp8
+            ps_sub      tmp5, tmp9, tmp8
+            ps_add      tmp8, tmp6, tmp4
+            ps_add      tmp9, tmp0, tmp7
+            ps_mul      tmp8, tmp8, cc2
+            ps_sub      tmp23, tmp0, tmp7
+            ps_madd     tmp6, tmp6, cc2c6a, tmp8
+            psq_st      tmp9, 0(out0), 0, 6
+            ps_sub      tmp6, tmp6, tmp7
+            ps_msub     tmp4, tmp4, cc2c6s, tmp8
+            psq_st      tmp23, 24(out1), 0, 6
+            ps_add      tmp9, tmp1, tmp6
+            ps_msub     tmp5, tmp5, cc4, tmp6
+            ps_sub      tmp22, tmp1, tmp6
+            psq_st      tmp9, 8(out0), 0, 6
+            ps_add      tmp8, tmp2, tmp5
+            ps_add      tmp4, tmp4, tmp5
+            psq_st      tmp8, 16(out0), 0, 6
+            ps_sub      tmp9, tmp3, tmp4
+            psq_st      tmp22, 16(out1), 0, 6
+            ps_add      tmp20, tmp3, tmp4
+            psq_st      tmp9, 24(out0), 0, 6
+            ps_sub      tmp21, tmp2, tmp5
+            psq_st      tmp20, 0(out1), 0, 6
+            psq_st      tmp21, 8(out1), 0, 6
+
+        }
+    }
+}
+
+
 inline s32 __THPHuffDecodeTab(register THPFileInfo* info, register THPHuffmanTab* h) {
     register s32 code;
     register u32 cnt;
@@ -1122,7 +1432,7 @@ inline s32 __THPHuffDecodeTab(register THPFileInfo* info, register THPHuffmanTab
 
 }
 
-void __THPInverseDCTY8( THPCoeff *in, u32 xPos);  /* assembly in the original */ 
+  /* assembly in the original */ 
 
 void __THPDecompressiMCURow640x480(void) {
     u8 cl_num;
@@ -1901,314 +2211,6 @@ BOOL THPInit(void) {
 
     __THPInitFlag = TRUE;
     return TRUE;
-}
-
-/* ASSEMBLY: this function is written in assembly in the original library */
-void __THPInverseDCTY8(register THPCoeff *in, register u32 xPos) {
-    register f32 *q, *ws;
-    register f32 tmp0,  tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8, tmp9;
-    register f32 tmp10, tmp11, tmp12, tmp13;
-    register f32 tmp20, tmp21, tmp22, tmp23;
-    register f32 cc4 = 1.414213562F;
-    register f32 cc2 = 1.847759065F;
-    register f32 cc2c6s = 1.082392200F;
-    register f32 cc2c6a = -2.613125930F;
-    register f32 bias = 1024.0F;
-
-    q  = lbl_8031B060;
-    ws = &__THPIDCTWorkspace[0] - 2;
-
-    {
-        register u32 itmp0, itmp1, itmp2, itmp3;
-
-        asm {
-            li          itmp2, 8
-            mtctr       itmp2
-
-        _loopHead0:
-            psq_l       tmp10, 0(in), 0, 5
-            psq_l       tmp11, 0(q), 0, 0
-            lwz         itmp0, 12(in)
-            lwz         itmp3, 8(in)
-            ps_mul      tmp10, tmp10, tmp11
-            lwz         itmp1, 4(in)
-            lhz         itmp2, 2(in)
-            or          itmp0, itmp0, itmp3
-
-        _loopHead1:
-            cmpwi       itmp0, 0
-            bne         _regularIDCT
-            ps_merge00  tmp0, tmp10, tmp10
-            cmpwi       itmp1, 0
-            psq_st      tmp0, 8(ws), 0, 0
-            bne         _halfIDCT
-            psq_st      tmp0, 16(ws), 0, 0
-            cmpwi       itmp2, 0
-            psq_st      tmp0, 24(ws), 0, 0
-            bne         _quarterIDCT
-            addi        q, q, 8*sizeof(f32)
-            psq_stu     tmp0, 32(ws), 0, 0
-            addi        in, in, 8*sizeof(THPCoeff)
-            bdnz        _loopHead0
-            b           _loopEnd
-
-        _quarterIDCT:
-            ps_msub     tmp2, tmp10, cc2, tmp10
-            addi        in, in, 8*sizeof(THPCoeff)
-            ps_merge00  tmp9, tmp10, tmp10
-            addi        q, q, 8*sizeof(f32)
-            ps_sub      tmp1, cc2, cc2c6s
-            lwz         itmp1, 4(in)
-            ps_msub     tmp3, tmp10, cc4, tmp2
-            lhz         itmp2, 2(in)
-            ps_merge11  tmp5, tmp10, tmp2
-            psq_l       tmp11, 0(q), 0, 0
-            ps_nmsub    tmp4, tmp10, tmp1, tmp3
-            ps_add      tmp7, tmp9, tmp5
-            psq_l       tmp10, 0(in), 0, 5
-            ps_merge11  tmp6, tmp3, tmp4
-            ps_sub      tmp5, tmp9, tmp5
-            lwz         itmp0, 12(in)
-            ps_add      tmp8, tmp9, tmp6
-            lwz         itmp3, 8(in)
-            ps_sub      tmp6, tmp9, tmp6
-            psq_stu     tmp7, 8(ws), 0, 0
-            ps_merge10  tmp6, tmp6, tmp6
-            psq_stu     tmp8, 8(ws), 0, 0
-            ps_merge10  tmp5, tmp5, tmp5
-            or          itmp0, itmp0, itmp3
-            psq_stu     tmp6, 8(ws), 0, 0
-            ps_mul      tmp10, tmp10, tmp11
-            psq_stu     tmp5, 8(ws), 0, 0
-            bdnz        _loopHead1
-            b           _loopEnd
-
-        _halfIDCT:
-            psq_l       tmp1, 4(in), 0, 5
-            psq_l       tmp9, 8(q), 0, 0
-            addi        in, in, 8*sizeof(THPCoeff)
-            ps_mul      tmp1, tmp1, tmp9
-            addi        q, q, 8*sizeof(f32)
-            ps_sub      tmp3, tmp10, tmp1
-            ps_add      tmp2, tmp10, tmp1
-            lwz         itmp0, 12(in)
-            ps_madd     tmp4, tmp1, cc4, tmp3
-            ps_nmsub    tmp5, tmp1, cc4, tmp2
-            ps_mul      tmp8, tmp3, cc2
-            ps_merge00  tmp4, tmp2, tmp4
-            lwz         itmp3, 8(in)
-            ps_nmsub    tmp6, tmp1, cc2c6a, tmp8
-            ps_merge00  tmp5, tmp5, tmp3
-            lwz         itmp1, 4(in)
-            ps_sub      tmp6, tmp6, tmp2
-            ps_nmsub    tmp7, tmp10, cc2c6s, tmp8
-            lhz         itmp2, 2(in)
-            ps_merge11  tmp2, tmp2, tmp6
-            ps_msub     tmp8, tmp3, cc4, tmp6
-            psq_l       tmp10, 0(in), 0, 5
-            ps_add      tmp9, tmp4, tmp2
-            ps_sub      tmp7, tmp7, tmp8
-            psq_l       tmp11, 0(q), 0, 0
-            ps_merge11  tmp3, tmp8, tmp7
-            ps_sub      tmp4, tmp4, tmp2
-            psq_stu     tmp9, 8(ws), 0, 0
-            ps_add      tmp0, tmp5, tmp3
-            ps_sub      tmp1, tmp5, tmp3
-            or          itmp0, itmp0, itmp3
-            psq_stu     tmp0, 8(ws), 0, 0
-            ps_merge10  tmp1, tmp1, tmp1
-            ps_merge10  tmp4, tmp4, tmp4
-            psq_stu     tmp1, 8(ws), 0, 0
-            ps_mul      tmp10, tmp10, tmp11
-            psq_stu     tmp4, 8(ws), 0, 0
-            bdnz        _loopHead1
-            b           _loopEnd
-
-        _regularIDCT:
-            psq_l       tmp9, 4(in), 0, 5
-            psq_l       tmp5, 8(q), 0, 0
-            ps_mul      tmp9, tmp9, tmp5
-            psq_l       tmp2, 8(in), 0, 5
-            psq_l       tmp6, 16(q), 0, 0
-            ps_merge01  tmp0, tmp10, tmp9
-            psq_l       tmp3, 12(in), 0, 5
-            ps_merge01  tmp1, tmp9, tmp10
-            psq_l       tmp7, 24(q), 0, 0
-            addi        in, in, 8*sizeof(THPCoeff)
-            ps_madd     tmp4, tmp2, tmp6, tmp0
-            ps_nmsub    tmp5, tmp2, tmp6, tmp0
-            ps_madd     tmp6, tmp3, tmp7, tmp1
-            ps_nmsub    tmp7, tmp3, tmp7, tmp1
-            addi        q, q, 8*sizeof(f32)
-            ps_add      tmp0, tmp4, tmp6
-            ps_sub      tmp3, tmp4, tmp6
-            ps_msub     tmp2, tmp7, cc4, tmp6
-            lwz         itmp0, 12(in)
-            ps_sub      tmp8, tmp7, tmp5
-            ps_add      tmp1, tmp5, tmp2
-            ps_sub      tmp2, tmp5, tmp2
-            ps_mul      tmp8, tmp8, cc2
-            lwz         itmp3, 8(in)
-            ps_merge00  tmp1, tmp0, tmp1
-            ps_nmsub    tmp6, tmp5, cc2c6a, tmp8
-            ps_msub     tmp4, tmp7, cc2c6s, tmp8
-            lwz         itmp1, 4(in)
-            ps_sub      tmp6, tmp6, tmp0
-            ps_merge00  tmp2, tmp2, tmp3
-            lhz         itmp2, 2(in)
-            ps_madd     tmp5, tmp3, cc4, tmp6
-            ps_merge11  tmp7, tmp0, tmp6
-            psq_l       tmp10, 0(in), 0, 5
-            ps_sub      tmp4, tmp4, tmp5
-            ps_add      tmp3, tmp1, tmp7
-            psq_l       tmp11, 0(q), 0, 0
-            ps_merge11  tmp4, tmp5, tmp4
-            ps_sub      tmp0, tmp1, tmp7
-            ps_mul      tmp10, tmp10, tmp11
-            ps_add      tmp5, tmp2, tmp4
-            ps_sub      tmp6, tmp2, tmp4
-            ps_merge10  tmp5, tmp5, tmp5
-            psq_stu     tmp3, 8(ws), 0, 0
-            ps_merge10  tmp0, tmp0, tmp0
-            psq_stu     tmp6, 8(ws), 0, 0
-            psq_stu     tmp5, 8(ws), 0, 0
-            or          itmp0, itmp0, itmp3
-            psq_stu     tmp0, 8(ws), 0, 0
-            bdnz        _loopHead1
-
-        _loopEnd:
-
-        }
-
-    }
-
-    ws = &__THPIDCTWorkspace[0];
-
-    {
-        register THPSample *obase = Gbase;
-        register u32 wid = Gwid;
-
-        register u32 itmp0, off0, off1;
-        register THPSample *out0, *out1;
-
-        asm {
-            psq_l       tmp10, 8*0*sizeof(f32)(ws), 0, 0
-            slwi off0, wid, 3;
-            psq_l       tmp11, 8*4*sizeof(f32)(ws), 0, 0
-            slwi        xPos, xPos, 2
-            psq_l       tmp12, 8*2*sizeof(f32)(ws), 0, 0
-            slwi        off1, wid, 2
-            ps_add      tmp6, tmp10, tmp11
-            add         off0, off0, xPos
-            psq_l       tmp13, 8*6*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp8, tmp10, tmp11
-            add         off1, off0, off1
-            ps_add      tmp6, tmp6, bias
-            li          itmp0, 3
-            ps_add      tmp7, tmp12, tmp13
-            add         out0, obase, off0
-            ps_sub      tmp9, tmp12, tmp13
-            ps_add      tmp0, tmp6, tmp7
-            add         out1, obase, off1
-            ps_add      tmp8, tmp8, bias
-            mtctr       itmp0
-
-        _loopHead10:
-            psq_l       tmp4, 8*1*sizeof(f32)(ws), 0, 0
-            ps_msub     tmp9, tmp9, cc4, tmp7
-            psq_l       tmp5, 8*3*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp3, tmp6, tmp7
-            ps_add      tmp1, tmp8, tmp9
-            psq_l       tmp6, 8*5*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp2, tmp8, tmp9
-            psq_l       tmp7, 8*7*sizeof(f32)(ws), 0, 0
-            ps_add      tmp8, tmp6, tmp5
-            ps_sub      tmp6, tmp6, tmp5
-            addi        ws, ws, 2*sizeof(f32)
-            ps_add      tmp9, tmp4, tmp7
-            ps_sub      tmp4, tmp4, tmp7
-            psq_l       tmp10, 8*0*sizeof(f32)(ws), 0, 0
-            ps_add      tmp7, tmp9, tmp8
-            ps_sub      tmp5, tmp9, tmp8
-            ps_add      tmp8, tmp6, tmp4
-            psq_l       tmp11, 8*4*sizeof(f32)(ws), 0, 0
-            ps_add      tmp9, tmp0, tmp7
-            ps_mul      tmp8, tmp8, cc2
-            psq_l       tmp12, 8*2*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp23, tmp0, tmp7
-            ps_madd     tmp6, tmp6, cc2c6a, tmp8
-            psq_l       tmp13, 8*6*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp6, tmp6, tmp7
-            addi        off0, off0, 2*sizeof(THPSample)
-            psq_st      tmp9, 0(out0), 0, 6
-            ps_msub     tmp4, tmp4, cc2c6s, tmp8
-            ps_add      tmp9, tmp1, tmp6
-            ps_msub     tmp5, tmp5, cc4, tmp6
-            ps_sub      tmp22, tmp1, tmp6
-            psq_st      tmp9, 8(out0), 0, 6
-            ps_add      tmp8, tmp2, tmp5
-            ps_add      tmp4, tmp4, tmp5
-            psq_st      tmp8, 16(out0), 0, 6
-            addi        off1, off1, 2*sizeof(THPSample)
-            ps_sub      tmp9, tmp3, tmp4
-            ps_add      tmp20, tmp3, tmp4
-            psq_st      tmp9, 24(out0), 0, 6
-            ps_sub      tmp21, tmp2, tmp5
-            ps_add      tmp6, tmp10, tmp11
-            psq_st      tmp20, 0(out1), 0, 6
-            ps_sub      tmp8, tmp10, tmp11
-            ps_add      tmp6, tmp6, bias
-            psq_st      tmp21, 8(out1), 0, 6
-            ps_add      tmp7, tmp12, tmp13
-            ps_sub      tmp9, tmp12, tmp13
-            psq_st      tmp22, 16(out1), 0, 6
-            add         out0, obase, off0
-            ps_add      tmp0, tmp6, tmp7
-            psq_st      tmp23, 24(out1), 0, 6
-            ps_add      tmp8, tmp8, bias
-            add         out1, obase, off1
-
-            bdnz        _loopHead10
-            psq_l       tmp4, 8*1*sizeof(f32)(ws), 0, 0
-            ps_msub     tmp9, tmp9, cc4, tmp7
-            psq_l       tmp5, 8*3*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp3, tmp6, tmp7
-            ps_add      tmp1, tmp8, tmp9
-            psq_l       tmp6, 8*5*sizeof(f32)(ws), 0, 0
-            ps_sub      tmp2, tmp8, tmp9
-            psq_l       tmp7, 8*7*sizeof(f32)(ws), 0, 0
-            ps_add      tmp8, tmp6, tmp5
-            ps_sub      tmp6, tmp6, tmp5
-            ps_add      tmp9, tmp4, tmp7
-            ps_sub      tmp4, tmp4, tmp7
-            ps_add      tmp7, tmp9, tmp8
-            ps_sub      tmp5, tmp9, tmp8
-            ps_add      tmp8, tmp6, tmp4
-            ps_add      tmp9, tmp0, tmp7
-            ps_mul      tmp8, tmp8, cc2
-            ps_sub      tmp23, tmp0, tmp7
-            ps_madd     tmp6, tmp6, cc2c6a, tmp8
-            psq_st      tmp9, 0(out0), 0, 6
-            ps_sub      tmp6, tmp6, tmp7
-            ps_msub     tmp4, tmp4, cc2c6s, tmp8
-            psq_st      tmp23, 24(out1), 0, 6
-            ps_add      tmp9, tmp1, tmp6
-            ps_msub     tmp5, tmp5, cc4, tmp6
-            ps_sub      tmp22, tmp1, tmp6
-            psq_st      tmp9, 8(out0), 0, 6
-            ps_add      tmp8, tmp2, tmp5
-            ps_add      tmp4, tmp4, tmp5
-            psq_st      tmp8, 16(out0), 0, 6
-            ps_sub      tmp9, tmp3, tmp4
-            psq_st      tmp22, 16(out1), 0, 6
-            ps_add      tmp20, tmp3, tmp4
-            psq_st      tmp9, 24(out0), 0, 6
-            ps_sub      tmp21, tmp2, tmp5
-            psq_st      tmp20, 0(out1), 0, 6
-            psq_st      tmp21, 8(out1), 0, 6
-
-        }
-    }
 }
 
 char lbl_80214038[72] = "<< RVL_SDK - THP \trelease build: Aug  8 2007 01:31:54 (0x4199_60831) >>";

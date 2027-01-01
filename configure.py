@@ -305,7 +305,7 @@ _SDK_MODE = {
 
 
 def Sdk(path: str, mode: str, version: str) -> Object:
-    return Object(NonMatching, path, mw_version=version, cflags=[*_SDK, _SDK_MODE[mode]])
+    return Object(NonMatching, path, mw_version=version, cflags=[*_SDK, _SDK_MODE[mode], "-func_align 4"])
 
 
 _EXT = {}
@@ -386,7 +386,7 @@ _EXT["x28i"] = [*_EXT["x28"], "-ipa", "file"]
 
 
 def Ext(path: str, flags: str, version: str, sjis: bool = False) -> Object:
-    return Object(NonMatching, path, mw_version=version, cflags=_EXT[flags], shift_jis=sjis)
+    return Object(NonMatching, path, mw_version=version, cflags=[*_EXT[flags], "-func_align 4"], shift_jis=sjis)
 
 
 # SDK-END
@@ -399,12 +399,12 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(NonMatching, "engine/file/disc_queue.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
-            Object(NonMatching, "engine/file/surf.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
-            Object(NonMatching, "engine/file/flip_sprite.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
-            Object(NonMatching, "engine/file/flip_sprite_2.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
-            Object(NonMatching, "engine/file/depth_clear.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
-            Object(NonMatching, "engine/file/file_data.c", extra_cflags=["-O4,s"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/disc_queue.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/surf.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/flip_sprite.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/flip_sprite_2.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/depth_clear.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
+            Object(NonMatching, "engine/file/file_data.c", extra_cflags=["-O4,s", "-func_align 4"], mw_version="Wii/1.1p1"),
             Object(NonMatching, "engine/model/projected_shadow_shader.c", mw_version="Wii/0x4201_127"),
             Object(NonMatching, "engine/model/projected_shadow_shader_init.c"),
             Object(NonMatching, "engine/unsorted/text_8000E198.c", mw_version="Wii/1.1p1"),

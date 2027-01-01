@@ -506,6 +506,18 @@ void AXSetVoiceType(AXVPB* vpb, u16 type) {
     OSRestoreInterrupts(old);
 }
 
+void AXSetVoiceItdOn(AXVPB* p) {
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    p->pb.itd.flag = 1;
+    p->pb.itd.shiftL = p->pb.itd.shiftR = p->pb.itd.targetShiftL = p->pb.itd.targetShiftR = 0;
+    p->sync &= ~(AX_PBSYNC_ITD_SHIFT);
+    p->sync |= AX_PBSYNC_ITD;
+    OSRestoreInterrupts(old);
+}
+
+
 void AXSetVoiceMix(AXVPB* vpb, AXPBMIX* mix) {
     BOOL old;
     s32 mixerCtrl;
@@ -581,6 +593,16 @@ void AXSetVoiceItdTarget(AXVPB* p, u16 lShift, u16 rShift) {
     p->sync |= AX_PBSYNC_ITD_SHIFT;
     OSRestoreInterrupts(old);
 }
+
+void AXSetVoiceDpop(AXVPB* p, AXPBDPOP* dpop) {
+    BOOL old;
+
+    old = OSDisableInterrupts();
+    memcpy(&p->pb.dpop, dpop, sizeof(AXPBDPOP));
+    p->sync |= AX_PBSYNC_DPOP;
+    OSRestoreInterrupts(old);
+}
+
 
 void AXSetVoiceVe(AXVPB* vpb, AXPBVE* ve) {
     BOOL old;
@@ -811,14 +833,6 @@ void AXGetLpfCoefs(u16 freq, u16* a, u16* b) {
 }
 #endif
 
-void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
-    BOOL old = OSDisableInterrupts();
-
-    vpb->pb.remote = on;
-    vpb->sync |= AX_PBSYNC_REMOTE;
-    OSRestoreInterrupts(old);
-}
-
 void AXSetVoiceRmtMix(AXVPB* vpb, AXPBRMTMIX* mix) {
     BOOL old;
     u16 mixerCtrl;
@@ -903,23 +917,11 @@ s32 AXGetMaxDspCycles(void) {
     return lbl_8031B660;
 }
 
-void AXSetVoiceItdOn(AXVPB* p) {
-    BOOL old;
+void AXSetVoiceRmtOn(AXVPB* vpb, u16 on) {
+    BOOL old = OSDisableInterrupts();
 
-    old = OSDisableInterrupts();
-    p->pb.itd.flag = 1;
-    p->pb.itd.shiftL = p->pb.itd.shiftR = p->pb.itd.targetShiftL = p->pb.itd.targetShiftR = 0;
-    p->sync &= ~(AX_PBSYNC_ITD_SHIFT);
-    p->sync |= AX_PBSYNC_ITD;
-    OSRestoreInterrupts(old);
-}
-
-void AXSetVoiceDpop(AXVPB* p, AXPBDPOP* dpop) {
-    BOOL old;
-
-    old = OSDisableInterrupts();
-    memcpy(&p->pb.dpop, dpop, sizeof(AXPBDPOP));
-    p->sync |= AX_PBSYNC_DPOP;
+    vpb->pb.remote = on;
+    vpb->sync |= AX_PBSYNC_REMOTE;
     OSRestoreInterrupts(old);
 }
 

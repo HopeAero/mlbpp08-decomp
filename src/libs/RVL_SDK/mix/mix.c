@@ -92,8 +92,6 @@ extern struct SramControl {
     u8 unk50[4];
 } Scb_802B7020[1];
 
-
-
 s32 ftell(void *);
 s32 __flush_all(void);
 
@@ -767,25 +765,6 @@ extern u8 lbl_80227FA0[36];
 u8 *__AXFXGetLfoSinTable(void) {
     extern u8 lbl_80227FA0[36];
     return lbl_80227FA0;
-}
-
-void AXFXSetHooks(s32 arg0, s32 arg1) {
-    extern s32 __AXFXFree;
-    extern s32 __AXFXAlloc;
-    __AXFXAlloc = arg0;
-    __AXFXFree = arg1;
-}
-
-void AXFXGetHooks(s32 *arg0, s32 *arg1) {
-    extern s32 __AXFXAlloc;
-    extern s32 __AXFXFree;
-    *arg0 = __AXFXAlloc;
-    *arg1 = __AXFXFree;
-}
-
-void MIXSetSoundMode(s32 arg0) {
-    extern u32 lbl_8031B684;
-    lbl_8031B684 = arg0;
 }
 
 s32 DSPCheckMailToDSP(void);
@@ -1569,6 +1548,25 @@ s32 __AXFXFreeFunction(s32 value) {
     return ((s32 (*)(s32, s32))OSFreeToHeap)(__OSCurrHeap, value);
 }
 
+#pragma inline_depth reset
+void AXFXSetHooks(s32 arg0, s32 arg1) {
+    extern s32 __AXFXFree;
+    extern s32 __AXFXAlloc;
+    __AXFXAlloc = arg0;
+    __AXFXFree = arg1;
+}
+#pragma inline_depth inline_depth(0)
+
+#pragma inline_depth reset
+void AXFXGetHooks(s32 *arg0, s32 *arg1) {
+    extern s32 __AXFXAlloc;
+    extern s32 __AXFXFree;
+    *arg0 = __AXFXAlloc;
+    *arg1 = __AXFXFree;
+}
+#pragma inline_depth inline_depth(0)
+
+
 #pragma push
 #pragma inline_depth(8)
 /* AX voice fields used by MIX. */
@@ -1999,6 +1997,16 @@ void MIXInitSpecifyMem(void* work) {
     __MIXSoundMode = 1;
     __MIXInitFlag = TRUE;
 }
+
+#pragma inline_depth reset
+#pragma inline_depth reset
+void MIXSetSoundMode(s32 arg0) {
+    extern u32 lbl_8031B684;
+    lbl_8031B684 = arg0;
+}
+#pragma inline_depth inline_depth(0)
+#pragma inline_depth inline_depth(8)
+
 
 void MIXInitChannel(AXVPB* axvpb, u32 mode, int input, int auxA, int auxB, int auxC,
                     int pan, int span, int fader) {

@@ -647,6 +647,53 @@ out:
     return rc;
 }
 
+/* text of ours, after ISFS_GetUsage */
+s32 ISFS_GetUsageAsync(const u8* dname, u32* nblocks, u32* ninodes, ISFSCallback cb, void* fsCtxt) {
+    ISFSError rc = ISFS_ERROR_OK;
+    IOSIoVector* v = 0;
+    u32 len, *blkPtr, *inodePtr;
+    __isfsCtxt* ctxt = 0;
+    char* dnPtr;
+
+    if ((dname == NULL) || (__fsFd < 0) ||
+        (nblocks == NULL) || (ninodes == NULL) ||
+        ((len = strnlen(dname, 64)) == 64)) {
+        rc = ISFS_ERROR_INVALID;
+        goto out;
+    }
+
+    ctxt = iosAllocAligned(hId, sizeof(*ctxt), 32);
+    if (ctxt == NULL) {
+        rc = ISFS_ERROR_BUSY;
+        goto out;
+    }
+
+    ctxt->cb = cb;
+    ctxt->ctxt = fsCtxt;
+    ctxt->func = 4;
+    ctxt->args.gu.nblocks = nblocks;
+    ctxt->args.gu.ninodes = ninodes;
+
+    v = (IOSIoVector*)ctxt->ioBuf;
+    dnPtr = (char*)ROUNDUP((u8*)&v[3]);
+    memcpy(dnPtr, dname, len + 1);
+    v[0].base = (u8*)dnPtr;
+    v[0].length = 64;
+
+    blkPtr = (u32*) ROUNDUP(((u32)dnPtr) + 64);
+    inodePtr = (u32*) ROUNDUP(((u32)blkPtr) + 4);
+    v[1].base = (u8*) blkPtr;
+    v[1].length = 4;
+    v[2].base = (u8*)inodePtr;
+    v[2].length = 4;
+
+    rc = IOS_IoctlvAsync(__fsFd, 12, 1, 2, v, _isfsFuncCb, ctxt);
+
+out:
+    return rc;
+}
+
+
 s32 ISFS_CreateFile(const u8* fname, u32 fileAttr, u32 ownerAcc, u32 groupAcc, u32 othersAcc) {
     ISFSError rc = ISFS_ERROR_OK;
     ISFSPathAttrArgs* pathAttrArgs;
@@ -965,48 +1012,3 @@ out:
     return rc;
 }
 
-/* text of ours, after ISFS_GetUsage */
-s32 ISFS_GetUsageAsync(const u8* dname, u32* nblocks, u32* ninodes, ISFSCallback cb, void* fsCtxt) {
-    ISFSError rc = ISFS_ERROR_OK;
-    IOSIoVector* v = 0;
-    u32 len, *blkPtr, *inodePtr;
-    __isfsCtxt* ctxt = 0;
-    char* dnPtr;
-
-    if ((dname == NULL) || (__fsFd < 0) ||
-        (nblocks == NULL) || (ninodes == NULL) ||
-        ((len = strnlen(dname, 64)) == 64)) {
-        rc = ISFS_ERROR_INVALID;
-        goto out;
-    }
-
-    ctxt = iosAllocAligned(hId, sizeof(*ctxt), 32);
-    if (ctxt == NULL) {
-        rc = ISFS_ERROR_BUSY;
-        goto out;
-    }
-
-    ctxt->cb = cb;
-    ctxt->ctxt = fsCtxt;
-    ctxt->func = 4;
-    ctxt->args.gu.nblocks = nblocks;
-    ctxt->args.gu.ninodes = ninodes;
-
-    v = (IOSIoVector*)ctxt->ioBuf;
-    dnPtr = (char*)ROUNDUP((u8*)&v[3]);
-    memcpy(dnPtr, dname, len + 1);
-    v[0].base = (u8*)dnPtr;
-    v[0].length = 64;
-
-    blkPtr = (u32*) ROUNDUP(((u32)dnPtr) + 64);
-    inodePtr = (u32*) ROUNDUP(((u32)blkPtr) + 4);
-    v[1].base = (u8*) blkPtr;
-    v[1].length = 4;
-    v[2].base = (u8*)inodePtr;
-    v[2].length = 4;
-
-    rc = IOS_IoctlvAsync(__fsFd, 12, 1, 2, v, _isfsFuncCb, ctxt);
-
-out:
-    return rc;
-}

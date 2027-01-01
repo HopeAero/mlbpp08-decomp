@@ -63,6 +63,13 @@ void OSNotifyUnlink(OSModuleInfo* module) {}
 void OSNotifyPreLink(OSModuleHeader* newModule, OSModuleHeader* module) {}
 
 void OSNotifyPostLink(OSModuleHeader* newModule, OSModuleHeader* module) {}
+
+#pragma dont_inline reset
+/* what follows stands in our game where the reference has another version: our own reading of it */
+void fn_800A10D4(void) {
+}
+#pragma dont_inline on
+
 #pragma dont_inline reset
 
 void OSSetStringTable(void* stringTable) {
@@ -466,6 +473,3 @@ OSModuleInfo* OSSearchModule(void* ptr, u32* section, u32* offset) {
     return NULL;
 }
 
-/* what follows stands in our game where the reference has another version: our own reading of it */
-void fn_800A10D4(void) {
-}

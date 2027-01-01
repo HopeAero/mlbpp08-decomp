@@ -1852,6 +1852,16 @@ BOOL DVDReadAbsAsyncPrio(DVDCommandBlock* block, void* addr, s32 length, u32 off
     return idle;
 }
 
+/* text of pbr */
+BOOL DVDSeekAbsAsyncPrio(DVDCommandBlock* block, u32 offset, DVDCommandCallback callback, s32 prio) {
+    block->command = COMMAND_SEEK;
+    block->offset = offset;
+    block->callback = callback;
+
+    return issueCommand(prio, block);
+}
+
+
 BOOL DVDReadAbsAsyncForBS(DVDCommandBlock* block, void* addr, s32 length, u32 offset, DVDCommandCallback callback, s32 prio) {
     BOOL idle;
     block->command = COMMAND_BSREAD;
@@ -1977,6 +1987,14 @@ s32 DVDGetDriveStatus() {
 
     return retVal;
 }
+
+/* our game has another version of this function than the project this file comes from */
+BOOL DVDSetAutoInvalidation(BOOL autoInval) {
+    BOOL prev = autoInvalidation;
+    autoInvalidation = autoInval;
+    return prev;
+}
+
 
 s32 __DVDGetDriveStatus() {
     BOOL enabled;
@@ -2423,22 +2441,6 @@ BOOL DVDOpenPartitionWithParamsAsync(DVDCommandBlock* block, DVDPartitionParams*
     block->callback = callback;
     idle = issueCommand(DVD_PRIO_MEDIUM, block);
     return idle;
-}
-
-/* our game has another version of this function than the project this file comes from */
-BOOL DVDSetAutoInvalidation(BOOL autoInval) {
-    BOOL prev = autoInvalidation;
-    autoInvalidation = autoInval;
-    return prev;
-}
-
-/* text of pbr */
-BOOL DVDSeekAbsAsyncPrio(DVDCommandBlock* block, u32 offset, DVDCommandCallback callback, s32 prio) {
-    block->command = COMMAND_SEEK;
-    block->offset = offset;
-    block->callback = callback;
-
-    return issueCommand(prio, block);
 }
 
 DVDCommandBlock __DVDStopMotorCommandBlock;

@@ -34,6 +34,82 @@ typedef u16 MeshCount80009708;
 void Surf_SetQuadCount(s16 *p, MeshCount80009708 value);
 void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d);
 
+/* sprite: a queue of offsets, a queue of images and two tables of ids */
+#pragma push
+#pragma cplusplus on
+#pragma always_inline on
+#pragma optimize_for_size off
+#pragma function_align 4
+#pragma cplusplus reset
+#pragma pop
+
+static inline void Surf8000A594_SetColor(Surf8000A594 *self, u32 index, u8 r, u8 g, u8 b, u8 a) {
+    self->items[index].color[0] = r;
+    self->items[index].color[1] = g;
+    self->items[index].color[2] = b;
+    self->items[index].color[3] = a;
+}
+void *Surf_Init(Surf8000A594 *, s32, s32, s32, s32, u32);
+
+#pragma push
+#pragma optimize_for_size off
+#pragma opt_common_subs off
+#pragma dont_inline off
+void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 count) {
+    s32 i;
+
+    self->vtbl = lbl_80145ED8;
+    self->count = count;
+    self->unk8 = arg1;
+    self->unkC = arg3;
+    self->unk10 = arg2;
+    self->unk14 = arg4;
+    self->items = NULL;
+    self->items = Memory_NewArrayInHeap((count + 1) * sizeof(SurfVertex8000A594), 1);
+    memset(self->items, 0, (count + 1) * sizeof(SurfVertex8000A594));
+    memset(&self->pairA, 0, sizeof(self->pairA));
+    memset(&self->pairB, 0, sizeof(self->pairB));
+    memset(&self->header, 0, sizeof(self->header));
+    self->pairA.unk0 = self->unk8;
+    self->pairA.unk4 = self->unk10;
+    self->pairB.unk0 = self->unkC;
+    self->pairB.unk4 = self->unk14;
+    self->header.magic = 'SURF';
+    self->header.size = sizeof(self->header);
+    self->header.unkC = 0;
+    self->header.unkE = 0;
+    self->header.unk10 = 100;
+    self->header.unk12 = 100;
+    self->header.items = self->items;
+    self->header.pairA = &self->pairA;
+    self->header.pairB = &self->pairB;
+    self->header.count = count;
+    for (i = 0; i < self->count; i++) {
+        Surf8000A594_SetColor(self, i, 0xFF, 0xFF, 0xFF, 0xFF);
+    }
+    return self;
+}
+#pragma pop
+
+void *Surf_Destroy(void *arg0, s32 arg1) {
+    void *child;
+    if (arg0 != 0) {
+        child = M2C_FIELD(arg0, void **, 0x18);
+        ((Surf *)arg0)->vtable = lbl_80145ED8;
+        if (child != 0) {
+            Memory_DeleteArray(child);
+            M2C_FIELD(arg0, void **, 0x18) = NULL;
+        }
+        if (arg1 > 0) Memory_Delete(arg0);
+    }
+    return arg0;
+}
+
+void Surf_SetTextures(u32 *p, u32 a, u32 b) { p[2] = a; p[4] = b; p[18] = a; p[19] = b; }
+void Surf_SetPalettes(u32 *p, u32 a, u32 b) { p[3] = a; p[5] = b; p[20] = a; p[21] = b; }
+void Surf_SetFlags(s16 *p, s16 value) { p[24] = value; }
+void Surf_SetQuadCount(s16 *p, MeshCount80009708 value) { p[25] = value; }
+void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d) { p->items[index].fields[2] = a; p->items[index].fields[3] = b; p->items[index].fields[4] = c; p->items[index].fields[5] = d; }
 void Surf_SetQuadX(Container *p, s32 index, s32 a, s16 b) { p->items[index].fields[2] = a; p->items[index].fields[4] = b; }
 void Surf_SetQuadY(Container *p, s32 index, s16 a, s16 b) { p->items[index].fields[3] = a; p->items[index].fields[5] = b; }
 
@@ -128,82 +204,6 @@ void Surf_SetAllUv(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 void Surf_SetAllTextures(Container *p, u8 value) { u32 i; for (i = 0; i < p->count; i++) { ((u8 *)&p->items[i])[24] = value; } }
 
-/* sprite: a queue of offsets, a queue of images and two tables of ids */
-#pragma push
-#pragma cplusplus on
-#pragma always_inline on
-#pragma optimize_for_size off
-#pragma function_align 4
-#pragma cplusplus reset
-#pragma pop
-
-static inline void Surf8000A594_SetColor(Surf8000A594 *self, u32 index, u8 r, u8 g, u8 b, u8 a) {
-    self->items[index].color[0] = r;
-    self->items[index].color[1] = g;
-    self->items[index].color[2] = b;
-    self->items[index].color[3] = a;
-}
-void *Surf_Init(Surf8000A594 *, s32, s32, s32, s32, u32);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma opt_common_subs off
-#pragma dont_inline off
-void *Surf_Init(Surf8000A594 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32 count) {
-    s32 i;
-
-    self->vtbl = lbl_80145ED8;
-    self->count = count;
-    self->unk8 = arg1;
-    self->unkC = arg3;
-    self->unk10 = arg2;
-    self->unk14 = arg4;
-    self->items = NULL;
-    self->items = Memory_NewArrayInHeap((count + 1) * sizeof(SurfVertex8000A594), 1);
-    memset(self->items, 0, (count + 1) * sizeof(SurfVertex8000A594));
-    memset(&self->pairA, 0, sizeof(self->pairA));
-    memset(&self->pairB, 0, sizeof(self->pairB));
-    memset(&self->header, 0, sizeof(self->header));
-    self->pairA.unk0 = self->unk8;
-    self->pairA.unk4 = self->unk10;
-    self->pairB.unk0 = self->unkC;
-    self->pairB.unk4 = self->unk14;
-    self->header.magic = 'SURF';
-    self->header.size = sizeof(self->header);
-    self->header.unkC = 0;
-    self->header.unkE = 0;
-    self->header.unk10 = 100;
-    self->header.unk12 = 100;
-    self->header.items = self->items;
-    self->header.pairA = &self->pairA;
-    self->header.pairB = &self->pairB;
-    self->header.count = count;
-    for (i = 0; i < self->count; i++) {
-        Surf8000A594_SetColor(self, i, 0xFF, 0xFF, 0xFF, 0xFF);
-    }
-    return self;
-}
-#pragma pop
-
-void *Surf_Destroy(void *arg0, s32 arg1) {
-    void *child;
-    if (arg0 != 0) {
-        child = M2C_FIELD(arg0, void **, 0x18);
-        ((Surf *)arg0)->vtable = lbl_80145ED8;
-        if (child != 0) {
-            Memory_DeleteArray(child);
-            M2C_FIELD(arg0, void **, 0x18) = NULL;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-void Surf_SetTextures(u32 *p, u32 a, u32 b) { p[2] = a; p[4] = b; p[18] = a; p[19] = b; }
-void Surf_SetPalettes(u32 *p, u32 a, u32 b) { p[3] = a; p[5] = b; p[20] = a; p[21] = b; }
-void Surf_SetFlags(s16 *p, s16 value) { p[24] = value; }
-void Surf_SetQuadCount(s16 *p, MeshCount80009708 value) { p[25] = value; }
-void Surf_SetQuadRect(Container *p, u32 index, s16 a, s16 b, s16 c, s16 d) { p->items[index].fields[2] = a; p->items[index].fields[3] = b; p->items[index].fields[4] = c; p->items[index].fields[5] = d; }
 void Surf_SetAllPalettes(Container *p, u8 value) { u32 i; for (i = 0; i < p->count; i++) { ((u8 *)&p->items[i])[25] = value; } }
 void Surf_SetAllAlpha(Container *p, u8 value) { u32 i; for (i = 0; i < p->count; i++) { ((u8 *)&p->items[i])[23] = value; } }
 

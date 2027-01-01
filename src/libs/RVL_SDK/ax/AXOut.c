@@ -183,6 +183,12 @@ void __AXOutAiCallback(void) {
     }
 }
 
+extern s32 lbl_8031B5E0;
+void fn_800BA3E4(void) {
+    lbl_8031B5E0 = 1;
+}
+
+
 static void __AXDSPInitCallback(DSPTask* task) {
 #pragma unused(task)
 
@@ -387,10 +393,6 @@ s32 AXRmtAdvancePtr(s32 num) {
 }
 
 /* what follows stands in our game where the reference has another version: our own reading of it */
-extern s32 lbl_8031B5E0;
-void fn_800BA3E4(void) {
-    lbl_8031B5E0 = 1;
-}
 
 u16 lbl_8031A6C0 = 16;
 u16 lbl_8031A6C2 = 55;
