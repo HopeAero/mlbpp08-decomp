@@ -286,7 +286,7 @@ struct ViewMatrix {
 };
 u8 lbl_1_bss_13548;     /* 1 + the fielder who has the ball in his glove, or 0 */
 void *gPlayScene[1];
-s32 lbl_1_bss_13550;    /* nothing reads it */
+s32 lbl_1_bss_13550;    /* nothing reads it; the next variable, of 4 bytes, starts 4 bytes after the end of gPlayScene */
 s32 lbl_1_bss_13554;
 /* How the camera sees, kept by Camera_SaveProjection. */
 f32 lbl_1_bss_13558[8]; /* the projection; 7 values are used */
