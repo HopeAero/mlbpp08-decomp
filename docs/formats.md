@@ -4,7 +4,7 @@
 
 How the game keeps its data, for whoever wants to read it, change it or draw it with another program. The structures are in [`file_format.h`](../include/engine/file/file_format.h), and each section says which code reads them. Everything is big-endian.
 
-Checked against the whole disc (RL8E54): the 2,423 files, 3,249 models and 20,571 player animations read with these rules and nothing is left over.
+Checked against the whole disc (RL8E54): the 2,423 files, 3,249 models, 20,571 player animations and 31,816 pictures of the screens read with these rules.
 
 | File | What it is |
 | --- | --- |
@@ -61,6 +61,43 @@ Nearly every texture of a model is C4 or C8 with an RGB5A3 palette. That is why 
 | Filter | `81000000` near, `82000000` linear, `86000000` to `89000000` with mipmaps |
 
 Mind the order in `TextureData`: height first, then width.
+
+The textures of the screens do not use these codes: they have the numbers of GX directly (8 C4, 9 C8, 6 RGBA8). Their palettes have the codes, and a few the number 2 (RGB5A3).
+
+## Screens
+
+`PictureData`; `Picture_Load` and `Picture_Draw` in [`picture.c`](../src/engine/2d/picture.c). Nearly all of them have the name that the studio gave it, such as `pM2_SHOP_E_ko_newcaed`: a good way to know what a menu is. `_J_` and `_E_` are the Japanese and the English version.
+
+To list the pictures of a file, or save them as PNG with their transparency:
+
+```
+python tools/disc_pictures.py project.bin 0xD6
+python tools/disc_pictures.py project.bin shop OUT
+```
+
+| Starts with | What it is | On the disc | Read by |
+| --- | --- | --- | --- |
+| `SURF` | `PictureData`, a picture | 31,816 | `Picture_Load` |
+| `SURG` | `PictureGroupData`, pictures that go together | 5,919 | `PictureGroup_Load` |
+| `SURA` | `PictureAnimData`, a picture that changes | 34 | `PictureAnim_Load` |
+| `SURP` | `PaletteAnimData`, a palette that changes | 3 | `PaletteAnim_Load` |
+
+```
+PictureData              place, scale in percent, flags
+  PicturePart            a rectangle on the screen, a rectangle of the texture, and a colour that multiplies it
+  PictureList            textures; each part says the number of its own
+  PictureList            palettes, the same
+```
+
+- The screen is 512 x 448 units, from the top left corner, with y downwards.
+- Each part goes at the place of the picture plus its own, which the scale multiplies. That is how a plate gets its middle: a narrow piece, stretched.
+- With the flag 1 the picture has one long palette. Each part uses a piece: the high 4 bits of `palette` count rows of 256 colours and the low 4 bits rows of 16. `count` in the palette is the size of one row, not of all of it. Changing that number changes the colour of a button (`Picture_SetPaletteOffset`).
+- In a group, the first picture goes at the back. Some groups are the pieces of one drawing, and others are versions of it, to show one at a time.
+- An animation has keys: a picture, and the last frame that shows it.
+
+Loose places are also in these files, as `s16` x, y (`Layout_LoadPoint`, `Layout_GetPlace`), and sometimes width and height (`Layout_GetArea`). They have no name or mark: only the code knows where they are.
+
+To change a drawing, keep its size and its format and write the new pixels over the old ones. If it uses more colours, change its palette too, but look first at who else uses it: pictures share textures and palettes.
 
 ## Models
 
@@ -121,4 +158,4 @@ angle in radians = pi * angle / 1020
 
 ## What is not here yet
 
-The screens (`Picture_Load`, `PictureAnim`), the sound banks, and the `.dat` texts (`PCD`, `TCD`, `SID`).
+The sound banks, and the `.dat` texts (`PCD`, `TCD`, `SID`).

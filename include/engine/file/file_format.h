@@ -80,6 +80,72 @@ typedef struct PaletteData {
 typedef struct TextureRef { TextureData *texture; s32 unk4; } TextureRef; /* lists that end in a null one */
 typedef struct PaletteRef { PaletteData *palette; s32 unk4; } PaletteRef;
 
+/* Screens. In a file, each list of a PictureData is a reference to a PictureList. */
+typedef struct PictureList { u32 count; void **items; } PictureList;
+
+/* a rectangle with a piece of a texture */
+typedef struct PicturePart {
+    u32 flags; /* 1, 2: the texture goes from right to left, from bottom to top; 0x40, 0x80: the place changes its sign */
+    s16 left, top, right, bottom; /* from the place of the picture */
+    s16 u0, v0, u1, v1;           /* in pixels of the texture */
+    u8 r, g, b, a;
+    u8 texture;
+    u8 palette; /* with the flag 1 of the picture: rows of 256 colours (high 4 bits) and of 16 (low 4 bits) */
+    u8 unk1A[2];
+} PicturePart;
+
+typedef struct PictureData {
+    u32 magic; /* "SURF" */
+    u32 size;  /* 0x2C */
+    char *name;
+    s16 x, y;
+    s16 scaleX, scaleY; /* percent */
+    u16 flags; /* 1: one palette for all, and each part uses a piece of it; 4: linear filter */
+    u16 partCount;
+    PicturePart *parts;
+    PictureList *textures;
+    PictureList *palettes;
+    s32 unk24[2];
+} PictureData;
+
+/* several pictures with one name: PictureGroup_Load */
+typedef struct PictureGroupData {
+    u32 magic; /* "SURG" */
+    u32 size;  /* 0x18 */
+    char *name;
+    u8 count;
+    u8 unkD[3];
+    PictureData **pictures; /* the first one goes at the back */
+    s32 unk14;
+} PictureGroupData;
+
+/* a picture that changes: PictureAnim_Load */
+typedef struct PictureAnimKey { u16 end; u16 picture; } PictureAnimKey; /* shows the picture up to this frame */
+
+typedef struct PictureAnimData {
+    u32 magic; /* "SURA" */
+    u32 size;  /* 0x18 */
+    char *name;
+    u16 unkC;
+    u8 pictureCount;
+    u8 keyCount;
+    PictureData **pictures;
+    PictureAnimKey *keys;
+} PictureAnimData;
+
+/* a palette that changes: PaletteAnim_Load */
+typedef struct PaletteAnimKey { s16 palette; s16 end; } PaletteAnimKey;
+
+typedef struct PaletteAnimData {
+    u32 magic; /* "SURP" */
+    u32 size;  /* 0x14 */
+    u16 unk8;
+    u8 keyCount;
+    u8 paletteCount;
+    PaletteAnimKey *keys;
+    PaletteData **palettes;
+} PaletteAnimData;
+
 /* Models */
 typedef struct MeshPart {
     s16 matrixList;

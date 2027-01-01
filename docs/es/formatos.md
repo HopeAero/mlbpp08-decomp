@@ -4,7 +4,7 @@
 
 Cómo guarda el juego sus datos, para quien quiera leerlos, cambiarlos o dibujarlos con otro programa. Las estructuras están en [`file_format.h`](../../include/engine/file/file_format.h), y cada apartado dice qué código las lee. Todo es big-endian.
 
-Comprobado con el disco entero (RL8E54): los 2.423 archivos, 3.249 modelos y 20.571 animaciones de jugadores se leen con estas reglas y no sobra nada.
+Comprobado con el disco entero (RL8E54): los 2.423 archivos, 3.249 modelos, 20.571 animaciones de jugadores y 31.816 imágenes de las pantallas se leen con estas reglas.
 
 | Archivo | Qué es |
 | --- | --- |
@@ -61,6 +61,43 @@ Casi todas las texturas de los modelos son C4 o C8 con una paleta RGB5A3. Por es
 | Filtro | `81000000` sin filtro, `82000000` lineal, de `86000000` a `89000000` con mipmaps |
 
 Ojo con el orden en `TextureData`: primero el alto y después el ancho.
+
+Las texturas de las pantallas no usan estos códigos: llevan directamente los números de GX (8 C4, 9 C8, 6 RGBA8). Sus paletas sí llevan los códigos, y unas pocas el número 2 (RGB5A3).
+
+## Pantallas
+
+`PictureData`; `Picture_Load` y `Picture_Draw` en [`picture.c`](../../src/engine/2d/picture.c). Casi todas las imágenes y los grupos llevan el nombre que les puso el estudio, como `pM2_SHOP_E_ko_newcaed`: es una buena manera de saber qué es un menú. `_J_` y `_E_` son la versión japonesa y la inglesa.
+
+Para ver las imágenes de un archivo, o guardarlas en PNG con su transparencia:
+
+```
+python tools/disc_pictures.py project.bin 0xD6
+python tools/disc_pictures.py project.bin shop SALIDA
+```
+
+| Empieza por | Qué es | En el disco | Lo lee |
+| --- | --- | --- | --- |
+| `SURF` | `PictureData`, una imagen | 31.816 | `Picture_Load` |
+| `SURG` | `PictureGroupData`, imágenes que van juntas | 5.919 | `PictureGroup_Load` |
+| `SURA` | `PictureAnimData`, una imagen que cambia | 34 | `PictureAnim_Load` |
+| `SURP` | `PaletteAnimData`, una paleta que cambia | 3 | `PaletteAnim_Load` |
+
+```
+PictureData              sitio, escala en tanto por ciento, opciones
+  PicturePart            un rectángulo de la pantalla, otro de la textura, y un color que lo multiplica
+  PictureList            texturas; cada parte dice el número de la suya
+  PictureList            paletas, igual
+```
+
+- La pantalla mide 512 x 448 unidades, desde la esquina de arriba a la izquierda y con la y hacia abajo.
+- Cada parte va en el sitio de la imagen más el suyo propio, que se multiplica por la escala. Así se hace el centro de una placa: un trozo estrecho, estirado.
+- Con la opción 1, la imagen tiene una sola paleta larga. Cada parte usa un trozo: los 4 bits altos de `palette` cuentan filas de 256 colores y los 4 bajos filas de 16. El `count` de la paleta es lo que mide una fila, no toda ella. Al cambiar ese número cambia el color de un botón (`Picture_SetPaletteOffset`).
+- En un grupo, la primera imagen queda al fondo. Unos grupos son las piezas de un mismo dibujo, y otros son versiones de él, para enseñar una cada vez.
+- Una animación tiene claves: una imagen, y el último fotograma en que se ve.
+
+En estos archivos hay también sitios sueltos, como `s16` x, y (`Layout_LoadPoint`, `Layout_GetPlace`) y a veces ancho y alto (`Layout_GetArea`). No llevan nombre ni marca: solo el código sabe dónde están.
+
+Para cambiar un dibujo, conserva su tamaño y su formato y escribe los píxeles nuevos encima de los viejos. Si usa más colores, cambia también su paleta, pero mira antes quién más la usa: las imágenes comparten texturas y paletas.
 
 ## Modelos
 
@@ -121,4 +158,4 @@ los signos van a ax y az; el eje se normaliza
 
 ## Lo que aún falta
 
-Las pantallas (`Picture_Load`, `PictureAnim`), los bancos de sonido y los textos `.dat` (`PCD`, `TCD`, `SID`).
+Los bancos de sonido y los textos `.dat` (`PCD`, `TCD`, `SID`).

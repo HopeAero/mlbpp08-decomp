@@ -5,6 +5,7 @@
 #include "engine/memory.h"
 #include "engine/file/depth_clear.h"
 #include "engine/file/file_data.h"
+#include "engine/file/file_format.h"
 #include "engine/system/tex_set.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/render_state.h"
@@ -20,24 +21,6 @@ typedef struct Unk8001E254Flags {
 } Unk8001E254Flags;
 #pragma cplusplus reset
 
-typedef struct EAE0_Entry {
-    u32 flags;
-    s16 x0, y0, x1, y1;
-    s16 l, t, r, b;
-    u8 c0, c1, c2, c3;
-    u8 tex;
-    u8 pal;
-    u8 pad1A[2];
-} EAE0_Entry;
-typedef struct EAE0_Owner {
-    u8 pad0[0xC];
-    s16 offX, offY;
-    u8 pad10[4];
-    u16 flags;
-    u16 count;
-    EAE0_Entry *entries;
-} EAE0_Owner;
-typedef struct EAE0_List { u32 count; void **items; } EAE0_List;
 typedef struct EAE0_Tex { u16 h; u16 w; } EAE0_Tex;
 typedef struct EAE0_Tlut { u16 fmt; u8 b2; u8 b3; u32 unk4; u32 data; u16 unkC; u16 padE; } EAE0_Tlut;
 typedef struct EAE0_Bits { int a : 14; int mode : 2; int rest : 16; } EAE0_Bits;
@@ -56,7 +39,7 @@ static inline void EAE0_SetVec(f32 *v, f32 x, f32 y, f32 z, f32 w)
     v[3] = w;
 }
 
-static inline void EAE0_CalcUV3(void *self, EAE0_Entry *e, f32 *uv, u16 tw, u16 th)
+static inline void EAE0_CalcUV3(void *self, PicturePart *e, f32 *uv, u16 tw, u16 th)
 {
     f32 hy;
     f32 hx;
@@ -70,21 +53,21 @@ static inline void EAE0_CalcUV3(void *self, EAE0_Entry *e, f32 *uv, u16 tw, u16 
 
     if (e->flags & 1) {
         f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
-        uv[2] = ((f32)e->l + ofs) / w - hx;
-        uv[0] = hx + ((f32)e->r - ofs) / w;
+        uv[2] = ((f32)e->u0 + ofs) / w - hx;
+        uv[0] = hx + ((f32)e->u1 - ofs) / w;
     } else {
         f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
-        uv[2] = ((f32)e->r - ofs) / w - hx;
-        uv[0] = hx + ((f32)e->l + ofs) / w;
+        uv[2] = ((f32)e->u1 - ofs) / w - hx;
+        uv[0] = hx + ((f32)e->u0 + ofs) / w;
     }
     if (e->flags & 2) {
         f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
-        uv[1] = ((f32)e->b - ofs) / h - hy;
-        uv[3] = hy + ((f32)e->t + ofs) / h;
+        uv[1] = ((f32)e->v1 - ofs) / h - hy;
+        uv[3] = hy + ((f32)e->v0 + ofs) / h;
     } else {
         f32 ofs = M2C_FIELD(self, f32 *, 0xEC);
-        uv[1] = ((f32)e->t + ofs) / h - hy;
-        uv[3] = hy + ((f32)e->b - ofs) / h;
+        uv[1] = ((f32)e->v0 + ofs) / h - hy;
+        uv[3] = hy + ((f32)e->v1 - ofs) / h;
     }
 }
 
@@ -724,12 +707,12 @@ void Picture_Draw(void *self)
     f32 q3[4] __attribute__((aligned(16)));
     f32 r0[4] __attribute__((aligned(16)));
     f32 r1[4] __attribute__((aligned(16)));
-    EAE0_Owner *dc;
+    PictureData *dc;
     s32 savedMode;
     s32 notIdentity;
     s32 lastTex, lastPal, lastHi, lastLo;
     u16 count;
-    EAE0_Entry *e;
+    PicturePart *e;
     u32 i;
     s32 changed;
     s32 mode;
@@ -742,8 +725,8 @@ void Picture_Draw(void *self)
     EAE0_Tlut *pal;
     u16 w, h;
 
-    dc = M2C_FIELD(self, EAE0_Owner **, 0xDC);
-    if (dc && dc->count) {
+    dc = M2C_FIELD(self, PictureData **, 0xDC);
+    if (dc && dc->partCount) {
         depth = -(M2C_FIELD(self, f32 *, 0xA4) + Layout_GetDepthOffset(self));
         RenderState_Use(M2C_FIELD(self, void **, 0xE8));
         savedMode = Gfx_GetLinearFilter(gGraphics);
@@ -753,7 +736,7 @@ void Picture_Draw(void *self)
             mode = 1;
             break;
         case 2:
-            if (M2C_FIELD(self, EAE0_Owner **, 0xDC)->flags & 4) {
+            if (M2C_FIELD(self, PictureData **, 0xDC)->flags & 4) {
                 mode = 1;
             }
             break;
@@ -771,19 +754,19 @@ void Picture_Draw(void *self)
         if (memcmp(model, gMtxIdentity, 0x30) != 0) {
             notIdentity = 1;
         }
-        count = M2C_FIELD(self, EAE0_Owner **, 0xDC)->count;
-        e = M2C_FIELD(self, EAE0_Owner **, 0xDC)->entries;
+        count = M2C_FIELD(self, PictureData **, 0xDC)->partCount;
+        e = M2C_FIELD(self, PictureData **, 0xDC)->parts;
         lastTex = -1;
         lastPal = -1;
         lastHi = -1;
         lastLo = -1;
         for (i = 0; i < count; i++, e++) {
             changed = 0;
-            if (lastTex - e->tex != 0) {
+            if (lastTex - e->texture != 0) {
                 changed = 1;
             }
-            if (M2C_FIELD(self, EAE0_Owner **, 0xDC)->flags & 1) {
-                item = (EAE0_Tlut *)M2C_FIELD(self, EAE0_List **, 0xE4)->items[0];
+            if (M2C_FIELD(self, PictureData **, 0xDC)->flags & 1) {
+                item = (EAE0_Tlut *)M2C_FIELD(self, PictureList **, 0xE4)->items[0];
                 if (item) {
                     Gfx_GetTextures(gGraphics);
                     if (EAE0_IsBusy(item) == 0) {
@@ -793,7 +776,7 @@ void Picture_Draw(void *self)
                         lbl_802366C0.unk4 = item->unk4;
                         lbl_802366C0.data = item->data;
                         lbl_802366C0.unkC = 0;
-                        sum = M2C_FIELD(self, u8 *, 0xF0) + e->pal;
+                        sum = M2C_FIELD(self, u8 *, 0xF0) + e->palette;
                         hi = sum >> 4;
                         lo = sum & 0xF;
                         addr = item->data + hi * 0x200;
@@ -804,7 +787,7 @@ void Picture_Draw(void *self)
                         }
                         if (!changed) {
                             s32 diff = (lastLo - lo) | (lastHi - hi);
-                            if ((diff | (lastPal - e->pal)) == 0) {
+                            if ((diff | (lastPal - e->palette)) == 0) {
                                 goto tlut_done;
                             }
                         }
@@ -818,38 +801,38 @@ void Picture_Draw(void *self)
                     tlut_done:;
                     }
                 }
-            } else if (M2C_FIELD(self, EAE0_List **, 0xE4)) {
-                if (changed || (lastLo | lastHi | (lastPal - e->pal)) != 0) {
-                    pal = (EAE0_Tlut *)M2C_FIELD(self, EAE0_List **, 0xE4)->items[e->pal];
+            } else if (M2C_FIELD(self, PictureList **, 0xE4)) {
+                if (changed || (lastLo | lastHi | (lastPal - e->palette)) != 0) {
+                    pal = (EAE0_Tlut *)M2C_FIELD(self, PictureList **, 0xE4)->items[e->palette];
                     if (pal) {
                         Gfx_GetTextures(gGraphics);
                         if (EAE0_IsBusy(pal) == 0) {
                             TexSet_Reset(Gfx_GetTextures(gGraphics));
                             changed = 1;
                             TexSet_LoadPalette(Gfx_GetTextures(gGraphics), pal, 0);
-                            lastPal = e->pal;
+                            lastPal = e->palette;
                             lastHi = 0;
                             lastLo = 0;
                         }
                     }
                 }
             }
-            tex = (EAE0_Tex *)M2C_FIELD(self, EAE0_List **, 0xE0)->items[e->tex];
+            tex = (EAE0_Tex *)M2C_FIELD(self, PictureList **, 0xE0)->items[e->texture];
             if (changed) {
                 TexSet_LoadImage(Gfx_GetTextures(gGraphics), tex, 0);
-                lastTex = e->tex;
+                lastTex = e->texture;
             }
             w = tex->w;
             h = tex->h;
             EAE0_SetVec(pos, 0.0f, 0.0f, 0.0f, 0.0f);
             EAE0_SetVec(uv, 0.0f, 0.0f, 0.0f, 0.0f);
             EAE0_CalcUV3(self, e, uv, w, h);
-            EAE0_SetVec(color, (1.0f / 255.0f) * e->c0, (1.0f / 255.0f) * e->c1,
-                        (1.0f / 255.0f) * e->c2, (1.0f / 255.0f) * e->c3);
+            EAE0_SetVec(color, (1.0f / 255.0f) * e->r, (1.0f / 255.0f) * e->g,
+                        (1.0f / 255.0f) * e->b, (1.0f / 255.0f) * e->a);
             Math_MultiplyVec4InPlace(color, (void *)Node_GetColor(self));
             if (notIdentity) {
-                EAE0_SetVec(p0, e->x0, e->y0, 0.0f, 1.0f);
-                EAE0_SetVec(p1, e->x1, e->y1, 0.0f, 1.0f);
+                EAE0_SetVec(p0, e->left, e->top, 0.0f, 1.0f);
+                EAE0_SetVec(p1, e->right, e->bottom, 0.0f, 1.0f);
                 if ((M2C_FIELD(self, u8 *, 0xF1) >> 3) & 1) {
                     p0[0] *= -1.0f;
                     p1[0] *= -1.0f;
@@ -867,11 +850,11 @@ void Picture_Draw(void *self)
                     p1[1] *= -1.0f;
                 }
                 if ((M2C_FIELD(self, u8 *, 0xF1) >> 4) & 1) {
-                    dc = M2C_FIELD(self, EAE0_Owner **, 0xDC);
-                    p0[0] += dc->offX;
-                    p1[0] += dc->offX;
-                    p0[1] += dc->offY;
-                    p1[1] += dc->offY;
+                    dc = M2C_FIELD(self, PictureData **, 0xDC);
+                    p0[0] += dc->x;
+                    p1[0] += dc->x;
+                    p0[1] += dc->y;
+                    p1[1] += dc->y;
                 }
                 EAE0_SetVec(q0, p0[0], p1[1], 0.0f, 1.0f);
                 EAE0_SetVec(q1, p0[0], p0[1], 0.0f, 1.0f);
@@ -883,8 +866,8 @@ void Picture_Draw(void *self)
                 Mtx_MultVec(q3, (u8 *)self + 0xAC, q3);
                 Gfx_DrawTexturedQuad(gGraphics, q0, q1, q2, q3, uv, color, 1, depth);
             } else {
-                EAE0_SetVec(r0, e->x0, e->y0, 0.0f, 1.0f);
-                EAE0_SetVec(r1, e->x1, e->y1, 0.0f, 1.0f);
+                EAE0_SetVec(r0, e->left, e->top, 0.0f, 1.0f);
+                EAE0_SetVec(r1, e->right, e->bottom, 0.0f, 1.0f);
                 if ((M2C_FIELD(self, u8 *, 0xF1) >> 3) & 1) {
                     r0[0] *= -1.0f;
                     r1[0] *= -1.0f;
@@ -902,10 +885,10 @@ void Picture_Draw(void *self)
                     r1[1] *= -1.0f;
                 }
                 if ((M2C_FIELD(self, u8 *, 0xF1) >> 4) & 1) {
-                    r0[0] += M2C_FIELD(self, EAE0_Owner **, 0xDC)->offX;
-                    r1[0] += M2C_FIELD(self, EAE0_Owner **, 0xDC)->offX;
-                    r0[1] += M2C_FIELD(self, EAE0_Owner **, 0xDC)->offY;
-                    r1[1] += M2C_FIELD(self, EAE0_Owner **, 0xDC)->offY;
+                    r0[0] += M2C_FIELD(self, PictureData **, 0xDC)->x;
+                    r1[0] += M2C_FIELD(self, PictureData **, 0xDC)->x;
+                    r0[1] += M2C_FIELD(self, PictureData **, 0xDC)->y;
+                    r1[1] += M2C_FIELD(self, PictureData **, 0xDC)->y;
                 }
                 Mtx_MultVec(r0, (u8 *)self + 0xAC, r0);
                 Mtx_MultVec(r1, (u8 *)self + 0xAC, r1);

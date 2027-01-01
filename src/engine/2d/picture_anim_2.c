@@ -4,6 +4,7 @@
 #include "engine/2d/update_task.h"
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
+#include "engine/file/file_format.h"
 #include "engine/system/task.h"
 
 typedef struct Unk80020820 {
@@ -116,12 +117,9 @@ void PictureAnim_SetTime(void *arg0, f32 farg0) {
 f32 PictureAnim_GetTime(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x48);
 }
-/* one key of a sprite animation: the frame where it ends and the picture it shows */
-typedef struct Key_800208D4 { u16 end; u16 picture; } Key_800208D4;
-typedef struct Track_800208D4 { u8 pad0[0xF]; u8 count; void **pictures; Key_800208D4 *keys; } Track_800208D4;
 typedef struct Anim_800208D4 {
     u8 pad0[0x38];
-    Track_800208D4 *track;
+    PictureAnimData *track;
     void *sprite;
     u8 restart : 1;
     u8 playing : 1;
@@ -131,10 +129,10 @@ typedef struct Anim_800208D4 {
     f32 speed;
     f32 time;
 } Anim_800208D4;
-static inline u32 Length_800208D4(const Track_800208D4 *track) {
+static inline u32 Length_800208D4(const PictureAnimData *track) {
     u32 length = 0;
-    const Key_800208D4 *keys = track->keys;
-    if (keys != 0) length = keys[track->count - 1].end;
+    const PictureAnimKey *keys = track->keys;
+    if (keys != 0) length = keys[track->keyCount - 1].end;
     return length;
 }
 static inline void Wrap_800208D4(f32 *time, f32 first, u32 last) {
@@ -161,9 +159,9 @@ static inline s32 Clamp_800208D4(f32 *time, f32 first, u32 last) {
     }
     return 0;
 }
-static inline void *Picture_800208D4(const Track_800208D4 *track, const Anim_800208D4 *a) {
+static inline void *Picture_800208D4(const PictureAnimData *track, const Anim_800208D4 *a) {
     s32 i;
-    for (i = 0; i < track->count; i++) {
+    for (i = 0; i < track->keyCount; i++) {
         if (track->keys[i].end >= a->time) {
             return track->pictures[track->keys[i].picture];
         }
@@ -179,7 +177,7 @@ s32 PictureAnim_Step(void *arg0) {
     Anim_800208D4 *self = (Anim_800208D4 *)arg0;
     s32 restart;
     u32 last;
-    void *picture; const Track_800208D4 *track;
+    void *picture; const PictureAnimData *track;
     if (self->track == 0) return;
     restart = self->restart;
     if (!restart && !self->playing) return;
