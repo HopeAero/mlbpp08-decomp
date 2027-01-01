@@ -201,11 +201,8 @@ game/arrange/team_mark.c:
 	.rodata     start:0x00003008 end:0x00003378
 	.data       start:0x00004920 end:0x00004A18
 
-game/arrange/team_mark_2.c:
-	.text       start:0x0004B6E0 end:0x0004C1EC
-
 game/arrange/team_name_mark_menu.c:
-	.text       start:0x0004C1EC end:0x0004D368
+	.text       start:0x0004B6E0 end:0x0004D368
 	.rodata     start:0x00003378 end:0x00003438
 	.data       start:0x00004A18 end:0x00004B68
 
@@ -542,15 +539,16 @@ game/system/step_stack.c:
 
 game/match/hud/scoreboard.c:
 	.text       start:0x000AE214 end:0x000B0708
-	.rodata     start:0x000099C0 end:0x000099D0
+	.rodata     start:0x000099C0 end:0x000099C8
 	.data       start:0x0000D228 end:0x0000D940
 
 game/roster/batting_record_panel.c:
-	.text       start:0x000B0708 end:0x000B2298
+	.text       start:0x000B0708 end:0x000B1630
 	.data       start:0x0000D940 end:0x0000DAE8
 
 game/match/hud/milestone_panel.c:
-	.text       start:0x000B2298 end:0x000B31A0
+	.text       start:0x000B1630 end:0x000B31A0
+	.rodata     start:0x000099C8 end:0x000099D0
 	.data       start:0x0000DAE8 end:0x0000DE50
 
 game/match/hud/record_message.c:
@@ -803,13 +801,9 @@ game/save/password.c:
 	.data       start:0x00019830 end:0x00019A58
 
 game/ui/rotation_badge.c:
-	.text       start:0x00105600 end:0x00105D18
-	.rodata     start:0x0000EEA0 end:0x0000EEC8
+	.text       start:0x00105600 end:0x00105EE4
+	.rodata     start:0x0000EEA0 end:0x0000EED0
 	.data       start:0x00019A58 end:0x00019B20
-
-game/season/skip_message_window.c:
-	.text       start:0x00105D18 end:0x00105EE4
-	.rodata     start:0x0000EEC8 end:0x0000EED0
 
 game/edit/look_preview.c:
 	.text       start:0x00105EE4 end:0x00107F88
@@ -903,23 +897,21 @@ game/anim/umpire_anim_and_dressing_2.c:
 	.data       start:0x0001D900 end:0x0001DC00
 	.bss        start:0x00008380 end:0x00008388
 
-game/model/character_view_1.c:
-	.text       start:0x0014BF54 end:0x0014C794
-
-game/model/character_view_2.c:
-	.text       start:0x0014C794 end:0x0014DE9C
+game/model/character_view.c:
+	.text       start:0x0014BF54 end:0x0014DE9C
 	.rodata     start:0x00012C38 end:0x00012CF8
 	.data       start:0x0001DC00 end:0x00023D38
 
 game/model/match_looks.c:
-	.text       start:0x0014DE9C end:0x00156890
+	.text       start:0x0014DE9C end:0x00156458
 	.data       start:0x00023D38 end:0x00024AF8
-	.bss        start:0x00008388 end:0x000083A8
+	.bss        start:0x00008388 end:0x00008398
 
 game/model/model_detail.c:
-	.text       start:0x00156890 end:0x001568C0
+	.text       start:0x00156458 end:0x001568C0
 	.ctors      start:0x00000068 end:0x0000006C
 	.data       start:0x00024AF8 end:0x00024B88
+	.bss        start:0x00008398 end:0x000083A8
 
 game/model/uniform_painter.c:
 	.text       start:0x001568C0 end:0x00158E04
@@ -1042,10 +1034,7 @@ game/match/remote_shake.c:
 	.rodata     start:0x00013F80 end:0x00013F90
 
 game/match/batting_box_score.c:
-	.text       start:0x001A217C end:0x001A288C
-
-game/match/batting_box_score_2.c:
-	.text       start:0x001A288C end:0x001A3E6C
+	.text       start:0x001A217C end:0x001A3E6C
 	.ctors      start:0x00000084 end:0x00000088
 	.rodata     start:0x00013F90 end:0x000140D8
 	.data       start:0x0003F780 end:0x0003F9B8
@@ -1522,7 +1511,7 @@ game/match/cpu_sub_3.c:
 	.text       start:0x0023BFB4 end:0x0023CFE4
 	.rodata     start:0x0001FF30 end:0x0001FF80
 	.data       start:0x000617D0 end:0x00061890
-	.bss        start:0x0000E970 end:0x0000E9D0
+	.bss        start:0x0000E970 end:0x0000E9A0
 
 game/ui/team_logo.c:
 	.text       start:0x0023CFE4 end:0x0023E380
@@ -1560,13 +1549,11 @@ game/match/menu/match_sub_menu.c:
 	.data       start:0x00064468 end:0x000645E0
 
 game/match/menu/fielding_sub_menu.c:
-	.text       start:0x0024E004 end:0x0024FF18
+	.text       start:0x0024E004 end:0x0024FF9C
+	.ctors      start:0x000000AC end:0x000000B0
 	.rodata     start:0x00020490 end:0x000204E0
 	.data       start:0x000645E0 end:0x00064738
-
-game/unsorted/text_0024FF18.c:
-	.text       start:0x0024FF18 end:0x0024FF9C
-	.ctors      start:0x000000AC end:0x000000B0
+	.bss        start:0x0000E9A0 end:0x0000E9C0
 
 game/match/menu/offense_row.c:
 	.text       start:0x0024FF9C end:0x002505C0
@@ -1574,14 +1561,11 @@ game/match/menu/offense_row.c:
 	.data       start:0x00064738 end:0x00064868
 
 game/match/menu/offense_sub_menu.c:
-	.text       start:0x002505C0 end:0x00251EDC
+	.text       start:0x002505C0 end:0x00251F60
+	.ctors      start:0x000000B0 end:0x000000B4
 	.rodata     start:0x000204F0 end:0x00020560
 	.data       start:0x00064868 end:0x00064A68
-
-game/unsorted/text_00251EDC.c:
-	.text       start:0x00251EDC end:0x00251F60
-	.ctors      start:0x000000B0 end:0x000000B4
-	.bss        start:0x0000E9D0 end:0x0000E9E0
+	.bss        start:0x0000E9C0 end:0x0000E9E0
 
 game/match/menu/pinch_hitter_menu.c:
 	.text       start:0x00251F60 end:0x00252E20
@@ -2201,10 +2185,15 @@ game/league/league_flow.c:
 	.data       start:0x00129030 end:0x00129CB0
 	.bss        start:0x000135F8 end:0x00013600
 
-game/league/league_info_menus.c:
-	.text       start:0x00392800 end:0x00395A84
-	.rodata     start:0x00027F18 end:0x00028018
-	.data       start:0x00129CB0 end:0x00129F70
+game/league/league_injury_screen.c:
+	.text       start:0x00392800 end:0x00393EA4
+	.rodata     start:0x00027F18 end:0x00027F80
+	.data       start:0x00129CB0 end:0x00129E08
+
+game/league/league_info_menu.c:
+	.text       start:0x00393EA4 end:0x00395A84
+	.rodata     start:0x00027F80 end:0x00028018
+	.data       start:0x00129E08 end:0x00129F70
 	.bss        start:0x00013600 end:0x00013608
 
 game/league/league_main_menu.c:
@@ -3190,10 +3179,7 @@ game/ui/card_text.c:
 	.data       start:0x00141F80 end:0x00141FC8
 
 game/menu/card_team_menu.c:
-	.text       start:0x004EEAC8 end:0x004EF20C
-
-game/menu/card_team_menu_2.c:
-	.text       start:0x004EF20C end:0x004F14F8
+	.text       start:0x004EEAC8 end:0x004F14F8
 	.rodata     start:0x00033D38 end:0x00034600
 	.data       start:0x00141FC8 end:0x00142178
 
@@ -5269,11 +5255,8 @@ game/menu/stadium_select_menu.c:
 	.data       start:0x00169358 end:0x00169748
 	.bss        start:0x000259C0 end:0x00025A10
 
-game/unsorted/text_0075E9FC.c:
-	.text       start:0x0075E9FC end:0x0075EA70
-
 game/menu/team_select_menu.c:
-	.text       start:0x0075EA70 end:0x00766534
+	.text       start:0x0075E9FC end:0x00766534
 	.rodata     start:0x0004D468 end:0x0004D668
 	.data       start:0x00169748 end:0x0016A4E0
 	.bss        start:0x00025A10 end:0x00025A18

@@ -619,10 +619,10 @@ static const E53D t430_53D[5] = {
 };
 s32 gSeasonCharacterBlinks[8] = { titles_53D[15], titles_53D[15], titles_53D[15], records_53D[5], records_53D[5], records_53D[5], records_53D[5], totals_53D[5] };
 s32 gSeasonCharacterPlaces[5] = { 0x40000030, 0x40000038, 0x40000034, 0x4000003C, 0x40000040 };
-static P53D p494_53D = { 0x00000000, 0xFFFFFFFF, (void *)fn_1_53FACC };
-static P53D p4A0_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
-static P53D p4AC_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_EndBlink };
-static P53D p4B8_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
+P53D lbl_1_data_1461C4 = { 0x00000000, 0xFFFFFFFF, (void *)fn_1_53FACC };
+P53D lbl_1_data_1461D0 = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
+P53D lbl_1_data_1461DC = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_EndBlink };
+P53D lbl_1_data_1461E8 = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
 static P53D p4C4_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };
 static P53D p4D0_53D = { 0x00000000, 0xFFFFFFFF, (void *)fn_1_53FACC };
 static P53D p4DC_53D = { 0x00000000, 0xFFFFFFFF, (void *)SeasonCharacter_WaitBlink };

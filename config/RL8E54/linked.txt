@@ -141,6 +141,7 @@ game/arrange/strategy_menu.c
 game/arrange/strength_chart.c
 game/arrange/team_mark.c
 game/arrange/team_mark_picture.c
+game/arrange/team_name_mark_menu.c
 game/arrange/team_panel.c
 game/arrange/team_strength.c
 game/arrange/team_strength_menu.c
@@ -168,11 +169,14 @@ game/home_run/home_run_points_screen.c
 game/home_run/home_run_record_menu.c
 game/home_run/home_run_stadium_menu.c
 game/league/league_flow.c
+game/league/league_injury_screen.c
+game/league/league_main_menu.c
 game/league/league_main_menu_2.c
 game/league/league_match_card.c
 game/league/league_options_menu.c
 game/league/league_playoff_menu.c
 game/league/league_rank_board.c
+game/league/league_schedule.c
 game/league/league_schedule_2.c
 game/league/league_schedule_menu.c
 game/league/league_setup_menu.c
@@ -211,8 +215,10 @@ game/life/life_choice_panel.c
 game/life/life_club_icons.c
 game/life/life_club_offer_row.c
 game/life/life_club_offer_row_2.c
+game/life/life_club_offers_panel.c
 game/life/life_command_bar.c
 game/life/life_condition_gauge.c
+game/life/life_contact_panel.c
 game/life/life_contact_panel_2.c
 game/life/life_contact_plate.c
 game/life/life_created_player_menu.c
@@ -275,6 +281,7 @@ game/life/life_position_panel_2.c
 game/life/life_practice.c
 game/life/life_practice_gains.c
 game/life/life_practice_list.c
+game/life/life_practice_menu_list.c
 game/life/life_practice_panel.c
 game/life/life_practice_panel_init.c
 game/life/life_prize_row.c
@@ -282,6 +289,7 @@ game/life/life_profile_frame.c
 game/life/life_profile_menu.c
 game/life/life_profile_sheet.c
 game/life/life_property_menu.c
+game/life/life_rank.c
 game/life/life_real_player_menu.c
 game/life/life_real_player_menu_2.c
 game/life/life_real_player_menu_init.c
@@ -300,6 +308,7 @@ game/life/life_skin_panel.c
 game/life/life_speech_window.c
 game/life/life_start_days.c
 game/life/life_start_menu.c
+game/life/life_stat_readers.c
 game/life/life_stats.c
 game/life/life_stats_cells.c
 game/life/life_stats_grid.c
@@ -353,7 +362,7 @@ game/match/at_bat/pitch_controls.c
 game/match/at_bat/pitch_delivery.c
 game/match/at_bat/pitch_flight.c
 game/match/at_bat/strike_zone.c
-game/match/batting_box_score_2.c
+game/match/batting_box_score.c
 game/match/bench_players.c
 game/match/box_score.c
 game/match/box_score_table.c
@@ -423,6 +432,7 @@ game/match/hud/outs_panel.c
 game/match/hud/pause_menu.c
 game/match/hud/pause_stats.c
 game/match/hud/pitch_hint.c
+game/match/hud/pitch_history.c
 game/match/hud/pitcher_panel.c
 game/match/hud/pitching_practice_panel.c
 game/match/hud/practice_guide.c
@@ -459,11 +469,13 @@ game/match/match_task.c
 game/match/menu/batter_stats_panel.c
 game/match/menu/batter_stats_panel_2.c
 game/match/menu/bullpen_menu.c
+game/match/menu/fielding_sub_menu.c
 game/match/menu/match_lineup_menu.c
 game/match/menu/match_lineup_rows.c
 game/match/menu/match_pitchers_menu.c
 game/match/menu/match_sub_menu.c
 game/match/menu/offense_row.c
+game/match/menu/offense_sub_menu.c
 game/match/menu/pinch_hitter_menu.c
 game/match/menu/pinch_runner_menu.c
 game/match/menu/pitching_sub_menu.c
@@ -475,6 +487,7 @@ game/match/player_change_list.c
 game/match/player_change_scene.c
 game/match/practice_task.c
 game/match/record_scene.c
+game/match/recorded_camera.c
 game/match/recorded_model.c
 game/match/remote_shake.c
 game/match/result_scene.c
@@ -485,6 +498,7 @@ game/match/side_change_scene.c
 game/match/state/demo_match.c
 game/match/state/demo_match_state.c
 game/match/state/exhibition_match_state.c
+game/match/state/exhibition_match_state_2.c
 game/match/state/home_run_state.c
 game/match/state/match_state.c
 game/match/state/practice_state.c
@@ -492,9 +506,12 @@ game/match/walked_in_run_scene.c
 game/menu/ability_plate.c
 game/menu/ability_plate_2.c
 game/menu/album_card.c
+game/menu/card_album_menu.c
 game/menu/card_collection.c
 game/menu/card_player_menu.c
+game/menu/card_team_menu.c
 game/menu/control_menu.c
+game/menu/controller_notice.c
 game/menu/display_style_menu.c
 game/menu/exhibition_options_menu.c
 game/menu/fielder_menu.c
@@ -524,18 +541,26 @@ game/menu/shop_cart_2.c
 game/menu/shop_cart_3.c
 game/menu/shop_cart_4.c
 game/menu/shop_item_rows.c
+game/menu/shop_item_rows_2.c
+game/menu/shop_menu.c
+game/menu/shop_menu_lists.c
 game/menu/stadium_select_menu.c
 game/menu/team_grid.c
 game/menu/team_picker.c
+game/menu/team_select_bat.c
 game/menu/team_select_figure.c
 game/menu/team_select_menu.c
 game/menu/team_setup_scene.c
+game/menu/versus_menu.c
 game/menu/wii_remote_menu.c
 game/mii/mii.c
 game/mii/mii_2.c
 game/mii/mii_3.c
 game/mii/mii_team.c
+game/model/character_view.c
 game/model/field_model.c
+game/model/match_looks.c
+game/model/mini_man.c
 game/model/model.c
 game/model/model_2.c
 game/model/model_3.c
@@ -573,6 +598,8 @@ game/profile/profile_remote_menu.c
 game/profile/profile_remote_menu_init.c
 game/profile/profile_save_job.c
 game/profile/profile_table.c
+game/profile/profile_team_count_menu.c
+game/profile/profile_win_loss_menu.c
 game/quick_play/mini_match.c
 game/quick_play/mini_match_pitch.c
 game/quick_play/quick_life_panel.c
@@ -586,6 +613,8 @@ game/quick_play/quick_turn_menu.c
 game/quick_play/sim_match.c
 game/replay/replay.c
 game/replay/replay_camera.c
+game/replay/replay_mix.c
+game/roster/batting_record_panel.c
 game/roster/packed_player.c
 game/roster/pitch_chart.c
 game/roster/pitch_list.c
@@ -620,6 +649,7 @@ game/save/season_save_layout_init.c
 game/save/team_move_menu.c
 game/save/transfer_window.c
 game/save/unlocked_extras.c
+game/season/all_star.c
 game/season/all_star_data.c
 game/season/arrange_export_task.c
 game/season/awards.c
@@ -635,11 +665,13 @@ game/season/decline.c
 game/season/draft_prospects.c
 game/season/draft_prospects_2.c
 game/season/draft_prospects_3.c
+game/season/expansion_roster_lists.c
 game/season/finance_display.c
 game/season/finance_display_2.c
 game/season/growth_defaults_init.c
 game/season/injuries_and_player_worth.c
 game/season/majors_picker.c
+game/season/menu/ability_search_menu.c
 game/season/menu/calendar_menu.c
 game/season/menu/career_record_book_menu.c
 game/season/menu/custom_league_menu.c
@@ -649,6 +681,7 @@ game/season/menu/draft_roster_summary_menu.c
 game/season/menu/dream_draft_menu.c
 game/season/menu/dream_draft_menu_2.c
 game/season/menu/expansion_menu.c
+game/season/menu/free_agent_menu.c
 game/season/menu/league_records_menu.c
 game/season/menu/monthly_results_menu.c
 game/season/menu/office_menu.c
@@ -730,6 +763,7 @@ game/season/season_dates.c
 game/season/season_match_bonus.c
 game/season/season_match_bonus_3.c
 game/season/season_match_bonus_init.c
+game/season/season_messages.c
 game/season/season_mode_data.c
 game/season/season_mode_task.c
 game/season/season_mode_tools.c
@@ -760,6 +794,7 @@ game/season/ui/bracket_date_panel.c
 game/season/ui/bracket_path.c
 game/season/ui/calendar_day_grid.c
 game/season/ui/calendar_day_info.c
+game/season/ui/calendar_event_row.c
 game/season/ui/calendar_list.c
 game/season/ui/calendar_month.c
 game/season/ui/calendar_title.c
@@ -839,6 +874,7 @@ game/season/ui/season_register_page.c
 game/season/ui/season_register_panel.c
 game/season/ui/season_release_list.c
 game/season/ui/season_screen.c
+game/season/ui/season_screen_2.c
 game/season/ui/season_screen_3.c
 game/season/ui/season_screen_4.c
 game/season/ui/season_shop_list.c
@@ -876,6 +912,7 @@ game/sound/commentary_task_2.c
 game/sound/voice_letter_menu.c
 game/sound/voice_search_menu.c
 game/stadium/angel_stadium.c
+game/stadium/ballpark.c
 game/stadium/camden_yards.c
 game/stadium/cellular_field.c
 game/stadium/chase_field.c
@@ -898,6 +935,7 @@ game/stadium/original_stadiums_1_to_4.c
 game/stadium/original_stadiums_1_to_4_2.c
 game/stadium/original_stadiums_1_to_4_3.c
 game/stadium/original_stadiums_5_and_6.c
+game/stadium/particle_emitter.c
 game/stadium/rain.c
 game/stadium/rangers_ballpark.c
 game/stadium/safeco_field.c
@@ -931,6 +969,7 @@ game/success/success_face_files.c
 game/success/success_faces.c
 game/success/success_gamble.c
 game/success/success_gamble_2.c
+game/success/success_game_over.c
 game/success/success_game_over_2.c
 game/success/success_item.c
 game/success/success_item_2.c
@@ -957,6 +996,8 @@ game/success/success_stage.c
 game/success/success_start.c
 game/success/success_state.c
 game/success/success_state_init.c
+game/success/success_status_panel.c
+game/success/success_versus.c
 game/success/success_window.c
 game/success/success_window_2.c
 game/success/training_card.c
@@ -986,6 +1027,7 @@ game/ui/form_icon.c
 game/ui/glyph_text.c
 game/ui/grid_scroll_list.c
 game/ui/label_and_slides.c
+game/ui/label_and_slides_2.c
 game/ui/label_and_slides_3.c
 game/ui/label_and_slides_4.c
 game/ui/levels_menu.c
@@ -998,6 +1040,7 @@ game/ui/panel.c
 game/ui/picture_model.c
 game/ui/player_plate_name.c
 game/ui/points_screen.c
+game/ui/rotation_badge.c
 game/ui/runs_flip.c
 game/ui/screen_shade.c
 game/ui/scroll_window.c
@@ -1005,6 +1048,7 @@ game/ui/scroll_window_2.c
 game/ui/scroll_window_3.c
 game/ui/scroll_window_4.c
 game/ui/stretch_frame.c
+game/ui/stretch_frame_2.c
 game/ui/stretch_frame_3.c
 game/ui/talk_log.c
 game/ui/talk_log_2.c
@@ -1032,8 +1076,6 @@ game/unsorted/text_000F97C4.c
 game/unsorted/text_000FC944.c
 game/unsorted/text_001A1B5C.c
 game/unsorted/text_001D7B94.c
-game/unsorted/text_0024FF18.c
-game/unsorted/text_00251EDC.c
 game/unsorted/text_0025AF30.c
 game/unsorted/text_0025E190.c
 game/unsorted/text_0027F338.c

@@ -338,11 +338,11 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
 extern "C" void Pane_Update(void *);
 extern "C" void Pane_Draw(void *);
 extern "C" void Pane_UpdateMatrix(void *);
-const u32 lbl_1_rodata_3DAB0[10] = {
+extern "C" const u32 lbl_1_rodata_3DAB0[10] = {
     0x40000848, 0x40000698, 0x40000704, 0x400008B4, 0x40000920, 0x4000098C, 0x400009F8, 0x40000770,
     0x400007DC, 0x40000A94
 };
-const u32 lbl_1_rodata_3DAD8[10] = {
+extern "C" const u32 lbl_1_rodata_3DAD8[10] = {
     0x400009EC, 0x4000083C, 0x400008A8, 0x40000A58, 0x40000AC4, 0x40000B30, 0x40000B9C, 0x40000914,
     0x40000980, 0x40000E4C
 };

@@ -398,9 +398,9 @@ extern "C" void Save_SetUnlocked(s32 arg0, u8 arg1) {
 
 #pragma cplusplus reset
 
-extern u8 lbl_1_bss_232A0[8];
+extern u8 lbl_1_bss_232A0;
 void Save_MarkUnlocksChanged(void) {
-    lbl_1_bss_232A0[0] = 1;
+    lbl_1_bss_232A0 = 1;
 }
 
 void Save_SetFlag(u8 *arg0, s32 arg1, u8 arg2);
@@ -409,7 +409,7 @@ void Save_SetFlag(u8 *arg0, s32 arg1, u8 arg2) {
 }
 
 void Save_ClearUnlocksChanged(void) {
-    lbl_1_bss_232A0[0] = 0;
+    lbl_1_bss_232A0 = 0;
 }
 
 void* ShopCardPool_Get(void);
@@ -812,6 +812,9 @@ s32 fn_1_6D585C(s32 arg0) {
 #pragma cplusplus reset
 
 Ent6D548C gShopItemTable[0x16F];
-u8 lbl_1_bss_232A0[8];
+u8 gIsCardMenuFromShop;
+u8 lbl_1_bss_232A2;
+u8 lbl_1_bss_232A1;
+u8 lbl_1_bss_232A0;
 u32 gShopItems;
 u8 gUnlockedExtras[0x17C];

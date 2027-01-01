@@ -800,7 +800,7 @@ void AllStarPicker_RemoveIneligible(void *arg0) {
 }
 #pragma dont_inline reset
 
-void AllStarPositionList_Push(void *arg0, void *arg1) {
+__declspec(noinline) void AllStarPositionList_Push(void *arg0, void *arg1) {
     AllStarPositionStore_Push(arg0, arg1);
 }
 
@@ -1086,7 +1086,7 @@ s32 fn_1_591B18(u16);
 #pragma cplusplus reset
 
 int AllStarPositionStore_GetCount(int *arg0);
-s32 AllStarPositionList_GetCount(int *arg0) { return AllStarPositionStore_GetCount(arg0); }
+__declspec(noinline) s32 AllStarPositionList_GetCount(int *arg0) { return AllStarPositionStore_GetCount(arg0); }
 
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1174,7 +1174,6 @@ void AllStarPositionIter_Next(s32 *arg0) {
     *arg0 += 1;
 }
 
-extern s32 AllStarPositionList_GetCount();
 void AllStarPositionIter_End(void *, void *);
 void AllStarPositionIter_End(void *arg0, void *arg1) {
     AllStarPositionIter_Init(arg0, AllStarPositionList_GetCount(arg1), (s32)arg1);
@@ -1361,7 +1360,6 @@ extern "C" int AllStarPositionStore_Clear(void *arg0) {
 }
 #pragma cplusplus reset
 
-void AllStarPositionList_Push(void *, void *);
 void AllStarPicker_PickPitchingStaff(void *, s32);
 int AllStarPositionStore_AddChunk(void *arg0) {
     void *node = (void *)Memory_NewInHeap(0x10c, 1);

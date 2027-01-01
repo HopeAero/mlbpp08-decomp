@@ -199,7 +199,7 @@ extern "C" void *LifeContactBook_GetAt(void *, s32);
 
 #pragma auto_inline reset
 
-extern "C" __attribute__((never_inline)) void *fn_1_483C3C(void *arg0, u32 arg1);
+extern "C" __declspec(noinline) void *fn_1_483C3C(void *arg0, u32 arg1);
 
 #pragma cplusplus reset
 
@@ -737,7 +737,7 @@ extern "C" void LifeContactPanel_ShowRows(void *arg0) {
 #pragma cplusplus reset
 
 /* Gives one person of a group of contacts. */
-s32 *LifeContactGroup_GetAt(void *arg0, u32 arg1) {
+__declspec(noinline) s32 *LifeContactGroup_GetAt(void *arg0, u32 arg1) {
     return LifeContactGroup_FindEntry(arg0, arg1);
 }
 
@@ -1159,7 +1159,6 @@ struct Screen4859CC {
 extern "C" {
 s32 *LifeContactTabList_GetAt(void *, u32);
 int LifeContactGroup_GetCount(int *);
-s32 *LifeContactGroup_GetAt(void *, u32);
 void LifeContactPanel_ShowFace(u8 *, void *, s32);
 void LifeContactPanel_SortContacts(u8 *);
 void CharacterView_SetFrameKind(void *, s32);

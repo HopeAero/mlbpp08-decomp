@@ -27,17 +27,12 @@ typedef struct ProfileTeamCountMenu {
     /* 7040 */ void *panel;
     u8 pad7044[0x10C];
 } ProfileTeamCountMenu;
-#pragma cplusplus on
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
 
 void __destroy_arr(void *, void *, s32, s32);
 s32 Input_IsCancelPressed(s32);
 /* One result to enter in the records: two values, each tried in two tables. */
 
 #pragma cplusplus on
-typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-typedef void (Tgt52B510::*Ptmf52B510)();
 class VObj5251C0 {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); virtual void vf14();
@@ -62,16 +57,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
 extern "C" void Panel_SetPalette(void *, s32);
 #pragma cplusplus reset
 #pragma force_active on
-static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
-static Entry53FD44 s_tbl2B0_53FD44[4][6] = { { { (s32 *)1, 0, 0, 0 } } };
-static Entry53FD44 s_tbl430_53FD44[9] = { { (s32 *)1, 0, 0, 0 } };
-static u32 s_pad4C0_53FD44 = 1;
-static Tri53FAD0 s_pmf4C4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4D0_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4DC_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4E8_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4F4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf500_53FD44 = { 1, 0, 0 };
 #pragma force_active reset
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on

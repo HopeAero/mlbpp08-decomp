@@ -714,8 +714,18 @@ extern "C" void *LineupColumn_New(void *, void *, s32, s32);
 extern "C" void *PlayerRow_New(void *, void *, s32, s32);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" s32 lbl_1_data_645E0[];
-extern "C" u8 lbl_1_bss_E9A0[];
-extern "C" u8 lbl_1_bss_E9B0[];
+#pragma cplusplus on
+extern "C" void Math_SetRect(void *, f32, f32, f32, f32);
+struct ClipRect {
+    f32 v[4];
+    ClipRect(f32 left, f32 top, f32 right, f32 bottom) { Math_SetRect(v, left, top, right, bottom); }
+    ClipRect(const ClipRect &inner, f32 margin) {
+        Math_SetRect(v, inner.v[0] - margin, inner.v[1] - margin, margin + inner.v[2], margin + inner.v[3]);
+    }
+};
+#pragma cplusplus reset
+extern "C" struct ClipRect lbl_1_bss_E9A0;
+extern "C" struct ClipRect lbl_1_bss_E9B0;
 #define LIST24E318 ((VList24E318 *)(self + 0x2E5C))
 /* Builds the starting lineup board, scrollable bench panel, 39 bench rows, and cursor frames for fielding subs. */
 extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
@@ -748,7 +758,7 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
     ScrollBar_SetPos(*(void **)(self + 0x3194), b[0], b[1]);
     Screen_AttachNode(self + 0x2FD0, self + 0x2EF0);
     Pane_SetRoot(self + 0x2FD0, 0);
-    Pane_SetRect(self + 0x2FD0, lbl_1_bss_E9A0);
+    Pane_SetRect(self + 0x2FD0, &lbl_1_bss_E9A0);
     Pane_SetRectTransformed(self + 0x2FD0, 1);
     Pane_SetClipping(self + 0x2FD0, 1);
     Screen_AttachNode(self + 0x30B0, self + 0x2FD0);
@@ -783,7 +793,7 @@ extern "C" void FieldingSubMenu_BuildParts(u8 *self) {
             LIST24E318->vf10(p);
         }
     }
-    Pane_SetRect(LIST24E318->vf14(1), lbl_1_bss_E9B0);
+    Pane_SetRect(LIST24E318->vf14(1), &lbl_1_bss_E9B0);
     Pane_SetClipping(LIST24E318->vf14(1), 1);
     CursorFrame_SetStill(LIST24E318->vf14(1), 1);
     CursorFrame_SetStill(LIST24E318->vf14(3), 1);
@@ -1480,7 +1490,6 @@ extern "C" void fn_1_1433C(void);
 extern "C" void fn_1_14340(void);
 extern "C" void fn_1_14344(void);
 extern "C" void fn_1_14348(void);
-const f32 lbl_1_rodata_204CC[5] = { 197.0f, 111.0f, 322.0f, 390.0f, 10.0f };
 s32 lbl_1_data_645E0[1] = { 0x4000062c };
 
 extern "C" void Screen_ForgetChild(void *, void *);
@@ -1513,3 +1522,10 @@ void *lbl_1_data_645E4[85] = {
     (void *)FieldingSubMenu_EnterFromTop, (void *)FieldingSubMenu_ResetChanges, (void *)DefenseSubMenu_ScrollUp,
     (void *)DefenseSubMenu_ScrollDown
 };
+
+/* The part of the screen where the list is seen, and the same with a margin. */
+#pragma cplusplus on
+#pragma dont_inline off
+ClipRect lbl_1_bss_E9A0(197.0f, 111.0f, 322.0f, 390.0f);
+ClipRect lbl_1_bss_E9B0(lbl_1_bss_E9A0, 10.0f);
+#pragma cplusplus reset

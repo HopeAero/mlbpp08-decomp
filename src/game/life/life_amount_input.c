@@ -28,9 +28,7 @@ void LifeAmountInput_StepChange(void *);
 typedef struct L4BD37C_Ptmf { int this_delta; int vtbl_offset; void (*func)(void *); } L4BD37C_Ptmf;
 const int lbl_1_rodata_2EA38[4] = { 13, 14, 15, 16 };
 const int lbl_1_rodata_2EA48[8] = { 12, 11, 10, 9, 8, 7, 6, 0 };
-const L4BD37C_Ptmf lbl_1_rodata_2EA68_pool[2] = { { 0, -1, LifeAmountInput_StepWait }, { 0, -1, LifeAmountInput_StepChange } };
-extern u8 lbl_1_rodata_2EA68[];
-
+__declspec(section ".rodata") L4BD37C_Ptmf lbl_1_rodata_2EA68[2] = { { 0, -1, LifeAmountInput_StepWait }, { 0, -1, LifeAmountInput_StepChange } };
 typedef struct L4BF290_Obj {
     u8 pad0[0x48];
     u8 unk48[0x6C];

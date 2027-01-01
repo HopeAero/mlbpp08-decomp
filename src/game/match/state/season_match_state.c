@@ -54,7 +54,6 @@ static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->c = src->c;
 }
 #pragma cplusplus on
-typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 typedef struct SeqStep41D334 { SeqFn41D334 fn; s32 unkC; } SeqStep41D334;
 typedef struct SeqSm41D334 {
@@ -74,9 +73,6 @@ void MatchState_EnterPreparation();
 void MatchState_EnterInjury();
 void MatchState_EnterReplay();
 s32 Scene_IsMatchBack(u8 *arg0);
-#pragma cplusplus on
-typedef int (Pm31F530::*Pmf31F530)();
-#pragma cplusplus reset
 #pragma cplusplus reset
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
 static inline void Copy124278(V12D *d, V12D *s) {
@@ -137,33 +133,7 @@ extern void MatchState_ChooseAfterMatch(void *);
 void SeasonMatchState_SetLevelStep(s32 *, s32, s32);
 extern void MatchState_ResetForReturn(void *);
 extern void Fade_CoverWith(int, int, int, int);
-#pragma cplusplus on
-#define VT327B3C_DEFINED
-#pragma cplusplus reset
-extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
-extern __declspec(section ".data") u32 lbl_1_bss_11F14;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F0C;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE0;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EDC;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F18;
-extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
-extern __declspec(section ".data") s32 lbl_1_bss_11F00;
-extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
-extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
@@ -583,9 +553,6 @@ extern s32 Scene_IsMatchBack();
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-typedef void (Obj3032BC::*Pmf3032BC)();
-#pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma dont_inline off
@@ -2000,9 +1967,9 @@ extern "C" {
 #pragma cplusplus on
 }
 
-const s32 lbl_1_rodata_25F80[2] = { 0, 0 };
-const s32 lbl_1_rodata_25F88[2] = { FILE_PWM_mot_long_Main, 0 };
-const s32 lbl_1_rodata_25F90[2] = { 0, 0 };
+extern "C" const s32 lbl_1_rodata_25F80[2] = { 0, 0 };
+extern "C" const s32 lbl_1_rodata_25F88[2] = { FILE_PWM_mot_long_Main, 0 };
+extern "C" const s32 lbl_1_rodata_25F90[2] = { 0, 0 };
 void *lbl_1_data_124250[10] = {
     0, 0, (void *)SeasonMatchState_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage,
     (void *)SeasonMatchState_Update, (void *)SeasonMatchState_Release, (void *)SeasonMatchState_Init,

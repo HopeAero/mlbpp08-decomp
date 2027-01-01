@@ -471,7 +471,7 @@ int DrillList_GetSize(int* arg0) {
 }
 
 /* Gives the drill at a position of the list. */
-s32 *DrillList_At(void *arg0, int arg1) {
+__declspec(noinline) s32 *DrillList_At(void *arg0, int arg1) {
     return DrillList_GetSlot(arg0, arg1);
 }
 
@@ -803,7 +803,7 @@ extern "C" void Pane_UpdateMatrix(void *);
 extern "C" void Pane_ClearChanged(void *);
 extern "C" void Pane_StartClip(void *);
 extern "C" void Pane_EndClip(void *);
-const s32 lbl_1_rodata_29288[1] = { 0 };
+extern "C" const s32 lbl_1_rodata_29288[1] = { 0 };
 const f32 lbl_1_rodata_2928C[1] = { 1.0f };
 s32 groupTex4068[4] = { 0x40083240, 0x40083460, 0x40083680, 0x400838a0 };
 void *lbl_1_data_133078[16] = {

@@ -1,24 +1,31 @@
-/* Functions from 0x00048DB4 to 0x00050F38 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x0004B6E0 to 0x0004D368 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/arrange/types.h"
+#include "engine/sound/sound.h"
+#include "engine/2d/picture.h"
+#include "engine/system/engine.h"
+#include "engine/system/task.h"
+#include "engine/memory.h"
+#include "game/arrange/arrange_team.h"
+#include "game/arrange/team_name_mark_menu.h"
+#include "game/edit/looks_editor.h"
+#include "game/mii/mii.h"
+#include "game/roster/player_code.h"
+#include "game/ui/number_text.h"
+#include "game/quick_play/mini_match_pitch.h"
 #include "game/screen.h"
 #include "engine/file/surf_builder.h"
 #include "engine/2d/update_task.h"
-#include "engine/2d/picture.h"
-#include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/match/cpu_sub.h"
 #include "game/arrange/original_team_menu.h"
 #include "game/arrange/team_mark_picture.h"
-#include "game/arrange/team_name_mark_menu.h"
 #include "game/arrange/team_panel.h"
 #include "game/menu/name_keyboard.h"
 #include "game/roster/pitch_chart.h"
-#include "game/roster/player_code.h"
 #include "game/season/ui/travel_map.h"
 #include "game/ui/label_and_slides.h"
-#include "game/ui/number_text.h"
 #include "game/ui/panel.h"
 #include "game/ui/team_logo.h"
 #include "game/ui/team_wordmark.h"
@@ -28,9 +35,382 @@
 #include "game/arrange/home_stadium_menu.h"
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/arrange/team_mark.h"
-#include "game/edit/looks_editor.h"
 #include "game/system/mode_checks_and_memory.h"
 #include "game/ui/stretch_frame.h"
+
+#pragma cplusplus on
+struct VObjC0 {
+    virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14();
+    virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24();
+    virtual void vf28(); virtual void vf2C(); virtual void vf30(); virtual void vf34();
+    virtual void vf38(); virtual void vf3C(); virtual void vf40(); virtual void vf44();
+    virtual void vf48(); virtual void vf4C(); virtual void vf50(); virtual void vf54();
+    virtual void vf58(); virtual void vf5C(); virtual void vf60(); virtual void vf64();
+    virtual void vf68(); virtual void vf6C(); virtual void vf70(); virtual void vf74();
+    virtual void vf78(); virtual void vf7C(); virtual void vf80(); virtual void vf84();
+    virtual void vf88(); virtual void vf8C(); virtual void vf90(); virtual void vf94();
+    virtual void vf98(); virtual void vf9C(); virtual void vfA0(); virtual void vfA4();
+    virtual void vfA8(); virtual void vfAC(); virtual void vfB0(); virtual void vfB4();
+    virtual void vfB8(); virtual void vfBC();
+    virtual void vfC0(void *, int);
+};
+#pragma cplusplus reset
+
+extern void Math_ClearVec4(f32 *);
+
+extern s32 Input_IsUpPressed(s32);
+extern s32 Input_IsDownPressed(s32);
+extern s32 Input_IsCancelPressed(s32);
+extern s32 Input_IsAcceptPressed(s32);
+extern s32 ListCursor_MoveUp(void *);
+extern s32 ListCursor_MoveDown(void *);
+
+extern void __destroy_arr(void *, void *, s32, s32);
+extern void __construct_array(void *, void *, void *, s32, s32);
+extern void *lbl_1_data_4A30[];
+#pragma cplusplus on
+extern "C" void Math_ClearVec4(f32 *);
+#pragma cplusplus reset
+__declspec(weak) void Math_ClearVec4(f32 *v);
+
+void *TeamNameMarkMenu_Create(void *);
+void TeamNameMenu_SetOnKeyboard(void *, s32);
+#pragma cplusplus on
+extern "C" void TeamNameMenu_DeleteLetter(void *);
+
+#pragma opt_optimizecontrolflow off
+extern "C" {
+void (TeamNameMenu_DeleteLetter)(void *arg0);
+void (TeamNameMenu_SetOnKeyboard)(void *arg0, s32 arg1);
+s32 Input_IsUpPressed(s32);
+s32 Input_IsDownPressed(s32);
+s32 Input_IsAcceptPressed(s32);
+s32 Input_IsCancelPressed(s32);
+s32 ListCursor_MoveUp(void *);
+s32 ListCursor_MoveDown(void *);
+}
+/* Deletes a letter of the name of the team. */
+extern "C" void TeamNameMenu_DeleteLetter(void *arg0);
+typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
+#pragma cplusplus reset
+
+/* Passes the control to the keyboard or to the side buttons. */
+void TeamNameMenu_SetOnKeyboard(void *arg0, s32 arg1);
+#pragma opt_optimizecontrolflow reset
+
+/* Creates the Team Name/Mark screen for the scene manager. */
+void *TeamNameMarkMenu_New(void *arg0) {
+    void *p = Memory_New(0x3DF0);
+    if (p != 0) {
+        p = TeamNameMarkMenu_Create(p);
+    }
+    Task_Start(p, arg0, -1);
+    return p;
+}
+
+/* Prepares the Team Name/Mark screen, with eight options. */
+void *TeamNameMarkMenu_Create(void *arg0) {
+    MenuScreen_Create(arg0);
+    *(void **)arg0 = lbl_1_data_4A30;
+    __construct_array((u8 *)arg0 + 0x2940, Picture_Create, Picture_Destroy, 0x100, 8);
+    __construct_array((u8 *)arg0 + 0x3140, Picture_Create, Picture_Destroy, 0x100, 8);
+    Picture_Create((u8 *)arg0 + 0x3940);
+    __construct_array((u8 *)arg0 + 0x3A40, Picture_Create, Picture_Destroy, 0x100, 3);
+    ListCursor_Create((u8 *)arg0 + 0x3D54);
+    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3D40) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3D44) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3D48) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3D4C) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3D50) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DC0) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DC4) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DC8) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DCC) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DD0) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DD4) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DD8) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DDC) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DE0) = 0;
+    *(s32 *)((u8 *)arg0 + 0x3DE4) = 0;
+    return arg0;
+}
+
+/* Frees the Team Name/Mark screen. */
+void *TeamNameMarkMenu_Destroy(void *arg0, s32 arg1) {
+    if (arg0 != 0) {
+        ListCursor_Destroy((u8 *)arg0 + 0x3D54, -1);
+        __destroy_arr((u8 *)arg0 + 0x3A40, Picture_Destroy, 0x100, 3);
+        Picture_Destroy((u8 *)arg0 + 0x3940, -1);
+        __destroy_arr((u8 *)arg0 + 0x3140, Picture_Destroy, 0x100, 8);
+        __destroy_arr((u8 *)arg0 + 0x2940, Picture_Destroy, 0x100, 8);
+        MenuScreen_Destroy(arg0, 0);
+        if (arg1 > 0) {
+            Memory_Delete(arg0);
+        }
+    }
+    return arg0;
+}
+
+#pragma cplusplus on
+class VRet4B8EC {
+public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
+    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
+    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
+    virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94();
+    virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
+    virtual void vB8(); virtual void vBC(); virtual void vC0(); virtual void vC4();
+    virtual void vC8(); virtual void vCC(); virtual void *vD0();
+};
+
+/* Gets the Team Name/Mark screen ready before its files load. */
+extern "C" void TeamNameMarkMenu_Init(void *arg0) {
+    MenuScreen_Init(arg0);
+    fn_1_16070(((VRet4B8EC *)arg0)->vD0(), 0);
+}
+#define DEL(o) if (*(D4B934 **)(self + o) != 0) { delete *(D4B934 **)(self + o); *(D4B934 **)(self + o) = 0; }
+
+/* Frees the parts of the Team Name/Mark screen when it closes. */
+extern "C" void TeamNameMarkMenu_Release(u8 *self) {
+    DEL(0x2938);
+    DEL(0x3D40);
+    DEL(0x3D44);
+    DEL(0x3D48);
+    DEL(0x3D4C);
+    DEL(0x3D50);
+    DEL(0x3DC0);
+    DEL(0x3DC4);
+    DEL(0x3DC8);
+    DEL(0x3DCC);
+    DEL(0x3DD0);
+    DEL(0x3DD4);
+    DEL(0x3DD8);
+    DEL(0x3DDC);
+    DEL(0x3DE0);
+    fn_1_E4D1C(self);
+}
+#undef DEL
+#pragma cplusplus reset
+typedef struct { s32 v[9]; } Tbl4BBFC;
+
+/* the text of a team without a name */
+const u16 lbl_1_rodata_3378[16] = { 0xDE, 0xFC, 0x109, 0xFE, 0x100, 0x107, 0, 0xFE, 0x103, 0xFC, 0x109, 0x102, 0x100, 0x10E, 8, 0xFFFF };
+__declspec(section ".rodata") static Tbl4BBFC t4BBFC = { {
+    FILE_env_common, FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_original_team,
+    FILE_env_arrange_original_common, FILE_env_arrange_teamlogo, FILE_env_arrange_teamflag, FILE_env_teamname, 0 } };
+
+/* Asks for the files of the Team Name/Mark screen. */
+#pragma dont_inline on
+void TeamNameMarkMenu_LoadFiles(void *self) {
+    void *list[20] = { 0 };
+    Tbl4BBFC t = t4BBFC;
+    s32 n = 0;
+    u8 id;
+    u8 *p;
+    while (t.v[n] != 0) {
+        list[n] = (void *)t.v[n];
+        n++;
+    }
+    p = Arrange_GetEditedSlot();
+    if (p[0x5D] & 2) {
+        list[n++] = (void *)TeamMarkPicture_GetFile(p[0x59]);
+        list[n++] = (void *)TeamMarkPicture_GetFile(((u8 *)Arrange_GetKeptRecord(1))[0x17]);
+    }
+    id = p[2];
+    if (Team_IsExpansion(id) == 0) {
+        list[n++] = (void *)TeamLogo_GetFile(id);
+        list[n++] = (void *)TeamWordmark_GetFile(id);
+    }
+    list[n] = 0;
+    Scene_SetFiles(Scene_GetManager(), list, 1);
+    Screen_SetState(self, 2);
+}
+
+void Screen_AddHelpButton(void *, s32, s32);
+
+/* The step in which the Team Name/Mark screen is built. */
+#pragma dont_inline reset
+void TeamNameMarkMenu_BuildStep(void *arg0) {
+    MenuScreen_Build(arg0);
+    Screen_AddHelpItem(arg0, 0);
+    Screen_AddHelpItem(arg0, 1);
+    Screen_AddHelpButton(arg0, 0x10, 4);
+    TeamNameMarkMenu_Build(arg0);
+    Screen_SetState(arg0, 5);
+}
+
+#pragma cplusplus on
+/* Puts the cursor of Team Name/Mark on the option chosen last time and draws it. */
+extern "C" void TeamNameMarkMenu_RefreshStep(void *arg0) {
+    MenuScreen_Refresh(arg0);
+    ((VObj48DB4 *)arg0)->vE4();
+    ((VObj48DB4 *)arg0)->vE0();
+}
+#pragma cplusplus reset
+extern void Screen_Update(void *);
+extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
+
+#pragma cplusplus on
+class O4BE40 { public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Show(s32 on);
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual s32 M44(s32 k);
+    virtual s32 M45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void M53();
+    virtual void M54();
+    virtual void v55();
+    virtual void v56();
+};
+
+/* One frame of the Team Name/Mark screen: the options or the question of undoing. */
+extern "C" void TeamNameMarkMenu_Update(void *self) {
+    O4BE40 *o = (O4BE40 *)self;
+    u8 *s = (u8 *)self;
+    Screen_Update(self);
+    switch (*(s32 *)(s + 0x3DE4)) {
+    case 0:
+        if (Input_IsAcceptPressed(0) != 0) {
+            s32 k = ListCursor_GetIndex(s + 0x3D54);
+            if (k == 7) {
+                if (TeamNameMarkMenu_IsChanged(self) != 0) {
+                    YesNoWindow_SetText(*(void **)(s + 0x3DE0), (const f32 *)lbl_1_rodata_3378, 1, 0, 0x19);
+                    (*(O4BE40 **)(s + 0x3DE0))->Show(1);
+                    YesNoWindow_Open(*(void **)(s + 0x3DE0), 1, 1);
+                    *(s32 *)(s + 0x3DE4) = 1;
+                } else {
+                    Sound_PlayEffect(Engine_GetSound(), 0x1003);
+                }
+            } else if (k == 6 && TeamNameMarkMenu_HasLogoText(self) == 0) {
+                Sound_PlayEffect(Engine_GetSound(), 0x1003);
+            } else if (o->M44(k)) {
+                Screen_SetState(self, 7);
+                Sound_PlayEffect(Engine_GetSound(), 0x1001);
+            }
+        } else if (Input_IsCancelPressed(0) != 0) {
+            if (o->M45()) {
+                Screen_SetState(self, 7);
+                Sound_PlayEffect(Engine_GetSound(), 0x1002);
+            }
+        } else if (Input_IsUpPressed(0) != 0) {
+            ListCursor_MoveUp(s + 0x3D54);
+            o->M54();
+            Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        } else if (Input_IsDownPressed(0) != 0) {
+            ListCursor_MoveDown(s + 0x3D54);
+            o->M54();
+            Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        }
+        break;
+    case 1:
+        o->M53();
+        break;
+    }
+}
+#pragma cplusplus reset
+
+extern void Node_SetVisible(void *);
+
+void fn_1_4C058(void *arg0) {
+    Node_SetVisible(arg0);
+}
+#pragma cplusplus on
+extern "C" void Scene_SaveCursor(void *, s32, s32);
+
+/* Opens the screen of the option chosen: name, city, initial, mark, logo text or logo colour. */
+extern "C" s32 TeamNameMarkMenu_SelectOption(void *arg0, s32 arg1) {
+    switch (arg1) {
+    case 0:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x1A1, 0);
+        break;
+    case 1:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x55, 0);
+        break;
+    case 2:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x56, 0);
+        break;
+    case 3:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x57, 0);
+        break;
+    case 4:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x58, 0);
+        break;
+    case 5:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x59, 0);
+        break;
+    case 6:
+        ((struct VObjC0 *)arg0)->vfC0((void *)0x5A, 0);
+        break;
+    }
+    Scene_SaveCursor(Scene_GetManager(), 0x54, arg1);
+    return 1;
+}
+#pragma cplusplus reset
+
+s32 Scene_HasCursor(void *, s32);
+s32 Scene_LoadCursor(void *, s32, s32);
+
+/* Puts the cursor on the option chosen the last time. */
+void TeamNameMarkMenu_LoadCursor(void *arg0) {
+    if (Scene_HasCursor(Scene_GetManager(), 0x54) != 0) {
+        ListCursor_SetIndex((u8 *)arg0 + 0x3D54, Scene_LoadCursor(Scene_GetManager(), 0x54, 1));
+    }
+}
 
 extern void HelpBox_SetText(void *, void *);
 extern void Math_ClearVec4(f32 *);
@@ -65,10 +445,7 @@ extern "C" {
 #pragma optimization_level reset
 #pragma cplusplus reset
 
-extern u8 *Arrange_GetEditedSlot(void);
 extern void *memcpy(void *, const void *, u32);
-
-extern void *lbl_1_data_4A30[];
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -88,7 +465,6 @@ extern "C" void Math_ClearVec4(f32 *);
 #pragma cplusplus reset
 
 extern void Pane_SetPos(void *, void *);
-
 
 extern void NumberText_SetAlign(void *, s32);
 
@@ -156,10 +532,8 @@ void TeamPanel_SetName(void *, void *);
 
 #pragma dont_inline reset
 #pragma cplusplus on
-typedef struct { f32 x, y; } V4B1F0 __attribute__((aligned(16)));
 extern "C" {
 void CursorFrame_SetSize(void *, f32, f32);
-#define F(o) (*(f32 *)(tbl + (o)))
 
 }
 #pragma cplusplus reset
@@ -174,23 +548,15 @@ void CursorFrame_SetSize(void *, f32, f32);
 
 #pragma dont_inline reset
 
-
-extern void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
-
-extern void Node_SetVisible(void *);
-
 #pragma cplusplus on
 struct Obj4C1EC { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
 struct It4C1EC { u8 x[0x100]; };
 #pragma cplusplus reset
-static const u32 rd_4C1EC[17] = { 0x00DE00FC, 0x010900FE, 0x01000107, 0xFE, 0x010300FC, 0x01090102, 0x0100010E, 0x0008FFFF, 0x1F, 0x687, 0xBDD, 0x929, 0x93B, 0x21A, 0x219, 0x84, 0 };
 extern u32 lbl_1_data_4A20;
 extern s32 lbl_1_data_4A24[];
 #pragma cplusplus on
 extern "C" {
-void *YesNoWindow_Add(void *, s32, s32, s32, s32);
 void YesNoWindow_SetText(void *, const f32 *, s32, s32, s32);
-u8 *Arrange_GetEditedSlot(void);
 void TeamNameMarkMenu_BuildPanels(void *);
 void TeamNameMarkMenu_BuildRows(void *);
 void TeamNameMarkMenu_BuildHelp(void *);
@@ -209,7 +575,7 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001D40, 0xC);
     Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001970, 0xC);
     Screen_AddPictureGroup(self, FILE_env_arrange_original_team, 0x40001C3C, 0xC);
-    u8 *g = Arrange_GetEditedSlot();
+    u8 *g = (u8 *)Arrange_GetEditedSlot();
     f32 a[4] __attribute__((aligned(16)));
     Math_ClearVec4(a);
     s32 n = fn_1_26080(0);
@@ -235,8 +601,8 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     Pane_SetRoot(*(void **)((u8 *)self + 0x2938), 0);
     CursorFrame_SetSize(*(void **)((u8 *)self + 0x2938), 130.0f, 34.0f);
     (*(Obj4C1EC **)((u8 *)self + 0x2938))->v10(0);
-    *(void **)((u8 *)self + 0x3DE0) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)((u8 *)self + 0x3DE0), (const f32 *)rd_4C1EC, 1, 1, 0x19);
+    *(void **)((u8 *)self + 0x3DE0) = ((void *(*)(void *, s32, s32, s32, s32))YesNoWindow_Add)((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
+    YesNoWindow_SetText(*(void **)((u8 *)self + 0x3DE0), (const f32 *)lbl_1_rodata_3378, 1, 1, 0x19);
     (*(Obj4C1EC **)((u8 *)self + 0x3DE0))->v10(0);
     fn_1_4C488(*(void **)((u8 *)self + 0x3DE0), 0);
     TeamNameMarkMenu_Refresh(self);
@@ -249,7 +615,6 @@ extern "C" __declspec(weak) void Math_ClearVec4(f32 *arg0) {
     v[3] = 1.0f;
 }
 #pragma cplusplus reset
-
 
 void fn_1_4C488(void *arg0, s32 arg1) {
     Pane_SetRoot(arg0, arg1);
@@ -435,14 +800,13 @@ extern "C" void TeamNameMarkMenu_BuildPreview(u8 *self) {
 /* Undoes the changes made in Team Name/Mark. */
 extern "C" void TeamNameMarkMenu_Cancel(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (Arrange_GetEditedSlot()[0x5D] != 0) {
+    if (((u8 *)Arrange_GetEditedSlot())[0x5D] != 0) {
         Arrange_RestoreRecord(1);
         TeamNameMarkMenu_Refresh(p);
         ((VObj4CF14Sub *)(p + 0x3840))->vf10(!TeamNameMarkMenu_IsChanged(p));
         ((VObj4CF14Sub *)(p + 0x3740))->vf10(!TeamNameMarkMenu_HasLogoText(p));
     }
 }
-extern u8 *Arrange_GetEditedSlot(void);
 extern void Math_ClearVec4(f32 *);
 extern void TeamPanel_SetName(void *, void *);
 extern void TeamPanel_SetInitial(void *, s32);
@@ -454,7 +818,7 @@ class O4CCEC { public: virtual void a(); virtual void b(); virtual void Show(s32
 /* Shows the present name, city, logo, initial and mark of the team in Team Name/Mark. */
 extern "C" void TeamNameMarkMenu_Refresh(void *self) {
     u8 *s = (u8 *)self;
-    u8 *p = Arrange_GetEditedSlot();
+    u8 *p = (u8 *)Arrange_GetEditedSlot();
     u8 *q = p + 0x42;
     V4CCEC v;
     Math_ClearVec4((f32 *)&v);
@@ -513,7 +877,7 @@ s32 TeamNameMarkMenu_IsChanged(void *arg0) {
 
 /* Tells if the team has a logo written with letters. */
 s32 TeamNameMarkMenu_HasLogoText(void *arg0) {
-    return (Arrange_GetEditedSlot()[0x5D] >> 4) & 1;
+    return (((u8 *)Arrange_GetEditedSlot())[0x5D] >> 4) & 1;
 }
 
 /* Frees the text with the name of a team. */

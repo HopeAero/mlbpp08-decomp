@@ -11,9 +11,6 @@
 #include "game/anim/anim.h"
 #include "game/sound/commentary_queue.h"
 #include "game/replay/replay_data.h"
-#pragma cplusplus on
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
 
 /* One result to enter in the records: two values, each tried in two tables. */
 
@@ -22,8 +19,6 @@ class fn_1_533590_Cls {
 public:
     virtual void vf08(); virtual void vf0C(); virtual void vf10(u8 v);
 };
-typedef u8 (Tgt53BA2C::*Ptmf53BA2C)();
-typedef void (Tgt52B510::*Ptmf52B510)();
 extern "C" void *gStadium;
 static inline void copyPos527B60(Pos527B60 &dst, const Pos527B60 &src) {
     dst = src;
@@ -36,17 +31,6 @@ static inline void setColor527B60(f32 *c, f32 r, f32 g, f32 b, f32 a) {
 }
 #pragma cplusplus reset
 #pragma force_active on
-static u32 lbl_1_data_145D30[0xA0 / 4] = { 1 };
-static Entry53FD44 s_tblA0_53FD44[0x21] = { { (s32 *)1, 0, 0, 0 } };
-static Entry53FD44 s_tbl2B0_53FD44[4][6] = { { { (s32 *)1, 0, 0, 0 } } };
-static Entry53FD44 s_tbl430_53FD44[9] = { { (s32 *)1, 0, 0, 0 } };
-static u32 s_pad4C0_53FD44 = 1;
-static Tri53FAD0 s_pmf4C4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4D0_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4DC_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4E8_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf4F4_53FD44 = { 1, 0, 0 };
-static Tri53FAD0 s_pmf500_53FD44 = { 1, 0, 0 };
 #pragma force_active reset
 extern void *gSeasonCharacterFiles[68];
 #pragma cplusplus on

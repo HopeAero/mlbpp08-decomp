@@ -42,32 +42,12 @@ static inline void SetFlag74_7(Fn4A2A60Obj *p, u32 v) {
 }
 static inline u8 GetStat4ADD94(Stats4ADD94 *s, s32 i) { return s->v[i]; }
 static inline void SetStat4ADD94(Stats4ADD94 *s, s32 i, u8 v) { s->v[i] = v; }
-#pragma cplusplus on
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
 static inline s32 get49C420(s32 *p) { return p[3]; }
 static inline void cpv3_49B5D4(V3_49B5D4 *d, const V3_49B5D4 *s) { *d = *s; }
 extern u16 Life_GetPlayerId(void);
-static s32 lbl_1_data_13CE90[2] = {0x1055, 0};
-static s32 sIds13CE98[4] = {0x40000548, 0x40000500, 0x40000590, 0x400004B8};
-static s32 sIds13CEA8[4] = {0x400007D4, 0x400006D0, 0x400006D0, 0x400008D8};
-static Pair13CE90 sOriginPair13CE90 = {0x40000070, 0};
-static Pair13CE90 sPositionPair13CE90 = {0x40000074, 0x40000078};
-
 // The sequence data precedes five nonvirtual member-function descriptors.
 #pragma force_active on
-static u32 sSeqData49B4A4[17] = {
-    0x1052, 0x1053, 0x105E, 0,
-    0x400000FC, 0x40000144, 0x40000040, 0x4000004C,
-    0x40000044, 0x40000048, 0x4000006C, 0x40000040,
-    0, 0, 0, 0, 0
-};
 #pragma force_active reset
-static V3_49B5D4 sMethod49B598 = { 0, -1, (s32)LifePortrait_StepCreateFace };
-static V3_49B5D4 sMethod49B5D4 = { 0, -1, (s32)LifePortrait_StepLoadFace };
-static V3_49B5D4 sMethod49B6D4 = { 0, -1, (s32)LifePortrait_StepPlaceFace };
-static V3_49B5D4 sMethod49B840 = { 0, -1, (s32)fn_1_49B840 };
-static V3_49B5D4 sMethod49B844 = { 0, -1, (s32)fn_1_49B844 };
 extern u32 *Life_GetFeatFlags(void);
 extern void PlayerNumberList_PopBack(void *arg0);
 extern void *PlayerNumberListIter_Copy(void *arg0, void *arg1);

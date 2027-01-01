@@ -3200,7 +3200,7 @@ void Roster_ClearFreeIds();
 extern void Roster_ClearFreeIds(void);
 extern void fn_1_130B8(void);
 void Roster_ClearFreeIds(void);
-void Roster_ResetFreeIds(void) { Roster_ClearFreeIds(); }
+__attribute__((never_inline)) void Roster_ResetFreeIds(void) { Roster_ClearFreeIds(); }
 void Roster_ClearFreeIds(void) {
     extern void fn_1_130B8(void);
     fn_1_4C36EC();

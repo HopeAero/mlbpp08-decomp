@@ -5795,7 +5795,7 @@ int fn_1_6797A8(int* arg0) { return arg0[1]; }
 __declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C70 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 __declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C80 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
 __declspec(section ".rodata") struct Unk16 lbl_1_rodata_40C90 = { FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, 0 };
-const s32 lbl_1_rodata_40CA0[2] = { 0, 0 };
+extern "C" const s32 lbl_1_rodata_40CA0[2] = { 0, 0 };
 __declspec(section ".rodata") struct Unk677 lbl_1_rodata_40CA8 = { { 1, 2 } };
 const f32 lbl_1_rodata_40CB0 = 0.05f;
 const f64 lbl_1_rodata_40CB8[1] = { 4503601774854144.0 };

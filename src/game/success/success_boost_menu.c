@@ -477,7 +477,8 @@ void SuccessBoostMenu_DrawArrows(void *);
 void SuccessBoostMenu_DrawDigits();
 extern u8 Player_GetPitchType(void *, int);
 extern const u8 lbl_1_rodata_18B68[];
-extern u8 gSuccessBoostTable[];
+typedef struct { s32 picture[2]; s32 x8; u16 no; s8 kind; s8 xF; u16 *name[3]; } Record20A95C;
+extern Record20A95C gSuccessBoostTable[172];
 extern void SuccessGamble_Init(void *);
 extern void *lbl_1_data_599D8[];
 extern s8 lbl_1_bss_B95C[];
@@ -512,7 +513,8 @@ extern void SuccessBoostMenu_DrawComparison(void *arg0);
 extern void SuccessBoostMenu_RateSelected(u8 *p);
 extern void SuccessBoostMenu_DrawLine(void *, s32, s32, s32);
 extern void SuccessBoostMenu_DrawList(u8 *arg0);
-extern u8 lbl_1_data_59458[][0x9C];
+typedef struct { s32 node; f32 x; f32 y; } Part20A95C;
+extern Part20A95C lbl_1_data_59458[6][13];
 extern s32 Text_GetAbilityHelp(u8, u8);
 extern void* SuccessGamble_Get(void);
 extern s32 SuccessGamble_Open(void *, s32);
@@ -882,7 +884,7 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
     }
         (*(void (*)(u8 *, s32, s32, s32, s32))SuccessBoostMenu_DrawPicture)((u8 *)arg0, 3, 0, 0x1a, y);
     rank = SuccessBoostMenu_CalcChance((u8 *)arg0, arg3);
-    mark = Player_GetAbilityLevel((u8 *)arg0 + 0x83c, *(u16 *)(gSuccessBoostTable + (arg3 - 1) * 0x1c + 0xc));
+    mark = Player_GetAbilityLevel((u8 *)arg0 + 0x83c, *(u16 *)((u8 *)gSuccessBoostTable + (arg3 - 1) * 0x1c + 0xc));
     if (rank != 0) {
         mark++;
         if (mark == 3) mark = 4;
@@ -920,7 +922,7 @@ extern "C" void SuccessBoostMenu_DrawLine(void *arg0, s32 arg1, s32 arg2, s32 ar
 
 /* Draws the name of an ability, as a picture or as a plate. */
 void SuccessBoostMenu_DrawName(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    u8 *entry = gSuccessBoostTable + (arg2 - 1) * 0x1C;
+    u8 *entry = (u8 *)gSuccessBoostTable + (arg2 - 1) * 0x1C;
     if (*(s32 *)entry == 0) {
         SuccessBoostMenu_DrawPlate(arg0, arg1, *(u16 *)(entry + 0xC), arg3, arg4, arg5);
     } else {
@@ -2395,8 +2397,7 @@ u16 playName58160[] = {
     0x0108, 0x0100, 0x010E, 0x0000, 0x00FD, 0x0100, 0x010F, 0x010F,
     0x0100, 0x010D, 0x0004, 0xFFFF,
 };
-typedef struct { s32 picture[2]; s32 x8; u16 no; s8 kind; s8 xF; u16 *name[3]; } Record20A95C;
-static Record20A95C records20A95C[172] = {
+Record20A95C gSuccessBoostTable[172] = {
     { { 0x40018B94, 0x40018B94 }, 0, 0, 0, 0, { playName5566C, playName5566C, 0 } },
     { { 0x40018BF8, 0x40018BF8 }, 0, 0, 0, 1, { playName556A0, playName556A0, 0 } },
     { { 0x40018C5C, 0x40018C5C }, 0, 0, 0, 2, { playName556D0, playName556D0, 0 } },
@@ -2570,8 +2571,7 @@ static Record20A95C records20A95C[172] = {
     { { 0x0, 0x0 }, 0, 126, 1, 0, { playName55660, playName55660, 0 } },
     { { 0x0, 0x0 }, 0, 127, 1, 0, { playName55660, playName55660, 0 } },
 };
-typedef struct { s32 node; f32 x; f32 y; } Part20A95C;
-static Part20A95C faceParts20A95C[6][13] = {
+Part20A95C lbl_1_data_59458[6][13] = {
     {
         { 0x40097D64, 0.0f, 0.0f },
         { 0x40007C7C, 0.0f, 0.0f },
@@ -3134,7 +3134,7 @@ s32 SuccessBoost_IsSecondPitch(void *arg0, s32 arg1) {
     }
     if ((u32)(arg1 - 0x36) <= 0x45) {
         u32 idx = arg1 - 1;
-        if ((s8)gSuccessBoostTable[idx * 0x1C + 0xE] != 0) {
+        if ((s8)((u8 *)gSuccessBoostTable)[idx * 0x1C + 0xE] != 0) {
             return 1;
         }
     }

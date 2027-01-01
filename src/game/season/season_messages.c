@@ -36,18 +36,10 @@
 #include "game/season/team_score_list.h"
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
-s32 sMsg66A9A4[2] = { 0x40000078, 0x4000007C };
-s32 sPos66A9A4[2] = { 0x4000008C, 0x40000090 };
-s32 sTitle66A9A4[2] = { 0x400002D0, 0 };
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
    to 18 rows, as shown and as they were when the screen opened, and where each row's help messages start. */
 
-/* One tab of option values (2 columns x 9 rows), copied as a whole. */
-/* Controller Setup value names per controller: [value][row] (3 = the value as it is). */
-extern s32 lbl_1_data_158288[4][17];
-/* Declared further down the file; the options screen builder (SeasonOptionsMenu_BuildParts) calls them first. */
-#define VCALL670C34(o, off) ((*(int (**)(void *))(*(u8 **)(o) + (off)))(o))
 #pragma cplusplus on
 struct C680420 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual int vf14(s32); };
 static inline int fn670C34_v3C(void *o) { return ((VObj670C34 *)o)->vf3C(); }
@@ -65,12 +57,6 @@ struct VObj62B6C8 { virtual u8 *vf08(s32, s32); };
 #pragma cplusplus reset
 extern void fn_1_459228(void *, void *);
 /* lbl_1_data_15DF18 is six variables: start scale, end scale and frames of two animations */
-f32 lbl_1_data_15DF18_00 = 0.9f;
-f32 lbl_1_data_15DF18_04 = 1.0f;
-s32 lbl_1_data_15DF18_08 = 30;
-f32 lbl_1_data_15DF18_0C = 0.9f;
-f32 lbl_1_data_15DF18_10 = 1.0f;
-s32 lbl_1_data_15DF18_14 = 30;
 extern u32 PlayerTable_GetMainPosition(u16);
 extern u32 PlayerTable_GetBattingSide(u16);
 extern u32 PlayerTable_GetThrowingHand(u16);
@@ -79,9 +65,6 @@ s32 Season_GetMonth(void);
 s32 Season_GetYearIndex(void);
 extern void *Season_GetCalendar(void);
 
-#pragma cplusplus on
-typedef void (Obj6813::*Obj6813Fn)();
-#pragma cplusplus reset
 typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 
 /* What DraftScoutingText_EvaluatePlayer finds out about a player's abilities. */
@@ -89,11 +72,6 @@ typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
 extern void *SeasonPreviousMonthFinance_Init();
 extern s32 Season_CountTeams();
 void* SeasonMessage_GetQueue(void);
-
-#define N_COLOR(n) (*(s32 *)((n) + 0x148))
-#define N_PAR(n) (*(u8 **)((n) + 0x14C))
-#define N_L(n) (*(u8 **)((n) + 0x150))
-#define N_R(n) (*(u8 **)((n) + 0x154))
 
 extern void *Season_GetCalendar(void);
 #pragma cplusplus on
@@ -128,11 +106,6 @@ _1_649724(void *, Unk54CB10);
 #pragma dont_inline on
 
 #pragma dont_inline reset
-
-#pragma cplusplus on
-typedef void (Obj64A8B8::*Obj64A8B8Fn)();
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 
@@ -213,8 +186,6 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 #pragma function_align 4
 
 #pragma function_align reset
-
-extern s32 lbl_1_data_158288[4][17];
 
 #pragma push
 #pragma dont_inline on
@@ -532,11 +503,6 @@ extern u32 fn_1_107A00(void *, s32, s32);
 
 #pragma dont_inline on
 
-#pragma cplusplus on
-typedef void (Obj65FC00::*Obj65FC00Fn)();
-
-#pragma cplusplus reset
-
 #pragma inline_depth(8)
 #pragma cplusplus on
 static inline s32 vt6601C0(void *p) { return ((V6601C0 *)p)->v3C(); }
@@ -759,11 +725,6 @@ extern void NumberMap_Insert(void *, void *, void *, void *);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#define DEL_66AECC(p) if (p) { delete p; p = 0; }
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
 
 #pragma cplusplus on
 
@@ -945,8 +906,6 @@ extern s32 Season_IsInPeriod(void *, s32, s32);
 
 #pragma use_lmw_stmw reset
 
-#define FN676860_ARG2 s32
-
 #pragma dont_inline on
 
 #pragma cplusplus on
@@ -1090,7 +1049,7 @@ s32 AllStar_GetHostLeague(void *);
 #define MSG(n) ((Q67F580 *)SeasonMessage_GetQueue())->vf08(n, 0)
 #define F68(a, b) ((s32 (*)(void *, s32, s32))Season_IsEventDay)(Season_GetCalendar(), a, b)
 #define FB0(a, b) ((s32 (*)(void *, s32, s32))Season_IsRuleDay)(Season_GetCalendar(), a, b)
-extern const s32 first40F78[16] = { 9, 0x19, 0x14, 6, 3, 0x11, 0x10, 4, 0x1c, 0xb, 0xc, 0x1e, 0xe, 0x16, 0x13, 1 };
+extern const s32 lbl_1_rodata_40F78[16] = { 9, 0x19, 0x14, 6, 3, 0x11, 0x10, 4, 0x1c, 0xb, 0xc, 0x1e, 0xe, 0x16, 0x13, 1 };
 const s32 msgs67F580[13] = { 0xffff, 0x77, 0x79, 0x7a, 0x7b, 0x7c, 0x7f, 0x80, 0x81, 0x84, 0x85, 0x86, 0x87 };
 const Pairs67F580 pairs67F580 = { { { 8, 0x20 }, { 0xa, 0x21 }, { 9, 0x22 }, { 0xb, 0x23 } } };
 const Tri67F580 lbl_1_rodata_41010 = { { { 1, 1, 0x27 }, { 2, 2, 0x27 }, { 3, 3, 0x27 }, { 4, 4, 0x27 }, { 5, 5, 0x27 }, { 6, 1, 0x28 }, { 7, 2, 0x28 }, { 8, 3, 0x28 }, { 9, 4, 0x28 }, { 0xa, 5, 0x28 } } };
@@ -1483,7 +1442,6 @@ s32 SeasonMessages_IsSpecialSeriesOpening(void *arg0, s32 arg1) {
 }
 #pragma cplusplus on
 #pragma cplusplus off
-extern const s32 lbl_1_rodata_40F78[][2];
 extern const s32 lbl_1_rodata_41150[];
 #pragma function_align 4
 /* Queues news for a scheduled rivalry matchup. */
@@ -1505,8 +1463,8 @@ void SeasonMessages_QueueRivalSeriesNews(void) {
 #pragma cplusplus reset
         for (i = 0; i < 8; i++) {
             for (j = 0; j < 2; j++) {
-                if (id == lbl_1_rodata_40F78[i][j]) {
-                    if (SeasonMessages_IsSpecialSeriesOpening((void *)i, lbl_1_rodata_40F78[i][!j]) != 0) {
+                if (id == ((const s32 (*)[2])lbl_1_rodata_40F78)[i][j]) {
+                    if (SeasonMessages_IsSpecialSeriesOpening((void *)i, ((const s32 (*)[2])lbl_1_rodata_40F78)[i][!j]) != 0) {
 #pragma cplusplus on
                         ((VObj655070 *)SeasonMessage_GetQueue())->vf08(lbl_1_rodata_41150[i], 0);
 #pragma cplusplus reset

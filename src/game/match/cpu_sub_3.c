@@ -854,7 +854,4 @@ void *lbl_1_data_61848[18] = {
     (void *)Pane_ClearChanged, (void *)Text_Draw, (void *)Pane_EndClip, (void *)Picture_GetLocalRect, (void *)fn_1_1B7688,
     (void *)LogoText_SetText, (void *)LogoText_Init
 };
-u32 lbl_1_bss_E9C0[4];
-u32 lbl_1_bss_E9B0[4];
-u32 lbl_1_bss_E9A0[4];
 void * lbl_1_bss_E970[12];

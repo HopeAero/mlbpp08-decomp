@@ -50,7 +50,7 @@ void SeasonSaveReader_StartCheck(void *, int);
 
 void SceneList_Add(void *, void *);
 extern void *PlainScreen_Destroy(void *, s32);
-extern u8 lbl_1_bss_1DA28[8];
+extern u8 lbl_1_bss_1DA28;
 extern void *Life_GetTitleEntry(s32);
 extern void Life_AddTitleEntry(void *);
 extern s32 Season_GetMonth(void *);
@@ -98,7 +98,7 @@ s32 Life_HasTitleInYear(s32 arg0, u32 arg1, s32 arg2) {
 int LifeCareerCheck_HasCareer(void);
 /* Tells if there is an MLB Life career saved. */
 int LifeCareerCheck_HasCareer(void) {
-    return lbl_1_bss_1DA28[0];
+    return lbl_1_bss_1DA28;
 }
 
 extern void *lbl_1_data_13C8E8[4];
@@ -127,7 +127,7 @@ extern void *lbl_1_data_13C814[53];
 void *LifeCareerCheck_Create(void *arg0) {
     PlainScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_13C814;
-    lbl_1_bss_1DA28[0] = 0;
+    lbl_1_bss_1DA28 = 0;
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     return arg0;
 }
@@ -165,7 +165,7 @@ void LifeCareerCheck_Build(void *arg0) {
 extern "C" s32 LifeCareerCheck_Update(void *arg0) {
     if (SeasonSaveReader_IsOpen() != 0 && SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
         if (SeasonSaveReader_HasSucceeded(SeasonSaveReader_Get()) != 0) {
-            lbl_1_bss_1DA28[0] = 1;
+            lbl_1_bss_1DA28 = 1;
         }
         if (SeasonSaveLoader_HasPastFile((u8 *)SeasonSaveReader_Get()) == 0) {
             LifePastCheck_SetHasPlayers(0);
@@ -180,7 +180,7 @@ extern "C" s32 LifeCareerCheck_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern u8 lbl_1_bss_1DA29[8];
+extern u8 lbl_1_bss_1DA29;
 void *LifePastFile_Open(void *, s32);
 void *LifePastFile_Get(void);
 void LifePastFile_StartLoad(void *, s32);
@@ -191,13 +191,13 @@ s32 SeasonSaveLoader_HasPastFile(u8 *arg0) {
 
 /* Notes if there are retired players of MLB Life saved. */
 void LifePastCheck_SetHasPlayers(u8 arg0) {
-    lbl_1_bss_1DA29[0] = arg0;
+    lbl_1_bss_1DA29 = arg0;
 }
 
 int LifePastCheck_HasPlayers(void);
 /* Tells if there are retired players of MLB Life saved. */
 int LifePastCheck_HasPlayers(void) {
-    return lbl_1_bss_1DA29[0];
+    return lbl_1_bss_1DA29;
 }
 
 void* LifePastCheck_Create(void* arg0);
@@ -216,7 +216,7 @@ extern void *lbl_1_data_13C740[53];
 void *LifePastCheck_Create(void *arg0) {
     PlainScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_13C740;
-    lbl_1_bss_1DA29[0] = 0;
+    lbl_1_bss_1DA29 = 0;
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     return arg0;
 }
@@ -297,11 +297,11 @@ virtual void vfc0(s32, s32);
 };
 /* Waits for the file of retired players and goes on to the opening movie. */
 extern "C" s32 LifePastCheck_Update(void *arg0) {
-    extern u8 lbl_1_bss_1DA29[];
+    extern u8 lbl_1_bss_1DA29;
     Obj498B0C_ *o = (Obj498B0C_ *)arg0;
     if (LifePastFile_IsOpen() && ((s32 (*)(void *))LifeAlbumLoader_IsDone)(LifePastFile_Get())) {
         if (((s32 (*)(void *))LifeAlbumLoader_HasSucceeded)(LifePastFile_Get())) {
-            lbl_1_bss_1DA29[0] = 1;
+            lbl_1_bss_1DA29 = 1;
         }
         o->vfc0(0x13C, 1);
         return 1;
@@ -535,6 +535,7 @@ const s32 lbl_1_rodata_2DA60[18] = {
     FILE_mylife_common_vit_bar, FILE_mylife_chara_win, FILE_mylife_subinfo, FILE_mylife_main_icon, FILE_env_team_logo,
     FILE_env_team_logo_bg, FILE_env_team_logo_aaa, 0, 0
 };
-u8 lbl_1_bss_1DA28[8];
+u8 lbl_1_bss_1DA29;
+u8 lbl_1_bss_1DA28;
 void * lbl_1_bss_1DA30;
 u32 lbl_1_bss_1DA34;

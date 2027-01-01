@@ -1375,7 +1375,7 @@ void SeasonSetup_LoadDivisionClubs(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline reset
-int SeasonTeamSetupList_AddRow(void *arg0, void *arg1) {
+__attribute__((never_inline)) int SeasonTeamSetupList_AddRow(void *arg0, void *arg1) {
     return SeasonTeamSetupList_AppendRow(arg0, arg1);
 }
 

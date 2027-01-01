@@ -16,10 +16,6 @@ static inline void Copy302304(Dst302304 *dst, const Src302304 *src) {
     dst->c = src->c;
 }
 #pragma cplusplus on
-typedef void (Base302304::*BaseFn302304)();
-typedef void (SeqOwner41D334::*SeqFn41D334)();
-#pragma cplusplus reset
-#pragma cplusplus on
 inline u8 *VObj2F4F00_call20(void *o) { return ((VObj2F4F00 *)o)->v20(); }
 #pragma cplusplus reset
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4f323834;
@@ -34,7 +30,6 @@ public:
     s32 frameCount;
     Cam3232C4Fn update;
 };
-typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
 #pragma cplusplus reset
 typedef struct { s32 a, b, c, d; } __attribute__((aligned(16))) V16A;
@@ -90,33 +85,7 @@ inline void Vec4Set_3190B4(f32 *o, f32 a, f32 b, f32 c, f32 d) {
 }
 #pragma cplusplus reset
 extern s32 RecordedCamera_SetFrame(void *, s32, s32);
-#pragma cplusplus on
-#define VT327B3C_DEFINED
-#pragma cplusplus reset
-extern __declspec(section ".data") u32 lbl_1_bss_11F30;
 
-extern __declspec(section ".data") u32 lbl_1_bss_11F14;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F0C;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EE0;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11EDC;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED8;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11ED4;
-
-extern __declspec(section ".data") u32 lbl_1_bss_11F18;
-extern __declspec(section ".data") u32 lbl_1_bss_11F04[2];
-extern __declspec(section ".data") s32 lbl_1_bss_11F00;
-extern __declspec(section ".data") u32 lbl_1_bss_11EF8[9];
-extern __declspec(section ".data") u32 lbl_1_bss_11EC8[11];
-extern __declspec(section ".data") u32 lbl_1_bss_11F1C;
 #pragma cplusplus on
 #pragma always_inline on
 extern "C" int Traits_Destroy(void *, int);
@@ -229,12 +198,6 @@ static inline s32 Digits2E15DC(s32 x) {
 
 extern s8 *gGameState;
 
-static V16E s_2F1AF4_dst[5] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2F1AF4_src0 = { 0, -1, 1 };
-static V12D s_2F1AF4_src1 = { 0, -1, 1 };
-static V12D s_2F1AF4_src2 = { 0, -1, 1 };
-static V12D s_2F1AF4_src3 = { 0, -1, 1 };
-static V12D s_2F1AF4_src4 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -247,14 +210,6 @@ static V12D s_2F1AF4_src4 = { 0, -1, 1 };
 
 #pragma dont_inline on
 
-static V16E s_2F3554_dst[7];
-static V12D s_2F3554_src0;
-static V12D s_2F3554_src1;
-static V12D s_2F3554_src2;
-static V12D s_2F3554_src3;
-static V12D s_2F3554_src4;
-static V12D s_2F3554_src5;
-static V12D s_2F3554_src6;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -263,14 +218,6 @@ static V12D s_2F3554_src6;
 
 #pragma dont_inline reset
 
-static V16E s_2F391C_dst[7];
-static V12D s_2F391C_src0;
-static V12D s_2F391C_src1;
-static V12D s_2F391C_src2;
-static V12D s_2F391C_src3;
-static V12D s_2F391C_src4;
-static V12D s_2F391C_src5;
-static V12D s_2F391C_src6;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -303,26 +250,12 @@ inline s32 V2F4FCC_call20(void *o) { return ((V2F4FCC *)o)->v20(); }
 
 #pragma dont_inline reset
 
-static V16E s_2F55D8_dst[5] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2F55D8_src0 = { 0, -1, 1 };
-static V12D s_2F55D8_src1 = { 0, -1, 1 };
-static V12D s_2F55D8_src2 = { 0, -1, 1 };
-static V12D s_2F55D8_src3 = { 0, -1, 1 };
-static V12D s_2F55D8_src4 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-static V16E s_2F5974_dst[7] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2F5974_src0 = { 0, -1, 1 };
-static V12D s_2F5974_src1 = { 0, -1, 1 };
-static V12D s_2F5974_src2 = { 0, -1, 1 };
-static V12D s_2F5974_src3 = { 0, -1, 1 };
-static V12D s_2F5974_src4 = { 0, -1, 1 };
-static V12D s_2F5974_src5 = { 0, -1, 1 };
-static V12D s_2F5974_src6 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -336,14 +269,6 @@ static V12D s_2F5974_src6 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw reset
-
-static V16E s_2F63B4_dst[6];
-static V12D s_2F63B4_src0;
-static V12D s_2F63B4_src1;
-static V12D s_2F63B4_src2;
-static V12D s_2F63B4_src3;
-static V12D s_2F63B4_src4;
-static V12D s_2F63B4_src5;
 
 #pragma use_lmw_stmw on
 #pragma pool_data on
@@ -393,46 +318,10 @@ static V12D s_2F63B4_src5;
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
 
-static V16E s_2F82FC_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2F82FC_src0 = { 0, -1, 1 };
-static V12D s_2F82FC_src1 = { 0, -1, 1 };
-static V12D s_2F82FC_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
 
-static V16E s_2F8534_dst[31];
-static V12D s_2F8534_src0;
-static V12D s_2F8534_src1;
-static V12D s_2F8534_src2;
-static V12D s_2F8534_src3;
-static V12D s_2F8534_src4;
-static V12D s_2F8534_src5;
-static V12D s_2F8534_src6;
-static V12D s_2F8534_src7;
-static V12D s_2F8534_src8;
-static V12D s_2F8534_src9;
-static V12D s_2F8534_src10;
-static V12D s_2F8534_src11;
-static V12D s_2F8534_src12;
-static V12D s_2F8534_src13;
-static V12D s_2F8534_src14;
-static V12D s_2F8534_src15;
-static V12D s_2F8534_src16;
-static V12D s_2F8534_src17;
-static V12D s_2F8534_src18;
-static V12D s_2F8534_src19;
-static V12D s_2F8534_src20;
-static V12D s_2F8534_src21;
-static V12D s_2F8534_src22;
-static V12D s_2F8534_src23;
-static V12D s_2F8534_src24;
-static V12D s_2F8534_src25;
-static V12D s_2F8534_src26;
-static V12D s_2F8534_src27;
-static V12D s_2F8534_src28;
-static V12D s_2F8534_src29;
-static V12D s_2F8534_src30;
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -485,10 +374,6 @@ extern u8 *gAtBat;
 
 #pragma dont_inline on
 
-static V16E s_2FB630_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2FB630_src0 = { 0, -1, 1 };
-static V12D s_2FB630_src1 = { 0, -1, 1 };
-static V12D s_2FB630_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -533,10 +418,6 @@ static V12D s_2FB630_src2 = { 0, -1, 1 };
 
 #pragma dont_inline reset
 
-static V16E s_2FD8FC_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2FD8FC_src0 = { 0, -1, 1 };
-static V12D s_2FD8FC_src1 = { 0, -1, 1 };
-static V12D s_2FD8FC_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -567,11 +448,6 @@ static V12D s_2FD8FC_src2 = { 0, -1, 1 };
 
 #pragma dont_inline reset
 
-static V16E s_2FFB90_dst[4] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_2FFB90_src0 = { 0, -1, 1 };
-static V12D s_2FFB90_src1 = { 0, -1, 1 };
-static V12D s_2FFB90_src2 = { 0, -1, 1 };
-static V12D s_2FFB90_src3 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -590,27 +466,13 @@ static V12D s_2FFB90_src3 = { 0, -1, 1 };
 
 #pragma dont_inline on
 
-static V16E s_300300_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_300300_src0 = { 0, -1, 1 };
-static V12D s_300300_src1 = { 0, -1, 1 };
-static V12D s_300300_src2 = { 0, -1, 1 };
-
 #pragma pool_data on
 
 #pragma pool_data reset
 
-static V16E s_30046C_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30046C_src0 = { 0, -1, 1 };
-static V12D s_30046C_src1 = { 0, -1, 1 };
-static V12D s_30046C_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
-
-static V16E s_30124C_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30124C_src0 = { 0, -1, 1 };
-static V12D s_30124C_src1 = { 0, -1, 1 };
-static V12D s_30124C_src2 = { 0, -1, 1 };
 
 #pragma pool_data on
 
@@ -645,25 +507,12 @@ static V12D s_30124C_src2 = { 0, -1, 1 };
 #pragma pop
 #pragma cplusplus reset
 
-static V16E s_3023FC_dst[6] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_3023FC_src0 = { 0, -1, 1 };
-static V12D s_3023FC_src1 = { 0, -1, 1 };
-static V12D s_3023FC_src2 = { 0, -1, 1 };
-static V12D s_3023FC_src3 = { 0, -1, 1 };
-static V12D s_3023FC_src4 = { 0, -1, 1 };
-static V12D s_3023FC_src5 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
-static V16E s_302640_dst[5] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_302640_src0 = { 0, -1, 1 };
-static V12D s_302640_src1 = { 0, -1, 1 };
-static V12D s_302640_src2 = { 0, -1, 1 };
-static V12D s_302640_src3 = { 0, -1, 1 };
-static V12D s_302640_src4 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -681,9 +530,6 @@ static V12D s_302640_src4 = { 0, -1, 1 };
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-typedef void (Obj3032BC::*Pmf3032BC)();
-#pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma dont_inline off
@@ -718,10 +564,6 @@ extern "C" {
 
 #pragma use_lmw_stmw reset
 
-static V16E s_304798_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_304798_src0 = { 0, -1, 1 };
-static V12D s_304798_src1 = { 0, -1, 1 };
-static V12D s_304798_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -772,10 +614,6 @@ extern "C" {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
-static V16E s_30742C_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30742C_src0 = { 0, -1, 1 };
-static V12D s_30742C_src1 = { 0, -1, 1 };
-static V12D s_30742C_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
@@ -824,20 +662,10 @@ extern "C" {
 #pragma pop
 #pragma cplusplus reset
 
-static V16E s_30AFE0_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30AFE0_src0 = { 0, -1, 1 };
-static V12D s_30AFE0_src1 = { 0, -1, 1 };
-static V12D s_30AFE0_src2 = { 0, -1, 1 };
 #pragma pool_data on
 
 #pragma pool_data reset
 
-static V16E s_30B160_dst[5] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30B160_src0 = { 0, -1, 1 };
-static V12D s_30B160_src1 = { 0, -1, 1 };
-static V12D s_30B160_src2 = { 0, -1, 1 };
-static V12D s_30B160_src3 = { 0, -1, 1 };
-static V12D s_30B160_src4 = { 0, -1, 1 };
 #pragma use_lmw_stmw on
 #pragma pool_data on
 
@@ -849,17 +677,6 @@ static V12D s_30B160_src4 = { 0, -1, 1 };
 
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
-
-#pragma cplusplus on
-typedef void (Base30C208::*BaseFn30C208)();
-struct Step30C208 {
-    BaseFn30C208 fn;
-    const char *name;
-};
-static Step30C208 s_table_30C208[6] = {
-    { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" }, { 0, "" },
-};
-#pragma cplusplus reset
 
 #pragma push
 #pragma cplusplus on
@@ -875,11 +692,6 @@ static Step30C208 s_table_30C208[6] = {
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-
-static V16E s_30C964_dst[3] = { {{0, 0, 0}, 1}, {{0, 0, 0}, 1}, {{0, 0, 0}, 1} };
-static V12D s_30C964_src0 = { 0, -1, 1 };
-static V12D s_30C964_src1 = { 0, -1, 1 };
-static V12D s_30C964_src2 = { 0, -1, 1 };
 
 #pragma pool_data on
 
@@ -916,10 +728,6 @@ static V12D s_30C964_src2 = { 0, -1, 1 };
 
 #pragma use_lmw_stmw reset
 
-
-
-
-
 static inline u32 IsSortSlotUsed(const SortSlot *slot) {
     return slot->unk0 != 0 && slot->info != 0;
 }
@@ -943,10 +751,6 @@ static inline void CopySortEntry(SortEntry *dst, const SortEntry *src) {
 
 #pragma push
 #pragma dont_inline off
-
-
-
-
 
 static inline u32 IsUsed314B64(const Slot314B64 *slot) {
     return slot->unk0 != 0 && slot->info != 0;
