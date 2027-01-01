@@ -26,22 +26,22 @@ Versión compatible:
 ## Progreso
 
 <!-- progress -->
-Actualizado: 2026-12-31 03:09
+Actualizado: 2027-01-01 14:40
 
 | Parte | Qué es | Funciones | Código | Progreso |
 | --- | --- | ---: | ---: | --- |
 | Juego | código propio del juego (`ovl_main.rel`) | 42.887 / 42.887 | 100,00 % | `████████████████████` |
 | Motor | gráficos, sonido y archivos (`main.dol`) | 1.988 / 1.988 | 100,00 % | `████████████████████` |
-| Bibliotecas | SDK de Nintendo, Menú HOME y compilador | 2.940 / 2.940 | 100,00 % | `████████████████████` |
-| **Total en C** |  | 47.815 / 47.815 | 100,00 % | `████████████████████` |
+| Bibliotecas | SDK de Nintendo, Menú HOME y compilador | 2.941 / 2.941 | 100,00 % | `████████████████████` |
+| **Total en C** |  | 47.816 / 47.816 | 100,00 % | `████████████████████` |
 | Ensamblador | funciones que el original ya tenía en ensamblador | 137 / 137 | 100,00 % | `████████████████████` |
-| Datos | tablas, textos y variables, en bytes | 4.001.916 / 4.007.104 | 99,87 % | `███████████████████░` |
+| Datos | tablas, textos y variables, en bytes | 4.007.104 / 4.007.104 | 100,00 % | `████████████████████` |
 <!-- /progress -->
 
 - **Hecha** quiere decir que el código compila exactamente a las instrucciones del original, comprobado función por función.
 - El **ensamblador** va aparte: son funciones que ya estaban escritas así, y no suman en el total en C.
-- Los **datos** son las tablas, los textos y las variables de cada archivo, escritos en C con sus valores. Lo que falta son registros
-  de clases del Menú HOME que el enlazador original quitó: nuestro compilador los escribe y objdiff cuenta la diferencia.
+- Los **datos** son las tablas, los textos y las variables de cada archivo, escritos en C con sus valores. Los
+  ejecutables hechos con este código tienen el SHA-1 de los originales, así que todos son iguales.
 - Las imágenes y la fuente no están en el repositorio: la compilación las saca de tu copia del juego (`extract:` en
   `config/RL8E54/config.yml`).
 - Veintiuna funciones coinciden, pero tienen alguna parte supuesta. Llevan el comentario `FAKEMATCH` y están en

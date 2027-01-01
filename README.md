@@ -26,22 +26,22 @@ Supported versions:
 ## Progress
 
 <!-- progress -->
-Updated: 2026-12-31 03:09
+Updated: 2027-01-01 14:40
 
 | Part | What it is | Functions | Code | Progress |
 | --- | --- | ---: | ---: | --- |
 | Game | the game's own code (`ovl_main.rel`) | 42,887 / 42,887 | 100.00% | `████████████████████` |
 | Engine | graphics, sound and files (`main.dol`) | 1,988 / 1,988 | 100.00% | `████████████████████` |
-| Libraries | Nintendo SDK, HOME Menu and compiler | 2,940 / 2,940 | 100.00% | `████████████████████` |
-| **Total in C** |  | 47,815 / 47,815 | 100.00% | `████████████████████` |
+| Libraries | Nintendo SDK, HOME Menu and compiler | 2,941 / 2,941 | 100.00% | `████████████████████` |
+| **Total in C** |  | 47,816 / 47,816 | 100.00% | `████████████████████` |
 | Assembly | functions that were already assembly in the original | 137 / 137 | 100.00% | `████████████████████` |
-| Data | tables, texts and variables, in bytes | 4,001,916 / 4,007,104 | 99.87% | `███████████████████░` |
+| Data | tables, texts and variables, in bytes | 4,007,104 / 4,007,104 | 100.00% | `████████████████████` |
 <!-- /progress -->
 
 - **Done** means that the code compiles to exactly the instructions of the original, checked function by function.
 - **Assembly** is counted apart: those functions were already written that way, and they are not part of the total in C.
-- **Data** are the tables, texts and variables of every file, written in C with their values. What is missing are records of
-  classes of the HOME Menu that the original linker dropped: our compiler writes them and objdiff counts the difference.
+- **Data** are the tables, texts and variables of every file, written in C with their values. The
+  executables made from this source have the SHA-1 of the originals, so all of them are equal.
 - The pictures and the font are not in the repository: the build takes them out of your copy of the game (`extract:` in
   `config/RL8E54/config.yml`).
 - Twenty-one functions match but have some part that is a guess. They carry the comment `FAKEMATCH` and are listed in

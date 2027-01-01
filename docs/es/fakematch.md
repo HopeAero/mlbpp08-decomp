@@ -38,6 +38,16 @@ eso es lo que prueba que estaban ahí. Sus cuerpos son una suposición.
 | `Unused_80056074` | `src/engine/math/math_2.c` | Que pasaba números con signo a las dos escalas de sus vecinas. |
 | `AXFXReverbHiExpGetMemSize` | `src/libs/RVL_SDK/axfx/AXFXReverbHiExp.c` | El nombre es del SDK; las constantes de su cuerpo son del juego. |
 
+Cuatro **datos** están en el original sin que nada del código que queda los lea. Su sitio y sus bytes están probados; para qué
+eran, y cómo los escribió el original, no se sabe.
+
+| Dato | Archivo |
+| --- | --- |
+| El número 50 entre las constantes de las dos bandas, escrito aquí como `ColorOf::unusedHalf` | `src/game/season/ui/finance_graph_2.c` |
+| Los 32 bytes de después de la reserva de estados, `lbl_1_bss_20410` | `src/game/season/condition_pool_init.c` |
+| Algo pequeño, `lbl_1_bss_13540` | `src/game/match/field/cpu_field.c` |
+| Cuatro bytes, `lbl_1_bss_13550` | `src/game/match/field/play_scene.c` |
+
 En `src/libs/RVL_SDK/os/OSNet.c` una función interna está escrita dos veces, con y sin la comprobación del puntero; en el SDK hay una.
 
 `fn_1_` es el código del juego (`ovl_main.rel`); `fn_8…`, el ejecutable principal (`main.dol`).
