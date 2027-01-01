@@ -81,6 +81,7 @@ struct V69A55C { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 #pragma cplusplus reset
 
 void *PostMatchIncome_InitBreakdown(void *arg0);
+void * gPostMatchIncomeBreakdown[2];
 /* Creates the earnings breakdown when it is needed. */
 void *PostMatchIncome_GetOrCreateBreakdown(void) {
     if (gPostMatchIncomeBreakdown[0] == NULL) {
@@ -357,6 +358,7 @@ void FinanceDisplay_ShowYearlyReports(u8 *arg0, s32 arg1) {
     }
 }
 
+void * gSeasonMatchBonusManager[2];
 /* Creates the shared match bonus manager as season mode starts. */
 void *SeasonMatchBonusManager_Create(void) {
     if (gSeasonMatchBonusManager[0] == NULL) {
@@ -636,6 +638,7 @@ s32 Finance_CalcYearProfit(void *arg0) {
 
 extern void *gPostMatchIncomeContext[];
 
+void * gPostMatchIncomeContext[1];
 /* Prepares the calculator for match earnings. */
 void *PostMatchIncome_CreateCalculationContext(void) {
     if (gPostMatchIncomeContext[0] == NULL) {
@@ -699,13 +702,13 @@ __declspec(section ".rodata") s32 gBalanceTierThresholds[4] = { 0, 0, 0x30d40, 0
 
 #pragma use_lmw_stmw on
 
-void * gPostMatchIncomeBreakdown[2];
+extern void * gPostMatchIncomeBreakdown[2];
 extern void * gSeasonMatchBonusManager[2];
 extern void * gPostMatchIncomeContext[1];
 extern void * gSeasonMatchBonusManager[2];
 extern void * gPostMatchIncomeContext[1];
-void * gSeasonMatchBonusManager[2];
-void * gPostMatchIncomeContext[1];
+extern void * gSeasonMatchBonusManager[2];
+extern void * gPostMatchIncomeContext[1];
 
 #pragma dont_inline on
 #pragma dont_inline reset
@@ -824,3 +827,8 @@ void *lbl_1_data_15F828[40] = {
 #pragma cplusplus reset
 
 #pragma dont_inline reset
+
+/* The compiler places these in the opposite order. */
+
+
+

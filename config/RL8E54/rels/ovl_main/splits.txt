@@ -277,7 +277,7 @@ game/save/save_block_2.c:
 game/save/save_block_3.c:
 	.text       start:0x0005F5A0 end:0x000622AC
 	.data       start:0x000065C8 end:0x00006B68
-	.bss        start:0x00007310 end:0x00007330
+	.bss        start:0x00007310 end:0x00007330 align:16
 
 game/save/save_port.c:
 	.text       start:0x000622AC end:0x00063630
@@ -402,7 +402,7 @@ game/match/hud/batter_panel.c:
 	.text       start:0x0008ACB4 end:0x0008CAA0
 	.rodata     start:0x00005200 end:0x00005228
 	.data       start:0x00009510 end:0x00009538
-	.bss        start:0x000078A0 end:0x000078A8
+	.bss        start:0x000078A0 end:0x000078A8 align:16
 
 game/match/hud/batter_panel_2.c:
 	.text       start:0x0008CAA0 end:0x0008D6DC
@@ -961,7 +961,7 @@ game/anim/anim.c:
 game/anim/skeleton.c:
 	.text       start:0x001756E0 end:0x0017585C
 	.ctors      start:0x00000074 end:0x00000078
-	.bss        start:0x00008DC0 end:0x00008EF0
+	.bss        start:0x00008DC0 end:0x00008EF0 align:16
 
 game/model/model_set.c:
 	.text       start:0x0017585C end:0x00176130
@@ -988,7 +988,7 @@ game/model/model_files.c:
 	.text       start:0x0017A3F4 end:0x0017B1A0
 	.rodata     start:0x00012FF0 end:0x00013140
 	.data       start:0x00026D90 end:0x0003AA30
-	.bss        start:0x000090E0 end:0x000090F0
+	.bss        start:0x000090E0 end:0x000090F0 align:16
 
 game/model/plate_group.c:
 	.text       start:0x0017B1A0 end:0x00181F4C
@@ -3426,7 +3426,7 @@ game/menu/head_to_head_menu.c:
 	.text       start:0x0054E640 end:0x0055065C
 	.rodata     start:0x00037198 end:0x000371D0
 	.data       start:0x00146AB0 end:0x00146C88
-	.bss        start:0x0001E9F0 end:0x0001EA00
+	.bss        start:0x0001E9F0 end:0x0001EA00 align:16
 
 game/menu/head_to_head_menu_init.c:
 	.text       start:0x0055065C end:0x00550678
@@ -3659,7 +3659,7 @@ game/season/ui/player_ranking_list.c:
 	.ctors      start:0x00000168 end:0x0000016C
 	.rodata     start:0x0003BD88 end:0x0003BE00
 	.data       start:0x0014C5B8 end:0x0014C788
-	.bss        start:0x0001EB10 end:0x0001EB90
+	.bss        start:0x0001EB10 end:0x0001EB90 align:16
 
 game/season/player_search.c:
 	.text       start:0x0058801C end:0x0058A7FC
@@ -4870,7 +4870,7 @@ game/stadium/comerica_park.c:
 	.text       start:0x006FB3C8 end:0x006FBED0
 	.rodata     start:0x00045598 end:0x000455D0
 	.data       start:0x00165768 end:0x001658F0
-	.bss        start:0x00025710 end:0x00025730
+	.bss        start:0x00025710 end:0x00025730 align:16
 
 game/stadium/fountains.c:
 	.text       start:0x006FBED0 end:0x006FC2AC
@@ -4955,7 +4955,7 @@ game/stadium/citizens_bank_park.c:
 	.text       start:0x00705924 end:0x0070640C
 	.rodata     start:0x00045BF0 end:0x00045C38
 	.data       start:0x00166B40 end:0x00166CC0
-	.bss        start:0x00025760 end:0x00025780
+	.bss        start:0x00025760 end:0x00025780 align:16
 
 game/stadium/rain.c:
 	.text       start:0x0070640C end:0x00707248
@@ -5136,7 +5136,7 @@ game/match/celebration_cast_2.c:
 
 game/match/camera_planes.c:
 	.text       start:0x007556B4 end:0x00755F3C
-	.rodata     start:0x00048280 end:0x00048348
+	.rodata     start:0x00048280 end:0x00048348 align:16
 
 game/menu/rules_menu.c:
 	.text       start:0x00755F3C end:0x0075834C

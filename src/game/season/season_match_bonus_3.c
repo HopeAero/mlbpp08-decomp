@@ -280,6 +280,7 @@ extern "C" void OptionsRow_Build(void *p) {
     (*(F7D0V **)(arg0 + 0x100))->v2(0);
 }
 #pragma pool_data reset
+u8 lbl_1_bss_22B30[16];
 /* Tells a row of OPTIONS which option it shows and its value. */
 extern "C" void OptionRow_SetOption(void *arg0, int arg1, void *arg2, int arg3) {
     OptionRow *row = (OptionRow *)arg0;
@@ -428,6 +429,7 @@ static OptionValue *sSets69FBEC[26] = {
 /* How many values each kind of row has. */
 s32 lbl_1_data_15FD30[26] = { 5, 2, 2, 2, 2, 7, 7, 3, 2, 2, 2, 4, 2, 11, 11, 2, 2, 3, 2, 4, 2, 2, 3, 4, 3, 3 };
 static s32 sColors69FBEC[7] = { 0x40095980, 0x40117AE0, 0x40117D00, 0x40117F20, 0x40118140, 0x40118360, 0x40118580 };
+u8 lbl_1_bss_22B40[16];
 /* Refreshes the row's graphics for the current option and control type. */
 extern "C" void OptionsRow_RefreshArtwork(void *arg0) {
     OptionRow *row = (OptionRow *)arg0;
@@ -481,5 +483,9 @@ void *lbl_1_data_15FDB4[33] = {
 extern u8 lbl_1_bss_22B30[16];
 extern u8 lbl_1_bss_22B40[16];
 
-u8 lbl_1_bss_22B30[16];
-u8 lbl_1_bss_22B40[16];
+extern u8 lbl_1_bss_22B30[16];
+extern u8 lbl_1_bss_22B40[16];
+
+/* The compiler places these in the opposite order. */
+
+

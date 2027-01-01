@@ -576,6 +576,7 @@ Pmf12 lbl_1_data_1220F4 = { 0, -1, (void (*)())LeagueMatchState_RunField };
 Pmf12 lbl_1_data_122100 = { 0, -1, (void (*)())LeagueMatchState_RunQuickPlay };
 Pmf12 lbl_1_data_12210C = { 0, -1, (void (*)())fn_1_3016C4 };
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F80;
 /* Runs the own states of a League match. */
 void LeagueMatchState_RunStates(void *self) {
     u8 *arg0 = (u8 *)self;
@@ -633,6 +634,7 @@ Pmf12 lbl_1_data_1221C0 = { 0, -1, (void (*)())LeagueMatchState_RunIntro };
 Pmf12 lbl_1_data_1221CC = { 0, -1, (void (*)())LeagueMatchState_RunPlay };
 extern "C" s8 lbl_1_bss_11F81;
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F81;
 /* Runs a League match while it is seen in the field. */
 extern "C" void LeagueMatchState_RunField(u8 *arg0) {
     if (lbl_1_bss_11F81 == 0) {
@@ -700,6 +702,7 @@ Pmf12 lbl_1_data_122324 = { 0, -1, (void (*)())LeagueMatchState_WaitLastFiles };
 Pmf12 lbl_1_data_122330 = { 0, -1, (void (*)())fn_1_3002BC };
 extern s8 lbl_1_bss_11F82;
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F82;
 /* Loads what the field of a League match needs, step by step. */
 void LeagueMatchState_RunLoad(u8 *arg0) {
     if (lbl_1_bss_11F82 == 0) {
@@ -841,6 +844,7 @@ Pmf12 lbl_1_data_122378 = { 0, -1, (void (*)())LeagueMatchState_StartFaces };
 Pmf12 lbl_1_data_122384 = { 0, -1, (void (*)())LeagueMatchState_WaitFaces };
 Pmf12 lbl_1_data_122390 = { 0, -1, (void (*)())fn_1_300468 };
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F83;
 /* Loads the heads of everybody in a League match and marks it as being played. */
 void LeagueMatchState_RunFaces(u8 *arg0) {
     if (lbl_1_bss_11F83 == 0) {
@@ -896,6 +900,7 @@ Pmf12 lbl_1_data_1223D8 = { 0, -1, (void (*)())LeagueMatchState_StartIntro };
 Pmf12 lbl_1_data_1223E4 = { 0, -1, (void (*)())LeagueMatchState_WaitIntro };
 Pmf12 lbl_1_data_1223F0 = { 0, -1, (void (*)())fn_1_3005C0 };
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F84;
 /* Runs the scene that opens a League match. */
 void LeagueMatchState_RunIntro(u8 *arg0) {
     if (lbl_1_bss_11F84 == 0) {
@@ -999,6 +1004,7 @@ Pmf12 lbl_1_data_122668 = { 0, -1, (void (*)())LeagueMatchState_StartReplay };
 Pmf12 lbl_1_data_122674 = { 0, -1, (void (*)())LeagueMatchState_WaitReplay };
 extern s8 lbl_1_bss_11F85;
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F85;
 /* Runs the game of a League match: at-bats, change of sides, pause and end. */
 void LeagueMatchState_RunPlay(u8 *arg0) {
     if (lbl_1_bss_11F85 == 0) {
@@ -1309,6 +1315,7 @@ Pmf12 lbl_1_data_1227CC = { 0, -1, (void (*)())LeagueMatchState_WaitScreen };
 Pmf12 lbl_1_data_1227D8 = { 0, -1, (void (*)())fn_1_3016C0 };
 extern s8 lbl_1_bss_11F86;
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F86;
 /* Runs a League match while it is in quick play. */
 void LeagueMatchState_RunQuickPlay(u8 *arg0) {
     if (lbl_1_bss_11F86 == 0) {
@@ -1366,6 +1373,7 @@ Pmf12 lbl_1_data_122820 = { 0, -1, (void (*)())LeagueMatchState_StartQuickPlayLo
 Pmf12 lbl_1_data_12282C = { 0, -1, (void (*)())LeagueMatchState_WaitQuickPlayLoad };
 Pmf12 lbl_1_data_122838 = { 0, -1, (void (*)())fn_1_3013CC };
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_11F87;
 /* Loads the quick play screen and marks a League match as being played. */
 void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
     if (lbl_1_bss_11F87 == 0) {
@@ -1611,11 +1619,21 @@ void *lbl_1_data_122848[10] = {
     (void *)LeagueMatchState_Update, (void *)LeagueMatchState_Release, (void *)LeagueMatchState_Init,
     (void *)fn_1_2F0CA4, (void *)MatchState_ChooseAfterMatch
 };
-s8 lbl_1_bss_11F80;
-s8 lbl_1_bss_11F81;
-s8 lbl_1_bss_11F82;
-s8 lbl_1_bss_11F83;
-s8 lbl_1_bss_11F84;
-s8 lbl_1_bss_11F85;
-s8 lbl_1_bss_11F86;
-s8 lbl_1_bss_11F87;
+extern s8 lbl_1_bss_11F80;
+extern s8 lbl_1_bss_11F81;
+extern s8 lbl_1_bss_11F82;
+extern s8 lbl_1_bss_11F83;
+extern s8 lbl_1_bss_11F84;
+extern s8 lbl_1_bss_11F85;
+extern s8 lbl_1_bss_11F86;
+extern s8 lbl_1_bss_11F87;
+
+/* The compiler places these in the opposite order. */
+
+
+
+
+
+
+
+

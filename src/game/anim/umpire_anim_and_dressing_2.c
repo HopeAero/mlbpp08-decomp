@@ -926,6 +926,7 @@ Col149DA4 Math_BlendColor(void *self, u8 *c1, s32 start, u8 *c2, s32 cur, s32 en
 
 void* PieceLoader_Get(void);
 extern void* gPieceLoader[];
+void * gPieceLoader[1];
 /* Gives the loader of the faces and uniforms of the characters on screen. */
 void* PieceLoader_Get(void) { return gPieceLoader[0]; }
 
@@ -1105,6 +1106,7 @@ void* PieceLoader_Destroy(Obj14A1A8* arg0, s32 arg1) {
     return arg0;
 }
 
+s8 lbl_1_bss_8384;
 /* Runs the current step of the loader of faces and uniforms. */
 void PieceLoader_RunStep(Unk14A2A0 *arg0) {
     SeqStepSt *fn;
@@ -1874,5 +1876,5 @@ extern s8 lbl_1_bss_8384;
 extern void * gPieceLoader[1];
 extern void * gUniformPainter[2];
 
-s8 lbl_1_bss_8384;
-void * gPieceLoader[1];
+
+

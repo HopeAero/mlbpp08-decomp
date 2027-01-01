@@ -574,6 +574,7 @@ extern void *gSuccessMatchTask[];
 void *SuccessMatchTask_Create(void *arg0);
 #pragma cplusplus on
 
+void * gSuccessMatchTask[1];
 extern "C" void *SuccessMatchTask_Open(void *arg0, void *arg1, s32 arg2)
 {
     if (gSuccessMatchTask[0] == 0) {
@@ -664,6 +665,7 @@ Pmf12 lbl_1_data_16AB60 = { 0, -1, (void (*)())fn_1_774284 };
 Pmf12 lbl_1_data_16AB6C = { 0, -1, (void (*)())SuccessMatchTask_StepReturn };
 Pmf12 lbl_1_data_16AB78 = { 0, -1, (void (*)())fn_1_7743C8 };
 #pragma use_lmw_stmw on
+s8 lbl_1_bss_25A3C;
 void SuccessMatchTask_RunSteps(u8 *arg0) {
     if (lbl_1_bss_25A3C == 0) {
         lbl_1_data_16AAC0[0].v = lbl_1_data_16AB30;
@@ -713,6 +715,7 @@ Pmf12 lbl_1_data_16ABB0 = { 0, -1, (void (*)())SuccessMatchTask_OpenPreMatchMenu
 Pmf12 lbl_1_data_16ABBC = { 0, -1, (void (*)())fn_1_773FB8 };
 extern "C" s8 lbl_1_bss_25A3D;
 #pragma use_lmw_stmw off
+s8 lbl_1_bss_25A3D;
 extern "C" void SuccessMatchTask_StepPreMatchMenu(u8 *arg0) {
     if (lbl_1_bss_25A3D == 0) {
         lbl_1_data_16AB90[0].v = lbl_1_data_16ABB0;
@@ -745,6 +748,7 @@ Pmf12 lbl_1_data_16AC14 = { 0, -1, (void (*)())SuccessMatchTask_WaitMatch };
 Pmf12 lbl_1_data_16AC20 = { 0, -1, (void (*)())fn_1_77411C };
 extern "C" s8 lbl_1_bss_25A3E;
 #pragma use_lmw_stmw off
+s8 lbl_1_bss_25A3E;
 extern "C" void SuccessMatchTask_StepMatch(u8 *arg0) {
     if (lbl_1_bss_25A3E == 0) {
         lbl_1_data_16ABD8[0].v = lbl_1_data_16AC08;
@@ -795,6 +799,7 @@ Pmf12 lbl_1_data_16AC80 = { 0, -1, (void (*)())fn_1_774280 };
 #pragma use_lmw_stmw off
 #pragma scheduling on
 #pragma use_lmw_stmw off
+s8 lbl_1_bss_25A3F;
 void SuccessMatchTask_StepPractice(u8 *arg0) {
     if (lbl_1_bss_25A3F == 0) {
         lbl_1_data_16AC38[0].v = lbl_1_data_16AC68;
@@ -846,6 +851,7 @@ Pmf12 lbl_1_data_16ACD4 = { 0, -1, (void (*)())fn_1_774370 };
 Pmf12 lbl_1_data_16ACE0 = { 0, -1, (void (*)())fn_1_774378 };
 extern "C" s8 lbl_1_bss_25A40;
 #pragma use_lmw_stmw off
+s8 lbl_1_bss_25A40;
 extern "C" void fn_1_774284(u8 *arg0) {
     if (lbl_1_bss_25A40 == 0) {
         lbl_1_data_16AC98[0].v = lbl_1_data_16ACC8;
@@ -1019,10 +1025,18 @@ void *lbl_1_data_16ACF0[8] = {
     0, 0, (void *)SuccessMatchTask_Destroy, (void *)UpdateTask_TryCast, (void *)UpdateTask_OnMessage, (void *)SuccessMatchTask_Update, (void *)fn_1_773CF8,
     (void *)SuccessMatchTask_Init
 };
-void * gSuccessMatchTask[1];
-s8 lbl_1_bss_25A3C;
-s8 lbl_1_bss_25A3D;
-s8 lbl_1_bss_25A3E;
-s8 lbl_1_bss_25A3F;
-s8 lbl_1_bss_25A40;
+extern void * gSuccessMatchTask[1];
+extern s8 lbl_1_bss_25A3C;
+extern s8 lbl_1_bss_25A3D;
+extern s8 lbl_1_bss_25A3E;
+extern s8 lbl_1_bss_25A3F;
+extern s8 lbl_1_bss_25A40;
 u8 lbl_1_bss_25A41[7];
+
+/* The compiler places these in the opposite order. */
+
+
+
+
+
+

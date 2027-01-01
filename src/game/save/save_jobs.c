@@ -5275,6 +5275,7 @@ extern void *MainSaveBlock_Create(void *);
 extern void *MainSaveBlock_Destroy(void *, s32);
 extern ScreenCallback lbl_1_data_8428[];
 extern void *lbl_1_bss_7380[2];
+void * lbl_1_bss_7380[2];
 void *MainSavePort_Create(void *arg0, void *arg1) {
     NandSavePort_Create(arg0, arg1);
     *(void **)arg0 = ((u8 *)lbl_1_data_8428);
@@ -5480,6 +5481,7 @@ void* MainSavePort_GetBlock(u8* arg0) { return arg0 + 0x280; }
 extern s32 lbl_1_bss_7388[2];
 extern void *MainSavePort_Destroy(void*, int);
 #pragma dont_inline on
+s32 lbl_1_bss_7388[2];
 void* BootSavePort_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7388[0] = 0;
@@ -5563,6 +5565,7 @@ s32 BootSavePort_UpdateHomeMenu(void *arg0) {
 }
 
 extern s32 lbl_1_bss_7390[2];
+s32 lbl_1_bss_7390[2];
 void* MenuSavePort_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7390[0] = 0;
@@ -5627,6 +5630,7 @@ void MenuSavePort_StartRequestJob(void *arg0) {
 }
 
 extern s32 lbl_1_bss_7398[2];
+s32 lbl_1_bss_7398[2];
 void* PastSavePort_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7398[0] = 0;
@@ -5695,6 +5699,7 @@ void PastSavePort_StartRequestJob(void *arg0) {
 }
 
 extern s32 lbl_1_bss_73A0[2];
+s32 lbl_1_bss_73A0[2];
 void* SuccessSavePort_Destroy(void* arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_73A0[0] = 0;
@@ -5795,6 +5800,7 @@ other:
 extern void *SlotSaveBlock_Destroy(void *, s32);
 extern void *lbl_1_bss_73A8[2];
 extern void *SlotSavePort_Destroy(void*, int);
+void * lbl_1_bss_73A8[2];
 void *SlotSavePort_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_73A8[0] = 0;
@@ -5999,6 +6005,7 @@ void* SlotSavePort_GetFileBlock(u8* arg0) { return arg0 + 0x280; }
 void* SlotSavePort_GetBlock(u8* arg0) { return arg0 + 0x280; }
 
 #pragma cplusplus on
+s32 lbl_1_bss_73B0[2];
 extern "C" void *RemoteSavePort_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_8708;
@@ -6591,14 +6598,15 @@ static inline void copyRow70374(Row70374 *to, const Row70374 *from) {
     to->p = from->p; to->q = from->q; to->r = from->r; to->s = from->s; to->t = from->t;
     to->u = from->u; to->v = from->v; to->w = from->w; to->x = from->x; to->y = from->y;
 }
-void * lbl_1_bss_7380[2];
-s32 lbl_1_bss_7388[2];
-s32 lbl_1_bss_7390[2];
-s32 lbl_1_bss_7398[2];
-s32 lbl_1_bss_73A0[2];
-void * lbl_1_bss_73A8[2];
-s32 lbl_1_bss_73B0[2];
+
+
+
+
+
+
+
 Save70374 lbl_1_bss_73B8;
+
 
 u8 *PracticeOptions_Pack(void) {
     extern u8 *Match_GetPracticeSettings();

@@ -944,6 +944,7 @@ V12D lbl_1_data_1242F0 = { 0, -1, (s32)SuccessMatchState_RunSetup };
 V12D lbl_1_data_1242FC = { 0, -1, (s32)SuccessMatchState_RunField };
 V12D lbl_1_data_124308 = { 0, -1, (s32)SuccessMatchState_RunQuickPlay };
 V12D lbl_1_data_124314 = { 0, -1, (s32)fn_1_30B9C8 };
+s8 lbl_1_bss_11FB8;
 /* Runs the own states of a Success match. */
 void SuccessMatchState_RunStates(void *arg0) {
     if (!lbl_1_bss_11FB8) {
@@ -985,6 +986,7 @@ V12D lbl_1_data_124394 = { 0, -1, (s32)SuccessMatchState_WaitBallpark };
 V12D lbl_1_data_1243A0 = { 0, -1, (s32)SuccessMatchState_RequestEmblems };
 V12D lbl_1_data_1243AC = { 0, -1, (s32)SuccessMatchState_WaitEmblems };
 V12D lbl_1_data_1243B8 = { 0, -1, (s32)SuccessMatchState_ChooseStart };
+s8 lbl_1_bss_11FB9;
 /* Runs the preparation of a Success match before choosing between the field and quick play. */
 void SuccessMatchState_RunSetup(u8 *arg0) {
     if (!lbl_1_bss_11FB9) {
@@ -1095,6 +1097,7 @@ V12D lbl_1_data_124458 = { 0, -1, (s32)SuccessMatchState_PrepareMatch };
 V12D lbl_1_data_124464 = { 0, -1, (s32)SuccessMatchState_RunFaces };
 V12D lbl_1_data_124470 = { 0, -1, (s32)SuccessMatchState_RunIntro };
 V12D lbl_1_data_12447C = { 0, -1, (s32)SuccessMatchState_RunPlay };
+s8 lbl_1_bss_11FBA;
 /* Runs a Success match while it is seen in the field. */
 void SuccessMatchState_RunField(u8 *arg0) {
     if (!lbl_1_bss_11FBA) {
@@ -1172,6 +1175,7 @@ V12D lbl_1_data_12457C = { 0, -1, (s32)SuccessMatchState_WaitCutIns };
 V12D lbl_1_data_124588 = { 0, -1, (s32)SuccessMatchState_RequestLastFiles };
 V12D lbl_1_data_124594 = { 0, -1, (s32)SuccessMatchState_WaitLastFiles };
 V12D lbl_1_data_1245A0 = { 0, -1, (s32)fn_1_30A040 };
+s8 lbl_1_bss_11FBB;
 /* Loads what the field of a Success match needs, step by step. */
 void SuccessMatchState_RunLoad(u8 *arg0) {
     if (!lbl_1_bss_11FBB) {
@@ -1300,6 +1304,7 @@ Step_30A084 lbl_1_data_1245B8[3] = {
 V12D lbl_1_data_1245E8 = { 0, -1, (s32)SuccessMatchState_StartFaces };
 V12D lbl_1_data_1245F4 = { 0, -1, (s32)SuccessMatchState_WaitFaces };
 V12D lbl_1_data_124600 = { 0, -1, (s32)fn_1_30A258 };
+s8 lbl_1_bss_11FBC;
 /* Loads the heads of everybody in a Success match and marks it as being played. */
 void SuccessMatchState_RunFaces(u8 *arg0) {
     if (!lbl_1_bss_11FBC) {
@@ -1372,6 +1377,7 @@ Step_30A25C lbl_1_data_124618[3] = {
 V12D lbl_1_data_124648 = { 0, -1, (s32)SuccessMatchState_StartIntro };
 V12D lbl_1_data_124654 = { 0, -1, (s32)SuccessMatchState_WaitIntro };
 V12D lbl_1_data_124660 = { 0, -1, (s32)fn_1_30A3B0 };
+s8 lbl_1_bss_11FBD;
 /* Runs the scene that opens a Success match. */
 void SuccessMatchState_RunIntro(u8 *arg0) {
     if (!lbl_1_bss_11FBD) {
@@ -1489,6 +1495,7 @@ V12D lbl_1_data_124880 = { 0, -1, (s32)SuccessMatchState_WaitPause };
 V12D lbl_1_data_12488C = { 0, -1, (s32)SuccessMatchState_StartHandOver };
 V12D lbl_1_data_124898 = { 0, -1, (s32)SuccessMatchState_WaitHandOver };
 V12D lbl_1_data_1248A4 = { 0, -1, (s32)SuccessMatchState_GoToQuickPlay };
+s8 lbl_1_bss_11FBE;
 /* Runs the game of a Success match: at-bats, change of sides, pause and end. */
 void SuccessMatchState_RunPlay(u8 *arg0) {
     if (!lbl_1_bss_11FBE) {
@@ -1809,6 +1816,7 @@ V12D lbl_1_data_124A00 = { 0, -1, (s32)SuccessMatchState_EnterField };
 V12D lbl_1_data_124A0C = { 0, -1, (s32)SuccessMatchState_LeaveQuickPlay };
 V12D lbl_1_data_124A18 = { 0, -1, (s32)SuccessMatchState_WaitScreen };
 V12D lbl_1_data_124A24 = { 0, -1, (s32)fn_1_30B9C4 };
+s8 lbl_1_bss_11FBF;
 /* Runs a Success match while it is in quick play. */
 void SuccessMatchState_RunQuickPlay(u8 *arg0) {
     if (!lbl_1_bss_11FBF) {
@@ -1872,6 +1880,7 @@ Step_30AFE0 lbl_1_data_124A40[3] = {
 V12D lbl_1_data_124A70 = { 0, -1, (s32)SuccessMatchState_StartQuickPlayLoad };
 V12D lbl_1_data_124A7C = { 0, -1, (s32)SuccessMatchState_WaitQuickPlayLoad };
 V12D lbl_1_data_124A88 = { 0, -1, (s32)fn_1_30B15C };
+s8 lbl_1_bss_11FC0;
 /* Loads the quick play screen and marks a Success match as being played. */
 void SuccessMatchState_RunQuickPlayLoad(u8 *arg0) {
     if (!lbl_1_bss_11FC0) {
@@ -1941,6 +1950,7 @@ V12D lbl_1_data_124B04 = { 0, -1, (s32)SuccessMatchState_WaitVersus };
 V12D lbl_1_data_124B10 = { 0, -1, (s32)fn_1_30B354 };
 V12D lbl_1_data_124B1C = { 0, -1, (s32)fn_1_30B35C };
 V12D lbl_1_data_124B28 = { 0, -1, (s32)fn_1_30B364 };
+s8 lbl_1_bss_11FC1;
 /* Runs the screen with the two teams face to face before a Success match. */
 void SuccessMatchState_RunVersus(u8 *arg0) {
     if (!lbl_1_bss_11FC1) {
@@ -2045,6 +2055,7 @@ V12D lbl_1_data_124C24 = { 0, -1, (s32)SuccessMatchState_FinishQuickPlay };
 V12D lbl_1_data_124C30 = { 0, -1, (s32)SuccessMatchState_ShowSituation };
 V12D lbl_1_data_124C3C = { 0, -1, (s32)SuccessMatchState_WaitSituation };
 V12D lbl_1_data_124C48 = { 0, -1, (s32)SuccessMatchState_CloseSituation };
+s8 lbl_1_bss_11FC2;
 /* Runs quick play in Success and what comes after: the end, or a scene and the field. */
 void SuccessMatchState_RunQuickPlayGame(u8 *arg0) {
     if (!lbl_1_bss_11FC2) {
@@ -2356,15 +2367,28 @@ void *lbl_1_data_124C58[10] = {
     (void *)SuccessMatchState_Update, (void *)SuccessMatchState_Release, (void *)SuccessMatchState_Init,
     (void *)SuccessMatchState_GetHudFiles, (void *)MatchState_ChooseAfterMatch
 };
-s8 lbl_1_bss_11FB8;
-s8 lbl_1_bss_11FB9;
-s8 lbl_1_bss_11FBA;
-s8 lbl_1_bss_11FBB;
-s8 lbl_1_bss_11FBC;
-s8 lbl_1_bss_11FBD;
-s8 lbl_1_bss_11FBE;
-s8 lbl_1_bss_11FBF;
-s8 lbl_1_bss_11FC0;
-s8 lbl_1_bss_11FC1;
-s8 lbl_1_bss_11FC2;
+extern s8 lbl_1_bss_11FB8;
+extern s8 lbl_1_bss_11FB9;
+extern s8 lbl_1_bss_11FBA;
+extern s8 lbl_1_bss_11FBB;
+extern s8 lbl_1_bss_11FBC;
+extern s8 lbl_1_bss_11FBD;
+extern s8 lbl_1_bss_11FBE;
+extern s8 lbl_1_bss_11FBF;
+extern s8 lbl_1_bss_11FC0;
+extern s8 lbl_1_bss_11FC1;
+extern s8 lbl_1_bss_11FC2;
 u8 lbl_1_bss_11FC3[5];
+
+/* The compiler places these in the opposite order. */
+
+
+
+
+
+
+
+
+
+
+
