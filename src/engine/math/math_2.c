@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 void Buttons_CreateBase(void **);
-s32 Buttons_DestroyBase(s32, s32);
+s32 Buttons_DestroyBase(sptr, s32);
 s32 Math_AreVec4Equal(void *, void *);
 #ifdef __cplusplus
 }
@@ -152,7 +152,7 @@ void Buttons_CreateBase(void **arg0) {
 }
 #pragma dont_inline reset
 
-s32 Buttons_DestroyBase(s32 arg0, s32 arg1) {
+s32 Buttons_DestroyBase(sptr arg0, s32 arg1) {
     extern u32 gButtonsCurrent;
 
     if (arg0 != 0) {

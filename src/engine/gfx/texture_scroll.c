@@ -235,9 +235,9 @@ static inline void PieceMesh_SetVertexFormat(s32 flags) {
 #pragma use_lmw_stmw on
 void PieceMesh_Draw(PieceMesh *self) {
     extern s32 MeshPiece_GetTexture(void *);
-    extern s32 MeshPiece_GetDisplayList(s32);
-    extern void *DisplayListBuffer_GetReadyList(s32);
-    extern s32 DisplayListBuffer_GetReadySize(s32);
+    extern sptr MeshPiece_GetDisplayList(sptr);
+    extern void *DisplayListBuffer_GetReadyList(sptr);
+    extern s32 DisplayListBuffer_GetReadySize(sptr);
     extern void TexSet_LoadImage(void *, void *, s32);
     extern void GXCallDisplayList(void *, u32);
     if (self->count != 0) {
@@ -466,7 +466,7 @@ void *MeshPiece_Destroy(void *arg0, s32 arg1);
 
 s32 MeshPiece_GetTexture(void *arg0);
 
-s32 MeshPiece_GetDisplayList(s32 arg0);
+sptr MeshPiece_GetDisplayList(sptr arg0);
 
 
 #pragma push

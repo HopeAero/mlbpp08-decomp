@@ -24,7 +24,7 @@ typedef struct HomeMenuFileRef {
 
 /* The same file, once it is loaded (HomeMenuFiles_GetFile). */
 typedef struct HomeMenuFileData {
-    s32 address;
+    sptr address;
     s32 size;
     s32 paddedSize; /* multiple of 32 */
 } HomeMenuFileData;
@@ -64,6 +64,9 @@ typedef struct TextureImage {
     /* 22 */ u8 maxLod;
     /* 23 */ u8 unpacked;
 } TextureImage;
+
+/* a picture that is part of the program; the filler keeps what comes after it aligned */
+typedef struct BuiltinTexture { TextureImage image; u32 pad24; } BuiltinTexture;
 
 /* Puts a copy of the picture that is being drawn in the place of a texture. */
 typedef struct CaptureTexture {

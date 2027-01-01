@@ -170,7 +170,7 @@ typedef struct SndGroupLoad {
 } SndGroupLoad;
 /* Request to load the waves of a bank, in pieces. */
 typedef struct WaveBankLoad {
-    s32 mode; s32 index; s32 left; s32 piece; s32 dest; s32 cursor; s32 wait; s32 offset;
+    s32 mode; s32 index; s32 left; s32 piece; s32 dest; sptr cursor; s32 wait; s32 offset;
     s32 handle; s32 f24; s32 errors; s32 state; s32 f30;
     char path[0x100];
 } WaveBankLoad;

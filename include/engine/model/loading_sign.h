@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void *LoadingSign_Create(void *, s32);
+void *LoadingSign_Create(void *, sptr);
 void LoadingSign_Hide(void *);
 void Node_Detach_80010AEC(void *);
 void LoadingSign_Start(void *);

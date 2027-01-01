@@ -31,12 +31,12 @@ extern s32 gDeferredFreeCount;
 extern void *gDeferredMemoryVtable[4];
 extern void *gOwnedMemoryVtable[4];
 extern s32 gSkinModelType;
-extern s32 gFiles;
-extern s32 gModules;
-extern s32 gSound;
+extern sptr gFiles;
+extern sptr gModules;
+extern sptr gSound;
 extern s32 gEngineRootTask;
-extern s32 gRootNode;
-extern s32 gRootTask;
+extern sptr gRootNode;
+extern sptr gRootTask;
 extern s32 gSkinModelCount;
 extern void *gSkinModelVtable[];
 s32 Gfx_Create(void);
@@ -44,7 +44,7 @@ s32 PadManager_Create(void);
 s32 FileLoader_Create(void);
 s32 Modules_Create(void);
 s32 Sound_Create(void);
-extern s32 gPad;
+extern sptr gPad;
 s32 Modules_Init(s32 *, s32);
 s32 Sound_LoadOutputMode(void *);
 void fn_80010FA4(void);
@@ -61,16 +61,16 @@ struct OwnedMemoryObject {
 };
 extern "C" OwnedMemoryObject *OwnedMemory_Destroy(OwnedMemoryObject *arg0, s32 arg1);
 #pragma cplusplus reset
-extern s32 gSkinModelWorkspace;
+extern sptr gSkinModelWorkspace;
 /* FAKEMATCH: volatile is a guess. For it: SkinModel_CalcPose loads this pointer and does not use the value, and only a volatile load
    that nobody uses is kept. Against it: its twin gSkinModelSparePose2 cannot be volatile. */
-extern volatile s32 gSkinModelSparePose;
-extern s32 gSkinModelSparePose2;
+extern volatile sptr gSkinModelSparePose;
+extern sptr gSkinModelSparePose2;
 
 /* Creates the graphics, pad, file and sound managers and one more (Engine_GetModules). */
 s32 Engine_CreateManagers(void) {
-    s32 r;
-    r = (s32)Memory_New(0x21C0);
+    sptr r;
+    r = (sptr)Memory_New(0x21C0);
     if (r != 0) {
         r = Gfx_Create();
     }
@@ -78,7 +78,7 @@ s32 Engine_CreateManagers(void) {
     if (r == 0) {
         return 0;
     }
-    r = (s32)Memory_New(0x27A0);
+    r = (sptr)Memory_New(0x27A0);
     if (r != 0) {
         r = PadManager_Create();
     }
@@ -86,7 +86,7 @@ s32 Engine_CreateManagers(void) {
     if (r == 0) {
         return 0;
     }
-    r = (s32)Memory_New(0x28);
+    r = (sptr)Memory_New(0x28);
     if (r != 0) {
         r = FileLoader_Create();
     }
@@ -94,7 +94,7 @@ s32 Engine_CreateManagers(void) {
     if (r == 0) {
         return 0;
     }
-    r = (s32)Memory_New(4);
+    r = (sptr)Memory_New(4);
     if (r != 0) {
         r = Modules_Create();
     }
@@ -102,7 +102,7 @@ s32 Engine_CreateManagers(void) {
     if (r == 0) {
         return 0;
     }
-    r = (s32)Memory_New(0x2C);
+    r = (sptr)Memory_New(0x2C);
     if (r != 0) {
         r = Sound_Create();
     }
@@ -114,16 +114,16 @@ s32 Engine_CreateManagers(void) {
 }
 
 s32 Engine_InitManagers(void) {
-    s32 p;
+    void *p;
     gEngineRootTask = gRootTask;
     if (gRootTask == 0) {
         return 0;
     }
-    p = (s32)Memory_New(0x40);
+    p = Memory_New(0x40);
     if (p != 0) {
-        p = (s32)Node_Init((void *)p);
+        p = Node_Init(p);
     }
-    gRootNode = p;
+    gRootNode = (sptr)p;
     if (p == 0) {
         return 0;
     }
@@ -146,22 +146,22 @@ GfxState *Engine_GetGraphics(void) {
 }
 
 void *Engine_GetPad(void) {
-    extern s32 gPad;
+    extern sptr gPad;
     return (void *)gPad;
 }
 
 void *Engine_GetFiles(void) {
-    extern s32 gFiles;
+    extern sptr gFiles;
     return (void *)gFiles;
 }
 
-s32 Engine_GetModules(void) {
-    extern s32 gModules;
+sptr Engine_GetModules(void) {
+    extern sptr gModules;
     return gModules;
 }
 
 void *Engine_GetSound(void) {
-    extern s32 gSound;
+    extern sptr gSound;
     return (void *)gSound;
 }
 
@@ -171,7 +171,7 @@ s32 Engine_GetRootTask(void) {
 }
 
 void *Engine_GetRootNode(void) {
-    extern s32 gRootNode;
+    extern sptr gRootNode;
     return (void *)gRootNode;
 }
 
@@ -275,12 +275,12 @@ extern "C" void DeferredFree_Flush(void) {
 #pragma cplusplus reset
 
 void DeferredFree_Add(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
+    void *arg0 = arg0_;
     OwnedMemory *p;
     if (arg0 != 0 && (s32)gDeferredFrees != 0 && gDeferredFreeCount < gDeferredFreeMax) {
         p = &gDeferredFrees[gDeferredFreeCount];
         if (p != NULL) {
-            p->data = (void *)arg0;
+            p->data = arg0;
             p->isArray = 0;
             p->isNew = 0;
             p->vtbl = gDeferredMemoryVtable;
@@ -349,12 +349,12 @@ s32 SkinModel_InitWorkspace(void) {
         }
     }
     if (gSkinModelWorkspace == 0) {
-        gSkinModelWorkspace = (s32)Heap_Alloc(gMem1Heap, 0x25A0, 0x10);
+        gSkinModelWorkspace = (sptr)Heap_Alloc(gMem1Heap, 0x25A0, 0x10);
         if (gSkinModelWorkspace == 0) {
             return 0;
         }
         set = (BonePose *)gSkinModelWorkspace;
-        gSkinModelSparePose = (s32)set;
+        gSkinModelSparePose = (sptr)set;
         set->rotations = (NodeVec *)(gSkinModelWorkspace + 0x10);
         ((BonePose *)gSkinModelSparePose)->translations = (NodeVec *)(gSkinModelWorkspace + 0x650);
         ((BonePose *)gSkinModelSparePose)->scales = (NodeVec *)(gSkinModelWorkspace + 0xC90);
@@ -440,14 +440,14 @@ SkinModel *SkinModel_Init(SkinModel *arg0) {
 }
 
 void *SkinModel_Destroy(SkinModel *arg0, s32 arg1) {
-    s32 p;
+    void *p;
     BonePose *pose;
     if (arg0 != NULL) {
         arg0->model.node.node.vtbl = gSkinModelVtable;
         if (--gSkinModelCount == 0) {
-            p = gSkinModelWorkspace;
+            p = (void *)gSkinModelWorkspace;
             if (p != 0) {
-                if (p != 0) Memory_Free((void *)p);
+                if (p != 0) Memory_Free(p);
                 gSkinModelWorkspace = 0;
                 gSkinModelSparePose = 0;
                 gSkinModelSparePose2 = 0;
@@ -455,19 +455,19 @@ void *SkinModel_Destroy(SkinModel *arg0, s32 arg1) {
         }
         pose = arg0->pose;
         if (pose != NULL) {
-            p = (s32)pose->scales;
+            p = pose->scales;
             if (p != 0) {
-                if ((void *)p != 0) {
-                    Memory_DeleteArray((void *)p);
+                if (p != 0) {
+                    Memory_DeleteArray(p);
                     arg0->pose->scales = 0;
                 }
             }
         }
-        p = (s32)arg0->bones;
+        p = arg0->bones;
         if (p != 0) {
             arg0->pose = 0;
             if (p != 0) {
-                Memory_Free((void *)p);
+                Memory_Free(p);
                 arg0->bones = 0;
             }
         }
@@ -536,17 +536,17 @@ s32 SkinModel_CreateBones(SkinModel *self) {
 }
 #pragma pop
 
-s32 SkinModel_FillDefaults(s32 arg0) {
+s32 SkinModel_FillDefaults(SkinModel *arg0) {
     s32 SkinModel_CreateBones(SkinModel *);
     s32 ModelNode_FillDefaults();
     if (ModelNode_FillDefaults() == 0) {
         return 0;
     }
-    return SkinModel_CreateBones((SkinModel *)arg0);
+    return SkinModel_CreateBones(arg0);
 }
 
 void SkinModel_LoadMatrix(void *arg0) {
-    M2C_UNK SkinModel_LoadBoneMatrices(void *, s32, M2C_UNK *, M2C_UNK);
+    M2C_UNK SkinModel_LoadBoneMatrices(void *, sptr, M2C_UNK *, M2C_UNK);
     M2C_UNK Node3D_LoadMatrix();
     extern s32 gSkinModelShapeChoice[2];
     Node3D_LoadMatrix();
@@ -554,7 +554,7 @@ void SkinModel_LoadMatrix(void *arg0) {
 }
 
 void SkinModel_LoadBones(void *arg0) {
-    M2C_UNK SkinModel_LoadBoneMatrices(void *, s32, M2C_UNK *, M2C_UNK);
+    M2C_UNK SkinModel_LoadBoneMatrices(void *, sptr, M2C_UNK *, M2C_UNK);
     extern s32 gSkinModelShapeChoice[2];
     SkinModel_LoadBoneMatrices(arg0, (s32)((SkinModel *)arg0)->model.model->shape, gSkinModelShapeChoice, 0);
 }
@@ -563,7 +563,7 @@ typedef struct ShapeChoice { s32 index; void ***shapes; } ShapeChoice;
 static inline void CopyMtx(GfxMtx34 *d, const GfxMtx34 *s) { *d = *s; }
 #pragma push
 #pragma use_lmw_stmw on
-s32 SkinModel_LoadBoneMatrices(void *arg0, s32 arg1, s32 *__restrict arg2, s32 arg3) {
+s32 SkinModel_LoadBoneMatrices(void *arg0, sptr arg1, s32 *__restrict arg2, s32 arg3) {
     void Skin_SetSkeleton(void *, void *);
     void Skin_CalcBoneMatrices(void *, void *);
     void Skin_CalcBoneMatricesShared(void *, void *, void *);
@@ -619,9 +619,9 @@ void *gSkinModelVtable[16] = {
     (void *)ModelNode_Draw, (void *)Node_EndDraw, (void *)SkinModel_LoadMatrix, (void *)SkinModel_FillDefaults
 };
 s32 gSkinModelType;
-s32 gSkinModelSparePose2;
-volatile s32 gSkinModelSparePose;
-s32 gSkinModelWorkspace;
+sptr gSkinModelSparePose2;
+volatile sptr gSkinModelSparePose;
+sptr gSkinModelWorkspace;
 u8 gSkinModelUsesSparePose;
 s32 gSkinModelCount;
 Skin *gSkinModelSkin;
@@ -629,12 +629,12 @@ s32 gSkinModelShapeChoice[2];
 s32 gDeferredFreeCount;
 s32 gDeferredFreeMax;
 OwnedMemory * gDeferredFrees;
-s32 gRootNode;
+sptr gRootNode;
 s32 gEngineRootTask;
-s32 gSound;
-s32 gModules;
-s32 gFiles;
-s32 gPad;
+sptr gSound;
+sptr gModules;
+sptr gFiles;
+sptr gPad;
 GfxState *gGraphics;
 s32 gFrameCount;
 const s32 lbl_8031BA78 = 512;

@@ -11,7 +11,7 @@
 typedef struct PictureAnim {
     /* 00 */ UpdateTask task;
     /* 38 */ PictureAnimData *data;
-    /* 3C */ s32 picture;
+    /* 3C */ sptr picture;
     /* 40 */ u8 restart : 1;
     u8 playing : 1;
     u8 loop : 1;
@@ -30,11 +30,11 @@ extern void PictureAnim_Update(PictureAnim *arg0);
 
 #pragma fp_contract reset
 
-s32 PictureAnim_New(s32 arg0) {
+sptr PictureAnim_New(sptr arg0) {
     extern void *gPictureAnimVtable[];
-    s32 p = (s32)Memory_New(0x4C);
+    void *p = Memory_New(0x4C);
     if (p != 0) {
-        UpdateTask_Create((void *)p);
+        UpdateTask_Create(p);
         ((PictureAnim *)p)->task.vtbl = gPictureAnimVtable;
         ((PictureAnim *)p)->data = 0;
         ((PictureAnim *)p)->picture = 0;
@@ -47,9 +47,9 @@ s32 PictureAnim_New(s32 arg0) {
         ((PictureAnim *)p)->time = 0.0f;
     }
     if (p != 0) {
-        p = (s32)Task_Start((void *)p, (void *)arg0, -1);
+        p = Task_Start(p, (void *)arg0, -1);
     }
-    return p;
+    return (sptr)p;
 }
 
 #pragma use_lmw_stmw on
@@ -80,9 +80,9 @@ void PictureAnim_Load(PictureAnim *arg0, s32 file, void *offset) {
 }
 #pragma use_lmw_stmw reset
 void PictureAnim_SetData(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
+    PictureAnimData *arg1 = arg1_;
     M2C_UNK PictureAnim_Step();
-    ((PictureAnim *)arg0)->data = (PictureAnimData *)arg1;
+    ((PictureAnim *)arg0)->data = arg1;
     if (arg1 != 0) {
         ((PictureAnim *)arg0)->restart = 1;
         PictureAnim_Step();
@@ -93,8 +93,8 @@ void PictureAnim_SetData(void *arg0, void *arg1_) {
 /* The animated picture is drawn with useOffset on; the old one gets back its own setting. */
 void PictureAnim_SetPicture(PictureAnim *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_UNK Picture_SetUseOffset(s32, s32);
-    s32 Picture_IsUseOffset(s32);
+    M2C_UNK Picture_SetUseOffset(sptr, s32);
+    s32 Picture_IsUseOffset(sptr);
     s32 old = arg0->picture;
     if (old != 0) {
         Picture_SetUseOffset(old, arg0->savedUseOffset);
@@ -169,7 +169,7 @@ static inline void *GetPictureAt(const PictureAnimData *track, const PictureAnim
 const s32 lbl_8031BC0C[1] = { 0 };
 /* Advances the time (wrapping or stopping at the end) and shows the picture of the current key. */
 s32 PictureAnim_Step(void *arg0) {
-    u32 Picture_GetData(s32);
+    uptr Picture_GetData(sptr);
     PictureAnim *self = (PictureAnim *)arg0;
     s32 restart;
     u32 last;
@@ -204,8 +204,8 @@ void* PictureAnim_Destroy(void* arg0, int arg1) {
 }
 
 void PictureAnim_End(PictureAnim *arg0) {
-    M2C_UNK Picture_SetUseOffset(s32, s32);
-    s32 Picture_IsUseOffset(s32);
+    M2C_UNK Picture_SetUseOffset(sptr, s32);
+    s32 Picture_IsUseOffset(sptr);
     if (arg0->picture != 0) {
         Picture_SetUseOffset(arg0->picture, arg0->savedUseOffset);
     }

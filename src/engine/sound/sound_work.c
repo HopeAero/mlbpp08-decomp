@@ -257,7 +257,7 @@ extern u8 gSoundHeapBuffer[];
 #pragma dont_inline reset
 
 s32 SoundWork_GetBase(void) {
-    extern s32 gSoundWorkBase;
+    extern sptr gSoundWorkBase;
     return gSoundWorkBase;
 }
 
@@ -267,7 +267,7 @@ s32 SoundWork_GetBase(void) {
 static inline s32 takeWork(s32 size) {
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
+    extern sptr gSoundWorkBase;
     u32 start;
     u32 end;
 
@@ -289,11 +289,11 @@ void SoundWork_Init(void) {
     extern u8 gMem2Heap[];
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
+    extern sptr gSoundWorkBase;
     extern s32 gSoundReadBuffer;
     extern s32 gSoundWaveMemory;
 
-    gSoundWorkBase = (s32)Heap_AllocFromTail(gMem2Heap, 0x100000, 0x40);
+    gSoundWorkBase = (sptr)Heap_AllocFromTail(gMem2Heap, 0x100000, 0x40);
     gSoundWorkSize = 0x100000;
     gSoundWaveMemory = (s32)Heap_AllocFromTail(gMem2Heap, 0x200000, 0x40);
     if (gSoundWorkBase != 0) {
@@ -304,10 +304,10 @@ void SoundWork_Init(void) {
 }
 #pragma pop
 #pragma pop
-s32 SoundWork_Alloc(s32 size) {
+sptr SoundWork_Alloc(s32 size) {
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
+    extern sptr gSoundWorkBase;
     u32 ptr;
     u32 end;
 
@@ -329,7 +329,7 @@ s32 SoundWork_Alloc(s32 size) {
 void *SoundWork_GetTail(u32 size) {
     extern u32 gSoundWorkUsed;
     extern u32 gSoundWorkSize;
-    extern s32 gSoundWorkBase;
+    extern sptr gSoundWorkBase;
     u32 end = gSoundWorkSize;
 
     if (end - gSoundWorkUsed < size) {
@@ -353,11 +353,11 @@ s32 Sound_GetWaveMemory(void) {
 #pragma inline_depth(4)
 extern u8 gSoundHeapBuffer[];
 extern s32 gSoundHeapMemory;
-extern s32 gSoundHeapFirst;
+extern SndHeapBlock *gSoundHeapFirst;
 inline void *operator new(unsigned long, void *p) { return p; }
 /* Not called here, but its static is part of the data of this file. */
 static inline SndHeapBlock &head8002B2C8(void) {
-    static SndHeapBlock head((SndHeapBlock *)gSoundHeapFirst, (SndHeapBlock *)gSoundHeapFirst, 1, 20);
+    static SndHeapBlock head(gSoundHeapFirst, gSoundHeapFirst, 1, 20);
     return head;
 }
 
@@ -383,7 +383,7 @@ s32 gSoundHeapMemory;
 u32 lbl_8031AD10;
 s32 gSoundWaveMemory;
 s32 gSoundReadBuffer;
-s32 gSoundWorkBase;
+sptr gSoundWorkBase;
 u32 gSoundWorkSize;
 u32 gSoundWorkUsed;
 u32 gSoundHeap;

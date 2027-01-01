@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 TexSet_Init(void *, s32);
+s32 TexSet_Init(void *, sptr);
 void TexSet_InvalidateAll(void);
 void TexSet_Reload(void *, s32);
 void TexSet_Reset(void *);
@@ -305,7 +305,7 @@ extern void GXTexModeSync(void);
 extern void TexSet_SetupRegions(TexSet *, s32);
 extern void GXInvalidateTexAll(void);
 #pragma dont_inline on
-s32 TexSet_Init(void *arg0, s32 arg1) {
+s32 TexSet_Init(void *arg0, sptr arg1) {
     s32 i;
     void *r;
     ((TexSet *)arg0)->renderer = (void *)arg1;

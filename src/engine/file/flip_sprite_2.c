@@ -55,26 +55,26 @@ void FlipSprite_Restart(void *arg0) {
     }
 }
 
-s32 FlipSprite_GetModelNode(s32 arg0) {
+sptr FlipSprite_GetModelNode(sptr arg0) {
     return (s32)((FlipSprite *)arg0)->model;
 }
 
-void FlipSprite_SetUpdateFunc(void *arg0, s32 arg1) {
+void FlipSprite_SetUpdateFunc(void *arg0, sptr arg1) {
     ((FlipSprite *)arg0)->updateFunc = (s32 (*)(FlipSprite *))arg1;
 }
 
-void FlipSprite_SetEndFunc(void *arg0, s32 arg1) {
+void FlipSprite_SetEndFunc(void *arg0, sptr arg1) {
     ((FlipSprite *)arg0)->endFunc = (void (*)(FlipSprite *))arg1;
 }
 
-s32 FlipSprite_GetWork(s32 arg0) {
+sptr FlipSprite_GetWork(sptr arg0) {
     return (s32)((FlipSprite *)arg0)->work;
 }
 
 #pragma push
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
-void FlipSprite_Load(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4, s32 arg5) {
+void FlipSprite_Load(void *arg0, sptr arg1, s32 file, s32 arg3, s32 arg4, s32 arg5) {
     s32 *p;
     s32 *q;
     s32 v;

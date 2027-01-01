@@ -115,7 +115,7 @@ void *FileLoader_GetBuffer(void *, s32);
 #pragma push
 #pragma optimize_for_size off
 /* Turns a reference inside a loaded file (0x4... an offset, 0x6... through the table of the file) into an address. */
-void *FileData_GetAddress(s32 file, s32 offset) {
+void *FileData_GetAddress(s32 file, sptr offset) {
     u32 context[3];
     u8 *base;
 
@@ -130,7 +130,7 @@ void *FileData_GetAddress(s32 file, s32 offset) {
             PackFile_Destroy(context, -1);
             return 0;
         }
-        offset = (s32)(base + (offset & 0x0FFFFFFF));
+        offset = (sptr)(base + (offset & 0x0FFFFFFF));
         break;
     case 0x60000000:
         base = FileLoader_GetBuffer(Engine_GetFiles(), file);
@@ -139,7 +139,7 @@ void *FileData_GetAddress(s32 file, s32 offset) {
             return 0;
         }
         PackFile_Open(context, FileLoader_GetBuffer(Engine_GetFiles(), file), file);
-        offset = (s32)(base + (PackFile_FindOffset(context, offset) & 0x0FFFFFFF));
+        offset = (sptr)(base + (PackFile_FindOffset(context, offset) & 0x0FFFFFFF));
         break;
     }
     PackFile_Destroy(context, -1);
@@ -247,7 +247,7 @@ static inline TextureRef *FileData_ReadTextures(s32 file, s32 offset) {
     }
     return slots;
 }
-void *FileData_LoadShape(s32 file, s32 offset) {
+void *FileData_LoadShape(sptr file, s32 offset) {
     void *FileData_LoadGeometry(void *, void *);
     s32 KeyTable_Find(void *, s32);
     s32 Texture_IsPaletteFormat(void *);
@@ -603,13 +603,13 @@ void AdditiveShader_DrawPass(void *arg0, void *arg1) {
 }
 
 void AdditiveShader_SetTexture(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((AdditiveShader *)arg0)->texture = (void *)arg1;
+    void *arg1 = arg1_;
+    ((AdditiveShader *)arg0)->texture = arg1;
 }
 
 void AdditiveShader_SetPalette(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((AdditiveShader *)arg0)->palette = (void *)arg1;
+    void *arg1 = arg1_;
+    ((AdditiveShader *)arg0)->palette = arg1;
 }
 
 #pragma cplusplus on
@@ -732,7 +732,7 @@ class AdditiveShaderMethods {
 public:
     virtual void Release(); virtual void QueryType(); virtual void Destroy(); virtual void GetPassCount();
     virtual void BeginPass(); virtual void EndPass(); virtual void DrawPass(); virtual void DrawModel();
-    virtual void BeginModel(void *); virtual void SetVertexFormat(void *);
+    virtual void BeginModel(u32); virtual void SetVertexFormat(u32);
     virtual void SetSurface(MaterialData *); virtual void SetModelTexture(TextureUse *);
     virtual void EndModel();
     u8 pad4[0x14];
@@ -799,8 +799,8 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
     Gfx_SetTextureWrap(gGraphics, 0, 0);
 
     format = model->vertexFormat;
-    self->BeginModel((void *)format);
-    self->SetVertexFormat((void *)format);
+    self->BeginModel(format);
+    self->SetVertexFormat(format);
     lastMaterial = 0;
     lastTexture = 0;
     group = model->groups;
@@ -812,7 +812,7 @@ extern "C" void AdditiveShader_DrawReflection(void *arg0, void *arg1) {
             if (lastMaterial != material) {
                 self->SetSurface(material);
                 if (format != material->vertexFormat) {
-                    self->SetVertexFormat((void *)format);
+                    self->SetVertexFormat(format);
                     format = material->vertexFormat;
                 }
                 if (material->textureUse >= 0) {
@@ -929,7 +929,7 @@ extern "C" s32 AdditiveShader_CopyShape(void *arg0, void *arg1) {
     }
     for (j = 0, off2 = 0; j < ((AdditiveShader *)arg0)->meshCount; off2 += 4, j++) {
         AdditiveShader_ReadBoneIndices(arg0, (u8 **)((u8 *)((AdditiveShader *)arg0)->boneIndices + off2),
-                    (MeshCommands *)*Shape_GetMesh(((AdditiveShader *)arg0)->shape, j), (void *)((GeometryData *)arg1)->vertexFormat);
+                    (MeshCommands *)*Shape_GetMesh(((AdditiveShader *)arg0)->shape, j), (void *)(uptr)((GeometryData *)arg1)->vertexFormat);
     }
     return 1;
 }

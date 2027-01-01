@@ -1,5 +1,6 @@
 /* Functions from 0x8004C4EC to 0x80050D28. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/types.h"
 #include "engine/gfx/types.h"
 #include "unk8003E330.h"
@@ -66,10 +67,10 @@ typedef struct HomeMenu {
     /* 42F0 */ u8 homePressed;
     /* 42F4 */ GfxMtx34 view;
     /* 4324 */ s32 blocked;
-    /* 4328 */ s32 soundWork;
+    /* 4328 */ sptr soundWork;
     /* 432C */ void *soundFile;
     /* 4330 */ u8 savedLighting;
-    /* 4334 */ s32 files;             /* HomeMenuFiles */
+    /* 4334 */ sptr files;             /* HomeMenuFiles */
 } HomeMenu;
 
 /* The sound of a remote while the menu is open. */
@@ -309,7 +310,7 @@ extern "C" volatile s32 gHomeMenuDrawState;
 extern "C" s32 gHomeMenu;
 extern "C" PtmfHolder *HomeMenu_Create(PtmfHolder *arg0) {
     u8 *p = (u8 *)arg0;
-    s32 zero = 0;
+    sptr zero = 0;
     ((HomeMenu *)p)->vtbl = gHomeMenuVtable;
     ((HomeMenu *)p)->renderMode = (GXRenderModeObj *)zero;
     ((HomeMenu *)p)->tvFormat = zero;
@@ -349,7 +350,7 @@ void *HomeMenu_Destroy(void *arg0, s32 arg1) {
             HBMDelete();
             HBMDeleteSound();
             Memory_Free((void *)(((HomeMenu *)arg0)->soundWork));
-            Memory_Free((void *)((s32)((HomeMenu *)arg0)->soundFile));
+            Memory_Free(((HomeMenu *)arg0)->soundFile);
             ((HomeMenu *)arg0)->soundWork = 0;
             ((HomeMenu *)arg0)->soundFile = (void *)0;
         }
@@ -544,7 +545,7 @@ extern "C" void HomeMenu_UpdateRun(void *arg0) {
                 self->fadeState = 2;
                 RemoteSpeaker_Pause();
                 OSCreateAlarm(((u8 *)gHomeMenuSpeakerAlarm));
-                OSSetPeriodicAlarm(((u8 *)gHomeMenuSpeakerAlarm), OSGetTime(), 6666667 * (*(u32 *)0x800000F8 / 4 / 125000) / 8000, HomeMenu_StreamSpeakers);
+                OSSetPeriodicAlarm(((u8 *)gHomeMenuSpeakerAlarm), OSGetTime(), 6666667 * (BUS_CLOCK / 4 / 125000) / 8000, HomeMenu_StreamSpeakers);
                 for (i = 0; i < 4; i++) {
                     while (WPADControlSpeaker(i, 1, (s32)HomeMenu_OnSpeakerOn) == -2) {
                         VIWaitForRetrace();
@@ -773,7 +774,7 @@ void HomeMenu_Draw(void *arg0) {
         HomeMenu_PrepareDraw(self);
         HBMDraw();
     } else if (gHomeMenuIconShown != 0) {
-        f32 ms = (f32)((OSGetTick() - self->startTick) / (*(u32 *)0x800000F8 / 4 / 1000));
+        f32 ms = (f32)((OSGetTick() - self->startTick) / (BUS_CLOCK / 4 / 1000));
         switch (self->iconState) {
         case 0:
             self->iconAlpha = 255.9f * (ms / 250.0f);
@@ -1026,7 +1027,6 @@ void HomeMenu_PrepareDraw(void *arg0) {
 }
 typedef struct IconColor { u8 r, g, b, a; } IconColor;
 
-#define GX_FIFO_S16 (*(volatile s16 *)0xCC008000)
 /* Draws the "HOME button not available" icon with the given opacity and puts the renderer state back. */
 #pragma push
 #pragma dont_inline on
@@ -1092,22 +1092,22 @@ void HomeMenu_DrawBlockedIcon(void *self, u8 alpha) {
     TPLGetGXTexObjFromPalette(((HomeMenu *)self)->iconPalette, texObj, 0);
     GXLoadTexObj(texObj, 0);
     GXBegin(0x80, 5, 4);
-    GX_FIFO_S16 = -256;
-    GX_FIFO_S16 = 132;
-    GX_FIFO_S16 = 0;
-    GX_FIFO_S16 = 1;
-    GX_FIFO_S16 = -256;
-    GX_FIFO_S16 = 188;
-    GX_FIFO_S16 = 0;
-    GX_FIFO_S16 = 0;
-    GX_FIFO_S16 = -200;
-    GX_FIFO_S16 = 188;
-    GX_FIFO_S16 = 1;
-    GX_FIFO_S16 = 0;
-    GX_FIFO_S16 = -200;
-    GX_FIFO_S16 = 132;
-    GX_FIFO_S16 = 1;
-    GX_FIFO_S16 = 1;
+    GX_FIFO->s = -256;
+    GX_FIFO->s = 132;
+    GX_FIFO->s = 0;
+    GX_FIFO->s = 1;
+    GX_FIFO->s = -256;
+    GX_FIFO->s = 188;
+    GX_FIFO->s = 0;
+    GX_FIFO->s = 0;
+    GX_FIFO->s = -200;
+    GX_FIFO->s = 188;
+    GX_FIFO->s = 1;
+    GX_FIFO->s = 0;
+    GX_FIFO->s = -200;
+    GX_FIFO->s = 132;
+    GX_FIFO->s = 1;
+    GX_FIFO->s = 1;
     Gfx_SetAmbientColor(GFX, material);
     Gfx_SetCullMode(GFX, cullMode);
     Gfx_SetColorUpdate(GFX, colorUpdate);

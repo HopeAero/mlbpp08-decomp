@@ -63,12 +63,12 @@ void *fn_80012488(void *arg0) {
     return arg0;
 }
 #pragma dont_inline reset
-s32 fn_8001251C(s32 arg0, int arg1) {
+sptr fn_8001251C(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ScreenEffect_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
+        ScreenEffect_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return (sptr)arg0;
 }
 
 void fn_80012574(void *arg0) {

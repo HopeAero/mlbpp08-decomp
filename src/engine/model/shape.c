@@ -17,7 +17,7 @@
 extern "C" {
 #endif
 s32 DiscCheck_Start(void);
-s32 Display_GetNode(void);
+sptr Display_GetNode(void);
 void *Heap_AllocFromTail(void *, u32, s32);
 s32 Shape_GetMeshCount(void *);
 s32 AnimTrack18_UseKey(AnimTrack *, u8 *);
@@ -43,11 +43,11 @@ struct ShapeMethods {
 /* One MeshPart of a shape that is being drawn, and where its lists were at first. */
 typedef struct ShapeMesh {
     /* 00 */ MeshPart *part;
-    /* 04 */ u32 list;
-    /* 08 */ u32 positions;      /* 3 floats for each vertex */
-    /* 0C */ u32 normals;        /* they come just after the positions: the distance gives the number of vertices */
-    /* 10 */ u32 colors;
-    /* 14 */ u32 texCoords;
+    /* 04 */ uptr list;
+    /* 08 */ uptr positions;      /* 3 floats for each vertex */
+    /* 0C */ uptr normals;        /* they come just after the positions: the distance gives the number of vertices */
+    /* 10 */ uptr colors;
+    /* 14 */ uptr texCoords;
     /* 18 */ u8 ownsList : 1;    /* the part has a copy of its own, that Shape_FreeMeshes frees */
     u8 ownsPositions : 1;
     u8 ownsNormals : 1;
@@ -286,11 +286,11 @@ s32 AnimTrack2C_GetKey(AnimTrack *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Shape_CopyGroups(void *, s32, s32);
+extern "C" sptr Shape_CopyGroups(void *, sptr, s32);
 extern "C" void *gShapeVtable[];
 extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
     ShapeMethods *object;
-    s32 result;
+    GeometryData *result;
 
     object = (ShapeMethods *)Memory_New(0x2C);
     if (object != 0) {
@@ -305,8 +305,8 @@ extern "C" void *Shape_Create(s32 arg0, s32 arg1) {
         ((Shape *)object)->totalMeshCount = 0;
     }
     if (arg1 > 0) {
-        result = Shape_CopyGroups(object, arg0, arg1);
-        ((Shape *)object)->geometry = (GeometryData *)result;
+        result = (GeometryData *)Shape_CopyGroups(object, arg0, arg1);
+        ((Shape *)object)->geometry = result;
         if (result == 0) {
             if (object != 0) {
                 if (object != 0) {
@@ -377,7 +377,7 @@ static inline u32 NormalCount(Shape *shape, s32 i) {
 }
 
 /* copies the groups of a shape into its own memory and writes everything it will draw back to main memory */
-s32 Shape_CopyGroups(void *self, s32 source, s32 bufferCount) {
+sptr Shape_CopyGroups(void *self, sptr source, s32 bufferCount) {
     extern u8 gMem1Heap[32];
     extern void DCFlushRange(void *, u32);
     extern void *memcpy(void *, const void *, u32);
@@ -622,11 +622,11 @@ s32 Shape_GetMeshCount(void *arg0) {
     return ((Shape *)arg0)->meshCount;
 }
 
-s32 Shape_GetMesh(void *arg0, s32 arg1) {
+sptr Shape_GetMesh(void *arg0, s32 arg1) {
     return (s32)&((Shape *)arg0)->meshes[arg1];
 }
 
-s32 Shape_GetUVs(void *arg0, s32 arg1) {
+sptr Shape_GetUVs(void *arg0, s32 arg1) {
     ShapeMesh *mesh = &((Shape *)arg0)->meshes[arg1 + ((Shape *)arg0)->buffer * ((Shape *)arg0)->meshCount];
     if (mesh->ownsTexCoords) {
         return (s32)mesh->part->texCoords;
@@ -684,9 +684,9 @@ void Shape_FlushMeshes(void *arg0) {
 /* Starts the thread that watches the drive status every retrace and reports disc errors. */
 s32 DiscCheck_Start(void) {
     void OSCancelThread(s32);
-    s32 DiscCheck_CreateThread(s32);
+    s32 DiscCheck_CreateThread(sptr);
     void OSDetachThread(s32);
-    extern s32 gDiscCheckThread;
+    extern sptr gDiscCheckThread;
     s32 temp_r3;
 
     if (gDiscCheckThread != 0) return gDiscCheckThread;
@@ -728,10 +728,14 @@ typedef struct ErrorImage {
     s32 unk4;
     s32 width;
     s32 height;
+    s32 unk10;
+    void *pixels;
 } ErrorImage;
+/* with filler, so that the pixels after it start at a multiple of 32 */
+typedef struct PaddedErrorImage { ErrorImage image; u32 pad18[6]; } PaddedErrorImage;
 
 typedef struct ErrorScreen {
-    s32 frameBuffer;
+    sptr frameBuffer;
     s32 unk4;
     s32 unk8;
     s32 unkC;
@@ -756,7 +760,7 @@ static inline s32 SetErrorImages(ErrorImage **table) {
     return 1;
 }
 
-s32 DiscCheck_CreateThread(s32 handle) {
+s32 DiscCheck_CreateThread(sptr handle) {
     void *thread = (void *)handle;
     void DiscCheck_RunThread(void);
     s32 OSCreateThread(void *, void (*)(void), void *, void *, u32, s32, s32);
@@ -1192,7 +1196,7 @@ allocation_ready:
 }
 /* Turns the offsets of the loaded tables into pointers. */
 s32 Project_Relocate(Project *p, void *data) {
-    s32 d = (s32)data;
+    sptr d = (sptr)data;
     u32 i;
     u32 *out;
 
@@ -1203,43 +1207,43 @@ s32 Project_Relocate(Project *p, void *data) {
     if (!p->entrySectors) return 0;
     if (!p->entryData) return 0;
     p->entries = (ProjectEntry **)((u8 *)p->entries + d - 0x800);
-    p->entryData = (u8 *)(d + (u32)p->entryData - 0x800);
-    p->places = (ProjectPlaces **)(d + (u32)p->places - 0x800);
-    p->placeData = (u8 *)(d + (u32)p->placeData - 0x800);
+    p->entryData = (u8 *)(d + (uptr)p->entryData - 0x800);
+    p->places = (ProjectPlaces **)(d + (uptr)p->places - 0x800);
+    p->placeData = (u8 *)(d + (uptr)p->placeData - 0x800);
     if (p->names) {
         p->names = p->names + d - 0x800;
     }
     out = (u32 *)p->entries;
     for (i = 1; i <= p->entryCount; i++) {
-        *out++ = (u32)p->entryData + (u32)p->entries[i];
+        *out++ = (uptr)p->entryData + (u32)p->entries[i];
     }
     out = (u32 *)p->places;
     for (i = 1; i <= p->placeListCount; i++) {
-        *out++ = (u32)p->placeData + (u32)p->places[i];
+        *out++ = (uptr)p->placeData + (uptr)p->places[i];
     }
     for (i = 1; i < p->entryCount; i++) {
-        p->entries[i]->path = (char *)((u32)p->names + (u32)p->entries[i]->path);
+        p->entries[i]->path = (char *)((uptr)p->names + (uptr)p->entries[i]->path);
     }
     return 1;
 }
 
-s32 Display_Init(s32 arg0) {
+sptr Display_Init(Display *arg0) {
     extern void *gDisplayVtable[];
-    extern s32 gDisplay;
-    ((Display *)arg0)->vtbl = gDisplayVtable;
-    Node_Init(&((Display *)arg0)->node);
-    gDisplay = arg0;
-    return arg0;
+    extern sptr gDisplay;
+    arg0->vtbl = gDisplayVtable;
+    Node_Init(&arg0->node);
+    gDisplay = (sptr)arg0;
+    return (sptr)arg0;
 }
 
-s32 Display_Destroy(s32 arg0, s32 arg1) {
-    extern s32 gDisplay;
+s32 Display_Destroy(Display *arg0, s32 arg1) {
+    extern sptr gDisplay;
     if (arg0 != 0) {
         gDisplay = 0;
-        Node_Destroy(&((Display *)arg0)->node, -1);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
+        Node_Destroy(&arg0->node, -1);
+        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return (sptr)arg0;
 }
 
 void Display_Update(s32 arg0) {
@@ -1250,8 +1254,8 @@ void Display_Update(s32 arg0) {
     }
 }
 
-s32 Display_GetNode(void) {
-    extern s32 gDisplay;
+sptr Display_GetNode(void) {
+    extern sptr gDisplay;
     return (s32)&((Display *)gDisplay)->node;
 }
 
@@ -1263,11 +1267,11 @@ s32 Display_DrawFrame(char *arg0);
 
 
 extern u8 lbl_80156A40[31664];
-extern void *lbl_8015E5F0[12];
+extern PaddedErrorImage lbl_8015E5F0;
 extern u8 lbl_8015E620[14608];
-extern void *lbl_80161F30[12];
+extern PaddedErrorImage lbl_80161F30;
 extern u8 lbl_80161F60[20368];
-extern void *lbl_80166EF0[6];
+extern ErrorImage lbl_80166EF0;
 void *gShapeVtable[4] = { 0, 0, (void *)Shape_Destroy, 0 };
 DriveStatusCode gDriveStatusCodes[11] = {
     { -1, 1 },
@@ -1289,27 +1293,21 @@ ErrorImage * lbl_80156A20[8] = {
 u8 lbl_80156A40[31664] = {
 #include "assets/lbl_80156A40.inc"
 };
-void *lbl_8015E5F0[12] = {
-    (void *)0xa0, (void *)0xae, (void *)0x140, (void *)0x64, (void *)0x1, (void *)&lbl_80156A40, 0, 0, 0, 0, 0, 0
-};
+PaddedErrorImage lbl_8015E5F0 = { { 160, 174, 320, 100, 1, lbl_80156A40 } };
 u8 lbl_8015E620[14608] = {
 #include "assets/lbl_8015E620.inc"
 };
-void *lbl_80161F30[12] = {
-    (void *)0xa0, (void *)0xae, (void *)0x140, (void *)0x64, (void *)0x1, (void *)&lbl_8015E620, 0, 0, 0, 0, 0, 0
-};
+PaddedErrorImage lbl_80161F30 = { { 160, 174, 320, 100, 1, lbl_8015E620 } };
 u8 lbl_80161F60[20368] = {
 #include "assets/lbl_80161F60.inc"
 };
-void *lbl_80166EF0[6] = {
-    (void *)0xa0, (void *)0xae, (void *)0x140, (void *)0x64, (void *)0x1, (void *)&lbl_80161F60
-};
+ErrorImage lbl_80166EF0 = { 160, 174, 320, 100, 1, lbl_80161F60 };
 void *gDisplayVtable[6] = { 0, 0, (void *)Display_Destroy, 0, 0, 0 };
 ErrorImage * lbl_802B5780[6];
 ErrorScreen lbl_802B5770;
 s32 gDiscErrorKind = -1;
 
-s32 gDisplay;
+sptr gDisplay;
 s32 gProjectLoadMode;
 u32 gProjectDataSize;
 void * gProjectData;
@@ -1323,4 +1321,4 @@ s32 lbl_8031AEC8;
 void (*gDiscErrorCallback)(s32);
 s32 gDiscPrevDriveStatus;
 s32 gDiscDriveStatus;
-s32 gDiscCheckThread;
+sptr gDiscCheckThread;

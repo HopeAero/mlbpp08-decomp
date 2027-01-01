@@ -3304,7 +3304,7 @@ void TeamSelectMenu_AimMapAway(Screen7606 *self) {
     self->f14C48[0] = 0.0f;
 }
 f32 fn_1_7664D4(u8 *arg0);
-extern void TexQuad_LoadPalette(void *, s32, s32);
+extern void TexQuad_LoadPalette(void *, sptr, s32);
 /* Moves the map towards its goal and keeps the two city marks on it, blinking when both teams share a city. */
 #pragma push
 #pragma fp_contract off

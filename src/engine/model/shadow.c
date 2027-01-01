@@ -60,8 +60,8 @@ extern "C" s32 Shadow_AttachModel(Shadow *arg0) {
 #pragma cplusplus reset
 
 void Shadow_SetModel(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((Shadow *)arg0)->caster = (Shadow *)arg1;
+    Shadow *arg1 = arg1_;
+    ((Shadow *)arg0)->caster = arg1;
 }
 
 void ModelNode_SetRenderState(void *, void *);
@@ -201,7 +201,7 @@ extern "C" void **Shadow_Destroy(void **arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 s32 Shadow_FillDefaults(Shadow *arg0) {
-    s32 Model_GetMaxMatrixCount(s32, M2C_UNK *);
+    s32 Model_GetMaxMatrixCount(sptr, M2C_UNK *);
     s32 SkinModel_CreateBones(void *);
     s32 ModelNode_FillDefaults();
     extern M2C_UNK gShadowShapeChoice;
@@ -258,8 +258,8 @@ void Shadow_ClearChanged(Shadow *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 Node_GetColor(void *);
-extern "C" s32 Node3D_GetWorldMatrix(void *);
+extern "C" sptr Node_GetColor(void *);
+extern "C" sptr Node3D_GetWorldMatrix(void *);
 extern "C" void Shadow_DrawSelf(Shadow *arg0) {
     s32 arg;
     ModelData *info;
@@ -299,7 +299,7 @@ void TextureSource_SetMatrix(void) {
 }
 
 void Shadow_LoadMatrix(Shadow *arg0) {
-    s32 Model_GetMatrixCount(s32);
+    s32 Model_GetMatrixCount(sptr);
     M2C_UNK SkinModel_LoadBones(void *);
     M2C_UNK Node3D_LoadMatrix();
     Node3D_LoadMatrix();
@@ -314,13 +314,13 @@ s32 Shadow_CreateRenderStates(void) {
     extern void **gShadowRenderState;
     extern void **gProjectedShadowRenderState;
     if (gShadowRenderState == 0) {
-        s32 h = (s32)RenderState_Create();
+        sptr h = (sptr)RenderState_Create();
         RenderState_SetBlend((void *)h, 1);
         RenderState_SetBlendMode((void *)h, 0); RenderState_SetDepthTest((void *)h, 0); RenderState_SetDepthWrite((void *)h, 0); RenderState_SetCulling((void *)h, 1); RenderState_SetLighting((void *)h, 0);
         gShadowRenderState = (void **)h;
     }
     if (gProjectedShadowRenderState == 0) {
-        s32 h = (s32)RenderState_Create();
+        sptr h = (sptr)RenderState_Create();
         RenderState_SetBlend((void *)h, 1);
         RenderState_SetBlendMode((void *)h, 0); RenderState_SetDepthTest((void *)h, 1); RenderState_SetDepthWrite((void *)h, 1); RenderState_SetDepthCompare((void *)h, 1); RenderState_SetCulling((void *)h, 1); RenderState_SetLighting((void *)h, 0);
         gProjectedShadowRenderState = (void **)h;

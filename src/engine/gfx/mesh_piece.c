@@ -1,5 +1,6 @@
 /* Functions from 0x80018C28 to 0x8001926C. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/gfx/gfx.h"
 #include "engine/gfx/types.h"
 #include "engine/memory.h"
@@ -112,11 +113,6 @@ void MeshPiece_Reset(MeshPiece *arg0) {
     DisplayListBuffer_Reset(&arg0->list);
 }
 #pragma cplusplus on
-union GxFifo {
-    f32 f;
-    u8 b;
-};
-#define GX_FIFO ((volatile GxFifo *)0xCC008000) /* what is written here goes to the GPU */
 extern "C" {
 void *DisplayListBuffer_GetWriteCursor(void *);
 u32 Color_GetBytes(Vec4f *);
@@ -243,8 +239,8 @@ s32 MeshPiece_GetTexture(MeshPiece *arg0) {
     return arg0->texture;
 }
 
-s32 MeshPiece_GetDisplayList(s32 arg0) {
-    return (s32)&((MeshPiece *)arg0)->list;
+sptr MeshPiece_GetDisplayList(MeshPiece *arg0) {
+    return (s32)&arg0->list;
 }
 
 s32 MeshPiece_CalcListSize(const MeshPiece *p, s32 n) {

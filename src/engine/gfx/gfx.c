@@ -103,7 +103,7 @@ void* Remote_Create(void* arg0) {
 }
 
 extern void Pad_Destroy(void*, int);
-s32 Remote_Destroy(s32 arg0, int arg1) {
+s32 Remote_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Pad_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -216,7 +216,7 @@ void Remote_StartRumble(Remote *arg0, s32 arg1) {
 
 #pragma cplusplus on
 /* A null pattern stops the rumble. */
-extern "C" void Remote_StartRumblePattern(RumbleMethods* arg0, s32 arg1) {
+extern "C" void Remote_StartRumblePattern(RumbleMethods* arg0, sptr arg1) {
     if (arg1 == 0) {
         arg0->StartRumble(0);
         return;
@@ -265,7 +265,7 @@ extern "C" {
     extern u32 gPadRepeatDelay;
     extern u32 gPadRepeatInterval;
     extern f32 gPadStickThreshold;
-    s32 Pad_GetState(void *);
+    sptr Pad_GetState(void *);
     u32 Remote_ConvertButtons(void *, u32);
     s32 Remote_ConvertClassicButtons(void *, u32);
     void Remote_UpdateRumble(void *);
@@ -512,7 +512,7 @@ s32 DisplayListBuffer_GetSize(void *arg0) {
     return ((DisplayListBuffer *)arg0)->size;
 }
 
-s32 DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
+sptr DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
     s32 index = arg0->index;
     DisplayListEntry *entries = arg0->entries;
     if (entries[index].used != 0) {
@@ -527,7 +527,7 @@ s32 DisplayListBuffer_GetWriteCursor(DisplayListBuffer *arg0) {
 }
 
 void DisplayListBuffer_EndWrite(DisplayListBuffer *arg0, void *arg1_) {
-    u32 arg1 = (u32)arg1_;
+    uptr arg1 = (uptr)arg1_;
     DisplayListEntry *entry = &arg0->entries[arg0->index];
     u32 start = (u32)entry->data;
     if (start > arg1 || arg1 >= arg0->size + start) return;
@@ -557,7 +557,7 @@ void DisplayListBuffer_Reset(DisplayListBuffer *arg0) {
     arg0->entries[arg0->index].ready = 0;
 }
 
-s32 DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
+sptr DisplayListBuffer_GetReadyList(DisplayListBuffer *arg0) {
     if (arg0->entries[arg0->index].ready != 0) {
         arg0->entries[arg0->index].used = 1;
         return (s32)arg0->entries[arg0->index].data;

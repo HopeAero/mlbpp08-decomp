@@ -110,7 +110,7 @@ extern "C" void *MeshPane_Destroy(void *arg0, s32 arg1) {
 static inline GfxMtx44 *GetProjection(GfxState *gfx) { return &gfx->projection; }
 extern "C" void MeshPane_Draw(MeshPane *self) {
     extern s32 Model_GetMatrixCount(void *);
-    extern s32 Node_GetColor(void *);
+    extern sptr Node_GetColor(void *);
     extern void *memcpy(void *, const void *, u32);
     GfxMtx34 modelView;
     GfxMtx44 projection;

@@ -601,7 +601,7 @@ void Pane_SetScissor(void *);
 void Mtx_GetRotationOnly(void *, void *);
 s32 memcmp(void *, void *, u32);
 void TexSet_LoadImage(void *, void *, s32);
-s32 Node_GetColor(void *);
+sptr Node_GetColor(void *);
 void Mtx_MultVec(f32 *, void *, f32 *);
 /* Draws every part of the picture with its own texture, palette, UVs and colour. */
 void Picture_Draw(Picture *self)

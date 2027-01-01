@@ -136,12 +136,12 @@ void MIXInitSpecifyMem(void);
 u32 AXGetMaxDspCycles(void);
 void fn_800BBF58(u32);
 void SoundFx_Init(void);
-extern s32 gSoundZeroBuffer;
+extern sptr gSoundZeroBuffer;
 /* Starts the sound library of the console and clears the tables of the 55 voices. */
 void Sound_InitLibrary(void) {
     s32 i;
 
-    gSoundZeroBuffer = (s32)SoundWork_Alloc(0x1000);
+    gSoundZeroBuffer = (sptr)SoundWork_Alloc(0x1000);
     memset((void *)gSoundZeroBuffer, 0, 0x1000);
     DCFlushRange((void *)gSoundZeroBuffer, 0x1000);
     if (AICheckInit() == 0) {
@@ -198,7 +198,7 @@ void fn_8002BEB0(void) {
 
 s32 SoundFx_Alloc(s32 size) {
     s32 base = gSoundFxMemory[gSoundFxCurrent];
-    s32 addr;
+    sptr addr;
     if (size & 0x1F) {
         size = (size & ~0x1F) + 0x20;
     }
@@ -415,7 +415,7 @@ void SoundChannel_ClearVoice(SndVoice *voice) {
 #pragma dont_inline on
 /* Mode 0 asks whether the channel holds a voice, 1 acquires one, 2 frees it. */
 s32 SoundChannel_HandleVoice(s32 index, s32 mode) {
-    s32 AXAcquireVoice(u32, void (*)(SndVoice *), s32);
+    sptr AXAcquireVoice(u32, void (*)(SndVoice *), s32);
     void AXSetVoicePriority(s32, u32);
     void MIXReleaseChannel(s32);
     void AXFreeVoice(s32);
@@ -872,7 +872,7 @@ void SoundChannel_ApplyOrders(void) {
     extern s32 gSoundVoiceOrderCount;
     extern u16 gSoundLowPassCoefs[];
     void SoundChannel_ApplyWave(s32, s32);
-    void SoundChannel_ApplyStreamPiece(s32, s32, u32 *);
+    void SoundChannel_ApplyStreamPiece(s32, sptr, u32 *);
     void AXSetVoiceType(s32, s32);
     void AXSetVoiceAdpcmLoop(s32, void *);
     void AXSetVoiceAddr(s32, Addr *);
@@ -1047,7 +1047,7 @@ void SoundChannel_ApplyOrders(void) {
             ch = cmd->channel;
             val = cmd->value;
             if (SoundChannel_HandleVoice(ch, 0) != 0) {
-                voice = (u8 *)(s32)gSoundChannels[ch].voice;
+                voice = (u8 *)gSoundChannels[ch].voice;
                 adpcm.a = val >> 8;
                 adpcm.b = ((SndVoice *)voice)->lowPassHistory;
                 adpcm.c = gSoundLowPassCoefs[(val & 0xFF) * 2];
@@ -1067,7 +1067,7 @@ void SoundChannel_ApplyOrders(void) {
 void AXSetVoiceAddr(s32, Addr *);
 void AXSetVoiceAdpcm(s32, void *);
 void AXSetVoiceAdpcmLoop(s32, void *);
-extern s32 gSoundZeroBuffer;
+extern sptr gSoundZeroBuffer;
 /* Points the voice of a channel at a wave (bank in the high half); every address steps over the header of its ADPCM frame. */
 void SoundChannel_ApplyWave(s32 index, s32 code) {
     Addr address;
@@ -1124,7 +1124,7 @@ void SoundChannel_ApplyWave(s32 index, s32 code) {
     }
 }
 /* Points the voice of a channel at a piece of a stream, stepping over the header of each ADPCM frame. */
-void SoundChannel_ApplyStreamPiece(s32 index, s32 address, u32 *piece) {
+void SoundChannel_ApplyStreamPiece(s32 index, sptr address, u32 *piece) {
     SndChannel *p;
     u32 start;
     u32 size;
@@ -2084,7 +2084,7 @@ u16 gSoundVolumeCurve[258] = {
 };
 s32 gSoundPadSpeakers;
 s32 gSoundMasterVolume;
-s32 gSoundZeroBuffer;
+sptr gSoundZeroBuffer;
 s32 gSoundFxUsed;
 s32 gSoundFxCurrent;
 s32 gSoundFxMask;

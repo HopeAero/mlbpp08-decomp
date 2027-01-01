@@ -148,7 +148,7 @@ extern "C" { u8 SCGetLanguage(void); HomeMenuFileData HomeMenuFiles_GetFile(Home
 #pragma cplusplus reset
 
 #pragma opt_propagation off
-s32 HomeMenuFiles_Create(s32 arg0) {
+s32 HomeMenuFiles_Create(sptr arg0) {
     extern void *gHomeMenuFilesVtable[];
     extern MethodData __ptmf_null;
     extern MethodData gHomeMenuFilesStates[];
@@ -197,10 +197,10 @@ void *HomeMenuFiles_Destroy(void *arg0, s32 arg1) {
 
 void *Memory_New(u32);
 
-s32 HomeMenuFiles_Start(s32 arg0) {
+s32 HomeMenuFiles_Start(void *arg0) {
     s32 HomeMenuFiles_Create();
     s32 temp_r3;
-    s32 var_r31;
+    sptr var_r31;
 
     temp_r3 = (s32)Memory_New(sizeof(HomeMenuFiles));
     var_r31 = temp_r3;
@@ -208,7 +208,7 @@ s32 HomeMenuFiles_Start(s32 arg0) {
         var_r31 = HomeMenuFiles_Create();
     }
     if (var_r31 != 0) {
-        Task_Start((void *)var_r31, (void *)arg0, -1);
+        Task_Start((void *)var_r31, arg0, -1);
     }
     return var_r31;
 }

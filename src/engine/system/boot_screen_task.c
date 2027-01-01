@@ -215,12 +215,12 @@ extern struct { u8 unk0[32]; } gMem2Heap;
 
 #pragma dont_inline reset
 
-s32 BootScreenTask_Destroy(s32 arg0, int arg1) {
+s32 BootScreenTask_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        UpdateTask_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
+        UpdateTask_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return (sptr)arg0;
 }
 
 void *BootScreenTask_New(void *arg0) {

@@ -7,7 +7,7 @@
 #include "engine/file/file_format.h"
 
 
-u8 *Picture_GetPalettes(s32);
+u8 *Picture_GetPalettes(sptr);
 void Picture_SetPalettes(void *, void *);
 M2C_UNK PaletteAnim_CopyPalettes();
 
@@ -167,7 +167,7 @@ extern "C" void *PaletteAnim_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void PaletteAnim_End(PaletteAnim *arg0) {
-    u8 *Picture_GetPalettes(s32);
+    u8 *Picture_GetPalettes(sptr);
     void Picture_SetPalettes(void *, void *);
     M2C_UNK PaletteAnim_CopyPalettes();
     if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {

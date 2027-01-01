@@ -77,7 +77,7 @@ struct CountedObject {
 };
 #pragma cplusplus reset
 
-s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+sptr Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 typedef u16 SurfQuadCount;
 void Surf_SetQuadCount(s16 *p, SurfQuadCount value);
 void Surf_SetQuadRect(Surf *p, u32 index, s16 a, s16 b, s16 c, s16 d);
@@ -294,7 +294,7 @@ void DiscQueue_CancelHandle(void *arg0, s32 *handle) {
 #pragma push
 #pragma always_inline on
 s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g, s32 h, s32 arg8, s32 arg9) {
-    s32 e = (s32)e_;
+    u8 *e = e_;
     void *memcpy(void *, const void *, u32);
     DiscRequest *entry = DiscQueue_FindRequest(id);
 
@@ -318,7 +318,7 @@ s32 DiscQueue_StartRead(void *a, s32 id, s32 c, s32 d, void *e_, void *f, s32 g,
     entry->nextCommand = 1;
     entry->offset = c;
     entry->chunkSize = g;
-    entry->destination = (u8 *)e;
+    entry->destination = e;
     entry->waits = 0;
     memcpy(entry->path, f, 0xC0);
     entry->discEntry = h;
@@ -659,10 +659,10 @@ void Node_InsertAt(void *arg0_, void *arg1_, s32 arg2) {
 }
 
 void *SurfBuilder_Create(s32 arg0) {
-    s32 result = (s32)Memory_NewInHeap(0x1DC, 1);
-    if (result != 0) result = (s32)SurfBuilder_Init((SurfBuilder *)result, arg0);
+    SurfBuilder *result = Memory_NewInHeap(0x1DC, 1);
+    if (result != 0) result = SurfBuilder_Init(result, arg0);
     if (result == 0) result = 0;
-    return (void *)result;
+    return result;
 }
 #pragma push
 #pragma cplusplus on
@@ -1233,10 +1233,10 @@ extern "C" void *SurfOffsetBlock_Destroy(SurfOffsetBlock *self, s32 arg1) {
 
 #pragma push
 #pragma use_lmw_stmw on
-s32 Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 result = (s32)Memory_NewInHeap(0x58, 1);
-    if (result != 0) result = (s32)Surf_Init((Surf *)result, arg0, arg1, arg2, arg3, arg4);
-    return result;
+sptr Surf_Create(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *result = Memory_NewInHeap(0x58, 1);
+    if (result != 0) result = Surf_Init((Surf *)result, arg0, arg1, arg2, arg3, arg4);
+    return (sptr)result;
 }
 #pragma pop
 

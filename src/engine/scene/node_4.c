@@ -37,7 +37,7 @@ void *ScreenEffect_Destroy(void *, int);
 
 #pragma dont_inline on
 #pragma dont_inline on
-extern s32 fn_80012604(s32 arg0, int arg1);
+extern s32 fn_80012604(sptr arg0, int arg1);
 extern void fn_8001265C(void);
 
 void *fn_8001258C(void *arg0) {
@@ -65,7 +65,7 @@ void *fn_8001258C(void *arg0) {
 }
 #pragma dont_inline reset
 #pragma dont_inline reset
-s32 fn_80012604(s32 arg0, int arg1) {
+s32 fn_80012604(sptr arg0, int arg1) {
     if (arg0 != 0) {
         ScreenEffect_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);

@@ -16,7 +16,7 @@ void ModelRender_BeginModel(void);
 void ModelRender_SetVertexFormat(void *, u32);
 void ModelRender_DrawMesh(void *, void *);
 void ModelRender_SetSurface(void *, void *);
-void ModelRender_LoadMatrixList(s32, s32);
+void ModelRender_LoadMatrixList(s32, sptr);
 void ModelRender_EndModel(void);
 void ModelRender_DrawModel(void *, void *);
 s32 Task_OnMessage(void *, void *);

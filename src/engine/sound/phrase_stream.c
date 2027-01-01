@@ -662,7 +662,7 @@ static inline s32 PhraseStream_ReadRest(PhraseStream *s, s32 offset, s32 size) {
     Phrase_GetCategory(s->phrase, &cat);
     base = SoundFile_GetDir();
     SoundFile_MakePath(path, SoundFile_GetStreamName(cat), base);
-    return DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, s->readOffset, size, (void *)(offset + (s32)s->blockData[slot]), path, size, entry, 0, 0) != 0;
+    return DiscQueue_StartRead(DiscQueue_Get(), s->extraRead, s->readOffset, size, (void *)(offset + (sptr)s->blockData[slot]), path, size, entry, 0, 0) != 0;
 }
 
 /* Ratio of the voices for a pitch, once the phrase and the pause have had their say. */

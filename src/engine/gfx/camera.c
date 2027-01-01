@@ -1,5 +1,6 @@
 /* Functions from 0x80054350 to 0x80055614. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/gfx/types.h"
 #include "engine/scene/types.h"
 #include "engine/system/engine.h"
@@ -55,11 +56,6 @@ void PolygonList_Draw(void *arg0) {
 extern "C" u32 Color_GetBytes(void *);
 extern "C" void GXBegin(s32, s32, s32);
 typedef struct PolygonColor { u8 r, g, b, a; } PolygonColor;
-typedef union GxFifo {
-    f32 f;
-    u8 b;
-} GxFifo;
-#define GX_FIFO ((volatile GxFifo *)0xCC008000) /* what is written here goes to the GPU */
 static inline void PolygonList_PutVector(Vec4f &v) {
     f32 x, y, z;
     z = v.z;
@@ -159,7 +155,7 @@ extern "C" void PolygonList_DrawPolygons(PolygonList *arg0) {
 #pragma cplusplus reset
 
 extern void *Node_Destroy(void *, s32);
-s32 Camera_Destroy(s32 arg0, int arg1) {
+s32 Camera_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -315,9 +311,9 @@ void Camera_SetOffsetPoint(void *arg0, f32 *arg1) {
     Camera_SetOffset(arg0, arg1[0], arg1[1]);
 }
 
-s32 Camera_GetOffset(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
-    return (s32)&((Camera *)arg0)->offsetX;
+sptr Camera_GetOffset(void *arg0_) {
+    Camera *arg0 = arg0_;
+    return (s32)&arg0->offsetX;
 }
 
 void Camera_SetScissor(Camera *__restrict arg0, f32 *__restrict arg1) {
@@ -327,7 +323,7 @@ void Camera_SetScissor(Camera *__restrict arg0, f32 *__restrict arg1) {
     arg0->scissor.w = arg1[3];
 }
 
-s32 Camera_GetScissor(s32 arg0) {
+sptr Camera_GetScissor(sptr arg0) {
     return (s32)&((Camera *)arg0)->scissor;
 }
 
@@ -512,8 +508,8 @@ void Camera_SetEye(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->changed = 1;
 }
 
-s32 Camera_GetEye(s32 arg0) {
-    return (s32)&((Camera *)arg0)->eye;
+sptr Camera_GetEye(Camera *arg0) {
+    return (s32)&arg0->eye;
 }
 
 void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
@@ -524,8 +520,8 @@ void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->changed = 1;
 }
 
-s32 Camera_GetTarget(s32 arg0) {
-    return (s32)&((Camera *)arg0)->target;
+sptr Camera_GetTarget(Camera *arg0) {
+    return (s32)&arg0->target;
 }
 
 void Camera_SetUp(Camera *__restrict arg0, Vec4f *__restrict arg1) {

@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void *OpeningScreen_Create(s32);
+void *OpeningScreen_Create(sptr);
 void Vec4_Set(void *, f32, f32, f32, f32);
 void *Vec_SubtractSelf(void *, void *);
 f32 Vec_SetLength(f32 *, f32);

@@ -10,7 +10,7 @@ extern "C" {
 
 s32 SoundWork_GetBase(void);
 void SoundWork_Init(void);
-s32 SoundWork_Alloc(s32);
+sptr SoundWork_Alloc(s32);
 s32 Sound_GetWaveMemory(void);
 
 #ifdef __cplusplus

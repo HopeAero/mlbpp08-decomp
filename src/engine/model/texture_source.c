@@ -22,7 +22,7 @@ s32 TextureSource_QueryType(s32 arg0, void *arg1, s32 *arg2) {
     return 0;
 }
 
-void TextureSource_Apply(void *arg0, s32 arg1) {
+void TextureSource_Apply(void *arg0, sptr arg1) {
     extern s32 gCurrentTextureSource;
     gCurrentTextureSource = (s32)arg0;
     ((TextureSource *)arg0)->shape = (ShapeData *)arg1;
@@ -40,22 +40,22 @@ extern s32 gTextureSourceCount;
 extern void *gTextureSourceVtable[];
 extern u8 gEmptyName[8];
 s32 TextureSource_GetCount(void *arg0) {
-    s32 PairList_Count(s32);
-    s32 object = (s32)((TextureSource *)arg0)->shape;
+    s32 PairList_Count(sptr);
+    ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return PairList_Count((s32)((ShapeData *)object)->textures);
+    return PairList_Count((s32)object->textures);
 }
 
 s32 TextureSource_GetTexture(void *arg0, s32 arg1) {
-    s32 object = (s32)((TextureSource *)arg0)->shape;
+    ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return (s32)((ShapeData *)object)->textures + arg1 * 8;
+    return (s32)object->textures + arg1 * 8;
 }
 
 s32 TextureSource_GetPalette(void *arg0, s32 arg1) {
-    s32 object = (s32)((TextureSource *)arg0)->shape;
+    ShapeData *object = ((TextureSource *)arg0)->shape;
     if (object == 0) return 0;
-    return (s32)((ShapeData *)object)->palettes + arg1 * 8;
+    return (s32)object->palettes + arg1 * 8;
 }
 
 void TextureSource_SetLinearFilter(void *arg0, s32 arg1) {
@@ -71,7 +71,7 @@ void fn_8005F454(void *arg0, f32 farg0) {
     ((TextureSource *)arg0)->unk14 = farg0;
 }
 
-void TextureSource_AddImages(void *arg0, s32 arg1, s32 arg2) {
+void TextureSource_AddImages(void *arg0, sptr arg1, sptr arg2) {
     if (arg1 > 0U) {
         Gfx_SetLinearFilter(gGraphics, ((TextureSource *)arg0)->linearFilter);
         TexSet_AddImages(Gfx_GetTextures(gGraphics), (void *)arg1, (void *)arg2);

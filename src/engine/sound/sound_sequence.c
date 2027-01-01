@@ -1,5 +1,6 @@
 /* Functions from 0x8002BB5C to 0x80041738, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/sound/types.h"
 #include "engine/file/disc_queue.h"
 #include "engine/sound/sound_director.h"
@@ -137,7 +138,7 @@ void RemoteSpeaker_Resume(void) {
     if (gRemoteSpeakerOn != 0) {
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();
@@ -173,7 +174,7 @@ void RemoteSpeaker_Init(void) {
     if (gRemoteSpeakerOn != 0) {
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();
@@ -196,7 +197,7 @@ void RemoteSpeaker_Open(void) {
         gRemoteSpeakerOn = 1;
         memset(gRemoteSpeakerSamples, 0, 0x140);
         OSCreateAlarm(gRemoteSpeakerAlarm);
-        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((*(u32 *)0x800000F8 / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
+        OSSetPeriodicAlarm(gRemoteSpeakerAlarm, OSGetTime(), (6666667 * ((BUS_CLOCK / 4) / 125000)) / 8000, RemoteSpeaker_SendSamples);
         for (i = 0; i < 4; i++) {
             while (WPADControlSpeaker(i, 1, RemoteSpeaker_StartPlay) == -2) {
                 VIWaitForRetrace();

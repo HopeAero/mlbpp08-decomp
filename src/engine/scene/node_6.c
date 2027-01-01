@@ -72,9 +72,9 @@ void Node_SetColor(Node *__restrict arg0, f32 *__restrict arg1) {
 }
 #pragma dont_inline reset
 
-s32 Node_GetColor(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
-    return (s32)&((Node *)arg0)->color;
+sptr Node_GetColor(void *arg0_) {
+    Node *arg0 = arg0_;
+    return (s32)&arg0->color;
 }
 
 void Node_SetAlpha(Node *arg0, f32 farg0) {

@@ -83,7 +83,7 @@ extern "C" void *Sprite_Destroy(Sprite *arg0, s32 arg1) {
 
 /* Takes picture number arg2 of a loaded file, fixes its image and palette pointers and shows it. */
 void Sprite_LoadImage(s32 arg0, s32 file, s32 offset) {
-    void Sprite_SetImage(s32, SpriteData *);
+    void Sprite_SetImage(sptr, SpriteData *);
     SpriteData *data;
     s32 present;
     data = FileData_GetAddress(file, offset);
@@ -174,7 +174,7 @@ extern "C" s32 Sprite_SetImage(u8 *arg0, u8 *arg1) {
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
-s32 Sprite_GetRect(s32 arg0) {
+sptr Sprite_GetRect(sptr arg0) {
     return (s32)&((Sprite *)arg0)->rect;
 }
 static inline void PaneVec_Set(PaneVec *v, f32 x, f32 y, f32 z, f32 w) {
@@ -214,7 +214,7 @@ void Sprite_Draw(void *arg0) {
         TexSet_LoadImage(Gfx_GetTextures(gGraphics), self->data->texture, 0);
         if (self->data->palette != 0) {
             Gfx_GetTextures(gGraphics);
-            if (((s32 (*)(void *))(u32)Texture_IsBadPalette)(self->data->palette) == 0) {
+            if (((s32 (*)(void *))(uptr)Texture_IsBadPalette)(self->data->palette) == 0) {
                 TexSet_LoadPalette(Gfx_GetTextures(gGraphics), self->data->palette, 0);
             }
         }

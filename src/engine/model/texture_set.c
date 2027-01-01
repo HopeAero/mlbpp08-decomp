@@ -283,8 +283,8 @@ void PaletteCopy_Upload(void *arg0) {
     TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &((PaletteCopy *)arg0)->desc);
 }
 
-s32 PaletteCopy_GetPalette(s32 arg0) {
-    return (s32)&((PaletteCopy *)arg0)->desc;
+sptr PaletteCopy_GetPalette(PaletteCopy *arg0) {
+    return (s32)&arg0->desc;
 }
 
 void fn_80016374(void *arg0) {
@@ -442,10 +442,10 @@ void TextureSet_RemoveHook(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" {
-s32 TextureSet_SetTextures(void *, s32);
-s32 TextureSet_SetPalettes(void *, s32);
+s32 TextureSet_SetTextures(void *, sptr);
+s32 TextureSet_SetPalettes(void *, sptr);
 void TextureSource_Apply(void *);
-void TextureSource_AddImages(void *, s32, s32);
+void TextureSource_AddImages(void *, sptr, sptr);
 void ModelTextures_AfterDraw(void *);
 }
 
@@ -454,17 +454,17 @@ extern "C" void TextureSet_Apply(void *arg0, void *arg1) {
     if ((s32)((ShapeData *)arg1)->textures != 0) {
         s32 loaded = TextureSet_SetTextures(arg0, (s32)((ShapeData *)arg1)->textures) & 1;
         bool valid = loaded & TextureSet_SetPalettes(arg0, (s32)((ShapeData *)arg1)->palettes);
-        s32 first = (s32)((TextureSet *)arg0)->textures;
-        s32 second = (s32)((TextureSet *)arg0)->palettes;
+        void *first = ((TextureSet *)arg0)->textures;
+        void *second = ((TextureSet *)arg0)->palettes;
         if (valid) {
             TexSet_Reset(Gfx_GetTextures(gGraphics));
             for (HookObject *node = (HookObject *)((TextureSet *)arg0)->hooks.next; node != 0; node = (HookObject *)node->next) {
-                node->editLists(first, second);
+                node->editLists((sptr)first, (sptr)second);
             }
             Gfx_SetLinearFilter(gGraphics, ((TextureSet *)arg0)->source.linearFilter);
-            TexSet_AddImages(Gfx_GetTextures(gGraphics), (void *)first, (void *)second);
+            TexSet_AddImages(Gfx_GetTextures(gGraphics), first, second);
             for (HookObject *node = (HookObject *)((TextureSet *)arg0)->hooks.next; node != 0; node = (HookObject *)node->next) {
-                node->afterLoad(first, second);
+                node->afterLoad((sptr)first, (sptr)second);
             }
         } else {
             TextureSource_AddImages(arg0, (s32)((ShapeData *)arg1)->textures, (s32)((ShapeData *)arg1)->palettes);
@@ -482,7 +482,7 @@ extern "C" void TextureSet_AfterDraw(void *arg0) {
 
 #pragma cplusplus reset
 /* Copies a texture list into the set; short lists use the room inside the set itself. */
-s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
+s32 TextureSet_SetTextures(void *arg0, sptr arg1) {
     u32 PairList_Count(void *);
     TextureSet *self = arg0;
     TextureRef *source = (TextureRef *)arg1;
@@ -522,7 +522,7 @@ s32 TextureSet_SetTextures(void *arg0, s32 arg1) {
     return 1;
 }
 
-s32 TextureSet_SetPalettes(void *arg0, s32 arg1) {
+s32 TextureSet_SetPalettes(void *arg0, sptr arg1) {
     u32 PairList_Count2(void *);
     TextureSet *self = arg0;
     PaletteRef *source = (PaletteRef *)arg1;

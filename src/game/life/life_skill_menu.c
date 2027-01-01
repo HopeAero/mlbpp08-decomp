@@ -662,7 +662,7 @@ void LifeSkillMenu_DrawSkillNames(void *arg0) {
 void LifeSkillMenu_DrawSkillLevels(void *arg0) {
     void *LifeSkillGrid_Init(void *arg0);
     s32 Life_GetSkillLevel(u8);
-    void SurfBuilder_AddSurfAt(void *, s32, s16, s16);
+    void SurfBuilder_AddSurfAt(void *, sptr, s16, s16);
     u32 i;
     u32 t[8];
     struct Vec16 v[3];

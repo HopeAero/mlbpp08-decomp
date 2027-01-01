@@ -52,7 +52,7 @@ void QuatObj_SetAxisAngle(QuatObj *arg0, f32 *arg1, f32 arg2) {
     arg0->rotation.z = arg1[2] * scale;
 }
 
-int QuatObj_Destroy(int arg0, int arg1) {
+int QuatObj_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

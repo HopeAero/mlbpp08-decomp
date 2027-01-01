@@ -1021,7 +1021,7 @@ extern "C" void LookPreview_Update(u8 *arg0) {
 typedef struct V106EF4 { f32 x, y, z, w; } V106EF4;
 /* Puts the centre of the window of the player on a point of the page. */
 extern "C" void LookPreview_SetCenter(u8 *self, s32 x, s32 y) {
-    s32 Camera_GetScissor();
+    sptr Camera_GetScissor();
     V106EF4 v;
     v.x = 0.0f;
     v.y = 0.0f;

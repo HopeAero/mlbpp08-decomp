@@ -22,15 +22,15 @@ typedef struct MotionCache {
 extern s32 gBoneTableCount;
 extern void *gBoneTreeSkeleton;
 extern void *gBoneTreeGroup;
-extern s32 gBoneTreeMatrices;
+extern sptr gBoneTreeMatrices;
 extern s32 *gBoneTreePose;
-extern s32 gBoneTreeRemap;
+extern sptr gBoneTreeRemap;
 extern u8 lbl_8031AF2C;
 extern s32 gBoneTreeRestMatrices;
-extern s32 gBoneTreeRotations;
-extern s32 gBoneTreeTranslations;
-extern s32 gBoneTreeScales;
-extern s32 gBoneTreeLinks;
+extern sptr gBoneTreeRotations;
+extern sptr gBoneTreeTranslations;
+extern sptr gBoneTreeScales;
+extern sptr gBoneTreeLinks;
 extern s32 gBoneTreeFirstBone;
 extern u8 gBoneTreeHasScale;
 
@@ -178,7 +178,7 @@ void BoneTree_Start(const ShapeData *shape, const MotionData *motion, s32 arg2, 
             gBoneTreeHasScale = 0;
         }
     } else {
-        gBoneTreeFirstBone = 0;gBoneTreeLinks = (s32)shape->boneLinks;
+        gBoneTreeFirstBone = 0;gBoneTreeLinks = (sptr)shape->boneLinks;
         gBoneTreeHasScale = 0;
     }
     lbl_8031AF2C = (shape->flags >> 4) & 1;
@@ -1040,15 +1040,15 @@ f32 gPackedQuatFractions[4] = { 0.0f, 0.33333334f, 0.6666667f, 1.0f };
 s32 gMotionCacheUse = 1;
 f32 gPackedQuatAngleUnit = 0.0030739654f;
 s32 gBoneTreeFirstBone;
-s32 gBoneTreeLinks;
-s32 gBoneTreeScales;
-s32 gBoneTreeTranslations;
-s32 gBoneTreeRotations;
+sptr gBoneTreeLinks;
+sptr gBoneTreeScales;
+sptr gBoneTreeTranslations;
+sptr gBoneTreeRotations;
 s32 gBoneTreeRestMatrices;
 u8 lbl_8031AF2C;
-s32 gBoneTreeRemap;
+sptr gBoneTreeRemap;
 s32 * gBoneTreePose;
-s32 gBoneTreeMatrices;
+sptr gBoneTreeMatrices;
 void * gBoneTreeGroup;
 void * gBoneTreeSkeleton;
 s32 gBoneTableCount;

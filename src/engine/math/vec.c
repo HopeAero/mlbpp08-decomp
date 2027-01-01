@@ -75,7 +75,7 @@ s32 PairList_Count2(s32 *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void *OpeningScreen_Create(s32 arg0) {
+void *OpeningScreen_Create(sptr arg0) {
     OpeningScreen *p = Memory_New(sizeof(OpeningScreen));
     if (p != 0) {
         UpdateTask_Create(p);

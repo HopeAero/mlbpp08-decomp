@@ -65,9 +65,9 @@ typedef struct KssStream {
     /* 085C */ s32 phraseDuration;
     /* 0860 */ s32 startDelay;
     /* 0864 */ s32 nextDelay;
-    /* 0868 */ s32 coef;
-    /* 086C */ s32 firstBuffer;         /* the two places that take turns: one plays and the other holds the phrase read ahead */
-    /* 0870 */ s32 secondBuffer;
+    /* 0868 */ sptr coef;
+    /* 086C */ sptr firstBuffer;         /* the two places that take turns: one plays and the other holds the phrase read ahead */
+    /* 0870 */ sptr secondBuffer;
     /* 0874 */ s32 duration;
     /* 0878 */ s8 *buffer;              /* the one that plays */
     /* 087C */ s32 unk87C;
@@ -96,7 +96,7 @@ typedef struct KssStream {
     /* 08D8 */ s32 indexKey;            /* bank << 16 | sector of its index */
     /* 08DC */ s32 indexSector;         /* where the phrase starts */
     /* 08E0 */ s32 indexSlot;
-    /* 08E4 */ s32 indexData;           /* a sector for each slot */
+    /* 08E4 */ sptr indexData;           /* a sector for each slot */
     /* 08E8 */ KssIndexSlot *indexTable;
     /* 08EC */ KssIndexEntry hint;      /* entry given with the cue; sector 0: none */
     /* 08F4 */ s32 hintPage;
@@ -1253,7 +1253,7 @@ u32 KssStream_UpdateLoad(void *arg0) {
     if (s->elapsed <= 0) s->elapsed = KssStream_GetPhraseDuration(s->phrase);
     s->phraseDuration = s->duration = s->elapsed;
     if (next != 0) {
-        if ((s32)s->buffer == s->firstBuffer) s->buffer = (s8 *)s->secondBuffer;
+        if ((sptr)s->buffer == s->firstBuffer) s->buffer = (s8 *)s->secondBuffer;
         else s->buffer = (s8 *)s->firstBuffer;
         s->nextPhrase = 0;
     }
@@ -1472,7 +1472,7 @@ s32 KssStream_StartPhraseRead(KssStream *s, s32 second) {
 s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 sectors) {
     KssStream *s = (KssStream *)arg0;
     char path[0xC0];
-    s32 dest;
+    sptr dest;
     s32 *handle;
     s32 off;
     s32 base;
@@ -1482,7 +1482,7 @@ s32 KssStream_StartBlockRead(void *arg0, s32 id, s32 second, s32 size, s32 secto
     entry = SoundFile_GetVoiceEntry(KssPhrase_GetBank(id));
     if (second == 0) {
         handle = &s->dataRead;
-        dest = (s32)s->buffer + s->blockSize * (s->loadBlock & (s->blocks - 1));
+        dest = (sptr)s->buffer + s->blockSize * (s->loadBlock & (s->blocks - 1));
         off = s->readOffset;
     } else {
         dest = s->firstBuffer;
@@ -1691,7 +1691,7 @@ void KssStream_StartIndexRead(KssStream *s, s32 id) {
     s32 sector;
     s32 entry;
     s32 slot;
-    s32 dest;
+    sptr dest;
     s32 base;
     s32 best; s32 i; u32 min;
     u32 age;

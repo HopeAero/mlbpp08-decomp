@@ -563,7 +563,7 @@ void Match_ReleaseHudFiles(void) {
     extern s32 Match_IsSeasonMode(void);
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
-    extern void FileLoader_ReleaseList(void *, s32);
+    extern void FileLoader_ReleaseList(void *, sptr);
     s32 *lists = (s32 *)lbl_1_data_A700;
     s32 id;
     u32 *ids;

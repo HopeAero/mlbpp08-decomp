@@ -98,7 +98,7 @@ RenderState *RenderState_Init(RenderState *);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma function_align 4
-extern "C" int fn_80019660(int arg0, int arg1);
+extern "C" int fn_80019660(sptr arg0, int arg1);
 extern "C" void *RenderState_Destroy(RenderState *arg0, s32 arg1);
 extern "C" void RenderState_Begin(RenderState *self);
 extern "C" void RenderState_End(RenderState *self);
@@ -109,7 +109,7 @@ extern "C" s32 RenderState_QueryType(void);
 #pragma pop
 
 
-int fn_80019660(int arg0, int arg1) {
+int fn_80019660(sptr arg0, int arg1) {
     if (arg0 != 0) {
         if (arg1 > 0) {
             Memory_Delete((void *)arg0);

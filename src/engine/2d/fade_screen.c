@@ -21,7 +21,7 @@ typedef struct EffectNode {
 typedef struct FadeScreen {
     /* 000 */ UpdateTask task;
     /* 038 */ s32 order;            /* place among the children of parent; -1: the last one */
-    /* 03C */ s32 parent;
+    /* 03C */ sptr parent;
     /* 040 */ Sprite sprite;
     /* 14C */ u8 pad14C[4];
     /* 150 */ s32 state;            /* 0: the sprite has to be made; 1: working */
@@ -50,7 +50,7 @@ void *EffectNode_Init(void *arg0) {
     return arg0;
 }
 
-s32 EffectNode_Destroy(s32 arg0, int arg1) {
+s32 EffectNode_Destroy(sptr arg0, int arg1) {
     if (arg0 != 0) {
         Node_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
@@ -66,7 +66,7 @@ void Node_SetColor(void *, void *);
 void TexSet_Reset(void);
 void ScreenEffect_Apply(void *);
 void EffectNode_DrawSelf(void *arg0) {
-    s32 value;
+    sptr value;
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
     value = ((EffectNode *)arg0)->effect;
@@ -84,7 +84,7 @@ extern "C" void *FadeScreen_Create(void *arg0) {
         p = (u8 *)FadeScreen_Init(p);
     }
     if (p != 0) {
-        s32 mode;
+        sptr mode;
         memset(&gFadeScreenSprd, 0, sizeof(SpriteData));
         gFadeScreenSprd.magic = 'SPRD';
         gFadeScreenSprd.size = sizeof(SpriteData);
@@ -106,7 +106,7 @@ extern "C" void *FadeScreen_Create(void *arg0) {
 }
 #pragma cplusplus reset
 
-void FadeScreen_SetParent(void *arg0, s32 arg1, s32 arg2) {
+void FadeScreen_SetParent(void *arg0, sptr arg1, s32 arg2) {
     ((FadeScreen *)arg0)->order = arg2;
     ((FadeScreen *)arg0)->parent = arg1;
     if (arg1) {

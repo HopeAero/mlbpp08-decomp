@@ -12,7 +12,7 @@
 typedef void (Base302304::*BaseFn302304)();
 typedef void (SeqOwner41D334::*SeqFn41D334)();
 #pragma cplusplus reset
-extern void FileLoader_RequestList(void *, s32);
+extern void FileLoader_RequestList(void *, sptr);
 #pragma cplusplus on
 typedef int (Pm31F530::*Pmf31F530)();
 #pragma cplusplus reset
@@ -133,7 +133,7 @@ extern "C" void *memset(void *, int, unsigned long);
 
 #pragma opt_propagation reset
 
-void FileLoader_ReleaseList(void *, s32);
+void FileLoader_ReleaseList(void *, sptr);
 
 extern s8 *gGameState;
 
@@ -653,7 +653,7 @@ void MatchFiles_Create(s32 *arg0) {
 
 /* Frees the files of the list and takes it apart. */
 void *MatchFiles_Destroy(void *arg0, s32 arg1) {
-    extern void FileLoader_ReleaseList(void *, s32);
+    extern void FileLoader_ReleaseList(void *, sptr);
     if (arg0 != 0) {
         s32 v = *(s32 *)arg0;
         if (v != 0) {
@@ -665,7 +665,7 @@ void *MatchFiles_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern void FileLoader_RequestList(void *, s32);
+extern void FileLoader_RequestList(void *, sptr);
 /* Asks for the files of a list and remembers it. */
 void MatchFiles_Request(s32 *arg0, s32 arg1) {
     *arg0 = arg1;

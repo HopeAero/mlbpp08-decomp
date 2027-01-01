@@ -30,12 +30,12 @@ void *OriginNode_Create(void *arg0) {
     return p;
 }
 
-s32 OriginNode_Destroy(s32 arg0, int arg1) {
+s32 OriginNode_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Node_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
+        Node_Destroy(arg0, 0);
+        if (arg1 > 0) Memory_Delete(arg0);
     }
-    return arg0;
+    return (sptr)arg0;
 }
 
 #pragma cplusplus on

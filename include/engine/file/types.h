@@ -22,8 +22,8 @@ typedef struct Surf {
     /* 04 */ u32 partCapacity;
     /* 08 */ s32 textureCount;
     /* 0C */ s32 paletteCount;
-    /* 10 */ s32 textures;       /* the lists given to Surf_Init */
-    /* 14 */ s32 palettes;
+    /* 10 */ sptr textures;       /* the lists given to Surf_Init */
+    /* 14 */ sptr palettes;
     /* 18 */ PicturePart *parts; /* one more than partCapacity */
     /* 1C */ PictureData data;   /* what a Picture draws */
     /* 48 */ PictureList textureList;

@@ -64,9 +64,9 @@ typedef struct PictureGroup {
 /* elements[i].picture, with off = i * sizeof(PictureElement): three functions keep their own offset */
 #define PICTURE_AT(elements, off) (*(Picture **)((u8 *)(elements) + (off)))
 
-u8 *Picture_GetPalettes(s32);
+u8 *Picture_GetPalettes(sptr);
 static inline Picture *FindPictureByData(PictureGroup *arg0, s32 id) {
-    u32 Picture_GetData(s32);
+    uptr Picture_GetData(sptr);
     u32 i;
     for (i = 0; i < arg0->data->count; i++) {
         u32 cur = Picture_GetData((s32)arg0->elements[i].picture);
@@ -146,11 +146,11 @@ s32 Layout_CopyPoint(f32 *arg0, const s16 *arg1) {
     return 0;
 }
 
-s32 PictureGroup_New(s32 arg0) {
+sptr PictureGroup_New(sptr arg0) {
     extern void *gPictureGroupVtable[];
-    s32 p = (s32)Memory_New(0x50);
+    void *p = Memory_New(0x50);
     if (p != 0) {
-        UpdateTask_Create((void *)p);
+        UpdateTask_Create(p);
         ((PictureGroup *)p)->task.vtbl = gPictureGroupVtable;
         ((PictureGroup *)p)->data = 0;
         ((PictureGroup *)p)->parent = 0;
@@ -162,9 +162,9 @@ s32 PictureGroup_New(s32 arg0) {
         ((PictureGroup *)p)->drawPass = 5;
     }
     if (p != 0) {
-        p = (s32)Task_Start((void *)p, (void *)arg0, -1);
+        p = Task_Start(p, (void *)arg0, -1);
     }
-    return p;
+    return (sptr)p;
 }
 #pragma push
 #pragma cplusplus on
@@ -206,13 +206,13 @@ extern "C" s32 PictureGroup_Load(PictureGroup *arg0, s32 file, u32 offset) {
 
 
 void PictureGroup_SetParent(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((PictureGroup *)arg0)->parent = (void *)arg1;
+    void *arg1 = arg1_;
+    ((PictureGroup *)arg0)->parent = arg1;
 }
 
-s32 PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
+sptr PictureGroup_FindPicture(PictureGroup *arg0, s32 file, s32 offset) {
     void *Picture_ResolveData(s32, u32);
-    u32 Picture_GetData(s32);
+    uptr Picture_GetData(sptr);
     u32 i;
     s32 off;
     u32 id = (s32)Picture_ResolveData(file, (s32)offset);
@@ -276,7 +276,7 @@ s32 PictureGroup_SetY(PictureGroup *arg0, s32 arg1, f32 arg2) {
 }
 
 #pragma dont_inline on
-void PictureGroup_SetPosXYByData(s32 arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
+void PictureGroup_SetPosXYByData(sptr arg0, s32 file, s32 offset, f32 farg0, f32 farg1) {
     void *Picture_ResolveData(s32, u32);
     s32 PictureGroup_SetPosXY(PictureGroup *, s32, f32, f32);
     PictureGroup_SetPosXY((PictureGroup *)arg0, (s32)Picture_ResolveData(file, (s32)offset), farg0, farg1);
@@ -541,10 +541,10 @@ extern "C" void PictureGroup_Animate(void *arg0) {
 
 
 void PaletteAnim_New(void *arg0_) {
-    s32 arg0 = (s32)arg0_;
-    s32 result = (s32)Memory_New(0x60);
-    if (result != 0) result = (s32)PaletteAnim_Create((PaletteAnim *)result);
-    if (result != 0) (s32)Task_Start((void *)result, (void *)arg0, -1);
+    void *arg0 = arg0_;
+    PaletteAnim *result = Memory_New(0x60);
+    if (result != 0) result = PaletteAnim_Create(result);
+    if (result != 0) (s32)Task_Start(result, arg0, -1);
 }
 
 #pragma use_lmw_stmw on
@@ -573,7 +573,7 @@ void PaletteAnim_Load(PaletteAnim *arg0, s32 file, void *offset) {
 }
 #pragma use_lmw_stmw reset
 void PaletteAnim_SetPicture(PaletteAnim *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
+    Picture *arg1 = arg1_;
     if (arg0->picture != 0 && Picture_GetPalettes((s32)arg0->picture) == (u8 *)&arg0->palettes) {
         Picture_SetPalettes(arg0->picture, arg0->savedPalettes);
     }
@@ -581,15 +581,15 @@ void PaletteAnim_SetPicture(PaletteAnim *arg0, void *arg1_) {
         Memory_DeleteArray(arg0->copyBuffer);
         arg0->copyBuffer = 0;
     }
-    arg0->picture = (Picture *)arg1;
+    arg0->picture = arg1;
     if (arg1 != 0) {
         PaletteAnim_CopyPalettes(arg0);
     }
 }
 
 void PaletteAnim_SetTarget(void *arg0, void *arg1_) {
-    s32 arg1 = (s32)arg1_;
-    ((PaletteAnim *)arg0)->target = (struct PaletteData *)arg1;
+    struct PaletteData *arg1 = arg1_;
+    ((PaletteAnim *)arg0)->target = arg1;
 }
 
 void PaletteAnim_SetPlaying(PaletteAnim *arg0, s32 arg1) {

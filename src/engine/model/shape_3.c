@@ -1,5 +1,6 @@
 /* Functions from 0x80055620 to 0x8005B210, found by decomp-toolkit. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/gfx/gfx.h"
 #include "engine/types.h"
 #include "engine/model/shape.h"
@@ -11,8 +12,8 @@
 typedef struct HeapRange { u32 start; s32 size; } HeapRange;
 
 
-extern u32 OSGetArenaHi(void);
-extern u32 OSGetArenaLo(void);
+extern uptr OSGetArenaHi(void);
+extern uptr OSGetArenaLo(void);
 extern void OSSetArenaLo(u32); /* OSSetArenaLo */
 extern u32 OSAllocFromMEM2ArenaLo(u32, u32); /* allocate from the MEM2 arena: size, align */
 
@@ -35,7 +36,7 @@ typedef struct HeapBlock {
 } HeapBlock;
 
 typedef struct Heap {
-    /* 0 */ u32 start;
+    /* 0 */ uptr start;
     /* 4 */ u32 size;
     /* 8 */ HeapBlock *head;
     /* C */ HeapBlock *tail;
@@ -218,7 +219,7 @@ static inline void HeapBlock_Split(HeapBlock *b, u32 need) {
 }
 void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     u32 need;
-    u32 aligned;
+    uptr aligned;
     HeapBlock *next;
     u32 data;
     u32 gap;
@@ -237,7 +238,7 @@ void *Heap_Alloc(void *heapArg, s32 size, s32 align) {
     need = ((u32)align + size - 1) & ~((u32)align - 1);
     for (b = ((Heap *)heapArg)->head->nextFree; b->isFree; b = b->nextFree) {
         data = (u32)b + 32;
-        aligned = (u32)align * ((data + align - 1) / (u32)align);
+        aligned = (uptr)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= need + gap) {
             if (gap != 0) {
@@ -277,14 +278,14 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     HeapBlock *b;
     u32 need;
     HeapBlock *next;
-    u32 aligned;
+    uptr aligned;
     u32 data;
     u32 gap;
     HeapBlock *prev;
     HeapBlock *prevFree;
     HeapBlock *nextFree;
     HeapBlock *nb;
-    u32 addr;
+    uptr addr;
     HeapBlock *next2;
     u32 rsize2;
     HeapBlock *nb2;
@@ -298,7 +299,7 @@ void *Heap_AllocFromTail(void *heapArg, u32 size, s32 align) {
     need = ~((u32)align - 1) & ((u32)align + ((size + 31) & ~31) - 1);
     for (b = ((Heap *)heapArg)->tail->prevFree; b->isFree; b = b->prevFree) {
         data = (u32)b + 32;
-        aligned = (u32)align * ((data + align - 1) / (u32)align);
+        aligned = (uptr)align * ((data + align - 1) / (u32)align);
         gap = aligned - data;
         if (b->size >= gap + need) {
             if (gap != 0) {
@@ -386,7 +387,7 @@ void Heap_Free(void *heapArg, void *ptr) {
     if (ptr == NULL) {
         return;
     }
-    b = (HeapBlock *)(((u32)ptr - 32) & ~31);
+    b = (HeapBlock *)(((uptr)ptr - 32) & ~31);
     if (b->isFree) {
         return;
     }
@@ -458,7 +459,7 @@ extern s32 gHeapReady;
 /* Prepares a heap: a head block, one free block with all the memory and a tail block. */
 s32 Heap_Init(Heap *heap, u8 *start, u32 length) {
     HeapBlock *first = (HeapBlock *)(start + 32);
-    HeapBlock *tail = (HeapBlock *)(((u32)start + length - 32) & ~31);
+    HeapBlock *tail = (HeapBlock *)(((uptr)start + length - 32) & ~31);
     u32 size = (u8 *)tail - (u8 *)first - 32;
 
     heap->start = (u32)start;
@@ -484,7 +485,7 @@ s32 Memory_InitHeaps(void) {
     u8 *hi;
     u8 *lo;
     u32 size;
-    u32 start;
+    uptr start;
     OSGetArenaHi();
     if (OSGetArenaLo() <= (u32)__ArenaLo) {
         OSSetArenaLo((u32)__ArenaLo);
@@ -492,10 +493,10 @@ s32 Memory_InitHeaps(void) {
     gOSHeap = Memory_CreateOSHeap(0xA1A60);
     hi = (u8 *)OSGetArenaHi();
     lo = (u8 *)OSGetArenaLo();
-    if ((u32)hi < 0x81800000) {
+    if ((uptr)hi < MEM1_END) {
         size = hi - lo;
     } else {
-        size = (u8 *)0x81800000 - lo;
+        size = (u8 *)MEM1_END - lo;
     }
     (void)(f32)size;
     start = OSGetArenaLo();

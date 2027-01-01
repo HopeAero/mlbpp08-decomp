@@ -10,7 +10,7 @@ extern "C" {
 
 s32 Texture_IsBadPalette(void *);
 void Texture_SetCacheRegion(s32, void *);
-s32 TexSet_Init(void *, s32);
+s32 TexSet_Init(void *, sptr);
 void TexSet_Reset(void *);
 void TexSet_Reload(void *, s32);
 void TexSet_InvalidateAll(void);

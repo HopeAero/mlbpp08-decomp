@@ -23,8 +23,8 @@ struct ModelShader : RefCounted {
     /* 1C */ virtual void endPass();
     /* 20 */ virtual void drawPass(s32 shape);
     /* 24 */ virtual void drawModel(s32 geometry);
-    /* 28 */ virtual void beginModel(void *vertexFormat);
-    /* 2C */ virtual void setVertexFormat(void *vertexFormat);
+    /* 28 */ virtual void beginModel(u32 vertexFormat);
+    /* 2C */ virtual void setVertexFormat(u32 vertexFormat);
     /* 30 */ virtual void setSurface(void *material);
     /* 34 */ virtual void setTexture(void *textureUse);
     /* 38 */ virtual void endModel();

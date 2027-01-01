@@ -3808,7 +3808,7 @@ void BracketPiece_SetFlipY(void *arg0, void *arg1) {
 
 extern s32 Season_GetLastSeasonIndex(void *);
 extern s32 (*fn_1_613134(void))[8];
-extern void Picture_GetData(s32);
+extern void Picture_GetData(sptr);
 void BracketPiece_GetPictureData(u8 *arg0) {
     Picture_GetData(*(s32 *)(arg0 + 0xdc));
 }

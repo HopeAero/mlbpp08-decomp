@@ -1,5 +1,6 @@
 /* Functions from 0x8004403C to 0x8004C4EC. */
 #include "common.h"
+#include "engine/hardware.h"
 #include "engine/types.h"
 #include "engine/gfx/types.h"
 #include "engine/system/engine.h"
@@ -422,7 +423,7 @@ static inline void GfxAllocFrameBuffers(GfxState *p) {
     memset(p->frameBuffer[0], 0, fbSize);
     DCFlushRange(p->frameBuffer[0], fbSize);
     for (i = 1; i < 1; i++) {
-        p->frameBuffer[i] = (void *)(((s32)p->frameBuffer[0] + fbSize * i + 31) & ~31);
+        p->frameBuffer[i] = (void *)(((sptr)p->frameBuffer[0] + fbSize * i + 31) & ~31);
     }
 }
 
@@ -456,7 +457,7 @@ const f32 lbl_8031BE0C[1] = { 480.0f };
 /* Starts the renderer: video mode, frame buffer, command buffer, copy buffer, default lights and a first clear. */
 s32 Gfx_Init(GfxState *gfx, s32 arg1) {
     void DCFlushRange(void *, u32);
-    s32 GXInit(void *, s32);
+    sptr GXInit(void *, s32);
     void Gfx_PickRenderMode(GfxState *);
     int Gfx_InitFifo(GfxState *);
     void Gfx_OnDrawSync(s32);
@@ -1653,22 +1654,22 @@ int Gfx_InitFifo(GfxState *gfx) {
     void GXInitFifoBase(s32, s32, unsigned long);
     void GXSetCPUFifo(s32);
     void GXSetGPFifo(s32);
-    s32 fifo;
-    s32 buf;
+    sptr fifo;
+    void *buf;
     GXSetDrawDone();
-    fifo = (s32)Memory_New(0x80);
+    fifo = (sptr)Memory_New(0x80);
     if (fifo == 0) {
         return 0;
     }
     memset((void *)fifo, 0, 0x80);
-    buf = (s32)Heap_Alloc(gMem1Heap, 0xD0000, 0x20);
+    buf = Heap_Alloc(gMem1Heap, 0xD0000, 0x20);
     if (buf == 0) {
         return 0;
     }
-    memset((void *)buf, 0, 0xD0000);
-    DCFlushRange((void *)buf, 0xD0000);
-    GXInitFifoBase(fifo, buf, 0xD0000);
-    gfx->fifo = (void *)buf;
+    memset(buf, 0, 0xD0000);
+    DCFlushRange(buf, 0xD0000);
+    GXInitFifoBase(fifo, (sptr)buf, 0xD0000);
+    gfx->fifo = buf;
     gfx->fifoSize = 0xD0000;
     GXSetCPUFifo(fifo);
     GXSetGPFifo(fifo);
@@ -2173,18 +2174,18 @@ void Gfx_ClearBuffers(GfxState *p, s32 colorUpdate, s32 alphaUpdate, f32 *color,
             GXSetVtxAttrFmt(0, 9, 1, 4, 0);
             z = (-16777214.0f) * depth;
             GXBegin(0x80, 0, 4);
-            *(volatile f32 *)0xCC008000 = 1.0f;
-            *(volatile f32 *)0xCC008000 = (-1.0f);
-            *(volatile f32 *)0xCC008000 = z;
-            *(volatile f32 *)0xCC008000 = 1.0f;
-            *(volatile f32 *)0xCC008000 = 1.0f;
-            *(volatile f32 *)0xCC008000 = z;
-            *(volatile f32 *)0xCC008000 = (-1.0f);
-            *(volatile f32 *)0xCC008000 = 1.0f;
-            *(volatile f32 *)0xCC008000 = z;
-            *(volatile f32 *)0xCC008000 = (-1.0f);
-            *(volatile f32 *)0xCC008000 = (-1.0f);
-            *(volatile f32 *)0xCC008000 = z;
+            GX_FIFO->f = 1.0f;
+            GX_FIFO->f = (-1.0f);
+            GX_FIFO->f = z;
+            GX_FIFO->f = 1.0f;
+            GX_FIFO->f = 1.0f;
+            GX_FIFO->f = z;
+            GX_FIFO->f = (-1.0f);
+            GX_FIFO->f = 1.0f;
+            GX_FIFO->f = z;
+            GX_FIFO->f = (-1.0f);
+            GX_FIFO->f = (-1.0f);
+            GX_FIFO->f = z;
         }
         GfxSetZCompLoc(p, oldZCompLoc);
         GfxSetCullMode(p, oldCullMode);
@@ -2646,17 +2647,16 @@ s32 Gfx_GetTextureWrapT(GfxState *gfx) {
 }
 #pragma push
 #pragma fp_contract off
-#define GX_FIFO_F32 (*(volatile f32 *)0xCC008000)
 
 static inline void GfxPos3(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y;
-    GX_FIFO_F32 = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
 
 static inline void GfxTex2(f32 u, f32 v) {
-    GX_FIFO_F32 = u;
-    GX_FIFO_F32 = v;
+    GX_FIFO->f = u;
+    GX_FIFO->f = v;
 }
 
 static inline void GfxSetTevColor(GfxState *p, f32 *color) {
@@ -2684,14 +2684,14 @@ static inline void GfxSetTevColor(GfxState *p, f32 *color) {
 #pragma ppc_iro_level 1
 
 static inline void GfxPos3_8004A0B0(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y;
-    GX_FIFO_F32 = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
 
 static inline void GfxTex2_8004A0B0(f32 u, f32 v) {
-    GX_FIFO_F32 = u;
-    GX_FIFO_F32 = v;
+    GX_FIFO->f = u;
+    GX_FIFO->f = v;
 }
 
 /* Nearest multiple of step. */
@@ -2825,14 +2825,14 @@ void Gfx_DrawTexturedQuad(GfxState *p, f32 *__restrict p0, f32 *__restrict p1, f
 #pragma ppc_iro_level 1
 
 static inline void GfxPos3_8004ABA4(f32 x, f32 y, f32 z) {
-    GX_FIFO_F32 = x;
-    GX_FIFO_F32 = y;
-    GX_FIFO_F32 = z;
+    GX_FIFO->f = x;
+    GX_FIFO->f = y;
+    GX_FIFO->f = z;
 }
 
 static inline void GfxTex2_8004ABA4(f32 u, f32 v) {
-    GX_FIFO_F32 = u;
-    GX_FIFO_F32 = v;
+    GX_FIFO->f = u;
+    GX_FIFO->f = v;
 }
 
 /* Nearest multiple of step. */

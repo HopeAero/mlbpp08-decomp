@@ -43,7 +43,7 @@ extern "C" void ModelNode_SetModel(ModelNode *arg0, void *arg1_) {
     ((Node3DMethods *)arg0)->fillDefaults();
 }
 #pragma cplusplus reset
-s32 ModelNode_GetModel(void *arg0) {
+sptr ModelNode_GetModel(void *arg0) {
     return (s32)((ModelNode *)arg0)->model;
 }
 
@@ -94,7 +94,7 @@ extern "C" void ModelNode_SetRenderState(ModelNode *arg0, RefCounted *arg1) {
     arg0->renderState = arg1;
 }
 #pragma cplusplus reset
-s32 ModelNode_GetRenderState(void *arg0) {
+sptr ModelNode_GetRenderState(void *arg0) {
     return (s32)((ModelNode *)arg0)->renderState;
 }
 
@@ -124,7 +124,7 @@ extern "C" void ModelNode_SetTextureSet(void *arg0, TextureSourceObject *arg1) {
     ((ModelNode *)arg0)->textures = arg1;
 }
 #pragma cplusplus reset
-s32 ModelNode_GetTextureSet(void *arg0) {
+sptr ModelNode_GetTextureSet(void *arg0) {
     return (s32)((ModelNode *)arg0)->textures;
 }
 
@@ -226,8 +226,8 @@ extern "C" s32 ModelNode_FillDefaults(ModelNode *arg0) {
     return 1;
 }
 extern "C" void Node3D_TurnToCamera(void *);
-extern "C" s32 Node_GetColor(void *);
-extern "C" s32 Node3D_GetWorldMatrix(void *);
+extern "C" sptr Node_GetColor(void *);
+extern "C" sptr Node3D_GetWorldMatrix(void *);
 extern "C" void ModelNode_Draw(void *arg0) {
     s32 arg = 0;
     ModelData *info = ((ModelNode *)arg0)->model;
@@ -257,7 +257,7 @@ extern "C" void ModelNode_Draw(void *arg0) {
 #pragma cplusplus reset
 
 void ModelNode_LoadMatrix(void *arg0) {
-    s32 Model_GetMatrixCount(s32);
+    s32 Model_GetMatrixCount(sptr);
     void Node3D_LoadMatrix(void *);
     s32 var_r5;
     ModelData *model;

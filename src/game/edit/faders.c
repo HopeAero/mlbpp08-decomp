@@ -829,7 +829,7 @@ void *AnimPicture_Destroy(void *arg0, s32 arg1) {
 
 /* Makes a moving picture start to play, repeating. */
 void AnimPicture_Start(s32 arg0, void *arg1) {
-    s32 PictureAnim_New(void *);
+    sptr PictureAnim_New(void *);
     Screen_AttachNode((void *)(arg0 + 0xE0), (void *)arg0);
     Pane_SetRoot((void *)(arg0 + 0xE0), 0);
     *(s32 *)(arg0 + 0x1E0) = PictureAnim_New(arg1);
