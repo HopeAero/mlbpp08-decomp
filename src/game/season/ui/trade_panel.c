@@ -23,7 +23,7 @@
 #include "game/season/ui/season_picture.h"
 #include "game/season/ui/season_screen.h"
 #include "game/season/ui/season_team_cell.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/season/ui/travel_map.h"
 #include "game/system/mode_checks_and_memory.h"

@@ -16,7 +16,7 @@
 #include "game/league/league_team_figures_menu.h"
 #include "game/life/life_birth_date_picker.h"
 #include "game/life/life_choice_panel.h"
-#include "game/life/life_club_offer_row.h"
+#include "game/life/life_tutorial_panel.h"
 #include "game/life/life_contact_panel.h"
 #include "game/life/life_items_menu.h"
 #include "game/life/life_news.h"

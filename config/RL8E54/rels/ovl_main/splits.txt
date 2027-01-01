@@ -1358,7 +1358,7 @@ game/success/success_love_page.c:
 	.data       start:0x0005A380 end:0x0005A418
 	.bss        start:0x0000B9A8 end:0x0000B9C0
 
-game/success/success_place_steps.c:
+game/success/success_love_page_2.c:
 	.text       start:0x00214C60 end:0x00215104
 	.rodata     start:0x0001A160 end:0x0001A188
 	.data       start:0x0005A418 end:0x0005A498
@@ -2539,7 +2539,7 @@ game/life/life_batting_stats_menu_2.c:
 	.data       start:0x001354F0 end:0x001357E8
 	.bss        start:0x0001D5A8 end:0x0001D5B8
 
-game/life/life_batting_stats_menu_3.c:
+game/life/life_contact_menu.c:
 	.text       start:0x00427708 end:0x00427F04
 	.rodata     start:0x0002A268 end:0x0002A288
 	.data       start:0x001357E8 end:0x001358E8
@@ -2709,12 +2709,12 @@ game/life/life_store_panel.c:
 	.rodata     start:0x0002B538 end:0x0002B570
 	.data       start:0x0013AAA0 end:0x0013AB40
 
-game/life/life_store_panel_2.c:
+game/life/life_mood_panel.c:
 	.text       start:0x00462A08 end:0x004633E8
 	.rodata     start:0x0002B570 end:0x0002B598
 	.data       start:0x0013AB40 end:0x0013AC00
 
-game/life/life_store_panel_3.c:
+game/life/life_new_teammates_panel.c:
 	.text       start:0x004633E8 end:0x0046474C
 	.rodata     start:0x0002B598 end:0x0002B5B8
 	.data       start:0x0013AC00 end:0x0013ACA0
@@ -2767,7 +2767,7 @@ game/life/life_used_items_panel.c:
 	.rodata     start:0x0002C0A8 end:0x0002C0C8
 	.data       start:0x0013AEF8 end:0x0013B018
 
-game/life/life_club_offer_row.c:
+game/life/life_tutorial_panel.c:
 	.text       start:0x0047C534 end:0x0047C9C0
 	.rodata     start:0x0002C0C8 end:0x0002C108
 	.data       start:0x0013B018 end:0x0013B078
@@ -3029,7 +3029,7 @@ game/life/life_practice_list.c:
 	.rodata     start:0x0002ED70 end:0x0002ED98
 	.data       start:0x0013E848 end:0x0013E9F0
 
-game/life/life_debut_scene.c:
+game/life/life_retirement_scene.c:
 	.text       start:0x004C2C58 end:0x004C4620
 	.rodata     start:0x0002ED98 end:0x0002EE78
 	.data       start:0x0013E9F0 end:0x0013EB50
@@ -3426,7 +3426,7 @@ game/menu/head_to_head_menu_init.c:
 	.ctors      start:0x00000154 end:0x00000158
 	.rodata     start:0x000371D0 end:0x000371D8
 
-game/season/menu/season_item_counts_menu.c:
+game/season/menu/season_commemoration_room_menu.c:
 	.text       start:0x00550678 end:0x00551AD4
 	.rodata     start:0x000371D8 end:0x000372A8
 	.data       start:0x00146C88 end:0x00147088
@@ -3467,7 +3467,7 @@ game/season/menu/season_name_search_menu.c:
 	.text       start:0x0055C88C end:0x0055CACC
 	.data       start:0x00147DE8 end:0x00147EE0
 
-game/season/menu/season_awards_menu.c:
+game/season/menu/player_search_results_menu.c:
 	.text       start:0x0055CACC end:0x0055D210
 	.rodata     start:0x00037BF0 end:0x00037C08
 	.data       start:0x00147EE0 end:0x00147FE0
@@ -3913,7 +3913,7 @@ game/season/contract.c:
 	.data       start:0x00150398 end:0x00150528
 	.bss        start:0x00020688 end:0x00020690
 
-game/season/contract_2.c:
+game/season/free_agent_market.c:
 	.text       start:0x005C9C80 end:0x005CC69C
 	.rodata     start:0x0003D170 end:0x0003D188
 	.data       start:0x00150528 end:0x00150650
@@ -3975,7 +3975,7 @@ game/season/draft_prospects.c:
 	.rodata     start:0x0003D5E0 end:0x0003D808
 	.data       start:0x00151EF8 end:0x00152098
 
-game/season/draft_prospects_2.c:
+game/season/all_star_votes_panel.c:
 	.text       start:0x005E3664 end:0x005E4200
 	.rodata     start:0x0003D808 end:0x0003D830
 	.data       start:0x00152098 end:0x00152138
@@ -4056,7 +4056,7 @@ game/season/ui/season_picture_2_2.c:
 	.rodata     start:0x0003DD08 end:0x0003DD60
 	.data       start:0x00153978 end:0x001539C0
 
-game/season/ui/talk_panel.c:
+game/season/ui/retired_players_panel.c:
 	.text       start:0x005EEDD8 end:0x005EF1D4
 	.rodata     start:0x0003DD60 end:0x0003DDA0
 	.data       start:0x001539C0 end:0x00153A20
@@ -4237,7 +4237,7 @@ game/season/menu/draft_roster_summary_menu.c:
 	.rodata     start:0x0003FC80 end:0x0003FC98
 	.data       start:0x00157148 end:0x00157430
 
-game/season/menu/season_intro.c:
+game/season/menu/season_ending.c:
 	.text       start:0x00648348 end:0x00649DB4
 	.rodata     start:0x0003FC98 end:0x0003FD10
 	.data       start:0x00157430 end:0x00157630
@@ -4283,7 +4283,7 @@ game/season/menu/season_field_view_menu.c:
 	.rodata     start:0x00040378 end:0x000403C0
 	.data       start:0x0015A4B0 end:0x0015A910
 
-game/season/menu/season_system_menu_2.c:
+game/season/menu/team_reports_menu.c:
 	.text       start:0x00661F38 end:0x006628F8
 	.rodata     start:0x000403C0 end:0x00040680
 	.data       start:0x0015A910 end:0x0015AAA0
@@ -4346,17 +4346,17 @@ game/season/ui/draft_board.c:
 	.rodata     start:0x00040CC0 end:0x00040CF0
 	.data       start:0x0015D3F8 end:0x0015D540
 
-game/season/ui/season_text_roll_panels.c:
+game/season/ui/season_ending_panels.c:
 	.text       start:0x0067A880 end:0x0067B240
 	.rodata     start:0x00040CF0 end:0x00040D00
 	.data       start:0x0015D540 end:0x0015D660
 
-game/season/ui/season_text_roll_panels_2.c:
+game/season/ui/season_ending_panels_2.c:
 	.text       start:0x0067B240 end:0x0067B73C
 	.rodata     start:0x00040D00 end:0x00040D30
 	.data       start:0x0015D660 end:0x0015D748
 
-game/season/ui/season_text_roll_panels_3.c:
+game/season/ui/season_ending_panels_3.c:
 	.text       start:0x0067B73C end:0x0067BFFC
 	.rodata     start:0x00040D30 end:0x00040D50
 	.data       start:0x0015D748 end:0x0015D818
@@ -4528,7 +4528,7 @@ game/season/season_match_bonus_2.c:
 	.data       start:0x0015F8C8 end:0x0015F990
 	.bss        start:0x00022B04 end:0x00022B30
 
-game/season/season_match_bonus_3.c:
+game/season/options_row.c:
 	.text       start:0x0069F64C end:0x0069FDB8
 	.rodata     start:0x00042240 end:0x000424D8
 	.data       start:0x0015F990 end:0x0015FE38
@@ -4800,7 +4800,7 @@ game/menu/shop_cart_3.c:
 	.data       start:0x00164658 end:0x00164668
 	.bss        start:0x00025548 end:0x00025550
 
-game/menu/shop_cart_4.c:
+game/menu/sound_menu.c:
 	.text       start:0x006E2FF0 end:0x006E4ECC
 	.rodata     start:0x00044EA0 end:0x00044ED8
 	.data       start:0x00164668 end:0x001648F8

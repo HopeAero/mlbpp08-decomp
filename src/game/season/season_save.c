@@ -24,7 +24,7 @@
 #include "game/season/ui/dream_draft_window.h"
 #include "game/season/ui/season_character.h"
 #include "game/season/ui/season_picture.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/season/ui/trade_panel.h"
 #include "game/season/ui/weekly_award_row.h"
 #include "game/ui/scroll_window.h"

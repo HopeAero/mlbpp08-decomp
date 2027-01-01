@@ -17,7 +17,7 @@
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/award_display.h"
 #include "game/season/ui/season_team_cell.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/season/ui/unsigned_players_panel.h"
 #include "game/ui/scroll_window.h"

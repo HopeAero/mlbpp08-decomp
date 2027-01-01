@@ -11,7 +11,7 @@
 #include "game/roster/player_card.h"
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/player_generator.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "engine/system/task.h"
 #include "game/season/all_star_data.h"
 

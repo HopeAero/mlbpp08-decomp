@@ -1,4 +1,4 @@
-/* Functions of src/game/life/life_store_panel.c and src/game/life/life_store_panel_2.c and src/game/life/life_store_panel_3.c that other files use. */
+/* Functions of src/game/life/life_store_panel.c and src/game/life/life_mood_panel.c and src/game/life/life_new_teammates_panel.c that other files use. */
 #ifndef GAME_LIFE_LIFE_STORE_PANEL_H
 #define GAME_LIFE_LIFE_STORE_PANEL_H
 

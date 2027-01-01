@@ -7,7 +7,7 @@
 #include "pair.h"
 #include "game/match/hud/pause_stats.h"
 #include "game/league/league_stats_menu.h"
-#include "game/life/life_debut_scene.h"
+#include "game/life/life_retirement_scene.h"
 #include "game/roster/packed_player.h"
 #include "game/roster/player_card.h"
 #include "game/roster/player_code.h"

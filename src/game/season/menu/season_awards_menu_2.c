@@ -14,7 +14,7 @@
 #include "game/arrange/pitcher_select_menu.h"
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
-#include "game/season/menu/season_awards_menu.h"
+#include "game/season/menu/player_search_results_menu.h"
 #include "game/season/roster_and_period_stats.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/leader_snapshot.h"

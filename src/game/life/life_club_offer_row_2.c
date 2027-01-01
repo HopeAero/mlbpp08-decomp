@@ -9,7 +9,7 @@
 #include "engine/2d/picture.h"
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
-#include "game/life/life_club_offer_row.h"
+#include "game/life/life_tutorial_panel.h"
 #include "game/life/life_family_card.h"
 #include "game/roster/pitch_chart.h"
 #include "game/season/contract_offers.h"

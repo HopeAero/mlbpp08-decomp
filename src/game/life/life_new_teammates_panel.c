@@ -25,7 +25,7 @@
 #include "game/season/message_queue.h"
 #include "game/season/player_generator.h"
 #include "game/season/team_news.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/ui/panel.h"
 #include "game/ui/stretch_frame.h"
 #include "game/ui/talk_log.h"

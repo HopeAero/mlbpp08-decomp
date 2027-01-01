@@ -32,7 +32,7 @@
 #include "game/season/menu/ability_search_menu.h"
 #include "game/season/menu/league_records_menu.h"
 #include "game/season/menu/renewal_menu.h"
-#include "game/season/menu/season_awards_menu.h"
+#include "game/season/menu/player_search_results_menu.h"
 #include "game/season/menu/season_help_panel.h"
 #include "game/season/menu/season_name_search_menu.h"
 #include "game/season/menu/season_player_search_menu.h"

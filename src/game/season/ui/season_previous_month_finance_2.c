@@ -28,7 +28,7 @@
 #include "game/quick_play/mini_match_pitch.h"
 #include "game/season/schedule_maker.h"
 #include "game/ui/batter_grade_row.h"
-#include "game/season/menu/season_awards_menu.h"
+#include "game/season/menu/player_search_results_menu.h"
 
 /* Confetti Panel: 0x18C bytes. */
 typedef struct ConfettiPanel {

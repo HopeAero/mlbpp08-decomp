@@ -36,7 +36,7 @@
 #include "game/life/life_player.h"
 #include "game/life/life_school_panel.h"
 #include "game/roster/player_code.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/success/success_game_over.h"
 
 #pragma cplusplus on

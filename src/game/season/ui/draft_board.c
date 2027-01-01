@@ -23,7 +23,7 @@
 #include "game/season/message_queue.h"
 #include "game/season/season_setup_and_calendar.h"
 #include "game/season/ui/season_team_cell.h"
-#include "game/season/ui/season_text_roll_panels.h"
+#include "game/season/ui/season_ending_panels.h"
 #include "game/ui/label_and_slides.h"
 #include "game/ui/number_text.h"
 #include "game/ui/panel.h"

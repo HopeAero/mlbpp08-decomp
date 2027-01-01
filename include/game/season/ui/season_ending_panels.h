@@ -1,6 +1,6 @@
-/* Functions of src/game/season/ui/season_text_roll_panels.c and src/game/season/ui/season_text_roll_panels_2.c and src/game/season/ui/season_text_roll_panels_3.c that other files use. */
-#ifndef GAME_SEASON_UI_SEASON_TEXT_ROLL_PANELS_H
-#define GAME_SEASON_UI_SEASON_TEXT_ROLL_PANELS_H
+/* Functions of src/game/season/ui/season_ending_panels.c and src/game/season/ui/season_ending_panels_2.c and src/game/season/ui/season_ending_panels_3.c that other files use. */
+#ifndef GAME_SEASON_UI_SEASON_ENDING_PANELS_H
+#define GAME_SEASON_UI_SEASON_ENDING_PANELS_H
 
 #include "common.h"
 

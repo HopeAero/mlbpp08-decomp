@@ -1,6 +1,6 @@
-/* Functions of src/game/life/life_debut_scene.c that other files use. */
-#ifndef GAME_LIFE_LIFE_DEBUT_SCENE_H
-#define GAME_LIFE_LIFE_DEBUT_SCENE_H
+/* Functions of src/game/life/life_retirement_scene.c that other files use. */
+#ifndef GAME_LIFE_LIFE_RETIREMENT_SCENE_H
+#define GAME_LIFE_LIFE_RETIREMENT_SCENE_H
 
 #include "common.h"
 

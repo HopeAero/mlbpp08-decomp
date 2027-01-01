@@ -11,7 +11,7 @@
 #include "game/life/life_talk_stage.h"
 #include "game/roster/player_card.h"
 #include "game/season/draft_prospects.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/life/life_day_plan.h"
 #include "game/life/life_item.h"
 #include "game/season/player_generator.h"

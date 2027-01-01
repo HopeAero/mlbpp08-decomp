@@ -11,7 +11,7 @@
 #include "engine/memory.h"
 #include "engine/2d/pane.h"
 #include "game/arrange/pitcher_select_menu.h"
-#include "game/life/life_club_offer_row.h"
+#include "game/life/life_tutorial_panel.h"
 #include "game/menu/name_keyboard.h"
 #include "game/mii/mii.h"
 #include "game/season/day_simulator.h"

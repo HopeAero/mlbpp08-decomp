@@ -13,7 +13,7 @@
 #include "game/season/draft_prospects.h"
 #include "game/season/menu/season_team_picker.h"
 #include "game/season/season_setup_and_calendar.h"
-#include "game/season/ui/talk_panel.h"
+#include "game/season/ui/retired_players_panel.h"
 #include "game/season/ui/team_player_info_list.h"
 #include "game/ui/scroll_window.h"
 #include "game/ui/batter_grade_row.h"
