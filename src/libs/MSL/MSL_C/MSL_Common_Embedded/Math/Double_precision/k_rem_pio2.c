@@ -207,7 +207,7 @@ recompute:
 	}
 
 	/* compute n */
-	z = ldexp(z, q0);            /* actual value of z */
+	z = scalbn(z, q0);            /* actual value of z */
 	z -= 8.0 * floor(z * 0.125); /* trim off integer >= 8 */
 	n = (int)z;                  /*- cc 020130 -*/
 	z -= (double)n;
@@ -248,7 +248,7 @@ recompute:
 		if (ih == 2) {
 			z = one - z;
 			if (carry != 0)
-				z -= ldexp(one, q0);
+				z -= scalbn(one, q0);
 		}
 	}
 
@@ -281,7 +281,7 @@ recompute:
 			q0 -= 24;
 		}
 	} else { /* break z into 24-bit if necessary */
-		z = ldexp(z, -q0);
+		z = scalbn(z, -q0);
 		if (z >= two24) {
 			fw     = (double)((int)(twon24 * z)); /*- cc 020130 -*/
 			iq[jz] = (int)(z - two24 * fw);       /*- cc 020130 -*/
@@ -293,7 +293,7 @@ recompute:
 	}
 
 	/* convert integer "bit" chunk to floating-point value */
-	fw = ldexp(one, q0);
+	fw = scalbn(one, q0);
 	for (i = jz; i >= 0; i--) {
 		q[i] = fw * (double)iq[i];
 		fw *= twon24;

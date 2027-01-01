@@ -1,19 +1,9 @@
 #include <revolution/OS.h>
 #include <revolution/WPAD.h>
 
-WPADMemBlock _wmb[WPAD_MAX_CONTROLLERS];
+extern WPADMemBlock _wmb[WPAD_MAX_CONTROLLERS];
 
-void ResultCallback(s32 chan, s32 result) {
-    WPADCallback callback;
-
-    _wmb[chan].at_0x00 = 0;
-    callback = _wmb[chan].at_0x10;
-    _wmb[chan].at_0x10 = NULL;
-
-    if (callback != NULL) {
-        callback(chan, result);
-    }
-}
+void ResultCallback(s32 chan, s32 result);
 
 s32 WPADReadFaceData(s32 chan, void* dst, u16 size, u32 src, WPADCallback cb) {
     s32 result;

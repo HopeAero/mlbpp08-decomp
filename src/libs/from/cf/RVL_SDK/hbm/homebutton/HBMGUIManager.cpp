@@ -9,6 +9,8 @@
 
 extern "C" void Memory_Delete(void *);
 inline void operator delete(void *p) { Memory_Delete(p); }
+extern "C" void *Memory_New(size_t);
+inline void *operator new(size_t size) { return Memory_New(size); }
 
 namespace homebutton {
 namespace gui {

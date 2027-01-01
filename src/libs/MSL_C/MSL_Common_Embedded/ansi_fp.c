@@ -491,31 +491,7 @@ void __num2dec_internal(decimal* d, double x) {
     }
 }
 
-void __num2dec(const decform* form, double x, decimal* d) {
-    short digits = form->digits;
-    int i;
-    __num2dec_internal(d, x);
-    
-    if (d->sig.text[0] > 9) {
-        return;
-    }
-        
-    if (digits > SIGDIGLEN) {
-        digits = SIGDIGLEN;
-    }
-    
-    __rounddec(d, digits);
-
-    while(d->sig.length < digits){
-        d->sig.text[d->sig.length++] = 0;
-    }
-    
-    d->exp -= d->sig.length - 1;
-
-    for(i = 0; i < d->sig.length; i++) {
-        d->sig.text[i] += '0';
-    }
-}
+void __num2dec(const decform* form, double x, decimal* d);
 
 #if 0 // not linked in this game
 double __dec2num(const decimal *d)

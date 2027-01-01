@@ -45,7 +45,7 @@ static void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 static void SPEC1_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 static void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 
-extern u32 __PADSpec;
+u32 __PADSpec;
 // From rvl/si/siBios.c
 extern u32 __PADFixBits;
 static void (*PAD_MakeStatus)(s32, PADStatus*, u32[2]) = SPEC2_MakeStatus;
@@ -326,7 +326,7 @@ int PADInit(void) {
   return PADReset(0xf0000000);
 }
 
-void sub_801BB0D0(void);
+void __VIResetSIIdle(void);
 
 u32 PADRead(PADStatus* status) {
   int interrupts;
@@ -412,7 +412,7 @@ u32 PADRead(PADStatus* status) {
         (abs(abs(status->triggerR) - abs(PAD_AltStatus[i].triggerR))) >=
             thres ||
         status->button != PAD_AltStatus[i].button) {
-      sub_801BB0D0();
+      __VIResetSIIdle();
     }
 #undef abs
     memcpy(&PAD_AltStatus[i], status, 0xc);
@@ -677,17 +677,7 @@ PADSetSamplingCallback(PADSamplingCallback callback) {
   return prev;
 }
 
-int __PADDisableRecalibration(int disable) {
-  int interrupts;
-  int prev;
-  interrupts = OSDisableInterrupts();
-  prev = (oslow_30e3 & 0x40) ? true : false;
-  oslow_30e3 &= ~0x40;
-  if (disable)
-    oslow_30e3 |= 0x40;
-  OSRestoreInterrupts(interrupts);
-  return prev;
-}
+int __PADDisableRecalibration(int disable);
 
 OSResetFunctionInfo PAD_ResetFunctionInfo = { (void *)PAD_OnReset, 127, 0, 0 };
 char lbl_8031A6A8[2] = "A";

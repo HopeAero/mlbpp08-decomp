@@ -66,7 +66,7 @@ unsigned char __BTUInterruptHandlerStack[0x1000] ATTR_ALIGN(32);
 extern u8 lbl_8031A908[];
 
 // .sbss
-extern tBTA_APP_INFO_CBACK* _bte_app_info;
+tBTA_APP_INFO_CBACK* _bte_app_info;
 #if !defined(NDEBUG)
 static BOOLEAN enable_dbg_msg;
 #endif

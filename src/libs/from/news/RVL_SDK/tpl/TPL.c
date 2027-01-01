@@ -1,7 +1,7 @@
 #include <revolution/tpl.h>
 #include <revolution/os.h>
 
-void TPLBind(TPLPalettePtr ptr) {
+__declspec(weak) void TPLBind(TPLPalettePtr ptr) {
     u16 i;
 
     if (ptr->versionNumber != 2142000) {
@@ -31,7 +31,7 @@ void TPLBind(TPLPalettePtr ptr) {
     }
 }
 
-TPLDescriptorPtr TPLGet(TPLPalettePtr ptr, u32 id) {
+__declspec(weak) TPLDescriptorPtr TPLGet(TPLPalettePtr ptr, u32 id) {
     id %= ptr->numDescriptors;
     return &ptr->descriptorArray[id];
 }

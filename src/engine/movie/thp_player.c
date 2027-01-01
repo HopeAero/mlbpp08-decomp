@@ -529,7 +529,7 @@ void THPPlayer_UpdatePlayControl(u32 retraceCount) {
         }
     }
 }
-extern s64 fn_801299F8(s64 dividend, s64 divisor);   /* 64-bit division of the runtime library */
+extern s64 __div2i(s64 dividend, s64 divisor);   /* 64-bit division of the runtime library */
 extern const f32 lbl_8031BD4C;
 s32 THPPlayer_IsTimeForNextFrame(void) {
     s32 frameRate;
@@ -545,9 +545,9 @@ s32 THPPlayer_IsTimeForNextFrame(void) {
     } else {
         frameRate = lbl_8031BD4C * gTHPPlayer.header.frameRate;
         if (VIGetTvFormat() == 1) {
-            gTHPPlayer.curCount = fn_801299F8(gTHPPlayer.retraceCount * frameRate, 5000);
+            gTHPPlayer.curCount = __div2i(gTHPPlayer.retraceCount * frameRate, 5000);
         } else {
-            gTHPPlayer.curCount = fn_801299F8(gTHPPlayer.retraceCount * frameRate, 5994);
+            gTHPPlayer.curCount = __div2i(gTHPPlayer.retraceCount * frameRate, 5994);
         }
         if (gTHPPlayer.prevCount != gTHPPlayer.curCount) {
             gTHPPlayer.prevCount = gTHPPlayer.curCount;

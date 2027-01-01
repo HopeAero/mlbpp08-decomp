@@ -1540,9 +1540,9 @@ u32 __fwrite(u32 arg0, u32 arg1, s32 arg2, void *arg3);
 #pragma pop
 extern s32 __AID_Callback[2];
 
-extern void (*__msl_constraint_handler_8031B910)(const char *, void *, s32);
+extern void (*__msl_constraint_handler)(const char *, void *, s32);
 void __msl_runtime_constraint_violation_s(const char *msg, void *ptr, s32 error) {
-    if (__msl_constraint_handler_8031B910 != 0) {
-        __msl_constraint_handler_8031B910(msg, ptr, error);
+    if (__msl_constraint_handler != 0) {
+        __msl_constraint_handler(msg, ptr, error);
     }
 }

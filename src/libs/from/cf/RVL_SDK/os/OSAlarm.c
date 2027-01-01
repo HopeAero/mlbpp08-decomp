@@ -6,11 +6,11 @@
 
 #include <revolution/base/PPCArch.h>
 
-static BOOL OnReset(BOOL final, u32 event);
+BOOL OnReset(BOOL final, u32 event);
 static void DecrementerExceptionHandler(u8 type, OSContext* context);
 
 static OSAlarmQueue AlarmQueue;
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnReset, (u32)-1, 0, 0};
+extern OSShutdownFunctionInfo ShutdownFunctionInfo_80214D40;
 
 static void SetTimer(const OSAlarm* alarm) {
     OSTime timeLeft = alarm->fire - __OSGetSystemTime();
@@ -29,7 +29,7 @@ void __OSInitAlarm() {
         AlarmQueue.head = AlarmQueue.tail = NULL;
 
         __OSSetExceptionHandler(OS_EXCEPTION_DECREMENTER, DecrementerExceptionHandler);
-        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+        OSRegisterShutdownFunction(&ShutdownFunctionInfo_80214D40);
     }
 }
 
@@ -226,7 +226,7 @@ void OSSetAlarmTag(OSAlarm* alarm, u32 tag) {
     alarm->tag = tag;
 }
 
-static BOOL OnReset(BOOL final, u32 event) {
+BOOL OnReset(BOOL final, u32 event) {
     OSAlarm* iter;
     OSAlarm* next;
 

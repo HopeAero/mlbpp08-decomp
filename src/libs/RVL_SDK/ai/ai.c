@@ -56,9 +56,8 @@ u32 AIGetDMALength(void) {
     return ((__DSPRegs[0x1B] & 0x7FFF) << 5);
 }
 
-extern s32 lbl_8031B500;
 s32 AICheckInit(void) {
-    return lbl_8031B500;
+    return __AI_init_flag;
 }
 
 

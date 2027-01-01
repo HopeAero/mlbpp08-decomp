@@ -45,7 +45,7 @@
  */
 
 // .sdata2
-BD_ADDR const BT_BD_ANY = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+extern BD_ADDR const BT_BD_ANY;
 
 /*******************************************************************************
  * functions

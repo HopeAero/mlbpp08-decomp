@@ -69,7 +69,7 @@ static u32 __AXOutBuffer[OUT_RING_MAX][AX_SAMPLES_PER_FRAME] ALIGN(32);
 static DSPTask __AXDSPTask ALIGN(32);
 static u8 __AXDramImage[64] ALIGN(32);
 
-static void __AXDSPInitCallback(DSPTask* task);
+void __AXDSPInitCallback(DSPTask* task);
 static void __AXDSPResumeCallback(DSPTask* task);
 static void __AXDSPDoneCallback(DSPTask* task);
 static void __AXDSPRequestCallback(DSPTask* task);
@@ -183,13 +183,8 @@ void __AXOutAiCallback(void) {
     }
 }
 
-extern s32 lbl_8031B5E0;
-void fn_800BA3E4(void) {
-    lbl_8031B5E0 = 1;
-}
 
-
-static void __AXDSPInitCallback(DSPTask* task) {
+void __AXDSPInitCallback(DSPTask* task) {
 #pragma unused(task)
 
     __AXDSPInitFlag = TRUE;
@@ -394,9 +389,9 @@ s32 AXRmtAdvancePtr(s32 num) {
 
 /* what follows stands in our game where the reference has another version: our own reading of it */
 
-u16 lbl_8031A6C0 = 16;
-u16 lbl_8031A6C2 = 55;
-u16 lbl_8031A6C4 = 8192;
+u16 axDspInitVector = 16;
+u16 axDspResumeVector = 55;
+u16 axDspSlaveLength = 8192;
 void *__AXFXAlloc[1] = { (void *)__AXFXAllocFunction };
 void *__AXFXFree[1] = { (void *)__AXFXFreeFunction };
 extern AXOutCallback __AXUserFrameCallback;

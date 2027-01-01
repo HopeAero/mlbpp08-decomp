@@ -1,6 +1,6 @@
 #include "revolution/exi.h"
 
-const u32 __EXIFreq = 4;
+extern const u32 __EXIFreq;
 
 BOOL EXIWriteReg(s32 chan, u32 dev, u32 exiCmd, void* reg, s32 size) {
     BOOL ret = FALSE;
