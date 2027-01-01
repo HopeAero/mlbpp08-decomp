@@ -162,7 +162,7 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
     dst->body = src->body;
 }
 s32 Season_GetYearIndex(void);
-extern s32 lbl_1_bss_2096C;
+extern s32 gSeasonMaxYears;
 extern s32 lbl_1_data_151448[4];
 #pragma cplusplus on
 class Obj5DCA60 { public:
@@ -1901,7 +1901,7 @@ s32 Season_PickDayEvent(void *arg0) {
     } else if (Season_IsEventDay((void *)Season_GetCalendar(), 0x3a, team)) {
         set_5DB2F4(0xb, 0x3c0f);
     }
-    if (Season_GetYearIndex() < lbl_1_bss_2096C - 1) {
+    if (Season_GetYearIndex() < gSeasonMaxYears - 1) {
         if (Season_IsEventDay((void *)Season_GetCalendar(), 0x18, team)) {
             set_5DB2F4(0xc, 0x3c19);
         } else if (C5DB2F4(SeasonOptions_AreFreeAgentsOn)() && Season_IsEventDay((void *)Season_GetCalendar(), 0x1c, team)) {

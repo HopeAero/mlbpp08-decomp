@@ -33,15 +33,15 @@ struct VObj800546E4 {
 
 
 extern u8 lbl_801567A8[64];
-void *PolygonList_Create(PolygonList *arg0) {
+void *PolygonList_Create(void *arg0) {
     PolygonRender_Init(arg0);
-    arg0->vtbl = lbl_801567A8;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    arg0->polygons = 0;
-    arg0->unk20 = 0;
-    arg0->enabled = 0;
-    arg0->unk20_2 = 0;
+    ((PolygonList *)arg0)->vtbl = lbl_801567A8;
+    ((PolygonList *)arg0)->count = 0;
+    ((PolygonList *)arg0)->capacity = 0;
+    ((PolygonList *)arg0)->polygons = 0;
+    ((PolygonList *)arg0)->unk20 = 0;
+    ((PolygonList *)arg0)->enabled = 0;
+    ((PolygonList *)arg0)->unk20_2 = 0;
     return arg0;
 }
 
@@ -49,8 +49,8 @@ extern u8 gCameraTypeTag[8];
 int Node_QueryType(int, void*, int*);
 
 void PolygonList_DrawPolygons(PolygonList *);
-void PolygonList_Draw(PolygonList *arg0) {
-    if (arg0->count > 0) {
+void PolygonList_Draw(void *arg0) {
+    if (((PolygonList *)arg0)->count > 0) {
         PolygonList_DrawPolygons(arg0);
         Gfx_SetVertexColor(Engine_GetGraphics(), 0);
     }
@@ -180,70 +180,12 @@ s32 Camera_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 /* the camera of the renderer (object at least 0x2BC long) */
-typedef struct Vec4_80054810 {
-    f32 x, y, z, w;
-} Vec4_80054810;
 
 /* pointer to member function as the compiler lays it out */
-typedef struct Method_80054810 {
-    s32 adjust;
-    s32 index;
-    void *function;
-} Method_80054810;
-
-typedef struct Camera_80054810 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80054810 eye;
-    Vec4_80054810 rotation;
-    Vec4_80054810 target;
-    Vec4_80054810 up;
-    s32 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80054810 update;
-    void (*callback)(void);
-    f32 projection[4][4];
-    f32 unkD4[4][4];
-    f32 matrix114[4][4];
-    f32 view[3][4];
-    f32 matrix184[3][4];
-    Vec4_80054810 scissor;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 fov;
-    f32 sortNear;
-    f32 sortFar;
-    u8 unk1E4[0xC];
-    Vec4_80054810 clearColor;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80054810 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk268;
-    f32 unk26C;
-    u8 unk270[0x48];
-    u8 wideAspect;
-} Camera_80054810;
-
-extern Method_80054810 lbl_801567F8;
-extern Method_80054810 __ptmf_null; /* no method */
-extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
-extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
+extern MethodData lbl_801567F8;
+extern MethodData __ptmf_null; /* no method */
+extern Vec4f gColorBlack; /* 0, 0, 0, 1 */
+extern Vec4f lbl_802B59B0; /* 0, 1, 0, 0 */
 void fn_80054B1C(void);
 void Node_SetDrawPass(void *, s32);
 void Mtx44_SetIdentity(f32 (*)[4]);
@@ -251,33 +193,33 @@ f64 tan(f64);
 
 #pragma push
 #pragma fp_contract off
-static inline void Vec4Set_80054810(Vec4_80054810 *v, f32 x, f32 y, f32 z, f32 w) {
+static inline void Vec4Set_80054810(Vec4f *v, f32 x, f32 y, f32 z, f32 w) {
     v->x = x;
     v->y = y;
     v->z = z;
     v->w = w;
 }
-static inline void Vec4Copy_80054810(Vec4_80054810 *v, Vec4_80054810 *s) {
+static inline void Vec4Copy_80054810(Vec4f *v, Vec4f *s) {
     v->x = s->x;
     v->y = s->y;
     v->z = s->z;
     v->w = s->w;
 }
-static inline void SetSize_80054810(Camera_80054810 *camera) {
+static inline void SetSize_80054810(Camera *camera) {
     f32 height = Engine_GetGraphics()->pixelAspect[1];
     camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetScreenSize_80054810(Camera_80054810 *camera) {
+static inline void SetScreenSize_80054810(Camera *camera) {
     f32 height = Engine_GetGraphics()->orthoScale[1];
     camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetFov_80054810(Camera_80054810 *camera, f32 fov) {
+static inline void SetFov_80054810(Camera *camera, f32 fov) {
     f32 t = tan(0.5f * fov);
     if (0.0f != t) {
         camera->fov = fov;
@@ -286,10 +228,10 @@ static inline void SetFov_80054810(Camera_80054810 *camera, f32 fov) {
     }
 }
 
-void Camera_Init(Camera_80054810 *camera) {
+void Camera_Init(Camera *camera) {
     camera->classId = 0x20020000;
     Node_SetDrawPass(camera, 3);
-    { Vec4_80054810 v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 100.0f, 1.0f); Vec4Copy_80054810(&camera->eye, &v); }
+    { Vec4f v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 100.0f, 1.0f); Vec4Copy_80054810(&camera->eye, &v); }
     Vec4Copy_80054810(&camera->target, &gColorBlack);
     Vec4Copy_80054810(&camera->up, &lbl_802B59B0);
     camera->mode = 7;
@@ -311,7 +253,7 @@ void Camera_Init(Camera_80054810 *camera) {
     SetFov_80054810(camera, 0.25307277f);
     camera->sortNear = 25.0f;
     camera->sortFar = 100000.0f;
-    { Vec4_80054810 v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 0.0f, 1.0f); Vec4Copy_80054810(&camera->clearColor, &v); }
+    { Vec4f v __attribute__((aligned(16))); Vec4Set_80054810(&v, 0.0f, 0.0f, 0.0f, 1.0f); Vec4Copy_80054810(&camera->clearColor, &v); }
     camera->clearsColor = 0;
     camera->clearsDepth = 1;
     camera->unk200 = 0.0f;
@@ -367,19 +309,8 @@ extern "C" void Camera_AddToDrawList(u8 *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 
-typedef struct Unk80054BEC {
-    u8 pad0[0x80];
-    u8 unk80_0 : 6;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    u8 pad81[0x1C4 - 0x81];
-    f32 distance;
-    u8 pad1C8[0x1D8 - 0x1C8];
-    f32 fov;
-} Unk80054BEC;
-
 #pragma scheduling on
-void Camera_SetFov(Unk80054BEC *arg0, f32 arg1) {
+void Camera_SetFov(Camera *arg0, f32 arg1) {
     f32 t = tan(0.5f * arg1);
     if (0.0f != t) {
         arg0->fov = arg1;
@@ -389,8 +320,8 @@ void Camera_SetFov(Unk80054BEC *arg0, f32 arg1) {
 }
 #pragma scheduling reset
 void Camera_SetOffset(void *arg0, f32 farg0, f32 farg1) {
-    M2C_FIELD(arg0, f32 *, 0x260) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x264) = farg1;
+    ((Camera *)arg0)->offsetX = farg0;
+    ((Camera *)arg0)->offsetY = farg1;
 }
 
 void Camera_SetOffsetPoint(void *arg0, f32 *arg1) {
@@ -432,71 +363,55 @@ f32 Camera_GetOrthoWidth(void) { return lbl_8031BF50; }
 
 f32 Camera_GetOrthoHeight(void) { return lbl_8031BF54; }
 
-typedef struct UnkVec4f {
-    f32 x, y, z, w;
-} UnkVec4f;
-
-typedef struct Unk80055244 {
-    u8 pad0[0x40];
-    UnkVec4f eye;
-    u8 pad50[0x10];
-    UnkVec4f target;
-    UnkVec4f up;
-    u8 unk80_0 : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-} Unk80055244;
 
 /* the update methods in the order the original file uses them (0x801567F8) */
 #pragma force_active on
-Method_80054810 lbl_801567F8 = {0, -1, Camera_UpdateFlat};
-static Method_80054810 updateMethod1 = {0, -1, Camera_UpdateByRotation};
-static Method_80054810 updateMethod2 = {0, -1, Camera_UpdateByTarget};
-static Method_80054810 updateMethod3 = {0, -1, Camera_UpdateFlat};
-static Method_80054810 updateMethod4 = {0, -1, Camera_UpdateFlat};
-static Method_80054810 updateMethod5 = {0, -1, Camera_UpdateByTarget};
-static Method_80054810 updateMethod6 = {0, -1, Camera_UpdateByRotation};
-static Method_80054810 updateMethod7 = {0, -1, Camera_UpdateByTarget};
-static Method_80054810 updateMethod8 = {0, -1, Camera_UpdateFlat};
-static Method_80054810 updateMethod9 = {0, -1, Camera_UpdateFlat};
-static Method_80054810 updateMethod10 = {0, -1, Camera_UpdateByTarget};
+MethodData lbl_801567F8 = {0, -1, Camera_UpdateFlat};
+static MethodData updateMethod1 = {0, -1, Camera_UpdateByRotation};
+static MethodData updateMethod2 = {0, -1, Camera_UpdateByTarget};
+static MethodData updateMethod3 = {0, -1, Camera_UpdateFlat};
+static MethodData updateMethod4 = {0, -1, Camera_UpdateFlat};
+static MethodData updateMethod5 = {0, -1, Camera_UpdateByTarget};
+static MethodData updateMethod6 = {0, -1, Camera_UpdateByRotation};
+static MethodData updateMethod7 = {0, -1, Camera_UpdateByTarget};
+static MethodData updateMethod8 = {0, -1, Camera_UpdateFlat};
+static MethodData updateMethod9 = {0, -1, Camera_UpdateFlat};
+static MethodData updateMethod10 = {0, -1, Camera_UpdateByTarget};
 #pragma force_active reset
-extern Vec4_80054810 gColorBlack; /* 0, 0, 0, 1 */
-extern Vec4_80054810 lbl_802B59B0; /* 0, 1, 0, 0 */
+extern Vec4f gColorBlack; /* 0, 0, 0, 1 */
+extern Vec4f lbl_802B59B0; /* 0, 1, 0, 0 */
 
 #pragma push
 #pragma ppc_iro_level 0
 #pragma opt_propagation on
 
-static inline void SetSize_80054DEC(Camera_80054810 *camera) {
+static inline void SetSize_80054DEC(Camera *camera) {
     f32 height = Engine_GetGraphics()->pixelAspect[1];
     camera->width = Engine_GetGraphics()->pixelAspect[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void SetScreenSize_80054DEC(Camera_80054810 *camera) {
+static inline void SetScreenSize_80054DEC(Camera *camera) {
     f32 height = Engine_GetGraphics()->orthoScale[1];
     camera->width = Engine_GetGraphics()->orthoScale[0];
     camera->height = height;
     camera->changed = 1;
 }
 
-static inline void Vec4Copy_80054DEC(Vec4_80054810 *v, const Vec4_80054810 *s) {
+static inline void Vec4Copy_80054DEC(Vec4f *v, const Vec4f *s) {
     v->x = s->x;
     v->y = s->y;
     v->z = s->z;
     v->w = s->w;
 }
 
-static inline void SetTarget_80054DEC(Camera_80054810 *camera, const Vec4_80054810 *target, const Vec4_80054810 *up) {
+static inline void SetTarget_80054DEC(Camera *camera, const Vec4f *target, const Vec4f *up) {
     Vec4Copy_80054DEC(&camera->target, target);
     Vec4Copy_80054DEC(&camera->up, up);
 }
 
-static inline void SetPlace_80054DEC(Camera_80054810 *camera, const Vec4_80054810 *eye, const Vec4_80054810 *rotation) {
+static inline void SetPlace_80054DEC(Camera *camera, const Vec4f *eye, const Vec4f *rotation) {
     Vec4Copy_80054DEC(&camera->eye, eye);
     Vec4Copy_80054DEC(&camera->rotation, rotation);
 }
@@ -508,7 +423,7 @@ static inline s32 ViewHeight_80054DEC(GfxState *gfx) { return gfx->height; }
  * The default case keeps the camera where it is (SetPlace with its own eye and rotation): those stores vanish, but the
  * four registers they held are visible in the original. Case 0 had a statement of its own that leaves no code (guess).
  */
-void Camera_SetMode(Camera_80054810 *camera, s32 mode) {
+void Camera_SetMode(Camera *camera, s32 mode) {
     switch (mode) {
     case 0:
         (void)0; /* FAKEMATCH: a statement without code is needed here; probably a debug macro that was switched off, but the real one cannot be known */
@@ -563,35 +478,35 @@ const f32 lbl_8031BF54 = 480.0f;
 
 #pragma pop
 
-extern Method_80054810 lbl_8015687C;
-extern Vec4_80054810 gColorBlack;
+extern MethodData lbl_8015687C;
+extern Vec4f gColorBlack;
 
 /* look-at camera: position, target and up vector given by the caller */
-void Camera_SetLookAt(Camera_80054810 *camera, const Vec4_80054810 *eye, const Vec4_80054810 *target, const Vec4_80054810 *up) {
+void Camera_SetLookAt(void *camera, const Vec4f *eye, const Vec4f *target, const Vec4f *up) {
     f32 height;
-    camera->mode = 1;
-    camera->update = lbl_8015687C;
-    camera->rotation.x = gColorBlack.x;
-    camera->rotation.y = gColorBlack.y;
-    camera->rotation.z = gColorBlack.z;
-    camera->rotation.w = gColorBlack.w;
+    ((Camera *)camera)->mode = 1;
+    ((Camera *)camera)->update = lbl_8015687C;
+    ((Camera *)camera)->rotation.x = gColorBlack.x;
+    ((Camera *)camera)->rotation.y = gColorBlack.y;
+    ((Camera *)camera)->rotation.z = gColorBlack.z;
+    ((Camera *)camera)->rotation.w = gColorBlack.w;
     height = Engine_GetGraphics()->pixelAspect[1];
-    camera->width = Engine_GetGraphics()->pixelAspect[0];
-    camera->height = height;
-    camera->changed = 1;
-    camera->mode = 1;
-    camera->eye.x = eye->x;
-    camera->eye.y = eye->y;
-    camera->eye.z = eye->z;
-    camera->eye.w = eye->w;
-    camera->target.x = target->x;
-    camera->target.y = target->y;
-    camera->target.z = target->z;
-    camera->target.w = target->w;
-    camera->up.x = up->x;
-    camera->up.y = up->y;
-    camera->up.z = up->z;
-    camera->up.w = up->w;
+    ((Camera *)camera)->width = Engine_GetGraphics()->pixelAspect[0];
+    ((Camera *)camera)->height = height;
+    ((Camera *)camera)->changed = 1;
+    ((Camera *)camera)->mode = 1;
+    ((Camera *)camera)->eye.x = eye->x;
+    ((Camera *)camera)->eye.y = eye->y;
+    ((Camera *)camera)->eye.z = eye->z;
+    ((Camera *)camera)->eye.w = eye->w;
+    ((Camera *)camera)->target.x = target->x;
+    ((Camera *)camera)->target.y = target->y;
+    ((Camera *)camera)->target.z = target->z;
+    ((Camera *)camera)->target.w = target->w;
+    ((Camera *)camera)->up.x = up->x;
+    ((Camera *)camera)->up.y = up->y;
+    ((Camera *)camera)->up.z = up->z;
+    ((Camera *)camera)->up.w = up->w;
 }
 
 int Camera_TryCast(int arg0, void *arg1, int *arg2) {
@@ -602,7 +517,7 @@ int Camera_TryCast(int arg0, void *arg1, int *arg2) {
     return Node_QueryType(arg0, arg1, arg2);
 }
 
-void Camera_SetEye(Unk80055244 *__restrict arg0, UnkVec4f *__restrict arg1) {
+void Camera_SetEye(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->eye.x = arg1->x;
     arg0->eye.y = arg1->y;
     arg0->eye.z = arg1->z;
@@ -614,7 +529,7 @@ s32 Camera_GetEye(s32 arg0) {
     return arg0 + 0x40;
 }
 
-void Camera_SetTarget(Unk80055244 *__restrict arg0, UnkVec4f *__restrict arg1) {
+void Camera_SetTarget(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->target.x = arg1->x;
     arg0->target.y = arg1->y;
     arg0->target.z = arg1->z;
@@ -626,7 +541,7 @@ s32 Camera_GetTarget(s32 arg0) {
     return arg0 + 0x60;
 }
 
-void Camera_SetUp(Unk80055244 *__restrict arg0, UnkVec4f *__restrict arg1) {
+void Camera_SetUp(Camera *__restrict arg0, Vec4f *__restrict arg1) {
     arg0->up.x = arg1->x;
     arg0->up.y = arg1->y;
     arg0->up.z = arg1->z;
@@ -634,125 +549,67 @@ void Camera_SetUp(Unk80055244 *__restrict arg0, UnkVec4f *__restrict arg1) {
     arg0->changed = 1;
 }
 
-void Camera_SetChanged(Unk80055244 *arg0, s32 arg1) {
-    arg0->changed = arg1;
+void Camera_SetChanged(void *arg0, s32 arg1) {
+    ((Camera *)arg0)->changed = arg1;
 }
 
-s32 Camera_IsChanged(Unk80055244 *arg0) {
-    return arg0->changed;
+s32 Camera_IsChanged(void *arg0) {
+    return ((Camera *)arg0)->changed;
 }
 /* the camera of the renderer (object at least 0x2BC long) */
-typedef struct Vec4_80055300 {
-    f32 x, y, z, w;
-} Vec4_80055300;
 
 /* pointer to member function as the compiler lays it out */
-typedef struct Method_80055300 {
-    s32 adjust;
-    s32 index;
-    void *function;
-} Method_80055300;
-
-typedef struct Camera_80055300 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055300 eye;
-    Vec4_80055300 rotation;
-    Vec4_80055300 target;
-    Vec4_80055300 up;
-    s32 mode : 4;
-    u8 clearsDepth : 1;
-    u8 clearsColor : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055300 update;
-    void (*callback)(void);
-    f32 projection[4][4];
-    f32 unkD4[4][4];
-    f32 matrix114[4][4];
-    f32 view[3][4];
-    f32 matrix184[3][4];
-    Vec4_80055300 scissor;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 nearPlane;
-    f32 farPlane;
-    f32 fov;
-    f32 sortNear;
-    f32 sortFar;
-    u8 unk1E4[0xC];
-    Vec4_80055300 clearColor;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055300 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 offsetX;
-    f32 offsetY;
-    f32 unk268;
-    f32 unk26C;
-    u8 unk270[0x48];
-    u8 wideAspect;
-} Camera_80055300;
-
 #pragma push
 
 /* copies everything that defines the view from another camera */
-void Camera_Copy(Camera_80055300 *__restrict camera, const Camera_80055300 *__restrict source) {
-    camera->eye.x = source->eye.x;
-    camera->eye.y = source->eye.y;
-    camera->eye.z = source->eye.z;
-    camera->eye.w = source->eye.w;
-    camera->rotation.x = source->rotation.x;
-    camera->rotation.y = source->rotation.y;
-    camera->rotation.z = source->rotation.z;
-    camera->rotation.w = source->rotation.w;
-    camera->target.x = source->target.x;
-    camera->target.y = source->target.y;
-    camera->target.z = source->target.z;
-    camera->target.w = source->target.w;
-    camera->up.x = source->up.x;
-    camera->up.y = source->up.y;
-    camera->up.z = source->up.z;
-    camera->up.w = source->up.w;
-    camera->changed = source->changed;
-    camera->unk240.x = source->unk240.x;
-    camera->unk240.y = source->unk240.y;
-    camera->unk240.z = source->unk240.z;
-    camera->unk240.w = source->unk240.w;
-    camera->distance = source->distance;
-    camera->width = source->width;
-    camera->height = source->height;
-    camera->unk258 = source->unk258;
-    camera->unk25C = source->unk25C;
-    camera->offsetX = source->offsetX;
-    camera->offsetY = source->offsetY;
-    camera->unk268 = source->unk268;
-    camera->unk26C = source->unk26C;
-    camera->unk1C8 = source->unk1C8;
-    camera->unk1CC = source->unk1CC;
-    camera->nearPlane = source->nearPlane;
-    camera->farPlane = source->farPlane;
-    camera->fov = source->fov;
-    camera->scissor.x = source->scissor.x;
-    camera->scissor.y = source->scissor.y;
-    camera->scissor.z = source->scissor.z;
-    camera->scissor.w = source->scissor.w;
-    camera->sortNear = source->sortNear;
-    camera->sortFar = source->sortFar;
-    camera->wideAspect = source->wideAspect;
+void Camera_Copy(void *__restrict camera, const Camera *__restrict source) {
+    ((Camera *)camera)->eye.x = source->eye.x;
+    ((Camera *)camera)->eye.y = source->eye.y;
+    ((Camera *)camera)->eye.z = source->eye.z;
+    ((Camera *)camera)->eye.w = source->eye.w;
+    ((Camera *)camera)->rotation.x = source->rotation.x;
+    ((Camera *)camera)->rotation.y = source->rotation.y;
+    ((Camera *)camera)->rotation.z = source->rotation.z;
+    ((Camera *)camera)->rotation.w = source->rotation.w;
+    ((Camera *)camera)->target.x = source->target.x;
+    ((Camera *)camera)->target.y = source->target.y;
+    ((Camera *)camera)->target.z = source->target.z;
+    ((Camera *)camera)->target.w = source->target.w;
+    ((Camera *)camera)->up.x = source->up.x;
+    ((Camera *)camera)->up.y = source->up.y;
+    ((Camera *)camera)->up.z = source->up.z;
+    ((Camera *)camera)->up.w = source->up.w;
+    ((Camera *)camera)->changed = source->changed;
+    ((Camera *)camera)->unk240.x = source->unk240.x;
+    ((Camera *)camera)->unk240.y = source->unk240.y;
+    ((Camera *)camera)->unk240.z = source->unk240.z;
+    ((Camera *)camera)->unk240.w = source->unk240.w;
+    ((Camera *)camera)->distance = source->distance;
+    ((Camera *)camera)->width = source->width;
+    ((Camera *)camera)->height = source->height;
+    ((Camera *)camera)->unk258 = source->unk258;
+    ((Camera *)camera)->unk25C = source->unk25C;
+    ((Camera *)camera)->offsetX = source->offsetX;
+    ((Camera *)camera)->offsetY = source->offsetY;
+    ((Camera *)camera)->unk268 = source->unk268;
+    ((Camera *)camera)->unk26C = source->unk26C;
+    ((Camera *)camera)->unk1C8 = source->unk1C8;
+    ((Camera *)camera)->unk1CC = source->unk1CC;
+    ((Camera *)camera)->nearPlane = source->nearPlane;
+    ((Camera *)camera)->farPlane = source->farPlane;
+    ((Camera *)camera)->fov = source->fov;
+    ((Camera *)camera)->scissor.x = source->scissor.x;
+    ((Camera *)camera)->scissor.y = source->scissor.y;
+    ((Camera *)camera)->scissor.z = source->scissor.z;
+    ((Camera *)camera)->scissor.w = source->scissor.w;
+    ((Camera *)camera)->sortNear = source->sortNear;
+    ((Camera *)camera)->sortFar = source->sortFar;
+    ((Camera *)camera)->wideAspect = source->wideAspect;
 }
 #pragma pop
 
-void Camera_SetClearsColor(Unk80055244 *arg0, s32 arg1) {
-    arg0->clearsColor = arg1;
+void Camera_SetClearsColor(void *arg0, s32 arg1) {
+    ((Camera *)arg0)->clearsColor = arg1;
 }
 
 void Camera_SetClearColor(f32 *__restrict arg0, f32 *__restrict arg1) {
@@ -762,19 +619,19 @@ void Camera_SetClearColor(f32 *__restrict arg0, f32 *__restrict arg1) {
     arg0[0x1FC / 4] = arg1[3];
 }
 
-void Camera_SetClearsDepth(Unk80055244 *arg0, s32 arg1) {
-    arg0->clearsDepth = arg1;
+void Camera_SetClearsDepth(void *arg0, s32 arg1) {
+    ((Camera *)arg0)->clearsDepth = arg1;
 }
 
 void fn_80055610(void) {
 
 }
 
-Method_80054810 lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
+MethodData lbl_8015687C = { 0, -1, Camera_UpdateByTarget };
 /* three more that no function of the game uses */
-Method_80054810 lbl_80156888 = { 0, -1, Camera_UpdateByRotation };
-Method_80054810 lbl_80156894 = { 0, -1, Camera_UpdateByTarget };
-Method_80054810 lbl_801568A0 = { 0, -1, fn_80055DEC };
+MethodData lbl_80156888 = { 0, -1, Camera_UpdateByRotation };
+MethodData lbl_80156894 = { 0, -1, Camera_UpdateByTarget };
+MethodData lbl_801568A0 = { 0, -1, fn_80055DEC };
 extern void Node_SetVisible(void);
 extern void Camera_UpdateMatrices(void);
 extern void Node_DrawEntry(void);

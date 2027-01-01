@@ -1787,8 +1787,8 @@ u8 LifeTalk_FindLineupOutfielder(void *list, u16 self, u16 *out, s32 i) {
 
 /* Greets a teammate at the first spring training and adds him to the contacts. */
 void LifeTalk_GreetTeammate(u16 arg0) {
-    s32 a = Season_GetTeamOfPlayer(arg0);
-    s32 b = Season_GetTeamOfPlayer((u16)Life_GetPlayerId());
+    s32 a = Season_GetPlayerAge(arg0);
+    s32 b = Season_GetPlayerAge((u16)Life_GetPlayerId());
     PackedPlayer_GetProYears(Life_GetPlayerRecord());
     PackedPlayer_GetProYears(PlayerTable_GetById(arg0));
     if (a < b) {
@@ -2078,7 +2078,7 @@ void LifeTalk_GreetTeam(void) {
                         IdList_Destroy(&list2, -1);
                     }
                     LifeTalk_QueueStory(EV_CAMP_ROOKIEGREETING1, 0);
-                    LifeTalk_SetNumber(0, Season_GetTeamOfPlayer(*(u16 *)fn_1_87FE8(&list, n)));
+                    LifeTalk_SetNumber(0, Season_GetPlayerAge(*(u16 *)fn_1_87FE8(&list, n)));
                     fn_1_4649B0(0, *(u16 *)fn_1_87FE8(&list, n));
                     LifeTalk_SetPlayer(0, *(u16 *)fn_1_87FE8(&list, n));
                     LifeTalk_SetText(0, (s32)LifeText_GetName(7, PackedPlayer_GetMainPosition(PlayerTable_GetById(*(u16 *)fn_1_87FE8(&list, n))) - 1));

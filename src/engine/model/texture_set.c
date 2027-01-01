@@ -2,6 +2,7 @@
 #include "common.h"
 #include "engine/model/types.h"
 #include "engine/memory.h"
+#include "engine/gfx/types.h"
 #include "engine/gfx/gfx.h"
 #include "engine/model/shadow.h"
 #include "engine/model/texture_source.h"
@@ -29,24 +30,24 @@ void *ModelTextures_Init(void *);
 void DCFlushRange(void *, u32);
 void *memset(void *, int, u32);
 
-typedef struct Unk80015FD4Desc {
+typedef struct PaletteCopyDesc {
     u16 count;
     u16 unk2;
     u32 unk4;
     void *data;
     u16 mul;
     u16 unkE;
-} Unk80015FD4Desc;
+} PaletteCopyDesc;
 
-typedef struct Unk80015FD4Obj {
+typedef struct PaletteCopy {
     s32 unk0;
     void *unk4;
     void *unk8;
     s32 unkC;
-    Unk80015FD4Desc desc;
+    PaletteCopyDesc desc;
     void *buf;
     u32 size;
-} Unk80015FD4Obj;
+} PaletteCopy;
 
 extern u8 gMem1Heap[32];
 
@@ -126,23 +127,23 @@ Color_80015DFC Palette_GetColor(const Palette_80015DFC *self, s32 index) {
 
 void *PaletteCopy_Init(void *arg0) {
     memset(arg0, 0, 8);
-    memset((u8 *)arg0 + 8, 0, 8);
-    memset((u8 *)arg0 + 0x10, 0, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
+    memset(&((PaletteCopy *)arg0)->desc, 0, 0x10);
+    ((PaletteCopy *)arg0)->buf = 0;
+    ((PaletteCopy *)arg0)->size = 0;
     return arg0;
 }
 
 void *PaletteCopy_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-            releaseHandle(&M2C_FIELD(arg0, void **, 0x20));
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
-            memset((u8 *)arg0 + 0x10, 0, 0x10);
-            M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        if (((PaletteCopy *)arg0)->buf != 0) {
+            releaseHandle(&((PaletteCopy *)arg0)->buf);
+            ((PaletteCopy *)arg0)->buf = 0;
+            memset(&((PaletteCopy *)arg0)->desc, 0, 0x10);
+            ((PaletteCopy *)arg0)->size = 0;
         }
         memset(arg0, 0, 8);
-        memset((u8 *)arg0 + 8, 0, 8);
+        memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -151,7 +152,7 @@ void *PaletteCopy_Destroy(void *arg0, s32 arg1) {
 }
 
 void *memcpy(void *, const void *, u32);
-s32 PaletteCopy_Load(Unk80015FD4Obj *obj, const Unk80015FD4Desc *desc)
+s32 PaletteCopy_Load(PaletteCopy *obj, const PaletteCopyDesc *desc)
 {
   u32 count = desc->count;
   u32 size;
@@ -190,14 +191,14 @@ s32 PaletteCopy_Load(Unk80015FD4Obj *obj, const Unk80015FD4Desc *desc)
 }
 
 void PaletteCopy_Free(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        releaseHandle(&M2C_FIELD(arg0, void **, 0x20));
-        M2C_FIELD(arg0, s32 *, 0x20) = 0;
-        memset((u8 *)arg0 + 0x10, 0, 0x10);
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    if (((PaletteCopy *)arg0)->buf != 0) {
+        releaseHandle(&((PaletteCopy *)arg0)->buf);
+        ((PaletteCopy *)arg0)->buf = 0;
+        memset(&((PaletteCopy *)arg0)->desc, 0, 0x10);
+        ((PaletteCopy *)arg0)->size = 0;
     }
     memset(arg0, 0, 8);
-    memset((u8 *)arg0 + 8, 0, 8);
+    memset(&((PaletteCopy *)arg0)->unk8, 0, 8);
 }
 
 static inline Unk8001614CColor *get8001614C(void *o, s32 i) {
@@ -274,8 +275,8 @@ Color_80016264 PaletteCopy_GetColor(const Palette_80016264 *self, s32 index) {
 #pragma pop
 
 void PaletteCopy_Upload(void *arg0) {
-    DCFlushRange(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, u32 *, 0x24));
-    TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), (u8 *)arg0 + 0x10);
+    DCFlushRange(((PaletteCopy *)arg0)->buf, ((PaletteCopy *)arg0)->size);
+    TexSet_InvalidatePalette(Gfx_GetTextures(gGraphics), &((PaletteCopy *)arg0)->desc);
 }
 
 s32 PaletteCopy_GetPalette(s32 arg0) {
@@ -464,20 +465,20 @@ void TextureSet_AddHook(void *self, Node_80016474 *node) {
 #pragma pop
 
 void TextureSet_RemoveHook(void *arg0, void *arg1) {
-    void *next;
-    void **prev;
+    TextureSetHook *next;
+    TextureSetHook **prev;
 
-    prev = M2C_FIELD(arg1, void ***, 4);
-    next = M2C_FIELD(arg1, void **, 0);
-    M2C_FIELD(arg1, void **, 4) = NULL;
-    M2C_FIELD(arg1, void **, 0) = NULL;
-    if ((s32)prev != 0) {
+    prev = ((TextureSetHook *)arg1)->prevLink;
+    next = ((TextureSetHook *)arg1)->next;
+    ((TextureSetHook *)arg1)->prevLink = NULL;
+    ((TextureSetHook *)arg1)->next = NULL;
+    if (prev != NULL) {
         *prev = next;
     }
-    if ((s32)next != 0) {
-        M2C_FIELD(next, void ***, 4) = prev;
+    if (next != NULL) {
+        next->prevLink = prev;
     }
-    M2C_FIELD(arg1, s32 *, 0xC) = 0;
+    ((TextureSetHook *)arg1)->set = 0;
 }
 
 #pragma cplusplus on

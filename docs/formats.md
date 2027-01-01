@@ -334,4 +334,5 @@ A sequence is a list of notes and commands, as in an old music player: `SoundSeq
 - [The match](match.md): how it is played, with its formulas and what to change.
 - [Cameras](cameras.md): the views of the match and the paths of the scenes.
 - [Stadiums](stadiums.md): what each one has and does.
+- [Season mode](season.md): calendar, trades, contracts, growth and simulated matches.
 - [Saved games](saves.md).

@@ -29,13 +29,8 @@ A file that ends in `_init` is the start-up function of the file with the same n
 | [`quick_play`](#quick_play) | Quick play, small-field match and simulated match | 11 |
 | [`practice`](#practice) | Practice mode | 13 |
 | [`home_run`](#home_run) | Home run mode | 7 |
-<<<<<<< HEAD
 | [`success`](#success) | Success mode | 59 |
 | [`life`](#life) | MLB Life mode | 152 |
-=======
-| [`success`](#success) | Success mode | 59 |
-| [`life`](#life) | MLB Life mode | 152 |
->>>>>>> ded64079
 | [`league`](#league) | League mode: setup, schedule, tables, records and playoffs | 27 |
 | [`season`](#season) | Season mode: calendar, trades, contracts, growth | 81 |
 | [`season/menu`](#seasonmenu) | Season mode: screens | 73 |

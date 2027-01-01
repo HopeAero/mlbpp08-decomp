@@ -190,7 +190,7 @@ extern "C" void *LifePracticeMenu_GetPlayerPanel(void *arg0);
 extern "C" void LifePracticePanelHolder_Set(void *a0, void *a1);
 extern "C" void *LifePracticeListHolder_Get(void *arg0);
 extern "C" void LifePracticeListHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1);
-extern "C" s32 Season_GetTeamOfPlayer(u16);
+extern "C" s32 Season_GetPlayerAge(u16);
 extern "C" void *LifePlayerBoxHolder_Get(void *arg0);
 extern "C" void LifePlayerBoxHolder_Set(void *a0, void *a1);
 typedef struct { s32 a, b; u8 c; s32 d; u8 e, f; s32 g, h, i, j, k, l, m; } Info415F60;
@@ -217,7 +217,7 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
     Info415F60 info = {0};
     info.a = PlayerTable_GetById(Life_GetPlayerId());
     info.b = ((VObj415F60 *)Season_GetMode())->vf28();
-    info.c = ((s32 (*)(u16))Season_GetTeamOfPlayer)(Life_GetPlayerId());
+    info.c = ((s32 (*)(u16))Season_GetPlayerAge)(Life_GetPlayerId());
     info.d = Life_GetShownCondition();
     info.e = Life_GetConditionTrend();
     info.f = Roster_IsPlayerInMajors((void *)Life_GetPlayerId());
@@ -241,8 +241,8 @@ extern "C" void LifePracticeMenu_BuildStep(u8 *self) {
 #pragma cplusplus reset
 
 s32 PlayerTable_GetById();
-/* Tells the team of a player by his number, or none. */
-s32 Season_GetTeamOfPlayer(u16 arg0) {
+/* Tells the age of a player by their number; -1 if there is no such player. */
+s32 Season_GetPlayerAge(u16 arg0) {
     s32 r = PlayerTable_GetById();
     if (r != 0) {
         return Season_GetMode()->vf10(r);

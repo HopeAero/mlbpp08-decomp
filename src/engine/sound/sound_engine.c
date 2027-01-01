@@ -51,7 +51,7 @@ M2C_UNK SoundEngine_QueueEvent(s32, s32, s32, s32);
 
 extern s32 lbl_8031AC94;
 void *memset(void *, int, unsigned long);
-void SoundEngine_RunRequest(s32, Unk800283FCPacket *);
+void SoundEngine_RunRequest(s32, SndRequest *);
 void KssStream_StartFadeOut(s32, s32, s32, s32);
 void SoundEngine_FadeOutSound(u16, s16, s32);
 void SoundEngine_RampChannelParam(s32, s32, s32, s32);
@@ -341,7 +341,7 @@ static inline void startPending8002790C(void) {
             return;
         }
     }
-    SoundEngine_RunRequest(5, (Unk800283FCPacket *)lbl_8023FD00);
+    SoundEngine_RunRequest(5, (SndRequest *)lbl_8023FD00);
     memset(lbl_8023FD00, 0, 0x64);
 }
 #pragma push
@@ -386,7 +386,7 @@ s32 SoundEngine_WorkerMain(void) {
                     goto work;
                 }
             }
-            SoundEngine_RunRequest(5, (Unk800283FCPacket *)lbl_8023FD00);
+            SoundEngine_RunRequest(5, (SndRequest *)lbl_8023FD00);
             memset(lbl_8023FD00, 0, 0x64);
         }
     work:
@@ -484,7 +484,7 @@ void SoundEngine_RunOrders(void) {
             req.c.f34 = e->f34;
             req.c.f10 = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].f10;
             req.c.f14 = ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].f14;
-            SoundEngine_RunRequest(0, (Unk800283FCPacket *)&req);
+            SoundEngine_RunRequest(0, (SndRequest *)&req);
             ((SndCmd *)lbl_8023FD68)[lbl_8031ACC8].id = 0;
         }
         e = &((SndCmd *)lbl_8023FD68)[lbl_8031ACC8];
@@ -495,16 +495,16 @@ void SoundEngine_RunOrders(void) {
 }
 
 void SoundEngine_RunEvents(void) {
-    Unk800283FCPacket packet;
+    SndRequest packet;
     Unk802407E8 *entry;
     s32 i;
     if (lbl_8031AC98 != 0) {
         memset(&packet, 0, sizeof(packet));
         for (i = 0, entry = (Unk802407E8 *)lbl_802407E8; i < lbl_8031AC98; entry++, i++) {
-            packet.unk0 = entry->unk0;
-            packet.unk4 = entry->unk4;
-            packet.unk6 = entry->unk6;
-            packet.unk8 = entry->unk8;
+            packet.id = entry->unk0;
+            packet.pan = entry->unk4;
+            packet.volume = entry->unk6;
+            packet.flags = entry->unk8;
             packet.unkC = entry->unkC;
             if (lbl_8031ACB4 == 0) {
                 SoundEngine_RunRequest(3, &packet);
@@ -516,36 +516,36 @@ void SoundEngine_RunEvents(void) {
 
 void fn_80027F60(void) {
     u8 work[0x64];
-    u8 *entry;
+    QueuedSound *entry;
     s32 i;
     if (lbl_8031AC9C != 0) {
-        entry = lbl_80240F28;
-        for (i = 0; i < lbl_8031AC9C; entry += 0x4C, i++) {
-            M2C_FIELD(work, s32 *, 0) = M2C_FIELD(entry, u16 *, 2);
-            M2C_FIELD(work, s16 *, 4) = M2C_FIELD(entry, s16 *, 4);
-            M2C_FIELD(work, s16 *, 6) = M2C_FIELD(entry, s16 *, 8);
-            M2C_FIELD(work, s16 *, 8) = M2C_FIELD(entry, s16 *, 6);
-            M2C_FIELD(work, s32 *, 12) = 0;
-            M2C_FIELD(work, u16 *, 64) = M2C_FIELD(entry, u16 *, 0);
-            M2C_FIELD(work, s16 *, 66) = M2C_FIELD(entry, s16 *, 10);
-            M2C_FIELD(work, s16 *, 68) = M2C_FIELD(entry, s16 *, 12);
-            M2C_FIELD(work, s16 *, 70) = M2C_FIELD(entry, s16 *, 14);
-            M2C_FIELD(work, s16 *, 72) = M2C_FIELD(entry, s16 *, 16);
-            M2C_FIELD(work, s32 *, 76) = M2C_FIELD(entry, s32 *, 20);
-            M2C_FIELD(work, s32 *, 80) = M2C_FIELD(entry, s32 *, 24);
-            M2C_FIELD(work, s32 *, 84) = M2C_FIELD(entry, s32 *, 28);
-            M2C_FIELD(work, s32 *, 88) = M2C_FIELD(entry, s32 *, 32);
-            M2C_FIELD(work, s32 *, 56) = M2C_FIELD(entry, s32 *, 36);
-            M2C_FIELD(work, s32 *, 60) = M2C_FIELD(entry, s32 *, 40);
-            M2C_FIELD(work, s32 *, 24) = M2C_FIELD(entry, s32 *, 44);
-            M2C_FIELD(work, s32 *, 28) = M2C_FIELD(entry, s32 *, 48);
-            M2C_FIELD(work, s32 *, 32) = M2C_FIELD(entry, s32 *, 52);
-            M2C_FIELD(work, s32 *, 36) = M2C_FIELD(entry, s32 *, 56);
-            M2C_FIELD(work, s32 *, 40) = M2C_FIELD(entry, s32 *, 60);
-            M2C_FIELD(work, f32 *, 44) = M2C_FIELD(entry, f32 *, 64);
-            M2C_FIELD(work, f32 *, 48) = M2C_FIELD(entry, f32 *, 68);
-            M2C_FIELD(work, s32 *, 52) = M2C_FIELD(entry, s32 *, 72);
-            if (lbl_8031ACB4 == 0) SoundEngine_RunRequest(1, (Unk800283FCPacket *)work);
+        entry = (QueuedSound *)lbl_80240F28;
+        for (i = 0; i < lbl_8031AC9C; entry++, i++) {
+            ((SndRequest *)work)->id = entry->id;
+            ((SndRequest *)work)->pan = entry->pan;
+            ((SndRequest *)work)->volume = entry->volume;
+            ((SndRequest *)work)->flags = entry->flags;
+            ((SndRequest *)work)->unkC = 0;
+            ((SndRequest *)work)->unk40 = entry->unk0;
+            ((SndRequest *)work)->pitchShift = entry->pitchShift;
+            ((SndRequest *)work)->volumeShift = entry->volumeShift;
+            ((SndRequest *)work)->panShift = entry->panShift;
+            ((SndRequest *)work)->unk48 = entry->unk10;
+            ((SndRequest *)work)->parent = entry->parent;
+            ((SndRequest *)work)->unk50 = entry->unk18;
+            ((SndRequest *)work)->unk54 = entry->unk1C;
+            ((SndRequest *)work)->unk58 = entry->unk20;
+            ((SndRequest *)work)->fade = entry->fade;
+            ((SndRequest *)work)->fadeStep = entry->fadeStep;
+            ((SndRequest *)work)->angle = entry->angle;
+            ((SndRequest *)work)->distance = entry->distance;
+            ((SndRequest *)work)->angleTarget = entry->angleTarget;
+            ((SndRequest *)work)->angleStep = entry->angleStep;
+            ((SndRequest *)work)->unk28 = entry->unk3C;
+            ((SndRequest *)work)->unk2C = entry->unk40;
+            ((SndRequest *)work)->unk30 = entry->unk44;
+            ((SndRequest *)work)->unk34 = entry->unk48;
+            if (lbl_8031ACB4 == 0) SoundEngine_RunRequest(1, (SndRequest *)work);
         }
         lbl_8031AC9C = 0;
     }
@@ -554,7 +554,7 @@ void fn_80027F60(void) {
 #pragma use_lmw_stmw on
 #pragma inline_depth(0)
 void fn_8002809C(void) {
-    Unk800283FCPacket packet;
+    SndRequest packet;
     Unk80240B68 *entry;
     Unk80240B68 *channel;
     s32 handle;
@@ -570,11 +570,11 @@ void fn_8002809C(void) {
             switch (entry->unk0) {
             case 0:
                 if (lbl_8031ACB4 == 0) {
-                    packet.unk0 = entry->unk4;
-                    packet.unk4 = entry->unk8;
-                    packet.unk6 = entry->unkA;
-                    packet.unk8 = entry->unkC;
-                    packet.unk4C = entry->unk10;
+                    packet.id = entry->unk4;
+                    packet.pan = entry->unk8;
+                    packet.volume = entry->unkA;
+                    packet.flags = entry->unkC;
+                    packet.parent = entry->unk10;
                     packet.unkC = 0;
                     SoundEngine_RunRequest(2, &packet);
                 }
@@ -582,8 +582,8 @@ void fn_8002809C(void) {
             case 1:
                 switch (type) {
                 case 0:
-                    packet.unk0 = (u16)id;
-                    handle = SoundDirector_GetKssStream(&packet.unk0);
+                    packet.id = (u16)id;
+                    handle = SoundDirector_GetKssStream(&packet.id);
                     if (id == (s32)KssStream_GetPlayingPhrase(handle)) {
                         KssStream_StartFadeOut(handle, entry->unk8, entry->unkA, 0);
                     }
@@ -761,7 +761,7 @@ static inline s32 findChannel800283FC(void) {
     }
     return 0;
 }
-static inline s32 hold800283FC(Unk800283FCPacket *req, u32 flags) {
+static inline s32 hold800283FC(SndRequest *req, u32 flags) {
     s32 found;
     s32 playing;
 
@@ -770,17 +770,17 @@ static inline s32 hold800283FC(Unk800283FCPacket *req, u32 flags) {
     if ((found == 0 && playing == 0) || (flags & 3) == 0) {
         return 1;
     }
-    if (((s32 (*)(Unk800283FCPacket *, s32))fn_80026238)(req, found) == 0) {
+    if (((s32 (*)(SndRequest *, s32))fn_80026238)(req, found) == 0) {
         return 1;
     }
     memcpy((u8 *)lbl_8023FD00, (s32)req, 100);
     ((void (*)(u16, s32, u16))SoundEngine_RunCommand)((flags & 3) + 0x406, 0, 0x8000);
     return 0;
 }
-static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
+static inline s32 fadeTime800283FC(SndRequest *req) {
     s32 time = 800;
-    if (req->unk4 != 0) {
-        time = req->unk4;
+    if (req->pan != 0) {
+        time = req->pan;
     }
     return time;
 }
@@ -789,35 +789,35 @@ static inline s32 fadeTime800283FC(Unk800283FCPacket *req) {
 #pragma inline_depth(4)
 #pragma auto_inline off
 /* Carries out one request, by the class of its sound: voice, command, effect, music piece or stream. */
-void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req) {
+void SoundEngine_RunRequest(s32 source, SndRequest *req) {
     s32 loop;
     s32 type;
     s32 result = 1;
     s32 mode;
 
-    if (req->unk0 == 0) {
+    if (req->id == 0) {
         return;
     }
-    type = SoundEngine_GetSoundType(req->unk0);
+    type = SoundEngine_GetSoundType(req->id);
     if (source != 5) {
-        SoundDirector_FilterRequest(source, type, &req->unk0);
-        if (req->unk0 == 0) {
+        SoundDirector_FilterRequest(source, type, &req->id);
+        if (req->id == 0) {
             return;
         }
-        type = SoundEngine_GetSoundType(req->unk0);
+        type = SoundEngine_GetSoundType(req->id);
     }
     switch (type) {
     case 0:
-        result = ((s32 (*)(s32, void *))KssStream_QueuePhrase)(SoundDirector_GetKssStream(&req->unk0), req);
+        result = ((s32 (*)(s32, void *))KssStream_QueuePhrase)(SoundDirector_GetKssStream(&req->id), req);
         break;
     case 1:
-        ((void (*)(u16, u16, u16))SoundEngine_RunCommand)(req->unk0, req->unk4, req->unk6);
+        ((void (*)(u16, u16, u16))SoundEngine_RunCommand)(req->id, req->pan, req->volume);
         result = 0;
         break;
     case 2:
         if (req->unkC & 0x80000000) {
             if (!(req->unkC & 0x40000000) || req->unk34 == 0) {
-                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->unk0, fadeTime800283FC(req), -1);
+                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTime800283FC(req), -1);
             } else {
                 SoundEngine_ChangeSound(req);
             }
@@ -830,7 +830,7 @@ void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req) {
     case 4:
         if (req->unkC & 0x80000000) {
             if (!(req->unkC & 0x40000000) || req->unk34 == 0) {
-                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->unk0, fadeTime800283FC(req), -1);
+                ((void (*)(s32, s32, s32))SoundEngine_FadeOutSound)(req->id, fadeTime800283FC(req), -1);
                 result = 2;
             } else {
                 SoundEngine_ChangeSound(req);
@@ -841,12 +841,12 @@ void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req) {
         break;
     case 5:
         if (req->unkC & 0x80000000) {
-            PhraseStream_StartFadeOutPhrase(req->unk0, fadeTime800283FC(req));
+            PhraseStream_StartFadeOutPhrase(req->id, fadeTime800283FC(req));
         } else {
-            loop = SoundDirector_GetPhraseStream(&req->unk0);
+            loop = SoundDirector_GetPhraseStream(&req->id);
             mode = fn_8003511C(loop);
-            if ((req->unk8 & 7) != 0) {
-                mode = req->unk8 & 7;
+            if ((req->flags & 7) != 0) {
+                mode = req->flags & 7;
             }
             if (hold800283FC(req, mode - 1)) {
                 PhraseStream_RequestPhrase(loop, req);
@@ -855,12 +855,12 @@ void SoundEngine_RunRequest(s32 source, Unk800283FCPacket *req) {
         break;
     case 7:
         Commentary_PickPhrase(req);
-        req->unk6 = 0;
-        req->unk8 = 0;
+        req->volume = 0;
+        req->flags = 0;
         SoundEngine_RunRequest(4, req);
         break;
     }
-    SoundDirector_AfterRequest(source, result, type, &req->unk0);
+    SoundDirector_AfterRequest(source, result, type, &req->id);
 }
 #pragma pop
 
@@ -1671,7 +1671,7 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     s32 x, y, z;
     u16 range; int seed;
     u8 mode;
-    u8 *entry, *queued;
+    QueuedSound *entry, *queued;
     if (lbl_8031AC9C >= 32) return 0;
     y = (arg3 >> 6) & 255;
     x = (arg3 >> 3) & 0x3FFF;
@@ -1695,37 +1695,37 @@ u16 SoundSeq_QueueGroupSound(void *arg0, s16 arg1, void *arg2, u32 arg3) {
     if (arg3 & 1) x = -x;
     if (arg3 & 2) y = -y;
     if (arg3 & 4) z = -z;
-    entry = lbl_80240F28 + lbl_8031AC9C * 0x4C;
-    *(s16 *)(entry + 0) = arg1;
-    *(u16 *)(entry + 2) = *(u16 *)arg2;
-    *(s16 *)(entry + 0xA) = x;
-    *(s16 *)(entry + 0xC) = y;
-    *(s16 *)(entry + 0xE) = z * 0x50;
-    *(s16 *)(entry + 0x10) = 0;
-    *(s16 *)(entry + 4) = M2C_FIELD(arg0, s16 *, 0xC);
-    *(s16 *)(entry + 6) = M2C_FIELD(arg0, s32 *, 0x224);
-    *(s16 *)(entry + 8) = M2C_FIELD(arg0, s16 *, 0xE);
-    if (M2C_FIELD(arg0, s32 *, 0x1BC) != 0) {
-        *(s32 *)(entry + 0x14) = M2C_FIELD(arg0, s32 *, 0x1BC);
+    entry = (QueuedSound *)(lbl_80240F28 + lbl_8031AC9C * 0x4C);
+    entry->unk0 = arg1;
+    entry->id = *(u16 *)arg2;
+    entry->pitchShift = x;
+    entry->volumeShift = y;
+    entry->panShift = z * 0x50;
+    entry->unk10 = 0;
+    entry->pan = ((SndChannel *)arg0)->requestPan;
+    entry->flags = ((SndChannel *)arg0)->requestFlags;
+    entry->volume = ((SndChannel *)arg0)->requestVolume;
+    if (((SndChannel *)arg0)->parent != 0) {
+        entry->parent = ((SndChannel *)arg0)->parent;
     } else {
-        *(s32 *)(entry + 0x14) = M2C_FIELD(arg0, s32 *, 8);
+        entry->parent = ((SndChannel *)arg0)->id;
     }
-    *(s32 *)(lbl_80240F28 + lbl_8031AC9C * 0x4C + 0x18) = M2C_FIELD(arg0, s32 *, 8);
-    queued = lbl_80240F28 + lbl_8031AC9C * 0x4C;
-    *(s32 *)(lbl_80240F28 + lbl_8031AC9C * 0x4C + 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C0);
-    *(s32 *)(lbl_80240F28 + lbl_8031AC9C * 0x4C + 0x20) = M2C_FIELD(arg0, s32 *, 0x1C4);
-    *(s32 *)(lbl_80240F28 + lbl_8031AC9C * 0x4C + 0x24) = M2C_FIELD(arg0, s32 *, 0x128);
-    *(s32 *)(lbl_80240F28 + lbl_8031AC9C * 0x4C + 0x28) = M2C_FIELD(arg0, s32 *, 0x12C);
-    *(s32 *)(entry + 0x2C) = M2C_FIELD(arg0, s32 *, 0x1E4);
-    *(s32 *)(entry + 0x30) = M2C_FIELD(arg0, s32 *, 0x1E8);
-    *(s32 *)(entry + 0x34) = M2C_FIELD(arg0, s32 *, 0x1EC);
-    *(s32 *)(entry + 0x38) = M2C_FIELD(arg0, s32 *, 0x1F0);
-    *(s32 *)(entry + 0x3C) = M2C_FIELD(arg0, s32 *, 0x1F4);
-    *(f32 *)(entry + 0x40) = M2C_FIELD(arg0, f32 *, 0x1F8);
-    *(f32 *)(entry + 0x44) = M2C_FIELD(arg0, f32 *, 0x1FC);
-    *(s32 *)(entry + 0x48) = M2C_FIELD(arg0, s32 *, 0x200);
+    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk18 = ((SndChannel *)arg0)->id;
+    queued = (QueuedSound *)(lbl_80240F28 + lbl_8031AC9C * 0x4C);
+    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk1C = ((SndChannel *)arg0)->unk1C0;
+    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].unk20 = ((SndChannel *)arg0)->unk1C4;
+    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].fade = ((SndChannel *)arg0)->fade;
+    ((QueuedSound *)lbl_80240F28)[lbl_8031AC9C].fadeStep = ((SndChannel *)arg0)->fadeStep;
+    entry->angle = ((SndChannel *)arg0)->angle;
+    entry->distance = ((SndChannel *)arg0)->distance;
+    entry->angleTarget = ((SndChannel *)arg0)->angleTarget;
+    entry->angleStep = ((SndChannel *)arg0)->angleStep;
+    entry->unk3C = ((SndChannel *)arg0)->unk1F4;
+    entry->unk40 = ((SndChannel *)arg0)->unk1F8;
+    entry->unk44 = ((SndChannel *)arg0)->unk1FC;
+    entry->unk48 = ((SndChannel *)arg0)->unk200;
     lbl_8031AC9C++;
-    *(s32 *)(queued + 0x2C) += offset;
+    queued->angle += offset;
     return *(u16 *)arg2;
 }
 #pragma optimize_for_size reset

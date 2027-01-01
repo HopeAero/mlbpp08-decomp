@@ -12,61 +12,6 @@
 #pragma cplusplus on
 #pragma opt_optimizecontrolflow off
 
-/* the camera of the renderer (object at least 0x2BC long) */
-
-struct Camera_80055928;
-typedef void (Camera_80055928::*Method_80055928)();
-
-
-struct Camera_80055928 {
-    void *vtable;
-    u8 unk4[8];
-    u32 classId;
-    u8 unk10[0x30];
-    Vec4_80055928 eye;
-    Vec4_80055928 rotation;
-    Vec4_80055928 target;
-    Vec4_80055928 up;
-    s32 mode : 4;
-    u8 autoAspect : 1;
-    u8 unk80_5 : 1;
-    u8 changed : 1;
-    u8 unk80_7 : 1;
-    Method_80055928 update;
-    void (*callback)(void);
-    f32 view[4][4];
-    f32 viewInverse[4][4];
-    f32 matrix114[4][4];
-    Mtx34_80055928 matrix154;
-    f32 matrix184[3][4];
-    Vec4_80055928 viewport;
-    f32 distance;
-    f32 unk1C8;
-    f32 unk1CC;
-    f32 unk1D0;
-    f32 unk1D4;
-    f32 fov;
-    f32 nearPlane;
-    f32 farPlane;
-    u8 unk1E4[0xC];
-    Vec4_80055928 unk1F0;
-    f32 unk200;
-    f32 matrix204[3][4];
-    f32 unk234;
-    u8 unk238[8];
-    Vec4_80055928 unk240;
-    f32 width;
-    f32 height;
-    f32 unk258;
-    f32 unk25C;
-    f32 unk260;
-    f32 unk264;
-    f32 unk268;
-    f32 unk26C;
-    Mtx34_80055928 matrixInverse;
-    u8 unk2A0[0x18];
-    u8 unk2B8;
-};
 
 extern "C" {
 }

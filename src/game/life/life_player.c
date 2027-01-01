@@ -405,7 +405,7 @@ s32 Life_GetPlayerAge(void) {
     if (lbl_1_bss_1DCC4[0] != 0) {
         return LifeRetirement_GetAge(Life_GetRetirementData());
     }
-    return Season_GetTeamOfPlayer(Life_GetPlayerId());
+    return Season_GetPlayerAge(Life_GetPlayerId());
 }
 #pragma dont_inline reset
 

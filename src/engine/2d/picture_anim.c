@@ -1,5 +1,6 @@
 /* Functions from 0x8001FFD4 to 0x80020654. */
 #include "common.h"
+#include "engine/file/file_format.h"
 #include "engine/memory.h"
 #include "engine/sound/sound_load.h"
 #include "engine/system/sound.h"
@@ -9,22 +10,37 @@
 
 extern void *lbl_8014EB20[];
 
+/* The sound of the game. Sound_UpdateMusic starts the music and tries again until it plays. */
+typedef struct Sound {
+    /* 00 */ void **vtbl;
+    /* 04 */ s32 outputMode;     /* 0 mono, 1 stereo, 2 surround: the setting of the console */
+    /* 08 */ u8 muted;
+    /* 0C */ s32 music;          /* the one that has to be playing; 0 none */
+    /* 10 */ u8 unk10[4];
+    /* 14 */ u32 waitFrames;     /* frames it has been playing */
+    /* 18 */ f32 musicVolume;
+    /* 1C */ s32 musicStep;      /* 0 start it, 1 see that it plays, 2 done */
+    /* 20 */ s32 unk20;
+    /* 24 */ s32 lastMusic;
+    /* 28 */ s32 unk28;
+} Sound;
+
 extern void Sound_UpdateMusic();
 void Sound_Create(void *arg0) {
-    M2C_FIELD(arg0, void ***, 0) = lbl_8014EB20;
-    M2C_FIELD(arg0, s32 *, 4) = 1;
-    M2C_FIELD(arg0, s8 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 1;
+    ((Sound *)arg0)->vtbl = lbl_8014EB20;
+    ((Sound *)arg0)->outputMode = 1;
+    ((Sound *)arg0)->muted = 0;
+    ((Sound *)arg0)->music = 0;
+    ((Sound *)arg0)->lastMusic = 0;
+    ((Sound *)arg0)->musicVolume = 1.0f;
+    ((Sound *)arg0)->musicStep = 0;
+    ((Sound *)arg0)->unk20 = 0;
+    ((Sound *)arg0)->unk28 = 1;
 }
 
-void *Sound_Destroy(void *arg0, s32 arg1) {
+void *Sound_Destroy(Sound *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void ***, 0) = lbl_8014EB20;
+        arg0->vtbl = lbl_8014EB20;
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -37,16 +53,16 @@ s32 Sound_LoadOutputMode(void *arg0) {
     u8 SCGetSoundMode(void);
     switch (SCGetSoundMode()) {
     case 0:
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-        if (M2C_FIELD(arg0, u8 *, 8) == 0) Sound_Post(0x405);
+        ((Sound *)arg0)->outputMode = 0;
+        if (((Sound *)arg0)->muted == 0) Sound_Post(0x405);
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 4) = 1;
-        if (M2C_FIELD(arg0, u8 *, 8) == 0) Sound_Post(0x404);
+        ((Sound *)arg0)->outputMode = 1;
+        if (((Sound *)arg0)->muted == 0) Sound_Post(0x404);
         break;
     case 2:
-        M2C_FIELD(arg0, s32 *, 4) = 2;
-        if (M2C_FIELD(arg0, u8 *, 8) == 0) Sound_Post(0x406);
+        ((Sound *)arg0)->outputMode = 2;
+        if (((Sound *)arg0)->muted == 0) Sound_Post(0x406);
         break;
     }
     return 1;
@@ -81,16 +97,16 @@ s32 fn_80020208(void *arg0) {
     return 2;
 }
 
-void Sound_FadeOutAll(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, u8 *, 8) == 0) {
+void Sound_FadeOutAll(Sound *arg0) {
+    if (arg0->muted == 0) {
         Sound_Post(0x40F);
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    arg0->music = 0;
 }
 
 /* Plays a sound effect by its number. */
 void Sound_PlayEffect(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 8) == 0) {
+    if (((Sound *)arg0)->muted == 0) {
         Sound_Post(arg1);
     }
 }
@@ -104,16 +120,16 @@ void Sound_CheckPlaying(void *arg0, s32 arg1) {
 void Sound_PlayMusic(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK Sound_IsPlaying();
     if (arg2 != 0 || Sound_IsPlaying(arg0, arg1) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-        M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+        ((Sound *)arg0)->musicStep = 0;
+        ((Sound *)arg0)->music = arg1;
+        ((Sound *)arg0)->lastMusic = arg1;
     }
 }
 
 void Sound_FadeOutMusic(void *arg0, s32 arg1) {
     if ((u32) (arg1 - 0x407) <= 2U) {
         Sound_PostOrder(arg1, 0, 0, 0);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        ((Sound *)arg0)->music = 0;
     }
 }
 
@@ -126,8 +142,8 @@ s32 fn_80020318(void *arg0) {
         if (SoundEngine_GetPlayState(SoundEngine_GetMusicPiece()) == -1) {
             return 1;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
-        if (SoundEngine_GetPlayState(M2C_FIELD(arg0, s32 *, 0xC)) == -1) {
+    } else if (((Sound *)arg0)->music != 0) {
+        if (SoundEngine_GetPlayState(((Sound *)arg0)->music) == -1) {
             return 1;
         }
     }
@@ -157,7 +173,7 @@ s32 Sound_IsPlaying(void *arg0, s32 arg1) {
 }
 
 void Sound_PlayEffect_8002047C(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 8) == 0) {
+    if (((Sound *)arg0)->muted == 0) {
         Sound_Post(arg1);
     }
 }
@@ -165,28 +181,28 @@ void Sound_PlayEffect_8002047C(void *arg0, s32 arg1) {
 #pragma fp_contract off
 
 /* Plays the current track, setting its volume, and plays it again if it stops. */
-void Sound_UpdateMusic(void *self) {
+void Sound_UpdateMusic(Sound *self) {
     void Sound_PostChange(s32, s32, s16);
-    if (M2C_FIELD(self, s32 *, 0xC) != 0) {
-        switch (M2C_FIELD(self, s32 *, 0x1C)) {
+    if (self->music != 0) {
+        switch (self->musicStep) {
         case 0: {
-            f32 volume = M2C_FIELD(self, f32 *, 0x18);
-            if (M2C_FIELD(self, s32 *, 0xC) != 0 && SoundEngine_GetSoundType(M2C_FIELD(self, s32 *, 0xC)) == 4) {
-                Sound_PostChange(M2C_FIELD(self, s32 *, 0xC), 1, (s16)((-256.0f) + 256.0f * volume));
+            f32 volume = self->musicVolume;
+            if (self->music != 0 && SoundEngine_GetSoundType(self->music) == 4) {
+                Sound_PostChange(self->music, 1, (s16)((-256.0f) + 256.0f * volume));
             }
-            Sound_PlayEffect(self, M2C_FIELD(self, s32 *, 0xC));
-            M2C_FIELD(self, s32 *, 0x1C) = 1;
-            M2C_FIELD(self, u32 *, 0x14) = 0;
+            Sound_PlayEffect(self, self->music);
+            self->musicStep = 1;
+            self->waitFrames = 0;
             break;
         }
         case 1:
-            if (SoundEngine_GetPlayState(M2C_FIELD(self, s32 *, 0xC)) > 0) {
-                if (++M2C_FIELD(self, u32 *, 0x14) > 3) {
-                    M2C_FIELD(self, s32 *, 0x1C) = 2;
+            if (SoundEngine_GetPlayState(self->music) > 0) {
+                if (++self->waitFrames > 3) {
+                    self->musicStep = 2;
                 }
             } else {
-                M2C_FIELD(self, u32 *, 0x14) = 0;
-                M2C_FIELD(self, s32 *, 0x1C) = 0;
+                self->waitFrames = 0;
+                self->musicStep = 0;
             }
             break;
         }
@@ -197,14 +213,14 @@ void *PictureAnim_ResolveData(s32 file, u32 offset) {
     void *Picture_ResolveData(s32, u32);
     s32 off;
     u32 i;
-    void *p = (void *)FileData_GetAddress(file, offset);
+    PictureAnimData *p = (PictureAnimData *)FileData_GetAddress(file, offset);
     if (p != NULL) {
-        M2C_FIELD(p, s32 *, 8) = (M2C_UNK)FileData_GetAddress(file, M2C_FIELD(p, s32 *, 8));
-        M2C_FIELD(p, s32 *, 0x10) = (M2C_UNK)FileData_GetAddress(file, M2C_FIELD(p, s32 *, 0x10));
-        for (i = 0, off = 0; i < M2C_FIELD(p, u8 *, 0xE); i++, off += 4) {
-            *(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)(M2C_FIELD(p, s32 *, 0x10) + off)));
+        p->name = (void *)FileData_GetAddress(file, (s32)p->name);
+        p->pictures = (void *)FileData_GetAddress(file, (s32)p->pictures);
+        for (i = 0, off = 0; i < p->pictureCount; i++, off += 4) {
+            *(s32 *)((s32)p->pictures + off) = (s32)Picture_ResolveData(file, (s32)(*(s32 *)((s32)p->pictures + off)));
         }
-        M2C_FIELD(p, s32 *, 0x14) = (M2C_UNK)FileData_GetAddress(file, M2C_FIELD(p, s32 *, 0x14));
+        p->keys = (void *)FileData_GetAddress(file, (s32)p->keys);
     }
     return p;
 }

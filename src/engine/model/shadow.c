@@ -37,6 +37,39 @@ struct VObj_8000F6C0 {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+typedef struct ShadowVec { f32 x, y, z, w; } ShadowVec;
+/* flat shadow of a model on the ground: a scene node that follows the model's bones */
+typedef struct Shadow {
+    void **vtbl;
+    u8 pad4[0x3C];
+    ShadowVec position;
+    ShadowVec rotation;
+    ShadowVec scale;
+    u8 ignoreParent : 1;
+    u8 changed : 1;
+    u8 pad70 : 6;
+    u8 pad71[0x1F];
+    GfxMtx34 local;
+    GfxMtx34 world;
+    void *shape;
+    void *renderState;
+    Unk80015C10Passes *render;
+    Unk80015C10Target *textures;
+    s32 surfaceLighting;
+    u8 pad104[8];
+    GfxMtx34 *bones;
+    u8 pad110[0x38];
+    u8 projected : 1;
+    u8 flatten : 1;        /* press the model flat along the light instead of placing it */
+    u8 pad148 : 6;
+    f32 groundHeight;
+    ShadowVec lightDir;
+    struct Shadow *caster;    /* the model it is the shadow of */
+    GfxMtx34 placement;
+    GfxMtx34 flattening;
+} Shadow;
+#pragma cplusplus reset
+#pragma cplusplus on
 struct Obj8000EA88 {
     virtual void release();
 };
@@ -49,7 +82,7 @@ extern "C" {
     extern void **gProjectedShadowRenderState;
     extern void **gProjectedShadowShader;
 }
-extern "C" s32 Shadow_AttachModel(void *arg0) {
+extern "C" s32 Shadow_AttachModel(Shadow *arg0) {
     if (ModelNode_SetModel(arg0) == 0) {
         return 0;
     }
@@ -57,7 +90,7 @@ extern "C" s32 Shadow_AttachModel(void *arg0) {
         gProjectedShadowShader = (void * *)ProjectedShadowShader_Create();
     }
     Shadow_CreateRenderStates();
-    if ((M2C_FIELD(arg0, u8 *, 0x148) >> 7U) & 1) {
+    if (arg0->projected) {
         ModelNode_SetShader(arg0, gProjectedShadowShader);
         ModelNode_SetRenderState(arg0, gProjectedShadowRenderState);
     } else {
@@ -74,7 +107,7 @@ extern "C" s32 Shadow_AttachModel(void *arg0) {
 
 void Shadow_SetModel(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x160) = arg1;
+    ((Shadow *)arg0)->caster = (Shadow *)arg1;
 }
 
 void ModelNode_SetRenderState(void *, void *);
@@ -108,7 +141,7 @@ void Shadow_SetFlatten(void *arg0, s32 arg1) {
     p->b = arg1;
 }
 
-void Shadow_SetLightDir(void *arg0, f32 *__restrict arg1) {
+void Shadow_SetLightDir(Shadow *arg0, f32 *__restrict arg1) {
     f32 w;
     f32 z;
     f32 y;
@@ -118,69 +151,68 @@ void Shadow_SetLightDir(void *arg0, f32 *__restrict arg1) {
     z = arg1[2];
     y = arg1[1];
     w = arg1[3];
-    M2C_FIELD(arg0, f32 *, 0x150) = x;
-    M2C_FIELD(arg0, f32 *, 0x154) = y;
-    M2C_FIELD(arg0, f32 *, 0x158) = z;
-    M2C_FIELD(arg0, f32 *, 0x15C) = w;
-    M2C_FIELD(arg0, f32 *, 0x194) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x1A4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x198) = -x / y;
-    M2C_FIELD(arg0, f32 *, 0x1A8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B8) = -z / y;
-    M2C_FIELD(arg0, f32 *, 0x19C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1AC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1BC) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x1A0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1C0) = 0.0f;
+    arg0->lightDir.x = x;
+    arg0->lightDir.y = y;
+    arg0->lightDir.z = z;
+    arg0->lightDir.w = w;
+    arg0->flattening.m[0][0] = 1.0f;
+    arg0->flattening.m[1][0] = 0.0f;
+    arg0->flattening.m[2][0] = 0.0f;
+    arg0->flattening.m[0][1] = -x / y;
+    arg0->flattening.m[1][1] = 0.0f;
+    arg0->flattening.m[2][1] = -z / y;
+    arg0->flattening.m[0][2] = 0.0f;
+    arg0->flattening.m[1][2] = 0.0f;
+    arg0->flattening.m[2][2] = 1.0f;
+    arg0->flattening.m[0][3] = 0.0f;
+    arg0->flattening.m[1][3] = 0.0f;
+    arg0->flattening.m[2][3] = 0.0f;
 }
 
 extern void *lbl_80146308[];
 extern s32 gShadowCount;
 void Shadow_SetGroundHeight(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x14C) = farg0;
+    ((Shadow *)arg0)->groundHeight = farg0;
 }
 
 void *SkinModel_Init(void *);
 void Node_SetColor(void *, void *);
 
 void *Shadow_Init(void *arg0) {
-    struct { u8 pad[0x148]; u8 a : 1; u8 b : 1; u8 c : 6; } *p = arg0;
     f32 color[4] __attribute__((aligned(16)));
 
     SkinModel_Init(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_80146308);
-    M2C_FIELD(arg0, f32 *, 0x158) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x154) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x150) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x15C) = 1.0f;
+    ((Shadow *)arg0)->vtbl = lbl_80146308;
+    ((Shadow *)arg0)->lightDir.z = 0.0f;
+    ((Shadow *)arg0)->lightDir.y = 0.0f;
+    ((Shadow *)arg0)->lightDir.x = 0.0f;
+    ((Shadow *)arg0)->lightDir.w = 1.0f;
     gShadowCount++;
-    Mtx_SetIdentity((u8 *)arg0 + 0x164);
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    p->a = 0;
-    p->b = 0;
-    Vec4_Set((u8 *)arg0 + 0x150, 0.0f, (-1.0f), 0.0f, 1.0f);
-    M2C_FIELD(arg0, f32 *, 0x14C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x194) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x1A4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x198) = -M2C_FIELD(arg0, f32 *, 0x150) / M2C_FIELD(arg0, f32 *, 0x154);
-    M2C_FIELD(arg0, f32 *, 0x1A8) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B8) = -M2C_FIELD(arg0, f32 *, 0x158) / M2C_FIELD(arg0, f32 *, 0x154);
-    M2C_FIELD(arg0, f32 *, 0x19C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1AC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1BC) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x1A0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1B0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1C0) = 0.0f;
+    Mtx_SetIdentity(&((Shadow *)arg0)->placement);
+    ((Shadow *)arg0)->caster = 0;
+    ((Shadow *)arg0)->projected = 0;
+    ((Shadow *)arg0)->flatten = 0;
+    Vec4_Set(&((Shadow *)arg0)->lightDir, 0.0f, (-1.0f), 0.0f, 1.0f);
+    ((Shadow *)arg0)->groundHeight = 0.0f;
+    ((Shadow *)arg0)->flattening.m[0][0] = 1.0f;
+    ((Shadow *)arg0)->flattening.m[1][0] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[2][0] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[0][1] = -((Shadow *)arg0)->lightDir.x / ((Shadow *)arg0)->lightDir.y;
+    ((Shadow *)arg0)->flattening.m[1][1] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[2][1] = -((Shadow *)arg0)->lightDir.z / ((Shadow *)arg0)->lightDir.y;
+    ((Shadow *)arg0)->flattening.m[0][2] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[1][2] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[2][2] = 1.0f;
+    ((Shadow *)arg0)->flattening.m[0][3] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[1][3] = 0.0f;
+    ((Shadow *)arg0)->flattening.m[2][3] = 0.0f;
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
     Node_SetColor(arg0, color);
     Node_SetAlpha(arg0, 0.5f);
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    ((Shadow *)arg0)->caster = 0;
     return arg0;
 }
 
@@ -222,7 +254,7 @@ extern "C" void **Shadow_Destroy(void **arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
-s32 Shadow_FillDefaults(void *arg0) {
+s32 Shadow_FillDefaults(Shadow *arg0) {
     s32 Model_GetMaxMatrixCount(s32, M2C_UNK *);
     s32 SkinModel_CreateBones(void *);
     s32 ModelNode_FillDefaults();
@@ -230,12 +262,11 @@ s32 Shadow_FillDefaults(void *arg0) {
     if (ModelNode_FillDefaults() == 0) {
         return 0;
     }
-    if ((Model_GetMaxMatrixCount(M2C_FIELD(M2C_FIELD(arg0, void **, 0xF0), s32 *, 0xC), &lbl_8031AAA8) > 0) && (SkinModel_CreateBones(arg0) == 0)) {
+    if ((Model_GetMaxMatrixCount(((s32 *)arg0->shape)[3], &lbl_8031AAA8) > 0) && (SkinModel_CreateBones(arg0) == 0)) {
         return 0;
     }
     return 1;
 }
-typedef struct Vec4_8000EEF4 { f32 x, y, z, w; } Vec4_8000EEF4;
 typedef struct Skeleton_8000EEF4 {
     u8 pad0[0x2C];
     s32 boneCount;
@@ -244,37 +275,13 @@ typedef struct Shape_8000EEF4 {
     u8 pad0[0xC];
     Skeleton_8000EEF4 *skeleton;
 } Shape_8000EEF4;
-/* flat shadow of a model on the ground: a scene node that follows the model's bones */
-typedef struct ShadowNode_8000EEF4 {
-    u8 pad0[0x40];
-    Vec4_8000EEF4 position;
-    Vec4_8000EEF4 rotation;
-    Vec4_8000EEF4 scale;
-    u8 ignoreParent : 1;
-    u8 changed : 1;
-    u8 pad70 : 6;
-    u8 pad71[0x1F];
-    GfxMtx34 local;
-    GfxMtx34 world;
-    u8 padF0[0x1C];
-    GfxMtx34 *bones;
-    u8 pad110[0x38];
-    u8 projected : 1;
-    u8 flatten : 1;        /* press the model flat along the light instead of placing it */
-    u8 pad148 : 6;
-    f32 groundHeight;
-    Vec4_8000EEF4 lightDir;
-    struct ShadowNode_8000EEF4 *model;
-    GfxMtx34 placement;
-    GfxMtx34 flattening;
-} ShadowNode_8000EEF4;
-static inline void CopyBones_8000EEF4(ShadowNode_8000EEF4 *self) {
-    if (self->model != 0) {
+static inline void CopyBones_8000EEF4(Shadow *self) {
+    if (self->caster != 0) {
         GfxMtx34 *source;
         s32 count;
         s32 i;
-        Shape_8000EEF4 *shape = (Shape_8000EEF4 *)ModelNode_GetModel(self->model);
-        source = self->model->bones;
+        Shape_8000EEF4 *shape = (Shape_8000EEF4 *)ModelNode_GetModel(self->caster);
+        source = self->caster->bones;
         count = shape->skeleton->boneCount;
         for (i = 0; i < count; i++) {
             self->bones[i] = *source++;
@@ -288,7 +295,7 @@ void Shadow_CalcMatrix(void *arg0) {
     void Mtx_Concat3(GfxMtx34 *, GfxMtx34 *, GfxMtx34 *);
     void Mtx_TranslateXYZ(GfxMtx34 *, f32, f32, f32);
     void Mtx_ScaleRowsXYZ(GfxMtx34 *, f32, f32, f32);
-    ShadowNode_8000EEF4 *self = arg0;
+    Shadow *self = arg0;
     if (self->changed) {
         self->world = self->placement;
         Mtx_ScaleRowsXYZ(&self->world, self->scale.x, self->scale.y, self->scale.z);
@@ -308,44 +315,44 @@ void Shadow_CalcMatrix(void *arg0) {
 }
 #pragma pop
 
-void Shadow_ClearChanged(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x70) = (u8) (M2C_FIELD(arg0, u8 *, 0x70) & 0xFFFFFFBF);
+void Shadow_ClearChanged(Shadow *arg0) {
+    arg0->changed = 0;
 }
 
 #pragma cplusplus on
 extern "C" s32 Node_GetColor(void *);
 extern "C" s32 Node3D_GetWorldMatrix(void *);
-extern "C" void Shadow_DrawSelf(void *arg0) {
+extern "C" void Shadow_DrawSelf(Shadow *arg0) {
     s32 arg;
     void *info;
     u32 i;
     u32 count;
 
-    if (!((M2C_FIELD(arg0, u8 *, 0x148) >> 7U) & 1)) {
+    if (!(arg0->projected)) {
         ModelNode_Draw(arg0);
         return;
     }
-    info = M2C_FIELD(arg0, void **, 0xF0);
+    info = arg0->shape;
     arg = 0;
     if (info != 0) {
-        arg = M2C_FIELD(info, s32 *, 0xC);
+        arg = ((s32 *)info)[3];
     }
     ((VObj_8000F6C0 *)arg0)->vf38();
     Gfx_SetTevColor(gGraphics, (f32 *)Node_GetColor(arg0));
-    RenderState_Use((void * *)M2C_FIELD(arg0, s32 *, 0xF4));
-    M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf14(arg);
-    M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf34(Node3D_GetWorldMatrix(arg0));
-    if (M2C_FIELD(arg0, s32 *, 0x100) == 1) {
+    RenderState_Use((void **)arg0->renderState);
+    arg0->textures->vf14(arg);
+    arg0->textures->vf34(Node3D_GetWorldMatrix(arg0));
+    if (arg0->surfaceLighting == 1) {
         ModelRender_SetSurfaceLighting(1);
     }
-    count = M2C_FIELD(arg0, Unk80015C10Passes **, 0xF8)->vf14();
+    count = arg0->render->vf14();
     for (i = 0; i < count; i++) {
-        M2C_FIELD(arg0, Unk80015C10Passes **, 0xF8)->vf18(i);
-        M2C_FIELD(arg0, Unk80015C10Passes **, 0xF8)->vf20(arg);
-        M2C_FIELD(arg0, Unk80015C10Passes **, 0xF8)->vf1C();
+        arg0->render->vf18(i);
+        arg0->render->vf20(arg);
+        arg0->render->vf1C();
     }
     ModelRender_SetSurfaceLighting(0);
-    M2C_FIELD(arg0, Unk80015C10Target **, 0xFC)->vf18();
+    arg0->textures->vf18();
 }
 #pragma cplusplus reset
 
@@ -353,16 +360,16 @@ void fn_8000F570(void) {
 
 }
 
-void Shadow_LoadMatrix(void *arg0) {
+void Shadow_LoadMatrix(Shadow *arg0) {
     s32 Model_GetMatrixCount(s32);
     M2C_UNK SkinModel_LoadBones(void *);
     M2C_UNK Node3D_LoadMatrix();
     Node3D_LoadMatrix();
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x160) != 0) {
+    if (arg0->caster != 0) {
         SkinModel_LoadBones(arg0);
         return;
     }
-    Gfx_SetMatrixArray(gGraphics, 0, Model_GetMatrixCount(M2C_FIELD(M2C_FIELD(arg0, void **, 0xF0), s32 *, 0xC)));
+    Gfx_SetMatrixArray(gGraphics, 0, Model_GetMatrixCount(((s32 *)arg0->shape)[3]));
 }
 
 s32 Shadow_CreateRenderStates(void) {

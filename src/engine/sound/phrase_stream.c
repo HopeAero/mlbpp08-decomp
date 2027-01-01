@@ -22,25 +22,98 @@ extern s32 gSoundPaused, gSoundTempoBoost, gSoundTempoStep;
 extern s32 lbl_8031ACB8, gSoundPhraseLevel, gSoundPhraseLevelStep;
 extern u16 lbl_80154FD4[258];
 
-extern void* gPhraseStreams[4];
+/* Music stream (four of them, table 0x802A1A68). It starts with the block read before the data. */
+typedef struct PhraseStream {
+    s32 f0;         /* bytes of data */
+    s32 rate;       /* samples per second */
+    u32 volumeIndex;
+    s32 fc;
+    s32 looped;
+    s32 loopStart;
+    s32 f18;
+    u8 pad1c[0x800 - 0x1C];
+    s32 index; u32 magic; s32 state; s32 f80c;
+    s32 phrase;
+    s32 volume;
+    u8 pad818[4];
+    s32 playRate;       /* pitch while it plays */
+    s32 ratio;       /* pitch in use */
+    s32 clock;
+    s32 startTick;
+    s32 f82c;
+    s32 f830;       /* flags: 1 = no more blocks to play, 2 */
+    s32 f834;       /* looped */
+    s32 f838;       /* loop start */
+    s32 f83c;
+    s32 voiceL;
+    s32 voiceR;
+    s32 endReason;
+    void *coefL;
+    void *coefR;
+    s32 timeLeft;
+    u8 pad858[4];
+    s32 kind;           /* 8, 0x10 or 0x18 (PhraseStream_StartFadeOut takes them as a mask) */
+    s32 f860;
+    s32 defaultKind;
+    s32 f868;
+    s32 f86c;
+    u32 volumeGroup;
+    s32 mono;           /* both voices in the centre, and lower */
+    s32 pending;        /* phrase that starts when this one ends */
+    s32 pendingVolume;
+    s32 pendingPan;
+    s32 pendingFade;
+    s32 pendingFadeStep;
+    u8 pad88c[4];
+    s32 mix[4];
+    s16 mixOn; s16 mixIndex;
+    s32 fade; s32 fadeStep;
+    s32 f8ac;
+    s32 f8b0;
+    s32 f8b4;
+    s32 f8b8;
+    s32 f8bc;
+    u8 pad8c0[4];
+    s32 hRight;
+    s32 hLeft;
+    s32 f8cc;
+    s32 f8d0;
+    s32 f8d4;
+    s32 f8d8;
+    s32 f8dc;
+    s32 f8e0;
+    s32 f8e4;
+    s32 f8e8;
+    s32 f8ec;
+    s32 f8f0;
+    s32 f8f4;
+    s32 f8f8;
+    s32 f8fc;
+    s8 *bufL[2];
+    s8 *bufR[2];
+    s8 *dst[4];
+    u32 magic2;
+} PhraseStream;
+extern PhraseStream *gPhraseStreams[4];
+
 static inline s32 fn_800352B4_value(u32 index) {
-    void* object;
-    void** slots = gPhraseStreams;
+    PhraseStream *object;
+    PhraseStream **slots = gPhraseStreams;
     s32 value;
     if (index > 3) return 0;
     object = slots[index];
     if (object == NULL) return 0;
-    value = M2C_FIELD(object, s32*, 0x878);
+    value = object->pending;
     if (value != 0) return value;
-    if (M2C_FIELD(object, s32*, 0x808) == 0) return 0;
-    return M2C_FIELD(object, s32*, 0x810);
+    if (object->state == 0) return 0;
+    return object->phrase;
 }
 static inline void fn_80034DFC_set(u32 index, s32 value) {
-    void* object;
+    PhraseStream *object;
     if (index > 3) return;
     object = gPhraseStreams[index];
     if (object == NULL) return;
-    M2C_FIELD(object, s32*, 0x86C) = value;
+    object->f86c = value;
 }
 /* Sound parameters given with a phrase and handed on to the channel callbacks. */
 /* Index entry of a phrase: low 16 bits of its sector, sample rate, bytes of data (24 bits) and volume (8 bits). */
@@ -65,7 +138,7 @@ typedef struct KssStream {
     u32 index; u32 magic; u32 state; s32 f82c; s32 paused; s32 voice; s32 f838; s32 endReason;
     u32 flags; s32 useSecondRing; s32 phrase; s32 nextPhrase; s32 volume; s32 sampleRate; s32 elapsed; s32 f85c;
     s32 startDelay; s32 nextDelay; s32 coef; s32 f86c; s32 f870; s32 duration; s8 *f878; s32 f87c; s32 f880; s32 f884;
-    s32 f888; s32 f88c; s32 f890;
+    s32 pendingFadeStep; s32 f88c; s32 f890;
     s32 dataRead; s32 nextRead; s32 headerRead; s32 indexRead;
     s32 dataSize; s32 f8a8; s32 f8ac; s32 f8b0;
     s32 f8b4; s32 f8b8; s32 f8bc; s32 timeout;
@@ -91,11 +164,11 @@ M2C_UNK SoundChannel_SetPitch(s32, u32);
 
 static inline s32 fn_800352B4_busy(s32 id) {
     u32 i;
-    void* object;
-    void** slots = gPhraseStreams;
+    PhraseStream *object;
+    PhraseStream **slots = gPhraseStreams;
     for (i = 0; i < 4; i++, slots++) {
         object = *slots;
-        if (object != NULL && M2C_FIELD(object, s32*, 0x808) != 0 && id == M2C_FIELD(object, s32*, 0x810) && M2C_FIELD(object, s32*, 0x8A4) != 0 && M2C_FIELD(object, s32*, 0x8A8) < 0) return 1;
+        if (object != NULL && object->state != 0 && id == object->phrase && object->fade != 0 && object->fadeStep < 0) return 1;
     }
     return 0;
 }
@@ -278,12 +351,12 @@ void fn_80034DFC(s32 arg0) {
     }
 }
 static inline void PhraseStream_SetVolumeGroup(u32 index, u32 group) {
-    void *object;
+    PhraseStream *object;
     if (index > 3) return;
     object = gPhraseStreams[index];
     if (gPhraseStreams[index] == NULL) return;
     if (group > 3) return;
-    M2C_FIELD(object, u32 *, 0x870) = group;
+    object->volumeGroup = group;
 }
 
 #pragma push
@@ -297,19 +370,19 @@ void fn_80034E78(u32 group) {
 #pragma pop
 #pragma push
 #pragma function_align 4
-static inline s32 PhraseStream_IsValid(const void *object) {
+static inline s32 PhraseStream_IsValid(const PhraseStream *object) {
     if (object == NULL) return 0;
-    if (M2C_FIELD(object, u32 *, 0x804) != 0x5A5A5A5AU) return 0;
-    return M2C_FIELD(object, u32 *, 0x920) == 0x8A8A8A8AU;
+    if (object->magic != 0x5A5A5A5AU) return 0;
+    return object->magic2 == 0x8A8A8A8AU;
 }
 
 static inline void PhraseStream_SetMono(u32 index, s32 value) {
-    void *object;
+    PhraseStream *object;
     if (index <= 3) {
         object = gPhraseStreams[index];
         if (PhraseStream_IsValid(gPhraseStreams[index])) {
             if (value != 0 && value != 1) return;
-            if (M2C_FIELD(object, s32 *, 0x868) != value) M2C_FIELD(object, s32 *, 0x868) = value;
+            if (object->f868 != value) object->f868 = value;
         }
     }
 }
@@ -324,15 +397,15 @@ void fn_80034F14(s32 value) {
 #pragma push
 #pragma function_align 4
 static inline s32 PhraseStream_IsPlaying(u32 index) {
-    void *object;
+    PhraseStream *object;
     s32 state;
     if (index > 3) return 0;
     object = gPhraseStreams[index];
     if (object == NULL) return 0;
-    state = M2C_FIELD(object, s32 *, 0x808);
+    state = object->state;
     if (state == 0) return 0;
     if (state == 5) return 0;
-    return M2C_FIELD(object, s32 *, 0x85C) == 0x10;
+    return object->kind == 0x10;
 }
 
 /* Only streams of the default kind (0x10) count. */
@@ -346,14 +419,14 @@ s32 PhraseStream_IsAnyPlaying(void) {
 #pragma pop
 
 s32 fn_8003511C(u32 arg0) {
-    void *object;
+    PhraseStream *object;
 
     if (arg0 > 3U) {
         return 3;
     }
     object = gPhraseStreams[arg0];
     if (object != NULL) {
-        return M2C_FIELD(object, s32 *, 0x860);
+        return object->f860;
     }
     return 3;
 }
@@ -361,15 +434,15 @@ s32 fn_8003511C(u32 arg0) {
 #pragma push
 #pragma function_align 4
 static inline s32 PhraseStream_GetPhrase(u32 index) {
-    void *object;
+    PhraseStream *object;
     s32 value;
     if (index > 3) return 0;
     object = gPhraseStreams[index];
     if (gPhraseStreams[index] == NULL) return 0;
-    value = M2C_FIELD(object, s32 *, 0x878);
+    value = object->pending;
     if (value != 0) return value;
-    if (M2C_FIELD(object, s32 *, 0x808) == 0) return 0;
-    return M2C_FIELD(object, s32 *, 0x810);
+    if (object->state == 0) return 0;
+    return object->phrase;
 }
 
 /* A queued phrase of kind 5 comes first, then the pending or playing phrase of the first stream that has one. */
@@ -387,14 +460,14 @@ s32 PhraseStream_FindCurrentPhrase(void) {
 
 s32 PhraseStream_GetPhraseAt(s32 arg0) {
     s32 value;
-    void *object;
+    PhraseStream *object;
     if (arg0 > 3U) return 0;
     object = gPhraseStreams[arg0];
     if (object == NULL) return 0;
-    value = M2C_FIELD(object, s32 *, 0x878);
+    value = object->pending;
     if (value != 0) return value;
-    if (M2C_FIELD(object, s32 *, 0x808) == 0) return 0;
-    return M2C_FIELD(object, s32 *, 0x810);
+    if (object->state == 0) return 0;
+    return object->phrase;
 }
 
 #pragma push
@@ -413,38 +486,38 @@ s32 PhraseStream_GetPhraseState(s32 id) {
 #pragma pop
 
 void fn_80035460(u32 arg0, s32 arg1) {
-    void *object;
+    PhraseStream *object;
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
         if (object != NULL) {
-            M2C_FIELD(object, s32 *, 0x86C) = arg1;
+            object->f86c = arg1;
         }
     }
 }
 
 void fn_80035488(u32 arg0, u32 arg1) {
-    void *object;
+    PhraseStream *object;
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
         if (object != NULL && arg1 <= 3U) {
-            M2C_FIELD(object, u32 *, 0x870) = arg1;
+            object->volumeGroup = arg1;
         }
     }
 }
 
 void fn_800354B8(u32 arg0, s32 arg1) {
     s32 valid;
-    void *object;
+    PhraseStream *object;
     if (arg0 <= 3U) {
         object = gPhraseStreams[arg0];
         if (object == NULL) valid = 0;
-        else if (M2C_FIELD(object, u32 *, 0x804) != 0x5A5A5A5AU) valid = 0;
-        else valid = M2C_FIELD(object, u32 *, 0x920) == 0x8A8A8A8AU;
+        else if (object->magic != 0x5A5A5A5AU) valid = 0;
+        else valid = object->magic2 == 0x8A8A8A8AU;
         if (valid) {
             if (arg1 != 0) {
                 if (arg1 != 1) return;
             }
-            if (M2C_FIELD(object, s32 *, 0x868) != arg1) M2C_FIELD(object, s32 *, 0x868) = arg1;
+            if (object->f868 != arg1) object->f868 = arg1;
         }
     }
 }
@@ -457,7 +530,7 @@ void PhraseStream_SetAllStereo(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (gPhraseStreams[i] != NULL) {
-            M2C_FIELD(gPhraseStreams[i], s32 *, 0x874) = 0;
+            gPhraseStreams[i]->mono = 0;
         }
     }
 }
@@ -466,7 +539,7 @@ void PhraseStream_SetAllMono(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (gPhraseStreams[i] != NULL) {
-            M2C_FIELD(gPhraseStreams[i], s32 *, 0x874) = 1;
+            gPhraseStreams[i]->mono = 1;
         }
     }
 }
@@ -474,41 +547,41 @@ void PhraseStream_SetAllMono(void) {
 /* Fades out what the stream plays and leaves the request as its pending phrase. */
 s32 PhraseStream_RequestPhrase(u32 arg0, void *arg1) {
     s32 temp_r0;
-    void *temp_r31;
+    PhraseStream *stream;
     if (arg0 > 3U) return 1;
-    temp_r31 = gPhraseStreams[arg0];
-    if (temp_r31 == NULL) return 1;
-    if ((M2C_FIELD(arg1, s16 *, 8) & 0x38) == 0x20) {
-        if (M2C_FIELD(temp_r31, s32 *, 0x808) != 0) return 1;
-        M2C_FIELD(temp_r31, s32 *, 0x83C) = M2C_FIELD(arg1, s32 *, 0);
+    stream = gPhraseStreams[arg0];
+    if (stream == NULL) return 1;
+    if ((((SndRequest *)arg1)->flags & 0x38) == 0x20) {
+        if (stream->state != 0) return 1;
+        stream->f83c = ((SndRequest *)arg1)->id;
         return 4;
     }
     PhraseStream_StartFadeOut(arg0, 0x140, 7);
-    M2C_FIELD(temp_r31, s32 *, 0x878) = M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(temp_r31, s32 *, 0x884) = M2C_FIELD(arg1, s32 *, 0x38);
-    M2C_FIELD(temp_r31, s32 *, 0x888) = M2C_FIELD(arg1, s32 *, 0x3C);
-    M2C_FIELD(temp_r31, s32 *, 0x87C) = M2C_FIELD(arg1, s16 *, 6);
-    M2C_FIELD(temp_r31, s32 *, 0x880) = M2C_FIELD(arg1, s16 *, 4);
-    M2C_FIELD(temp_r31, s32 *, 0x85C) = M2C_FIELD(temp_r31, s32 *, 0x864);
-    temp_r0 = M2C_FIELD(arg1, s16 *, 8) & 0x18;
-    if (temp_r0 != 0) M2C_FIELD(temp_r31, s32 *, 0x85C) = temp_r0;
+    stream->pending = ((SndRequest *)arg1)->id;
+    stream->pendingFade = ((SndRequest *)arg1)->fade;
+    stream->pendingFadeStep = ((SndRequest *)arg1)->fadeStep;
+    stream->pendingVolume = ((SndRequest *)arg1)->volume;
+    stream->pendingPan = ((SndRequest *)arg1)->pan;
+    stream->kind = stream->defaultKind;
+    temp_r0 = ((SndRequest *)arg1)->flags & 0x18;
+    if (temp_r0 != 0) stream->kind = temp_r0;
     return 0;
 }
 
 void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2) {
     s32 fn_800267C8(s32, s32);
-    void *temp_r31;
+    PhraseStream *stream;
     u32 var_r30;
     var_r30 = arg1;
     if (arg0 <= 3U) {
-        temp_r31 = gPhraseStreams[arg0];
-        if ((temp_r31 != NULL) && (M2C_FIELD(temp_r31, s32 *, 0x808) != 0) && ((1 << (((M2C_FIELD(temp_r31, u32 *, 0x85C) >> 3U) & 3) - 1)) & arg2) && (fn_800267C8(M2C_FIELD(temp_r31, s32 *, 0x800), M2C_FIELD(temp_r31, s32 *, 0x810)) != 0)) {
+        stream = gPhraseStreams[arg0];
+        if ((stream != NULL) && (stream->state != 0) && ((1 << (((stream->kind >> 3U) & 3) - 1)) & arg2) && (fn_800267C8(stream->index, stream->phrase) != 0)) {
             if (var_r30 < 5U) {
                 var_r30 = 5;
             }
-            M2C_FIELD(temp_r31, s32 *, 0x8A8) = (s32)0xFFFF0000 / (s32)(var_r30 / 5);
-            if (M2C_FIELD(temp_r31, s32 *, 0x8A4) == 0) {
-                M2C_FIELD(temp_r31, s32 *, 0x8A4) = 0x10000;
+            stream->fadeStep = (s32)0xFFFF0000 / (s32)(var_r30 / 5);
+            if (stream->fade == 0) {
+                stream->fade = 0x10000;
             }
         }
     }
@@ -517,131 +590,52 @@ void PhraseStream_StartFadeOut(u32 arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 void *PhraseStream_Create(u32 index, s32 voice, s32 arg2, void *work) {
-    struct Stream {
-        u8 pad0[0x800];
-        s32 index;
-        u32 magicHead;
-        u8 pad808[0x82C - 0x808];
-        s32 f82c;
-        u8 pad830[0x840 - 0x830];
-        s32 voiceL;
-        s32 voiceR;
-        u8 pad848[0x860 - 0x848];
-        s32 f860;
-        s32 f864;
-        u8 pad868[0x900 - 0x868];
-        u8 *decoded[4];
-        u8 *buffer[4];
-        u32 magicTail;
-    };
-    struct Stream *stream;
+    PhraseStream *stream;
     s32 valid;
 
     if (index > 3) return NULL;
     stream = gPhraseStreams[index];
     if (stream == NULL) valid = 0;
-    else if (stream->magicHead != 0x5A5A5A5AU) valid = 0;
-    else valid = stream->magicTail == 0x8A8A8A8AU;
+    else if (stream->magic != 0x5A5A5A5AU) valid = 0;
+    else valid = stream->magic2 == 0x8A8A8A8AU;
     if (valid) return NULL;
 
     if (work != NULL) {
         stream = work;
     } else {
-        stream = (void *)SoundWork_Alloc(sizeof(struct Stream));
+        stream = (void *)SoundWork_Alloc(sizeof(PhraseStream));
     }
     if (stream == NULL) return NULL;
-    memset(stream, 0, sizeof(struct Stream));
+    memset(stream, 0, sizeof(PhraseStream));
     gPhraseStreams[index] = stream;
     stream->index = index;
     stream->voiceL = voice;
     stream->voiceR = voice + 1;
     stream->f860 = 3;
-    stream->f864 = 0x10;
+    stream->defaultKind = 0x10;
     stream->f82c = 0;
-    stream->magicHead = 0x5A5A5A5A;
-    stream->magicTail = 0x8A8A8A8A;
+    stream->magic = 0x5A5A5A5A;
+    stream->magic2 = 0x8A8A8A8A;
 
-    stream->buffer[0] = (void *)SoundWork_Alloc(0x40000);
-    if (stream->buffer[0] == NULL) return NULL;
-    stream->buffer[1] = stream->buffer[0] + 0x10000;
-    stream->buffer[2] = stream->buffer[1] + 0x10000;
-    stream->buffer[3] = stream->buffer[2] + 0x10000;
+    stream->dst[0] = (void *)SoundWork_Alloc(0x40000);
+    if (stream->dst[0] == NULL) return NULL;
+    stream->dst[1] = stream->dst[0] + 0x10000;
+    stream->dst[2] = stream->dst[1] + 0x10000;
+    stream->dst[3] = stream->dst[2] + 0x10000;
 
-    stream->decoded[0] = (void *)SoundWork_Alloc(0x2000);
-    if (stream->decoded[0] == NULL) return NULL;
-    stream->decoded[1] = stream->decoded[0] + 0x800;
-    stream->decoded[2] = stream->decoded[0] + 0x1000;
-    stream->decoded[3] = stream->decoded[2] + 0x800;
+    stream->bufL[0] = (void *)SoundWork_Alloc(0x2000);
+    if (stream->bufL[0] == NULL) return NULL;
+    stream->bufL[1] = stream->bufL[0] + 0x800;
+    stream->bufR[0] = stream->bufL[0] + 0x1000;
+    stream->bufR[1] = stream->bufR[0] + 0x800;
 
     Sound_SetChannelOwner(voice, 1);
     Sound_SetChannelOwner(voice + 1, 1);
-    return stream->buffer[0];
+    return stream->dst[0];
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-/* Music stream (four of them, table 0x802A1A68). It starts with the block read before the data. */
-typedef struct PhraseStream {
-    s32 f0;         /* bytes of data */
-    s32 rate;       /* samples per second */
-    u32 volumeIndex;
-    s32 fc;
-    s32 looped;
-    s32 loopStart;
-    s32 f18;
-    u8 pad1c[0x800 - 0x1C];
-    s32 index; u32 magic; s32 state; s32 f80c;
-    s32 phrase;
-    s32 volume;       /* volume */
-    u8 pad818[4];
-    s32 playRate;       /* pitch while it plays */
-    s32 ratio;       /* pitch in use */
-    s32 clock;
-    s32 startTick;
-    u8 pad82c[4];
-    s32 f830;       /* flags: 1 = no more blocks to play, 2 */
-    s32 f834;       /* looped */
-    s32 f838;       /* loop start */
-    u8 pad83c[4];
-    s32 voiceL;
-    s32 voiceR;
-    s32 endReason;
-    void *coefL;
-    void *coefR;
-    s32 timeLeft;
-    u8 pad858[0x878 - 0x858];
-    s32 pending;
-    s32 f87c;
-    u8 pad880[0x890 - 0x880];
-    s32 mix[4];
-    s16 mixOn; s16 mixIndex;
-    s32 fade; s32 fadeStep;
-    s32 f8ac;
-    s32 f8b0;
-    s32 f8b4;
-    s32 f8b8;
-    s32 f8bc;
-    u8 pad8c0[4];
-    s32 hRight;
-    s32 hLeft;
-    s32 f8cc;
-    s32 f8d0;
-    s32 f8d4;
-    s32 f8d8;
-    s32 f8dc;
-    s32 f8e0;
-    s32 f8e4;
-    s32 f8e8;
-    s32 f8ec;
-    s32 f8f0;
-    s32 f8f4;
-    s32 f8f8;
-    s32 f8fc;
-    s8 *bufL[2];
-    s8 *bufR[2];
-    s8 *dst[4];
-    u32 magic2;
-} PhraseStream;
 
 static inline s32 PhraseCategory(s32 id) {
     if (id == 0) return 0;
@@ -669,8 +663,8 @@ s32 PhraseStream_FillVoiceBuffers(PhraseStream *, s32);
 s32 PhraseStream_StartLoad(PhraseStream *);
 s32 PhraseStream_UpdateLoad(PhraseStream *);
 s32 PhraseStream_UpdatePlay(PhraseStream *);
-void PhraseStream_StartVoices(void *);
-void PhraseStream_SetVolume(void *, s32, s32);
+void PhraseStream_StartVoices(PhraseStream *);
+void PhraseStream_SetVolume(PhraseStream *, s32, s32);
 
 /* Which bank a phrase belongs to. */
 static inline void Phrase_GetCategory(s32 id, s32 *cat) {
@@ -785,14 +779,14 @@ static inline s32 PhraseStream_BlockCount(PhraseStream *s) {
 void PhraseStream_UpdateAll(void) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        void *object = gPhraseStreams[i];
-        if (object != NULL && i == M2C_FIELD(object, s32 *, 0x800)) {
+        PhraseStream *object = gPhraseStreams[i];
+        if (object != NULL && i == object->index) {
             s32 valid;
             if (object == NULL) valid = 0;
-            else if (M2C_FIELD(object, u32 *, 0x804) != 0x5A5A5A5AU) valid = 0;
-            else valid = M2C_FIELD(object, u32 *, 0x920) == 0x8A8A8A8AU;
+            else if (object->magic != 0x5A5A5A5AU) valid = 0;
+            else valid = object->magic2 == 0x8A8A8A8AU;
             if (!valid) {
-                M2C_FIELD(object, s32 *, 0x800) = i;
+                object->index = i;
             } else {
                 PhraseStream_Update(object);
             }
@@ -1027,8 +1021,8 @@ s32 PhraseStream_UpdateLoad(PhraseStream *s) {
     if (s->volumeIndex > 365) return 5;
     if ((u32)(s->rate - 1) > 47999) return 5;
     if (s->f0 <= 0) return 5;
-    s->volume = s->f87c;
-    if (s->f87c == 0) s->volume = s->volumeIndex;
+    s->volume = s->pendingVolume;
+    if (s->pendingVolume == 0) s->volume = s->volumeIndex;
     if (s->volume > 255) s->volume = 255;
     s->playRate = s->rate;
     s->f8cc = s->f0;
@@ -1167,7 +1161,7 @@ s32 PhraseStream_FillVoiceBuffers(PhraseStream *s, s32 arg1) {
 #pragma pop
 
 #pragma pop
-void PhraseStream_SetVolume(void *arg0, s32 arg1, s32 arg2) {
+void PhraseStream_SetVolume(PhraseStream *arg0, s32 arg1, s32 arg2) {
     s32 spC;
     s32 sp8;
     s32 scale;
@@ -1176,55 +1170,55 @@ void PhraseStream_SetVolume(void *arg0, s32 arg1, s32 arg2) {
     spC = arg1;
     index = 0x28;
     sp8 = arg1;
-    if (M2C_FIELD(arg0, s32 *, 0x874) == 1) index = 0x14;
+    if (arg0->mono == 1) index = 0x14;
     scale = Sound_CalcLerp(lbl_80154600[index], lbl_80154600[index + 1], 0x1400);
     spC = (spC * scale) >> 6;
     sp8 = (sp8 * scale) >> 6;
-    if (arg2 != 0) SoundDirector_AdjustPhraseVolume(M2C_FIELD(arg0, s32 *, 0x810), &spC, &sp8);
-    if (M2C_FIELD(arg0, s32 *, 0x874) == 0) {
-        SoundChannel_SetVolume(M2C_FIELD(arg0, s32 *, 0x840), spC);
-        SoundChannel_SetVolume(M2C_FIELD(arg0, s32 *, 0x844), sp8);
-        SoundChannel_SetPan(M2C_FIELD(arg0, s32 *, 0x840), 0);
-        SoundChannel_SetPan(M2C_FIELD(arg0, s32 *, 0x844), 0x2800);
+    if (arg2 != 0) SoundDirector_AdjustPhraseVolume(arg0->phrase, &spC, &sp8);
+    if (arg0->mono == 0) {
+        SoundChannel_SetVolume(arg0->voiceL, spC);
+        SoundChannel_SetVolume(arg0->voiceR, sp8);
+        SoundChannel_SetPan(arg0->voiceL, 0);
+        SoundChannel_SetPan(arg0->voiceR, 0x2800);
     } else {
-        SoundChannel_SetVolume(M2C_FIELD(arg0, s32 *, 0x840), spC);
-        SoundChannel_SetVolume(M2C_FIELD(arg0, s32 *, 0x844), sp8);
-        SoundChannel_SetPan(M2C_FIELD(arg0, s32 *, 0x840), 0x1400);
-        SoundChannel_SetPan(M2C_FIELD(arg0, s32 *, 0x844), 0x1400);
+        SoundChannel_SetVolume(arg0->voiceL, spC);
+        SoundChannel_SetVolume(arg0->voiceR, sp8);
+        SoundChannel_SetPan(arg0->voiceL, 0x1400);
+        SoundChannel_SetPan(arg0->voiceR, 0x1400);
     }
 }
 
 M2C_UNK fn_80026A20(s32, s32 *);
 M2C_UNK SoundChannel_SetPitch(s32, u32);
-void PhraseStream_StartVoices(void *arg0) {
+void PhraseStream_StartVoices(PhraseStream *arg0) {
     s32 sp8;
     u32 var_r31;
-    SoundChannel_SetAdpcmLoop(M2C_FIELD(arg0, s32 *, 0x840), *M2C_FIELD(arg0, s8 **, 0x900));
-    SoundChannel_SetAdpcmLoop(M2C_FIELD(arg0, s32 *, 0x844), *M2C_FIELD(arg0, s8 **, 0x908));
-    SoundChannel_SetType(M2C_FIELD(arg0, s32 *, 0x840), 1);
-    SoundChannel_SetType(M2C_FIELD(arg0, s32 *, 0x844), 1);
-    SoundChannel_SetStreamPiece(M2C_FIELD(arg0, s32 *, 0x840), M2C_FIELD(arg0, s32 *, 0x84C), M2C_FIELD(arg0, u8 **, 0x900), 0x1000);
-    SoundChannel_SetStreamPiece(M2C_FIELD(arg0, s32 *, 0x844), M2C_FIELD(arg0, s32 *, 0x850), M2C_FIELD(arg0, u8 **, 0x908), 0x1000);
-    sp8 = M2C_FIELD(arg0, s32 *, 0x81C);
+    SoundChannel_SetAdpcmLoop(arg0->voiceL, *arg0->bufL[0]);
+    SoundChannel_SetAdpcmLoop(arg0->voiceR, *arg0->bufR[0]);
+    SoundChannel_SetType(arg0->voiceL, 1);
+    SoundChannel_SetType(arg0->voiceR, 1);
+    SoundChannel_SetStreamPiece(arg0->voiceL, (s32)arg0->coefL, (u8 *)arg0->bufL[0], 0x1000);
+    SoundChannel_SetStreamPiece(arg0->voiceR, (s32)arg0->coefR, (u8 *)arg0->bufR[0], 0x1000);
+    sp8 = arg0->playRate;
     if (gSoundPaused != 0) {
         sp8 = 0;
     }
-    fn_80026A20(M2C_FIELD(arg0, s32 *, 0x810), &sp8);
+    fn_80026A20(arg0->phrase, &sp8);
     var_r31 = (sp8 << 12) / 2000;
-    if (M2C_FIELD(arg0, s32 *, 0x830) != 0) {
+    if (arg0->f830 != 0) {
         var_r31 = 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x820) = var_r31;
-    SoundChannel_SetPitch(M2C_FIELD(arg0, s32 *, 0x840), var_r31);
-    SoundChannel_SetPitch(M2C_FIELD(arg0, s32 *, 0x844), var_r31);
-    SoundEnvelope_SetAttackDecaySustain(M2C_FIELD(arg0, s32 *, 0x840), 0x7F, 0, 0);
-    SoundEnvelope_SetAttackDecaySustain(M2C_FIELD(arg0, s32 *, 0x844), 0x7F, 0, 0);
-    SoundEnvelope_SetHoldRelease(M2C_FIELD(arg0, s32 *, 0x840), 0, 0x1F);
-    SoundEnvelope_SetHoldRelease(M2C_FIELD(arg0, s32 *, 0x844), 0, 0x1F);
-    SoundChannel_SetItd(M2C_FIELD(arg0, s32 *, 0x840), 0, 0);
-    SoundChannel_SetItd(M2C_FIELD(arg0, s32 *, 0x844), 0, 0);
-    SoundChannel_Start(M2C_FIELD(arg0, s32 *, 0x840));
-    SoundChannel_Start(M2C_FIELD(arg0, s32 *, 0x844));
+    arg0->ratio = var_r31;
+    SoundChannel_SetPitch(arg0->voiceL, var_r31);
+    SoundChannel_SetPitch(arg0->voiceR, var_r31);
+    SoundEnvelope_SetAttackDecaySustain(arg0->voiceL, 0x7F, 0, 0);
+    SoundEnvelope_SetAttackDecaySustain(arg0->voiceR, 0x7F, 0, 0);
+    SoundEnvelope_SetHoldRelease(arg0->voiceL, 0, 0x1F);
+    SoundEnvelope_SetHoldRelease(arg0->voiceR, 0, 0x1F);
+    SoundChannel_SetItd(arg0->voiceL, 0, 0);
+    SoundChannel_SetItd(arg0->voiceR, 0, 0);
+    SoundChannel_Start(arg0->voiceL);
+    SoundChannel_Start(arg0->voiceR);
 }
 void PhraseStream_LoadTableHeader(void *arg0) {
     /* one phrase of a bank table that is already in memory */
@@ -1303,6 +1297,6 @@ void PhraseStream_LoadTableHeader(void *arg0) {
 
 #pragma pop
 
-void * gPhraseStreams[4];
+PhraseStream *gPhraseStreams[4];
 u32 gap_10_8031AD84_sbss;
 s32 gPhraseStreamTick;

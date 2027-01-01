@@ -334,4 +334,5 @@ Una secuencia es una lista de notas y órdenes, como en un reproductor de músic
 - [El partido](partido.md): cómo se juega, con sus fórmulas y qué cambiar.
 - [Cámaras](camaras.md): las vistas del partido y los recorridos de las escenas.
 - [Estadios](estadios.md): qué tiene y qué hace cada uno.
+- [Modo Temporada](temporada.md): calendario, traspasos, contratos, progresión y partidos simulados.
 - [Partidas guardadas](partidas.md).

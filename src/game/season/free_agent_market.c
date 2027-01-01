@@ -77,7 +77,7 @@ extern u32 fn_1_107A00(void *, s32, s32);
 extern int PlayerTable_IsPitcher(void *);
 void *FreeAgentNode_SetPair(u16 *arg0, const u16 *arg1, s32 arg2);
 extern u8 lbl_1_data_14FAA0[];
-extern s32 lbl_1_bss_2096C;
+extern s32 gSeasonMaxYears;
 
 typedef struct Node5CBE84 Node5CBE84;
 struct Node5CBE84 {
@@ -790,7 +790,7 @@ s32 Contract_PickYears(void *arg0, void *arg1) {
             return i;
         }
     }
-    return lbl_1_bss_2096C + 1;
+    return gSeasonMaxYears + 1;
 }
 #pragma dont_inline reset
 /* Start of the CPU market: clears the market and the 32 team offer tables,
@@ -828,7 +828,7 @@ void Contract_CountFutureFreeAgents(u8 *arg0) {
     ((s32 *)(arg0 + 0x92FC))[4] = 0;
     ((s32 *)(arg0 + 0x92FC))[5] = 0;
     teams = (s32 * *)Season_GetTeamList();
-    *(s32 *)(arg0 + 0x9314) = lbl_1_bss_2096C - (Season_GetYearIndex() + 1);
+    *(s32 *)(arg0 + 0x9314) = gSeasonMaxYears - (Season_GetYearIndex() + 1);
     if (*(s32 *)(arg0 + 0x9314) > 5) {
         *(s32 *)(arg0 + 0x9314) = 5;
     }

@@ -4,29 +4,45 @@
 #include "engine/file/disc_queue.h"
 #include "engine/gfx/gfx.h"
 #include "engine/memory.h"
+#include "engine/file/file_format.h"
+
+/* A texture source whose lists can be changed: its own, empty at first, or the ones of somebody else. */
+typedef struct TextureTable {
+    /* 00 */ void **vtbl;
+    /* 04 */ u8 counted;
+    /* 08 */ s32 refCount;
+    /* 0C */ u8 unkC[0x10];      /* the rest of TextureSource */
+    /* 1C */ s32 count;
+    /* 20 */ TextureRef *textures;
+    /* 24 */ PaletteRef *palettes;
+    /* 28 */ TextureRef *ownTextures;
+    /* 2C */ PaletteRef *ownPalettes;
+    /* 30 */ void *unk30;        /* 0x34 bytes for each texture */
+    /* 34 */ void *unk34;        /* 0x4C bytes for each texture */
+} TextureTable;
 
 #pragma cplusplus on
 struct Obj80017768 {
     virtual void release();
 };
 extern "C" {
-    s32 TextureTable_Alloc(void *, s32);
+    s32 TextureTable_Alloc(TextureTable *, s32);
     void TextureSource_Init(void *);
     extern void *lbl_80146810[];
 }
 extern "C" void *TextureTable_Create(s32 arg0) {
-    s32 *obj;
+    TextureTable *obj;
 
-    obj = (s32 *)Memory_New(0x38);
+    obj = (TextureTable *)Memory_New(sizeof(TextureTable));
     if (obj != 0) {
         TextureSource_Init(obj);
-        *(u32 **)obj = ((u32 *)lbl_80146810);
-        obj[8] = 0;
-        obj[9] = 0;
-        obj[10] = 0;
-        obj[11] = 0;
-        obj[12] = 0;
-        obj[13] = 0;
+        obj->vtbl = lbl_80146810;
+        obj->textures = 0;
+        obj->palettes = 0;
+        obj->ownTextures = 0;
+        obj->ownPalettes = 0;
+        obj->unk30 = 0;
+        obj->unk34 = 0;
     }
     if (obj != 0) {
         if (TextureTable_Alloc(obj, arg0) == 0) {
@@ -35,8 +51,8 @@ extern "C" void *TextureTable_Create(s32 arg0) {
             }
             return 0;
         }
-        *((u8 *)obj + 4) = 1;
-        obj[2] += 1;
+        obj->counted = 1;
+        obj->refCount += 1;
     }
     return obj;
 }
@@ -52,120 +68,120 @@ int TextureTable_QueryType(int arg0, void *arg1, int *arg2) {
     return TextureSource_QueryType(arg0, arg1, arg2);
 }
 
-void fn_80017850(void *arg0) {
+void fn_80017850(TextureTable *arg0) {
     M2C_UNK TexSet_Reset();
     M2C_UNK TextureSource_Apply();
-    void TextureSource_AddImages(void *, s32, s32);
+    void TextureSource_AddImages(void *, void *, void *);
     TextureSource_Apply();
     Gfx_GetTextures(gGraphics);
     TexSet_Reset();
-    TextureSource_AddImages(arg0, M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24));
+    TextureSource_AddImages(arg0, arg0->textures, arg0->palettes);
 }
 
-s32 TextureTable_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+s32 TextureTable_GetCount(TextureTable *arg0) {
+    return arg0->count;
 }
 
-s32 TextureTable_GetTexture(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0x20) + (arg1 * 8);
+TextureRef *TextureTable_GetTexture(TextureTable *arg0, s32 arg1) {
+    return &arg0->textures[arg1];
 }
 
-s32 TextureTable_GetPalette(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 0x24) + (arg1 * 8);
+PaletteRef *TextureTable_GetPalette(TextureTable *arg0, s32 arg1) {
+    return &arg0->palettes[arg1];
 }
 
-s32 TextureTable_SetTextures(void *arg0, void *arg1_) {
+s32 TextureTable_SetTextures(TextureTable *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    s32 TextureTable_Alloc(void *, s32);
+    s32 TextureTable_Alloc(TextureTable *, s32);
     s32 PairList_Count(s32);
     s32 temp_r3;
 
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+        arg0->textures = (TextureRef *)arg1;
         temp_r3 = PairList_Count(arg1);
-        if (temp_r3 != M2C_FIELD(arg0, s32 *, 0x1C)) {
-            if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
-                M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        if (temp_r3 != arg0->count) {
+            if (arg0->ownTextures != 0) {
+                Memory_DeleteArray(arg0->ownTextures);
+                arg0->ownTextures = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
-                M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            if (arg0->ownPalettes != 0) {
+                Memory_DeleteArray(arg0->ownPalettes);
+                arg0->ownPalettes = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
-                M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            if (arg0->unk30 != 0) {
+                Memory_DeleteArray(arg0->unk30);
+                arg0->unk30 = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
-                M2C_FIELD(arg0, s32 *, 0x34) = 0;
+            if (arg0->unk34 != 0) {
+                Memory_DeleteArray(arg0->unk34);
+                arg0->unk34 = 0;
             }
             if (TextureTable_Alloc(arg0, temp_r3) == 0) {
                 return 0;
             }
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x28);
+        arg0->textures = arg0->ownTextures;
     }
     return 1;
 }
 
-s32 TextureTable_SetPalettes(void *arg0, void *arg1_) {
+s32 TextureTable_SetPalettes(TextureTable *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     s32 PairList_Count2(s32);
-    s32 TextureTable_Alloc(void *, s32);
+    s32 TextureTable_Alloc(TextureTable *, s32);
     s32 temp_r3;
 
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+        arg0->palettes = (PaletteRef *)arg1;
         temp_r3 = PairList_Count2(arg1);
-        if (temp_r3 != M2C_FIELD(arg0, s32 *, 0x1C)) {
-            if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
-                M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        if (temp_r3 != arg0->count) {
+            if (arg0->ownTextures != 0) {
+                Memory_DeleteArray(arg0->ownTextures);
+                arg0->ownTextures = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
-                M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            if (arg0->ownPalettes != 0) {
+                Memory_DeleteArray(arg0->ownPalettes);
+                arg0->ownPalettes = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
-                M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            if (arg0->unk30 != 0) {
+                Memory_DeleteArray(arg0->unk30);
+                arg0->unk30 = 0;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-                Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
-                M2C_FIELD(arg0, s32 *, 0x34) = 0;
+            if (arg0->unk34 != 0) {
+                Memory_DeleteArray(arg0->unk34);
+                arg0->unk34 = 0;
             }
             if (TextureTable_Alloc(arg0, temp_r3) == 0) {
                 return 0;
             }
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0x2C);
+        arg0->palettes = arg0->ownPalettes;
     }
     return 1;
 }
 
-void *TextureTable_Destroy(void *arg0, s32 arg1) {
+void *TextureTable_Destroy(TextureTable *arg0, s32 arg1) {
     extern void *lbl_80146810[];
     void TextureSource_Destroy(void *, s32);
     if (arg0 != 0) {
-        M2C_FIELD(arg0, u32 **, 0) = ((u32 *)lbl_80146810);
-        if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
-            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x28));
-            M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        arg0->vtbl = lbl_80146810;
+        if (arg0->ownTextures != 0) {
+            Memory_DeleteArray(arg0->ownTextures);
+            arg0->ownTextures = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
-            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x2C));
-            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+        if (arg0->ownPalettes != 0) {
+            Memory_DeleteArray(arg0->ownPalettes);
+            arg0->ownPalettes = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
-            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x30));
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        if (arg0->unk30 != 0) {
+            Memory_DeleteArray(arg0->unk30);
+            arg0->unk30 = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-            Memory_DeleteArray((void *)M2C_FIELD(arg0, s32 *, 0x34));
-            M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        if (arg0->unk34 != 0) {
+            Memory_DeleteArray(arg0->unk34);
+            arg0->unk34 = 0;
         }
         TextureSource_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -175,38 +191,38 @@ void *TextureTable_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 TextureTable_Alloc(void *arg0, s32 arg1) {
+s32 TextureTable_Alloc(TextureTable *arg0, s32 arg1) {
     void *memset(void *, int, u32);
     s32 size;
     s32 size2;
     s32 size3;
-    s32 buffer;
-    s32 buffer2;
-    s32 buffer3;
-    s32 buffer4;
+    TextureRef *buffer;
+    PaletteRef *buffer2;
+    void *buffer3;
+    void *buffer4;
 
     size = (arg1 + 1) * 8;
-    buffer = (s32)Memory_NewArray((s32)size);
-    M2C_FIELD(arg0, s32 *, 0x28) = buffer;
+    buffer = Memory_NewArray(size);
+    arg0->ownTextures = buffer;
     if (buffer == 0) return 0;
-    memset((void *)buffer, 0, size);
-    M2C_FIELD(arg0, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x28);
-    buffer2 = (s32)Memory_NewArray((s32)size);
-    M2C_FIELD(arg0, s32 *, 0x2C) = buffer2;
+    memset(buffer, 0, size);
+    arg0->textures = arg0->ownTextures;
+    buffer2 = Memory_NewArray(size);
+    arg0->ownPalettes = buffer2;
     if (buffer2 == 0) return 0;
-    memset((void *)buffer2, 0, size);
+    memset(buffer2, 0, size);
     size2 = arg1 * 0x34;
-    M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0x2C);
-    buffer3 = (s32)Memory_NewArray((s32)size2);
-    M2C_FIELD(arg0, s32 *, 0x30) = buffer3;
+    arg0->palettes = arg0->ownPalettes;
+    buffer3 = Memory_NewArray(size2);
+    arg0->unk30 = buffer3;
     if (buffer3 == 0) return 0;
-    memset((void *)buffer3, 0, size2);
+    memset(buffer3, 0, size2);
     size3 = arg1 * 0x4C;
-    buffer4 = (s32)Memory_NewArray((s32)size3);
-    M2C_FIELD(arg0, s32 *, 0x34) = buffer4;
+    buffer4 = Memory_NewArray(size3);
+    arg0->unk34 = buffer4;
     if (buffer4 == 0) return 0;
-    memset((void *)buffer4, 0, size3);
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    memset(buffer4, 0, size3);
+    arg0->count = arg1;
     return 1;
 }
 

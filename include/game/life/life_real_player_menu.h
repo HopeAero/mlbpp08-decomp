@@ -46,7 +46,7 @@ void LifeAlbumMenu_Update(void *);
 void *LifeCareer_Create(void *);
 void *LifeCareer_Copy(void *, void *);
 void *LifeCareerCardHolder_Get(void *);
-s32 Season_GetTeamOfPlayer(u16);
+s32 Season_GetPlayerAge(u16);
 
 #ifdef __cplusplus
 }

@@ -991,7 +991,7 @@ typedef struct Injury585784 {
 } Injury585784;
 extern const Injury585784 injuries[];
 /* Chance of an injury, by how tired the man is. */
-extern const s32 tiredChance[11] ;
+extern const s32 gInjuryChanceByIncident[11] ;
 
 s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2) {
     u8 *p = Player_GetConditionData(id);
@@ -1023,7 +1023,7 @@ s32 Injury_RollPlayed(Obj585154 *self, u32 id, u8 *arg2) {
         return 0;
     }
     limit = C34_585154(self, id);
-    score = tiredChance[n] * 3;
+    score = gInjuryChanceByIncident[n] * 3;
     if (((u8 (*)(void *))Condition_GetInjury)(p)) {
         score += 0x14;
     }
@@ -1355,7 +1355,7 @@ const Injury585784 injuries[22] = {
     { 1, 8 },
     { 0, 0 }
 };
-const s32 tiredChance[11] = { 0, 3, 2, 8, 6, 4, 4, 6, 6, 2, 3 };
+const s32 gInjuryChanceByIncident[11] = { 0, 3, 2, 8, 6, 4, 4, 6, 6, 2, 3 };
 const s32 baseDays[16] = { 0, 2, 2, 5, 5, 2, 14, 14, 16, 20, 180, 20, 30, 200, 5, 0 };
 s32 lbl_1_data_14C34C[1] = { 1 };
 s32 lbl_1_data_14C350[1] = { 1 };

@@ -40,7 +40,7 @@ struct SeasonDay {
     SeasonDayTask *task40; /* 0x40: event 11 task (0x62155C) */
 };
 #pragma cplusplus reset
-extern s32 lbl_1_bss_2096C[3]; /* [0]: the number of seasons (10) */
+extern s32 gSeasonMaxYears[3]; /* [0]: the number of seasons (10) */
 extern const s32 lbl_1_rodata_3D918[11]; /* events 1-10, 12: news of the first kind */
 extern const s32 lbl_1_rodata_3D944[5];  /* events 13-17: news of the second kind */
 s32 Season_IsStartOfMonth(void *, s32, void *);
@@ -536,7 +536,7 @@ extern "C" void Season_RunDayEvents(SeasonDay *day) {
     if (Season_IsStartOfMonth(Season_GetCalendar(), 4, Season_GetToday()) != 0 || Season_IsPeriodEnd(Season_GetCalendar(), 13, (s32)Season_GetToday()) != 0) {
         LevelTask_Start(day->task3C = Season_CreateLevelTask(day));
     }
-    if (Season_IsEventDay(Season_GetCalendar(), 24, (u32)Season_GetToday()) != 0 && Season_GetYearIndex() < lbl_1_bss_2096C[0] - 1) {
+    if (Season_IsEventDay(Season_GetCalendar(), 24, (u32)Season_GetToday()) != 0 && Season_GetYearIndex() < gSeasonMaxYears[0] - 1) {
         ContractRenewalTask_Start(day->task38 = Contract_CreateRenewalTask(day));
     }
     if (Season_IsStartOfMonth(Season_GetCalendar(), 11, Season_GetToday()) != 0) {

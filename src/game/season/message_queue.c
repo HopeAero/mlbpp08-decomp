@@ -39,7 +39,7 @@ struct VCallObj {
     virtual s32 Get(); /* +0x34 */
 };
 #pragma cplusplus reset
-extern s32 lbl_1_bss_2096C[3]; /* [0]: the number of seasons (10) */
+extern s32 gSeasonMaxYears[3]; /* [0]: the number of seasons (10) */
 extern const s32 lbl_1_rodata_3D918[11]; /* events 1-10, 12: news of the first kind */
 extern const s32 lbl_1_rodata_3D944[5];  /* events 13-17: news of the second kind */
 s32 Season_IsStartOfMonth(void *, s32, void *);

@@ -416,7 +416,7 @@ void Retirement_PickFreeAgents(void * self_) {
         PlayerList_SortByKey(*(void **)(self + 0x38), 0x17, 1);
         for (i = 0; i < PlayerRanking_GetCount(*(void **)(self + 0x38)); i++) {
             a = PlayerRanking_GetPlayer(*(void **)(self + 0x38), i);
-            if ((s32)Season_GetTeamOfPlayer((u16)((void *)a)) >= 0x23 && PlayerWorth_Calc((void *)a, 0, 1) < 0xfa) {
+            if ((s32)Season_GetPlayerAge((u16)((void *)a)) >= 0x23 && PlayerWorth_Calc((void *)a, 0, 1) < 0xfa) {
                 List_AddPlayerId(self + 0x3c, &a);
                 PlayerSearch_RemoveCandidate(*(void **)(self + 0x38), a);
             }

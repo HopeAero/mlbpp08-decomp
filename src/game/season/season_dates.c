@@ -40,7 +40,7 @@ static inline void copyData5CB9E0(Obj5CB9E0Data *dst, const Obj5CB9E0Data *src) 
     dst->body = src->body;
 }
 s32 Season_GetYearIndex(void);
-extern s32 lbl_1_bss_2096C;
+extern s32 gSeasonMaxYears;
 extern const s32 lbl_1_rodata_3D398[];
 extern const u32 lbl_1_rodata_3D378[];
 #pragma cplusplus on
@@ -1462,7 +1462,7 @@ extern "C" int Season_IsFinalDay(void *arg0, s32 arg1) {
     VObj_5D8524 *obj = (VObj_5D8524 *)arg0;
     s32 id = Season_GetYearIndex();
     bool eq = (obj->vf34(0x39)[0] == arg1);
-    if (eq && id >= lbl_1_bss_2096C - 1) {
+    if (eq && id >= gSeasonMaxYears - 1) {
         return 1;
     }
     return 0;

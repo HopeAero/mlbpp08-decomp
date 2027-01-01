@@ -677,7 +677,7 @@ const f32 lbl_1_rodata_3A548[2] = { 0.0f, 1.0f };
 const s32 lbl_1_rodata_3A550[2] = { 4, 0 };
 const E575020 none_3A558 = { 0, 1 };
 __declspec(align(8)) const Bonus574F9C lbl_1_rodata_3A560[4] = { { 1, 0x32 }, { 2, 0x32 }, { 4, 0x32 }, { 8, 0x32 } };
-/* for each type: how often and how many, by weather flag */
+/* for each kind of incident and part of the body: how often, in percent, and the cause of the injury */
 __declspec(section ".data") const E575020 lbl_1_data_14AC08[11][5] = {
     { none_3A558, none_3A558, none_3A558, none_3A558, none_3A558 },
     { { 10, 1 }, { 70, 1 }, { 20, 1 }, none_3A558, none_3A558 },

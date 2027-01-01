@@ -3468,7 +3468,7 @@ s32 fn_1_62DA9C(void *arg0) {
 
 s32 lbl_1_data_155F90[2] = { 32, 0 };
 void *lbl_1_data_155F98[4] = { 0, 0, (void *)SkipTarget_Destroy, 0 };
-s32 lbl_1_bss_2096C[3];
+s32 gSeasonMaxYears[3];
 u16 gSeasonLastPlayerId;
 u16 gSeasonFirstPlayerId;
 s32 gSeasonPlayerCount;
