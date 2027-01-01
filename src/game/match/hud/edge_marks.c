@@ -43,7 +43,7 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern "C" s32 Match_IsSuccessMode(void);
 #pragma cplusplus reset
 extern void *lbl_1_data_A700[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 extern s32 Team_GetNameFile(u8 *);
 
@@ -261,7 +261,7 @@ void Match_RequestHudFiles(void) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x1CA);
     }
     Match_RequestTeamNameFiles();
-    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[((MatchState *)gMatch)->unk4]);
+    ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), lbl_1_data_A700[gMatch->unk4]);
     Text_GetLanguage();
     ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x460);
     if (Match_IsSuccessMode() != 0) {
@@ -280,7 +280,7 @@ void Match_RequestHudFiles(void) {
     if (Input_GetControllerType(0) == 0) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0xDAF);
     }
-    if (((MatchState *)gMatch)->unk3D2 == 1) {
+    if (gMatch->unk3D2 == 1) {
         ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x665);
     }
     if (Match_IsHomeRunMode() == 0) {
@@ -292,7 +292,7 @@ void Match_RequestHudFiles(void) {
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), a);
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), b);
         }
-        if (Team_IsMii(((MatchState *)gMatch)->teamData[0].team) != 0 || Team_IsMii(((MatchState *)gMatch)->teamData[1].team) != 0) {
+        if (Team_IsMii(gMatch->teamData[0].team) != 0 || Team_IsMii(gMatch->teamData[1].team) != 0) {
             ((s32 (*)())Scene_AddFile)(((s32 (*)())Scene_GetManager)(), 0x164);
         }
     }
@@ -312,7 +312,7 @@ u32 Match_GetTeamEmblemFile(s32 arg0) {
     extern s32 Match_IsLeagueMode(void);
     extern s32 Match_IsLifeMode(void);
     extern u32 Season_GetMatchTeamLogoFile(u8 *);
-    u8 *base = gMatch + arg0 * 0x89C;
+    u8 *base = ((u8 *)gMatch) + arg0 * 0x89C;
     u8 *p = base + 0x6D8;
     void *q;
     u32 r;
@@ -387,7 +387,7 @@ int fn_1_9CFF0(u8 *arg0) {
 void Match_RequestTeamNameFiles(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        Scene_AddFile(Scene_GetManager(), Team_GetNameFile(gMatch + i * 0x89C + 0x6D8));
+        Scene_AddFile(Scene_GetManager(), Team_GetNameFile(((u8 *)gMatch) + i * 0x89C + 0x6D8));
     }
 }
 
@@ -507,15 +507,15 @@ s32 QuickPlay_StartAfterLoading(s32 arg0) {
         case 0:
             QuickPlay_StartMatch();
             Match_Start();
-            ((MatchState *)gMatch)->unk88 = 1;
-            ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
+            gMatch->unk88 = 1;
+            gMatch->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
         case 2:
             QuickPlay_StartMatch();
             Match_Start();
-            ((MatchState *)gMatch)->unk88 = 2;
-            ((MatchState *)gMatch)->unk4 = gGameState[0x1F];
+            gMatch->unk88 = 2;
+            gMatch->unk4 = gGameState[0x1F];
             Match_RefreshPlace();
             break;
         }
@@ -692,11 +692,11 @@ struct EdgeSpot { EdgePoint at; } __attribute__((aligned(16)));
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 #pragma push
 #pragma function_align 4
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #pragma cplusplus on
 
 void * lbl_1_data_A700[42] = {

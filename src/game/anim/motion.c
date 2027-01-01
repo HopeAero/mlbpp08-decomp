@@ -97,7 +97,7 @@ static inline u8 conv_28DD8(u32 x) {
     return ((s32)((lbl_1_rodata_28DD8[0] + (f32)x) / lbl_1_rodata_28DDC[0])) & 7;
 }
 extern u8 *gField;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
@@ -959,7 +959,7 @@ extern f32 umpireGoalB[4][2];
 extern f32 umpireGoalA[4][2];
 static inline void SetPos3B76D0(u8 i) {
     gField[i * 0x150 + 0xEC1] = 2;
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         *(f32 *)(gField + i * 0x150 + 0xECC) = umpireGoalA[i][0];
         *(f32 *)(gField + i * 0x150 + 0xED0) = umpireGoalA[i][1];
     } else {

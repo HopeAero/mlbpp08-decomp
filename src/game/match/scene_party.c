@@ -209,17 +209,17 @@ struct Outer2ED15C {
 };
 #pragma always_inline reset
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s8 Traits_HasSprayHitter(u8 *);
 extern s8 Traits_HasOppositeField(u8 *);
 static inline s32 Ovl210Ok(void) {
-    if (Traits_HasSprayHitter(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasSprayHitter(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
 }
 static inline s32 Ovl1E8Ok(void) {
-    if (Traits_HasOppositeField(((MatchState *)gMatch)->batter.who + 0x7C) != 0 && ((MatchState *)gMatch)->batter.unk3 < 4) {
+    if (Traits_HasOppositeField(gMatch->batter.who + 0x7C) != 0 && gMatch->batter.unk3 < 4) {
         return 1;
     }
     return 0;
@@ -1154,7 +1154,7 @@ extern "C" void *MatchCrew_GetThirdCoach(void *);
 /* true if the player is on the bases */
 static inline bool onBase31FB(u8 *player) {
     for (s32 i = 0; i < 4; i++) {
-        if (((Game31FB *)gMatch)->runner[i].player == player) {
+        if (((Game31FB *)((u8 *)gMatch))->runner[i].player == player) {
             return true;
         }
     }
@@ -1228,13 +1228,13 @@ extern "C" u8 *SceneParty_PickPlayer(Party31FB *self, Team31FB *team, s32 role, 
             }
         }
     } else if (role == 10) {
-        s16 hitter = ((Game31FB *)gMatch)->hitter;
+        s16 hitter = ((Game31FB *)((u8 *)gMatch))->hitter;
         if ((u16)hitter <= 9) {
             player = team->member[team->lineup[hitter].who].player;
         } else {
             for (i = 3; i >= 0; i--) {
-                if (((Game31FB *)gMatch)->runner[i].base != 0xFF) {
-                    player = ((Game31FB *)gMatch)->playerOn(i);
+                if (((Game31FB *)((u8 *)gMatch))->runner[i].base != 0xFF) {
+                    player = ((Game31FB *)((u8 *)gMatch))->playerOn(i);
                     break;
                 }
             }
@@ -1361,7 +1361,7 @@ extern "C" void SceneParty_SetPlayers(Party31FB *self, Part31FB *parts, s32 n) {
                 } else {
                     ((Figure31FB *)self->ball)->show(0);
                 }
-                if (parts[i].role == 9 && ((MatchState *)gMatch)->leftBatter != 0) {
+                if (parts[i].role == 9 && gMatch->leftBatter != 0) {
                     Model_SetSide(self->figure[i], 1);
                 }
                 {

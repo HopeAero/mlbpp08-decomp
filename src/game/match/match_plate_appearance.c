@@ -752,7 +752,7 @@ extern s32 Match_IsRealMatch(void);
 
 #pragma inline_depth(smart)
 
-extern void *gField;
+extern FieldPlay *gField;
 
 #pragma opt_lifetimes reset
 
@@ -1502,7 +1502,7 @@ void Match_RecordPlateAppearance(s32 arg0, s32 arg1) {
     }
     Bat_CountResultByContact(cat);
     MiniMatch_ShowHitCall(arg0);
-    ((FieldPlay *)gField)->unk272 = 0;
+    gField->unk272 = 0;
 }
 #pragma use_lmw_stmw reset
 
@@ -1931,7 +1931,7 @@ void Match_AddRuns(s32 arg0) {
             Decision_SetLeadChange();
         }
     }
-    if (((FieldPlay *)gField)->overFence == 0) {
+    if (gField->overFence == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x808);
     }
 }
@@ -2565,7 +2565,7 @@ void SuccessMatch_CountOwnStrikeoutThrown(void) {
 
 void fn_1_74535C(void) {
     if (SuccessMatch_IsOwnPlayerActing(0)) {
-        if (!(((FieldPlay *)gField)->hitSpeed < 0.9f)) {
+        if (!(gField->hitSpeed < 0.9f)) {
             u8 *p = gMatch + 0x1A113;
             if (*p < 0xFF) {
                 *p = *p + 1;

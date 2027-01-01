@@ -56,7 +56,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
     *slot = 0;
 }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *lbl_1_data_EC48[];
 extern void RemoteRunSign_Build(void *, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
@@ -512,7 +512,7 @@ extern "C" void RemoteRunSign_Update(u8 *self)
     for (i = 0; i < 2; i++) {
         f32 x = 0.0f;
         f32 y = x;
-        if (gMatch[i * 0x89C + 0x6DC] == 0) {
+        if (((u8 *)gMatch)[i * 0x89C + 0x6DC] == 0) {
             if (*gField <= 1) {
                 ((OB4204 *)(&((SB4204 *)self)->a[i]))->v10(1);
             } else {
@@ -555,7 +555,7 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
 {
     SB4458 *self = (SB4458 *)arg0;
     s32 i;
-    u8 first = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    u8 first = gMatch->unk3 ^ gMatch->bottom;
     for (i = 0; i < 2; i++) {
         s16 *p;
         Screen_AttachNode(&self->a[i], (void *)parent);
@@ -582,7 +582,7 @@ extern "C" void RemoteRunSign_Build(void *arg0, s32 parent)
             p = Layout_GetPlace(0xDAF, lbl_1_data_EC40[1]);
         }
         Pane_SetPosXY(&self->a[i], p[0], p[1]);
-        ((OB4458 *)&self->a[i])->v10(!gMatch[i * 0x89C + 0x6DC]);
+        ((OB4458 *)&self->a[i])->v10(!((u8 *)gMatch)[i * 0x89C + 0x6DC]);
     }
     self->h = (s32)FileData_LoadPalette(0xDAF, 0x400363C0);
     self->n = 1;

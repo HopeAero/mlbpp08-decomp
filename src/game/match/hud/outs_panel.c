@@ -138,7 +138,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus reset
 
 extern void *lbl_1_data_B688[];
-extern u8 *gField;
+extern FieldPlay *gField;
 void OutsPanel_Build(void *, void *);
 
 #pragma fp_contract off
@@ -468,9 +468,9 @@ extern "C" void OutsPanel_SetOuts(u8 *arg0, u32 arg1) {
         ((VCallObjB05B8 *)(arg0 + 0x10))->vf10(0);
         ((VCallObjB05B8 *)(arg0 + 0x200))->vf10(0);
         ((VCallObjB05B8 *)(arg0 + 0x300))->vf10(0);
-        if (((FieldPlay *)gField)->overFence == 0) {
+        if (gField->overFence == 0) {
             ((VCallObjB05B8 *)(arg0 + 0x10))->vf10(1);
-            if (arg1 > 2 || ((FieldPlay *)gField)->inningOver != 0) {
+            if (arg1 > 2 || gField->inningOver != 0) {
                 ((VCallObjB05B8 *)(arg0 + 0x200))->vf10(1);
                 ((VCallObjB05B8 *)(arg0 + 0x300))->vf10(1);
                 if (*(f32 *)(arg0 + 0x400) > 0.0f) {

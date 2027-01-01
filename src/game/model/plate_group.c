@@ -51,7 +51,7 @@ u8 fn_1_17C268(void);
 
 extern s32 PitcherAnim_Start(void *, s32);
 extern void PitcherAnim_Update(void *);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void PitcherAnim_SetModel(void *, void *, void *);
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
 extern void Model_SetPosition(void *, void *);
@@ -240,12 +240,12 @@ void Model_SetPosition(void *, void *);
 void Model_SetRotation(void *, void *);
 void Anim_SetMoverMirrored(void *, s32);
 }
-#define GAME_17B4DC(at) (*(u8 **)(gMatch + (at)))
+#define GAME_17B4DC(at) (*(u8 **)(((u8 *)gMatch) + (at)))
 /* Puts the batter on their side of the plate, facing it, with their own look and bat. */
 extern "C" void PlateGroup_PlaceBatter(u8 *p) {
     BatterAnim_SetModel(p + 0x7730, p, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), GAME_17B4DC(0x19EF0)[5]), (s32)MotionFiles_GetBatterShared(MotionFiles_Get()), (s32)MotionFiles_GetBatterExtra(MotionFiles_Get()), PlateBatterModel_GetBat(p));
     PlateGroup_SetBatFade(p);
-    if (((MatchState *)gMatch)->leftBatter == 0) {
+    if (gMatch->leftBatter == 0) {
         f32 at[4] __attribute__((aligned(16)));
         f32 turn[4] __attribute__((aligned(16)));
         Model_SetPosition(p, Math_SetVec4(at, -11.6875f, 0.0f, 1.0f));
@@ -277,11 +277,11 @@ void Model_SetAccessory2(void *, s32);
 f32 Field_GetMoundHeight(s32);
 void Model_SetGloveColor(void *, s32);
 }
-#define GAME_17B6B4(at) (*(u8 **)(gMatch + (at)))
+#define GAME_17B6B4(at) (*(u8 **)(((u8 *)gMatch) + (at)))
 /* Puts the pitcher on the mound, at the height the ground has there. */
 extern "C" void PlateGroup_PlacePitcher(u8 *p) {
     PitcherAnim_SetModel(p + 0x77D8, p + 0x22A0, MotionFiles_GetPitchingForm(MotionFiles_Get(), 0));
-    if (((MatchState *)gMatch)->leftPitcher == 0) {
+    if (gMatch->leftPitcher == 0) {
         f32 at[4] __attribute__((aligned(16)));
         Model_SetPosition(p + 0x22A0, Math_SetVec4(at, 0.0f, 10.26739f * Field_GetMoundHeight((s32)AtBatScene_Get()), -189.33069f));
         Model_SetSide(p + 0x22A0, 0);
@@ -307,7 +307,7 @@ extern "C" void PlateGroup_PlacePitcher(u8 *p) {
 extern "C" {
 u8 Player_GetThrowingHand(void *);
 }
-#define GAME_17B840(at) (*(u8 **)(gMatch + (at)))
+#define GAME_17B840(at) (*(u8 **)(((u8 *)gMatch) + (at)))
 /* Puts the catcher behind the plate, facing the field, with the glove on their own hand. */
 extern "C" void PlateGroup_PlaceCatcher(u8 *p) {
     {
@@ -374,7 +374,7 @@ extern s32 PlateGroup_IsLowHitFinish(u8 *who);
 extern f32 PlateGroup_GetBuntHeight(void *arg0);
 /* One frame of the batter: waits, takes stance, picks a gesture, a bunt or a swing, and sets how fast each one goes. */
 void PlateGroup_UpdateBatter(u8 *p) {
-    if ((void *)((MatchState *)gMatch)->batter.who == 0) {
+    if ((void *)gMatch->batter.who == 0) {
         return;
     }
     switch (BatterAnim_GetMotion(p + 0x7730)) {
@@ -395,12 +395,12 @@ void PlateGroup_UpdateBatter(u8 *p) {
                 BatterAnim_Start(p + 0x7730, 0x13);
             }
         } else if (BatterAnim_IsContactFrame(p + 0x7730) != 0) {
-            if (((MatchState *)gMatch)->hitSide != 0 && ((MatchState *)gMatch)->hitSide != 5) {
+            if (gMatch->hitSide != 0 && gMatch->hitSide != 5) {
                 break;
             }
             if (PlateGroup_GetHitSide(p) == 1 && gAtBat[0x3768A] != 0 && PlateGroup_IsBigHit(p) == 0) {
                 BatterAnim_Start(p + 0x7730, 7);
-            } else if (PlateGroup_GetHitSide(p) == 2 && gAtBat[0x3768A] != 0 && Player_HasSprayHitterTrait((void *)((MatchState *)gMatch)->batter.who) <= 0) {
+            } else if (PlateGroup_GetHitSide(p) == 2 && gAtBat[0x3768A] != 0 && Player_HasSprayHitterTrait((void *)gMatch->batter.who) <= 0) {
                 BatterAnim_Start(p + 0x7730, 8);
             } else if (PlateGroup_IsPitchInside(p) != 0 && gAtBat[0x3768A] == 0 && gAtBat[0x376AE] < 8 && gAtBat[0x376AE] > 1) {
                 BatterAnim_Start(p + 0x7730, 9);
@@ -410,7 +410,7 @@ void PlateGroup_UpdateBatter(u8 *p) {
                 BatterAnim_Start(p + 0x7730, 14);
             }
         } else if (Anim_IsMoverMotionOver(p + 0x7730) != 0) {
-            if (((MatchState *)gMatch)->hitSide != 0 && ((MatchState *)gMatch)->hitSide != 5) {
+            if (gMatch->hitSide != 0 && gMatch->hitSide != 5) {
                 BatterAnim_SetHomeRunPose(p + 0x7730, PlateGroup_PickHomeRunPose(p));
                 BatterAnim_Start(p + 0x7730, 0x35);
             } else if (gAtBat[0x3767B] & 1) {
@@ -424,7 +424,7 @@ void PlateGroup_UpdateBatter(u8 *p) {
             } else if (gAtBat[0x375D4] == 0x14) {
                 BatterAnim_Start(p + 0x7730, 12);
             } else if (gAtBat[0x375D4] == 0x13) {
-                switch (fn_1_17C240((void *)((MatchState *)gMatch)->batter.who) != 0 ? 0 : Rand_Range(2)) {
+                switch (fn_1_17C240((void *)gMatch->batter.who) != 0 ? 0 : Rand_Range(2)) {
                 case 0:
                     BatterAnim_Start(p + 0x7730, 13);
                     break;
@@ -490,9 +490,9 @@ void PlateGroup_UpdateBatter(u8 *p) {
     case 40:
     case 42: {
         f32 rate;
-        if (Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) == 2) {
+        if (Player_GetBuntTrait((void *)gMatch->batter.who) == 2) {
             rate = 2.5f;
-        } else if (Player_GetBuntTrait((void *)((MatchState *)gMatch)->batter.who) == 1) {
+        } else if (Player_GetBuntTrait((void *)gMatch->batter.who) == 1) {
             rate = 2.0f;
         } else {
             rate = 1.5f;
@@ -528,10 +528,10 @@ u8 fn_1_17C268(void) {
     return Match_GetBattingPlayer();
 }
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 /* Tells which of the two people playing has the team at bat. */
 u8 Match_GetBattingPlayer(void) {
-    return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    return gMatch->unk3 ^ gMatch->bottom;
 }
 
 extern s32 Traits_GetBunt(void *);
@@ -546,7 +546,7 @@ extern void PlateGroup_StartDelivery(u8 *arg0);
 s32 fn_1_1801B8(void);
 /* Moves the pitcher for one frame: waits, takes the sign and throws. */
 void PlateGroup_UpdatePitcher(u8 *p) {
-    if ((void *)((MatchState *)gMatch)->fielder[0].who == 0) {
+    if ((void *)gMatch->fielder[0].who == 0) {
         return;
     }
     if (Bases_CountOccupied()) {
@@ -665,7 +665,7 @@ void PlateGroup_UpdateCatcher(u8 *p) {
         *(u8 *)(p + 0x7904) = 0;
         *(s32 *)(p + 0x7908) = 0;
         *(s32 *)(p + 0x790C) = 0;
-        if (*(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == 0 && p[0x7910] == 0 && Practice_IsPitching() == 0
+        if (*(u16 *)(gMatch->fielder[0].record + 4) == 0 && p[0x7910] == 0 && Practice_IsPitching() == 0
             && gAtBat[0x37734] == 0 && gAtBat[0x37568] == 6) {
             if (Rand_Range(1) != 0) {
                 PlateGroup_NotifyCatcher(p, 8);
@@ -673,12 +673,12 @@ void PlateGroup_UpdateCatcher(u8 *p) {
                 PlateGroup_NotifyCatcher(p, 9);
             }
             p[0x7910] = 1;
-        } else if ((((MatchState *)gMatch)->fielder[0].record)[0x11] == 3 && p[0x7910] == 0 && Practice_IsPitching() == 0
+        } else if ((gMatch->fielder[0].record)[0x11] == 3 && p[0x7910] == 0 && Practice_IsPitching() == 0
             && gAtBat[0x37734] == 0 && gAtBat[0x37568] == 6) {
             PlateGroup_NotifyCatcher(p, 10);
             p[0x7910] = 1;
         } else if (p[0x7910] == 0 && CatcherAnim_GetMotion(p + 0x783C) != 4 && CatcherAnim_GetMotion(p + 0x783C) != 5 && gAtBat[0x37568] == 6
-            && Player_GetCatcherTrait((void *)((MatchState *)gMatch)->fielder[1].who) > 2 && AtBatScene_IsBatterIntroOn((u8 *)AtBatScene_Get()) == 0) {
+            && Player_GetCatcherTrait((void *)gMatch->fielder[1].who) > 2 && AtBatScene_IsBatterIntroOn((u8 *)AtBatScene_Get()) == 0) {
             p[0x7910] = 1;
             PlateGroup_NotifyCatcher(p, 7);
         } else if (CatcherAnim_GetMotion(p + 0x783C) == 4 || CatcherAnim_GetMotion(p + 0x783C) == 5) {
@@ -776,7 +776,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
     case 46:
     case 52:
         if (gAtBat[0x37650] == 4) {
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 Model_SetExpression(p, 1);
             } else {
                 Model_SetExpression(p, 2);
@@ -785,7 +785,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
         break;
     case 10:
     case 16:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 1);
         } else {
             Model_SetExpression(p, 2);
@@ -793,14 +793,14 @@ void PlateGroup_PickBatterFace(u8 *p) {
         break;
     case 48:
     case 49:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 1);
         } else {
             Model_SetExpression(p, 2);
         }
         break;
     case 13:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 6);
         } else {
             Model_SetExpression(p, 5);
@@ -823,7 +823,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
     case 31:
     case 32:
     case 33:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 5);
         } else {
             Model_SetExpression(p, 6);
@@ -838,7 +838,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
         } else if (Anim_GetControllerFrame(p + 0x7730) < 71.0f) {
             Model_SetExpression(p, 10);
         } else {
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 Model_SetExpression(p, 5);
             } else {
                 Model_SetExpression(p, 6);
@@ -847,7 +847,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
         break;
     case 35:
         if (Anim_GetControllerFrame(p + 0x7730) < 40.0f) {
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 Model_SetExpression(p, 2);
             } else {
                 Model_SetExpression(p, 1);
@@ -863,14 +863,14 @@ void PlateGroup_PickBatterFace(u8 *p) {
         Model_SetExpression(p, 3);
         break;
     case 38:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 5);
         } else {
             Model_SetExpression(p, 6);
         }
         break;
     case 23:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 5);
         } else {
             Model_SetExpression(p, 6);
@@ -880,7 +880,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
         if (Anim_GetControllerFrame(p + 0x7730) <= 5.0f) {
             Model_SetExpression(p, 7);
         } else {
-            if (((MatchState *)gMatch)->leftBatter != 0) {
+            if (gMatch->leftBatter != 0) {
                 Model_SetExpression(p, 5);
             } else {
                 Model_SetExpression(p, 6);
@@ -888,7 +888,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
         }
         break;
     case 21:
-        if (((MatchState *)gMatch)->leftBatter != 0) {
+        if (gMatch->leftBatter != 0) {
             Model_SetExpression(p, 6);
         } else {
             Model_SetExpression(p, 5);
@@ -909,7 +909,7 @@ extern void Model_SetSkinColor(void *, s32);
 /* Picks the look on the pitcher's face for what he is doing. */
 void PlateGroup_PickPitcherFace(u8 *p) {
     u32 now;
-    Model_SetSkinColor(p + 0x22A0, (s32)Look_GetSkinPalette(Player_GetSkinColor((void *)((MatchState *)gMatch)->fielder[0].who)));
+    Model_SetSkinColor(p + 0x22A0, (s32)Look_GetSkinPalette(Player_GetSkinColor((void *)gMatch->fielder[0].who)));
     if (gAtBat[0x37713] == 3) {
         now = PitcherAnim_GetMotion(p + 0x77D8);
         if (now - 13 <= 7 || now <= 3) {
@@ -944,7 +944,7 @@ void PlateGroup_PickPitcherFace(u8 *p) {
         Model_SetExpression(p + 0x22A0, 10);
         break;
     case 11:
-        switch (Player_GetSkinColor((void *)((MatchState *)gMatch)->fielder[0].who)) {
+        switch (Player_GetSkinColor((void *)gMatch->fielder[0].who)) {
         case 0:
         case 1:
         case 2:
@@ -970,7 +970,7 @@ void PlateGroup_PickPitcherFace(u8 *p) {
         break;
     case 17:
     case 27:
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             Model_SetExpression(p + 0x22A0, 2);
         } else {
             Model_SetExpression(p + 0x22A0, 1);
@@ -978,14 +978,14 @@ void PlateGroup_PickPitcherFace(u8 *p) {
         break;
     case 18:
     case 29:
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             Model_SetExpression(p + 0x22A0, 1);
         } else {
             Model_SetExpression(p + 0x22A0, 2);
         }
         break;
     case 16:
-        if (((MatchState *)gMatch)->leftPitcher != 0) {
+        if (gMatch->leftPitcher != 0) {
             Model_SetExpression(p + 0x22A0, 1);
         } else {
             Model_SetExpression(p + 0x22A0, 2);
@@ -1066,7 +1066,7 @@ void PlateGroup_StartCatcherBlock(void *arg0);
 #pragma opt_common_subs off
 /* Gives the catcher his expression: a worried one when the ball gets away or he is hit by a foul. */
 void PlateGroup_PickCatcherFace(u8 *arg0) {
-    if (((MatchState *)gMatch)->play == 6 || ((MatchState *)gMatch)->play == 7
+    if (gMatch->play == 6 || gMatch->play == 7
         || (gAtBat[0x37650] > 2 && (gAtBat[0x37715] & 0x22))
         || (gAtBat[0x37650] > 2
             && (0.0f != *(f32 *)(gAtBat + 0x37C50) || 0.0f != *(f32 *)(gAtBat + 0x37C54))
@@ -1230,7 +1230,7 @@ void PlateGroup_NotifyPitcher(u8 *p, u32 what) {
     case 6: {
         u8 kind = gAtBat[0x37584];
         if (kind == 1) {
-            if (((MatchState *)gMatch)->leftPitcher != 0) {
+            if (gMatch->leftPitcher != 0) {
                 PlateGroup_StartPickoffArmSide(p);
             } else {
                 PlateGroup_StartPickoffGloveSide(p);
@@ -1238,7 +1238,7 @@ void PlateGroup_NotifyPitcher(u8 *p, u32 what) {
         } else if (kind == 2) {
             PlateGroup_StartPickoffToSecond(p);
         } else if (kind == 3) {
-            if (((MatchState *)gMatch)->leftPitcher != 0) {
+            if (gMatch->leftPitcher != 0) {
                 PlateGroup_StartPickoffGloveSide(p);
             } else {
                 PlateGroup_StartPickoffArmSide(p);
@@ -1366,7 +1366,7 @@ void PlateGroup_NotifyUmpire(u8 *p, s32 what) {
         UmpireAnim_Start(p + 0x78A4, 0);
         return;
     case 1:
-        if (((MatchState *)gMatch)->strikes == 3 && ((MatchState *)gMatch)->outs == 2) {
+        if (gMatch->strikes == 3 && gMatch->outs == 2) {
             UmpireAnim_Start(p + 0x78A4, 8);
         } else {
             UmpireAnim_Start(p + 0x78A4, 1);
@@ -1466,7 +1466,7 @@ void PlateGroup_ReleaseBat(u8 *p) {
     BatModel_SetState(PlateBatterModel_GetBat(p), 1);
     Math_CopyVec4_F118(bat + 0x50, Math_SetVec4(at, 0.0f, 0.0f, 0.0f));
     LooseBat_SetPosition(p, bat, *(f32 *)(gAtBat + 0x37C18), *(f32 *)(gAtBat + 0x37C24), *(f32 *)(gAtBat + 0x37C30));
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         *(f32 *)(p + 0x7918) = 180.0f - *(s16 *)(gAtBat + 0x37682);
         if (*(f32 *)(p + 0x7918) > 180.0f) {
             *(f32 *)(p + 0x7918) -= 360.0f;
@@ -1539,7 +1539,7 @@ s32 PlateGroup_GetHitSide(u8 *who) {
     if (p[0x37652] != 0 || (p[0x3767B] & 1) || p[0x37C3E] != 0) {
         return 0;
     }
-    if (((MatchState *)gMatch)->leftBatter == 0) {
+    if (gMatch->leftBatter == 0) {
         if (*(s16 *)(p + 0x37680) > 20) {
             return *(s16 *)(p + 0x3767E) > 55 ? 0 : 2;
         }
@@ -1573,7 +1573,7 @@ s32 PlateGroup_IsPitchInside(u8 *who) {
     if (p[0x37650] != 2 && p[0x37650] != 3) {
         return 0;
     }
-    if (((MatchState *)gMatch)->leftBatter != 0) {
+    if (gMatch->leftBatter != 0) {
         if (*(f32 *)(p + 0x37624) >= 1.75f) {
             return 1;
         }
@@ -1590,7 +1590,7 @@ extern "C" s32 PlateGroup_IsReachingOutside(u8 *who) {
     if (play[0x37650] != 2 && play[0x37650] != 3) {
         return 0;
     }
-    game = gMatch;
+    game = ((u8 *)gMatch);
     if ((*(u8 **)(game + 0x19EF0))[4] == 0) {
         if (game[0x18] != 0) {
             if ((*(u32 *)(play + 0x377D8) & 4) && *(f32 *)(play + 0x37624) <= -3.25f) {
@@ -1624,7 +1624,7 @@ s32 PlateGroup_IsReachingLow(u8 *who) {
     }
     kind = play[0x37710];
     if ((kind >= 3 && kind <= 5) || (kind >= 9 && kind <= 11)) {
-        if ((((MatchState *)gMatch)->teams[0])[4] == 0) {
+        if ((gMatch->teams[0])[4] == 0) {
             if (*(u32 *)(play + 0x377D8) & 2) {
                 f32 *ball = (f32 *)(gAtBat + 0x37628);
                 f32 *hit = (f32 *)(gAtBat + 0x3766C);
@@ -1651,10 +1651,10 @@ s32 PlateGroup_IsFullFinish(u8 *who) {
     if (Practice_IsBatting() != 0 || Match_IsHomeRunMode() != 0 || SuccessMatch_IsSpecialNow() != 0) {
         return 0;
     }
-    if (Player_GetMainPosition(*(s32 *)(gMatch + 0x19F10)) == 1 && Player_GetContact((u8 *)(*(s32 *)(gMatch + 0x19F10))) <= 4) {
+    if (Player_GetMainPosition(*(s32 *)(((u8 *)gMatch) + 0x19F10)) == 1 && Player_GetContact((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x19F10))) <= 4) {
         return 0;
     }
-    if (((MatchState *)gMatch)->leftBatter == 0) {
+    if (gMatch->leftBatter == 0) {
         if (*(s16 *)(gAtBat + 0x37680) <= 20) {
             return 1;
         }
@@ -1671,7 +1671,7 @@ s32 PlateGroup_IsLowHitFinish(u8 *who) {
     if (Practice_IsBatting() != 0 || Match_IsHomeRunMode() != 0 || SuccessMatch_IsSpecialNow() != 0) {
         return 0;
     }
-    if (Player_GetMainPosition(*(s32 *)(gMatch + 0x19F10)) == 1 && Player_GetContact((u8 *)(*(s32 *)(gMatch + 0x19F10))) <= 4) {
+    if (Player_GetMainPosition(*(s32 *)(((u8 *)gMatch) + 0x19F10)) == 1 && Player_GetContact((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x19F10))) <= 4) {
         return 0;
     }
     if (*(s16 *)(gAtBat + 0x3767E) > 40) {
@@ -1917,10 +1917,10 @@ void PlateGroup_StartHitByPitch(void *arg0) {
         flag = 1;
     }
     gAtBat[0x376AF] = flag;
-    if (((MatchState *)gMatch)->inning == 1) {
+    if (gMatch->inning == 1) {
         gAtBat[0x376AF] = 0;
     }
-    if (((MatchState *)gMatch)->runner[1].player != 0xFF && ((MatchState *)gMatch)->runner[2].player != 0xFF && ((MatchState *)gMatch)->runner[3].player != 0xFF) {
+    if (gMatch->runner[1].player != 0xFF && gMatch->runner[2].player != 0xFF && gMatch->runner[3].player != 0xFF) {
         gAtBat[0x376AF] = 0;
     }
     if (gAtBat[0x376AF] != 0 || gAtBat[0x3767A] == 0x40) {
@@ -1981,7 +1981,7 @@ void PlateGroup_StartCalledStrikeout(void *arg0) {
         BatterAnim_GetMotion(p + 0x7730) == 0x24) {
         return;
     }
-    if (gAtBat[0x37714] == 1 && fn_1_17C240((void *)((MatchState *)gMatch)->batter.who) == 0) {
+    if (gAtBat[0x37714] == 1 && fn_1_17C240((void *)gMatch->batter.who) == 0) {
         BatterAnim_Start(p + 0x7730, 0x24);
     } else {
         switch (Rand_Range(1)) {
@@ -2130,9 +2130,9 @@ extern void Pitcher_CalcPressure(void *);
 void PlateGroup_StartPitcherWait(u8 *arg0) {
     void PlateGroup_StartPitcherTired(u8 *);
     Pitcher_CalcPressure(arg0);
-    if (*(u8 *)(((MatchState *)gMatch)->fielder[0].record + 0x19) == 0 || Trait_HasPokerFace() != 0) {
+    if (*(u8 *)(gMatch->fielder[0].record + 0x19) == 0 || Trait_HasPokerFace() != 0) {
         PitcherAnim_Start(arg0 + 0x77D8, 0);
-    } else if ((gAtBat[0x37713] != 0 && Player_HasShortTemperTrait((void *)((MatchState *)gMatch)->fielder[0].who) == 0) ||
+    } else if ((gAtBat[0x37713] != 0 && Player_HasShortTemperTrait((void *)gMatch->fielder[0].who) == 0) ||
                gAtBat[0x37713] == 3) {
         if (gAtBat[0x37713] == 1) {
             PitcherAnim_Start(arg0 + 0x77D8, 0x15);
@@ -2142,7 +2142,7 @@ void PlateGroup_StartPitcherWait(u8 *arg0) {
             PitcherAnim_Start(arg0 + 0x77D8, 0x17);
         }
     } else {
-        s16 v = **(s16 **)(gMatch + 0x19FA4);
+        s16 v = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
         if (v > 0) {
             PitcherAnim_Start(arg0 + 0x77D8, 0);
         } else if (v <= -50) {
@@ -2159,7 +2159,7 @@ extern s32 PlateGroup_PickWindupKind(void *);
 extern void PitcherAnim_SetModel(void *, void *, void *);
 /* Starts the pitcher's throwing motion. */
 void PlateGroup_StartDelivery(u8 *arg0) {
-    if (*(s32 *)(gMatch + 0x19FA0) != 0) {
+    if (*(s32 *)(((u8 *)gMatch) + 0x19FA0) != 0) {
         *(s32 *)(arg0 + 0x78FC) = 0;
         if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 1) {
             if (PitcherAnim_GetMotion(arg0 + 0x77D8) == 0x17) {
@@ -2195,8 +2195,8 @@ void fn_1_17F640(u8 *arg0) {
 /* The pitcher looks down or shakes it off when things go badly for them; otherwise goes back to the resting pose. */
 void PlateGroup_StartPitcherStepOff(u8 *p) {
     *(s32 *)(p + 0x78FC) = 0;
-    if ((gAtBat[0x37713] != 0 && Trait_HasPokerFace() == 0 && Player_HasShortTemperTrait((void *)((MatchState *)gMatch)->fielder[0].who) == 0)
-        || (**(s16 **)(gMatch + 0x19FA4) <= -50 && Trait_HasPokerFace() == 0)) {
+    if ((gAtBat[0x37713] != 0 && Trait_HasPokerFace() == 0 && Player_HasShortTemperTrait((void *)gMatch->fielder[0].who) == 0)
+        || (**(s16 **)(((u8 *)gMatch) + 0x19FA4) <= -50 && Trait_HasPokerFace() == 0)) {
         if (PitcherAnim_GetMotion(p + 0x77D8) == 0x19 || PitcherAnim_GetMotion(p + 0x77D8) == 0x1A) {
             return;
         }
@@ -2316,20 +2316,20 @@ void PlateGroup_StartPitcherFidget(u8 *arg0) {
 
 /* Makes the pitcher react to where the hit goes: turns to one side, dodges it or looks back at it. */
 void PlateGroup_StartPitcherWatchHit(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(gMatch + 0x19FA0) != 0 && gAtBat[0x37713] != 3) {
+    if (*(s32 *)(((u8 *)gMatch) + 0x19FA0) != 0 && gAtBat[0x37713] != 3) {
         switch (arg1) {
         case 0:
             PitcherAnim_Start(arg0 + 0x77D8, 0xD);
             break;
         case 1:
-            if (((MatchState *)gMatch)->leftPitcher == 0) {
+            if (gMatch->leftPitcher == 0) {
                 PitcherAnim_Start(arg0 + 0x77D8, 0xE);
             } else {
                 PitcherAnim_Start(arg0 + 0x77D8, 0xF);
             }
             break;
         case 3:
-            if (((MatchState *)gMatch)->leftPitcher == 0) {
+            if (gMatch->leftPitcher == 0) {
                 PitcherAnim_Start(arg0 + 0x77D8, 0xF);
             } else {
                 PitcherAnim_Start(arg0 + 0x77D8, 0xE);
@@ -2339,14 +2339,14 @@ void PlateGroup_StartPitcherWatchHit(u8 *arg0, s32 arg1) {
             PitcherAnim_Start(arg0 + 0x77D8, 0x10);
             break;
         case 5:
-            if (((MatchState *)gMatch)->leftPitcher == 0) {
+            if (gMatch->leftPitcher == 0) {
                 PitcherAnim_Start(arg0 + 0x77D8, 0x11);
             } else {
                 PitcherAnim_Start(arg0 + 0x77D8, 0x12);
             }
             break;
         case 6:
-            if (((MatchState *)gMatch)->leftPitcher == 0) {
+            if (gMatch->leftPitcher == 0) {
                 PitcherAnim_Start(arg0 + 0x77D8, 0x12);
             } else {
                 PitcherAnim_Start(arg0 + 0x77D8, 0x11);
@@ -2394,13 +2394,13 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
     play = gAtBat;
     third = play[0x37BE0];
     if (third != 0 && play[0x37BB8] != 0 && play[0x37B90] != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[3].who) * 2;
+        dice = dice - Player_GetRunSpeed(gMatch->runner[3].who) * 2;
         if (dice < 10) {
             PlateGroup_StartLookAtThird(p);
         }
     } else if (third != 0 && play[0x37BB8] != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[3].who) * 2;
-        if (((MatchState *)gMatch)->outs < 2) {
+        dice = dice - Player_GetRunSpeed(gMatch->runner[3].who) * 2;
+        if (gMatch->outs < 2) {
             dice -= 20;
         }
         if (dice < 10) {
@@ -2409,8 +2409,8 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
             PlateGroup_StartLookAtSecond(p);
         }
     } else if ((second = play[0x37BB8]) != 0 && play[0x37B90] != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[2].who) * 2;
-        if (((MatchState *)gMatch)->outs < 2) {
+        dice = dice - Player_GetRunSpeed(gMatch->runner[2].who) * 2;
+        if (gMatch->outs < 2) {
             dice -= 10;
         }
         if (dice < 30) {
@@ -2419,12 +2419,12 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
             PlateGroup_StartLookAtFirst(p);
         }
     } else if (third != 0 && play[0x37B90] != 0) {
-        if (((MatchState *)gMatch)->outs < 2) {
-            dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[3].who) * 2;
+        if (gMatch->outs < 2) {
+            dice = dice - Player_GetRunSpeed(gMatch->runner[3].who) * 2;
         } else {
-            dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[1].who) * 2;
+            dice = dice - Player_GetRunSpeed(gMatch->runner[1].who) * 2;
         }
-        if (((MatchState *)gMatch)->outs < 2) {
+        if (gMatch->outs < 2) {
             dice -= 10;
         }
         if (dice < 30) {
@@ -2433,20 +2433,20 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
             PlateGroup_StartLookAtFirst(p);
         }
     } else if (third != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[3].who) * 2;
-        if (((MatchState *)gMatch)->outs < 2) {
+        dice = dice - Player_GetRunSpeed(gMatch->runner[3].who) * 2;
+        if (gMatch->outs < 2) {
             dice -= 25;
         }
         if (dice < 5) {
             PlateGroup_StartLookAtThird(p);
         }
     } else if (second != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[2].who) * 2;
+        dice = dice - Player_GetRunSpeed(gMatch->runner[2].who) * 2;
         if (dice < 30) {
             PlateGroup_StartLookAtSecond(p);
         }
     } else if (play[0x37B90] != 0) {
-        dice = dice - Player_GetRunSpeed(((MatchState *)gMatch)->runner[1].who) * 2;
+        dice = dice - Player_GetRunSpeed(gMatch->runner[1].who) * 2;
         if (dice < 50) {
             PlateGroup_StartLookAtFirst(p);
         }
@@ -2456,7 +2456,7 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
 
 /* Makes the pitcher look at the runner on first. */
 void PlateGroup_StartLookAtFirst(u8 *arg0) {
-    if (((MatchState *)gMatch)->leftPitcher != 0) {
+    if (gMatch->leftPitcher != 0) {
         PitcherAnim_Start(arg0 + 0x77D8, 0x1D);
     } else {
         PitcherAnim_Start(arg0 + 0x77D8, 0x1B);
@@ -2474,7 +2474,7 @@ void PlateGroup_StartLookAtSecond(u8 *arg0) {
 
 /* Makes the pitcher look at the runner on third. */
 void PlateGroup_StartLookAtThird(u8 *arg0) {
-    if (((MatchState *)gMatch)->leftPitcher != 0) {
+    if (gMatch->leftPitcher != 0) {
         PitcherAnim_Start(arg0 + 0x77D8, 0x1B);
     } else {
         PitcherAnim_Start(arg0 + 0x77D8, 0x1D);
@@ -2709,9 +2709,9 @@ void PlateGroup_StartCatcherSquat(u8 *arg0) {
 void PlateGroup_SetCatcherSpot(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 spot = Catcher_GetPitchStep(0);
-    u8 left = Player_GetThrowingHand((void *)((MatchState *)gMatch)->fielder[1].who);
+    u8 left = Player_GetThrowingHand((void *)gMatch->fielder[1].who);
     if (Pitch_IsPitchout() != 0 && gAtBat[0x37711] == 1 && gAtBat[0x37732] != 0) {
-        if (((MatchState *)gMatch)->leftBatter == 0) {
+        if (gMatch->leftBatter == 0) {
             if (left == 0) {
                 if (CatcherAnim_GetMotion(p + 0x783C) == 6) {
                     return;
@@ -2801,7 +2801,7 @@ extern "C" void CatcherGlove_MoveToBall(u8 *p) {
         }
         p[0x7904] = 1;
     }
-    left = Player_GetThrowingHand((void *)((MatchState *)gMatch)->fielder[1].who);
+    left = Player_GetThrowingHand((void *)gMatch->fielder[1].who);
     zone = CatcherGlove_PickZone(p, *(s32 *)(p + 0x7900));
     x = CatcherGlove_CalcSide(p, zone, *(s32 *)(p + 0x7900));
     y = CatcherGlove_CalcHeight(p, zone);
@@ -2831,7 +2831,7 @@ extern "C" void PlateGroup_StartCatch(u8 *p) {
     if (gAtBat[0x3768A] != 0) {
         return;
     }
-    left = Player_GetThrowingHand((void *)((MatchState *)gMatch)->fielder[1].who);
+    left = Player_GetThrowingHand((void *)gMatch->fielder[1].who);
     zone = CatcherGlove_PickZone(p, *(s32 *)(p + 0x7900));
     x = CatcherGlove_CalcSide(p, zone, *(s32 *)(p + 0x7900));
     y = CatcherGlove_CalcHeight(p, zone);
@@ -2855,13 +2855,13 @@ void PlateGroup_StartCatcherSign(void *arg0) {
         return;
     }
     if (Model_GetSide(p + 0x3ED0) == 0) {
-        if (((MatchState *)gMatch)->leftBatter == 0) {
+        if (gMatch->leftBatter == 0) {
             CatcherAnim_Start(p + 0x783C, 4);
         } else {
             CatcherAnim_Start(p + 0x783C, 5);
         }
     } else {
-        if (((MatchState *)gMatch)->leftBatter == 0) {
+        if (gMatch->leftBatter == 0) {
             CatcherAnim_Start(p + 0x783C, 5);
         } else {
             CatcherAnim_Start(p + 0x783C, 4);
@@ -3067,7 +3067,7 @@ s32 PlateGroup_PickHomeRunPose(u8 *p) {
     Team181590 **teams = TEAM181590; ours = teams[0]->runs; theirs = teams[1]->runs;
         runs = 1; for (i = 0; i < 3; i++) { if (PLAY181590->base[i].on != 0) { runs++; } }
 
-    game = gMatch;
+    game = ((u8 *)gMatch);
     last = game[1];
     inning = game[0];
     if ((inning >= last && game[2] != 0 && theirs < ours + runs)
@@ -3093,11 +3093,11 @@ s32 PlateGroup_PickHomeRunPose(u8 *p) {
             break;
         }
     }
-    game = gMatch;
+    game = ((u8 *)gMatch);
     last = game[1];
     inning = game[0];
     if (inning > (last + 1) / 2 && theirs >= ours && theirs <= ours + runs) {
-        switch (((MatchState *)gMatch)->hitSide) {
+        switch (gMatch->hitSide) {
         case 1:
         case 3:
             switch (Rand_GetUpTo(3)) {
@@ -3122,11 +3122,11 @@ s32 PlateGroup_PickHomeRunPose(u8 *p) {
             break;
         }
     }
-    game = gMatch;
+    game = ((u8 *)gMatch);
     last = game[1];
     inning = game[0];
     if (inning <= (last + 1) / 2 && theirs >= ours && theirs <= ours + runs) {
-        switch (((MatchState *)gMatch)->hitSide) {
+        switch (gMatch->hitSide) {
         case 1:
         case 3:
             switch (Rand_GetUpTo(3)) {
@@ -3152,7 +3152,7 @@ s32 PlateGroup_PickHomeRunPose(u8 *p) {
         }
     }
     if (abs(ours + runs - theirs) <= 3) {
-        switch (((MatchState *)gMatch)->hitSide) {
+        switch (gMatch->hitSide) {
         case 1:
         case 3:
             switch (Rand_GetUpTo(3)) {
@@ -3177,7 +3177,7 @@ s32 PlateGroup_PickHomeRunPose(u8 *p) {
             break;
         }
     }
-    switch (((MatchState *)gMatch)->hitSide) {
+    switch (gMatch->hitSide) {
     case 1:
     case 3:
         switch (Rand_GetUpTo(2)) {

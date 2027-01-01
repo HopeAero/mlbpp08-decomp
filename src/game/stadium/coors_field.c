@@ -13,7 +13,7 @@
 #include "engine/memory.h"
 #include "engine/system/task.h"
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
@@ -31,7 +31,7 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
     }
 }
 
-#define G6F (*(G_6F5828 **)&gMatch)
+#define G6F (*(G_6F5828 **)&((u8 *)gMatch))
 
 #pragma function_align 4
 
@@ -62,27 +62,27 @@ s32 JacobsField_Open(s32 arg0, s32 arg1, s32 arg2) {
 
 /* Changes the wind of Jacobs Field (Cleveland): it always blows the same way and only its strength changes. */
 void JacobsField_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 3;
-        ((MatchState *)gMatch)->unk13 = 3;
+        gMatch->windFrom = 3;
+        gMatch->unk13 = 3;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 /* Removes Jacobs Field (Cleveland) from memory. */

@@ -51,7 +51,7 @@ static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
 static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
 static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern u8 *gGameState;
@@ -266,7 +266,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -410,7 +410,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -503,7 +503,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 
 #pragma dont_inline on
 extern void *gAtBat[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 #define G (*(u8 **)gAtBat + 0x30000)
 
 #pragma dont_inline reset
@@ -533,7 +533,7 @@ void FieldingPractice_PrepareHit(void) {
     extern s32 Player_GetPitchingForm();
     Defense_LoadCustomFormations();
     Match_RefreshFielders();
-    ((MatchState *)gMatch)->leftBatter = 0;
+    gMatch->leftBatter = 0;
     AtBat_RestoreCamera();
     AtBat_CenterCursors();
     Batter_PlaceInBox();
@@ -553,10 +553,10 @@ void FieldingPractice_PrepareHit(void) {
     }
     *((u8 *)((s32 *)gAtBat)[0] + 0x37650) = 0;
     *((u8 *)((s32 *)gAtBat)[0] + 0x37597) = 0;
-    ((MatchState *)gMatch)->strikes = 0;
-    ((MatchState *)gMatch)->balls = 0;
-    ((MatchState *)gMatch)->outs = 0;
-    ((MatchState *)gMatch)->unk9E = Player_GetPitchingForm(*(s32 *)(gMatch + 0x19FA0));
+    gMatch->strikes = 0;
+    gMatch->balls = 0;
+    gMatch->outs = 0;
+    gMatch->unk9E = Player_GetPitchingForm(*(s32 *)(((u8 *)gMatch) + 0x19FA0));
     *((u8 *)((s32 *)gAtBat)[0] + 0x379B9) = 0;
     AtBat_NextState();
 }
@@ -573,7 +573,7 @@ void FieldingPractice_UpdateReady(void) {
     u32 g;
     s32 i;
 
-    if (Screen_IsFadeOver() && ((MatchState *)gMatch)->unk22 == 0) {
+    if (Screen_IsFadeOver() && gMatch->unk22 == 0) {
     if (1.0f == Fade_GetOpacity()) {
         Screen_StartFadeIn(5);
         return;
@@ -581,7 +581,7 @@ void FieldingPractice_UpdateReady(void) {
     if (P726F84[0x79B9] < 0x20) {
         P726F84[0x79B9]++;
     }
-    ((MatchState *)gMatch)->unk21 = 0;
+    gMatch->unk21 = 0;
     FieldingPractice_AdjustHit();
     mode = gGameState[0x2B8];
     mask = 0x20;
@@ -598,9 +598,9 @@ m1:
 m2:
     mask = 0x20;
 done:
-    f = ((MatchState *)gMatch)->unk3E0;
+    f = gMatch->unk3E0;
     if (f & mask) {
-        g = ((MatchState *)gMatch)->unk3E4;
+        g = gMatch->unk3E4;
         if (g & 0x100) {
             if (P726F84[0x7770] == 0) {
                 Bases_MoveRunner(0, 1);
@@ -623,17 +623,17 @@ done:
                 Bases_RemoveRunner(3);
             }
         }
-    } else if ((f & 0x3C) == 0 && ((*(u32 *)(P726F84 + 0x77DC) & 0x30) != 0 || (((MatchState *)gMatch)->cpuBats != 0 && P726F84[0x79B9] >= 0x20))) {
-        ((MatchState *)gMatch)->unk21 = 1;
+    } else if ((f & 0x3C) == 0 && ((*(u32 *)(P726F84 + 0x77DC) & 0x30) != 0 || (gMatch->cpuBats != 0 && P726F84[0x79B9] >= 0x20))) {
+        gMatch->unk21 = 1;
         if (*(u32 *)(P726F84 + 0x77DC) & 0x20) {
-            ((MatchState *)gMatch)->play = 4;
+            gMatch->play = 4;
             Bat_PickBuntKind();
             AtBat_NotifyBatter((void *)7);
             *(f32 *)(P726F84 + 0x75E8) = -14.0f;
             *(f32 *)(P726F84 + 0x75EC) = 10.66739f;
             *(f32 *)(P726F84 + 0x75F0) = -10.709103f;
         } else {
-            ((MatchState *)gMatch)->play = 0;
+            gMatch->play = 0;
             P726F84[0x75D4] = 9;
             *(f32 *)(P726F84 + 0x75E8) = -14.0f;
             *(f32 *)(P726F84 + 0x75EC) = 11.867391f;
@@ -667,7 +667,7 @@ void FieldingPractice_UpdateToss(void) {
         P727310[0x756A]++;
     } else {
         v = 12.0f * (3.0f + (3.0f + (s8)P727310[0x79AF])) / 13.0f;
-        if (((MatchState *)gMatch)->play == 4) {
+        if (gMatch->play == 4) {
             v *= 0.25f;
         }
         *(f32 *)(P727310 + 0x75F8) = v * Math_SinDegrees(*(s16 *)(P727310 + 0x767E));
@@ -678,7 +678,7 @@ void FieldingPractice_UpdateToss(void) {
         *(f32 *)(P727310 + 0x7604) = -0.047229998f;
         *(f32 *)(P727310 + 0x7608) = 0.0f;
         Ball_KeepStart();
-        if (((MatchState *)gMatch)->play == 4) {
+        if (gMatch->play == 4) {
             Sound_PlayBatHit(0);
         } else if (v > 12.5f) {
             Sound_PlayBatHit(3);
@@ -707,7 +707,7 @@ void FieldingPractice_UpdateHit(void) {
         }
     }
     if ((*(u8 *)(((s32 *)gAtBat)[0] + 0x3756A))++ > 0x18 || playState->x375F0 > 40.0f) {
-        ((MatchState *)gMatch)->unk2C = 1;
+        gMatch->unk2C = 1;
         *(u8 *)(((s32 *)gAtBat)[0] + 0x375DA) = 0;
         AtBat_SetState(1);
     }
@@ -724,21 +724,21 @@ void FieldingPractice_InitHit(void) {
     *(s16 *)(((s32 *)gAtBat)[0] + 0x37680) = 0;
     *(s16 *)(((s32 *)gAtBat)[0] + 0x3767E) = 0;
     *(u8 *)(((s32 *)gAtBat)[0] + 0x379AF) = 6;
-    ((MatchState *)gMatch)->cpuBats = 0;
-    ((MatchState *)gMatch)->unk55 = 0;
-    ((MatchState *)gMatch)->unk56 = 0;
+    gMatch->cpuBats = 0;
+    gMatch->unk55 = 0;
+    gMatch->unk56 = 0;
 }
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 extern u8 *gGameState;
-#define P gMatch
+#define P ((u8 *)gMatch)
 #define G (*(u8 **)gAtBat + 0x30000)
 #define S16(o) (*(s16 *)(G + (o)))
 #define U8(o) (*(u8 *)(G + (o)))
 #define W(o) (*(u32 *)(P + (o)))
 #pragma dont_inline on
 #pragma opt_loop_invariants off
-#define P gMatch
+#define P ((u8 *)gMatch)
 #define G (*(u8 **)gAtBat + 0x30000)
 #define S16(o) (*(s16 *)(G + (o)))
 #define U8(o) (*(u8 *)(G + (o)))

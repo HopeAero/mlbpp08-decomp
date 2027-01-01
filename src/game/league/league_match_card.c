@@ -146,7 +146,7 @@ static inline BOOL InRange1B1C(s32 v) {
     }
     return 0;
 }
-extern u8 *gField;
+extern FieldPlay *gField;
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
 #pragma cplusplus on
@@ -186,21 +186,21 @@ extern const f32 lbl_1_rodata_28DDC[];
 static inline u8 conv_28DD8(u32 x) {
     return ((s32)((lbl_1_rodata_28DD8[0] + (f32)x) / lbl_1_rodata_28DDC[0])) & 7;
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 /* Index of the first of the four records whose counter has run out, or -1. */
 #pragma push
 #pragma dont_inline off
 static inline s32 FindSpentRecord_3EB9E4(void) {
     s32 i;
-    if (*(s32 *)(gField + 0x11C) != 0) {
+    if (*(s32 *)(((u8 *)gField) + 0x11C) != 0) {
         return -1;
     }
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(gField + 0x225E + i * 0xAC) <= 0) {
+        if (*(s8 *)(((u8 *)gField) + 0x225E + i * 0xAC) <= 0) {
             return i;
         }
     }
-    return ((FieldPlay *)gField)->runner[3].from <= 0 ? 3 : -1;
+    return gField->runner[3].from <= 0 ? 3 : -1;
 }
 #pragma pop
 
@@ -994,7 +994,7 @@ s32 League_IsOpeningMatch(void) {
 }
 
 u8 League_GetHeadToHeadGameNumber(void) {
-    return League_CountHeadToHeadGames(((MatchState *)gMatch)->teamData[0].seasonTeam, ((MatchState *)gMatch)->teamData[1].seasonTeam) + 1;
+    return League_CountHeadToHeadGames(gMatch->teamData[0].seasonTeam, gMatch->teamData[1].seasonTeam) + 1;
 }
 
 s32 League_GetSeriesGameNumber(s32 arg0, s32 arg1) {

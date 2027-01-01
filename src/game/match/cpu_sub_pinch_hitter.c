@@ -28,7 +28,7 @@ extern u32 Traits_GetPitcherRole(void *);
 extern s32 CpuSub_HasStrongerTeammate(void);
 extern u32 CpuSub_GetBestReserveContact(void);
 extern u32 CpuSub_GetBestReservePower(void);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *lbl_1_bss_E970[12];
 
 static inline u32 FindOrAdd23CAFC(void *arg0, s32 key) {
@@ -228,7 +228,7 @@ static inline s32 fn_1_237088_find(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk38758;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38651[i];
@@ -252,7 +252,7 @@ static inline s32 findOtherTeamIndex(void) {
     s32 ret = -1;
     outer = gAtBat;
     inner = outer->unk3875C;
-    target = ((MatchState *)gMatch)->batter.player;
+    target = gMatch->batter.player;
     i = inner->unk0;
     end = i + inner->unkD;
     p = &outer->unk38748[i];
@@ -408,7 +408,7 @@ static inline s32 pitcherRating(u8 *info, u32 job) {
 
 #pragma pop
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 /* When the computer changes a fielder. The limits work as in PinchHitRule. */
 
@@ -540,7 +540,7 @@ extern s32 CpuSub_PickPinchHitter(u32, u32, s32);
 
 void CpuSub_ConsiderPinchHitter(void) {
     if (hasFieldersLeft()) {
-        u32 level = (u32)((MatchState *)gMatch)->unk1 / 3;
+        u32 level = (u32)gMatch->unk1 / 3;
         u8 *entry = CpuSub_GetBatterEntry();
         s32 inning;
         s32 lead;
@@ -548,7 +548,7 @@ void CpuSub_ConsiderPinchHitter(void) {
         const PinchHitRule *rule;
 
         CpuSub_GetEntryPlayer((Unk236EEntry *)entry);
-        inning = ((MatchState *)gMatch)->inning;
+        inning = gMatch->inning;
         lead = Match_GetFieldingLead() + 100;
         bases = 1 << Bases_GetMask();
         for (rule = sPinchHitRules[level]; rule->positions != 0; rule++) {
@@ -672,7 +672,7 @@ extern "C" s32 CpuSub_RatePinchHitter(const MatchPlayerInfo &info, u32 position,
         result = CpuSub_RateContactHitter(info, current);
         break;
     }
-    if (current == 0 && ((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
+    if (current == 0 && ((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch->inning) {
         result = 0xFFFF;
     }
     return result;
@@ -717,7 +717,7 @@ extern "C" s32 CpuSub_RatePowerHitter(const MatchPlayerInfo &info, s32 current) 
         score += (s8)player[0x7A] * 8;
     } else {
         score += (s8)Traits_HasPinchHitter(player + 0x7C) * 30;
-        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
+        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch->inning) {
             score = 0xFFFF;
         }
     }
@@ -765,7 +765,7 @@ extern "C" s32 CpuSub_RateContactHitter(const MatchPlayerInfo &info, s32 current
     } else {
         score += (s8)Traits_HasPinchHitter(player + 0x7C) * 30;
         score += (s8)Traits_HasTwoStrikeWeakness(player + 0x7C) * -20;
-        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= ((MatchState *)gMatch)->inning) {
+        if (((info.state >> 10) & 7) == 1 && ((info.state >> 5) & 0x1F) <= gMatch->inning) {
             score = 0xFFFF;
         }
     }
@@ -786,8 +786,8 @@ s32 CpuSub_WillBatAgain(s32 arg0) {
         return 0;
     }
     start = ((u8 *)CpuSub_GetTeam())[5];
-    end = start + 3 * (((MatchState *)gMatch)->unk1 - ((MatchState *)gMatch)->inning);
-    end += 3 - ((MatchState *)gMatch)->outs;
+    end = start + 3 * (gMatch->unk1 - gMatch->inning);
+    end += 3 - gMatch->outs;
     if (start <= idx && idx < end) {
         return 1;
     }
@@ -881,7 +881,7 @@ u32 CpuSub_GetBestReservePower(void) {
 s32 CpuSub_AcceptAlways_2394BC(void) { return 1; }
 
 s32 CpuSub_IsHalfInningStart_2394C4(void) {
-    return ((MatchState *)gMatch)->unk1E == 0;
+    return gMatch->unk1E == 0;
 }
 
 s32 CpuSub_AcceptAlways_2394DC(void) { return 1; }
@@ -1017,7 +1017,7 @@ s32 CpuSub_CanHitForPitcher(void) {
 #pragma push
 #pragma inline_depth(0)
 s32 CpuSub_IsPitcherBattingInLastInning(void) {
-    if (((MatchState *)gMatch)->unk28 > ((MatchState *)gMatch)->inning) {
+    if (gMatch->unk28 > gMatch->inning) {
         return 0;
     }
     return (*(u8 **)((u8 *)CpuSub_GetBatter() + 0xC))[0x62] == 1;
@@ -1073,7 +1073,7 @@ s32 CpuSub_HasOverduePinchHitter(void) {
         if (!(*entry & 1)) {
             u32 val = *(u32 *)((u8 *)CpuSub_GetEntryPlayer((Unk236EEntry *)entry) + 0x24);
             if (((val >> 10) & 7) == 1) {
-                if (((val >> 5) & 0x1F) + 2 <= ((MatchState *)gMatch)->inning) {
+                if (((val >> 5) & 0x1F) + 2 <= gMatch->inning) {
                     ret = 1;
                     break;
                 }

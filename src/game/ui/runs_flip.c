@@ -43,7 +43,7 @@ static inline u16 Q4E5140_At(u8 *self, u32 i) {
     for (k = 0; k < blk; k++) node = *(u8 **)(node + 4);
     return *(u16 *)(node + 0xC + off * 2);
 }
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern unsigned int Node_IsVisible(void *);
 extern void *PictureGroup_New(void *);
 extern void PictureGroup_SetParent(void *, void *);
@@ -191,7 +191,7 @@ extern __declspec(section ".data") u32 gLifeStats;
 
 #pragma cplusplus reset
 
-/* The two sides' 40-entry tables in the state at gMatch, and the entry in use. */
+/* The two sides' 40-entry tables in the state at ((u8 *)gMatch), and the entry in use. */
 
 #pragma dont_inline on
 
@@ -564,14 +564,14 @@ extern "C" void RunsFlip_Start(void *arg0, u8 arg1);
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define P50E6CC (*(u8 **)(gMatch + 0x19ef4))
+#define P50E6CC (*(u8 **)(((u8 *)gMatch) + 0x19ef4))
 
 #undef P50E6CC
 #pragma use_lmw_stmw reset
 
 extern f32 lbl_1_rodata_35918[8];
 
-#define G50E gMatch
+#define G50E ((u8 *)gMatch)
 #define H50E ((u8 *)gMiniMatch)
 #pragma use_lmw_stmw on
 
@@ -624,7 +624,7 @@ extern "C" void RunsFlip_Update(void *arg0) {
     Numbers_50EEE0 *self = (Numbers_50EEE0 *)arg0;
     u16 tens, ones;
     f32 turn;
-    Math_SplitTwoDigits(((MatchTeam *)((MatchState *)gMatch)->away)->runs, &tens, &ones);
+    Math_SplitTwoDigits(((MatchTeam *)gMatch->away)->runs, &tens, &ones);
     if (tens != 0) {
         self->pitcherTens->vf10(1);
         Picture_Load(self->pitcherTens, 0x2A4, digits_50EEE0[tens]);
@@ -636,7 +636,7 @@ extern "C" void RunsFlip_Update(void *arg0) {
         Picture_Load(self->pitcherOnes, 0x2A4, digits_50EEE0[ones]);
         Pane_SetPosXY(self->pitcherOnes, 192.0f, 180.0f);
     }
-    Math_SplitTwoDigits(((MatchTeam *)((MatchState *)gMatch)->home)->runs, &tens, &ones);
+    Math_SplitTwoDigits(((MatchTeam *)gMatch->home)->runs, &tens, &ones);
     if (tens != 0) {
         self->batterTens->vf10(1);
         Picture_Load(self->batterTens, 0x2A4, digits_50EEE0[tens]);

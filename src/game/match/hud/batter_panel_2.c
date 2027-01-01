@@ -51,7 +51,7 @@ extern __declspec(section ".data") u32 gPlayerSeasonStats;
 extern __declspec(section ".data") u32 gPlayerSeasonStatsSize;
 extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *Button_Create(void *, void *);
 extern void *lbl_1_data_9570[];
 extern void *gScoreCard[2];
@@ -206,7 +206,7 @@ struct Strip_8CBC8 {
 extern "C" int QuickPlay_GetSpeed(void);
 extern "C" void SkillStrip_SetVisible(void *, s32);
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
-#define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
+#define INMATCH_8CBC8 (*(Player_8CBC8 **)(((u8 *)gMatch) + 0x19F18))
 extern "C" void *HitSign_Destroy(void *arg0, s32 arg1);
 
 /* writes the names of the last skills that fit in the strip */
@@ -340,7 +340,7 @@ extern "C" void SkillStrip_Refresh(Strip_8CBC8 *self, u32 type) {
                 s16 *pos;
                 if (gAtBat[0x375D8] == 2) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F810);
-                } else if (((MatchState *)gMatch)->leftBatter != 0) {
+                } else if (gMatch->leftBatter != 0) {
                     pos = Layout_GetPlace(0x7EE, 0x4000F808);
                 } else {
                     pos = Layout_GetPlace(0x7EE, 0x4000F804);

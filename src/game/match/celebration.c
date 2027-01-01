@@ -71,7 +71,7 @@ static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
 extern void *ModelNode_Init(void *);
 extern void ModelNode_SetRenderState(void *, void *);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *gAtBat[];
 
 static inline void Copy_774C8C(V3_774C8C *dst, V3_774C8C *src) { *dst = *src; }
@@ -340,7 +340,7 @@ void Celebration_WaitFiles(Self752DE4 *self) {
     if (!FileList_IsLoading(self->job)) {
         if (MatchLooks_IsAllDone(MatchLooks_Get()) && MatchLooks_IsCelebrationDone(MatchLooks_Get())) {
             if (!self->sent) {
-                Team752DE4 *team = ((MatchState *)gMatch)->unk78;
+                Team752DE4 *team = gMatch->unk78;
                 MatchState *game;
                 s32 mine;
                 s32 theirs;
@@ -355,7 +355,7 @@ void Celebration_WaitFiles(Self752DE4 *self) {
                 }
                 mine = 0;
                 theirs = 0;
-                game = (MatchState *)gMatch;
+                game = (MatchState *)((u8 *)gMatch);
                 if (game->unk29 == 0) {
                     if (game->away == game->unk78) {
                         mine = team->player[team->current.player].id;
@@ -579,7 +579,7 @@ extern "C" void Celebration_Release(u8 *arg0) {
     }
     CelebrationCast_Free(arg0 + 0x1ab0);
     lbl_1_bss_259B8 = 0;
-    ((MatchState *)gMatch)->unk5F = 1;
+    gMatch->unk5F = 1;
     fn_80044A08(Engine_GetGraphics(), 0);
 }
 #pragma cplusplus reset

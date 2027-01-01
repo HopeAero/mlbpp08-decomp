@@ -58,7 +58,7 @@ extern s32 FileSet_AreLoaded(void *);
 
 extern unsigned char *fn_1_C4074(void);
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void TeamWordmark_SetTeam(void *, s32);
 
 extern void PitchChart_AttachTo(void *, void *);
@@ -284,11 +284,11 @@ extern "C" void *MatchTitle_Create(void *arg0, void *parent) {
             self->ringQuads[i][j] = 0;
         }
     }
-    self->teams[1] = *(u8 **)(gMatch + 0x20000 - 0x6104);
-    self->teams[0] = *(u8 **)(gMatch + 0x20000 - 0x6108);
-    self->teamIds[1] = **(u8 **)(gMatch + 0x20000 - 0x6104);
-    self->teamIds[0] = **(u8 **)(gMatch + 0x20000 - 0x6108);
-    self->stadium = ((MatchState *)gMatch)->unk4;
+    self->teams[1] = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
+    self->teams[0] = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
+    self->teamIds[1] = **(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
+    self->teamIds[0] = **(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
+    self->stadium = gMatch->unk4;
     return self;
 }
 #pragma cplusplus reset
@@ -422,7 +422,7 @@ extern "C" void *MatchTitle_Destroy(void *arg0, s32 deleting) {
             }
         }
         DELETE_C19D4(self->backImage)
-        ((MatchState *)gMatch)->unk9B = 2;
+        gMatch->unk9B = 2;
         __destroy_arr(self->rings, (void *)Node3D_Destroy, 0xF0, 2);
         __destroy_arr(self->halos, (void *)Node3D_Destroy, 0xF0, 2);
         Camera_Destroy(&self->camera, -1);
@@ -963,8 +963,8 @@ extern "C" void MatchTitle_BuildGameNumber(u8 *self) {
     Node_SetAlphaTree(self + 0x560, 0.0f);
     ((MatchTitle *)self)->unk640 = FileData_LoadTexture(0x6E1, 0x40019160);
     ((MatchTitle *)self)->unk644 = FileData_LoadPalette(0x6E1, 0x400393E0);
-    c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
-    n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
+    c = ModeMatch_Get()->v4(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
+    n = ModeMatch_Get()->v5(c, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
     if ((u32)(u8)n < 2) {
         n = 2;
     }
@@ -1148,7 +1148,7 @@ extern "C" void MatchTitle_Build(u8 *arg0) {
             TeamLogo_ShowArrangeTeam(self->emblems[i], (void *)made);
             TeamWordmark_RefreshArrangeTeam(self->names[i], (void *)made);
         } else if (Team_IsMii(self->teamIds[i]) != 0) {
-            TeamLogo_ShowDefaultMark(self->emblems[i], self->teamIds[i], ((MatchState *)gMatch)->unk3 != 0 ? i ^ 1 : i);
+            TeamLogo_ShowDefaultMark(self->emblems[i], self->teamIds[i], gMatch->unk3 != 0 ? i ^ 1 : i);
             TeamWordmark_SetTeam(self->names[i], self->teamIds[i]);
         } else {
             TeamLogo_SetTeam(self->emblems[i], self->teamIds[i]);
@@ -1226,7 +1226,7 @@ void MatchTitle_RequestFiles(void) {
     if (lbl_1_bss_79E0 == 0) {
         lbl_1_bss_79E0 = (s32)FileSet_New();
         Scene_UpdateFileSet(lbl_1_bss_79E0, (const char *)commonFile_C1758, 0);
-        FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)lbl_1_data_10B78[((MatchState *)gMatch)->unk4][0]));
+        FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)lbl_1_data_10B78[gMatch->unk4][0]));
         lbl_1_bss_79E4 = MatchTitle_GetKind();
         if (lbl_1_bss_79E4 != 0 && lbl_1_bss_79E4 != 0x18) {
             FileSet_Add(lbl_1_bss_79E0, (s32)((const char *)kindFiles_C1758[lbl_1_bss_79E4]));
@@ -1261,8 +1261,8 @@ struct Calendar_C3DE4 {
 /* Tells which title goes with the match: spring, playoffs, All-Star, a day of the League or a plain one. */
 extern "C" s32 MatchTitle_GetKind(void) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
-        u32 kind = ((Calendar_C3DE4 *)ModeMatch_Get())->kindOf(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
-        u32 game = ((Calendar_C3DE4 *)ModeMatch_Get())->gameOf(kind, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(gMatch + 0x20000 - 0x6108))));
+        u32 kind = ((Calendar_C3DE4 *)ModeMatch_Get())->kindOf(MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
+        u32 game = ((Calendar_C3DE4 *)ModeMatch_Get())->gameOf(kind, MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6104))), MatchTeam_GetSeasonTeam((u8 *)(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6108))));
         switch (kind) {
         case 7:
             return 1;

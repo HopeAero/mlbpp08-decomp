@@ -36,7 +36,7 @@ static inline void Call17B4B0_v10(V17B4B0 *self, int a) { self->v10(a); }
 static inline s32 CallPad74B81C_v18(VPad74B81C *self, s32 button) { return self->v18(button); }
 static inline void Call17B4B4_v50(V17B4B4 *self, int a) { self->v50(a); }
 #pragma cplusplus reset
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern const u8 lbl_1_rodata_4739C[4]; /* percent chance by level (0x1B) */
 extern const u8 lbl_1_rodata_473A0[156];
 extern void *gAtBat[];
@@ -250,7 +250,7 @@ typedef struct {
 #define playState (*(PlayState **)gAtBat)
 /* The part of the play state the pitch aim uses: cursor, frames left and spread. */
 #define pitchAim (*(PitchAim **)gAtBat)
-#define gameState (*(GameState **)&gMatch)
+#define gameState (*(GameState **)&((u8 *)gMatch))
 
 /* Cursor steps for the eight directions of the stick: normal swing and full swing. */
 
@@ -394,7 +394,7 @@ static inline void swapLineupSlots(LineupSlot *slot, LineupSlot *other) {
     Memory_SwapBytes(&slot->player, &other->player);
     Match_RefreshFielders();
     if (slot->position == 1) {
-        (((MatchState *)gMatch)->teams[1])[0x885] = 1;
+        (gMatch->teams[1])[0x885] = 1;
     }
 }
 
@@ -530,7 +530,7 @@ static inline u8 Get3756D(void) { return ((u8 *)gAtBat[0])[0x3756D]; }
 #pragma dont_inline off
 /* Two outs and a full count: the runners forced from first base on go with the pitch. */
 static inline s32 startForcedRunners(void) {
-    if (((MatchState *)gMatch)->strikes == 2 && ((MatchState *)gMatch)->balls == 3 && ((MatchState *)gMatch)->outs == 2) {
+    if (gMatch->strikes == 2 && gMatch->balls == 3 && gMatch->outs == 2) {
         if (*(u8 *)(((s32 *)gAtBat)[0] + 0x37770) == 1) {
             *(u8 *)(((s32 *)gAtBat)[0] + 0x37770) = 2;
             Runner_OrderSteal(1);
@@ -559,7 +559,7 @@ const s8 lbl_1_rodata_47920[16] = { 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, -1, -2, 
 const s8 lbl_1_rodata_47930[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -2, -3, -4, -5, -5 };
 const s8 lbl_1_rodata_47940[16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -3, -4, -4 };
 #define P (*(u8 **)gAtBat)
-#define G gMatch
+#define G ((u8 *)gMatch)
 extern s32 Traits_GetStealing(void *);
 extern s32 Traits_GetBuntTactic(void *);
 
@@ -732,17 +732,17 @@ void CpuRun_AbandonSteal(void) {
     flag = 0;
     n = 0;
     if (kind == 1) {
-        q = ((MatchState *)gMatch)->runner[1].who;
+        q = gMatch->runner[1].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37BB6] > 4;
     } else if (kind == 2) {
-        q = ((MatchState *)gMatch)->runner[2].who;
+        q = gMatch->runner[2].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37BDE] > 4;
     } else if (kind == 3) {
-        q = ((MatchState *)gMatch)->runner[3].who;
+        q = gMatch->runner[3].who;
         n = lbl_1_rodata_47958[q[0x74]];
         n -= (s8)Traits_HasAggressiveRunning(q + 0x7C) * 4;
         flag = P[0x37C06] > 4;

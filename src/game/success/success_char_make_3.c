@@ -46,7 +46,7 @@ extern s32 gSuccessPhase;
 struct V1C2EBC { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
 #pragma cplusplus reset
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 extern u8 lbl_1_bss_BA58[];
 
@@ -727,7 +727,7 @@ s32 SuccessMain_RunIntro(u8 *p) {
         if ((s8)self->unk341 == 0) {
             SuccessMain_HideParts((u8 *)self);
             ((s32 (*)())SuccessMain_HideAbilityPlate)((u8 *)self);
-            *(s32 *)((u8 *)self + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)((u8 *)self, ((MatchState *)gMatch)->unk1A0AC + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
+            *(s32 *)((u8 *)self + 0x60) = ((s32 (*)(void *, void *, s32))SuccessCongrats_Open)((u8 *)self, gMatch->unk1A0AC + 0x380, ((s32 (*)(s32))SuccessEvent_IsFlagSet)(0xD));
             self->unk341++;
         } else if (SuccessCongrats_Get() == 0) {
             self->unk340 = 0;

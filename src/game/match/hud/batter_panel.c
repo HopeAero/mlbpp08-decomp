@@ -75,7 +75,7 @@ extern "C" s32 Match_IsSuccessMode(void);
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void PositionBadge_SetPosition(void *, u8);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 void PitchChart_AttachTo(void *, void *);
 extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern void SlideGroup_Update(void *);
@@ -259,8 +259,8 @@ extern "C" void *BatterPanel_Create(void *arg0, void *owner, void *parent) {
     for (i = 0; i < 10; i++) {
         self->text[i] = 0xFFFF;
     }
-    if (((MatchState *)gMatch)->unk30 == 0 && ((MatchState *)gMatch)->inning == 1 && ((MatchState *)gMatch)->strikes == 0
-        && ((MatchState *)gMatch)->balls == 0 && ((MatchState *)gMatch)->outs == 0) {
+    if (gMatch->unk30 == 0 && gMatch->inning == 1 && gMatch->strikes == 0
+        && gMatch->balls == 0 && gMatch->outs == 0) {
         lbl_1_bss_78A0 = 0;
     }
     return self;
@@ -341,7 +341,7 @@ extern "C" void BatterPanel_Update(u8 *arg0) {
         return;
     case 5:
         ((V8B250Obj *)(arg0 + 0x40))->vf10(0);
-        if (((MatchState *)gMatch)->unk25 != 0) return;
+        if (gMatch->unk25 != 0) return;
         ((V8B250Obj *)(arg0 + 0x40))->vf10(1);
         StepState_Set(arg0 + 0x680, 2);
         return;
@@ -365,7 +365,7 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
     if (flags->b) {
         s32 changed = 0;
         ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(0);
-        self->unk6B4 = *(u32 *)(gMatch + 0x19F10);
+        self->unk6B4 = *(u32 *)(((u8 *)gMatch) + 0x19F10);
         if (lbl_1_bss_78A0 != self->unk6B4) {
             changed = 1;
         }
@@ -382,7 +382,7 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
             *((u8 *)self + 0x6B0) = 0;
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0 && ((MatchState *)gMatch)->unk25 == 0) {
+    if (gMatch->unk22 != 0 && gMatch->unk25 == 0) {
         SlideGroup_Reset((char *)self + 0x690);
         StepState_Set((char *)self + 0x680, 1);
     }
@@ -446,7 +446,7 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
             StepState_Set((char *)self + 0x680, 3);
         }
     }
-    if (((MatchState *)gMatch)->unk22 != 0) {
+    if (gMatch->unk22 != 0) {
         SlideGroup_Reset((char *)self + 0x690);
         StepState_Set((char *)self + 0x680, 4);
     }
@@ -494,7 +494,7 @@ extern "C" void BatterPanel_UpdatePaused(void *arg0) {
     u8 a;
     u8 *p;
     ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
-    p = gMatch;
+    p = ((u8 *)gMatch);
     a = p[0x22];
     x = p[3] ^ p[2];
     if (a != 0 && p[0x25] != 0 && x == 0) {
@@ -570,8 +570,8 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
     }
     if (self->name != 0) {
         Part_8AD48 *name = self->name;
-        if (text == 0 && self->player != *(u32 *)(gMatch + 0x19F10)) {
-            self->player = *(u32 *)(gMatch + 0x19F10);
+        if (text == 0 && self->player != *(u32 *)(((u8 *)gMatch) + 0x19F10)) {
+            self->player = *(u32 *)(((u8 *)gMatch) + 0x19F10);
             name->setPlayer(self->player);
         } else if (text != 0) {
             name->setText(self->text, self->textStyle, 6);
@@ -582,11 +582,11 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         }
     }
     if (self->positionValue == 0xFF) {
-        if ((((MatchState *)gMatch)->batter.unk10)[0x37] == 0) {
-            u8 *team = ((MatchState *)gMatch)->teams[0];
+        if ((gMatch->batter.unk10)[0x37] == 0) {
+            u8 *team = gMatch->teams[0];
             self->positionValue = (team + team[5] * 6)[9];
         } else {
-            self->positionValue = (((MatchState *)gMatch)->batter.unk10)[0x37];
+            self->positionValue = (gMatch->batter.unk10)[0x37];
         }
     }
     if (self->position != 0) {
@@ -596,12 +596,12 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
             self->position->show(0);
         } else if (Match_IsPracticeMode() != 0 && (Practice_IsBatting() != 0 || Practice_IsFullBatting() != 0)) {
             self->position->show(0);
-        } else if (Match_IsSuccessMode() != 0 && ((MatchState *)gMatch)->unk1A0B0 == 0) {
+        } else if (Match_IsSuccessMode() != 0 && gMatch->unk1A0B0 == 0) {
             self->position->show(0);
         }
     }
     if (self->homeRunsValue == 0xFFFF) {
-        self->homeRunsValue = Match_GetPlayerHomeRuns((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
+        self->homeRunsValue = Match_GetPlayerHomeRuns((void *)gMatch->teams[0], gMatch->batter.player);
     }
     if (self->homeRunsValue == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
         NumberText_SetValue(self->homeRuns, 999, 1, 1);
@@ -610,7 +610,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         NumberText_SetValue(self->homeRuns, self->homeRunsValue, 1, 0);
     }
     if (self->runsBattedValue == 0xFFFF) {
-        self->runsBattedValue = Match_GetPlayerRunsBattedIn((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
+        self->runsBattedValue = Match_GetPlayerRunsBattedIn((void *)gMatch->teams[0], gMatch->batter.player);
     }
     if (self->runsBattedValue == 0x3FF && Match_IsSeasonMode() == 0 && Match_IsLeagueMode() == 0 && Match_IsLifeMode() == 0) {
         NumberText_SetValue(self->runsBatted, 999, 1, 1);
@@ -619,7 +619,7 @@ extern "C" void BatterPanel_SetData(Board_8AD48 *self, u8 side, u8 orderNumber, 
         NumberText_SetValue(self->runsBatted, self->runsBattedValue, 1, 0);
     }
     if (self->averageValue == 0xFFFF) {
-        self->averageValue = Match_GetPlayerAverage((void *)((MatchState *)gMatch)->teams[0], ((MatchState *)gMatch)->batter.player);
+        self->averageValue = Match_GetPlayerAverage((void *)gMatch->teams[0], gMatch->batter.player);
         self->layout = gAtBat[0x375D8];
     }
     NumberText_SetAverage(self->average, self->averageValue, 0);
@@ -857,7 +857,7 @@ void *SkillStrip_New(void *arg0) {
 #pragma function_align 4
 #pragma cplusplus on
 #define SHOWN_8CBC8 (*(Player_8CBC8 **)(gAtBat + 0x37C64))
-#define INMATCH_8CBC8 (*(Player_8CBC8 **)(gMatch + 0x19F18))
+#define INMATCH_8CBC8 (*(Player_8CBC8 **)(((u8 *)gMatch) + 0x19F18))
 
 #undef SHOWN_8CBC8
 #undef INMATCH_8CBC8

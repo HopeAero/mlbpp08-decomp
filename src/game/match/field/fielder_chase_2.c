@@ -16,9 +16,9 @@ extern f32 gFielderProbe[];
 extern u16 Fielder_GetStickDir(u8);
 extern u8 Math_GetEighth(u16);
 
-extern void *gField;
-extern void *gCurrentFielder;
-extern void *gMatch;
+extern FieldPlay *gField;
+extern FieldFielder *gCurrentFielder;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -187,9 +187,9 @@ extern u8 *gAtBat;
 
 #pragma auto_inline reset
 
-#define FIELD_STATE(type, off) M2C_FIELD(gField, type *, off)
-#define FIELD_BALL(type, off) M2C_FIELD(gMatch, type *, off)
-#define FIELD_CTRL(type, off) M2C_FIELD(gCurrentFielder, type *, off)
+#define FIELD_STATE(type, off) M2C_FIELD(((void *)gField), type *, off)
+#define FIELD_BALL(type, off) M2C_FIELD(((void *)gMatch), type *, off)
+#define FIELD_CTRL(type, off) M2C_FIELD(((void *)gCurrentFielder), type *, off)
 #define FIELD_INDEX FIELD_STATE(u8, 0x31FC)
 #define FIELD_TIME FIELD_STATE(u16, 2)
 #define FIELD_FLAGS FIELD_CTRL(u32, 0x14C)
@@ -199,11 +199,11 @@ extern u8 *gAtBat;
 #pragma cplusplus reset
 /* A fielder, the play and the match, as this file sees them. */
 /* A moving point that is tested against the walls of the stadium. */
-#define PLAY_35AFDC ((FieldPlay *)gField)
-#define PLAY_VIEW_35AFDC ((const FieldPlay *)gField) /* only to look */
-#define MAN_VIEW_35AFDC ((const FieldFielder *)gCurrentFielder)
-#define MAN_35AFDC ((FieldFielder *)gCurrentFielder)
-#define MATCH_35AFDC ((MatchState *)gMatch)
+#define PLAY_35AFDC gField
+#define PLAY_VIEW_35AFDC ((const FieldPlay *)((void *)gField)) /* only to look */
+#define MAN_VIEW_35AFDC ((const FieldFielder *)((void *)gCurrentFielder))
+#define MAN_35AFDC gCurrentFielder
+#define MATCH_35AFDC gMatch
 #define MOVER_35AFDC ((Mover_35AFDC *)gFielderProbe)
 /* An outfielder starts to climb the wall. */
 #pragma auto_inline off
@@ -393,17 +393,17 @@ void Fielder_UpdateMisplay(void) {
 /* The fielder keeps running after the ball went through him, then brakes. */
 void Fielder_RunPastBall(void) {
     Fielder_UpdateBaseContact();
-    ((FieldFielder *)gCurrentFielder)->push = ((FieldFielder *)gCurrentFielder)->timer;
-    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
-    Fielder_UpdateRunPastMotion(((FieldPlay *)gField)->now);
-    Fielder_Move(((FieldPlay *)gField)->now);
+    gCurrentFielder->push = gCurrentFielder->timer;
+    Fielder_SetSpeedAhead(gField->now);
+    Fielder_UpdateRunPastMotion(gField->now);
+    Fielder_Move(gField->now);
     if (((Mover_35AFDC *)gFielderProbe)->hit != 0) {
-        ((FieldFielder *)gCurrentFielder)->timer = 1;
-        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
+        gCurrentFielder->timer = 1;
+        gCurrentFielder->tiltTo = -0x2D;
         Fielder_SetStep(0);
-    } else if (((FieldFielder *)gCurrentFielder)->timer == 0) {
-        ((FieldFielder *)gCurrentFielder)->timer = 1;
-        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
+    } else if (gCurrentFielder->timer == 0) {
+        gCurrentFielder->timer = 1;
+        gCurrentFielder->tiltTo = -0x2D;
         Fielder_SetStep(0);
     } else {
         Fielder_CountDownTimer(2);
@@ -413,23 +413,23 @@ void Fielder_RunPastBall(void) {
 /* The fielder runs with the ball loose in his glove until it falls. */
 void Fielder_BobbleOnTheRun(void) {
     Fielder_UpdateBaseContact();
-    ((FieldFielder *)gCurrentFielder)->push = 0x64;
-    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
-    Fielder_UpdateBobbleRunMotion(((FieldPlay *)gField)->now);
-    Fielder_Move(((FieldPlay *)gField)->now);
+    gCurrentFielder->push = 0x64;
+    Fielder_SetSpeedAhead(gField->now);
+    Fielder_UpdateBobbleRunMotion(gField->now);
+    Fielder_Move(gField->now);
     if (((Mover_35AFDC *)gFielderProbe)->hit != 0) {
         Ball_DropOnTheRun();
-        Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
-        ((FieldFielder *)gCurrentFielder)->timer = 1;
-        ((FieldFielder *)gCurrentFielder)->tiltTo = -0x2D;
+        Fielder_ShowTroubleMark(gField->now);
+        gCurrentFielder->timer = 1;
+        gCurrentFielder->tiltTo = -0x2D;
         Fielder_SetStep(0);
-    } else if (((FieldFielder *)gCurrentFielder)->timer != 0) {
-        ((FieldFielder *)gCurrentFielder)->timer -= 1;
+    } else if (gCurrentFielder->timer != 0) {
+        gCurrentFielder->timer -= 1;
     } else {
-        Fielder_ShowTroubleMark(((FieldPlay *)gField)->now);
+        Fielder_ShowTroubleMark(gField->now);
         Ball_DropOnTheRun();
-        Fielder_StartRunPastMotion(((FieldPlay *)gField)->now);
-        ((FieldFielder *)gCurrentFielder)->timer = 0x64;
+        Fielder_StartRunPastMotion(gField->now);
+        gCurrentFielder->timer = 0x64;
         Fielder_SetStep(8);
     }
 }
@@ -438,16 +438,16 @@ void Fielder_BobbleOnTheRun(void) {
 void Fielder_StartRunFromStand(void) {
     extern s32 Math_GetAngleDifference(u16, u16);
     Fielder_SetStartFrames();
-    ((FieldFielder *)gCurrentFielder)->look = 0xB4;
-    ((FieldFielder *)gCurrentFielder)->goal = Fielder_GetStickDir(((FieldPlay *)gField)->now);
-    if ((u16)(Math_GetAngleDifference(((FieldFielder *)gCurrentFielder)->goal, ((FieldFielder *)gCurrentFielder)->way) + 0x16) <= 0x2C) {
-        ((FieldFielder *)gCurrentFielder)->runTime = 0x46;
+    gCurrentFielder->look = 0xB4;
+    gCurrentFielder->goal = Fielder_GetStickDir(gField->now);
+    if ((u16)(Math_GetAngleDifference(gCurrentFielder->goal, gCurrentFielder->way) + 0x16) <= 0x2C) {
+        gCurrentFielder->runTime = 0x46;
     } else {
-        ((FieldFielder *)gCurrentFielder)->runTime = 0;
+        gCurrentFielder->runTime = 0;
     }
-    ((FieldFielder *)gCurrentFielder)->dir = Math_GetEighth(((FieldFielder *)gCurrentFielder)->way);
-    Fielder_SetSpeedAhead(((FieldPlay *)gField)->now);
-    Fielder_StartRunMotion(((FieldPlay *)gField)->now);
+    gCurrentFielder->dir = Math_GetEighth(gCurrentFielder->way);
+    Fielder_SetSpeedAhead(gField->now);
+    Fielder_StartRunMotion(gField->now);
     Fielder_NextState();
 }
 
@@ -456,27 +456,27 @@ void Fielder_StartRunFromStand(void) {
 static inline u8 Pressed35F24C(void) {
     u32 b;
     if (gAtBat[0x37584] != 0) return 1;
-    b = ((MatchState *)gMatch)->flags & 0x7E;
+    b = gMatch->flags & 0x7E;
     if (b != 0) {
-        ((FieldFielder *)gCurrentFielder)->buttons |= b;
-        ((MatchState *)gMatch)->flags = 0;
+        gCurrentFielder->buttons |= b;
+        gMatch->flags = 0;
     }
-    return (((FieldFielder *)gCurrentFielder)->buttons & 0x7E) != 0;
+    return (gCurrentFielder->buttons & 0x7E) != 0;
 }
 /* One frame of a fielder right after tagging a runner; he can throw at once. */
 void Fielder_UpdateAfterTag(void) {
-    u16 ang = ((FieldFielder *)gCurrentFielder)->way;
+    u16 ang = gCurrentFielder->way;
     if ((u8)Fielder_TagNearbyRunners() == 0) {
-        if (((FieldFielder *)gCurrentFielder)->step == 1) {
-            if ((((FieldFielder *)gCurrentFielder)->timer)-- != 0) {
+        if (gCurrentFielder->step == 1) {
+            if ((gCurrentFielder->timer)-- != 0) {
                 ((s32 (*)())Math_AddToAngle)(&ang, 0x2D);
-                Fielder_SetDir(((FieldPlay *)gField)->now, ang);
+                Fielder_SetDir(gField->now, ang);
             } else {
                 Fielder_HoldBallStill();
             }
         } else if (Pressed35F24C()) {
             Fielder_ThrowToOrderedBase();
-        } else if ((((FieldFielder *)gCurrentFielder)->timer)-- == 0) {
+        } else if ((gCurrentFielder->timer)-- == 0) {
             Fielder_HoldBallStill();
         }
     }

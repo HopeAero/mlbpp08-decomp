@@ -54,9 +54,9 @@ extern __declspec(noinline) s32 Ball_IsFoulPoint(f32, f32);
 
 extern void *HomeRunRecordMenu_Create(void *);
 
-extern void *gField;
+extern FieldPlay *gField;
 static inline s32 fn_1_368894_chk(s32 i) {
-    return ((FieldPlay *)gField)->runner[i].flags & 0x8000;
+    return gField->runner[i].flags & 0x8000;
 }
 extern void *gMatch;
 static inline s32 fn_1_339F08_noFlags(void) {
@@ -67,7 +67,7 @@ static inline s32 fn_1_339F08_noFlags(void) {
     return 0;
 }
 static inline s32 fn_1_368984_check(void) {
-    u8 *p = gField;
+    u8 *p = ((void *)gField);
     s32 i;
     for (i = 0; i < 4; i++) {
         if (*(s16 *)(p + i * 0xAC + 0x2262) < 0) {

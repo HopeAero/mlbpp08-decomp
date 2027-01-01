@@ -77,7 +77,7 @@ typedef void (SeqOwner::*SeqOwnerFn)();
 #pragma cplusplus reset
 
 extern Unk1_bss_23118* gGameState;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern s32 Match_IsSeasonMode(void);
 extern s32 Match_IsLifeMode(void);
 extern void *lbl_1_data_1D95C[];
@@ -1304,13 +1304,13 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
         if (e == 0) {
             if (id == (u32)MatchCrew_GetFirstCoach(g)) {
                 if (*(u16 *)((u8 *)gGameState + 4) == 0) {
-                    if (((MatchState *)gMatch)->bottom == 0) {
+                    if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 10));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 10));
                     }
                 } else {
-                    if (((MatchState *)gMatch)->bottom == 0) {
+                    if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 10));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 10));
@@ -1318,13 +1318,13 @@ void Look_DressForMatch(void *self, u32 id, u8 *data) {
                 }
             } else if (id == (u32)MatchCrew_GetThirdCoach(g)) {
                 if (*(u16 *)((u8 *)gGameState + 4) == 0) {
-                    if (((MatchState *)gMatch)->bottom == 0) {
+                    if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 11));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 11));
                     }
                 } else {
-                    if (((MatchState *)gMatch)->bottom == 0) {
+                    if (gMatch->bottom == 0) {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 1, 11));
                     } else {
                         Model_SetMii(self, MiiTeams_GetMii(MiiTeams_GetBuilder(), 0, 11));
@@ -1444,7 +1444,7 @@ void Uniform_BuildForMatch(void) {
     } else {
         u8 *o;
         u8 *p;
-        o = *(u8 **)(gMatch + 0x20000 - 0x6104);
+        o = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6104);
         p = *(u8 **)(o + 0x894);
         if (p && (p[0x1B] & 4)) {
             UniformPainter_SetPieces(0, p + 0x1C, p[0x15]);
@@ -1453,7 +1453,7 @@ void Uniform_BuildForMatch(void) {
             UniformPainter_SetPieces(1, p + 0x26, p[0x15]);
             UniformPainter_Paint(UniformPainter_Get(), 1);
         }
-        o = *(u8 **)(gMatch + 0x20000 - 0x6108);
+        o = *(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6108);
         p = *(u8 **)(o + 0x894);
         if (p && (p[0x1B] & 4)) {
             UniformPainter_SetPieces(2, p + 0x1C, p[0x15]);
@@ -1689,7 +1689,7 @@ void Look_ApplyUniform(void *self, u32 id, u8 *data) {
     } else {
         p = *(u8 **)(data + 0x894);
         if (p != 0 && (p[0x1B] & 4)) {
-            if (data == ((MatchState *)gMatch)->home) {
+            if (data == gMatch->home) {
                 if (flag == 0) {
                     Model_SetUniform(self, UniformPainter_GetUniform((void *)UniformPainter_Get(), 0));
                 } else {

@@ -20,7 +20,7 @@
 extern u32 __ptmf_null[4];
 extern u32 lbl_1_data_167368[3];
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u32 Random_GetBelow_8005F600(s32);
 extern void Stadium_SetWind(void *, s32, s32);
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
@@ -316,27 +316,27 @@ void RangersBallpark_Build(void *arg0) {
 
 /* Changes the wind of Rangers Ballpark (Texas): it always blows the same way and only its strength changes. */
 void RangersBallpark_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
+    if (gMatch->wind == 0 || arg0[0x794] != 0) {
+        gMatch->wind = 0;
+        gMatch->windSpeed = 0;
+        gMatch->windFrom = 0;
+        gMatch->unk13 = 0;
     } else {
-        ((MatchState *)gMatch)->windFrom = 3;
-        ((MatchState *)gMatch)->unk13 = 3;
+        gMatch->windFrom = 3;
+        gMatch->unk13 = 3;
         if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
+            gMatch->windSpeed = Random_GetBelow_8005F600(3) + 1;
         }
         if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
+            gMatch->windSpeed++;
         } else if ((u32)Random_GetBelow_8005F600(4) == 1) {
-            ((MatchState *)gMatch)->windSpeed--;
+            gMatch->windSpeed--;
         }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
+        if (gMatch->windSpeed > 3) {
+            gMatch->windSpeed = 3;
         }
     }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
+    Stadium_SetWind(arg0, gMatch->windFrom, gMatch->windSpeed);
 }
 
 #pragma cplusplus on
@@ -384,7 +384,7 @@ s32 RangersBallpark_GetHomeRunShow(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x77C) != 0) {
         return 2;
     }
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0xE) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0xE) {
         p = M2C_FIELD(arg0, void **, 0x6AC);
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;

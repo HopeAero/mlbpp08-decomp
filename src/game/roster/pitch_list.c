@@ -48,7 +48,7 @@ extern __declspec(section ".data") u16 gPlayerSeasonStatsFirstId;
 extern void *lbl_1_data_92A0[];
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 void PitchChart_AttachTo(void *, void *);
 
@@ -175,9 +175,9 @@ extern "C" void PitchList_Update(u8 *arg0) {
     mode = gAtBat[0x375D8];
     if (((PitchList *)arg0)->unk107C != mode) {
         if (mode == 0) {
-            PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 0);
+            PitchList_SetPitcher(arg0, (void *)gMatch->fielder[0].who, 0);
         } else if (mode == 1 || mode == 2) {
-            PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 1);
+            PitchList_SetPitcher(arg0, (void *)gMatch->fielder[0].who, 1);
         }
         ((PitchList *)arg0)->unk107C = mode;
     }
@@ -270,9 +270,9 @@ u8 PitchSlot_GetLevel(u8 *arg0) {
 void PitchList_Refresh(void *arg0) {
     u8 mode = gAtBat[0x375D8];
     if (mode == 0) {
-        PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 0);
+        PitchList_SetPitcher(arg0, (void *)gMatch->fielder[0].who, 0);
     } else if (mode == 1 || mode == 2) {
-        PitchList_SetPitcher(arg0, (void *)((MatchState *)gMatch)->fielder[0].who, 1);
+        PitchList_SetPitcher(arg0, (void *)gMatch->fielder[0].who, 1);
     }
 }
 #pragma cplusplus on
@@ -284,7 +284,7 @@ extern "C" void PitchList_UpdateChosen(void *arg0) {
     u8 current;
     u8 chosen;
     s16 *pos;
-    if ((s32)(*(u8 **)(((MatchState *)gMatch)->teams[1] + 0x890))[0xF] != 1) {
+    if ((s32)(*(u8 **)(gMatch->teams[1] + 0x890))[0xF] != 1) {
         self->level->show(0);
         return;
     }
@@ -365,7 +365,7 @@ extern "C" void PitchList_Build(void *arg0, void *parent) {
         self->palettes[i].count = 1;
         self->palettes[i].colors = &self->colors[i];
     }
-    PitchList_SetPitcher(self, (void *)((MatchState *)gMatch)->fielder[0].who, gAtBat[0x375D8] == 1);
+    PitchList_SetPitcher(self, (void *)gMatch->fielder[0].who, gAtBat[0x375D8] == 1);
 }
 #pragma cplusplus reset
 

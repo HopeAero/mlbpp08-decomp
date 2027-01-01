@@ -12,7 +12,7 @@
 #include "game/roster/player_card.h"
 
 extern u8 *gAtBat;
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 **lbl_1_bss_12068;
 
 #pragma cplusplus on
@@ -54,9 +54,9 @@ extern u32 Player_GetPitchType(void *, u8);
 #pragma fp_contract on
 #pragma dont_inline reset
 
-/* 0 or 1 from the byte at gMatch+0x19, inverted when gAtBat+0x375D8 is 1. */
+/* 0 or 1 from the byte at ((u8 *)gMatch)+0x19, inverted when gAtBat+0x375D8 is 1. */
 static inline s32 SelectedVariant(void) {
-    s32 variant = ((MatchState *)gMatch)->leftPitcher != 0;
+    s32 variant = gMatch->leftPitcher != 0;
     if (gAtBat[0x375D8] == 1) {
         variant ^= 1;
     }
@@ -118,7 +118,7 @@ extern const u8 lbl_1_rodata_20A30[2][13];
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define BATTERS_264D10(team) ((Batter264D10 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter264D10))))
-static inline s32 team264D10(void) { return ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom ^ 1; }
+static inline s32 team264D10(void) { return gMatch->unk3 ^ gMatch->bottom ^ 1; }
 static inline s16 *kindWeight264D10(s32 kind) { return &PITCH_264D10->kind[kind]; }
 /* The computer batter gives more weight to the pitches this pitcher throws most. */
 void CpuBat_WeighPitcherHabits(void) {
@@ -131,7 +131,7 @@ void CpuBat_WeighPitcherHabits(void) {
     s32 total;
 
     team = team264D10();
-    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls == 0) {
+    if (gMatch->strikes == 0 && gMatch->balls == 0) {
         seen = &BATTERS_264D10(team)[(gAtBat + 0x3864A)[team]].count[1].kind[1];
     } else {
         seen = &BATTERS_264D10(team)[(gAtBat + 0x3864A)[team]].count[0].kind[1];
@@ -143,7 +143,7 @@ void CpuBat_WeighPitcherHabits(void) {
     }
     if (total != 0) {
         for (n = 0; n < 13; n++) {
-            kind = lbl_1_rodata_20A30[((MatchState *)gMatch)->leftPitcher][n];
+            kind = lbl_1_rodata_20A30[gMatch->leftPitcher][n];
             times = seen[n];
             times = times * *kindWeight264D10(kind) / total;
             *kindWeight264D10(kind) += times;
@@ -156,7 +156,7 @@ void CpuBat_WeighPitcherHabits(void) {
 typedef struct { u8 pad0[0x37936]; s16 w[13]; u8 sel; u8 pad37951[0x37960 - 0x37951]; u8 done; } G265010;
 /* The computer batter picks which pitch to expect. */
 void CpuBat_PickExpectedPitch(void) {
-    void *team = (void *)((MatchState *)gMatch)->fielder[0].who;
+    void *team = (void *)gMatch->fielder[0].who;
     s32 r;
     s32 i;
     s32 v;
@@ -198,7 +198,7 @@ static inline E265184 *get265184(H265184 *h, s32 k) {
 /* The computer batter spots a repeated order of pitches and expects the next one. */
 void CpuBat_SpotPitchPattern(void)
 {
-    H265184 *h = (H265184 *)(gAtBat + 0x34fe0) + ((((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1);
+    H265184 *h = (H265184 *)(gAtBat + 0x34fe0) + ((gMatch->unk3 ^ gMatch->bottom) ^ 1);
     E265184 *last = get265184(h, 1);
     s32 r = 0;
     if (last) {
@@ -227,10 +227,10 @@ void CpuBat_SpotPitchPattern(void)
             E265184 *b = get265184(h, 2);
             E265184 *c = get265184(h, 3);
             E265184 *d = get265184(h, 4);
-            if (b && c && d && last->c == c->c && b->c == d->c && ((MatchState *)gMatch)->strikes < 2) r = b->c;
+            if (b && c && d && last->c == c->c && b->c == d->c && gMatch->strikes < 2) r = b->c;
         }
     }
-    if (r && (u8)Player_GetPitchType(*(void **)(gMatch + 0x20000 - 0x6060), (u8)r)) gAtBat[0x37950] = r;
+    if (r && (u8)Player_GetPitchType(*(void **)(((u8 *)gMatch) + 0x20000 - 0x6060), (u8)r)) gAtBat[0x37950] = r;
 }
 #pragma pop
 #pragma function_align reset
@@ -246,13 +246,13 @@ typedef struct Pitch2655C4 {
     u8 batterUp[2];
 } Pitch2655C4;
 #define PITCH_2655C4 ((Pitch2655C4 *)gAtBat)
-#define TEAM_2655C4 ((gMatch[3] ^ gMatch[2]) ^ 1)
+#define TEAM_2655C4 ((((u8 *)gMatch)[3] ^ ((u8 *)gMatch)[2]) ^ 1)
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
 #define BATTERS_2655C4(team) ((Batter2655C4 *)(gAtBat + (team) * (s32)(41 * sizeof(Batter2655C4))))
 static inline u8 *placesSeen2655C4(s32 team) {
-    if (((MatchState *)gMatch)->strikes == 0 && ((MatchState *)gMatch)->balls == 0) {
+    if (gMatch->strikes == 0 && gMatch->balls == 0) {
         return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[1].course[0][0][1];
     }
     return &BATTERS_2655C4(team)[(gAtBat + 0x3864A)[team]].count[0].course[0][0][1];
@@ -287,7 +287,7 @@ typedef struct Pitch265474 {
     u8 batterUp[2];
 } Pitch265474;
 #define PITCH_265474 ((Pitch265474 *)gAtBat)
-#define TEAM_265474 ((gMatch[3] ^ gMatch[2]) ^ 1)
+#define TEAM_265474 ((((u8 *)gMatch)[3] ^ ((u8 *)gMatch)[2]) ^ 1)
 extern const u8 lbl_1_rodata_20A4C[4][5][5];
 
 /* a player's record: strength of the batter in each of the nine zones */
@@ -309,9 +309,9 @@ void CpuBat_InitPlaceWeights(void) {
     s32 row;    /* offset of the row in bytes */
     Zones265474 *batter;
     u8 side;
-    side = ((MatchState *)gMatch)->leftPitcher;
-    leftHanded = ((MatchState *)gMatch)->leftBatter;
-    batter = *(Zones265474 **)(gMatch + 0x19FA0);
+    side = gMatch->leftPitcher;
+    leftHanded = gMatch->leftBatter;
+    batter = *(Zones265474 **)(((u8 *)gMatch) + 0x19FA0);
     for (i = 0, row = 0; i < 5; i++, row += 10) {
         for (j = 0; j < 5; j++) {
             *(s16 *)((u32)gAtBat + (row + j * sizeof(s16) + 0x37904)) = lbl_1_rodata_20A4C[side * 2 + leftHanded][i][j];
@@ -370,7 +370,7 @@ typedef struct Pitch2657C4 {
     u8 batterUp[2];
 } Pitch2657C4;
 #define PITCH_2657C4 ((Pitch2657C4 *)gAtBat)
-#define TEAM_2657C4 ((gMatch[3] ^ gMatch[2]) ^ 1)
+#define TEAM_2657C4 ((((u8 *)gMatch)[3] ^ ((u8 *)gMatch)[2]) ^ 1)
 #pragma dont_inline off
 static inline s32 Draw2657C4(s32 total) {
     return Random_GetRange(0, total);
@@ -447,7 +447,7 @@ void CpuBat_SetExpectedAim(void) {
 #pragma peephole reset
 /* a player of the line-up, in the match's own copy of the team */
 #define AT_BAT_265E0C ((AtBat265E0C *)gAtBat)
-#define MATCH_265E0C(type, off) (*(type *)(gMatch + (off)))
+#define MATCH_265E0C(type, off) (*(type *)(((u8 *)gMatch) + (off)))
 #define ADD_POWER_265E0C(n) (AT_BAT_265E0C->batPower = Math_ClampToU16(AT_BAT_265E0C->batPower + (n)))
 #define ADD_CONTACT_265E0C(n) (AT_BAT_265E0C->batContact = Math_ClampToU8(AT_BAT_265E0C->batContact + (n)))
 
@@ -480,7 +480,7 @@ s32 CpuBat_CalcSwingTimer(void) {
     if (PITCH_2659DC->guess == 0) {
         level = 1;
     } else {
-        level = Player_GetPitchType((void *)((MatchState *)gMatch)->fielder[0].who, PITCH_2659DC->guess);
+        level = Player_GetPitchType((void *)gMatch->fielder[0].who, PITCH_2659DC->guess);
     }
     speed = Pitch_CalcSpeed(level);
     result = Pitch_CalcFlightFrames(speed, level);
@@ -497,7 +497,7 @@ s32 CpuBat_CalcSwingTimer(void) {
     } else if (speed > 145.0f) {
         result += Random_GetRange(0, 2);
     }
-    spread = sSpread[((MatchState *)gMatch)->unk6D0];
+    spread = sSpread[gMatch->unk6D0];
     return result + (spread - Random_GetRange(0, spread * 2 + 1));
 }
 #pragma opt_lifetimes reset
@@ -547,10 +547,10 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     s32 lead;
     f32 near;
     f32 limit;
-    level = ((MatchState *)gMatch)->unk6D0;
-    batter = *(Batter265B64 **)(gMatch + 0x19F10);
-    strikes = ((MatchState *)gMatch)->balls;
-    balls = ((MatchState *)gMatch)->strikes;
+    level = gMatch->unk6D0;
+    batter = *(Batter265B64 **)(((u8 *)gMatch) + 0x19F10);
+    strikes = gMatch->balls;
+    balls = gMatch->strikes;
     lead = Match_GetFieldingLead();
     pitch = PITCH_265B64;
     aimX = 0.050051667f * pitch->aimX;
@@ -564,8 +564,8 @@ s32 CpuBat_ChooseSwingOrTake(void) {
     limit += 0.0039999997f * ((lead > -5 ? (lead < 5 ? lead : 5) : -5) + 5);
     limit += 0.0026666666f * batter->patience;
     limit += 0.04f * ((s8)Traits_GetPatience(batter->record) + 1);
-    if (((MatchState *)gMatch)->inning <= ((MatchState *)gMatch)->unk1) {
-        limit += 0.04f * ((MatchState *)gMatch)->inning / ((MatchState *)gMatch)->unk1;
+    if (gMatch->inning <= gMatch->unk1) {
+        limit += 0.04f * gMatch->inning / gMatch->unk1;
     } else {
         limit += 0.04f;
     }

@@ -60,7 +60,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern void NumberText_SetValue(void *, s32, s32, s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 
 #pragma cplusplus on
@@ -597,19 +597,19 @@ static inline void place_B4A34(void *part, u32 id) {
 /* Shows the moving pictures of the gesture each player has to make, the warm-up throws left and the word about the
    swing. */
 extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
-    u8 other = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    u8 other = gMatch->unk3 ^ gMatch->bottom;
     s32 i;
     s16 *at;
     s32 now;
     self->counter.show(0);
-    u8 solo = ((MatchState *)gMatch)->leftBatter == 0;
+    u8 solo = gMatch->leftBatter == 0;
     self->frame++;
     for (i = 0; i < 2; i++) {
-        if (gMatch[0x6DC + i * 0x89C] == 1) {
+        if (((u8 *)gMatch)[0x6DC + i * 0x89C] == 1) {
             continue;
         }
         /* scenes of the match in which the marks are not drawn */
-        if (((MatchState *)gMatch)->unk22 != 0 || (gAtBat[0x37568] >= 0x21 && gAtBat[0x37568] <= 0x24) || (gAtBat[0x37568] >= 0xB && gAtBat[0x37568] <= 0x11) || gAtBat[0x37568] == 0x1D || (gAtBat[0x37568] >= 0x2A && gAtBat[0x37568] <= 0x2B)) {
+        if (gMatch->unk22 != 0 || (gAtBat[0x37568] >= 0x21 && gAtBat[0x37568] <= 0x24) || (gAtBat[0x37568] >= 0xB && gAtBat[0x37568] <= 0x11) || gAtBat[0x37568] == 0x1D || (gAtBat[0x37568] >= 0x2A && gAtBat[0x37568] <= 0x2B)) {
             if (self->showCounter != 0) {
                 self->counter.show(1);
             }
@@ -783,7 +783,7 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
     s32 i;
     s32 j;
     Screen_AttachNode(&self->root, (void *)parent);
-    u8 other = ((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom;
+    u8 other = gMatch->unk3 ^ gMatch->bottom;
     self->counterTexture = SurfBuilder_Create(0x40);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x40001144);
     SurfBuilder_AddFromFile(self->counterTexture, 0xDAF, 0x4000133C);
@@ -874,7 +874,7 @@ extern "C" void RemotePanel_Build(void *arg0, void *parent) {
 }
 #pragma pop
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern u8 *gGameState;
 extern u8 *gAtBat;
 /* Tells for a second whether the swing with the Remote was early or late, in six words. */
@@ -892,7 +892,7 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     case 14 ... 0x7f: Picture_Load(self + 0x1150, 0xdaf, 0x40000e84); break;
     }
     if (gGameState[0xe] == 1) {
-        if (((MatchState *)gMatch)->leftBatter == 0) {
+        if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(0xdaf, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
             p = Layout_GetPlace(0xdaf, 0x400000a4);
@@ -904,7 +904,7 @@ extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     } else {
-        if (((MatchState *)gMatch)->leftBatter == 0) {
+        if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(0xdaf, 0x400000a0);
             Pane_SetPosXY(self + 0x1050, p[0], p[1]);
             p = Layout_GetPlace(0xdaf, 0x400000a4);

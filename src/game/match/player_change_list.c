@@ -59,9 +59,9 @@ extern void FileList_AddFile(void *, s32);
 
 #define GAME_EAD8 ((Unk28FA58 *)gMiniMatch)
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -496,7 +496,7 @@ void PlayerChangeScene_Build(u8 *self) {
     if (o[0xB1] & 1) {
         ((PlayerChangeScene *)self)->unk1A0C = 0;
         PlayerChangeScene_ListPinchChanges(self, o);
-        PlayerChangeScene_WalkNewBatter(self, (void *)((MatchState *)gMatch)->batter.who);
+        PlayerChangeScene_WalkNewBatter(self, (void *)gMatch->batter.who);
     } else if (o[0xB1] & 0xE) {
         ((PlayerChangeScene *)self)->unk1A0C = 1;
         PlayerChangeScene_ListPinchChanges(self, o);
@@ -517,7 +517,7 @@ void PlayerChangeScene_Build(u8 *self) {
     switch (((PlayerChangeScene *)self)->unk1A0C) {
     case 2:
         if (Announcer_Get() != 0) {
-            Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], (void *)((MatchState *)gMatch)->fielder[0].who);
+            Announcer_IntroducePitcher(Announcer_Get(), ((s32 *)lbl_1_bss_12068)[1], (void *)gMatch->fielder[0].who);
         }
         if (CommentaryTask_Get() != 0) {
             CommentaryTask_CallPitcherChange(CommentaryTask_Get());

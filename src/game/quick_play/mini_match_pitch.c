@@ -149,9 +149,9 @@ extern s32 (*gAbilityGradesById[17])(void *);
 void Match_LogResult(int, int);
 void PitchLog_SetResult(int);
 void Bases_AdvanceForced(void);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline s32 fn_1_290D50_ok(s32 i) {
-    if (gMatch[i * 0x18 + 0x1DF38] == 0xFF) return 1;
+    if (((u8 *)gMatch)[i * 0x18 + 0x1DF38] == 0xFF) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B0] != 0) return 1;
     if (gMiniMatch[i * 0x70 + 0x8B1] >= 2) return 1;
     return 0;
@@ -2922,7 +2922,7 @@ void MiniMatch_Start(u8 mode) {
     gMiniMatch[0x1BB] = 0;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0] = 4;
-    ((MatchState *)gMatch)->unk3C8 = 4;
+    gMatch->unk3C8 = 4;
 }
 
 void fn_1_2869E4(void) {
@@ -2966,10 +2966,10 @@ void MiniMatch_StartHalfInning(void) {
     void MiniMatch_GoToInjuries(void);
     void MiniMatch_PlaceFielders(void);
     void MiniMatch_ResetOrders(void);
-    ((MatchState *)gMatch)->unk88 = 1;
-    ((MatchState *)gMatch)->unk21 = 1;
-    ((MatchState *)gMatch)->unk1E = 0;
-    ((MatchState *)gMatch)->unk1F = 0;
+    gMatch->unk88 = 1;
+    gMatch->unk21 = 1;
+    gMatch->unk1E = 0;
+    gMatch->unk1F = 0;
     gMiniMatch[3] = 1;
     gMiniMatch[0x29] = 0;
     gMiniMatch[0x59] = 0;
@@ -3014,7 +3014,7 @@ void MiniMatch_PrepareBatter(void) {
 void MiniMatch_PreparePitch(void) {
     extern u8 *gMiniMatch;
     extern u8 *gAtBat;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     extern void MiniMatch_GoToInjuries(void);
     extern void QuickPlay_PreparePitch(void);
     extern void Match_RefreshBatter(void);
@@ -3054,7 +3054,7 @@ void MiniMatch_PreparePitch(void) {
     gMiniMatch[3] = 1;
     gMiniMatch[0x1aa] = 0;
     gMiniMatch[0x1a9] = 0;
-    ((MatchState *)gMatch)->unk60 = 0;
+    gMatch->unk60 = 0;
     if ((u8)MiniMatch_CheckSteal()) {
         gMiniMatch[0x1a9] = 1;
     }
@@ -3104,40 +3104,40 @@ void QuickPlay_UpdatePitchArrival(void) {
             PitchLog_SetResult(0x89);
         }
     } else {
-        if (((MatchState *)gMatch)->unk3D4 == 0) {
-            ((MatchState *)gMatch)->unk3DA = 1;
+        if (gMatch->unk3D4 == 0) {
+            gMatch->unk3DA = 1;
         }
         PitchLog_SetResult(0x8a);
     }
-    switch (((MatchState *)gMatch)->play) {
+    switch (gMatch->play) {
     case 5:
     case 7:
-        ((MatchState *)gMatch)->balls = 0;
-        ((MatchState *)gMatch)->strikes = 0;
+        gMatch->balls = 0;
+        gMatch->strikes = 0;
         break;
     case 3:
     case 6:
-        if (((MatchState *)gMatch)->balls >= 4) {
-            ((MatchState *)gMatch)->balls = 0;
-            ((MatchState *)gMatch)->strikes = 0;
-            ((MatchState *)gMatch)->unk3D = 1;
+        if (gMatch->balls >= 4) {
+            gMatch->balls = 0;
+            gMatch->strikes = 0;
+            gMatch->unk3D = 1;
             gAtBat[0x37cd0] = gAtBat[0x375c6];
             ((void (*)(u8 *, s32))SuccessMatch_MarkOwnCharge)(gAtBat + 0x37ccc, 1);
             *(u32 *)(gAtBat + 0x37ccc) = *(u32 *)(gAtBat + 0x375e4);
-            gAtBat[0x375c6] = ((MatchState *)gMatch)->fielder[0].player;
-            *(u32 *)(gAtBat + 0x375e4) = *(u32 *)(gMatch + 0x19fac);
+            gAtBat[0x375c6] = gMatch->fielder[0].player;
+            *(u32 *)(gAtBat + 0x375e4) = *(u32 *)(((u8 *)gMatch) + 0x19fac);
             if (Bases_CountOccupied() == 3) {
                 Sound_PlayEffect(Engine_GetSound(), 0x2006);
                 Match_LogResult(0x1f, 1);
                 gAtBat[0x37650] = 4;
-                ((MatchState *)gMatch)->balls = 4;
+                gMatch->balls = 4;
             } else {
                 Match_LogResult(0x1f, 0);
                 AtBat_StartRunnersMoving();
             }
-        } else if (((MatchState *)gMatch)->strikes > 2) {
-            if (((MatchState *)gMatch)->outs == 2) {
-                ((MatchState *)gMatch)->play = 0;
+        } else if (gMatch->strikes > 2) {
+            if (gMatch->outs == 2) {
+                gMatch->play = 0;
                 gAtBat[0x37650] = 4;
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x2028);
@@ -3153,7 +3153,7 @@ void QuickPlay_UpdatePitchArrival(void) {
     }
     MiniMatch_KeepCount();
     Match_CheckWalkOff();
-    if (((MatchState *)gMatch)->unk59 != 0) {
+    if (gMatch->unk59 != 0) {
         MiniMatch_GoToEnd();
     } else {
         gMiniMatch[0xc] = 0x1e;
@@ -3164,12 +3164,12 @@ void QuickPlay_UpdatePitchArrival(void) {
 /* Small field: shows the call when the pitch ends the turn, strikeout or walk. */
 void MiniMatch_CallCountEnd(void) {
     extern u8 *gMiniMatch;
-    extern u8 *gMatch;
+    extern MatchState *gMatch;
     if (gMiniMatch[0xc]-- == 0) {
         gMiniMatch[0xc] = 0x1e;
-        if (((MatchState *)gMatch)->strikes >= 3) {
+        if (gMatch->strikes >= 3) {
             MiniMatch_ShowCall(0x10, 0x3c);
-        } else if (((MatchState *)gMatch)->balls >= 4) {
+        } else if (gMatch->balls >= 4) {
             MiniMatch_ShowCall(5, 0x3c);
         } else {
             gMiniMatch[0xc] = 0;
@@ -3179,7 +3179,7 @@ void MiniMatch_CallCountEnd(void) {
 }
 void SuccessMatch_ChangeOwnOutCount(s32, s32);
 u8 Match_IsOver(void);
-#define G gMatch
+#define G ((u8 *)gMatch)
 #define E_ gMiniMatch
 #define S gAtBat
 /* Small field: carries out what the pitch brought: strikeout, walk, a steal or simply the next pitch. */
@@ -3346,7 +3346,7 @@ void MiniMatch_AwardHitByPitch(void) {
     } else {
         Match_LogResult(0x20, 0);
     }
-    p = ((MatchState *)gMatch)->fielder[0].record;
+    p = gMatch->fielder[0].record;
     *(u16 *)(p + 6) += 1;
     PitchLog_SetResult(0x20);
     Bases_AdvanceForced();
@@ -3364,8 +3364,8 @@ void MiniMatch_UpdateHitByPitch(void) {
 /* Small field: the pitcher's throw to a base becomes a play. */
 void MiniMatch_StartPickoff(void) {
     extern u8 *gMiniMatch;
-    extern u8 *gMatch;
-    ((MatchState *)gMatch)->play = 2;
+    extern MatchState *gMatch;
+    gMatch->play = 2;
     gMiniMatch[1] = 7;
 }
 #pragma use_lmw_stmw on
@@ -3376,17 +3376,17 @@ void MiniMatch_StartPlay(void) {
     int i;
     MiniMatch_UpdateFielders();
     MiniMatch_UpdateRunners();
-    ((MatchState *)gMatch)->unk2C = 0;
-    ((MatchState *)gMatch)->unk2B = 2;
+    gMatch->unk2C = 0;
+    gMatch->unk2B = 2;
     MiniMatch_CopyFielderPlaces();
     Play_Reset();
     *(u16 *)(gMiniMatch + 6) = 0;
     *(s32 *)(gMiniMatch + 8) = 0;
     gMiniMatch[0xD] = 1;
-    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && ((MatchState *)gMatch)->play == 2) {
-        ((MatchState *)gMatch)->unk60 = 1;
+    if (*(u16 *)(gMiniMatch + 0x1D0) == 2 && gMatch->play == 2) {
+        gMatch->unk60 = 1;
     }
-    if (((MatchState *)gMatch)->play != 2) {
+    if (gMatch->play != 2) {
         gMiniMatch[0x59] = 1;
     }
     for (i = 0; i < 9; i++) {

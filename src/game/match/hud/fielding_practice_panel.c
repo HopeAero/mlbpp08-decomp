@@ -66,7 +66,7 @@ static inline void DelSlot91358(VCallObj89274 **slot) {
 #pragma cplusplus reset
 extern u8 *gAtBat;
 extern s32 Input_GetControllerType(s32);
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void ModelNode_SetModel(void *, void *);
 extern void *lbl_1_data_9B0C[];
@@ -523,7 +523,7 @@ extern "C" {
 struct Edit93F00 { u8 pad0[0x1B]; u8 flags; u8 pad1C[0x2B - 0x1C]; u8 left; u8 right; };
 struct Player93F00 { u8 unk0; u8 number; u8 pad2[0x894 - 2]; Edit93F00 *edit; };
 struct Game93F00 { u8 pad0[0x19EF0]; Player93F00 *player; };
-static inline Player93F00 *curPlayer93F00(void) { return ((Game93F00 *)gMatch)->player; }
+static inline Player93F00 *curPlayer93F00(void) { return ((Game93F00 *)((u8 *)gMatch))->player; }
 /* While the button is held, shows the help to put runners on the bases, with the colours of their uniform. */
 extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
     s32 mask;
@@ -538,17 +538,17 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
     self = (WindPanel934EC *)arg0;
 
     self->runnerBase.vf10(0);
-    if (((MatchState *)gMatch)->unk21 == 0 && ((MatchState *)gMatch)->unk22 == 0) {
+    if (gMatch->unk21 == 0 && gMatch->unk22 == 0) {
         switch (gGameState[0x2B8]) {
         case 3: mask = 0x10; break;
         case 1: mask = 0x10; break;
         case 2: mask = 0x20; break;
         }
-        if (((MatchState *)gMatch)->unk3E0 & mask) {
+        if (gMatch->unk3E0 & mask) {
             self->runnerBase.vf10(1);
             for (i = 0; i < 3; i++) {
                 if (gAtBat[0x37770 + i] != 0) {
-                    player = ((Game93F00 *)gMatch)->player;
+                    player = ((Game93F00 *)((u8 *)gMatch))->player;
                     edit = player->edit;
                     if (edit != 0) {
                         if (edit->flags & 4) {
@@ -575,7 +575,7 @@ extern "C" void FieldingPracticePanel_UpdateRunners(void *arg0) {
                     self->number[i][1].vf10(0);
                 }
             }
-            Pane_SetY(self->outs, (f32)(((MatchState *)gMatch)->cpuBats != 0 ? 0x61 : 0x4A));
+            Pane_SetY(self->outs, (f32)(gMatch->cpuBats != 0 ? 0x61 : 0x4A));
         }
     }
 }

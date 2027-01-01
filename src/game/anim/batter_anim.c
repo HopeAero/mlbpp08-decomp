@@ -237,7 +237,7 @@ typedef struct Unk1326CC {
     s32 unk50; s32 unk54; s32 unk58; s32 unk5C; s32 unk60; s32 unk64;
 } Unk1326CC;
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -4067,7 +4067,7 @@ static inline s32 isMode_131B14(u8 mode, u16 kind) {
 /* Starts the pose with which the batter watches his long ball go. */
 void BatterAnim_StartHomeRunWatch(Obj_131B14 *self) {
     s32 i;
-    u8 *game = ((MatchState *)gMatch)->batter.who;
+    u8 *game = gMatch->batter.who;
     u8 mode = game[0x51];
     u16 kind = *(u16 *)(game + 0x4C);
     if (mode == 1 && self->mirrored == 0) {
@@ -4117,7 +4117,7 @@ void BatterAnim_EndHomeRunWatch(void) {
 /* Starts what the batter does when his long ball is a home run. */
 void BatterAnim_StartHomeRunJoy(Obj_131B14 *self) {
     s32 i;
-    u8 *game = ((MatchState *)gMatch)->batter.who;
+    u8 *game = gMatch->batter.who;
     u8 mode = game[0x51];
     u16 kind = *(u16 *)(game + 0x4C);
     if (mode == 1 && self->mirrored == 0) {

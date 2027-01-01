@@ -75,7 +75,7 @@ extern const f32 lbl_1_rodata_14D0C;
 extern void Pane_SetPos(void *, void *);
 extern void Pane_SetRoot();
 
-extern u8 *gMatch;
+extern MatchState *gMatch;
 extern void *Pane_Create(void *);
 
 extern u8 lbl_1_bss_BA58[];
@@ -897,7 +897,7 @@ void * SuccessStage_Create(void * self_, void * a_) {
     SuccessStage_Build(self);
     SuccessFaces_Reset((u8 *)self);
     FileList_Load((void *)scenes17900);
-    if (Success_LoadHeroFaces(*(void **)(gMatch + 0x20000 - 0x5F54)) == 1) {
+    if (Success_LoadHeroFaces(*(void **)(((u8 *)gMatch) + 0x20000 - 0x5F54)) == 1) {
         self->x1C6 |= 2;
     }
     return self;
@@ -1305,7 +1305,7 @@ void *SuccessStage_GetDateLayer(void *arg0) {
 /* Gives the layer for a screen that covers the stage. */
 void *SuccessStage_GetScreenLayer(void *arg0) {
     if (SuccessResume_Get() != 0 || SuccessEndMenu_Get() != 0) {
-        return ((MatchState *)gMatch)->unk1A0AC + 0x380;
+        return gMatch->unk1A0AC + 0x380;
     }
     return M2C_FIELD(arg0, void **, 0x54);
 }

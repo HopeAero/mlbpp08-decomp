@@ -20,7 +20,7 @@ extern u32 lbl_1_data_165430[3];
 extern u32 __ptmf_null[4];
 
 extern void *lbl_1_data_165468[];
-extern u8 *gMatch;
+extern MatchState *gMatch;
 static inline void Q6FBA00_set(f32 *p, f32 a, f32 b) {
     p[0] = a;
     p[1] = a;
@@ -39,7 +39,7 @@ static inline void fn_1_6FBB60_release(s32 *slot) {
     }
 }
 
-#define G6F (*(G_6F5828 **)&gMatch)
+#define G6F (*(G_6F5828 **)&((u8 *)gMatch))
 
 #pragma function_align 4
 
@@ -103,7 +103,7 @@ extern "C" void GreatAmericanPark_RunHomeRunShow(V6F6068 *self, s32 arg1) {
 /* Tells whether the home run just hit gets the show of Great American Ball Park (Cincinnati): smoke from its two
    chimneys. */
 s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
-    if (Stadium_IsHomeTeamBatting(arg0) != 0 && ((MatchState *)gMatch)->unkF == 0x15) {
+    if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->unkF == 0x15) {
         return 8;
     }
     return 0;
