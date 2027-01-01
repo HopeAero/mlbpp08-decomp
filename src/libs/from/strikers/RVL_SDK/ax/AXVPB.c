@@ -50,7 +50,7 @@ extern s32 __AXNumVoices;
 
 extern u32 __AXRecDspCycles;
 
-AXPB * __AXPB;
+u32 __AXMaxDspCycles;
 extern AXITD * __AXITD;
 extern AXVPB * __AXVPB;
 extern s32 __AXMaxVoices;
@@ -1409,9 +1409,9 @@ extern s32 __AXNumVoices;
 extern u32 __AXRecDspCycles;
 extern u32 __AXMaxDspCycles;
 
-AXITD * __AXITD;
-AXVPB * __AXVPB;
-s32 __AXMaxVoices;
-s32 __AXNumVoices;
 u32 __AXRecDspCycles;
-u32 __AXMaxDspCycles;
+s32 __AXNumVoices;
+s32 __AXMaxVoices;
+AXVPB * __AXVPB;
+AXITD * __AXITD;
+AXPB * __AXPB;

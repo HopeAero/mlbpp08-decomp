@@ -2512,6 +2512,7 @@ void WPADiClearQueue(WPADCmdQueue* queue) {
 }
 
 u32 lbl_803157C0[10];
+u32 lbl_803157A0[8]; /* nothing uses it: room that the game leaves here */
 u8 _sleepTime;
 u8 _dpdSensitivity;
 u8 _sensorBarPos;

@@ -18,8 +18,8 @@ extern BOOL __OSInNandBoot;
 extern BOOL __OSIsDiag;
 
 
-u32 __OSNextPartitionType;
-volatile u32 DVDLowIntType;
+u32 __OSNextPartitionType = 0;
+volatile BOOL Prepared_8031B220;
 BOOL __OSInReboot;
 extern volatile u32 DVDLowIntType;
 static DVDDiskID lbl_802B6D20 ATTRIBUTE_ALIGN(32);
@@ -1194,4 +1194,4 @@ void __OSBootDol(u32 doloffset, u32 restartCode, char* const argv[]) {
     __OSBootDolSimple(0xffffffff, restartCode, saveStart, saveEnd, FALSE, argvlen, argvToPass);
 }
 
-volatile BOOL Prepared_8031B220;
+volatile u32 DVDLowIntType;

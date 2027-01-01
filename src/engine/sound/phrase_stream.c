@@ -383,7 +383,7 @@ extern char gSoundDirAlt[];
 
 extern char gSoundDir[0xC0];
 extern char gSoundDirAlt[0xC0];
-static struct VoiceSlot {
+extern struct VoiceSlot {
     void *ptr;
     s32 count;
 } lbl_8029BF80[4];

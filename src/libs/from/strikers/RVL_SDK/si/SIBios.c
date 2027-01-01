@@ -20,7 +20,6 @@ static u32 Type[SI_MAX_CHAN] = {
 static OSTime TypeTime[SI_MAX_CHAN];
 static OSTime XferTime[SI_MAX_CHAN];
 
-u32 lbl_802B6C00[4];
 static SITypeAndStatusCallback TypeCallback[SI_MAX_CHAN][4];
 static OSInterruptHandler RDSTHandler[4];
 static BOOL InputBufferValid[SI_MAX_CHAN];

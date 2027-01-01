@@ -11,6 +11,7 @@ engine/2d/picture_anim.c
 engine/2d/picture_anim_2.c
 engine/2d/picture_group.c
 engine/2d/picture_init.c
+engine/2d/quad.c
 engine/2d/quad_init.c
 engine/2d/sprite.c
 engine/2d/sprite_init.c
@@ -31,6 +32,7 @@ engine/gfx/home_menu_files.c
 engine/gfx/mesh_piece.c
 engine/gfx/movie.c
 engine/gfx/nand_file.c
+engine/gfx/polygon_list.c
 engine/gfx/polygon_list_init.c
 engine/gfx/random.c
 engine/gfx/render_state.c
@@ -61,6 +63,7 @@ engine/model/texture_source_init.c
 engine/model/texture_table.c
 engine/model/texture_table_init.c
 engine/movie/thp_player.c
+engine/scene/node.c
 engine/scene/node3d_2.c
 engine/scene/node3d_init.c
 engine/scene/node_2.c
@@ -70,10 +73,12 @@ engine/scene/node_5.c
 engine/scene/node_6.c
 engine/scene/node_init.c
 engine/sound/kss_stream.c
+engine/sound/phrase_stream.c
 engine/sound/sound_engine.c
 engine/sound/sound_load.c
 engine/sound/sound_sequence.c
 engine/sound/sound_voice.c
+engine/sound/sound_work.c
 engine/system/boot_screen_task.c
 engine/system/exit.c
 engine/system/frame_heap.c
@@ -782,6 +787,10 @@ libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_copysign.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_frexp.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_ldexp.c
 libs/MSL_C/MSL_Common_Embedded/Math/Double_precision/s_tan.c
+libs/MSL_C/buffer_io.c
+libs/MSL_C/file_io.c
+libs/MSL_C/mbstring.c
+libs/MSL_C/mem.c
 libs/MSL_C/rand.c
 libs/MetroTRK/custconn/CircleBuffer.c
 libs/MetroTRK/custconn/cc_gdev.c
@@ -815,6 +824,7 @@ libs/RVLFaceLib/RFL_MakeRandomFace.c
 libs/RVLFaceLib/RFL_MakeTex.c
 libs/RVLFaceLib/RFL_MiddleDatabase.c
 libs/RVLFaceLib/RFL_Model.c
+libs/RVLFaceLib/RFL_NANDAccess.c
 libs/RVLFaceLib/RFL_NANDLoader.c
 libs/RVLFaceLib/RFL_System.c
 libs/RVL_SDK/NdevExi2AD/DebuggerDriver.c
@@ -822,8 +832,11 @@ libs/RVL_SDK/NdevExi2AD/exi2.c
 libs/RVL_SDK/ai/ai.c
 libs/RVL_SDK/arc/arc.c
 libs/RVL_SDK/ax/AX.c
+libs/RVL_SDK/ax/AXAux.c
 libs/RVL_SDK/ax/AXCL.c
+libs/RVL_SDK/ax/AXOut.c
 libs/RVL_SDK/ax/AXProf.c
+libs/RVL_SDK/ax/AXSPB.c
 libs/RVL_SDK/axfx/AXFXChorus.c
 libs/RVL_SDK/axfx/AXFXChorusExp.c
 libs/RVL_SDK/axfx/AXFXDelay.c
@@ -841,6 +854,7 @@ libs/RVL_SDK/bte/bta_sys_conn.c
 libs/RVL_SDK/bte/bta_sys_main.c
 libs/RVL_SDK/bte/bte_hcisu.c
 libs/RVL_SDK/bte/bte_init.c
+libs/RVL_SDK/bte/bte_logmsg.c
 libs/RVL_SDK/bte/bte_main.c
 libs/RVL_SDK/bte/btm_acl.c
 libs/RVL_SDK/bte/btm_dev.c
@@ -861,6 +875,7 @@ libs/RVL_SDK/bte/gki_buffer.c
 libs/RVL_SDK/bte/gki_ppc.c
 libs/RVL_SDK/bte/gki_time.c
 libs/RVL_SDK/bte/hcicmds.c
+libs/RVL_SDK/bte/hcisu_h2.c
 libs/RVL_SDK/bte/hidd_api.c
 libs/RVL_SDK/bte/hidd_conn.c
 libs/RVL_SDK/bte/hidd_mgmt.c
@@ -892,6 +907,7 @@ libs/RVL_SDK/bte/utl.c
 libs/RVL_SDK/bte/uusb_ppc.c
 libs/RVL_SDK/bte/wbt_ext.c
 libs/RVL_SDK/db/db.c
+libs/RVL_SDK/dsp/dsp.c
 libs/RVL_SDK/dsp/dsp_debug.c
 libs/RVL_SDK/dvd/dvdDeviceError.c
 libs/RVL_SDK/dvd/dvd_broadway.c
@@ -908,6 +924,7 @@ libs/RVL_SDK/exi/EXIUart.c
 libs/RVL_SDK/fs/fs.c
 libs/RVL_SDK/gx/GXAttr.c
 libs/RVL_SDK/gx/GXBump.c
+libs/RVL_SDK/gx/GXDisplayList.c
 libs/RVL_SDK/gx/GXFifo.c
 libs/RVL_SDK/gx/GXFrameBuf.c
 libs/RVL_SDK/gx/GXInit.c
@@ -936,6 +953,8 @@ libs/RVL_SDK/os/OSAlloc.c
 libs/RVL_SDK/os/OSAudioSystem.c
 libs/RVL_SDK/os/OSCache.c
 libs/RVL_SDK/os/OSContext.c
+libs/RVL_SDK/os/OSError.c
+libs/RVL_SDK/os/OSExec.c
 libs/RVL_SDK/os/OSFatal.c
 libs/RVL_SDK/os/OSFont.c
 libs/RVL_SDK/os/OSInterrupt.c
@@ -966,6 +985,7 @@ libs/RVL_SDK/usb/usb.c
 libs/RVL_SDK/vi/i2c.c
 libs/RVL_SDK/vi/vi3in1.c
 libs/RVL_SDK/wenc/wenc.c
+libs/RVL_SDK/wpad/WPAD.c
 libs/RVL_SDK/wpad/WPADEncrypt.c
 libs/RVL_SDK/wpad/WPADHIDParser.c
 libs/RVL_SDK/wpad/WPADMem.c
@@ -976,6 +996,7 @@ libs/Runtime/Src/Gecko_ExceptionPPC.cp
 libs/Runtime/Src/__va_arg.c
 libs/Runtime/ptmf.c
 libs/THP/THPAudioDecode.c
+libs/THP/THPRead.c
 libs/THP/THPVideoDecode.c
 libs/THP/THPVideoDecode_2.c
 libs/THP/THPVideoDecode_3.c
@@ -985,8 +1006,10 @@ libs/from/cf/PowerPC_EABI_Support/src/Runtime/runtime.c
 libs/from/cf/RVL_SDK/ax/AXAlloc.c
 libs/from/cf/RVL_SDK/dsp/dsp_task.c
 libs/from/cf/RVL_SDK/dvd/dvdFatal.c
+libs/from/cf/RVL_SDK/enc/encunicode.c
 libs/from/cf/RVL_SDK/gx/GXTransform.c
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMAxSound.cpp
+libs/from/cf/RVL_SDK/hbm/homebutton/HBMBase.cpp
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMCommon.cpp
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMController.cpp
 libs/from/cf/RVL_SDK/hbm/homebutton/HBMGUIManager.cpp
@@ -1015,9 +1038,11 @@ libs/from/cf/RVL_SDK/hbm/sound/synmix.cpp
 libs/from/cf/RVL_SDK/hbm/sound/synpitch.cpp
 libs/from/cf/RVL_SDK/hbm/sound/synsample.cpp
 libs/from/cf/RVL_SDK/hbm/sound/synvoice.cpp
+libs/from/cf/RVL_SDK/kpad/KPAD.c
 libs/from/cf/RVL_SDK/mtx/mtx.c
 libs/from/cf/RVL_SDK/nand/NANDCore.c
 libs/from/cf/RVL_SDK/os/OSAlarm.c
+libs/from/cf/RVL_SDK/os/OSPlayRecord.c
 libs/from/cf/RVL_SDK/os/OSReset.c
 libs/from/cf/RVL_SDK/os/OSStateTM.c
 libs/from/cf/RVL_SDK/os/__ppc_eabi_init.cpp
@@ -1025,17 +1050,22 @@ libs/from/cf/RVL_SDK/os/__start.c
 libs/from/cf/Runtime/src/__mem.c
 libs/from/cf/lib/nw4r/ut/ut_list.cpp
 libs/from/ipl/RVL_SDK/dvd/dvd.c
+libs/from/ipl/RVL_SDK/enc/encunicode.c
 libs/from/ipl/RVL_SDK/os/OS.c
 libs/from/ipl/RVL_SDK/vi/vi.c
 libs/from/mp8/RVL_SDK/wpad/WPADMem.c
 libs/from/mp8/dolphin/gx/GXTexture.c
+libs/from/news/RVL_SDK/tpl/TPL.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem.c
 libs/from/rumble/RVL_SDK/wpad/WPADMem2.c
+libs/from/strikers/RVL_SDK/ax/AXVPB.c
 libs/from/strikers/RVL_SDK/axfx/AXFXReverbHi.c
 libs/from/strikers/RVL_SDK/gx/GXGeometry.c
 libs/from/strikers/RVL_SDK/nand/NANDCheck.c
 libs/from/strikers/RVL_SDK/os/OSArena.c
+libs/from/strikers/RVL_SDK/si/SIBios.c
 libs/from/wiiplay/RVL_SDK/ax/AXAux.c
+libs/from/wiiplay/RVL_SDK/dsp/dsp.c
 libs/from/wiiplay/RVL_SDK/mem/mem_list.c
 libs/from/xeno/MSL_C/MSL_Common/alloc.c
 libs/from/xeno/RVL_SDK/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp

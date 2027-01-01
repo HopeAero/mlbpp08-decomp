@@ -45,7 +45,24 @@ static void SPEC0_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 static void SPEC1_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 static void SPEC2_MakeStatus(s32 chan, PADStatus *status, u32 data[2]);
 
+extern u32 __PADSpec;
+extern u32 PADUnk803869a4;
+extern u32 PADUnk803869a8;
+extern u32 PADUnk803869ac;
+extern u32 PADUnk803869b0;
+extern u32 PADUnk803869b4;
+extern u32 PADResetBits;
+extern u32 PADEnabledBits;
+u32 PADInitialized;
+u32 PADEnabledBits;
+u32 PADResetBits;
+u32 PADUnk803869b4;
+u32 PADUnk803869b0;
+u32 PADUnk803869ac;
+u32 PADUnk803869a8;
+u32 PADUnk803869a4;
 u32 __PADSpec;
+static void (*PAD_SamplingCallback)(void) = NULL;
 // From rvl/si/siBios.c
 extern u32 __PADFixBits;
 static void (*PAD_MakeStatus)(s32, PADStatus*, u32[2]) = SPEC2_MakeStatus;
@@ -62,15 +79,6 @@ static PADStatus PAD_AltStatus[4];
 
 extern OSResetFunctionInfo PAD_ResetFunctionInfo;
 
-static void (*PAD_SamplingCallback)(void);
-u32 PADInitialized;
-u32 PADEnabledBits;
-u32 PADResetBits;
-u32 PADUnk803869b4;
-u32 PADUnk803869b0;
-u32 PADUnk803869ac;
-u32 PADUnk803869a8;
-u32 PADUnk803869a4;
 
 
 void PAD_UpdateOrigin(s32 chan) {
@@ -682,8 +690,7 @@ int __PADDisableRecalibration(int disable);
 OSResetFunctionInfo PAD_ResetFunctionInfo = { (void *)PAD_OnReset, 127, 0, 0 };
 char lbl_8031A6A8[2] = "A";
 char lbl_8031A6AC[2] = "B";
-u32 lbl_802BD160[24];
-u32 __PADSpec;
+
 extern u32 PADUnk803869a4;
 extern u32 PADUnk803869a8;
 extern u32 PADUnk803869ac;
@@ -692,4 +699,4 @@ extern u32 PADUnk803869b4;
 extern u32 PADResetBits;
 extern u32 PADEnabledBits;
 extern u32 PADInitialized;
-u32 lbl_8031B4D4;
+u32 lbl_802BD190[12]; /* nothing uses it: room that the game leaves here */

@@ -2563,7 +2563,7 @@ void __MIXRmtResetChannel(u32 index) {
 #pragma pop
 
 
-u32 lbl_8031B690[2];
+u32 __DSP_init_flag[2];
 MIXRmtChannel * lbl_8031B688;
 u32 lbl_8031B684;
 u32 lbl_8031B680;

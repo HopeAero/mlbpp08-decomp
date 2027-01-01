@@ -1002,11 +1002,11 @@ static inline Blk8002B2C8 &head8002B2C8(void) {
 #pragma cplusplus reset
 #pragma pop
 
-u32 lbl_8031ACF8;
-u32 gSoundWorkUsed;
-u32 gSoundWorkSize;
-s32 gSoundWorkBase;
-s32 gSoundReadBuffer;
-s32 gSoundWaveMemory;
-u32 lbl_8031AD10;
 s32 gSoundHeapMemory;
+u32 lbl_8031AD10;
+s32 gSoundWaveMemory;
+s32 gSoundReadBuffer;
+s32 gSoundWorkBase;
+u32 gSoundWorkSize;
+u32 gSoundWorkUsed;
+u32 lbl_8031ACF8;

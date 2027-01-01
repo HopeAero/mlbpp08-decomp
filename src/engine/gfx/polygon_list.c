@@ -142,7 +142,6 @@ void Polygon_SetCorners(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4) 
 
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_NormalizeSelf(f32 *);
-extern const f32 lbl_8031BF00;
 #pragma fp_contract off
 void Polygon_CalcNormal(f32 *arg0) {
     f32 b[4] __attribute__((aligned(16)));
@@ -174,7 +173,7 @@ void Polygon_CalcNormal(f32 *arg0) {
     arg0[22] = arg0[34];
     arg0[23] = 0.0f;
     arg0[27] = 0.0f;
-    arg0[31] = lbl_8031BF00;
+    arg0[31] = -1.0f;
     arg0[35] = 1.0f;
 }
 #pragma fp_contract on

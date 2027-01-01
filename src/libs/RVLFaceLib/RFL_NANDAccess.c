@@ -1136,5 +1136,5 @@ const char * scFileNames[2] = { (char *)&lbl_802140F8, (char *)&lbl_8021411C };
 const char * scFirstDirectory = (char *)&lbl_80214140;
 const char * scSecondDirectory = (char *)&lbl_80214150;
 const f32 lbl_8031C110[2] = { 0.58203125f, 0.0f };
-const u8 scFileAttributes[RFLiFileType_Max];
 const u32 lbl_8031CAC8[2];
+const u8 scFileAttributes[RFLiFileType_Max];

@@ -3,7 +3,7 @@
 
 extern const char* __DSPVersion;
 
-static BOOL __DSP_init_flag = FALSE;
+extern BOOL __DSP_init_flag;
 
 BOOL DSPCheckMailToDSP(void);
 

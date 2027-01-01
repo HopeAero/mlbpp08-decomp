@@ -1,7 +1,6 @@
 #include "cctype"
 #include "file_struct.h"
 
-#pragma exceptions on
 
 int fflush(FILE*);
 void free(void*);
