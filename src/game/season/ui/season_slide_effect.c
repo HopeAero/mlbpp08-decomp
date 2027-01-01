@@ -7,8 +7,8 @@ __declspec(section ".rodata") f32 lbl_1_rodata_3C664 = 2.0f;
 __declspec(section ".rodata") f32 lbl_1_rodata_3C668 = 0.0f;
 __declspec(section ".rodata") f32 lbl_1_rodata_3C66C = 1.0f;
 __declspec(section ".rodata") f32 lbl_1_rodata_3C670 = 40.0f;
-extern f32 lbl_1_bss_1ED80[4];
-extern u8 lbl_1_bss_1ED90[16];
+f32 lbl_1_bss_1ED90[4];
+f32 lbl_1_bss_1ED80[4];
 void Math_SetPoint(void *, f32, f32);
 
 void SeasonSlideEffect_InitStatics(void) {

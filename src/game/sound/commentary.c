@@ -58,7 +58,6 @@ extern s32 Commentary_IsBottomHalf(void);
 extern f32 fn_1_18949C(void);
 extern f32 fn_1_18948C(void);
 extern void *gField;
-extern f32 lbl_1_rodata_132B0;
 extern void Vec_Subtract(void *, void *, void *);
 extern void Vec_Cross(f32 *, void *, void *);
 s32 fn_1_18CE34(void);
@@ -1683,12 +1682,11 @@ extern f32 fn_1_18AC10(void);
 s32 fn_1_18A72C(void) { return (((MatchState *)gMatch)->unk3 ^ ((MatchState *)gMatch)->bottom) ^ 1; }
 
 s32 fn_1_18A748(void *arg0) {
-    extern f32 lbl_1_rodata_132B0;
     s32 r = 0;
     if (Commentary_GetChaserNumber() != 0) {
         r = fn_1_1893DC(arg0, -fn_1_189A8C((int)Commentary_GetChaserNumber()), -fn_1_189AF0((int)Commentary_GetChaserNumber()),
                         fn_1_18948C() - fn_1_189A8C((int)Commentary_GetChaserNumber()),
-                        fn_1_18949C() - fn_1_189AF0((int)Commentary_GetChaserNumber())) < lbl_1_rodata_132B0;
+                        fn_1_18949C() - fn_1_189AF0((int)Commentary_GetChaserNumber())) < originCoord[0];
     }
     return r;
 }
@@ -1769,12 +1767,11 @@ f32 fn_1_18AB1C(u8 arg0) { return ((MatchState *)gMatch)->path[arg0].z; }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 s32 fn_1_18AB34(void *arg0) {
-    extern f32 lbl_1_rodata_132B0;
     s32 r = 0;
     if (Commentary_GetChaserNumber() != 0) {
         r = fn_1_1893DC(arg0, -fn_1_189A8C((int)Commentary_GetChaserNumber()), -fn_1_189AF0((int)Commentary_GetChaserNumber()),
                         Commentary_GetLandingX() - fn_1_189A8C((int)Commentary_GetChaserNumber()),
-                        fn_1_18AC10() - fn_1_189AF0((int)Commentary_GetChaserNumber())) > lbl_1_rodata_132B0;
+                        fn_1_18AC10() - fn_1_189AF0((int)Commentary_GetChaserNumber())) > originCoord[0];
     }
     return r;
 }
@@ -1994,15 +1991,14 @@ f32 fn_1_18B49C(void) {
 }
 
 s32 fn_1_18B538(void *arg0, f32 x1, f32 y1, f32 x2, f32 y2) {
-    extern f32 lbl_1_rodata_132B0;
     s32 r = 0;
-    if (fn_1_1893DC(arg0, -x1, -y1, fn_1_18948C() - x1, fn_1_18949C() - y1) < lbl_1_rodata_132B0
-        && fn_1_1893DC(arg0, -x2, -y2, fn_1_18948C() - x2, fn_1_18949C() - y2) < lbl_1_rodata_132B0) {
+    if (fn_1_1893DC(arg0, -x1, -y1, fn_1_18948C() - x1, fn_1_18949C() - y1) < originCoord[0]
+        && fn_1_1893DC(arg0, -x2, -y2, fn_1_18948C() - x2, fn_1_18949C() - y2) < originCoord[0]) {
         f32 dx1 = fn_1_18948C() - x1;
         f32 dy1 = fn_1_18949C() - y1;
         f32 dx2 = fn_1_18948C() - x2;
         f32 dy2 = fn_1_18949C() - y2;
-        if (fn_1_1893DC(arg0, dx1, dy1, dx2, dy2) < lbl_1_rodata_132B0) {
+        if (fn_1_1893DC(arg0, dx1, dy1, dx2, dy2) < originCoord[0]) {
             r = 1;
         }
     }
@@ -2011,7 +2007,6 @@ s32 fn_1_18B538(void *arg0, f32 x1, f32 y1, f32 x2, f32 y2) {
 
 s32 fn_1_18B680(u8 *arg0) {
     s32 fn_1_1953DC(u8 *, s32);
-    extern f32 lbl_1_rodata_132B0;
     f32 t;
     f32 x1;
     f32 y1;
@@ -2042,7 +2037,7 @@ s32 fn_1_18B680(u8 *arg0) {
         } else if (fn_1_1953DC(arg0, 0xB8) == 0) {
             if (fn_1_1893DC(arg0, -fn_1_189A8C((int)Commentary_GetChaserNumber()), -fn_1_189AF0((int)Commentary_GetChaserNumber()),
                             fn_1_18948C() - fn_1_189A8C((int)Commentary_GetChaserNumber()),
-                            fn_1_18949C() - fn_1_189AF0((int)Commentary_GetChaserNumber())) < lbl_1_rodata_132B0) {
+                            fn_1_18949C() - fn_1_189AF0((int)Commentary_GetChaserNumber())) < originCoord[0]) {
                 ret = 1;
             }
         }
@@ -2054,8 +2049,6 @@ s32 fn_1_18B680(u8 *arg0) {
 s32 fn_1_18B9B8(void *arg0) {
     s32 fn_1_1953DC(u8 *, s32);
     s32 fn_1_195460(u8 *, s32);
-    extern f32 lbl_1_rodata_132B0;
-    const f32 *consts = &lbl_1_rodata_132B0;
     f32 t;
     f32 x1;
     f32 y1;
@@ -2067,13 +2060,13 @@ s32 fn_1_18B9B8(void *arg0) {
         ret = 0;
     } else if (fn_1_1953DC(arg0, 0xB2) != 0) {
         if (ret == 0 && fn_1_1953DC(arg0, 0xBD) == 0 && fn_1_195460(arg0, 0x266) == 0) {
-            t = consts[4] * (fn_1_189A8C(3) + fn_1_189AF0(3));
+            t = 0.5f * (fn_1_189A8C(3) + fn_1_189AF0(3));
             x1 = fn_1_189A8C(3) - t;
-            t = consts[4] * (fn_1_189A8C(3) + fn_1_189AF0(3));
+            t = 0.5f * (fn_1_189A8C(3) + fn_1_189AF0(3));
             y1 = fn_1_189AF0(3) - t;
-            t = consts[4] * (fn_1_189A8C(5) - fn_1_189AF0(5));
+            t = 0.5f * (fn_1_189A8C(5) - fn_1_189AF0(5));
             x2 = fn_1_189A8C(5) - t;
-            t = consts[4] * (-fn_1_189A8C(5) + fn_1_189AF0(5));
+            t = 0.5f * (-fn_1_189A8C(5) + fn_1_189AF0(5));
             y2 = fn_1_189AF0(5) - t;
             if (fn_1_18B538(arg0, fn_1_189A8C(3), fn_1_189AF0(3), x1, y1) != 0) {
                 ret = 1;
@@ -2086,8 +2079,8 @@ s32 fn_1_18B9B8(void *arg0) {
             } else if (fn_1_18B538(arg0, fn_1_189A8C(6), fn_1_189AF0(6), fn_1_189A8C(5), fn_1_189AF0(5)) != 0) {
                 ret = 10;
             }
-            if (ret != 0 && ((f32 (*)(void *))fn_1_18B49C)(arg0) <= consts[5]) {
-                if (Commentary_GetBallHeight() >= consts[10]) {
+            if (ret != 0 && ((f32 (*)(void *))fn_1_18B49C)(arg0) <= 3.0f) {
+                if (Commentary_GetBallHeight() >= lbl_1_rodata_132D8[0]) {
                     switch ((u32)Commentary_GetChaserNumber()) {
                     case 1:
                         ret = 14;

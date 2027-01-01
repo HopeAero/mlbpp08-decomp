@@ -49,15 +49,15 @@ extern s32 gSuccessFreePitchers;
 extern s32 gSuccessFreeBatters;
 extern void fn_80010CB8(void *, s32);
 extern void *PadManager_GetMergedPad(void *, s32);
-extern struct Unk12 lbl_1_data_5F834;
-extern struct Unk12 lbl_1_data_5F81C;
-extern u32 lbl_1_data_5F810[12];
+extern u32 lbl_1_data_5F834[3];
+extern u32 lbl_1_data_5F81C[3];
+extern u32 lbl_1_data_5F810[3];
 extern void BlinkPicture_Hide(void *);
 extern void *BlinkPicture_New(void *, void *, s32, s32, s32, s32, s32, f32, f32);
-extern struct Unk12 lbl_1_data_5F7D0;
-extern struct Unk12 lbl_1_data_5F7C4;
-extern struct Unk12 lbl_1_data_5F7B8;
-extern struct Unk12 lbl_1_data_5F7AC;
+extern u32 lbl_1_data_5F7D0[3];
+extern u32 lbl_1_data_5F7C4[3];
+extern u32 lbl_1_data_5F7B8[3];
+extern u32 lbl_1_data_5F7AC[3];
 struct Unk12;
 extern u32 SuccessMate_IsUsed(void *);
 extern u8 lbl_1_bss_BA58[];
@@ -526,12 +526,12 @@ extern "C" void SuccessStart_Build(u8 *arg0) {
         ((V *)&p->x8A0[1])->v10(1);
         ((V *)&p->x8A0[2])->v10(1);
         SuccessStart_ShowMark((u8 *)p->xCA0);
-        s = lbl_1_data_5F7AC;
+        s = *(struct Unk12 *)lbl_1_data_5F7AC;
         SuccessStart_SetStep((u8 *)p, &s);
     } else {
         struct Unk12 s;
         Sound_Post(0x3C31);
-        s = lbl_1_data_5F7B8;
+        s = *(struct Unk12 *)lbl_1_data_5F7B8;
         SuccessStart_SetStep((u8 *)p, &s);
     }
 }
@@ -551,14 +551,17 @@ void SuccessStart_Build(u8 *);
 void SuccessStart_StepDrawFreePlaces(u8 *);
 void SuccessStart_StepIntro(u8 *);
 /* the movie of the title: name, extension, device and how to read it */
-static char sMovieName[] = "pawameja3";
-static char *sMovie = sMovieName;
-static char sMovieExt[] = ".dat";
-static char *sExt[2] = { sMovieExt, 0 };
-static char sDevice[] = "pm3usma";
-static char *sDev = sDevice;
-static s32 sCard[9] = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, 0, 0, 0 };
-static s32 sTitleFiles[2] = { 0xBDB, 0 };
+#pragma cplusplus on
+static const char *sMovie = "pawameja3";
+static const char *sExt = ".dat";
+static const char *sDev = "pm3usma";
+struct MovieCard {
+    u32 settings[6];
+    const char *movie, *device, *extension;
+};
+static MovieCard sCard = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, sMovie, sDev, sExt };
+#pragma cplusplus reset
+s32 lbl_1_data_5F730[2] = { 0xBDB, 0 };
 static u32 sDigits5F738[10] = {
     0x400D2240, 0x400D2288, 0x400D22D0, 0x400D2318, 0x400D2360, 0x400D23A8,
     0x400D23F0, 0x400D2438, 0x400D2480, 0x400D24C8,
@@ -567,12 +570,13 @@ static u32 sDigits5F760[10] = {
     0x400D2558, 0x400D25A0, 0x400D25E8, 0x400D2630, 0x400D2678, 0x400D26C0,
     0x400D2708, 0x400D2750, 0x400D2798, 0x400D27E0,
 };
-static u32 sStates5F788[21] = {
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_LoadFiles, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepWaitFiles,
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_Build, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces,
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_StepIntro, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces,
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces,
-};
+u32 lbl_1_data_5F788[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_LoadFiles };
+u32 lbl_1_data_5F794[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepWaitFiles };
+u32 lbl_1_data_5F7A0[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_Build };
+u32 lbl_1_data_5F7AC[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces };
+u32 lbl_1_data_5F7B8[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepIntro };
+u32 lbl_1_data_5F7C4[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces };
+u32 lbl_1_data_5F7D0[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces };
 #pragma cplusplus on
 /* Brings in the title piece by piece; a button skips it. */
 extern "C" void SuccessStart_StepIntro(u8 *arg0) {
@@ -651,7 +655,7 @@ extern "C" void SuccessStart_StepIntro(u8 *arg0) {
             ((V *)&p->x8A0[1])->v10(1);
             ((V *)&p->x8A0[2])->v10(1);
             SuccessStart_ShowMark((u8 *)p->xCA0);
-            s = lbl_1_data_5F7C4;
+            s = *(struct Unk12 *)lbl_1_data_5F7C4;
             SuccessStart_SetStep((u8 *)p, &s);
         }
         break;
@@ -669,7 +673,7 @@ extern "C" void SuccessStart_StepIntro(u8 *arg0) {
             ((V *)&p->x8A0[1])->v10(1);
             ((V *)&p->x8A0[2])->v10(1);
             SuccessStart_ShowMark((u8 *)p->xCA0);
-            s = lbl_1_data_5F7D0;
+            s = *(struct Unk12 *)lbl_1_data_5F7D0;
             SuccessStart_SetStep((u8 *)p, &s);
         }
         break;
@@ -828,7 +832,7 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
                 } else {
                     Popup_Open(Popup_Get(), 0x5D, 0, 0, 1);
                 }
-                s = lbl_1_data_5F81C;
+                s = *(struct Unk12 *)lbl_1_data_5F81C;
                 SuccessStart_SetStep((u8 *)p, &s);
             }
             return;
@@ -868,13 +872,13 @@ extern "C" void SuccessStart_StepMenu(u8 *arg0) {
 
 /* Waits for the notice that there is no room to be closed. */
 void SuccessStart_StepWaitNotice(u8 *arg0) {
-    extern struct Unk12 lbl_1_data_5F828;
+    extern u32 lbl_1_data_5F828[3];
     extern u8 *gMatch;
     s32 fn_1_B8908(void);
     struct Unk12 s;
     Popup_Get();
     if (fn_1_B8908() == 0 && SavePort_IsBusy(*(void **)(*(u8 **)(gMatch + 0x20000 - 0x5F54) + 0x9F8)) == 0) {
-        s = lbl_1_data_5F828;
+        s = *(struct Unk12 *)lbl_1_data_5F828;
         SuccessStart_SetStep(arg0, &s);
     }
 }
@@ -911,7 +915,7 @@ extern "C" void SuccessStart_StepCheckSave(u8 *arg0) {
                 BlinkPicture_Hide(p->xCA4);
                 p->xEC4 = SuccessResume_Open(p, ((MatchState *)gMatch)->unk1A0AC + 0x380);
                 SuccessResume_SetQuestion(p->xEC4, 2);
-                s = lbl_1_data_5F834;
+                s = *(struct Unk12 *)lbl_1_data_5F834;
                 SuccessStart_SetStep((u8 *)p, &s);
             }
         } else {
@@ -933,10 +937,10 @@ void SuccessStart_StepAnswerResume(u8 *arg0);
 void SuccessStart_StepResume(void *arg0);
 void SuccessStart_StepEraseSave(u8 *arg0);
 }
-u32 lbl_1_data_5F810[12] = {
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_StepCheckSave, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepWaitNotice,
-    0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces, 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepAnswerResume,
-};
+u32 lbl_1_data_5F810[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepCheckSave };
+u32 lbl_1_data_5F81C[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepWaitNotice };
+u32 lbl_1_data_5F828[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepDrawFreePlaces };
+u32 lbl_1_data_5F834[3] = { 0x0, 0xFFFFFFFF, (u32)SuccessStart_StepAnswerResume };
 static u32 sState5F840[3] = {
     0x0, 0xFFFFFFFF, (u32)SuccessStart_StepResume,
 };

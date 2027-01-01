@@ -279,12 +279,12 @@ void LifeFacePicker_Build(void *arg0) {
 }
 
 #pragma cplusplus on
+s32 lbl_1_data_13B2A8 = FILE_mylife_opening_family_wifef;
+s32 lbl_1_data_13B2B0[4] = { FILE_env_common, FILE_env_menu_common, lbl_1_data_13B2A8 };
+static s32 facePictures[6] = { 0x400002EC, 0x40000334, 0x4000037C, 0x400003C4, 0x4000040C, 0x40000454 };
+s32 lbl_1_data_13B2D8 = 0x40000280;
+static s32 facePoints[2] = { 0x40000050, 0x40000054 };
 extern "C" void LifeFacePicker_BuildFaces(void *arg0) {
-    /* The file's data from lbl_1_data_13B2A8 on, defined here so it is addressed from one base. The
-       other functions of the file still name the same words as externs. */
-    static s32 id[6] = { FILE_mylife_opening_family_wifef, 0, 0x1F, 0x647, 0, 0 };
-    static s32 anims[8] = { 0x400002EC, 0x40000334, 0x4000037C, 0x400003C4, 0x4000040C, 0x40000454, 0x40000280, 0 };
-    static s32 ends[2] = { 0x40000050, 0x40000054 };
     struct Slot { f32 v[4]; };
     struct Sprite { u8 data[0x100]; };
     struct Obj { u8 pad0[0xE0]; Slot slots[6]; u8 pad140[0x110]; Sprite sprites[6]; };
@@ -297,8 +297,8 @@ extern "C" void LifeFacePicker_BuildFaces(void *arg0) {
     Math_ClearVec4(start);
     Math_ClearVec4(end);
     Math_ClearVec4(step);
-    Layout_LoadPoint(end, id[0], ends[0]);
-    Layout_LoadPoint(step, id[0], ends[1]);
+    Layout_LoadPoint(end, lbl_1_data_13B2A8, facePoints[0]);
+    Layout_LoadPoint(step, lbl_1_data_13B2A8, facePoints[1]);
     pos[0] = step[0] - end[0];
     Math_CopyVec4_F118(start, end);
     for (u8 i = 0; i < 6; i++) {
@@ -308,7 +308,7 @@ extern "C" void LifeFacePicker_BuildFaces(void *arg0) {
     for (u8 j = 0; j < 6; j++) {
         Pane_SetRoot(&self->sprites[j], 0);
         Screen_AttachNode(&self->sprites[j], self);
-        Picture_Load(&self->sprites[j], id[0], anims[j]);
+        Picture_Load(&self->sprites[j], lbl_1_data_13B2A8, facePictures[j]);
         Pane_SetPos(&self->sprites[j], &self->slots[j]);
         ((VObj47F254 *)&self->sprites[j])->vf10(1);
     }

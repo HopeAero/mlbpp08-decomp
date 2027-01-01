@@ -448,9 +448,11 @@ extern "C" void TableCellList_RemoveFirst(void *arg0) {
 
 void TableCellList_GetFirst(void *arg0, void *arg1) { TableCellList_InitPlace((int *)arg0, *(int *)((char *)arg1 + 0xc)); }
 
-void TableCellList_GetEnd(void *arg0, void *arg1) { TableCellList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
 
 void TableCellList_InitPlace(int* arg0, int arg1) { *arg0 = arg1; }
+#pragma dont_inline on
+void TableCellList_GetEnd(void *arg0, void *arg1) { TableCellList_InitPlace((int *)arg0, (int)((char *)arg1 + 4)); }
+#pragma dont_inline reset
 
 int TableCellList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
@@ -1039,7 +1041,6 @@ struct Obj1A5FE0 {
 };
 extern "C" {
 extern s32 lbl_1_bss_92F8[];
-extern const f32 lbl_1_rodata_140D8[];
 }
 extern "C" u8 PlayerRowList_GetAt(void *);
 extern "C" {
@@ -1276,7 +1277,7 @@ extern "C" s32 PitchResult_UpdateScroll(void *arg0) {
 extern "C" void PitchResult_ScrollUp(void *arg0) {
     Obj1A5FE0 *o = (Obj1A5FE0 *)arg0;
     o->sub.vf28();
-    o->sub.vf10(8, lbl_1_rodata_140D8[0], lbl_1_bss_92F8[0]);
+    o->sub.vf10(8, 0.0f, lbl_1_bss_92F8[0]);
     o->sub.vf18(o->buf);
     o->unk3124--;
     ScrollBar_SetPosition(o->unk301C, o->unk3124 + 8, 0);
@@ -1285,7 +1286,7 @@ extern "C" void PitchResult_ScrollUp(void *arg0) {
 extern "C" void PitchResult_ScrollDown(void *arg0) {
     Obj1A5FE0 *o = (Obj1A5FE0 *)arg0;
     o->sub.vf28();
-    o->sub.vf10(8, lbl_1_rodata_140D8[0], -lbl_1_bss_92F8[0]);
+    o->sub.vf10(8, 0.0f, -lbl_1_bss_92F8[0]);
     o->sub.vf18(o->buf);
     o->unk3124++;
     ScrollBar_SetPosition(o->unk301C, o->unk3124 + 8, 0);
@@ -1561,7 +1562,6 @@ extern void fn_1_14344(void);
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);
 extern void Pane_UpdateMatrix(void *);
-const f32 lbl_1_rodata_14120[4] = { 10.0f, 160.0f, 108.0f, 412.0f };
 void *lbl_1_data_3F9B8[56] = {
     0, 0, (void *)ProfileMatchSave_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)ProfileMatchSave_Release, (void *)ProfileMatchSave_Init, (void *)Screen_AreFilesReady, (void *)fn_1_230268,
@@ -1604,7 +1604,9 @@ u32 lbl_1_data_3FB70[11] = { FILE_env_common, FILE_env_order_common, FILE_env_re
     FILE_env_team_logo, FILE_env_team_logo_bg, FILE_env_arrange_teamflag, FILE_env_game_batter_result, 0, 0x400005ac,
     0x40047d80 };
 s32 lbl_1_data_3FB9C[1] = { 0x40070378 };
-s32 lbl_1_data_3FBA0[1] = { 0x40047D44 };
+#pragma force_active on
+s32 lbl_1_data_3FBA0[1] = { 0x40047D44 }; /* no code left in the file reads it */
+#pragma force_active reset
 s32 gPitchTypePictures[29] = {
     0, 0x40048660, 0x40047f58, 0x40047fa0, 0x40047f10, 0x40047fe8, 0x40048348, 0x40048390, 0x400483d8, 0x40048420,
     0x40048588, 0x400485d0, 0x40048108, 0x40048150, 0x40048228, 0x40048270, 0x400481e0, 0x400482b8, 0x40048198,
@@ -1634,12 +1636,11 @@ void *lbl_1_data_3FC18[118] = {
 
 // Code of ovl_main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern const f32 lbl_1_rodata_140D8[];
 extern u8 lbl_1_bss_92E8[16];
 extern s32 lbl_1_bss_92F8[];
 
 void fn_1_1A674C(void) {
-    Math_SetRect(lbl_1_bss_92E8, lbl_1_rodata_140D8[18], lbl_1_rodata_140D8[19], lbl_1_rodata_140D8[20], lbl_1_rodata_140D8[21]);
+    Math_SetRect(lbl_1_bss_92E8, 10.0f, 160.0f, 108.0f, 412.0f);
     lbl_1_bss_92F8[0] = (s16)PlayerPlate_GetHeight();
 }
 __declspec(section ".ctors") static void (*const fn_1_1A674C_ctor)(void) = fn_1_1A674C;

@@ -37,12 +37,10 @@ static const f32 slideTable[6][2] = {
 /* The camera code's constants (PlayCamera_LoadPaths on), in the original's order. */
 /* the original's int to float bias constants sit among its literals (0x180, 0x198) */
 
-extern s32 lbl_1_data_1646C0[][6];
 extern void *lbl_1_data_164BA8[];
 extern void *Stadium_Create(void *, s32);
 extern void *Stadium_Destroy(void *, s32);
 extern void Stadium_Build(void);
-extern const f32 lbl_1_rodata_44F34;
 extern void *ChaseField_Destroy(void *, s32);
 extern void *lbl_1_data_1649A8[];
 extern u8 *gMatch;
@@ -64,8 +62,6 @@ public:
     s32 index;
 };
 #pragma cplusplus reset
-extern u32 lbl_1_data_164600[4];
-extern u32 *gShopWallet;
 #pragma cplusplus on
 struct PtmfOwner;
 typedef void (PtmfOwner::*PtmfFn)(void);
@@ -80,133 +76,23 @@ extern "C" void Stadium_Update(void *);
 extern struct { u8 pad[0x44]; s32 idx; } *gStadium;
 extern void Stadium_ShowLampPieces(void *);
 
-#pragma cplusplus on
-static inline void Init_6E1038(void) {
-    if (gShopWallet == 0) {
-        u32 *p = (u32 *)Memory_NewInHeap(0x10, 1);
-        if (p != 0) {
-            p[0] = (u32)lbl_1_data_164600;
-            p[1] = 0;
-            p[2] = 0;
-            p[3] = 0;
-        }
-        gShopWallet = p;
-    }
-}
-static inline u32 *Get_6E1038(void) {
-    if (gShopWallet == 0) {
-        Init_6E1038();
-    }
-    return gShopWallet;
-}
-static inline s32 Min_6E1038(s32 a, s32 b) { return a > b ? b : a; }
-
-#pragma cplusplus reset
-
 #pragma push
 #pragma optimization_level 1
 
 #pragma pop
 
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
-#pragma cplusplus on
-#pragma dont_inline on
-
-#pragma dont_inline reset
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#pragma auto_inline off
-
-#pragma auto_inline reset
-#pragma cplusplus reset
-
-#pragma scheduling off
-
-#pragma scheduling reset
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
-
-#pragma opt_propagation off
-
-#pragma opt_propagation reset
 
 #pragma dont_inline on
 
 #pragma cplusplus on
 extern "C" void __destroy_arr(void *arr, void *dtor, s32 size, s32 count);
-#pragma use_lmw_stmw on
-
-#pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#pragma dont_inline reset
-
-static inline void fn_1_6E4C74_Set(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2954) = *(s32 *)(arg0 + 0x2940);
-    *(s32 *)(arg0 + 0x2958) = *(s32 *)(arg0 + 0x2944);
-    *(s32 *)(arg0 + 0x295C) = *(s32 *)(arg0 + 0x2948);
-    *(s32 *)(arg0 + 0x2960) = *(s32 *)(arg0 + 0x294C);
-    *(s32 *)(arg0 + 0x2964) = *(s32 *)(arg0 + 0x2950);
-    *(s32 *)(arg0 + 0x2940) = 3;
-    *(s32 *)(arg0 + 0x2944) = 2;
-    *(s32 *)(arg0 + 0x2948) = 2;
-    *(s32 *)(arg0 + 0x294C) = 3;
-    *(s32 *)(arg0 + 0x2950) = 3;
-}
-
-static inline void fn_1_6E4C74_Show(u8 *arg0) {
-    s32 i;
-    for (i = 1; i <= 5; i++) {
-        Picture_Load(arg0 + 0x4910 + i * 0x100, FILE_env_soundsetting, lbl_1_data_1646C0[i][*(s32 *)(arg0 + 0x293C + i * 4)]);
-    }
-}
-
-#pragma dont_inline off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" {
@@ -219,8 +105,6 @@ extern "C" {
 #pragma opt_propagation on
 /* Changes the five quality rows to their usual values, or back to what the player had, and writes them again. */
 
-#pragma opt_propagation reset
-#pragma opt_propagation reset
 #pragma dont_inline reset
 
 /* Creates Chase Field (Arizona) when that stadium is chosen. */
@@ -658,13 +542,6 @@ extern void __destroy_new_array(s32, void *);
 extern void __destroy_arr(void *, void *, s32, s32);
 void *CrowdPicture_Destroy(register void *arg0, register int arg1);
 
-/* delete[] of an array of CrowdPiece_Destroy-destructed objects */
-static inline void fn_1_6E5E30_delete_array(void *array) {
-    if (array != 0) {
-        __destroy_new_array((s32)array, CrowdPiece_Destroy);
-    }
-}
-
 /* Removes the crowd from memory. */
 void *Crowd_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -898,9 +775,6 @@ void Crowd_Update(void * arg0) {
     }
 }
 #pragma use_lmw_stmw reset
-extern void CamdenYards_Build(void);
-extern void CamdenYards_ChangeWind(u8 *arg0, s32 arg1);
-extern s32 CamdenYards_Destroy(s32 arg0, int arg1);
 extern void Stadium_ChangeWind(u8 *, s32);
 extern void Stadium_CreateCrowd(u8 *);
 extern void Stadium_CreateVideoBoard(u8 *);
@@ -917,7 +791,6 @@ extern void Stadium_StartSideChange(void *);
 extern void Stadium_TintBySky(u8 *, s32, s32, u8 *);
 extern void Stadium_UpdateScoreboard(void *, s32, s32);
 extern void Stadium_WaitFiles(void *);
-extern s32 fn_1_6E67EC(s32 arg0, int arg1);
 extern void fn_1_6E82F4(void);
 extern u8 lbl_1_data_164A58[24];
 extern u8 lbl_1_data_164A70[20];
@@ -1002,78 +875,6 @@ void Crowd_SetMood(s32 arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x44) = b;
 }
 
-extern void *lbl_1_data_164BC0[];
-/* Creates Camden Yards (Baltimore) when that stadium is chosen. */
-s32 CamdenYards_Open(s32 arg0, s32 arg1, s32 arg2) {
-    s32 result = (s32)Memory_New(0x840);
-    if (result != 0) {
-        Stadium_Create((void *)result, arg1);
-        M2C_FIELD((void *)result, u32 *, 0) = (u32)((u8 *)lbl_1_data_164BC0);
-        M2C_FIELD((void *)result, u32 *, 0x40) = (u32)((u8 *)lbl_1_data_164BC0) + 0x1C;
-    }
-    if (result != 0) Task_Start((void *)result, (void *)arg0, arg2);
-    return result;
-}
-
-/* Prepares Camden Yards (Baltimore) once its files are loaded: the ball bounces a little less. */
-void CamdenYards_Build(void) {
-    Stadium_Build();
-    Ball_SetBounceScale(0.96f, 1.0f);
-}
-
-/* Changes the wind of Camden Yards (Baltimore): it always blows the same way and only its strength changes. */
-void CamdenYards_ChangeWind(u8 *arg0, s32 arg1) {
-    if (((MatchState *)gMatch)->wind == 0 || arg0[0x794] != 0) {
-        ((MatchState *)gMatch)->wind = 0;
-        ((MatchState *)gMatch)->windSpeed = 0;
-        ((MatchState *)gMatch)->windFrom = 0;
-        ((MatchState *)gMatch)->unk13 = 0;
-    } else {
-        ((MatchState *)gMatch)->windFrom = 5;
-        ((MatchState *)gMatch)->unk13 = 5;
-        if (arg1 != 0) {
-            ((MatchState *)gMatch)->windSpeed = Random_GetBelow_8005F600(3) + 1;
-        }
-        if (Random_GetBelow_8005F600(4) == 0) {
-            ((MatchState *)gMatch)->windSpeed++;
-        } else if (Random_GetBelow_8005F600(4) == 1U) {
-            ((MatchState *)gMatch)->windSpeed--;
-        }
-        if (((MatchState *)gMatch)->windSpeed > 3) {
-            ((MatchState *)gMatch)->windSpeed = 3;
-        }
-    }
-    Stadium_SetWind(arg0, ((MatchState *)gMatch)->windFrom, ((MatchState *)gMatch)->windSpeed);
-}
-
-/* Removes Camden Yards (Baltimore) from memory. */
-s32 CamdenYards_Destroy(s32 arg0, int arg1) {
-    if (arg0 != 0) {
-        Stadium_Destroy((void *)arg0, 0);
-        if (arg1 > 0) Memory_Delete((void *)arg0);
-    }
-    return arg0;
-}
-
 #pragma dont_inline on
-s32 fn_1_6E67EC(s32 arg0, int arg1) {
-    return CamdenYards_Destroy(arg0 - 0x40, arg1);
-}
 
-const f32 lbl_1_rodata_44F34 = 1.0f;
 void *lbl_1_data_164BA8[6] = { 0, 0, (void *)Crowd_Destroy, (void *)Task_QueryType, (void *)Crowd_RunStep, 0 };
-void *lbl_1_data_164BC0[44] = {
-    0, 0, (void *)CamdenYards_Destroy, (void *)UpdateTask_TryCast, (void *)Stadium_RunStep, (void *)Stadium_WaitFiles,
-    (void *)Stadium_Release, 0, 0, (void *)fn_1_6E67EC, (void *)PlayCamera_StartInjuryView,
-    (void *)PlayCamera_StartBaserunningView, (void *)PlayCamera_StartHomeRunMode, (void *)PlayCamera_StartHighView,
-    (void *)PlayCamera_StartTurningView, (void *)PlayCamera_StartTelevisionView,
-    (void *)PlayCamera_StartHomeRunTrot, (void *)PlayCamera_LimitBehindHome, (void *)PlayCamera_UpdateHomeRunTrot,
-    (void *)CamdenYards_Build, (void *)Stadium_RequestFiles, (void *)Stadium_SetAtBatView,
-    (void *)Stadium_SetFieldView, (void *)Stadium_StartSideChange, (void *)Stadium_EndSideChange,
-    (void *)Stadium_UpdateScoreboard, (void *)fn_1_6E5ACC, (void *)fn_1_6E5AC4, (void *)CamdenYards_ChangeWind,
-    (void *)Stadium_HideUnseenParts, (void *)Stadium_Update, (void *)Stadium_SetTimeOfDay,
-    (void *)Stadium_SetShadowsByTime, (void *)Stadium_SetLampGlowByTime, (void *)Stadium_SetFloodlightsByTime,
-    (void *)fn_1_6E5CEC, (void *)fn_1_537C5C, (void *)Stadium_SetPieceDrawMode, (void *)Stadium_CreateVideoBoard,
-    (void *)Stadium_CreateCrowd, (void *)fn_1_6E82F4, (void *)Stadium_TintBySky,
-    (void *)Stadium_SetClosedRoofLights, (void *)fn_1_6E5CE8
-};

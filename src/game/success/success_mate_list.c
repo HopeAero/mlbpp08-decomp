@@ -58,7 +58,6 @@ extern u8 Player_GetMainPosition(void *);
 void* SuccessMateList_Get(void);
 extern void* gSuccessMateList[];
 extern void *SuccessMateList_Create(void *, s32);
-extern const f32 lbl_1_rodata_184B0[];
 extern void *Math_SetRect(void *, f32, f32, f32, f32);
 extern void Pane_SetRect(void *, void *);
 /* Opens the list of team mates. */
@@ -451,7 +450,6 @@ extern "C" void SuccessMateList_Release(void *arg0) {
 /* Draws the title and the five rows of the page. */
 void SuccessMateList_Refresh(void *arg0) {
     void SuccessMateList_FillRow(void *p_, s32 i, s32 k);
-    extern u8 lbl_1_rodata_184B8[];
     extern u32 lbl_1_data_52FF0[];
     typedef struct { u8 a[0x40]; void *spr; void *w; u8 b[0x10]; void *x58[5]; u8 c[0xD4]; s32 page; u8 d[4]; s32 first; s32 n; } S;
     s32 i;
@@ -461,7 +459,7 @@ void SuccessMateList_Refresh(void *arg0) {
     ((s32 (*)())SurfBuilder_AddGroup)(p->spr, FILE_ScsMate, ((s32 (*)[2])((u8 *)lbl_1_data_52FF0))[p->page][1]);
     ((s32 (*)())Picture_Load)(p->w, FILE_ScsMate, ((s32 (*)())SurfBuilder_Build)(p->spr, 1));
     for (i = 0; i < 5; i++) {
-        Pane_SetPosXY(p->x58[i], *(f32 *)&lbl_1_rodata_184B8, (f32)(0x68 + i * 0x4E));
+        Pane_SetPosXY(p->x58[i], 44.0f, (f32)(0x68 + i * 0x4E));
         SuccessMateList_FillRow(p, i, p->first + i);
     }
     p->n = 4;
@@ -528,12 +526,11 @@ extern "C" void SuccessMateList_StartScroll(void *arg0, s32 dir) {
     u8 *q = (u8 *)arg0;
     R *p = (R *)arg0;
     T *t = (T *)arg0;
-    f32 *k = (f32 *)lbl_1_rodata_184B0;
     f32 y;
     s32 i;
     if (dir == 0) {
-        y = k[0x44 / 4];
-        Pane_SetPosXY(p->row[t->last], k[2], k[0x48 / 4]);
+        y = 78.0f;
+        Pane_SetPosXY(p->row[t->last], 44.0f, 26.0f);
         SuccessMateList_FillRow(arg0, t->last, t->top - 1);
         t->top--;
         t->last--;
@@ -541,8 +538,8 @@ extern "C" void SuccessMateList_StartScroll(void *arg0, s32 dir) {
             t->last = 4;
         }
     } else {
-        y = k[0x4C / 4];
-        Pane_SetPosXY(p->row[t->last], k[2], k[0x50 / 4]);
+        y = -78.0f;
+        Pane_SetPosXY(p->row[t->last], 44.0f, 416.0f);
         SuccessMateList_FillRow(arg0, t->last, t->top + 4);
         t->top++;
         t->last++;
@@ -551,7 +548,7 @@ extern "C" void SuccessMateList_StartScroll(void *arg0, s32 dir) {
         }
     }
     ((M *)(q + 0xB0))->v28();
-    ((M *)(q + 0xB0))->v10(k[3], y, 1);
+    ((M *)(q + 0xB0))->v10(0.0f, y, 1);
     for (i = 0; i < 5; i++) {
         ((M *)(q + 0xB0))->v18(p->row[i]);
         p->row[i]->v10(1);
@@ -737,7 +734,6 @@ extern "C" s32 SuccessMateList_SetX(u8 *arg0, s32 arg1) {
     return 1;
 }
 
-const f32 lbl_1_rodata_184F4[5] = { 78.0f, 26.0f, -78.0f, 416.0f, 0.0f };
 u32 lbl_1_data_52FF0[8] = { 0x40000CD0, 0x40003C78, 0x40001294, 0x40003DC8, 0x40001858, 0x40003F18, 0x40001E1C, 0x40004068 };
 void *lbl_1_data_53010[8] = {
     0, 0, (void *)SuccessMateList_Destroy, (void *)UpdateTask_TryCast, (void *)SuccessMateList_ForgetChild,

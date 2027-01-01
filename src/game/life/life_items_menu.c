@@ -1,4 +1,4 @@
-/* Functions from 0x00425B94 to 0x00432FD4 of ovl_main, found by decomp-toolkit. */
+/* Functions from 0x0042B4B4 to 0x00433024 of ovl_main. */
 #include "common.h"
 #include "engine/file/files.h"
 #include "game/types.h"
@@ -79,12 +79,6 @@ typedef struct LifePropertyMenu {
     /* 4208 */ u8 unk4208;
     u8 pad4209[0x7];
 } LifePropertyMenu;
-extern void *lbl_1_data_1358F0[];
-#pragma cplusplus on
-struct D890C_Holder {
-    D6A40_Del *object;
-};
-#pragma cplusplus reset
 void Screen_AddTitleAt(void *, f32, f32, s32, s32);
 extern void LifeItemActions_Build(void *, void *);
 extern void LifeItemActions_InitOrder(void *);
@@ -92,6 +86,7 @@ extern void LifeItemFocus_BuildCursors(void *, void *);
 extern void LifeItemFocus_Init(void *, void *, void *, void *, void *, void *, s32);
 extern void LifeItemsMenu_ShowComposed(void *, s32, void *);
 extern void LifeItemsMenu_NextPlace(void *, s32, f32, f32, f32 *, u8 *, u8 *);
+
 #pragma cplusplus on
 class VCls42D484 { public:
     virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0C();
@@ -100,34 +95,55 @@ class VCls42D484 { public:
     virtual void vf30(); virtual void vf34(f32, f32);
 };
 extern "C" void LifeItemsMenu_SizeFrame(void *, VCls42D484 *, f32 *, f32 *);
+
 class VSub431808 { public:
     virtual void vf08(); virtual void vf0C();
     virtual void vf10(int, f32, f32); virtual void vf14(); virtual void vf18(s32);
     virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual void vf28();
 };
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void Screen_Update(void *);
 #pragma cplusplus reset
-extern const f32 lbl_1_rodata_2A654;
-extern const s32 lbl_1_rodata_2A4C8[];
+/* places of the items and of the numbers: file and the pictures of it */
+struct Rod36_2A658 { u32 a, b, c, d, e, f, g, h, i; };
+const s32 lbl_1_rodata_2A4C8[3] = { FILE_mylife_important_base, 0x40000084, 0 };
+
+const u8 lbl_1_rodata_2A4D4[12] = { 0, 0, 15, 158, 64, 0, 0, 136, 0, 0, 0, 0 };
+
+const u8 lbl_1_rodata_2A4E0[336] = {
+    0, 0, 15, 158, 64, 0, 0, 140, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 128, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0,
+    160, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 144, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 148, 0, 0, 0, 0, 0, 0, 16,
+    58, 64, 0, 0, 104, 64, 0, 0, 108, 0, 0, 16, 58, 64, 0, 0, 112, 64, 0, 0, 116, 0, 0, 16, 59, 64, 0, 0, 128, 64,
+    0, 0, 132, 0, 0, 16, 59, 64, 0, 0, 136, 64, 0, 0, 140, 0, 0, 16, 59, 64, 0, 0, 144, 64, 0, 0, 148, 0, 0, 16, 59,
+    64, 0, 0, 184, 64, 0, 0, 188, 0, 0, 16, 59, 64, 0, 0, 192, 64, 0, 0, 196, 0, 0, 16, 59, 64, 0, 0, 172, 64, 0, 0,
+    176, 0, 0, 16, 59, 64, 0, 0, 180, 0, 0, 0, 0, 0, 0, 16, 59, 0, 0, 0, 0, 64, 0, 0, 152, 0, 0, 16, 59, 0, 0, 0, 0,
+    64, 0, 0, 160, 0, 0, 16, 59, 0, 0, 0, 0, 64, 0, 0, 156, 0, 0, 16, 58, 64, 0, 0, 128, 64, 0, 0, 132, 0, 0, 16,
+    58, 64, 0, 0, 136, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 200, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 204, 0, 0, 0, 0,
+    0, 0, 16, 59, 64, 0, 0, 208, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 212, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 216,
+    0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 164, 64, 0, 0, 168, 0, 0, 15, 144, 0, 0, 0, 0, 64, 0, 0, 132, 0, 0, 16, 58,
+    64, 0, 0, 120, 0, 0, 0, 0, 0, 0, 16, 58, 64, 0, 0, 124, 0, 0, 0, 0
+};
+
+void *const  lbl_1_rodata_2A630[9] = {
+    (void *)0x400003ec, (void *)&lbl_1_rodata_2A4C8, (void *)0x15c, (void *)0x40000458, (void *)&lbl_1_rodata_2A4D4,
+    (void *)0x17f, (void *)0x400004c4, (void *)&lbl_1_rodata_2A4E0, (void *)0x180
+};
+
+/* An empty rectangle. Every file that used the header of the rectangle has its copy. */
+__declspec(weak) void Math_ClearRect(void *arg) {
+    f32 *rect = (f32 *)arg;
+    rect[0] = rect[1] = rect[2] = rect[3] = 0.0f;
+}
+
+__declspec(section ".rodata") struct Rod36_2A658 lbl_1_rodata_2A658 = {
+    FILE_mylife_important_base, FILE_mylife_important_item_select, FILE_mylife_important_item_action, FILE_mylife_item,
+    FILE_mylife_common_number, FILE_mylife_common_vit_bar, FILE_mylife_common_text_frame, FILE_mylife_pawa_code, 0 };
+
+
 struct Rod20_2A408 { s32 v[5]; };
-struct Rod32_2A3E8 { s32 *v[8]; };
-extern s32 LifePropertyMenu_AddFrame(void *, s32, s32, s32, s32);
-void *LifeCarsView_Create(void *);
-void *LifeFamilyView_Create(void *);
-void *LifePropertyButtons_Create(void *);
-void *LifeHouseView_Create(void *);
 extern void LifeItemsMenu_FitCursor(void *, void *, int, int);
 extern void *Vec_AddSelf(void *, void *);
 extern void LifeItemFocus_PlaceOnRow(void *, s32);
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flag0;
-extern void *CursorFrame_NewOnPicture(void *, s32, s32, void *);
-extern s32 sprintf(char *, const char *, ...);
-extern u32 strlen(const char *);
-extern u8 atoi(void *);
-void Picture_LoadAtMark(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-extern char lbl_1_data_1358EC[];
 typedef struct { u16 a, b; } Rod2A498;
 extern void *LifeText_Get();
 extern void LifeItemSlot_Empty(void *, s32);
@@ -152,7 +168,6 @@ extern void LifeItemsMenu_RemoveChosen(void *);
 extern s32 LifeItemEntry_Create(s32);
 extern void LifeItemEntry_Clear(u16 *);
 extern u8 LifeBagSlots_GetEquipIndex(s32);
-extern void __construct_array(void *, void *, void *, s32, s32);
 extern void *lbl_1_data_1359E0[];
 void *LifeItemActions_Create(void *);
 void *LifeItemButtons_Create(void *);
@@ -161,34 +176,11 @@ void *LifeGearSlots_Create(void *);
 void *LifeBagSlots_Create(void *);
 void *LifeHomeItems_Create(void *);
 void *LifeItemSlot_Create(void *);
-void LifePropertyFocus_PlaceCursor(void *, s32);
-extern void *ListCursor_Create(void *);
-extern void *ListCursor_Destroy(void *, s32);
-extern void __destroy_arr(void *, void *, s32, s32);
 extern void SeasonScreen_Build(void *);
 extern void Screen_SetState(void *, s32);
-void *LifeCarPlace_Create(void *arg0);
-void *LifeCarPlace_Destroy(void *arg0, s32 arg1);
 extern void *Math_SetPoint(void *, f32, f32);
 extern void LifeItemFocus_PlaceCursor(void *, s32, void *);
-extern s32 ListCursor_GetIndex(void *);
-typedef struct Unk54CB10 { s32 v[3]; } Unk54CB10;
-typedef struct Unk54CB10Tbl { Unk54CB10 e[3]; } Unk54CB10Tbl;
-extern void LifeLoadMenu_SetHandler(void *, Unk54CB10);
-extern void SeasonSaveReader_Create(void *, int, int);
-extern void LifeLoadMenu_SetState(void *, int);
-extern M2C_UNK LifeLoadMenu_BuildParts(void *);
-extern void *LifeSaveCardHolder_Destroy(void *, int);
-extern u8 lbl_1_data_135B28[240];
-void *LifeLoadMenu_Create(void *arg0);
-void LifeSaveCardHolder_InitNull(int *arg0);
 typedef struct { u8 pad24[0x24]; u8 b0 : 1, b1 : 1, flag : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flag24;
-#pragma cplusplus on
-struct Holder429C68 {
-    char pad0[0x6D0];
-    Obj425D84 o;
-};
-#pragma cplusplus reset
 void LifeItemText_CopyMenuText(s32, u16, void *, void *);
 s32 LifeItemText_FixLineBreaks(void *, u8);
 void *LifeItemFocus_GetSlot(void *);
@@ -211,30 +203,9 @@ typedef struct Unk2A378 {
     s32 unk8;
 } Unk2A378;
 void CursorFrame_SetStill(void *, s32);
-s32 LifePropertyFocus_GoToZone(void *, s32);
 void Pane_SetPos(void *, void *);
 
-struct Rod32_2A3A8 { u32 a, b, c, d, e, f, g, h; };
-struct Rod36_2A658 { u32 a, b, c, d, e, f, g, h, i; };
 extern void SeasonScreen_Init(void *);
-void LifePropertyMenu_BuildRoots(u8 *arg0);
-void LifePropertyFocus_Init(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
-void *LifeFamilyPlace_Create(void *arg0);
-void *LifeFamilyPlace_Destroy(void *arg0, s32 arg1);
-extern void LifePropertyMenu_BuildFrames(void *);
-extern void LifePropertyMenu_BuildTextBox(void *);
-extern void LifePropertyMenu_BuildLabels(void *);
-extern void LifePropertyMenu_BuildItemCount(void *);
-extern void LifePropertyMenu_BuildHouse(void *);
-extern void LifePropertyMenu_BuildCars(void *);
-extern void LifePropertyMenu_BuildFamily(void *);
-extern void LifePropertyMenu_BuildButtons(void *);
-extern void LifePropertyMenu_BuildCursor(void *);
-void LifePropertyMenu_BuildTitle(u8 *arg0);
-void LifePropertyButtons_Build(void *p, s32 arg1);
-s32 LifePropertyButtons_GetScene(u8 *arg0);
-extern void LifePropertyMenu_BuildQuestion(void *);
-extern void LifePropertyMenu_ShowDescription(void *);
 extern void SeasonScreen_Refresh(void *);
 extern void LifeItemsMenu_BuildRoots();
 extern void LifeItemsMenu_BuildFrames();
@@ -253,73 +224,24 @@ extern void LifeHomeItems_RefreshShades();
 extern void LifeItemActions_Refresh(void *);
 extern void LifeItemsMenu_ShowDescription();
 extern void fn_1_17308(void *);
-
-#pragma cplusplus reset
-
-#pragma push
-#pragma cplusplus  on
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
 extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void CursorFrame_SetStill(void *, s32);
 extern "C" void Screen_SetState(void *, s32);
-
 #pragma cplusplus reset
-
-static inline void v104260B4(void *p, s32 a) { ((V4260B4 *)p)->v10(a); }
-static inline void v1C4260B4(void *p, s32 a) { ((V4260B4 *)p)->v1C(a); }
-static inline void v284260B4(void *p, const f32 *v) { ((V4260B4 *)p)->v28(v[0], v[1]); }
-#pragma cplusplus off
-#pragma opt_common_subs off
-#pragma fp_contract off
-#pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec4260B4;
 
-#pragma pop
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 extern s32 Scene_GetPrevious(void);
-
 #pragma cplusplus on
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
-static inline void msg426898(void *p, void *m, s32 a) { ((V426898 *)p)->msg(m, a); }
-static inline void on426898(void *p, s32 v) { ((O426898 *)p)->v10(v); }
-static inline void set426898(void *p, s32 v) { ((O426898 *)p)->v2C(v); }
-static inline void flag426898(u8 *self, s32 v) {
-    self[0x30b0] = v;
-    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), !self[0x30b0]);
-    set426898(*(void **)(self + 0x3080), self[0x30b0]);
-    on426898(self + 0x2f80, !self[0x30b0]);
-}
+
 #define SND(x) Sound_PlayEffect(Engine_GetSound(), x)
 #define PICK(m) on426898(*(void **)(self + 0x3084), 0); msg426898(self, (void *)m, 0); Screen_SetState(self, 7)
-
 #pragma cplusplus reset
-#pragma push
-#pragma cplusplus  on
-static inline void v10426C10(void *p, s32 a) { ((V426C10 *)p)->v10(a); }
-static inline void v1C426C10(void *p, s32 a) { ((V426C10 *)p)->v1C(a); }
-static inline void v28426C10(void *p, const f32 *v) { ((V426C10 *)p)->v28(v[0], v[1]); }
-static inline void v2C426C10(void *p, u8 a) { ((V426C10 *)p)->v2C(a); }
-#pragma cplusplus off
-#pragma opt_common_subs off
-#pragma fp_contract off
-#pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec426C10;
 typedef struct {
     s32 x0;
@@ -328,1529 +250,53 @@ typedef struct {
     u8 pad[0x13];
     Pt426C10 pts[4];
 } __attribute__((aligned(16))) Cfg426C10;
-static inline u8 *g426C10(u8 *s, u8 i) { return s + i * 0x100 + 0x2c80; }
-
-#pragma pop
-
-#pragma dont_inline on
-
-#pragma dont_inline reset
-
-
-#pragma cplusplus on
-#pragma cplusplus reset
-
-#pragma dont_inline on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus on
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
 #pragma cplusplus on
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsRightPressed(s32);
-extern "C" s32 ListCursor_GetIndex(void *);
 extern "C" void Screen_SetState(void *, s32);
-
-#pragma cplusplus on
-#pragma fp_contract off
-#pragma opt_common_subs off
-#pragma ppc_iro_level 0
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec427C2C;
-
-#pragma ppc_iro_level reset
-#pragma opt_common_subs reset
-#pragma fp_contract reset
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-/* places of the screen: file, id of the point, id of the size */
-const s32 places427F04[1][3] = { { FILE_mylife_important_base, 0x40000084, 0 } };
-const s32 lbl_1_rodata_2A294[1][3] = { { FILE_mylife_important_base, 0x40000088, 0 } };
-const s32 lbl_1_rodata_2A2A0[4][3] = {
-    { FILE_mylife_important_base, 0x4000008c, 0 },
-    { FILE_mylife_important_base, 0x40000080, 0 },
-    { FILE_mylife_important_base, 0x400000a0, 0 },
-    { FILE_mylife_important_base, 0x40000098, 0 }
-};
-const s32 lbl_1_rodata_2A2D0[1][3] = { { FILE_mylife_important_home, 0x40000090, 0x40000094 } };
-const s32 lbl_1_rodata_2A2DC[1][3] = { { FILE_mylife_important_home, 0x400000c0, 0x400000c4 } };
-const s32 lbl_1_rodata_2A2E8[1][3] = { { FILE_mylife_important_home, 0x400000c8, 0x400000cc } };
-const s32 lbl_1_rodata_2A2F4[11][3] = {
-    { FILE_mylife_important_home, 0x400000d0, 0x400000d4 },
-    { FILE_mylife_important_home, 0x400000b0, 0 },
-    { FILE_mylife_important_home, 0, 0x400000b4 },
-    { FILE_mylife_important_home, 0, 0x400000bc },
-    { FILE_mylife_important_home, 0, 0x400000b8 },
-    { FILE_mylife_important_home, 0x40000098, 0 },
-    { FILE_mylife_important_home, 0x4000009c, 0 },
-    { FILE_mylife_important_home, 0x400000a0, 0 },
-    { FILE_mylife_important_home, 0x400000a4, 0 },
-    { FILE_mylife_important_home, 0x400000a8, 0 },
-    { FILE_mylife_important_home, 0x400000ac, 0 }
-};
-const Unk2A378 buttons427F04[3] = {
-    { 0x400003EC, (s32)places427F04[0], 0x15C },
-    { 0x40000458, (s32)lbl_1_rodata_2A294, 0x17F },
-    { 0x400004C4, (s32)lbl_1_rodata_2A2A0, 0x180 },
-};
-/* Starts the screen with the player's house, cars and family. */
-void *LifePropertyMenu_Create(void *arg0) {
-    SeasonScreen_Create(arg0);
-    *(void **)arg0 = ((u8 *)lbl_1_data_1358F0);
-    Pane_Create((u8 *)arg0 + 0x2BA0);
-    Pane_Create((u8 *)arg0 + 0x2C80);
-    Picture_Create((u8 *)arg0 + 0x2D60);
-    *(s32 *)((u8 *)arg0 + 0x2E70) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2E74) = 0;
-    Picture_Create((u8 *)arg0 + 0x2E80);
-    LifeHouseView_Create((u8 *)arg0 + 0x2F90);
-    LifeCarsView_Create((u8 *)arg0 + 0x30B0);
-    LifeFamilyView_Create((u8 *)arg0 + 0x3880);
-    LifePropertyButtons_Create((u8 *)arg0 + 0x3FB0);
-    *(u8 *)((u8 *)arg0 + 0x4208) = 0;
-    return arg0;
-}
-
-/* Starts the picture of the player's house. */
-void *LifeHouseView_Create(void *arg0) {
-    Math_ClearVec4((u8 *)arg0 + 0x10);
-    Picture_Create((u8 *)arg0 + 0x20);
-    return arg0;
-}
-
-/* Deletes the picture of the player's house. */
-void *LifeHouseView_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x20, -1);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-/* Starts the pictures of the six places of the garage. */
-void *LifeCarsView_Create(void *arg0) {
-    __construct_array((char *)arg0 + 0x10, LifeCarPlace_Create, LifeCarPlace_Destroy, 0x120, 6);
-    Picture_Create((char *)arg0 + 0x6D0);
-    return arg0;
-}
-
-/* Starts one place of the garage. */
-void *LifeCarPlace_Create(void *arg0) {
-    Picture_Create((char *)arg0 + 0x10);
-    Math_ClearVec4((char *)arg0 + 0x110);
-    return arg0;
-}
-
-/* Deletes one place of the garage. */
-void *LifeCarPlace_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x10, -1);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-void *LifeCarPlace_Create(void *arg0);
-/* Deletes the pictures of the garage. */
-void *LifeCarsView_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x6D0, -1);
-        __destroy_arr((char *)arg0 + 0x10, LifeCarPlace_Destroy, 0x120, 6);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-/* Starts the pictures of the family, up to six persons. */
-void *LifeFamilyView_Create(void *arg0) {
-    __construct_array((u8 *)arg0 + 0x10, LifeFamilyPlace_Create, LifeFamilyPlace_Destroy, 0x130, 6);
-    return arg0;
-}
-
-void *LifeFamilyPlace_Create(void *arg0);
-/* Starts the picture of one person of the family. */
-void *LifeFamilyPlace_Create(void *arg0) {
-    Picture_Create((char *)arg0 + 0x10);
-    Math_ClearVec4((char *)arg0 + 0x110);
-    return arg0;
-}
-
-/* Deletes the picture of one person of the family. */
-void *LifeFamilyPlace_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x10, -1);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-/* Deletes the pictures of the family. */
-void *LifeFamilyView_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        __destroy_arr((char *)arg0 + 0x10, LifeFamilyPlace_Destroy, 0x130, 6);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-/* Starts the three buttons above: items, property and friends. */
-void *LifePropertyButtons_Create(void *arg0) {
-    Picture_Create((char *)arg0 + 0x10);
-    Picture_Create((char *)arg0 + 0x120);
-    return arg0;
-}
-
-/* Deletes the three buttons above the property screen. */
-void *LifePropertyButtons_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x120, -1);
-        Picture_Destroy((char *)arg0 + 0x10, -1);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-#pragma push
-#pragma inline_depth(0)
-/* Deletes the screen with the player's house, cars and family. */
-void *LifePropertyMenu_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != 0) {
-        LifePropertyButtons_Destroy((char *)arg0 + 0x3FB0, -1);
-        LifeFamilyView_Destroy((char *)arg0 + 0x3880, -1);
-        LifeCarsView_Destroy((char *)arg0 + 0x30B0, -1);
-        LifeHouseView_Destroy((char *)arg0 + 0x2F90, -1);
-        Picture_Destroy((char *)arg0 + 0x2E80, -1);
-        Picture_Destroy((char *)arg0 + 0x2D60, -1);
-        Pane_Destroy((char *)arg0 + 0x2C80, -1);
-        Pane_Destroy((char *)arg0 + 0x2BA0, -1);
-        SeasonScreen_Destroy(arg0, 0);
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-void LifePropertyMenu_Init(void *arg0) {
-    SeasonScreen_Init(arg0);
-}
-
-#pragma cplusplus on
-extern "C" void LifePropertyButtons_Release(u8 *arg0);
-/* Frees everything the screen with the player's house, cars and family built. */
-extern "C" void LifePropertyMenu_Release(u8 *arg0) {
-    u8 i;
-    if (*(Obj425D24 **)(arg0 + 0x2E78) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2E78);
-        *(Obj425D24 **)(arg0 + 0x2E78) = 0;
-    }
-    if (*(Obj425D24 **)(arg0 + 0x2E70) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2E70);
-        *(Obj425D24 **)(arg0 + 0x2E70) = 0;
-    }
-    if (*(Obj425D24 **)(arg0 + 0x41E0) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x41E0);
-        *(Obj425D24 **)(arg0 + 0x41E0) = 0;
-    }
-    if (*(Obj425D24 **)(arg0 + 0x4204) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x4204);
-        *(Obj425D24 **)(arg0 + 0x4204) = 0;
-    }
-    for (i = 0; i < 4; i++) {
-        if (*(Obj425D24 **)(arg0 + i * 4 + 0x2E60) != 0) {
-            delete *(Obj425D24 **)(arg0 + i * 4 + 0x2E60);
-            *(Obj425D24 **)(arg0 + i * 4 + 0x2E60) = 0;
-        }
-    }
-    for (i = 0; i < 3; i++) {
-        if (*(Obj425D24 **)(arg0 + i * 4 + 0x2F80) != 0) {
-            delete *(Obj425D24 **)(arg0 + i * 4 + 0x2F80);
-            *(Obj425D24 **)(arg0 + i * 4 + 0x2F80) = 0;
-        }
-    }
-    LifePropertyButtons_Release(arg0 + 0x3FB0);
-    fn_1_E4D1C(arg0);
-}
-#pragma cplusplus reset
-
-/* a point at the origin: the weak copy of the header constructor */
-#pragma dont_inline on
-__declspec(weak) void Math_ClearVec4(void *point) {
-    f32 *p = (f32 *)point;
-    p[0] = p[1] = p[2] = 0.0f;
-    p[3] = 1.0f;
-}
-#pragma dont_inline reset
-/* Asks for the files of the screen with the player's house, cars and family. */
-void LifePropertyMenu_RequestFiles(void *arg0) {
-    struct Rod32_2A3A8 s = { FILE_mylife_important_base, FILE_mylife_important_home, FILE_mylife_house, FILE_mylife_car,
-        FILE_mylife_chara, FILE_mylife_common_text_frame, FILE_mylife_pawa_code, 0 };
-    Scene_SetFiles(Scene_GetManager(), &s, 1);
-    Screen_SetState(arg0, 2);
-}
-
-/* Builds the screen with the player's house, cars and family when its files are in. */
-void LifePropertyMenu_BuildStep(void *arg0) {
-    SeasonScreen_Build(arg0);
-    LifePropertyMenu_BuildRoots(arg0);
-    LifePropertyMenu_BuildFrames(arg0);
-    LifePropertyMenu_BuildTextBox(arg0);
-    LifePropertyMenu_BuildLabels(arg0);
-    LifePropertyMenu_BuildItemCount(arg0);
-    LifePropertyMenu_BuildHouse(arg0);
-    LifePropertyMenu_BuildCars(arg0);
-    LifePropertyMenu_BuildFamily(arg0);
-    LifePropertyMenu_BuildButtons(arg0);
-    LifePropertyMenu_BuildCursor(arg0);
-    LifePropertyMenu_BuildQuestion(arg0);
-    LifePropertyFocus_Init((s32 *)((u8 *)arg0 + 0x41E4), (s32)((u8 *)arg0 + 0x2F90), (s32)((u8 *)arg0 + 0x30B0), (s32)((u8 *)arg0 + 0x3880), ((LifePropertyMenu *)arg0)->unk41E0, (s32 *)((u8 *)arg0 + 0x3FB0));
-    LifePropertyMenu_ShowDescription(arg0);
-}
-
-/* Creates the screen with the player's house, cars and family. */
-void *LifePropertyMenu_New(s32 arg0) {
-    void *p = Memory_New(0x4210);
-    if (p != 0) {
-        p = LifePropertyMenu_Create(p);
-    }
-    Task_Start(p, (void *)arg0, -1);
-    return p;
-}
-
-#pragma pop
-#pragma cplusplus on
-extern "C" s32 LifePropertyFocus_Move(u8 *menu);
-extern "C" void LifePropertyMenu_OpenButtonScene(Obj427380 *arg0);
-extern "C" void LifePropertyMenu_SellCar(u8 *arg0);
-extern "C" void LifePropertyMenu_ShowDescription(void *arg0);
-extern "C" s32 LifePropertyFocus_GetZone(void *arg0);
-extern "C" s32 LifePropertyMenu_IsTextShown(u8 *arg0);
-extern "C" void LifePropertyMenu_ShowText(u8 *arg0, u8 arg1);
-extern "C" void LifePropertyMenu_AskSellCar(u8 *self);
 extern "C" s32 Input_IsRightPressed(s32);
 extern "C" s32 Input_IsLeftPressed(s32);
 extern "C" s32 Input_IsUpPressed(s32);
 extern "C" s32 Input_IsDownPressed(s32);
 extern "C" void Screen_SetState(void *, s32);
-/* each frame: waits for the box to close, moves between the pages and answers the buttons */
-extern "C" void LifePropertyMenu_Update(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    Screen_Update(self);
-    if (self[0x4208] != 0) {
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x4204)) == 0) {
-            self[0x4208] = 0;
-            if (YesNoWindow_ReadAnswer(*(void **)(self + 0x4204)) != 0) {
-                LifePropertyMenu_SellCar(self);
-                LifePropertyMenu_ShowDescription(self);
-            }
-        }
-    } else if (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0 || Input_IsUpPressed(0) != 0 || Input_IsDownPressed(0) != 0) {
-        LifePropertyFocus_Move(self + 0x41E4);
-        LifePropertyMenu_ShowDescription(self);
-    } else if (Input_IsCancelPressed(0) != 0) {
-        if (LifePropertyFocus_Move(self + 0x41E4) != 0) {
-            if (LifePropertyFocus_GetZone(self + 0x41E4) == 1) {
-                LifePropertyMenu_ShowText(self, 0);
-            }
-        } else {
-            ((Obj427380 *)self)->vfC0(0x14F, 0);
-            Screen_SetState(self, 7);
-        }
-    } else if (Input_IsAcceptPressed(0) != 0) {
-        if (LifePropertyFocus_Move(self + 0x41E4) != 0) {
-            if (LifePropertyMenu_IsTextShown(self) == 0) {
-                LifePropertyMenu_ShowText(self, 1);
-            }
-        } else if (LifePropertyFocus_GetZone(self + 0x41E4) == 1) {
-            LifePropertyMenu_OpenButtonScene((Obj427380 *)self);
-        } else if (LifePropertyFocus_GetZone(self + 0x41E4) == 3) {
-            LifePropertyMenu_AskSellCar(self);
-        }
-    }
-}
 #pragma cplusplus reset
 
-/* Tells which part of the property screen has the cursor: buttons, house, cars or family. */
-s32 LifePropertyFocus_GetZone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
-}
 typedef struct { u16 code[8]; } NameMark42890C;
-typedef struct { u16 code[6]; } PlaceMark42890C;
-__declspec(section ".rodata") static PlaceMark42890C placeMark42890C = { { 34, 222, 220, 237, 34, 0xFFFF } };
-__declspec(section ".rodata") static NameMark42890C nameMark42890C = { { 34, 235, 237, 228, 222, 224, 34, 0xFFFF } };
 #pragma legacy_struct_alignment on
-#pragma use_lmw_stmw on
 typedef struct { u16 code[64]; } __attribute__((aligned(8))) Name42890C;
 typedef struct { u16 code[128]; } __attribute__((aligned(8))) Text42890C;
 typedef struct { NameMark42890C text; } __attribute__((aligned(8))) NameMarkCell42890C;
-/* puts a message together: replaces the two marks in it by a name and a place */
-void LifePropertyMenu_AskSellCar(u8 *self) {
-    s32 LifeText_ReplaceMark(u16 *arg0, u16 *arg1, s32 arg2, s32 arg3);
-    void LifeText_AppendMenuText(void *arg0, void *arg1, void *arg2, u8 *arg3);
-    void LifeText_AppendLineBreak(void *arg0, u8 *arg1);
-    void LifeText_CopyMenuText(void *arg0, void *arg1, void *arg2, u8 *arg3);
-    void LifePropertyMenu_OpenQuestion(u8 *arg0, s32 arg1);
-    u8 LifePropertyFocus_GetIndex(u8 *arg0);
-    u32 *Life_GetCar();
-    void LifeCar_GetResalePrice();
-    extern void LifeText_WriteMoney(void *, void *, void *, s32);
-    Text42890C text;
-    Name42890C name;
-    PlaceMark42890C place;
-    NameMarkCell42890C mark;
-    u8 left;
-    u8 *entry;
-    void *placeName;
-    left = 0x80;
-    LifeText_CopyMenuText((void *)0x1F, (void *)1, text.code, &left);
-    place = placeMark42890C;
-    mark.text = nameMark42890C;
-    left = 0x80;
-    entry = (u8 *)((s32 (*)())Life_GetCar)(LifePropertyFocus_GetIndex(self + 0x41E4));
-    LifeText_WriteMoney(self, ((void *(*)(s32))LifeCar_GetResalePrice)(*entry), name.code, 0x40);
-    LifeText_ReplaceMark(mark.text.code, name.code, (s32)text.code, left);
-    LifeText_AppendLineBreak(text.code, &left);
-    LifeText_AppendMenuText((void *)0x21, (void *)0, text.code, &left);
-    left = 0x80;
-    placeName = LifeCar_GetName(*entry);
-    LifeText_ReplaceMark(place.code, placeName, (s32)text.code, left);
-    LifePropertyMenu_OpenQuestion(self, (s32)text.code);
-}
-#pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
 
 void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 void YesNoWindow_Open(void *, s32, s32);
-extern void LifeCarsView_RemoveCar(void *, u8);
-extern void Life_RemoveCar(u8);
-extern u32 *Life_GetCar();
-extern u32 LifeCar_GetPicture(s32, s32);
-extern void LifePropertyFocus_GoToHouse(void *, s32);
-extern void LifePropertyFocus_Select(u8 *, s32, u8);
-/* Tells which car or person has the cursor. */
-u8 LifePropertyFocus_GetIndex(u8 *arg0) {
-    return arg0[0x10];
-}
-#pragma use_lmw_stmw on
-extern char lbl_1_data_1358E8[];
-/* writes a number with two zeros after it and a mark every three digits */
-void LifeText_WriteMoney(void *self, void *value, void *text, s32 size) {
-    u16 LifeText_GetDigitCode(u16 arg0);
-    char digits[16];
-    u16 code[32];
-    char one[2];
-    u8 length, total, first, i, run, pos;
-    sprintf(digits, lbl_1_data_1358E8, value);
-    length = strlen(digits);
-    total = length + 2;
-    first = 3;
-    if (total > 3) {
-        first = total % 3;
-    }
-    for (i = 0, run = 1, pos = 0; i < total; i++, run++, pos++) {
-        if (i < length) {
-            *(u16 *)one = 0;
-            one[0] = digits[i];
-            code[pos] = LifeText_GetDigitCode(atoi(one));
-        } else {
-            code[pos] = LifeText_GetDigitCode(0);
-        }
-        if ((i < first && run == first) || run == 3) {
-            pos++;
-            run = 0;
-            code[pos] = 3;
-        }
-    }
-    if (code[pos - 1] == 3) {
-        code[pos - 1] = 0xFFFF;
-    } else {
-        code[pos] = 0xFFFF;
-    }
-    Text_CopyLimited(text, code, size);
-}
-#pragma use_lmw_stmw reset
-
-/* Gives the letter of the game for a digit. */
-u16 LifeText_GetDigitCode(u16 arg0) {
-    return arg0 + 0xCB;
-}
-
-/* Opens the yes or no window with a question. */
-void LifePropertyMenu_OpenQuestion(u8 *arg0, s32 arg1) {
-    Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    YesNoWindow_SetText(((LifePropertyMenu *)arg0)->yesNoWindow, (void *)arg1, 1, 0, 0x19);
-    YesNoWindow_Open(((LifePropertyMenu *)arg0)->yesNoWindow, 1, 0);
-    ((LifePropertyMenu *)arg0)->unk4208 = 1;
-}
-
-/* Places the two sheets that hold the property screen. */
-void LifePropertyMenu_BuildRoots(u8 *arg0) {
-    f32 pos[2] __attribute__((aligned(16)));
-    Screen_AttachNode(arg0 + 0x2C80, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2C80, 0);
-    Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, places427F04[5][0], places427F04[5][1]);
-    Pane_SetPosXY(arg0 + 0x2C80, pos[0], pos[1]);
-    Screen_AttachNode(arg0 + 0x2BA0, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(arg0 + 0x2BA0, 0);
-}
-
-/* Builds the four frames of the property screen. */
-void LifePropertyMenu_BuildFrames(void *arg0) {
-    struct Rod32_2A3E8 t = { { (s32 *)0, (s32 *)lbl_1_rodata_2A2D0, (s32 *)1, (s32 *)lbl_1_rodata_2A2DC, (s32 *)1, (s32 *)lbl_1_rodata_2A2E8, (s32 *)1, (s32 *)lbl_1_rodata_2A2F4 } };
-    u8 i;
-    for (i = 0; i < 4; i++) {
-        s32 *q = t.v[i * 2 + 1];
-        *(s32 *)((u8 *)arg0 + i * 4 + 0x2E60) = LifePropertyMenu_AddFrame(arg0, (s32)t.v[i * 2], q[0], q[1], q[2]);
-    }
-}
-
-#pragma cplusplus on
-/* Adds a frame between two marks of the property screen. */
-extern "C" s32 LifePropertyMenu_AddFrame(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4) {
-    f32 a[4] __attribute__((aligned(16)));
-    f32 b[4] __attribute__((aligned(16)));
-    VCls42D484 *obj = (VCls42D484 *)Screen_CreatePanel((u8 *)arg0 + 0x2C80, (s32)arg1);
-    Math_ClearVec4(a);
-    Math_ClearVec4(b);
-    Layout_LoadPoint(a, file, arg3);
-    Layout_LoadPoint(b, file, arg4);
-    Pane_SetRoot(obj, 0);
-    obj->vf34(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPosXY(obj, a[0], a[1]);
-    return (s32)obj;
-}
-#pragma cplusplus reset
-
-/* Adds the box that describes the chosen house, car or person. */
-void LifePropertyMenu_BuildTextBox(void *arg0) {
-    f32 a[2] __attribute__((aligned(16)));
-    f32 b[2] __attribute__((aligned(16)));
-    *(s32 *)((u8 *)arg0 + 0x2E70) = (s32)LifeTextFrame_New((u8 *)arg0 + 0x2C80, 0, 0x100, 0x40);
-    Math_ClearVec4(a);
-    Math_ClearVec4(b);
-    Layout_LoadPoint(a, places427F04[4][0], places427F04[4][1]);
-    Layout_LoadPoint(b, places427F04[5][0], places427F04[5][1]);
-    Pane_SetRoot(((LifePropertyMenu *)arg0)->lifeTextFrame, 0);
-    Pane_SetPosXY(((LifePropertyMenu *)arg0)->lifeTextFrame, a[0] - b[0], a[1] - b[1]);
-    LifeTextFrame_SetLineCount(((LifePropertyMenu *)arg0)->lifeTextFrame, 2);
-    ((LifePropertyMenu *)arg0)->unk2E74 = 1;
-}
-
-/* Shows or hides the description. */
-void LifePropertyMenu_ShowText(u8 *arg0, u8 arg1) {
-    LifeTextFrame_ShowLine(((LifePropertyMenu *)arg0)->lifeTextFrame, (s32)arg1, 0);
-    ((LifePropertyMenu *)arg0)->unk2E74 = arg1;
-}
 
 void *YesNoWindow_Add(s32, s32, s32, s32, s32);
-void LifePropertyMenu_DrawLabels(void *, s32);
-/* Tells whether the description is shown. */
-s32 LifePropertyMenu_IsTextShown(u8 *arg0) {
-    return ((LifePropertyMenu *)arg0)->unk2E74;
-}
 
-/* Adds the yes or no window of the property screen. */
-void LifePropertyMenu_BuildQuestion(void *arg0) {
-    ((LifePropertyMenu *)arg0)->yesNoWindow = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-}
-
-/* Adds the fixed titles of the property screen. */
-void LifePropertyMenu_BuildLabels(void *arg0) {
-    u8 *p = arg0;
-    s32 obj = (s32)SurfBuilder_Create(0x40);
-    *(s32 *)(p + 0x2E78) = obj;
-    LifePropertyMenu_DrawLabels(arg0, obj);
-    Screen_AttachNode(p + 0x2D60, (void *)((p + 0x2C80)));
-    Pane_SetRoot(p + 0x2D60, 0);
-    Picture_SetData(p + 0x2D60, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(p + 0x2E78)), 1)));
-}
-
-/* Draws the four fixed titles of the property screen. */
-void LifePropertyMenu_DrawLabels(void *arg0, s32 arg1) {
-    struct Rod20_2A408 t = { { 0x40000400, 0x4000046C, 0x400004D8, 0x40000544, 0 } };
-    s32 *p = t.v;
-    u8 i;
-    for (i = 0; p[i] != 0; i++) {
-        SurfBuilder_AddGroup((void *)arg1, FILE_mylife_important_home, t.v[i]);
-    }
-}
-
-#pragma use_lmw_stmw on
-/* Writes how many things there are at home and how many fit. */
-void LifePropertyMenu_BuildItemCount(void *p) {
-    extern void NumberText_SetAlign(void *, s32);
-    extern void NumberText_SetValue(void *, s32, s32, s32);
-    extern void NumberText_SetSymbol(void *, s32);
-    extern int Life_CountHomeItems();
-    extern s32 Life_GetHouse(void);
-    extern u32 LifeHouse_GetStorageSize(void *);
-    extern u8 *LifePropertyMenu_GetNumberPlace(u8 *, u8 *);
-    f32 pos[2] __attribute__((aligned(16)));
-    u32 i;
-    u8 *arg0 = p;
-    void **obj;
-    u32 n;
-    for (i = 0; i < 3; i++) {
-        obj = (void **)(arg0 + 0x2F80) + (u8)i;
-        *obj = NumberText_Create(arg0 + 0x2C80, 2, 0x10);
-        Pane_SetRoot(*obj, 0);
-        NumberText_SetAlign(*obj, 1);
-        NumberText_SetColor(*obj, 3);
-        Math_ClearVec4(pos);
-        Layout_LoadPoint(pos, places427F04[(s32)LifePropertyMenu_GetNumberPlace(arg0, (u8 *)(u8)i)][0],
-                    places427F04[(s32)LifePropertyMenu_GetNumberPlace(arg0, (u8 *)(u8)i)][2]);
-        Pane_SetPos(*obj, pos);
-        if ((s32)LifePropertyMenu_GetNumberPlace(arg0, (u8 *)(u8)i) == 0xB) {
-            NumberText_SetValue(*obj, Life_CountHomeItems(), 1, 0);
-        } else if ((s32)LifePropertyMenu_GetNumberPlace(arg0, (u8 *)(u8)i) == 0xC) {
-            NumberText_SetSymbol(*obj, 0xD);
-        } else if ((s32)LifePropertyMenu_GetNumberPlace(arg0, (u8 *)(u8)i) == 0xD) {
-            n = LifeHouse_GetStorageSize((u32 *)Life_GetHouse());
-            NumberText_SetValue(*obj, (u8)n, 1, 0);
-        }
-    }
-}
-#pragma use_lmw_stmw reset
-extern void LifeHouseView_Load(u8 *);
-extern void LifeHouseView_Show(u8 *, u8 *);
-extern void LifeCarsView_Build(u8 *, u8 *);
-extern void LifeFamilyView_Build(u8 *, u8 *);
-/* Tells which mark a number of the count uses. */
-u8 *LifePropertyMenu_GetNumberPlace(u8 *arg0, u8 *arg1) {
-    return arg1 + 0xB;
-}
-
-/* Adds the picture of the player's house. */
-void LifePropertyMenu_BuildHouse(void *p) {
-    u8 *arg0 = p;
-    LifeHouseView_Load(arg0 + 0x2F90);
-    LifeHouseView_Show(arg0 + 0x2F90, arg0 + 0x2C80);
-}
-
-extern void LifeCarsView_Load(u8 *);
-/* Adds the pictures of the garage. */
-void LifePropertyMenu_BuildCars(void *p) {
-    u8 *arg0 = p;
-    LifeCarsView_Load(arg0 + 0x30B0);
-    LifeCarsView_Build(arg0 + 0x30B0, arg0 + 0x2C80);
-}
-
-/* Adds the pictures of the family. */
-void LifePropertyMenu_BuildFamily(void *p) {
-    u8 *arg0 = p;
-    LifeFamilyView_Build(arg0 + 0x3880, arg0 + 0x2C80);
-}
-
-/* Reads several marks of the property screen in a row. */
-void LifePropertyMenu_ReadPlaces(void *arg0, u32 arg1, s32 arg2) {
-    s32 (*p)[3] = (s32 (*)[3])((u8 *)places427F04 + arg2 * 0xC);
-    u8 i;
-    for (i = 0; i < arg1; i++) {
-        Layout_LoadPoint((u8 *)arg0 + i * 0x10, p[i][0], p[i][1]);
-    }
-}
-#pragma fp_contract off
-/* Gives the place of the next picture of a table, by columns and rows. */
-void LifePropertyMenu_NextPlace(f32 *__restrict origin, u32 columns, f32 *out, u8 *column, u8 *row, f32 stepX, f32 stepY) {
-    out[0] = origin[0] + stepX * *column;
-    out[1] = origin[1] + stepY * *row;
-    (*column)++;
-    if (*column == columns) {
-        *column = 0;
-        (*row)++;
-    }
-}
-#pragma fp_contract reset
-
-/* Adds the three buttons above and the title. */
-void LifePropertyMenu_BuildButtons(void *p) {
-    u8 *arg0 = p;
-    LifePropertyButtons_Build(arg0 + 0x3FB0, (s32)(arg0 + 0x2BA0));
-    LifePropertyMenu_BuildTitle(arg0);
-}
-
-void LifePropertyMenu_BuildTitle(u8 *arg0);
-/* Adds the title of the property screen. */
-void LifePropertyMenu_BuildTitle(u8 *arg0) {
-    f32 pos[2] __attribute__((aligned(16)));
-    Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, places427F04[3][0], places427F04[3][1]);
-    Screen_AddTitleAt(arg0, pos[0], pos[1], FILE_mylife_important_base, 0x40000300);
-}
-
-s32 LifePropertyButtons_GetScene(u8 *arg0);
-#pragma cplusplus on
-/* Opens the screen of the chosen button. */
-extern "C" void LifePropertyMenu_OpenButtonScene(Obj427380 *arg0) {
-    arg0->vfC0(LifePropertyButtons_GetScene((u8 *)arg0 + 0x3FB0), 0);
-    Screen_SetState(arg0, 7);
-}
-#pragma cplusplus reset
-/* Adds the cursor, on the house. */
-void LifePropertyMenu_BuildCursor(void *p) {
-    u8 *arg0 = p;
-    *(void **)(arg0 + 0x41E0) = CursorFrame_NewOnPicture(arg0 + 0x2C80, FILE_mylife_house, *(s32 *)(arg0 + 0x2F90), arg0 + 0x2FA0);
-}
-
-/* Creates a cursor with the size of a picture and puts it in a place. */
-void *CursorFrame_NewOnPicture(void *arg0, s32 file, s32 offset, void *arg3) {
-    void *p = CursorFrame_New((void *)arg0, 0);
-    Pane_SetRoot(p, 0);
-    CursorFrame_FitPictureFromFile(p, file, (s32)offset, 1);
-    Pane_SetPos(p, arg3);
-    return p;
-}
-
-/* Sells the chosen car: gives the money, takes the rank points back and empties its place. */
-void LifePropertyMenu_SellCar(u8 *arg0) {
-    extern u32 *Life_GetCar();
-    extern void LifeCar_GetResalePrice();
-    extern void Life_AddMoney();
-    extern void LifeRank_TakeCarSale();
-    u8 id = LifePropertyFocus_GetIndex(arg0 + 0x41E4);
-    u8 *p = (u8 *)Life_GetCar(id);
-    LifeCar_GetResalePrice(p[0]);
-    Life_AddMoney();
-    LifeRank_TakeCarSale(p[0]);
-    LifeCarsView_RemoveCar(arg0 + 0x30B0, id);
-    if (arg0[0x30B1] == 0) {
-        LifePropertyFocus_GoToHouse(arg0 + 0x41E4, 2);
-    } else {
-        if (id == arg0[0x30B1]) id--;
-        LifePropertyFocus_Select(arg0 + 0x41E4, 3, id);
-    }
-}
-
-extern void LifeHouseView_WriteText(s32, s32, void *, u8);
-extern void LifeCarsView_WriteText(void *arg0, u8 arg1, void *arg2, u8 left);
-extern void LifeFamilyView_WriteText(u8 *arg0, u8 arg1, void *arg2, u8 left);
-/* writes the text of the page that is shown and gives it to the text box */
-void LifePropertyMenu_ShowDescription(void *arg0) {
-    u8 *self = (u8 *)arg0;
-    u8 text[0x100];
-    u8 id = LifePropertyFocus_GetIndex(self + 0x41E4);
-    s32 page = LifePropertyFocus_GetZone(self + 0x41E4);
-    if (page == 2) {
-        LifeHouseView_WriteText((s32)(self + 0x2F90), id, text, 0x80);
-    } else if (page == 3) {
-        LifeCarsView_WriteText(self + 0x30B0, id, text, 0x80);
-    } else if (page == 4) {
-        LifeFamilyView_WriteText(self + 0x3880, id, text, 0x80);
-    } else {
-        return;
-    }
-    if (LifePropertyMenu_IsTextShown(self) == 0) {
-        LifePropertyMenu_ShowText(self, 1);
-    }
-    LifeTextFrame_SetLine(*(void **)(self + 0x2E70), text, 0);
-}
-
-/* Finds the picture and the place of the player's house. */
-void LifeHouseView_Load(u8 *arg0) {
-    extern s32 Life_GetHouse(void);
-    extern void *LifeHouse_GetPicture(s32);
-    *(s32 *)arg0 = (s32)LifeHouse_GetPicture((s32)Life_GetHouse());
-    Layout_LoadPoint(arg0 + 0x10, FILE_mylife_important_home, 0x40000098);
-}
-
-/* Shows the picture of the player's house. */
-void LifeHouseView_Show(u8 *arg0, u8 *arg1) {
-    Screen_AttachNode(arg0 + 0x20, (void *)arg1);
-    Pane_SetRoot(arg0 + 0x20, 0);
-    Picture_Load(arg0 + 0x20, FILE_mylife_house, *(s32 *)arg0);
-    Pane_SetPos(arg0 + 0x20, arg0 + 0x10);
-}
-
-/* Writes the name of the player's house. */
-void LifeHouseView_WriteText(s32 arg0, s32 arg1, void *arg2, u8 arg3) {
-    extern s32 Life_GetHouse(void);
-    extern void LifeText_CopyMenuText(void *, void *, void *, u8 *);
-    u8 v;
-    void *p = (void *)Life_GetHouse();
-    v = arg3;
-    LifeText_CopyMenuText((void *)4, p, arg2, &v);
-}
 typedef struct { u16 v[6]; } T6_429850;
-typedef struct { u16 v[7]; } T7_429850;
 typedef struct { u16 v[8]; } T8_429850;
-__declspec(section ".rodata") static T6_429850 tA429850 = { { 0x22, 0xde, 0xdc, 0xed, 0x22, 0xffff } };
-__declspec(section ".rodata") static T7_429850 tB429850 = { { 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0x22, 0xffff } };
-__declspec(section ".rodata") static T8_429850 tC429850 = { { 0x22, 0xe8, 0xea, 0xe9, 0xef, 0xe3, 0x22, 0xffff } };
-__declspec(section ".rodata") static T6_429850 tD429850 = { { 0x22, 0xdf, 0xdc, 0xf4, 0x22, 0xffff } };
 #pragma legacy_struct_alignment on
-#pragma use_lmw_stmw on
 typedef struct { T6_429850 t; } __attribute__((aligned(4))) C6_429850;
 typedef struct { T8_429850 t; } __attribute__((aligned(8))) C8_429850;
 typedef struct { u16 year; u8 month; u8 day; } __attribute__((aligned(4))) Date429850;
-/* Writes the name of a car and since when he has had it. */
-void LifeCarsView_WriteText(void *arg0, u8 arg1, void *arg2, u8 left) {
-    void LifeCar_GetPurchaseDate(void *, u8 *);
-    void LifeText_WriteNumber(s32, u16 *, u32);
-    void LifeText_CopyMenuText(void *, void *, void *, u8 *);
-    s32 LifeText_FixLineBreaks(s32, s32);
-    s32 LifeText_ReplaceMark(u16 *, u16 *, s32, s32);
-    u32 *Life_GetCar();
-    C6_429850 a;
-    T7_429850 b;
-    C8_429850 c;
-    T6_429850 d;
-    u16 buf[8];
-    Date429850 date;
-    u8 v;
-    a.t = tA429850;
-    b = tB429850;
-    c.t = tC429850;
-    d = tD429850;
-    v = left;
-    LifeText_CopyMenuText((void *)0x1F, (void *)0, arg2, &v);
-    v = left;
-    ((void (*)(u8, u8 *))LifeCar_GetPurchaseDate)(arg1, (u8 *)&date);
-    LifeText_WriteNumber(date.year, buf, 8);
-    LifeText_ReplaceMark(b.v, buf, (s32)arg2, v);
-    LifeText_WriteNumber(date.month, buf, 8);
-    LifeText_ReplaceMark(c.t.v, buf, (s32)arg2, v);
-    LifeText_WriteNumber(date.day, buf, 8);
-    LifeText_ReplaceMark(d.v, buf, (s32)arg2, v);
-    LifeText_FixLineBreaks((s32)arg2, v);
-    LifeText_ReplaceMark(a.t.v, (u16 *)LifeCar_GetName(*(u8 *)((u32 *(*)(u8))Life_GetCar)(arg1)), (s32)arg2, v);
-}
-#pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
-
-/* Tells the day a car was bought. */
-void LifeCar_GetPurchaseDate(void *arg0, u8 *arg1) {
-    extern u32 *Life_GetCar();
-    u32 *d = Life_GetCar();
-    *(u16 *)arg1 = (d[1] >> 24) + 0x76C;
-    arg1[2] = (d[1] >> 20) & 0xF;
-    arg1[3] = (d[1] >> 15) & 0x1F;
-}
-
-/* Takes the size of the garage and the number of cars. */
-void LifeCarsView_Load(u8 *arg0) {
-    extern s32 Life_GetHouse(void);
-    extern u32 LifeHouse_GetGarageSize(s32);
-    extern s32 Life_CountCars(void);
-    arg0[0] = LifeHouse_GetGarageSize((s32)Life_GetHouse());
-    arg0[1] = Life_CountCars();
-}
-#pragma cplusplus on
-extern "C" void LifePropertyMenu_NextPlace(f32 *__restrict origin, u32 columns, f32 *out, u8 *column, u8 *row, f32 stepX, f32 stepY);
-extern "C" void LifeCarsView_BuildSellHint(Holder429C68 *arg0, s32 arg1);
-#pragma cplusplus reset
-#pragma use_lmw_stmw on
-/* puts the pictures of the pages in rows of three */
-void LifeCarsView_Build(u8 *self, u8 *parent) {
-    f32 size[4] __attribute__((aligned(16)));
-    f32 right[4] __attribute__((aligned(16)));
-    f32 origin[4] __attribute__((aligned(16)));
-    u8 column, row;
-    f32 stepX, stepY;
-    u8 *item;
-    s32 file;
-    u32 i;
-    Math_ClearVec4(origin);
-    Math_ClearVec4(right);
-    Math_ClearVec4(size);
-    LifePropertyMenu_ReadPlaces(origin, 3, 15);
-    stepX = right[0] - origin[0];
-    stepY = size[1] - origin[1];
-    column = 0;
-    row = 0;
-    for (i = 0; (u8)i < self[0]; i++) {
-        item = self + (u8)i * 0x120;
-        if ((u8)i < self[1]) {
-            u8 *page = (u8 *)((u32 *(*)(u8))Life_GetCar)(i);
-            *(s32 *)(item + 0x10) = LifeCar_GetPicture(page[0], page[1]);
-            file = FILE_mylife_car;
-        } else {
-            *(s32 *)(item + 0x10) = 0x40000364;
-            file = FILE_mylife_important_home;
-        }
-        ((s32 (*)(s32, s32, s32, s32, s32, f32, f32))LifePropertyMenu_NextPlace)((s32)(origin), (s32)(3), (s32)((f32 *)(item + 0x120)), (s32)(&column), (s32)(&row), stepX, stepY);
-        Screen_AttachNode(item + 0x20, (void *)parent);
-        Pane_SetRoot(item + 0x20, 0);
-        Picture_Load(item + 0x20, file, *(s32 *)(item + 0x10));
-        Pane_SetPos(item + 0x20, item + 0x120);
-    }
-    LifeCarsView_BuildSellHint((struct Holder429C68 *)self, (s32)parent);
-}
-#pragma use_lmw_stmw reset
-
-extern u32 Input_GetControllerType(s32);
-#pragma cplusplus on
-/* Adds the picture of the button that sells, by the kind of controller. */
-extern "C" void LifeCarsView_BuildSellHint(Holder429C68 *arg0, s32 arg1) {
-    s32 state = Input_GetControllerType(0);
-    s32 v;
-    if (state == 2) {
-        v = 0x40000610;
-    } else if (state == 3) {
-        v = 0x400005C8;
-    } else {
-        v = 0x40000658;
-    }
-    Picture_LoadAtMark(arg1, &arg0->o, FILE_mylife_important_home, 0x400000B0, FILE_mylife_important_home, v);
-    arg0->o.vf10(0);
-}
-
-/* Takes a sold car out and moves the rest one place. */
-extern "C" void LifeCarsView_RemoveCar(void *self, u8 i) {
-    u8 *arg0 = (u8 *)self;
-    u8 *e;
-    s32 v;
-    Life_RemoveCar(i);
-    arg0[1]--;
-    for (; i < arg0[1]; i++) {
-        u8 *t;
-        e = arg0 + i * 0x120;
-        t = (u8 *)((u32 *(*)(u8))Life_GetCar)(i);
-        v = LifeCar_GetPicture(t[0], t[1]);
-        *(s32 *)(e + 0x10) = v;
-        Picture_Load(e + 0x20, FILE_mylife_car, v);
-        Pane_SetPos(e + 0x20, e + 0x120);
-    }
-    e = arg0 + i * 0x120;
-    *(s32 *)(e + 0x10) = 0x40000364;
-    Picture_Load(e + 0x20, FILE_mylife_important_home, 0x40000364);
-    Pane_SetPos(e + 0x20, e + 0x120);
-}
-
-extern "C" {
-void LifePropertyMenu_ReadPlaces(void *, u32, s32);
-void *LifeContactBook_GetAt(void *, s32);
-s32 LifeContact_GetFace(void);
-void LifePropertyMenu_NextPlace(f32 *__restrict origin, u32 columns, f32 *out, u8 *column, u8 *row, f32 stepX, f32 stepY);
-}
-/* puts the pictures of the owned objects of kind 3 in rows of six */
-#pragma optimization_level 1
-/* Puts the pictures of the persons of the family that are among his contacts. */
-extern "C" void LifeFamilyView_Build(u8 *self, u8 *parent) {
-    f32 right[4] __attribute__((aligned(16)));
-    f32 origin[4] __attribute__((aligned(16)));
-    u8 column, row;
-    f32 stepX, stepY;
-    u8 *item;
-    s32 count;
-    u8 shown;
-    s32 i;
-    void *list;
-    Math_ClearVec4(origin);
-    Math_ClearVec4(right);
-    LifePropertyMenu_ReadPlaces(origin, 2, 18);
-    stepX = right[0] - origin[0];
-    column = shown = 0;
-    stepY = 0.0f;
-    row = 0;
-    list = LifeContactBook_Get();
-    count = LifeContactBook_GetCount(list);
-    for (i = 0; i < count; i++) {
-        s32 *entry = (s32 *)LifeContactBook_GetAt(list, i);
-        if (entry[1] == 3) {
-            item = self + shown * 0x130;
-            shown++;
-            *(s32 **)(item + 0x130) = entry;
-            *(s32 *)(item + 0x10) = LifeContact_GetFace();
-            LifePropertyMenu_NextPlace(origin, 6, (f32 *)(item + 0x120), &column, &row, stepX, stepY);
-            Screen_AttachNode(item + 0x20, (void *)parent);
-            Pane_SetRoot(item + 0x20, 0);
-            Picture_Load(item + 0x20, FILE_mylife_chara, *(s32 *)(item + 0x10));
-            Pane_SetPos(item + 0x20, item + 0x120);
-        }
-    }
-    self[0] = shown;
-}
-#pragma optimization_level reset
-
-#pragma cplusplus reset
-#pragma opt_propagation off
 typedef struct { u16 v[7]; } T7_429F30;
 typedef struct { u16 v[8]; } T8_429F30;
-__declspec(section ".rodata") static T7_429F30 tA429F30 = { { 0x22, 0xe6, 0xe4, 0xe9, 0xdf, 0x22, 0xffff } };
-__declspec(section ".rodata") static T7_429F30 tB429F30 = { { 0x22, 0xe9, 0xdc, 0xe8, 0xe0, 0x22, 0xffff } };
-__declspec(section ".rodata") static T8_429F30 tC429F30 = { { 0x22, 0xf4, 0xe0, 0xdc, 0xed, 0xee, 0x22, 0xffff } };
 #pragma legacy_struct_alignment on
-#pragma use_lmw_stmw on
 typedef struct { T8_429F30 t; } __attribute__((aligned(8))) C8_429F30;
 typedef struct { T7_429F30 t; } __attribute__((aligned(4))) C7_429F30;
 typedef struct { u16 v[4]; } __attribute__((aligned(8))) B4_429F30;
-u8 LifeFamilyView_GetKindText(void *p, s32 i);
-extern s32 LifeContact_GetAge(s32 *);
-extern s32 LifeContact_GetName(s32 *);
-/* Writes who a person of the family is, with name and age. */
-void LifeFamilyView_WriteText(u8 *arg0, u8 arg1, void *arg2, u8 left) {
-    void LifeText_WriteNumber(s32, u16 *, u32);
-    void LifeText_CopyMenuText(void *, void *, void *, u8 *);
-    s32 LifeText_ReplaceMark(u16 *, u16 *, s32, s32);
-    u8 *p = arg0 + arg1 * 0x130;
-    s32 x;
-    C7_429F30 a;
-    T7_429F30 b;
-    C8_429F30 c;
-    B4_429F30 buf;
-    u8 v;
-
-    a.t = tA429F30;
-    b = tB429F30;
-    c.t = tC429F30;
-    x = *(s32 *)(p + 0x130);
-    v = left;
-    LifeText_CopyMenuText((void *)0x1F, (void *)2, arg2, &v);
-    v = left;
-    LifeText_ReplaceMark(a.t.v, (u16 *)((void *(*)(s32, s32))LifeText_Get)(0x1F, ((s32 (*)(u8 *, u8))LifeFamilyView_GetKindText)(arg0, arg1)), (s32)arg2, v);
-    LifeText_WriteNumber(((s32 (*)(s32))LifeContact_GetAge)(x), buf.v, 4);
-    LifeText_ReplaceMark(c.t.v, buf.v, (s32)arg2, v);
-    LifeText_ReplaceMark(b.v, (u16 *)((void *(*)(s32))LifeContact_GetName)(x), (s32)arg2, v);
-}
-#pragma use_lmw_stmw reset
 #pragma legacy_struct_alignment reset
-#pragma opt_propagation reset
-
-s32 LifeContact_GetPersonId(void *p);
-s32 *Life_GetFamilyMember(s32 id);
-void LifePropertyButtons_BuildSheet(void *p);
-void LifePropertyButtons_BuildMark(void *p);
-void LifePropertyButtons_BuildCursor(void *p);
-void LifePropertyButtons_DrawAll(void *p);
-/* Tells which text names a person of the family: wife, oldest son, second daughter. */
-u8 LifeFamilyView_GetKindText(void *p, s32 i) {
-    s32 *r = Life_GetFamilyMember(LifeContact_GetPersonId(*(void **)((u8 *)p + i * 0x130 + 0x130)) - 100);
-    if (*r == 3) {
-        return 3;
-    }
-    if (*r == 1) {
-        return *((u8 *)r + 0x1D) + 4;
-    }
-    if (*r == 2) {
-        return *((u8 *)r + 0x1D) + 9;
-    }
-    return 3;
-}
-
-/* Gives the number of the person of a contact. */
-s32 LifeContact_GetPersonId(void *p) {
-    return *(u16 *)((u8 *)p + 8);
-}
-
-/* Builds the three buttons above the property screen. */
-void LifePropertyButtons_Build(void *p, s32 arg1) {
-    *(s32 *)((u8 *)p + 0x224) = arg1;
-    LifePropertyButtons_BuildSheet(p);
-    LifePropertyButtons_BuildMark(p);
-    LifePropertyButtons_BuildCursor(p);
-}
-
-/* Joins the pictures of the three buttons in one. */
-void LifePropertyButtons_BuildSheet(void *arg0) {
-    Unk42A184 *p = arg0;
-    p->unk110 = (s32)SurfBuilder_Create(0x40);
-    LifePropertyButtons_DrawAll(p);
-    Screen_AttachNode(p->unk120, (void *)p->unk224);
-    Pane_SetRoot(p->unk120, 0);
-    Picture_SetData(p->unk120, (void *)((s32)SurfBuilder_Build((void *)p->unk110, 1)));
-}
-
-/* Draws the three buttons above the property screen. */
-void LifePropertyButtons_DrawAll(void *arg0) {
-    f32 pos[2] __attribute__((aligned(16)));
-    const Unk2A378 *e;
-    u32 i = 0;
-    do {
-        s32 *q;
-        Math_ClearVec4(pos);
-        e = &buttons427F04[(u8)i];
-        q = (s32 *)e->unk4;
-        Layout_LoadPoint(pos, q[0], q[1]);
-        SurfBuilder_AddGroup(*(void **)((u8 *)arg0 + 0x110), FILE_mylife_important_base, e->unk0);
-        i++;
-    } while (i < 3);
-}
-
-/* Adds the mark of the button of the present screen. */
-void LifePropertyButtons_BuildMark(void *arg0) {
-    Picture_LoadAtMark(*(s32 *)((u8 *)arg0 + 0x224), (u8 *)arg0 + 0x10, FILE_mylife_important_base, 0x40000088,
-        FILE_mylife_important_base, 0x40000500);
-}
-
-/* Adds the cursor of the three buttons, on the second. */
-void LifePropertyButtons_BuildCursor(void *arg0) {
-    void *p = Pane_GetPos((u8 *)arg0 + 0x10);
-    *(void **)arg0 = CursorFrame_NewOnPicture(*(void **)((u8 *)arg0 + 0x224), FILE_mylife_important_base, 0x40000428, p);
-    *((u8 *)arg0 + 0x220) = 1;
-}
-
-/* Moves among the three buttons and goes round at the ends. */
-void LifePropertyButtons_MoveCursor(u8 *arg0) {
-    extern s32 Input_IsRightPressed(s32);
-    extern s32 Input_IsLeftPressed(s32);
-    f32 pos[2] __attribute__((aligned(16)));
-    f32 v[2] __attribute__((aligned(16)));
-    s8 *idx = (s8 *)arg0 + 0x220;
-    if (Input_IsRightPressed(0) != 0) {
-        if (++*idx == 3) {
-            *idx = 0;
-        }
-    } else if (Input_IsLeftPressed(0) != 0) {
-        if (--*idx < 0) {
-            *idx = 2;
-        }
-    }
-    Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, FILE_mylife_important_base, places427F04[*idx][1]);
-    Pane_SetPos(*(void **)arg0, Math_SetPoint(v, pos[0], pos[1]));
-}
-
-/* Tells which screen the chosen button opens. */
-s32 LifePropertyButtons_GetScene(u8 *arg0) {
-    return buttons427F04[(s8)arg0[0x220]].unk8;
-}
-
-#pragma cplusplus on
-/* Frees the pictures and the cursor of the three buttons. */
-extern "C" void LifePropertyButtons_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x110) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x110);
-        *(Obj425D24 **)(arg0 + 0x110) = 0;
-    }
-    if (*(Obj425D24 **)(arg0 + 0x0) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x0);
-        *(Obj425D24 **)(arg0 + 0x0) = 0;
-    }
-}
-#pragma cplusplus reset
-
-/* Gives the cursor its four parts and puts it on the house. */
-void LifePropertyFocus_Init(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
-    arg0[5] = arg1;
-    arg0[6] = arg2;
-    arg0[7] = arg3;
-    arg0[0] = arg4;
-    arg0[1] = (s32)arg5;
-    CursorFrame_SetStill((void *)*arg5, 1);
-    LifePropertyFocus_GoToZone(arg0, 2);
-}
-
-#pragma use_lmw_stmw on
-/* Loads a picture and puts it on a mark of a file. */
-void Picture_LoadAtMark(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    f32 pos[2] __attribute__((aligned(16)));
-    Math_ClearVec4(pos);
-    Layout_LoadPoint(pos, arg2, arg3);
-    Screen_AttachNode(arg1, (void *)arg0);
-    Pane_SetRoot(arg1, 0);
-    Picture_Load(arg1, arg4, arg5);
-    Pane_SetPos(arg1, pos);
-}
-
-/* Writes a number with the letters of the game. */
-void LifeText_WriteNumber(s32 arg0, u16 *arg1, u32 arg2) {
-    char buf[0x18];
-    char s[2];
-    u8 len;
-    u8 i;
-    sprintf(buf, lbl_1_data_1358EC, arg0);
-    len = strlen(buf);
-    i = 0;
-    while (i < len && i < arg2) {
-        *(u16 *)s = 0;
-        s[0] = buf[i];
-        arg1[i] = LifeText_GetDigitCode(atoi(s));
-        i++;
-    }
-    arg1[i] = -1;
-}
-
-__declspec(section ".rodata") static Rod2A498 lbl_1_rodata_2A498 = { 8190, 65535 };
-const u16 lbl_1_rodata_2A49C[2] = { 0, 0xFFFF };
-/* Adds a short mark at the end of a text, before the next line. */
-void LifeText_AppendLineBreak(void *arg0, u8 *arg1) {
-    u16 tmp[2];
-    const u16 *p = &lbl_1_rodata_2A498.a;
-    u8 v = *arg1;
-    tmp[0] = *p++;
-    tmp[1] = *p;
-    Text_AppendLetters(arg0, tmp, v);
-    *arg1 = v - Text_GetEndLength(tmp);
-}
-
-/* Copies a menu text of MLB Life and notes how much room is left. */
-void LifeText_CopyMenuText(void *arg0, void *arg1, void *arg2, u8 *arg3) {
-    u8 v = *arg3;
-    void *p = LifeText_Get();
-    Text_CopyLimited(arg2, p, v);
-    *arg3 = v - Text_GetEndLength(arg2);
-}
-
-/* Copies a text and notes how much room is left. */
-void LifeText_CopyWithRoom(void *arg0, void *arg1, u8 *arg2) {
-    u8 v = *arg2;
-    Text_CopyLimited(arg1, arg0, v);
-    *arg2 = v - Text_GetEndLength(arg1);
-}
-
-/* Joins a menu text of MLB Life at the end of another. */
-void LifeText_AppendMenuText(void *arg0, void *arg1, void *arg2, u8 *arg3) {
-    u8 v = *arg3;
-    void *p = LifeText_Get();
-    Text_AppendLetters(arg2, p, v);
-    *arg3 = v - Text_GetEndLength(p);
-}
-
-/* Joins a text at the end of another and notes how much room is left. */
-void LifeText_AppendWithRoom(void *arg0, void *arg1, u8 *arg2) {
-    u8 v = *arg2;
-    Text_AppendLetters(arg1, arg0, v);
-    *arg2 = v - Text_GetEndLength(arg0);
-}
-
-#pragma function_align 4
-/* Finds where a mark is inside a text. */
-u8 LifeText_FindMark(u16 *arg0, u16 *arg1) {
-    u8 len0 = Text_GetEndLength(arg0);
-    u8 len1 = Text_GetEndLength(arg1);
-    u8 i = 0;
-    u8 j = 0;
-    u8 start = 0;
-
-    for (; i < len1; i++) {
-        if (arg0[j] == arg1[i]) {
-            if (j == 0) {
-                start = i;
-            }
-            j++;
-            if (j == len0) {
-                return i - (len0 - 1);
-            }
-        } else {
-            if (len0 > len1 - i) {
-                break;
-            }
-            if (j != 0) {
-                j = 0;
-                i = start;
-            }
-        }
-    }
-    return len0;
-}
-#pragma function_align reset
-/* Changes a mark of a text for a name or a number. */
-s32 LifeText_ReplaceMark(u16 *arg0, u16 *arg1, s32 arg2, s32 arg3) {
-    u16 tmp[0x84];
-    u8 v = 0x80;
-    u8 a = LifeText_FindMark(arg0, (u16 *)arg2);
-    u8 b;
-    if (a == Text_GetEndLength(arg0)) {
-        return 0;
-    }
-    if (a != 0) {
-        Text_CopyLimited(tmp, (void *)arg2, a);
-        v = v - Text_GetEndLength(tmp);
-    } else {
-        tmp[0] = -1;
-    }
-    b = Text_GetEndLength(arg0);
-    LifeText_AppendWithRoom(arg1, tmp, &v);
-    LifeText_AppendWithRoom((u8 *)arg2 + (a << 1) + (b << 1), tmp, &v);
-    v = arg3;
-    LifeText_CopyWithRoom(tmp, (void *)arg2, &v);
-    return 1;
-}
 
 typedef struct { u16 v[5]; } Rod5A;
 typedef struct { u16 v[2]; } Rod2A;
-extern s32 LifeText_ReplaceMark(u16 *a, u16 *b, s32 c, s32 d);
-#pragma legacy_struct_alignment on
-typedef struct { u16 v[5]; } A42A9EC;
-typedef struct { u16 v[2]; } B42A9EC;
-__declspec(section ".rodata") static Rod5A lbl_1_rodata_2A4A0 = { { 78, 269, 78, 265, 65535 } };
-__declspec(section ".rodata") static s32 lbl_1_rodata_2A4AC[7] = { 0x1ffeffff, 0x10020000, 4053, 0x3088000, 4, 0x10000000, 0 };
-/* Changes all the written line breaks of a text for the real one. */
-s32 LifeText_FixLineBreaks(s32 arg0, s32 arg1) {
-    A42A9EC a = *(const A42A9EC *)&lbl_1_rodata_2A4A0;
-    B42A9EC b = *(const B42A9EC *)&lbl_1_rodata_2A4AC;
-    s32 ret = 0;
-    s32 r = 1;
-    while (r != 0) {
-        r = LifeText_ReplaceMark(a.v, b.v, arg0, arg1);
-        if (r != 0 && ret == 0) ret = 1;
-    }
-    return ret;
-}
-#pragma legacy_struct_alignment reset
-
 #pragma cplusplus on
-extern "C" void LifePropertyFocus_SetIndex(u8 *arg0, u8 arg1);
-extern "C" void LifePropertyFocus_SetZone(s32 *arg0, s32 arg1);
-/* Takes the cursor to another part, unless it is empty. */
-extern "C" s32 LifePropertyFocus_GoToZone(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
-        LifePropertyFocus_SetZone((s32 *)arg0, *(s32 *)((u8 *)arg0 + 0xC));
-        LifePropertyFocus_SetIndex((u8 *)arg0, ((u8 *)arg0)[0x11]);
-    } else {
-        if (arg1 == 3 && (*(u8 **)((u8 *)arg0 + 0x18))[1] == 0) {
-            return 0;
-        }
-        if (arg1 == 4 && (*(u8 **)((u8 *)arg0 + 0x1C))[0] == 0) {
-            return 0;
-        }
-        if (*(s32 *)((u8 *)arg0 + 8) == 3) {
-            ((Obj425D84 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x6D0))->vf10(0);
-        }
-        LifePropertyFocus_SetZone((s32 *)arg0, arg1);
-        LifePropertyFocus_SetIndex((u8 *)arg0, 0);
-    }
-    if (*(s32 *)((u8 *)arg0 + 8) == 3) {
-        ((Obj425D84 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x6D0))->vf10(1);
-    }
-    LifePropertyFocus_PlaceCursor(arg0, 1);
-    return 1;
-}
-#pragma cplusplus reset
-#pragma cplusplus on
-struct V42ABAC { virtual void vf08(); virtual void vf0C(); virtual void vf10(int); };
-struct P42ABAC { s32 h; u8 pad[0xC]; };
-struct E42ABAC { s32 v; u8 pad[0x10C]; u8 pos[0x10]; };
-struct A42ABAC { u8 pad[0x10]; E42ABAC e[1]; };
-struct F42ABAC { s32 v; u8 pad[0x10C]; u8 pos[0x20]; };
-struct B42ABAC { u8 pad[0x10]; F42ABAC e[1]; };
-struct S42ABAC { V42ABAC *o; P42ABAC *p; s32 state; s32 flag; u8 sel; u8 pad[3]; s32 *q; A42ABAC *a; B42ABAC *c; };
 extern "C" void Pane_SetPos(void *, void *);
-/* Puts the cursor on the chosen house, car, person or button. */
-extern "C" void LifePropertyFocus_PlaceCursor(void *self, s32 on) {
-    S42ABAC *s = (S42ABAC *)self;
-    if (s->state == 1) {
-        s->o->vf10(0);
-        ((V42ABAC *)((u8 *)s->p + 0x10))->vf10(0);
-        CursorFrame_SetStill((void *)s->p->h, 0);
-    } else {
-        s32 id;
-        s32 v;
-        void *pos;
-        if (CursorFrame_IsBlinking((u8 *)s->p->h)) {
-            CursorFrame_SetStill((void *)s->p->h, 1);
-            ((V42ABAC *)((u8 *)s->p + 0x10))->vf10(1);
-        }
-        if (s->flag == 1) s->o->vf10(1);
-        if (s->state == 2) {
-            if (on) {
-                id = FILE_mylife_house;
-                v = *s->q;
-            }
-            pos = (u8 *)s->q + 0x10;
-        } else if (s->state == 3) {
-            if (on) {
-                id = FILE_mylife_car;
-                v = s->a->e[s->sel].v;
-            }
-            pos = s->a->e[s->sel].pos;
-        } else {
-            if (on) {
-                id = FILE_mylife_chara;
-                v = s->c->e[s->sel].v;
-            }
-            pos = s->c->e[s->sel].pos;
-        }
-        if (on) {
-            CursorFrame_FitPictureFromFile(s->o, id, (s32)v, 1);
-        }
-        Pane_SetPos(s->o, pos);
-    }
-}
 #pragma cplusplus reset
-#pragma dont_inline off
-typedef struct { u8 pad0[4]; u8 *buttons; s32 page; s32 unkC; u8 row; u8 pad11[7]; u8 *pages; u8 *objects; } Menu42AD50;
-static inline s32 pageOf42AD50(const Menu42AD50 *menu) { return menu->page; }
-/* moves the cursor of the menu; 0 when the button belongs to whoever called */
-s32 LifePropertyFocus_Move(u8 *arg0) {
-    s32 Input_IsDownPressed(s32);
-    s32 Input_IsUpPressed(s32);
-    s32 LifePropertyFocus_GoToZone(void *arg0, s32 arg1);
-    void LifePropertyFocus_Step(u8 *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s8 arg5, s32 arg6);
-    void LifePropertyButtons_MoveCursor(u8 *arg0);
-    s32 LifePropertyButtons_GetScene(u8 *arg0);
-    Menu42AD50 *self = (Menu42AD50 *)arg0;
-    if (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0) {
-        if (self->page == 4 && self->objects[0] < 3) {
-            if (Input_IsRightPressed(0) != 0 && self->row == 1) {
-                return 1;
-            }
-            if (Input_IsLeftPressed(0) != 0 && self->row == 0) {
-                return 1;
-            }
-        }
-        if (self->page == 1) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            LifePropertyButtons_MoveCursor(self->buttons);
-        } else if (Input_IsRightPressed(0) != 0 && self->page == 2) {
-            if (LifePropertyFocus_GoToZone(self, 3) != 0) {
-                Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            }
-        } else if (Input_IsLeftPressed(0) != 0 && self->page == 2) {
-            return 1;
-        } else if (Input_IsRightPressed(0) != 0 && self->page == 3) {
-            LifePropertyFocus_Step(arg0, 0, self->pages[1] - 1, 1, 5, 3, 5);
-        } else if (Input_IsLeftPressed(0) != 0 && self->page == 3) {
-            LifePropertyFocus_Step(arg0, 0, self->pages[1] - 1, 0, 2, 3, 5);
-        } else if (Input_IsRightPressed(0) != 0 && self->page == 4) {
-            LifePropertyFocus_Step(arg0, 0, self->objects[0] - 1, 1, 5, self->objects[0], pageOf42AD50(self));
-        } else if (Input_IsLeftPressed(0) != 0 && self->page == 4) {
-            LifePropertyFocus_Step(arg0, 0, self->objects[0] - 1, 0, 5, self->objects[0], pageOf42AD50(self));
-        }
-    } else if (((s32 (*)())Input_IsUpPressed)(0) != 0 || ((s32 (*)())Input_IsDownPressed)(0) != 0) {
-        if (self->page == 1) {
-            return 1;
-        }
-        if (((s32 (*)())Input_IsUpPressed)(0) != 0 && self->page == 2) {
-            return 1;
-        }
-        if (((s32 (*)())Input_IsDownPressed)(0) != 0 && self->page == 2 && LifePropertyFocus_GoToZone(self, 4) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-        if (((s32 (*)())Input_IsUpPressed)(0) != 0 && self->page == 3) {
-            LifePropertyFocus_Step(arg0, 1, self->pages[1] - 1, 1, 5, 3, 5);
-        } else if (((s32 (*)())Input_IsDownPressed)(0) != 0 && self->page == 3) {
-            LifePropertyFocus_Step(arg0, 1, self->pages[1] - 1, 0, 4, 3, 5);
-        } else if (((s32 (*)())Input_IsUpPressed)(0) != 0 && self->page == 4) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            LifePropertyFocus_GoToZone(self, 2);
-        }
-        ((s32 (*)())Input_IsDownPressed)(0);
-        return 1;
-    } else if (Input_IsCancelPressed(0) != 0) {
-        Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (self->page == 1) {
-            return 0;
-        }
-        LifePropertyFocus_GoToZone(self, 1);
-    } else if (Input_IsAcceptPressed(0) != 0) {
-        if (self->page == 1) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            if (LifePropertyButtons_GetScene(self->buttons) != 0x17F) {
-                return 0;
-            }
-            LifePropertyFocus_GoToZone(self, 0);
-        } else if (self->page == 3) {
-            return 0;
-        }
-    }
-    return 1;
-}
-#pragma dont_inline reset
 
-extern s32 LifePropertyFocus_CalcVerticalStep(s32, u32, u32, u32, s32, u8 *);
-extern s32 LifePropertyFocus_CalcSideStep(s32, s8, u8, u8, s32, u8 *, s32);
-/* Moves inside the cars or the family, or goes to the next part when there is no more. */
-void LifePropertyFocus_Step(u8 *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s8 arg5, s32 arg6) {
-    u8 sp8;
-    s32 moved;
-
-    if (arg1 == 0) {
-        moved = LifePropertyFocus_CalcSideStep((s32)arg0, arg5, arg0[0x10], arg2, arg3, &sp8, arg6);
-    } else {
-        moved = LifePropertyFocus_CalcVerticalStep((s32)arg0, arg0[0x10], arg2, (u8)arg5, arg3, &sp8);
-    }
-    if (moved != 0) {
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        arg0[0x10] = sp8;
-        LifePropertyFocus_PlaceCursor(arg0, 0);
-    } else if (arg4 != 5) {
-        if (LifePropertyFocus_GoToZone(arg0, arg4) != 0) {
-            Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        }
-    }
-}
-
-/* Changes the chosen car or person and remembers the last one. */
-void LifePropertyFocus_SetIndex(u8 *arg0, u8 arg1) {
-    arg0[0x11] = arg0[0x10];
-    arg0[0x10] = arg1;
-}
-
-/* Changes the part that has the cursor and remembers the last one. */
-void LifePropertyFocus_SetZone(s32 *arg0, s32 arg1) {
-    arg0[3] = arg0[2];
-    arg0[2] = arg1;
-}
-
-/* Works out the next place when moving left or right in a table. */
-s32 LifePropertyFocus_CalcSideStep(s32 arg0, s8 cols, u8 cur, u8 last, s32 forward, u8 *out, s32 mode) {
-    s32 next;
-
-    if (cols > 0 && forward == 0 && cur >= cols && cur % cols == 0) {
-        return 0;
-    }
-    if (forward != 0 && cols > 1 &&
-        ((cur + 1 >= cols && (cur + 1) % cols == 0) ||
-         (cur == last && cur < cols && cur >= 2) ||
-         (cur > cols && cur % cols >= 2))) {
-        if (cur < cols) {
-            next = 0;
-        } else {
-            next = (u8)(cur - cur % cols);
-        }
-    } else if (forward != 0 && cur == last && last >= cols) {
-        next = (u8)(cur - (cols - 1));
-    } else if (forward != 0 && cur < last) {
-        next = cur + 1;
-    } else if (forward == 0 && cur != 0) {
-        next = cur - 1;
-    } else if (forward == 0 && mode == 4 && cur == 0) {
-        next = last;
-    } else {
-        return 0;
-    }
-    *out = next;
-    return 1;
-}
-
-/* Works out the next place when moving up or down in a table. */
-s32 LifePropertyFocus_CalcVerticalStep(s32 arg0, u32 arg1, u32 arg2, u32 arg3, s32 arg4, u8 *arg5) {
-    u32 next;
-
-    if (arg4 != 0 && arg1 >= arg3) {
-        next = arg1 - arg3;
-    } else if (arg4 == 0 && (s32)(arg2 - arg1) >= (s32)arg3) {
-        next = arg1 + arg3;
-    } else if (arg4 == 0 && arg1 < arg3 && arg2 >= arg3) {
-        next = arg2;
-    } else {
-        return 0;
-    }
-    *arg5 = next;
-    return 1;
-}
-
-/* Puts the cursor on a given car. */
-void LifePropertyFocus_Select(u8 *arg0, s32 arg1, u8 arg2) {
-    if (arg0[0x10] != arg2) {
-        LifePropertyFocus_SetIndex(arg0, arg2);
-        LifePropertyFocus_PlaceCursor(arg0, 0);
-    }
-}
-
-/* Takes the cursor to a part of the screen after the last car is sold. */
-void LifePropertyFocus_GoToHouse(void *arg0, s32 arg1) {
-    LifePropertyFocus_GoToZone(arg0, arg1);
-}
-
+#pragma dont_inline on
+#pragma use_lmw_stmw on
 /* Starts the screen of the player's equipment, bag and things at home. */
 void *LifeItemsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
@@ -1922,9 +368,6 @@ void *LifeHomeItems_Create(void *arg0) {
     return arg0;
 }
 
-extern void LifeCarsView_RemoveCar(void *, u8);
-extern void LifePropertyFocus_GoToHouse(void *, s32);
-extern void LifePropertyFocus_Select(u8 *, s32, u8);
 /* Deletes the places for the things kept at home. */
 void *LifeHomeItems_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -1964,7 +407,6 @@ void *LifeItemFocus_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
 #pragma inline_depth(0)
 /* Deletes the screen of the player's equipment, bag and things at home. */
 void *LifeItemsMenu_Destroy(void *arg0, s32 arg1) {
@@ -1983,9 +425,10 @@ void *LifeItemsMenu_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma pop
 
 extern void LifeItemSlot_Release(u8 *);
+#pragma inline_depth(smart)
+
 void LifeItemsMenu_Init(void *arg0) {
     SeasonScreen_Init(arg0);
 }
@@ -1996,8 +439,11 @@ extern "C" void LifeBagSlots_Release(void *);
 extern "C" void LifeHomeItems_Release(u8 *);
 extern "C" void LifeItemActions_Release(void *);
 extern "C" void LifeItemFocus_Release(u8 *);
+
 struct D42B918 { virtual ~D42B918(); };
+
 struct H42B918 { u8 p0[0x2F38]; D42B918 *a[12]; u8 p1[0x49A8 - 0x2F68]; D42B918 *b[2]; };
+
 /* Frees everything the screen of the player's equipment, bag and things at home built. */
 extern "C" void LifeItemsMenu_Release(u8 *self) {
     if (*(D42B918 **)(self + 0x2F68)) {
@@ -2132,7 +578,7 @@ extern "C" void LifeItemFocus_Release(u8 *arg0) {
     }
 }
 
-extern struct Rod36_2A658 lbl_1_rodata_2A658;
+
 /* Asks for the files of the screen of the player's equipment, bag and things at home. */
 extern "C" void LifeItemsMenu_RequestFiles(void *arg0) {
     struct Rod36_2A658 s = lbl_1_rodata_2A658;
@@ -2170,11 +616,8 @@ extern "C" void *LifeItemsMenu_New(void *arg0) {
     Task_Start(p, (void *)arg0, -1);
     return p;
 }
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
-#pragma push
-#pragma  cplusplus on
+
 struct V42BFAC { virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC(); virtual void vC0(s32, s32); };
 typedef struct { u8 p0 : 4; u8 f8 : 1; u8 p1 : 2; u8 f1 : 1; } F42BFAC;
 extern "C" s32 LifeItemFocus_Move(void *, u8);
@@ -2191,8 +634,10 @@ extern "C" s32 Input_IsDownPressed(s32);
 extern "C" void LifeItemFocus_UpdateSlide(u8 *);
 extern "C" void LifeItemFocus_EndSlide(u8 *);
 extern "C" void LifeItemFocus_PlaceAfterSlide(Flag0 *);
+
 class Obj427380;
 extern "C" void LifeItemsMenu_OpenButtonScene(Obj427380 *);
+
 /* Handles the screen of items: windows, sliding, moving, choosing and going back. */
 extern "C" void LifeItemsMenu_Update(u8 *self)
 {
@@ -2254,7 +699,7 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
         ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
     }
 }
-#pragma pop
+#pragma cplusplus reset
 
 /* Tells which part of the items has the cursor: worn, bag, home, actions or buttons above. */
 s32 LifeItemFocus_GetZone(void *arg0) {
@@ -2262,6 +707,7 @@ s32 LifeItemFocus_GetZone(void *arg0) {
 }
 
 void LifeItemsMenu_AddPicture(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+
 /* Adds a picture on a mark of a file. */
 void LifeItemsMenu_AddPictureAt(s32 arg0, void *arg1, s32 file, s32 arg3, s32 arg4) {
     f32 pos[2] __attribute__((aligned(16)));
@@ -2281,6 +727,7 @@ void LifeItemsMenu_AddPicture(s32 arg0, void *arg1, s32 file, s32 offset) {
         Picture_Load(arg1, file, offset);
     }
 }
+
 #pragma fp_contract off
 /* gives the next place of a table: from left to right, then the next row */
 void LifeItemsMenu_NextPlace(void *__restrict origin, s32 columns, f32 stepX, f32 stepY, f32 *out, u8 *column, u8 *row) {
@@ -2304,6 +751,7 @@ void LifeItemsMenu_ReadPlaces(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma use_lmw_stmw reset
+
 /* Reads the two marks of one row of the table of places. */
 void LifeItemsMenu_ReadTwoPlaces(void *arg0, u32 arg1, s32 arg2) {
     s32 *p = (s32 *)((u8 *)lbl_1_rodata_2A4C8 + arg2 * 0xC);
@@ -2331,6 +779,7 @@ void LifeItemsMenu_FitCursor(void *arg0, void *arg1, int file, int offset) {
     }
     Pane_SetPos(arg0, arg1);
 }
+
 #pragma use_lmw_stmw on
 /* Works out what can be done with an item: use, put away, throw away or equip. */
 u8 LifeItemSlot_CalcActions(void * self_, int type_, int flag_, int mask_) {
@@ -2388,9 +837,9 @@ s32 LifeItemSlot_IsEmpty(s32 *arg0) {
     return *arg0 == 0;
 }
 
+int LifeItem_GetFlags(void *arg0);
 #pragma dont_inline reset
 
-int LifeItem_GetFlags(void *arg0);
 /* Tells whether an item can be used. */
 int LifeItem_CanUse(void *arg0) {
     return LifeItem_GetFlags(arg0) & 1;
@@ -2402,6 +851,7 @@ int LifeItem_CanEquip(void *arg0) {
 }
 
 extern Rod2A498 lbl_1_rodata_2A688;
+
 /* Adds a short mark at the end of a text, before the next line. */
 void LifeItemText_AppendLineBreak(void *arg0, u8 *arg1) {
     u16 tmp[2];
@@ -2479,8 +929,9 @@ u8 LifeItemText_FindMark(u16 *arg0, u16 *arg1) {
     }
     return n;
 }
-#pragma function_align reset
 extern u8 LifeItemText_FindMark(u16 *a, u16 *b);
+#pragma function_align reset
+
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 /* Changes a mark of a text of the items for another text. */
@@ -2505,7 +956,6 @@ s32 LifeItemText_ReplaceMark(u16 *arg0, u16 *arg1, s32 arg2, s32 arg3) {
     LifeItemText_CopyWithRoom(tmp, (void *)arg2, &v);
     return 1;
 }
-
 #pragma legacy_struct_alignment on
 extern void Screen_EndSheet(void *);
 extern void Screen_ForgetChild(void *, void *);
@@ -2528,36 +978,13 @@ extern void fn_1_1433C(void);
 extern void fn_1_14340(void);
 extern void fn_1_14344(void);
 extern void fn_1_14348(void *);
-extern const u8 lbl_1_rodata_2A4D4[12];
-extern const u8 lbl_1_rodata_2A4E0[336];
-const s32 lbl_1_rodata_2A4C8[3] = { FILE_mylife_important_base, 0x40000084, 0 };
-const u8 lbl_1_rodata_2A4D4[12] = { 0, 0, 15, 158, 64, 0, 0, 136, 0, 0, 0, 0 };
-const u8 lbl_1_rodata_2A4E0[336] = {
-    0, 0, 15, 158, 64, 0, 0, 140, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 128, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0,
-    160, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 144, 0, 0, 0, 0, 0, 0, 15, 158, 64, 0, 0, 148, 0, 0, 0, 0, 0, 0, 16,
-    58, 64, 0, 0, 104, 64, 0, 0, 108, 0, 0, 16, 58, 64, 0, 0, 112, 64, 0, 0, 116, 0, 0, 16, 59, 64, 0, 0, 128, 64,
-    0, 0, 132, 0, 0, 16, 59, 64, 0, 0, 136, 64, 0, 0, 140, 0, 0, 16, 59, 64, 0, 0, 144, 64, 0, 0, 148, 0, 0, 16, 59,
-    64, 0, 0, 184, 64, 0, 0, 188, 0, 0, 16, 59, 64, 0, 0, 192, 64, 0, 0, 196, 0, 0, 16, 59, 64, 0, 0, 172, 64, 0, 0,
-    176, 0, 0, 16, 59, 64, 0, 0, 180, 0, 0, 0, 0, 0, 0, 16, 59, 0, 0, 0, 0, 64, 0, 0, 152, 0, 0, 16, 59, 0, 0, 0, 0,
-    64, 0, 0, 160, 0, 0, 16, 59, 0, 0, 0, 0, 64, 0, 0, 156, 0, 0, 16, 58, 64, 0, 0, 128, 64, 0, 0, 132, 0, 0, 16,
-    58, 64, 0, 0, 136, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 200, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 204, 0, 0, 0, 0,
-    0, 0, 16, 59, 64, 0, 0, 208, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 212, 0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 216,
-    0, 0, 0, 0, 0, 0, 16, 59, 64, 0, 0, 164, 64, 0, 0, 168, 0, 0, 15, 144, 0, 0, 0, 0, 64, 0, 0, 132, 0, 0, 16, 58,
-    64, 0, 0, 120, 0, 0, 0, 0, 0, 0, 16, 58, 64, 0, 0, 124, 0, 0, 0, 0
-};
-void *const  lbl_1_rodata_2A630[9] = {
-    (void *)0x400003ec, (void *)&lbl_1_rodata_2A4C8, (void *)0x15c, (void *)0x40000458, (void *)&lbl_1_rodata_2A4D4,
-    (void *)0x17f, (void *)0x400004c4, (void *)&lbl_1_rodata_2A4E0, (void *)0x180
-};
-const f32 lbl_1_rodata_2A654 = 0.0f;
-__declspec(section ".rodata") struct Rod36_2A658 lbl_1_rodata_2A658 = {
-    FILE_mylife_important_base, FILE_mylife_important_item_select, FILE_mylife_important_item_action, FILE_mylife_item,
-    FILE_mylife_common_number, FILE_mylife_common_vit_bar, FILE_mylife_common_text_frame, FILE_mylife_pawa_code, 0 };
-const f64 lbl_1_rodata_2A680[1] = { 4503599627370496.0 };
+
 __declspec(section ".rodata") Rod2A498 lbl_1_rodata_2A688 = { 0x1FFE, 0xFFFF };
 
 __declspec(section ".rodata") static u16 lbl_1_rodata_2A68C[6] = { 78, 269, 78, 265, 0xFFFF, 0 };
+
 __declspec(section ".rodata") static Rod2A lbl_1_rodata_2A698 = { { 8190, 0xFFFF } };
+
 /* Changes all the written line breaks of a text for the real one. */
 s32 LifeItemText_FixLineBreaks(void *arg0, u8 arg1) {
     Rod5A a = *(const Rod5A *)lbl_1_rodata_2A68C;
@@ -2616,8 +1043,9 @@ void LifeItemsMenu_WriteItemText(u16 arg0, void *arg1, s32 arg2) {
 
 u16 LifeItemFocus_GetIndex(void *arg0);
 s32 LifeGearSlots_GetKind(void *arg0, u8 arg1);
-#pragma push
+
 #pragma opt_common_subs off
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw off
 /* Writes what goes in an empty place: bats, glove, spikes, wristbands or the bag. */
 void LifeItemsMenu_WriteSlotText(void *arg0, void *arg1, u8 arg2) {
@@ -2648,7 +1076,10 @@ void LifeItemsMenu_WriteSlotText(void *arg0, void *arg1, u8 arg2) {
     buf[0] = arg2;
     LifeItemText_FixLineBreaks(arg1, arg2);
 }
-#pragma pop
+#pragma opt_common_subs reset
+
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 /* Tells which place has the cursor inside its part. */
 u16 LifeItemFocus_GetIndex(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x44);
@@ -2683,10 +1114,9 @@ void LifeItemsMenu_WriteActionText(void *arg0, void *arg1, u8 arg2) {
 void LifeItemText_CopyMenuText(s32, u16, void *, void *);
 void *LifeItemFocus_GetSlot(void *);
 void LifeItemsMenu_WriteItemText(u16, void *, s32);
-void LifeTextFrame_SetLine(void *, void *, s32);
-#pragma push
-#pragma opt_common_subs off
+
 #pragma opt_optimizecontrolflow off
+#pragma opt_common_subs off
 /* Writes the text of what is under the cursor. */
 void LifeItemsMenu_ShowDescription(void *arg0) {
     u8 buf[0x100];
@@ -2708,10 +1138,9 @@ void LifeItemsMenu_ShowDescription(void *arg0) {
     }
     LifeTextFrame_SetLine(((LifeItemsMenu *)arg0)->lifeTextFrame, buf, 0);
 }
+#pragma opt_common_subs reset
 #pragma opt_optimizecontrolflow reset
-#pragma pop
 
-#pragma push
 #pragma dont_inline on
 /* Places a sheet of the screen of items on a mark. */
 void LifeItemsMenu_AddRoot(void *arg0, void *arg1, s32 arg2, s32 file, s32 offset) {
@@ -2722,7 +1151,7 @@ void LifeItemsMenu_AddRoot(void *arg0, void *arg1, s32 arg2, s32 file, s32 offse
     Layout_LoadPoint(pos, file, offset);
     Pane_SetPosXY(arg1, pos[0], pos[1]);
 }
-#pragma pop
+#pragma dont_inline reset
 
 /* Places the four sheets that hold the screen of items. */
 void LifeItemsMenu_BuildRoots(u8 *arg0) {
@@ -2736,6 +1165,7 @@ void LifeItemsMenu_BuildRoots(u8 *arg0) {
 typedef struct { u32 id; s32 y; s32 z; } S42D290;
 typedef struct { void *kind; const S42D290 *p; } T42D290;
 typedef struct { u8 pad[0x2F38]; void *h[7]; } O42D290;
+
 /* Builds the twelve frames of the screen of items. */
 void LifeItemsMenu_BuildFrames(u8 *self) {
     void LifeItemsMenu_BuildGearFrames(u8 *, void *, void *, s32, s32, s32, s32);
@@ -2763,7 +1193,6 @@ void LifeItemsMenu_BuildFrames(u8 *self) {
         FILE_mylife_important_item_select, 0x400000AC, 0x400000B0, 0x400000B4);
 }
 
-#pragma use_lmw_stmw on
 /* Adds a frame between two marks of the screen of items. */
 void *LifeItemsMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 file, s32 arg4, s32 arg5) {
     f32 a[4] __attribute__((aligned(16)));
@@ -2776,7 +1205,6 @@ void *LifeItemsMenu_AddFrame(void *arg0, void *arg1, void *arg2, s32 file, s32 a
     LifeItemsMenu_SizeFrame(arg0, (void *)obj, a, b);
     return (void *)obj;
 }
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus on
 /* Gives a frame its size and place from two points. */
@@ -2785,15 +1213,15 @@ extern "C" void LifeItemsMenu_SizeFrame(void *arg0, VCls42D484 *arg1, f32 *arg2,
     arg1->vf34(arg3[0] - arg2[0], arg3[1] - arg2[1]);
     Pane_SetPosXY(arg1, arg2[0], arg2[1]);
 }
-#pragma cplusplus reset
-#pragma cplusplus on
-#pragma opt_common_subs off
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V42D50C;
+
+#pragma opt_common_subs off
 struct H42D50C { u8 p0[0x2F38]; s32 a[12]; };
 extern "C" void Vec_Subtract(void *, void *, void *);
 extern "C" void Vec_Add(void *, void *, void *);
 extern "C" void LifeItemsMenu_NextPlace(void *__restrict origin, s32 columns, f32 stepX, f32 stepY, f32 *out, u8 *column, u8 *row);
 extern "C" void LifeItemsMenu_SizeFrame(void *, VCls42D484 *, f32 *, f32 *);
+
 /* Builds the five small frames of what he wears. */
 extern "C" void LifeItemsMenu_BuildGearFrames(u8 *self, void *a1, void *a2, s32 file, s32 a4, s32 a5, s32 a6) {
     V42D50C a, b, c, d;
@@ -2820,8 +1248,8 @@ extern "C" void LifeItemsMenu_BuildGearFrames(u8 *self, void *a1, void *a2, s32 
         ((void (*)(void *, void *, f32 *, f32 *))LifeItemsMenu_SizeFrame)(self, (void *)((H42D50C *)self)->a[k], (f32 *)&e, (f32 *)&f);
     }
 }
-#pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma opt_common_subs reset
 
 /* Adds the box with the explanation of the items. */
 void LifeItemsMenu_BuildTextBox(u8 *arg0) {
@@ -2834,10 +1262,6 @@ void LifeItemsMenu_BuildTextBox(u8 *arg0) {
     LifeTextFrame_SetLineCount(((LifeItemsMenu *)arg0)->lifeTextFrame, 2);
 }
 
-#pragma cplusplus reset
-
-#pragma dont_inline reset
-
 s32 LifeItemButtons_GetScene(u8 *arg0);
 extern void LifeItemsMenu_ChooseSlot(void *);
 extern void LifeItemsMenu_FinishChoice(void *);
@@ -2845,7 +1269,7 @@ extern int Life_GetEnergy(void);
 extern int Life_GetFatigue(void);
 void LifeItemsMenu_DrawItemLabels(void *);
 void LifeItemsMenu_DrawActionLabels(void *);
-#pragma use_lmw_stmw on
+
 /* Adds the fixed titles of the screen of items. */
 void LifeItemsMenu_BuildLabels(void *arg0) {
     LifeItemsMenu_DrawActionLabels(arg0);
@@ -2855,7 +1279,9 @@ void LifeItemsMenu_BuildLabels(void *arg0) {
 __declspec(section ".rodata") static s32 lbl_1_rodata_2A6D8[9] = {
     0x400004f8, 0x40000540, 0x40000588, 0x400005d0, 0x40000618, 0x40000694, 0x400006dc, 0x40000724, 0
 };
+
 __declspec(section ".rodata") static s32 lbl_1_rodata_2A6FC[3] = { 0x400007c8, 0x40000a94, 0 };
+
 /* Draws the titles of the right side: worn, bag and home. */
 void LifeItemsMenu_DrawItemLabels(void *self) {
     u8 *arg0 = self;
@@ -2882,6 +1308,7 @@ void LifeItemsMenu_DrawItemLabels(void *self) {
 }
 
 __declspec(section ".rodata") static s32 lbl_1_rodata_2A708[3] = { 0x4000043c, 0x40000484, 0 };
+
 /* Draws the titles of the left side, where the actions are. */
 void LifeItemsMenu_DrawActionLabels(void *self) {
     u8 *arg0 = self;
@@ -2909,6 +1336,7 @@ void LifeBagSlots_Build(void *, void *);
 void LifeHomeItems_Build(void *, void *, void *);
 void LifeItemsMenu_BuildTitle(void *);
 extern void LifeItemButtons_Build(void *, s32);
+
 /* Adds the five pieces he wears. */
 void LifeItemsMenu_BuildGear(void *p) {
     u8 *arg0 = p;
@@ -2986,6 +1414,7 @@ extern "C" void LifeItemsMenu_OpenButtonScene(Obj427380 *arg0) {
     Screen_SetState(arg0, 7);
 }
 #pragma cplusplus reset
+
 /* Does what the accept button asks: choose an item or do the action. */
 void LifeItemsMenu_Accept(u8 *arg0) {
     switch (((LifeItemsMenu *)arg0)->unk49A0) {
@@ -3049,6 +1478,7 @@ extern void LifeHomeItems_SetEnabled();
 extern void LifeHomeItems_CalcActions();
 extern s32 LifeItemSlot_IsEnabled(u8 *);
 extern void LifeItemsMenu_FillSlot(u8 *);
+
 /* Does the chosen action or puts the chosen thing in the empty place. */
 void LifeItemsMenu_FinishChoice(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -3076,12 +1506,14 @@ s32 LifeItemFocus_GetChosenZone(void *arg0);
 u16 LifeItemFocus_GetChosenIndex(u8 *arg0);
 void *LifeItemFocus_GetChosenSlot(void *);
 u16 LifeItemFocus_GetChosenEquipIndex(void *);
+
 /* Tells whether the item of a place can be chosen now. */
 s32 LifeItemSlot_IsEnabled(u8 *arg0) {
     return arg0[0x25] & 1;
 }
 
 void LifeItemsMenu_ReadPlaces(void *, s32, s32);
+
 /* Puts the chosen thing of the house in the place that was empty. */
 void LifeItemsMenu_FillSlot(u8 *arg0) {
     void *p = LifeItemFocus_GetSlot(arg0 + 0x4870);
@@ -3150,8 +1582,8 @@ void LifeItemsMenu_DoAction(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
 #pragma dont_inline on
+#pragma opt_common_subs off
 /* Takes the item under the cursor out of its place. */
 void LifeItemsMenu_RemoveChosen(void *arg0) {
     s32 state = LifeItemFocus_GetZone((u8 *)arg0 + 0x4870);
@@ -3166,10 +1598,11 @@ void LifeItemsMenu_RemoveChosen(void *arg0) {
         LifeItemFocus_FixAfterRemoval((u8 *)arg0 + 0x4870);
     }
 }
-#pragma dont_inline reset
-#pragma opt_common_subs reset
 typedef struct { s32 v[12]; } E42E11C;
 typedef struct { u8 p0[0x3190]; E42E11C a[5]; u8 p1[0x32A0 - 0x3280]; E42E11C b[14]; u8 p2[0x3560 - 0x32A0 - 14 * 0x30]; E42E11C c[4]; } H42E11C;
+#pragma dont_inline reset
+#pragma opt_common_subs reset
+
 /* Puts a thing of the house in a free place of the body or the bag. */
 void LifeItemsMenu_EquipInSlot(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *p;
@@ -3185,15 +1618,16 @@ void LifeItemsMenu_EquipInSlot(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         LifeItemsMenu_RemoveChosen(arg0);
     }
 }
-#pragma optimize_for_size reset
+
 #pragma dont_inline on
 /* Turns a place of the bag into its number among what he carries. */
 u8 LifeBagSlots_GetEquipIndex(s32 arg0) {
     return arg0 + 5;
 }
-#pragma dont_inline reset
 
 typedef struct { u8 pad[0x20]; s32 x20; u8 pad2[0xc]; } S42E1BC;
+#pragma dont_inline reset
+
 /* Changes what he wears or carries for a thing of the house. */
 void LifeItemsMenu_SwapWithHome(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 //PERM
@@ -3220,9 +1654,8 @@ void LifeItemsMenu_SwapWithHome(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Life_SetHomeItem(arg2, tmp);
     LifeItemSlot_Refresh(q, 2);
 }
-#pragma dont_inline reset
-#pragma optimize_for_size reset
 void LifeItemEntry_Clear(u16 *);
+
 /* Starts an empty item: number and uses left. */
 s32 LifeItemEntry_Create(s32 arg0) {
     LifeItemEntry_Clear((u16 *)arg0);
@@ -3246,8 +1679,9 @@ extern void *LifeItem_TakeMedicine(void *);
 extern void Life_SetPasswordItemUsed(s32);
 extern void LifeSceneQueue_Add(void *, s32);
 extern void LifeItemsMenu_OpenNotice(u8 *, s32, s32, s32);
-#pragma dont_inline on
+
 #pragma cplusplus on
+#pragma dont_inline on
 /* Uses the chosen item, says what it did and takes it away when it is finished. */
 extern "C" void LifeItemsMenu_UseItem(Obj427380 *arg0) {
     u8 *self = (u8 *)arg0;
@@ -3281,9 +1715,8 @@ extern "C" void LifeItemsMenu_UseItem(Obj427380 *arg0) {
     }
 }
 #pragma cplusplus reset
-#pragma dont_inline reset
+
 #pragma opt_common_subs off
-#pragma dont_inline on
 /* Equips a thing of the house where it belongs, or puts it in the bag. */
 void LifeItemsMenu_EquipFromHome(u8 *arg0) {
     void *LifeBagSlots_FindEmpty(void *arg0, u8 *arg1);
@@ -3312,10 +1745,11 @@ void LifeItemsMenu_EquipFromHome(u8 *arg0) {
         }
     }
 }
+
+void LifeHomeItems_Add(void *, void *);
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 
-void LifeHomeItems_Add(void *, void *);
 /* Takes off the chosen piece and keeps it at home. */
 void LifeItemsMenu_PutAway(u8 *arg0)
 {
@@ -3381,6 +1815,7 @@ void LifeItemSlot_SetEnabled(u8 *arg0, s32 arg1) {
 }
 
 extern u8 LifeItemSlot_CalcActions(void *, int, int, int);
+
 #pragma cplusplus on
 /* Empties a place and hides its icon. */
 extern "C" void LifeItemSlot_Empty(void *arg0, s32 arg1) {
@@ -3407,6 +1842,7 @@ void LifeItemIcon_IsShaded(u8 *arg0, s32 arg1) {
 extern void *LifeItem_GetPicture(s32);
 extern void LifeItemIcon_SetOwnItem(void *, void *);
 extern void LifeItemSlot_SetEnabled(u8 *, s32);
+
 #pragma cplusplus on
 #pragma dont_inline on
 /* Draws again a place by the item it has. */
@@ -3428,10 +1864,11 @@ extern "C" void LifeItemSlot_Refresh(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma dont_inline reset
 #pragma cplusplus reset
 int Picture_AddFromFile();
 extern const struct Rod20_2A408 lbl_1_rodata_2A714;
+#pragma dont_inline reset
+
 /* Adds the pictures of the four actions; two of them share a place. */
 void LifeItemActions_Build(void *self, void *arg1) {
     u8 *arg0 = self;
@@ -3476,6 +1913,7 @@ void LifeItemActions_Build(void *self, void *arg1) {
 }
 
 extern void LifeItemActions_ShowDefault(void *);
+
 /* Puts the order of the four actions. */
 void LifeItemActions_InitOrder(void *arg0) {
     LifeItemActions_ShowDefault(arg0);
@@ -3486,6 +1924,7 @@ void LifeItemActions_InitOrder(void *arg0) {
 }
 
 u8 LifeItemActions_IsLocked(u8 *arg0);
+
 #pragma cplusplus on
 /* Shows, hides or darkens each action by what can be done. */
 extern "C" void LifeItemActions_Refresh(void *self) {
@@ -3648,6 +2087,7 @@ s32 LifeGearSlots_FindKind(u8 *arg0, u32 arg1) {
     return i;
 }
 typedef struct { s32 id; u8 pad4[0xC]; f32 pos[4]; u16 *q; u8 x24; u8 pad25[7]; void *o2c; } S42F1B8;
+
 #pragma dont_inline on
 /* Draws the five pieces he wears. */
 void LifeGearSlots_Build(void * arg0_, void * arg1_) {
@@ -3705,6 +2145,7 @@ void *LifeBagSlots_FindEmpty(void *arg0, u8 *arg1) {
 }
 
 extern void *Life_GetEquippedItem(s32);
+
 #pragma cplusplus on
 #pragma dont_inline on
 const struct Rod20_2A408 lbl_1_rodata_2A714 = { { 0x40000280, 0x400002c8, 0x40000310, 0x40000358, 0 } };
@@ -3745,7 +2186,6 @@ void LifeBagSlots_Build(void *arg0, void *arg1) {
         p[0x24] = LifeItemSlot_CalcActions((u8 *)arg0 + off, 1, 0, 0);
     }
 }
-#pragma dont_inline reset
 #pragma cplusplus reset
 extern void LifeHomeItems_CloseGap(void *, u16);
 extern void LifeHomeItems_RefreshRange(void *, u16, u16);
@@ -3753,6 +2193,8 @@ extern void LifeHomeItems_RefreshCount(void *);
 extern void Life_RemoveHomeItem(s32);
 extern void NumberText_SetValue(void *, s32, s32, s32);
 extern u8 LifeHomeItems_CountRows(void *);
+#pragma dont_inline reset
+
 /* Takes a thing out of the house. */
 void LifeHomeItems_Remove(void *arg0, u16 arg1) {
     Life_RemoveHomeItem((s32)arg1);
@@ -3784,6 +2226,7 @@ void LifeHomeItems_RefreshRange(void *arg0, u16 arg1, u16 arg2) {
 }
 
 s32 Life_GetHouse(void);
+
 /* Tells how many things fit in the player's house. */
 u8 LifeHomeItems_GetCapacity(void) {
     extern s32 Life_GetHouse(void);
@@ -3805,6 +2248,7 @@ extern void LifeHomeItems_BuildCount(void *, void *);
 extern void LifeHomeItems_BuildCells(void *, void *, void *, void *);
 extern void LifeHomeItems_BuildIcons(void *, void *, void *, void *);
 extern void LifeHomeItems_BuildScrollBar(void *, void *, void *);
+
 /* Builds the part of the things kept at home. */
 void LifeHomeItems_Build(void *arg0, void *arg1, void *arg2) {
     f32 b[2] __attribute__((aligned(16)));
@@ -3848,14 +2292,13 @@ void LifeHomeItems_BuildCells(void *arg0, void *arg1, void *arg2, void * __restr
     LifeItemsMenu_ShowComposed(arg1, *(s32 *)((u8 *)arg0 + 0x10E0), (u8 *)arg0 + 0x10F0);
 }
 
-#pragma dont_inline reset
-#pragma dont_inline off
 typedef struct { s32 a, b, c; } T42F90C;
 
 extern int Life_CountHomeItems();
 extern void NumberText_SetSymbol(void *, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void Pane_SetPos(void *, void *);
+
 /* Writes how many things there are and how many fit. */
 void LifeHomeItems_BuildCount(void *arg0, void *arg1) {
     void *LifeHomeItems_GetNumberPlace(void *arg0, void *arg1);
@@ -3886,13 +2329,12 @@ void LifeHomeItems_BuildCount(void *arg0, void *arg1) {
     }
 }
 
-#pragma dont_inline reset
-
 /* Tells which mark a number of the count of things uses. */
 void *LifeHomeItems_GetNumberPlace(void *arg0, void *arg1) {
     return (u8 *)arg1 + 0x10;
 }
 #define F42E7AC ((void (*)(void *, s32))LifeItemSlot_SetEnabled)
+
 #pragma optimization_level 1
 /* Lets choose all the things, or only those that go in the place to fill. */
 void LifeHomeItems_SetEnabled(void *self_, s32 mode, s32 mask) {
@@ -3936,10 +2378,11 @@ void LifeHomeItems_SetEnabled(void *self_, s32 mode, s32 mask) {
         break;
     }
 }
-#pragma optimization_level reset
 
 typedef struct Slot42FBD0 { u8 pad0[0x24]; u8 x24; u8 pad25[0xB]; } Slot42FBD0;
 typedef struct Obj42FBD0 { u8 pad0[0x1D0]; u32 count; u8 pad1D4[0xC]; Slot42FBD0 slot[1]; } Obj42FBD0;
+#pragma optimization_level reset
+
 /* Works out what can be done with each thing of the house. */
 void LifeHomeItems_CalcActions(void *arg0, s32 arg1, s32 arg2) {
     Obj42FBD0 *obj = (Obj42FBD0 *)arg0;
@@ -3990,6 +2433,7 @@ u8 LifeHomeItems_CountRows(void *arg0) {
 
 void Math_SetRect(void *, f32, f32, f32, f32);
 void Pane_SetRect(void *, void *);
+
 #pragma fp_contract off
 /* Sets the window through which two rows of things are seen. */
 void LifeHomeItems_BuildWindow(s32 arg0, s32 arg1, f32 *__restrict arg2, f32 *__restrict arg3) {
@@ -4001,10 +2445,10 @@ void LifeHomeItems_BuildWindow(s32 arg0, s32 arg1, f32 *__restrict arg2, f32 *__
     Pane_SetRectTransformed((void *)(arg0 + 0x10), 1);
     Pane_SetClipping((void *)(arg0 + 0x10), 1);
 }
-#pragma fp_contract reset
 
 void *ScrollBar_Add(void *, void *, u8, s32, s32, s32, s32, s32, f32);
 void *fn_1_10D1C(void *);
+#pragma fp_contract reset
 
 /* Adds the sheet that slides with the things of the house. */
 void LifeHomeItems_BuildSheet(void *arg0) {
@@ -4013,19 +2457,21 @@ void LifeHomeItems_BuildSheet(void *arg0) {
     Screen_AttachNode(&self[0xF0], (void *)unused);
     Pane_SetRoot(&self[0xF0], 0);
 }
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 typedef struct { s32 h; u8 pad4[0xC]; f32 pos[4]; u16 *q; u8 x24; u8 flags; u8 pad26[6]; void *x2c; } Item_42FE80;
 typedef struct { u8 p0[0x1e0]; Item_42FE80 it[1]; } Row_42FE80;
 /* the items lie 0x30 apart, so row n of the object is the object moved by n items */
 #define ROW_42FE80(off) ((Row_42FE80 *)((u8 *)arg0 + (off)))
+
+#pragma opt_propagation off
+#pragma opt_common_subs off
 static inline Item_42FE80 *Item42FE80(void *row) { return (Item_42FE80 *)((u8 *)row + 0x1e0); }
+
 static inline void Set42FE80(Item_42FE80 *it, u16 *q, s32 h, s32 on) {
     it->h = h;
     it->q = q;
     ((void (*)(void *, s32))LifeItemSlot_SetEnabled)(it, on);
 }
+
 /* Draws the icons of the things of the house. */
 void LifeHomeItems_BuildIcons(void *arg0, void *arg1, void *arg2, void *arg3) {
     u16 *Life_GetHomeItem(s32);
@@ -4065,7 +2511,8 @@ void LifeHomeItems_BuildIcons(void *arg0, void *arg1, void *arg2, void *arg3) {
     }
     ((void (*)(void *, s32, s32))LifeHomeItems_SetEnabled)(arg0, 0, 0);
 }
-#pragma pop
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 
 /* Adds the scroll bar of the things of the house. */
 void LifeHomeItems_BuildScrollBar(void *arg0, void *arg1, void *arg2) {
@@ -4079,9 +2526,6 @@ void LifeHomeItems_BuildScrollBar(void *arg0, void *arg1, void *arg2) {
     ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0xC), a[0], a[1]);
 }
 
-void *ScrollBar_Add(void *, void *, u8, s32, s32, s32, s32, s32, f32);
-void *fn_1_10D1C(void *);
-
 /* Tells whether no more things fit in the house. */
 int LifeHomeItems_IsFull(u8 *arg0) {
     return ((u16 (*)(u8 *))LifeHomeItems_GetCapacity)(arg0) == *(s32 *)(arg0 + 0x1D0);
@@ -4091,6 +2535,7 @@ void LifeItemButtons_BuildSheet(Unk42A184 *p, s32 arg1);
 void LifeItemButtons_BuildMark(u8 *arg0, s32 arg1);
 void LifeItemButtons_BuildCursor(u8 *arg0, s32 arg1);
 extern void LifeItemButtons_Build(void *, s32);
+
 /* Builds the three buttons above the screen of items. */
 void LifeItemButtons_Build(void *arg0, s32 arg1) {
     LifeItemButtons_BuildSheet(arg0, arg1);
@@ -4116,6 +2561,7 @@ void LifeItemButtons_DrawAll(void *p);
 extern void *const lbl_1_rodata_2A630[];
 extern void *LifeItemsMenu_NewCursor(s32, s32, s32, void *);
 void LifeItemTextLink_Create(void *arg0);
+
 /* Joins the pictures of the three buttons of the items in one. */
 void LifeItemButtons_BuildSheet(Unk42A184 *p, s32 arg1) {
     p->unk110 = (s32)SurfBuilder_Create(0x40);
@@ -4142,6 +2588,7 @@ void LifeItemButtons_DrawAll(void *arg0) {
 }
 
 void LifeItemsMenu_AddPictureAt(s32, void *, s32, s32, s32);
+
 /* Adds the mark of the button of the screen of items. */
 void LifeItemButtons_BuildMark(u8 *arg0, s32 arg1) {
     LifeItemsMenu_AddPictureAt(arg1, arg0 + 0x10, FILE_mylife_important_base, 0x40000500, 0x40000084);
@@ -4208,6 +2655,7 @@ void LifeItemTextLink_Create(void *arg0) {
 }
 
 extern void LifeItemActions_Set(void *, u8);
+
 /* Shows the actions of the item under the cursor. */
 void LifeItemFocus_ShowActions(u8 *arg0) {
     u8 *base = *(u8 **)(arg0 + 0x28 + *(s32 *)(arg0 + 0x38) * 4);
@@ -4230,10 +2678,10 @@ void LifeItemFocus_BuildCursors(void *arg0, void *arg1) {
     *(void **)((u8 *)arg0 + 4) = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
     *(void **)((u8 *)arg0 + 0xC) = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
 }
-
 #pragma cplusplus on
 extern "C" void LifeItemTextLink_Init(void *, s32);
 extern "C" void LifeItemFocus_Start(u8 *);
+
 /* Joins the cursor to all the parts of the screen of items. */
 extern "C" void LifeItemFocus_Init(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6) {
     u8 *self = (u8 *)arg0;
@@ -4266,6 +2714,7 @@ extern "C" void LifeItemFocus_Init(void *arg0, void *arg1, void *arg2, void *arg
 s32 LifeItemFocus_IsFromSisterScreen(void);
 void LifeItemFocus_SetZone(u8 *arg0, s32 arg1);
 void LifeItemFocus_SetIndex(void *arg0, u16 arg1);
+
 /* Puts the cursor on what he wears, or on the buttons when coming from a sister screen. */
 void LifeItemFocus_Start(u8 *arg0) {
     if (LifeItemFocus_IsFromSisterScreen() == 0) {
@@ -4286,8 +2735,10 @@ s32 LifeItemFocus_IsFromSisterScreen(void) {
 #pragma cplusplus on
 extern "C" void LifeItemFocus_Refresh(void *arg0, s32 arg1, s32 arg2);
 extern "C" void LifeItemFocus_KeepHomePlace(u8 *, u16 *, void *);
+
 #pragma opt_propagation off
 struct V430808 { virtual void a(); virtual void b(); virtual void vf10(s32); };
+
 /* Takes the cursor to another part and remembers where it was. */
 extern "C" void LifeItemFocus_GoToZone(void *self_, s32 state_) {
     s32 v;
@@ -4340,8 +2791,8 @@ extern "C" void LifeItemFocus_GoToZone(void *self_, s32 state_) {
     }
     LifeItemFocus_Refresh(self, flag, (s32)pos);
 }
-#pragma opt_propagation reset
 #pragma cplusplus reset
+#pragma opt_propagation reset
 
 /* Changes the part that has the cursor and remembers the last one. */
 void LifeItemFocus_SetZone(u8 *arg0, s32 arg1) {
@@ -4355,10 +2806,10 @@ void LifeItemFocus_SetIndex(void *arg0, u16 arg1) {
     *(u16 *)((u8 *)arg0 + 0x46) = *(u16 *)((u8 *)arg0 + 0x44);
     *(u16 *)((u8 *)arg0 + 0x44) = arg1;
 }
-
 #pragma cplusplus on
 extern "C" void LifeItemTextLink_Show(void *, u8);
 extern "C" u8 LifeItemTextLink_IsShown(void *);
+
 /* Shows the cursor of the present part and stops the others. */
 extern "C" void LifeItemFocus_Refresh(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
@@ -4385,6 +2836,7 @@ extern "C" void LifeItemFocus_Refresh(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void LifeItemFocus_ShowActions(void *);
+
 /* Puts the cursor on its place, with the right size. */
 void LifeItemFocus_PlaceCursor(void *arg0, s32 arg1, void *arg2)
 {
@@ -4426,12 +2878,10 @@ void LifeItemFocus_PlaceCursor(void *arg0, s32 arg1, void *arg2)
         LifeItemFocus_ShowActions(self);
     }
 }
-
-#pragma cplusplus reset
-#pragma cplusplus on
 extern "C" void LifeItemActions_Unlock(u8 *arg0);
 extern "C" void LifeItemFocus_MoveVertically(void *arg0, s32 arg1);
 extern "C" void LifeItemFocus_MoveSideways(void *arg0, s32 arg1);
+
 /* Moves the cursor of the items with the buttons; 0 when going back leaves the screen. */
 extern "C" s32 LifeItemFocus_Move(void *self_, u8 b) {
 #define self ((u8 *)self_)
@@ -4478,12 +2928,14 @@ extern "C" s32 LifeItemFocus_Move(void *self_, u8 b) {
 #pragma cplusplus reset
 
 void LifeItemActions_Unlock(u8 *);
+
 /* Lets the actions change again. */
 void LifeItemActions_Unlock(u8 *arg0) {
     *arg0 = 0;
 }
 s32 LifeItemFocus_CanGoRound(u8 *, u32, u32);
 s32 LifeItemFocus_GoToFullRow(u8 *);
+
 /* Works out where the cursor goes to the left or right in each part. */
 s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
     u8 count;
@@ -4575,7 +3027,6 @@ void LifeItemFocus_ReturnToHomePlace(void *arg0, s32 a1_431140);
 u16 LifeItemFocus_GetIndex(void *arg0);
 u8 LifeHomeItems_CountRows(void *arg0);
 
-#pragma dont_inline on
 /* Works out where the cursor goes up or down, between parts and rows. */
 s32 LifeItemFocus_CalcVerticalMove(u8 *self, s32 a1_431140)
 {
@@ -4647,7 +3098,6 @@ s32 LifeItemFocus_CalcVerticalMove(u8 *self, s32 a1_431140)
     }
     return ret;
 }
-#pragma dont_inline reset
 
 /* Tells in which row of the house the cursor is. */
 u16 LifeItemFocus_GetRow(u8 *arg0) {
@@ -4706,9 +3156,7 @@ extern "C" void LifeItemFocus_SlideUp(u8 *arg0, int arg1) {
         arg0[0] |= 1;
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 /* Slides the things of the house one row down. */
 extern "C" void LifeItemFocus_SlideDown(u8 *arg0) {
     u16 n;
@@ -4724,12 +3172,14 @@ extern "C" void LifeItemFocus_SlideDown(u8 *arg0) {
 #pragma cplusplus reset
 
 void LifeItemFocus_MarkChosen(u8 *arg0, void *arg1);
+
 #pragma cplusplus on
 /* Runs one frame of the slide of the things of the house. */
 extern "C" void LifeItemFocus_UpdateSlide(u8 *arg0) {
     ((Obj427380 *)(arg0 + 0xA0))->vf1C();
 }
 #pragma cplusplus reset
+
 /* Tells whether the place under the cursor is empty. */
 void LifeItemFocus_IsSlotEmpty(u8 *arg0) {
     u8 *base = *(u8 **)(arg0 + 0x28 + *(s32 *)(arg0 + 0x38) * 4);
@@ -4744,6 +3194,7 @@ void LifeItemFocus_GoToActions(void *arg0) {
 
 extern void LifeHomeItems_SetEnabled(void *, s32, s32);
 extern void LifeItemFocus_ReturnToHomePlace(void *, s32);
+
 #pragma opt_common_subs off
 /* Marks the empty place and takes the cursor to the things of the house that fit there. */
 void LifeItemFocus_GoToHomeToFill(u8 *arg0) {
@@ -4777,6 +3228,7 @@ extern "C" void LifeItemFocus_MarkChosen(u8 *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 u16 LifeItemFocus_GetAction(void *);
+
 /* Tells which action is chosen. */
 u16 LifeItemFocus_GetAction(void *arg0) {
     return M2C_FIELD(arg0, u16 *, 0x44);
@@ -4793,6 +3245,7 @@ void *LifeItemFocus_GetChosenSlot(void *arg0) {
     u8 *p = (u8 *)arg0;
     return *(u8 **)(p + 0x28 + *(s32 *)(p + 0x40) * 4) + *(u16 *)(p + 0x70) * 0x30;
 }
+
 /* Moves the cursor when the thing under it is gone. */
 void LifeItemFocus_FixAfterRemoval(void * obj_) {
     void LifeItemFocus_MoveVertically(void *arg0, s32 arg1);
@@ -4823,6 +3276,7 @@ void LifeItemFocus_FixAfterRemoval(void * obj_) {
 extern s32 LifeItemFocus_CalcSideMove(u8 *, s32);
 extern s32 LifeItemFocus_CalcVerticalMove(u8 *, s32);
 extern void LifeItemFocus_Refresh(void *, s32, s32);
+
 /* Moves the cursor to the left or right and sounds. */
 void LifeItemFocus_MoveSideways(void *arg0, s32 arg1) {
     s32 flags = LifeItemFocus_CalcSideMove(arg0, arg1);
@@ -4871,6 +3325,7 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V431D3C;
 extern "C" s32 LifeItemFocus_IsOnSecondRow(void *);
 extern "C" u16 LifeItemFocus_GetRow(u8 *);
 extern "C" void LifeItemsMenu_ReadPlaces(void *, s32, s32);
+
 /* Remembers the first thing seen of the house, to go back there. */
 extern "C" void LifeItemFocus_KeepHomePlace(u8 *self, u16 *out, void *pos) {
     V431D3C b, a, v;
@@ -4910,6 +3365,7 @@ void LifeItemFocus_ReturnToHomePlace(void *arg0, s32 arg1) {
 }
 
 extern void LifeItemActions_Refresh(void *);
+
 /* Ends the slide and shows the actions of the item under the cursor. */
 void LifeItemFocus_EndSlide(u8 *arg0) {
     arg0[0] &= 0xFE;
@@ -4919,6 +3375,7 @@ void LifeItemFocus_EndSlide(u8 *arg0) {
 
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
+
 /* Puts the cursor on the first row after going back to the start. */
 void LifeItemFocus_PlaceAfterSlide(Flag0 *arg0) {
     LifeItemFocus_PlaceOnRow(arg0, 0);
@@ -4963,14 +3420,12 @@ void LifeItemFocus_UpdateFillHint(void *arg0) {
     }
 }
 
-extern void ListCursor_SetOrientation(void *, s32);
-extern void ListCursor_SetCount(void *, s32);
-extern void ListCursor_SetColumns(void *, s32);
 extern s32 LifeItemFocus_IsOnSecondRow(void *);
 extern void LifeItemFocus_SetIndex(void *, u16);
 extern void LifeItemFocus_PlaceOnRow(void *, s32);
 s32 LifeItemSlot_CanBeFilled(Flag24 *arg0);
 void LifeItemSlot_SetCanBeFilled(Flag24 *arg0, s32 arg1);
+
 /* Tells whether an empty place can be filled. */
 s32 LifeItemSlot_CanBeFilled(Flag24 *arg0) {
     return arg0->flag;
@@ -5002,435 +3457,10 @@ u8 LifeItemTextLink_IsShown(void *arg0) {
     return ((u8 *)arg0)[4];
 }
 
-/* Creates the screen that loads a saved MLB Life game. */
-void *LifeLoadMenu_New(s32 arg0) {
-    void *p = Memory_New(0x2C70);
-    if (p != 0) {
-        p = LifeLoadMenu_Create(p);
-    }
-    if (p == 0) {
-        return 0;
-    }
-    Task_Start(p, (void *)arg0, -1);
-    return p;
-}
-
-/* Starts the screen that loads a saved MLB Life game. */
-void *LifeLoadMenu_Create(void *arg0) {
-    u8 *p;
-    SeasonScreen_Create(arg0);
-    *(void **)arg0 = lbl_1_data_135B28;
-    p = (u8 *)arg0 + 0x2BB0;
-    do {
-        Math_ClearVec4(p);
-        p += 0x10;
-    } while (p < (u8 *)arg0 + 0x2BE0);
-    ListCursor_Create((u8 *)arg0 + 0x2BE4);
-    *(s32 *)((u8 *)arg0 + 0x2C50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C54) = 0;
-    __construct_array((u8 *)arg0 + 0x2C58, LifeSaveCardHolder_InitNull, LifeSaveCardHolder_Destroy, 4, 3);
-    return arg0;
-}
-
-extern void LifeSaveCardHolder_Init(int *, int);
-/* Leaves empty the place for the card of a saved game. */
-void LifeSaveCardHolder_InitNull(int *arg0) {
-    LifeSaveCardHolder_Init(arg0, 0);
-}
-
-/* Deletes the screen that loads a saved MLB Life game. */
-void *LifeLoadMenu_Destroy(void *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x2C58, LifeSaveCardHolder_Destroy, 4, 3);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BE4, -1);
-        SeasonScreen_Destroy(arg0, 0);
-        if (arg1 > 0) {
-            Memory_Delete(arg0);
-        }
-    }
-    return arg0;
-}
-
-extern void fn_1_14348(void *);
-void LifeLoadMenu_Init(void *arg0) {
-    SeasonScreen_Init(arg0);
-}
-
-#pragma cplusplus on
-/* Frees everything the screen that loads a saved MLB Life game built. */
-extern "C" void LifeLoadMenu_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x2C50) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2C50);
-        *(Obj425D24 **)(arg0 + 0x2C50) = 0;
-    }
-    if (*(Obj425D24 **)(arg0 + 0x2C54) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2C54);
-        *(Obj425D24 **)(arg0 + 0x2C54) = 0;
-    }
-    fn_1_E4D1C(arg0);
-    SeasonSaveReader_Forget();
-}
-
-/* Hides the cursor while the screen that loads a saved MLB Life game comes in. */
-extern "C" void LifeLoadMenu_OnEnter(u8 *arg0) {
-    fn_1_14348(arg0);
-    (*(Obj425D84 **)(arg0 + 0x2C50))->vf10(0);
-}
-
-/* Shows the cursor when the screen that loads a saved MLB Life game is in. */
-extern "C" void LifeLoadMenu_EndEnter(u8 *arg0) {
-    SeasonScreen_Refresh(arg0);
-    (*(Obj425D84 **)(arg0 + 0x2C50))->vf10(1);
-    SeasonSaveReader_StartCheck(SeasonSaveReader_Get(), 1);
-}
-
-/* Hides the cursor when the screen that loads a saved MLB Life game leaves. */
-extern "C" void LifeLoadMenu_OnLeave(u8 *arg0) {
-    fn_1_17308(arg0);
-    (*(Obj425D84 **)(arg0 + 0x2C50))->vf10(0);
-}
-
-#pragma cplusplus reset
-
-extern u8 idList135AF0[68];
-typedef struct Obj432BBC { u8 pad0[0x2BB0]; f32 m2BB0[4]; f32 m2BC0[4]; f32 m2BD0[2]; } Obj432BBC;
-extern s32 lbl_1_data_135AD0[];
-extern s32 lbl_1_data_135B20[2];
-extern s32 lbl_1_data_135B1C;
-extern void LifeSaveCardHolder_Set(void *, void *);
-extern void *LifeSaveCardHolder_Get(void *);
-/* Asks for the files of the screen that loads a saved MLB Life game. */
-void LifeLoadMenu_RequestFiles(void *arg0) {
-    Scene_SetFiles(Scene_GetManager(), idList135AF0, 1);
-    Screen_SetState(arg0, 2);
-}
-
-/* Builds the screen that loads a saved MLB Life game when its files are in. */
-void LifeLoadMenu_BuildStep(void *arg0) {
-    SeasonScreen_Build(arg0);
-    LifeLoadMenu_BuildParts(arg0);
-    SeasonSaveReader_Create(arg0, 1, 1);
-    LifeLoadMenu_SetState(arg0, 0);
-}
-
-#pragma cplusplus on
-/* Runs one frame of the screen that loads a game. */
-extern "C" void LifeLoadMenu_Update(Ptmf444AF4 *arg0) {
-    Screen_Update(arg0);
-    (arg0->*(arg0->pmf))();
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void LifeLoadMenu_WaitRead(void *arg0);
-extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0);
-extern "C" void LifeLoadMenu_WaitLoad(Obj427380 *arg0);
-__declspec(section ".rodata") static void *lbl_1_rodata_2A740[9] = {
-    0, (void *)-1, (void *)LifeLoadMenu_WaitRead, 0, (void *)-1, (void *)LifeLoadMenu_UpdateChoice,
-    0, (void *)-1, (void *)LifeLoadMenu_WaitLoad
-};
-#pragma cplusplus reset
-/* Changes what the screen that loads a game is doing. */
-void LifeLoadMenu_SetState(void *arg0, int arg1) {
-    Unk54CB10Tbl tbl;
-    ((LifeLoadMenu *)arg0)->unk2BE0 = arg1;
-    tbl = *(Unk54CB10Tbl *)lbl_1_rodata_2A740;
-    LifeLoadMenu_SetHandler(arg0, tbl.e[arg1]);
-}
-
-/* Keeps the function that runs each frame in the screen that loads a game. */
-void LifeLoadMenu_SetHandler(void *arg0, Unk54CB10 arg1) {
-    *(Unk54CB10 *)((u8 *)arg0 + 0x2B98) = arg1;
-}
-
-int SeasonSaveReader_IsDone(void *arg0);
-int SeasonSaveReader_HasSucceeded(void *arg0);
-s32 SeasonSaveReader_IsSlotUsable(void *, s32);
-extern void *SeasonSaveReader_GetLastSlot(void *);
-extern u8 *SeasonSaveReader_GetLifeSummary(void *, s32);
-extern void ListCursor_SetIndex(void *, s32);
-void LifeLoadMenu_PlaceCursor(u8 *arg0);
-/* Waits until the saved games are read and shows them on the three cards. */
-void LifeLoadMenu_WaitRead(void *arg0) {
-    u8 *self = arg0;
-    void *p;
-    s32 v;
-    s32 b;
-    s32 a;
-
-    if (SeasonSaveReader_IsOpen() != 0) {
-        if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
-            CursorFrame_SetStill((void *)(*(s32 *)(self + 0x2C50)), 0);
-            p = SeasonSaveReader_Get();
-            if (SeasonSaveReader_HasSucceeded(p) != 0) {
-                a = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 0);
-                b = (s32)SeasonSaveReader_GetLifeSummary(p, 0);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(self + 0x2C58), 0, (void *)b, a);
-                a = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 1);
-                b = (s32)SeasonSaveReader_GetLifeSummary(p, 1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(self + 0x2C5C), 1, (void *)b, a);
-                b = ((s32 (*)(void *, s32))SeasonSaveReader_IsSlotUsable)(p, 2);
-                a = (s32)SeasonSaveReader_GetLifeSummary(p, 2);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(self + 0x2C60), 2, (void *)a, b);
-                v = ((s32 (*)(void *))SeasonSaveReader_GetLastSlot)(p);
-                if (v != -1) {
-                    ListCursor_SetIndex(self + 0x2BE4, v);
-                }
-                LifeLoadMenu_PlaceCursor(self);
-            }
-            LifeLoadMenu_SetState(arg0, 1);
-        }
-    }
-}
-
-/* Tells whether the reading or writing of saved games is over. */
-int SeasonSaveReader_IsDone(void *arg0) {
-    return ((SeasonSaveReader *)arg0)->unk50;
-}
-
-/* Tells whether the saved games could be read or written. */
-int SeasonSaveReader_HasSucceeded(void *arg0) {
-    return ((SeasonSaveReader *)arg0)->unk51;
-}
-
-/* Tells whether a saved game slot can be used (0 when the card check gave 1; SeasonSave_FindNewest skips those). */
-s32 SeasonSaveReader_IsSlotUsable(void *arg0_, s32 arg1_) {
-    int arg0 = (int)arg0_;
-    u8 *arg1 = (u8 *)arg1_;
-    return arg1[arg0 + 0x52];
-}
-
 extern s32 Input_IsUpPressed(s32);
 extern s32 Input_IsDownPressed(s32);
-extern s32 ListCursor_MoveUp(void *);
-extern s32 ListCursor_MoveDown(void *);
-extern s32 Input_IsHelpPressed(void);
-extern void SeasonScreen_OpenHelpOverlay(void *);
-int SeasonSaveReader_MustReload(void *arg0);
-void *SeasonSaveReader_GetLastSlot(void *);
-extern void* gSeasonSaveLastSlot[];
-/* Tells which saved game is the last one, to put the cursor there. */
-void* SeasonSaveReader_GetLastSlot(void *arg0) { return gSeasonSaveLastSlot[0]; }
 
 #pragma cplusplus on
-/* Lets the user choose one of the three saved games. */
-extern "C" void LifeLoadMenu_UpdateChoice(u8 *arg0) {
-    s32 idx;
-    if (SeasonSaveReader_MustReload(SeasonSaveReader_Get()) != 0) {
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C58), 0, 0, 1);
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C5C), 1, 0, 1);
-        LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C60), 2, 0, 1);
-        CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
-        LifeLoadMenu_SetState(arg0, 0);
-    } else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp(arg0 + 0x2BE4);
-        LifeLoadMenu_PlaceCursor(arg0);
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown(arg0 + 0x2BE4);
-        LifeLoadMenu_PlaceCursor(arg0);
-        Sound_PlayEffect(Engine_GetSound(), 0x1000);
-    } else if (Input_IsAcceptPressed(0)) {
-        idx = ListCursor_GetIndex(arg0 + 0x2BE4);
-        if (LifeSaveCard_HasSave(LifeSaveCardHolder_Get(arg0 + idx * 4 + 0x2C58)) != 0) {
-            SeasonSaveReader_StartLoad(SeasonSaveReader_Get(), idx);
-            CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
-            LifeLoadMenu_SetState(arg0, 2);
-            Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        } else {
-            Sound_PlayEffect(Engine_GetSound(), 0x1003);
-        }
-    } else if (Input_IsCancelPressed(0)) {
-        SeasonSaveReader_StartCheck(SeasonSaveReader_Get(), 0);
-        ((Obj427380 *)arg0)->vfBC();
-    } else if (Input_IsHelpPressed()) {
-        SeasonScreen_OpenHelpOverlay(arg0);
-    }
-}
-#pragma cplusplus reset
-
-/* Tells whether the saved games have to be read again. */
-int SeasonSaveReader_MustReload(void *arg0) {
-    return ((SeasonSaveReader *)arg0)->unk56;
-}
-
-#pragma cplusplus on
-/* Leaves the screen that loads a game. */
-extern "C" int LifeLoadMenu_GoBack(Obj427380 *arg0) {
-    arg0->vfC0(0x1A1, 0);
-    Screen_SetState(arg0, 7);
-    Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    return 1;
-}
-
-extern "C" s32 SeasonSaveReader_WasRefused(void *arg0);
-#pragma dont_inline on
-/* Waits until the game is loaded and goes to the home menu. */
-extern "C" void LifeLoadMenu_WaitLoad(Obj427380 *arg0) {
-    if (SeasonSaveReader_IsOpen() != 0) {
-        if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
-            if (SeasonSaveReader_HasSucceeded(SeasonSaveReader_Get()) != 0) {
-                arg0->vfC0(0x14F, 0);
-                Screen_SetState(arg0, 7);
-            } else {
-                if (SeasonSaveReader_WasRefused(SeasonSaveReader_Get()) == 0) {
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get((u8 *)arg0 + 0x2C58), 0, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get((u8 *)arg0 + 0x2C5C), 1, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get((u8 *)arg0 + 0x2C60), 2, 0, 1);
-                }
-                CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 0);
-                LifeLoadMenu_SetState(arg0, 1);
-            }
-        }
-    }
-}
-#pragma dont_inline reset
-#pragma cplusplus reset
-/* Tells whether the saved games stay as they were after a failed attempt. */
-s32 SeasonSaveReader_WasRefused(void *arg0) {
-    return ((SeasonSaveReader *)arg0)->unk58 == 1;
-}
-
-#pragma dont_inline on
-/* Works out where the three cards of saved games go. */
-void LifeLoadMenu_CalcPlaces(void *self) {
-    Obj432BBC *arg0 = self;
-    f32 t;
-    Layout_LoadPoint(arg0->m2BB0, lbl_1_data_135AD0[0], lbl_1_data_135B20[0]);
-    Layout_LoadPoint(arg0->m2BC0, lbl_1_data_135AD0[0], lbl_1_data_135B20[1]);
-    arg0->m2BD0[0] = arg0->m2BB0[0];
-    t = 2.0f * arg0->m2BC0[1];
-    arg0->m2BD0[1] = t - arg0->m2BB0[1];
-}
-#pragma dont_inline reset
-
-/* Builds the parts of the screen that loads a game. */
-M2C_UNK LifeLoadMenu_BuildParts(void *arg0) {
-    extern void LifeLoadMenu_InitCursor(void *);
-    extern void LifeLoadMenu_CalcPlaces(void *);
-    extern void LifeLoadMenu_BuildTitle(void *);
-    extern void LifeLoadMenu_BuildCards(void *);
-    extern void LifeLoadMenu_BuildCursor(void *);
-    LifeLoadMenu_InitCursor(arg0);
-    LifeLoadMenu_CalcPlaces(arg0);
-    LifeLoadMenu_BuildTitle(arg0);
-    LifeLoadMenu_BuildCards(arg0);
-    LifeLoadMenu_BuildCursor(arg0);
-}
-
-#pragma cplusplus on
-/* Adds the title of the screen that loads a game. */
-extern "C" void LifeLoadMenu_BuildTitle(u8 *arg0) {
-    ((LifeLoadMenu *)arg0)->empty = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    Picture_Load(((LifeLoadMenu *)arg0)->empty, lbl_1_data_135AD0[0], lbl_1_data_135B1C);
-    (*(Obj425D84 **)(arg0 + 0x2C54))->vf10(1);
-}
-
-#pragma cplusplus on
-/* Creates the three cards of saved games. */
-extern "C" void LifeLoadMenu_BuildCards(u8 *arg0) {
-    void *slot;
-    u8 i;
-    for (i = 0; i < 3; i++) {
-        slot = arg0 + 0x2C58 + i * 4;
-        LifeSaveCardHolder_Set(slot, LifeSaveCard_New((void *)i, (void *)Screen_GetLayer(arg0, 8)));
-        Pane_SetPos(LifeSaveCardHolder_Get(slot), arg0 + 0x2BB0 + i * 0x10);
-        ((Obj425D84 *)LifeSaveCardHolder_Get(slot))->vf10(1);
-    }
-}
-
-extern "C" void CursorFrame_SetSize(void *, f32, f32);
-#pragma cplusplus on
-/* Adds the cursor of the saved games, stopped until they are read. */
-extern "C" void LifeLoadMenu_BuildCursor(u8 *arg0) {
-    Obj425D84 *obj = (Obj425D84 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    *(Obj425D84 **)(arg0 + 0x2C50) = obj;
-    Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)(arg0 + 0x2C50), arg0 + 0x2BB0 + ListCursor_GetIndex(arg0 + 0x2BE4) * 0x10);
-    CursorFrame_SetSize(*(void **)(arg0 + 0x2C50), 492.0f, 108.0f);
-    CursorFrame_SetStill((void *)(((LifeLoadMenu *)arg0)->unk2C50), 1);
-    (*(Obj425D84 **)(arg0 + 0x2C50))->vf10(1);
-}
-
-#pragma cplusplus on
-/* Puts the cursor of the screen that loads a saved MLB Life game on the chosen option. */
-extern "C" void LifeLoadMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(*(void **)(arg0 + 0x2C50), arg0 + 0x2BB0 + ListCursor_GetIndex(arg0 + 0x2BE4) * 0x10);
-}
-
-/* Prepares the choice among the three saved games. */
-void LifeLoadMenu_InitCursor(void *arg0) {
-    u8 *p = (u8 *)arg0;
-    ListCursor_SetOrientation(p + 0x2BE4, 0);
-    fn_1_C7D24(p + 0x2BE4, 0);
-    fn_1_C7D2C(p + 0x2BE4, 0);
-    ListCursor_SetCount(p + 0x2BE4, 3);
-    ListCursor_SetColumns(p + 0x2BE4, 3);
-}
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-/* Keeps the card of a saved game of MLB Life in an empty place. */
-void LifeSaveCardHolder_Init(int* arg0, int arg1) { *arg0 = arg1; }
-
-#pragma cplusplus on
-/* Deletes the card of a saved game of MLB Life that a screen keeps. */
-extern "C" void *LifeSaveCardHolder_Destroy(void *arg0, int arg1) {
-    if (arg0 != 0) {
-        D6A40_Del *p = *(D6A40_Del **)arg0;
-        if (p != 0) {
-            delete p;
-        }
-        if (arg1 > 0) Memory_Delete(arg0);
-    }
-    return arg0;
-}
-
-extern "C" void * LifeSaveCardHolder_Access(void *arg0);
-/* Gives the kept card of a saved game of MLB Life. */
-extern "C" void * LifeSaveCardHolder_Get(void *arg0) { return LifeSaveCardHolder_Access(arg0); }
-/* Reads the kept card of a saved game of MLB Life. */
-extern "C" void *LifeSaveCardHolder_Access(void *arg0) { return *(void **)arg0; }
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-/* Keeps a new card of a saved game of MLB Life and deletes the old one. */
-extern "C" void LifeSaveCardHolder_Set(void *a0, void *a1) {
-    D890C_Holder *arg0 = (D890C_Holder *)a0;
-    D6A40_Del *arg1 = (D6A40_Del *)a1;
-    D6A40_Del *p = arg0->object;
-    if (p != 0 && p != arg1) {
-        delete p;
-    }
-    arg0->object = arg1;
-}
-#pragma cplusplus reset
-
-char lbl_1_data_1358E8[3] = "%d";
-char lbl_1_data_1358EC[3] = "%d";
-void *lbl_1_data_1358F0[60] = {
-    0, 0, (void *)LifePropertyMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild,
-    (void *)Screen_RunState, (void *)LifePropertyMenu_Release, (void *)LifePropertyMenu_Init,
-    (void *)SeasonScreen_AreFilesReady, (void *)LifePropertyMenu_RequestFiles, (void *)Screen_WaitFiles,
-    (void *)Screen_StartBuild, (void *)LifePropertyMenu_BuildStep, (void *)Screen_UpdateEnter,
-    (void *)LifePropertyMenu_Update, (void *)SeasonScreen_UpdateLeave, (void *)ScreenBase_UpdateDone, (void *)ScreenBase_UpdateExtraState,
-    (void *)Screen_UpdateSheet, (void *)Screen_EndSheet, (void *)SeasonScreen_UpdateHelpOverlay,
-    (void *)Screen_UpdateHide, (void *)fn_1_230DD0, (void *)Screen_UpdateReturn,
-    (void *)SeasonScreen_FinishPictureBuild, (void *)MenuScreen_OpenSheet, (void *)MenuScreen_ShowSheet,
-    (void *)MenuScreen_HideSheet, (void *)Screen_ShowMainLayers, (void *)Screen_Suspend, (void *)Screen_Resume,
-    (void *)ScreenBase_OnSuspend, (void *)ScreenBase_OnResume, (void *)fn_1_14348, (void *)fn_1_14344, (void *)SeasonScreen_Refresh,
-    (void *)Screen_StartSlideIn, (void *)fn_1_14340, (void *)fn_1_1433C, (void *)Screen_IsEnterOver,
-    (void *)fn_1_17308, (void *)fn_1_14338, (void *)fn_1_14334, (void *)Screen_StartSlideOut, (void *)fn_1_14330,
-    (void *)Screen_IsLeaveOver, (void *)fn_1_14328, (void *)Screen_GoBack, (void *)Screen_SetNextScene,
-    (void *)fn_1_14320, (void *)Screen_GoToNextScene, (void *)fn_1_1431C, (void *)fn_1_10CA0,
-    (void *)MenuScreen_BuildBackground, (void *)MenuScreen_BuildParts, (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748,
-    (void *)SeasonScreen_BuildSceneHelp, (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode
-};
 void *lbl_1_data_1359E0[60] = {
     0, 0, (void *)LifeItemsMenu_Destroy, (void *)UpdateTask_TryCast, (void *)Screen_ForgetChild, (void *)Screen_RunState,
     (void *)LifeItemsMenu_Release, (void *)LifeItemsMenu_Init, (void *)SeasonScreen_AreFilesReady,
@@ -5449,3 +3479,17 @@ void *lbl_1_data_1359E0[60] = {
     (void *)SeasonScreen_UpdateSceneAudio, (void *)fn_1_34748, (void *)SeasonScreen_BuildSceneHelp,
     (void *)SeasonScreen_HasSceneHelpMode, (void *)SeasonScreen_GetSceneHelpMode
 };
+
+extern void Screen_EndSheet(void *);
+extern void Screen_ForgetChild(void *, void *);
+extern void Screen_GoToNextScene(void *);
+extern void Screen_Resume(void *);
+extern void Screen_RunState(void *);
+extern void Screen_Suspend(void *);
+extern void Screen_UpdateReturn(void *);
+extern void Screen_UpdateSheet(void *);
+extern void Screen_WaitFiles(void *);
+extern void SeasonScreen_UpdateHelpOverlay(void *);
+#pragma cplusplus reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset

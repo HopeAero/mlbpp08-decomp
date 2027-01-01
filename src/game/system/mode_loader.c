@@ -1727,4 +1727,3 @@ u32 gNumberText[16];
 u32 gGameData;
 u32 gGameDataSize;
 u8 * gGameRoot[4];
-u32 lbl_1_bss_7960[28];

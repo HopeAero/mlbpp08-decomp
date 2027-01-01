@@ -60,13 +60,16 @@ extern void fn_1_1F3528(void);
 extern void fn_1_1F352C(void);
 extern void Success_StepFadeToGameOver(void *);
 typedef struct { s32 delta; s32 vt; void (*fn)(void *); } SceneMethod;
-static char sMovieName[] = "pawameja3";
-static char *sMovie = sMovieName;
-static char sMovieExt[] = ".dat";
-static char *sExt[2] = { sMovieExt, 0 };
-static char sDevice[] = "pm3usma";
-static char *sDev = sDevice;
-static s32 sCard[9] = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, 0, 0, 0 };
+#pragma cplusplus on
+static const char *sMovie = "pawameja3";
+static const char *sExt = ".dat";
+static const char *sDev = "pm3usma";
+struct MovieCard {
+    u32 settings[6];
+    const char *movie, *device, *extension;
+};
+static MovieCard sCard = { 0xD0400, 0xD0000, 0xD0000, 0xD4000, 0x8051001, 4, sMovie, sDev, sExt };
+#pragma cplusplus reset
 s32 lbl_1_data_52BE8[6] = { FILE_env_ability_chr, FILE_env_ability_plate, FILE_env_special_ability, FILE_env_password,
     FILE_env_scs_end_result, 0 };
 s32 lbl_1_data_52C00[6] = { FILE_env_common, FILE_env_ability_chr, FILE_env_ability_plate, FILE_env_special_ability, FILE_env_password, 0 };
@@ -1113,7 +1116,7 @@ void Success_StepWaitPhase(void *arg0) {
 void Success_StepChoosePhase(void *arg0) {
     extern u8 lbl_1_bss_E7B0[];
     void* SuccessStage_Open(void*, void*);
-    extern u32 lbl_1_bss_9524[];
+    extern u32 lbl_1_bss_9524;
     s32 Sound_IsLoading();
     typedef struct { u8 pad[0x138]; u8 f0 : 1; u8 b1 : 1; u8 f2 : 6; u8 pad139[2]; u8 x13B; u8 x13C; u8 pad13D[2]; u8 x13F; u8 pad140[0x2BB0]; s16 x2CF0; } GS;
     u8 *p = (u8 *)arg0;
@@ -1147,7 +1150,7 @@ void Success_StepChoosePhase(void *arg0) {
             Success_AllocateBuffers(p);
             Success_LoadPlayerData(p);
         }
-        if (*(s32 *)((u8 *)lbl_1_bss_9524) == 0xC) {
+        if (*(s32 *)&lbl_1_bss_9524 == 0xC) {
             ((GS *)lbl_1_bss_BA58)->b1 = 0;
         }
         if (*(s32 *)(p + 0x9F0) == 0) {
@@ -1880,14 +1883,24 @@ void *lbl_1_data_52FD0[8] = {
     0, 0, (void *)Success_Destroy, (void *)UpdateTask_TryCast, (void *)Success_ForgetChild, (void *)Success_Update,
     (void *)Success_Release, 0
 };
-void * lbl_1_bss_955C;
-u32 lbl_1_bss_9558;
-void * lbl_1_bss_9554;
-s32 lbl_1_bss_9550;
-u32 lbl_1_bss_9540[4];
-u8 lbl_1_bss_9539;
-u8 lbl_1_bss_9538;
-u8 lbl_1_bss_9534[2];
-void * lbl_1_bss_9530;
+
+#pragma cplusplus on
+#pragma dont_inline off
+u32 lbl_1_bss_9524;
+u32 lbl_1_bss_9528;
 s32 gSuccessScreenToOpen;
-u32 lbl_1_bss_9524[2];
+void *lbl_1_bss_9530;
+u16 lbl_1_bss_9534[2];
+u8 lbl_1_bss_9538;
+u8 lbl_1_bss_9539;
+extern "C" void Math_SetFourOnes(void *);
+struct White {
+    f32 v[4];
+    White() { Math_SetFourOnes(v); }
+};
+White lbl_1_bss_9540;
+s32 lbl_1_bss_9550;
+void *lbl_1_bss_9554;
+u32 lbl_1_bss_9558;
+void *lbl_1_bss_955C;
+#pragma cplusplus reset
